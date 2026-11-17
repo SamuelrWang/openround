@@ -16,7 +16,7 @@ export default async function InvestorsIndex() {
       <Grid min="lg">
         <Card>
           <CardHead title="Investors" sub="By tracked rounds" />
-          <EntityList items={profiles.map((p) => ({ name: p.investor.name, href: p.investor.href, hue: p.investor.hue, sub: INVESTOR_LABEL[p.type], end: <Text size="small" tone="muted">{p.deals.length ? `${p.deals.length} ${p.deals.length === 1 ? "round" : "rounds"}` : p.alumni.length ? `${p.alumni.length} alumni` : "—"}</Text> }))} />
+          <EntityList items={profiles.map((p) => ({ name: p.investor.name, href: p.investor.href, hue: p.investor.hue, logo: p.investor.logo, sub: INVESTOR_LABEL[p.type], end: <Text size="small" tone="muted">{p.deals.length ? `${p.deals.length} ${p.deals.length === 1 ? "round" : "rounds"}` : p.alumni.length ? `${p.alumni.length} alumni` : "—"}</Text> }))} />
         </Card>
         <section id="people">
           <Card>

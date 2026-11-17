@@ -37,6 +37,29 @@
       "type": "number",
       "minimum": 0
     },
+    "logo": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "pattern": "^logos\\/(startups|investors)\\/[a-z0-9-]+\\.(svg|png)$"
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "retrieved": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      },
+      "required": [
+        "file",
+        "source_url",
+        "retrieved"
+      ],
+      "additionalProperties": false
+    },
     "links": {
       "default": {},
       "type": "object",

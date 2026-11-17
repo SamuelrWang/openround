@@ -5,7 +5,7 @@ import { PortfolioTable, StartupTable } from "@/design/tracker-table";
 import { ArticleList, CategoryCard, day, EntityList, ExperienceList, FundingTimeline, HeadcountView, InvestorLegend, money, month, RoleTracker, SourceList } from "@/design/ui-blocks";
 import { DotBurst } from "@/design/ui-data";
 import { Card, CardHead, ChipLinks, Crumbs, ExternalLinks, Facts, Hero, PageHead } from "@/design/ui-page";
-import { Button, EmptyState, Grid, Logo, Pill, Prose, Stack } from "@/design/ui";
+import { Button, EmptyState, Grid, Logo, Pill, Prose, Row, Stack } from "@/design/ui";
 import { Group, Specimen } from "./specimen";
 
 export async function Tracker() {
@@ -24,6 +24,15 @@ export async function Tracker() {
           art={<DotBurst values={[2, 1, 3, 1, 2, 4, 1, 2, 5, 3, 1, 2, 3, 6, 2, 1, 4, 2, 3, 5, 2, 4, 3, 6]} />}
         />
       </Specimen>
+      <Specimen name="Logo · stored image, monogram fallback">
+        <Row gap={3}>
+          <Logo name={s.name} hue={s.hue} src={s.logo} size="lg" />
+          <Logo name={s.name} hue={s.hue} src={s.logo} />
+          <Logo name={s.name} hue={s.hue} src={s.logo} size="sm" />
+          <Logo name="No Logo Yet" hue="ink" size="lg" />
+          <Logo name="No Logo Yet" hue="ink" />
+        </Row>
+      </Specimen>
       <Grid min="lg">
         <Specimen name="SearchBox md · nav">
           <SearchBox placeholder="Search startups, investors, people" />
@@ -35,20 +44,20 @@ export async function Tracker() {
       <Specimen name="Crumbs · PageHead">
         <Stack gap={4}>
           <Crumbs items={[{ label: "Categories", href: "/#categories" }, { label: s.category.name, href: `/c/${s.category.slug}` }, { label: s.name }]} />
-          <PageHead lead={<Logo name={s.name} hue={s.hue} size="lg" />} title={s.name} sub={s.oneLiner} end={<Button href={s.links.website} icon={ExternalLink}>modal.com</Button>} />
+          <PageHead lead={<Logo name={s.name} hue={s.hue} size="lg" src={s.logo} />} title={s.name} sub={s.oneLiner} end={<Button href={s.links.website} icon={ExternalLink}>modal.com</Button>} />
         </Stack>
       </Specimen>
       <Specimen name="CategoryCard">
         <Grid min="sm">
           {tracked.map((c) => (
-            <CategoryCard key={c.category.slug} name={c.category.name} label={c.category.label} href={`/c/${c.category.slug}`} count={c.count} raised={c.raised} mix={c.mix} top={c.top.map((x) => ({ name: x.name, hue: x.hue }))} />
+            <CategoryCard key={c.category.slug} name={c.category.name} label={c.category.label} href={`/c/${c.category.slug}`} count={c.count} raised={c.raised} mix={c.mix} top={c.top.map((x) => ({ name: x.name, hue: x.hue, logo: x.logo }))} />
           ))}
         </Grid>
       </Specimen>
       <Specimen name="StartupTable · EmptyState">
         <Grid min="lg">
           <Card flush>
-            <StartupTable label="Startups" rows={rows.map((x) => ({ id: x.slug, name: x.name, hue: x.hue, hq: x.hq, oneLiner: x.oneLiner, stage: x.stage, valuation: x.valuation, raised: x.raised ?? 0, href: `/s/${x.slug}` }))} />
+            <StartupTable label="Startups" rows={rows.map((x) => ({ id: x.slug, name: x.name, hue: x.hue, logo: x.logo, hq: x.hq, oneLiner: x.oneLiner, stage: x.stage, valuation: x.valuation, raised: x.raised ?? 0, href: `/s/${x.slug}` }))} />
           </Card>
           <Card>
             <EmptyState icon={Inbox} title="No quantum computing startups yet" action={<Button size="sm" variant="primary">Suggest one</Button>} />
@@ -73,7 +82,7 @@ export async function Tracker() {
       </Specimen>
       <Specimen name="PortfolioTable · investor and angel deals">
         <Card flush>
-          <PortfolioTable label="Accel deals" rows={accel.deals.map((d) => ({ id: d.round.id, name: d.startup.name, hue: d.startup.hue, href: `/s/${d.startup.slug}`, category: d.startup.category.name, round: d.round.round, date: month(d.round.date), dateKey: d.round.date, amount: d.round.amount, lead: d.lead }))} />
+          <PortfolioTable label="Accel deals" rows={accel.deals.map((d) => ({ id: d.round.id, name: d.startup.name, hue: d.startup.hue, logo: d.startup.logo, href: `/s/${d.startup.slug}`, category: d.startup.category.name, round: d.round.round, date: month(d.round.date), dateKey: d.round.date, amount: d.round.amount, lead: d.lead }))} />
         </Card>
       </Specimen>
       <Grid min="lg">
@@ -86,7 +95,7 @@ export async function Tracker() {
         <Specimen name="EntityList · co-investors, team, alumni">
           <Card>
             <CardHead title="Co-investors" />
-            <EntityList items={accel.coinvestors.slice(0, 5).map((c) => ({ name: c.investor.name, href: c.investor.href, hue: c.investor.hue, sub: c.investor.type === "person" ? "Angel" : "Fund", face: c.investor.type === "person", end: <Pill tone="well">{`${c.count}×`}</Pill> }))} />
+            <EntityList items={accel.coinvestors.slice(0, 5).map((c) => ({ name: c.investor.name, href: c.investor.href, hue: c.investor.hue, logo: c.investor.logo, sub: c.investor.type === "person" ? "Angel" : "Fund", face: c.investor.type === "person", end: <Pill tone="well">{`${c.count}×`}</Pill> }))} />
           </Card>
         </Specimen>
       </Grid>

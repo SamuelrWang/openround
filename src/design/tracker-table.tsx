@@ -9,6 +9,7 @@ export interface StartupRow {
   id: string;
   name: string;
   hue: Hue;
+  logo?: string | null;
   hq: string;
   oneLiner: string;
   stage: Stage;
@@ -18,7 +19,7 @@ export interface StartupRow {
 }
 
 const COLUMNS: Column<StartupRow>[] = [
-  { key: "name", label: "Startup", sort: (r) => r.name, render: (r) => <Identity name={r.name} hue={r.hue} sub={r.hq} size="sm" href={r.href} /> },
+  { key: "name", label: "Startup", sort: (r) => r.name, render: (r) => <Identity name={r.name} hue={r.hue} logo={r.logo} sub={r.hq} size="sm" href={r.href} /> },
   { key: "oneLiner", label: "What they build", clip: true, render: (r) => <Text tone="text2">{r.oneLiner}</Text> },
   { key: "stage", label: "Round", sort: (r) => STAGES.indexOf(r.stage), render: (r) => <StageBadge stage={r.stage} /> },
   { key: "valuation", label: "Valuation", numeric: true, strong: true, sort: (r) => r.valuation ?? -1, render: (r) => (r.valuation ? money(r.valuation) : <Text tone="faint">Undisclosed</Text>) },
@@ -33,6 +34,7 @@ export interface DealRow {
   id: string;
   name: string;
   hue: Hue;
+  logo?: string | null;
   href: string;
   category: string;
   round: string;
@@ -44,7 +46,7 @@ export interface DealRow {
 }
 
 const DEAL_COLUMNS: Column<DealRow>[] = [
-  { key: "name", label: "Company", sort: (r) => r.name, render: (r) => <Identity name={r.name} hue={r.hue} sub={r.category} size="sm" href={r.href} /> },
+  { key: "name", label: "Company", sort: (r) => r.name, render: (r) => <Identity name={r.name} hue={r.hue} logo={r.logo} sub={r.category} size="sm" href={r.href} /> },
   { key: "round", label: "Round", sort: (r) => r.round, render: (r) => <StageBadge stage={r.round} /> },
   { key: "lead", label: "Role", sort: (r) => Number(r.lead), render: (r) => (r.lead ? <Pill tone="black">Lead</Pill> : <Text size="small" tone="muted">Participant</Text>) },
   { key: "date", label: "Date", sort: (r) => r.dateKey, render: (r) => r.date },

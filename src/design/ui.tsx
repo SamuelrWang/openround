@@ -153,8 +153,15 @@ export function initialsOf(name: string) {
   return (words.length > 1 ? words[0][0] + words[1][0] : name.slice(0, 2)).toUpperCase();
 }
 
-/** Company mark: rounded square. People and investors: `face`, a circle. */
-export function Logo({ name, hue = "ink", size = "md", face }: { name: string; hue?: Hue; size?: "sm" | "md" | "lg"; face?: boolean }) {
+/** Company mark: rounded square. People: `face`, a circle. `src` shows the stored logo; the monogram is the fallback. */
+export function Logo({ name, hue = "ink", size = "md", face, src }: { name: string; hue?: Hue; size?: "sm" | "md" | "lg"; face?: boolean; src?: string | null }) {
+  if (src)
+    return (
+      <span className={cx(b.logo, b.logoImg, size === "sm" && b.logoSm, size === "lg" && b.logoLg, face && b.face)} aria-hidden>
+        {/* eslint-disable-next-line @next/next/no-img-element -- small static files from public/logos */}
+        <img src={src} alt="" loading="lazy" decoding="async" />
+      </span>
+    );
   return (
     <span className={cx(b.logo, HUE[hue], size === "sm" && b.logoSm, size === "lg" && b.logoLg, face && b.face)} aria-hidden>
       {face && size === "sm" ? name[0].toUpperCase() : initialsOf(name)}
@@ -162,11 +169,11 @@ export function Logo({ name, hue = "ink", size = "md", face }: { name: string; h
   );
 }
 
-export function Identity({ name, sub, hue, size = "md", href, end, face }: { name: string; sub?: ReactNode; hue?: Hue; size?: "sm" | "md" | "lg"; href?: string; end?: ReactNode; face?: boolean }) {
+export function Identity({ name, sub, hue, size = "md", href, end, face, logo }: { name: string; sub?: ReactNode; hue?: Hue; size?: "sm" | "md" | "lg"; href?: string; end?: ReactNode; face?: boolean; logo?: string | null }) {
   const nameEl = <Text size={size === "lg" ? "h3" : size === "sm" ? "small" : "body"} weight="medium" truncate>{name}</Text>;
   return (
     <div className={cx(b.row, size === "sm" ? b.g2 : b.g3)}>
-      <Logo name={name} hue={hue} size={size} face={face} />
+      <Logo name={name} hue={hue} size={size} face={face} src={logo} />
       <div className={b.stack}>
         <div className={cx(b.row, b.g2)}>
           {href ? <Link href={href} className={b.link}>{nameEl}</Link> : nameEl}
@@ -179,13 +186,13 @@ export function Identity({ name, sub, hue, size = "md", href, end, face }: { nam
 }
 
 /** Overlapping people (circles) or, with `square`, company marks. */
-export function AvatarStack({ people, max = 4, size = "sm", square }: { people: { name: string; hue?: Hue }[]; max?: number; size?: "sm" | "md"; square?: boolean }) {
+export function AvatarStack({ people, max = 4, size = "sm", square }: { people: { name: string; hue?: Hue; logo?: string | null }[]; max?: number; size?: "sm" | "md"; square?: boolean }) {
   const shown = people.slice(0, max);
   const rest = people.length - shown.length;
   return (
     <span className={b.stackFaces} title={people.map((p) => p.name).join(", ")}>
       {shown.map((p) => (
-        <Logo key={p.name} name={p.name} hue={p.hue ?? "well"} size={size} face={!square} />
+        <Logo key={p.name} name={p.name} hue={p.hue ?? "well"} size={size} face={!square} src={p.logo} />
       ))}
       {rest > 0 && <span className={cx(b.logo, !square && b.face, b.more, size === "sm" && b.logoSm)}>+{rest}</span>}
     </span>

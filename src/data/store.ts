@@ -77,7 +77,9 @@ export function loadStore(root = process.cwd()): { store: Store; errors: Issue[]
     for (const k of Object.keys(sources)) if (!used.has(k)) warnings.push({ file: f, path: `sources.${k}`, message: "not cited by any fact" });
   }
 
+  const logoExists = (f: string, l?: { file: string }) => l && !existsSync(join(root, "public", l.file)) && err(f, "logo.file", `public/${l.file} is missing; run npm run collect:logos`);
   for (const { f, d } of investors) {
+    logoExists(f, d.logo);
     if (basename(f, ".yaml") !== d.id) err(f, "id", `must match the file name (${basename(f, ".yaml")})`);
     if (personById.has(d.id)) err(f, "id", `"${d.id}" is also a person id; ids must be unique across investors and people`);
     if (d.thesis) d.thesis.categories.forEach((c, i) => cats.has(c) || err(f, `thesis.categories.${i}`, `"${c}" is not in data/categories.yaml`));
@@ -92,6 +94,7 @@ export function loadStore(root = process.cwd()): { store: Store; errors: Issue[]
   }
 
   for (const { f, d } of startups) {
+    logoExists(f, d.logo);
     if (basename(f, ".yaml") !== d.id) err(f, "id", `must match the file name (${basename(f, ".yaml")})`);
     if (ids.has(d.id)) err(f, "id", `duplicate startup id "${d.id}"`);
     ids.add(d.id);

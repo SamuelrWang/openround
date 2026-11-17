@@ -34,7 +34,7 @@ export default async function CategoryPage({ params }: PageProps<"/c/[category]"
         {list.length ? (
           <StartupTable
             label={`${category.name} startups`}
-            rows={list.map((s) => ({ id: s.slug, name: s.name, hue: s.hue, hq: s.hq, oneLiner: s.oneLiner, stage: s.stage, valuation: s.valuation, raised: s.raised ?? 0, href: `/s/${s.slug}` }))}
+            rows={list.map((s) => ({ id: s.slug, name: s.name, hue: s.hue, logo: s.logo, hq: s.hq, oneLiner: s.oneLiner, stage: s.stage, valuation: s.valuation, raised: s.raised ?? 0, href: `/s/${s.slug}` }))}
           />
         ) : (
           <EmptyState icon={Inbox} title={`No ${category.name.toLowerCase()} startups yet`} action={<Button href={issueUrl("new-startup.yml", { category: category.name })} variant="primary" size="sm" icon={Plus}>Suggest one</Button>} />
@@ -43,7 +43,7 @@ export default async function CategoryPage({ params }: PageProps<"/c/[category]"
       {exited.length > 0 && (
         <Card flush>
           <CardHead pad title="Exited" sub={`${exited.length} acquired, listed or shut down`} />
-          <EntityList items={exited.map((s) => ({ name: s.name, href: `/s/${s.slug}`, hue: s.hue, sub: s.exit ? `${s.exit.note} · ${month(s.exit.date)}` : s.status, end: <StageBadge stage={s.stage} /> }))} />
+          <EntityList items={exited.map((s) => ({ name: s.name, href: `/s/${s.slug}`, hue: s.hue, logo: s.logo, sub: s.exit ? `${s.exit.note} · ${month(s.exit.date)}` : s.status, end: <StageBadge stage={s.stage} /> }))} />
         </Card>
       )}
     </Page>

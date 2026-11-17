@@ -44,7 +44,7 @@ export default async function InvestorPage({ params }: PageProps<"/investors/[in
     <Page>
       <Crumbs items={[{ label: "Investors", href: "/investors" }, { label: i.name }]} />
       <PageHead
-        lead={<Logo name={i.name} hue={i.hue} size="lg" />}
+        lead={<Logo name={i.name} hue={i.hue} size="lg" src={i.logo} />}
         title={i.name}
         sub={[INVESTOR_LABEL[p.type], p.hq, p.founded && `Founded ${p.founded}`].filter(Boolean).join(" · ")}
         end={host ? <Button href={p.links.website} icon={ExternalLink}>{host}</Button> : undefined}
@@ -59,7 +59,7 @@ export default async function InvestorPage({ params }: PageProps<"/investors/[in
               {p.deals.length ? (
                 <PortfolioTable
                   label={`${i.name} portfolio`}
-                  rows={p.deals.map((d) => ({ id: d.round.id, name: d.startup.name, hue: d.startup.hue, href: `/s/${d.startup.slug}`, category: d.startup.category.name, round: d.round.round, date: month(d.round.date), dateKey: d.round.date, amount: d.round.amount, lead: d.lead }))}
+                  rows={p.deals.map((d) => ({ id: d.round.id, name: d.startup.name, hue: d.startup.hue, logo: d.startup.logo, href: `/s/${d.startup.slug}`, category: d.startup.category.name, round: d.round.round, date: month(d.round.date), dateKey: d.round.date, amount: d.round.amount, lead: d.lead }))}
                 />
               ) : (
                 <EmptyState icon={Inbox} title="No tracked rounds yet" />
@@ -72,7 +72,7 @@ export default async function InvestorPage({ params }: PageProps<"/investors/[in
               <CardHead title="Alumni in the tracker" sub={p.alumni.length ? `${p.alumni.length}` : undefined} />
               <EntityList
                 empty="No tracked alumni yet"
-                items={p.alumni.map((a) => ({ name: a.startup.name, href: `/s/${a.startup.slug}`, hue: a.startup.hue, sub: a.startup.oneLiner, end: <Row gap={1}><Pill tone="info">{a.batch || a.year}</Pill><StageBadge stage={a.startup.stage} /></Row> }))}
+                items={p.alumni.map((a) => ({ name: a.startup.name, href: `/s/${a.startup.slug}`, hue: a.startup.hue, logo: a.startup.logo, sub: a.startup.oneLiner, end: <Row gap={1}><Pill tone="info">{a.batch || a.year}</Pill><StageBadge stage={a.startup.stage} /></Row> }))}
               />
             </Card>
           )}
@@ -87,7 +87,7 @@ export default async function InvestorPage({ params }: PageProps<"/investors/[in
           {p.coinvestors.length > 0 && (
             <Card>
               <CardHead title="Co-investors" sub="Most rounds together" />
-              <EntityList items={p.coinvestors.slice(0, 8).map((c) => ({ name: c.investor.name, href: c.investor.href, hue: c.investor.hue, face: c.investor.type === "person", sub: INVESTOR_LABEL[c.investor.type], end: <Text size="small" tone="muted">{`${c.count} ${c.count === 1 ? "round" : "rounds"}`}</Text> }))} />
+              <EntityList items={p.coinvestors.slice(0, 8).map((c) => ({ name: c.investor.name, href: c.investor.href, hue: c.investor.hue, logo: c.investor.logo, face: c.investor.type === "person", sub: INVESTOR_LABEL[c.investor.type], end: <Text size="small" tone="muted">{`${c.count} ${c.count === 1 ? "round" : "rounds"}`}</Text> }))} />
             </Card>
           )}
 
@@ -145,7 +145,7 @@ export default async function InvestorPage({ params }: PageProps<"/investors/[in
           {p.exits.length > 0 && (
             <Card size="sm">
               <CardHead title="Exits" />
-              <EntityList items={p.exits.map((s) => ({ name: s.name, href: `/s/${s.slug}`, hue: s.hue, end: <StageBadge stage={s.stage} /> }))} />
+              <EntityList items={p.exits.map((s) => ({ name: s.name, href: `/s/${s.slug}`, hue: s.hue, logo: s.logo, end: <StageBadge stage={s.stage} /> }))} />
             </Card>
           )}
 

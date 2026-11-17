@@ -29,9 +29,9 @@ npm run data:check     # gate: schema, cross-references, sources
 npm run dev            # regenerates exports + search index, then next dev
 npm run build          # same, then next build (bad data fails the build)
 npm run data:schemas   # rewrite schemas/ after changing src/data/files.ts
-npm run collect:roles | collect:news | collect:formd | collect:yc
+npm run collect:roles | collect:news | collect:formd | collect:yc | collect:logos
 ```
 
 The GitHub repository URL used by "Suggest an edit" and "Report an issue" is set in `src/config.ts`.
 
-Code: MIT. Data: CC BY 4.0.
+Code: MIT. Data: CC BY 4.0. Logos in `public/logos/` (collected by `npm run collect:logos` from each company's own site) are trademarks of their owners, used only to identify them, and are not covered by either licence.

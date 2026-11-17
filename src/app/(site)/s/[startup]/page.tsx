@@ -34,7 +34,7 @@ export default async function Dossier({ params }: PageProps<"/s/[startup]">) {
   return (
     <Page>
       <Crumbs items={[{ label: "Categories", href: "/#categories" }, { label: s.category.name, href: `/c/${s.category.slug}` }, { label: s.name }]} />
-      <PageHead lead={<Logo name={s.name} hue={s.hue} size="lg" />} title={s.name} sub={s.oneLiner} end={<Button href={s.links.website} icon={ExternalLink}>{new URL(s.links.website).host.replace(/^www\./, "")}</Button>} />
+      <PageHead lead={<Logo name={s.name} hue={s.hue} size="lg" src={s.logo} />} title={s.name} sub={s.oneLiner} end={<Button href={s.links.website} icon={ExternalLink}>{new URL(s.links.website).host.replace(/^www\./, "")}</Button>} />
       <Row gap={2} wrap>
         <StageBadge stage={s.stage} />
         <PillLink href={`/c/${s.category.slug}`} tone="ink">{s.category.name}</PillLink>
@@ -148,7 +148,7 @@ export default async function Dossier({ params }: PageProps<"/s/[startup]">) {
               <List>
                 {s.investors.map(({ investor: i, rounds, led }) => (
                   <ListRow key={i.slug} tight href={i.href} end={<Text size="micro" tone="muted">{rounds ? `${rounds} ${rounds === 1 ? "round" : "rounds"}` : "Program"}</Text>}>
-                    <Identity name={i.name} hue={i.hue} face size="sm" sub={led.length ? `Led ${led.join(", ")}` : INVESTOR_LABEL[i.type]} />
+                    <Identity name={i.name} hue={i.hue} logo={i.logo} face={i.type === "person"} size="sm" sub={led.length ? `Led ${led.join(", ")}` : INVESTOR_LABEL[i.type]} />
                   </ListRow>
                 ))}
               </List>
@@ -161,7 +161,7 @@ export default async function Dossier({ params }: PageProps<"/s/[startup]">) {
               <List>
                 {nearby.map((r) => (
                   <ListRow key={r.slug} tight href={`/s/${r.slug}`} end={<StageBadge stage={r.stage} />}>
-                    <Identity name={r.name} hue={r.hue} sub={r.oneLiner} size="sm" />
+                    <Identity name={r.name} hue={r.hue} logo={r.logo} sub={r.oneLiner} size="sm" />
                   </ListRow>
                 ))}
               </List>

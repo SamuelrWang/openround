@@ -13,6 +13,8 @@ const url = z.url({ protocol: /^https?$/ });
 const money = z.number().nonnegative().describe("US$ millions");
 const sourceKey = z.string().regex(/^[a-z0-9-]+$/).describe("Key into this file's sources");
 const cited = { source: sourceKey, confidence: z.enum(CONFIDENCE) };
+/** Written by collect:logos. The image is the owner's trademark, stored in public/logos/ (not CC BY). */
+const logo = z.strictObject({ file: z.string().regex(/^logos\/(startups|investors)\/[a-z0-9-]+\.(svg|png)$/), source_url: url, retrieved: day }).optional();
 
 export const SourceDef = z.strictObject({
   url,
@@ -35,6 +37,7 @@ export const InvestorFile = z.strictObject({
   hq: z.string().optional(),
   founded: z.number().int().optional(),
   aum_usd_m: z.number().nonnegative().optional().describe("Assets under management, US$ millions"),
+  logo,
   links: socials.default({}),
   ...cited,
   thesis: z.strictObject({ stages: z.array(z.enum(ROUND_TYPES)).default([]), check_min_usd_m: z.number().optional(), check_max_usd_m: z.number().optional(), categories: z.array(slug).default([]), ...cited }).optional().describe("Stated focus; the site also computes the actual mix from rounds"),
@@ -71,6 +74,7 @@ export const StartupFile = z.strictObject({
   founded: z.number().int().min(1900).max(2100).optional(),
   hq: z.string().optional(),
   stage: z.enum(STARTUP_STAGES),
+  logo,
   status: z.enum(STARTUP_STATUS).default("active").describe("Exited companies stay in the data and leave the active tables"),
   exit: z.strictObject({ date, note: z.string().min(1).describe("e.g. Acquired by X; Listed on NYSE"), source: sourceKey, confidence: z.enum(CONFIDENCE) }).optional(),
   valuation_usd_m: money.optional().describe("Latest post-money, US$ millions"),

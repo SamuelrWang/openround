@@ -32,6 +32,7 @@ export interface Investor {
   type: InvestorType | "person";
   hue: Hue;
   href: string;
+  logo: string | null;
 }
 
 export interface FundingRound {
@@ -163,6 +164,8 @@ export interface Startup {
   hq: string;
   stage: Stage;
   status: "active" | "acquired" | "public" | "shut-down";
+  /** Public path of the stored logo, e.g. /logos/startups/modal.svg */
+  logo: string | null;
   exit: { date: string; note: string; source: Source } | null;
   valuation: number | null;
   raised: number | null;
@@ -191,4 +194,5 @@ export interface SearchItem {
   /** Lower-case text matched against the query. */
   terms: string;
   hue?: Hue;
+  logo?: string;
 }

@@ -37,7 +37,7 @@ export default async function Home() {
         <SectionHead title="Tracked" count={`${startups.length} startups`} />
         <Grid min="sm">
           {tracked.map((c) => (
-            <CategoryCard key={c.category.slug} name={c.category.name} label={c.category.label} href={`/c/${c.category.slug}`} count={c.count} raised={c.raised} mix={c.mix} top={c.top.map((s) => ({ name: s.name, hue: s.hue }))} />
+            <CategoryCard key={c.category.slug} name={c.category.name} label={c.category.label} href={`/c/${c.category.slug}`} count={c.count} raised={c.raised} mix={c.mix} top={c.top.map((s) => ({ name: s.name, hue: s.hue, logo: s.logo }))} />
           ))}
         </Grid>
       </Stack>
@@ -47,7 +47,7 @@ export default async function Home() {
         <List>
           {rounds.map(({ startup: s, round: r }) => (
             <ListRow key={r.id} href={`/s/${s.slug}`} end={<><StageBadge stage={r.round} /><ValueCol value={r.amount !== null ? money(r.amount) : "—"} sub={<Text size="micro" tone="muted">{month(r.date)}</Text>} /></>}>
-              <Identity name={s.name} hue={s.hue} sub={s.oneLiner} size="sm" />
+              <Identity name={s.name} hue={s.hue} logo={s.logo} sub={s.oneLiner} size="sm" />
             </ListRow>
           ))}
         </List>

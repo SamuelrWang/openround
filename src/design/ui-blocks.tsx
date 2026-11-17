@@ -184,7 +184,7 @@ export const month = (iso: string) => (iso.length >= 7 ? `${MONTHS[Number(iso.sl
 export const day = (iso: string) => (iso.length === 10 ? `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${Number(iso.slice(8, 10))}, ${iso.slice(0, 4)}` : month(iso));
 
 /** A category at a glance: what it is, capital, stage mix, who leads it. Opens the category. */
-export function CategoryCard({ name, label, href, count, raised, mix, top }: { name: string; label: string; href: string; count: number; raised: number; mix: { early: number; growth: number; late: number }; top: { name: string; hue: Hue }[] }) {
+export function CategoryCard({ name, label, href, count, raised, mix, top }: { name: string; label: string; href: string; count: number; raised: number; mix: { early: number; growth: number; late: number }; top: { name: string; hue: Hue; logo?: string | null }[] }) {
   return (
     <Card size="sm" href={href}>
       <div className={b.between}>
@@ -373,13 +373,13 @@ export function HeadcountView({ points }: { points: { label: string; count: numb
 }
 
 /** People or organisations as rows: mark, name, a short line, and a value on the right. */
-export function EntityList({ items, empty }: { items: { name: string; href: string; hue: Hue; sub?: string; end?: ReactNode; face?: boolean }[]; empty?: string }) {
+export function EntityList({ items, empty }: { items: { name: string; href: string; hue: Hue; sub?: string; end?: ReactNode; face?: boolean; logo?: string | null }[]; empty?: string }) {
   if (!items.length) return empty ? <Text size="small" tone="muted">{empty}</Text> : null;
   return (
     <List>
       {items.map((i) => (
         <ListRow key={i.href + (i.sub ?? "")} tight href={i.href} end={i.end}>
-          <Identity name={i.name} hue={i.hue} sub={i.sub} face={i.face} size="sm" />
+          <Identity name={i.name} hue={i.hue} sub={i.sub} face={i.face} logo={i.logo} size="sm" />
         </ListRow>
       ))}
     </List>

@@ -66,7 +66,7 @@ export default async function PersonPage({ params }: PageProps<"/people/[person]
               <CardHead pad title="Angel investments" sub={`${new Set(p.deals.map((d) => d.startup.slug)).size} tracked · ${p.deals.length} ${p.deals.length === 1 ? "round" : "rounds"}`} />
               <PortfolioTable
                 label={`${p.name} investments`}
-                rows={p.deals.map((d) => ({ id: d.round.id, name: d.startup.name, hue: d.startup.hue, href: `/s/${d.startup.slug}`, category: d.startup.category.name, round: d.round.round, date: month(d.round.date), dateKey: d.round.date, amount: d.round.amount, lead: d.lead }))}
+                rows={p.deals.map((d) => ({ id: d.round.id, name: d.startup.name, hue: d.startup.hue, logo: d.startup.logo, href: `/s/${d.startup.slug}`, category: d.startup.category.name, round: d.round.round, date: month(d.round.date), dateKey: d.round.date, amount: d.round.amount, lead: d.lead }))}
               />
             </Card>
           )}
@@ -94,7 +94,7 @@ export default async function PersonPage({ params }: PageProps<"/people/[person]
           {p.affiliations.length > 0 && (
             <Card size="sm">
               <CardHead title="Investor roles" />
-              <EntityList items={p.affiliations.map((a) => ({ name: a.investor.name, href: a.investor.href, hue: a.investor.hue, sub: [a.role, span(a.from, a.to)].filter(Boolean).join(" · ") }))} />
+              <EntityList items={p.affiliations.map((a) => ({ name: a.investor.name, href: a.investor.href, hue: a.investor.hue, logo: a.investor.logo, sub: [a.role, span(a.from, a.to)].filter(Boolean).join(" · ") }))} />
             </Card>
           )}
 
@@ -108,7 +108,7 @@ export default async function PersonPage({ params }: PageProps<"/people/[person]
           {p.coinvestors.length > 0 && (
             <Card size="sm">
               <CardHead title="Invests alongside" />
-              <EntityList items={p.coinvestors.slice(0, 8).map((c) => ({ name: c.investor.name, href: c.investor.href, hue: c.investor.hue, face: c.investor.type === "person", sub: INVESTOR_LABEL[c.investor.type], end: <Text size="micro" tone="muted">{`${c.count}×`}</Text> }))} />
+              <EntityList items={p.coinvestors.slice(0, 8).map((c) => ({ name: c.investor.name, href: c.investor.href, hue: c.investor.hue, logo: c.investor.logo, face: c.investor.type === "person", sub: INVESTOR_LABEL[c.investor.type], end: <Text size="micro" tone="muted">{`${c.count}×`}</Text> }))} />
             </Card>
           )}
 

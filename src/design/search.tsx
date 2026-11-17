@@ -19,6 +19,7 @@ export interface SearchEntry {
   href: string;
   terms: string;
   hue?: Hue;
+  logo?: string;
 }
 
 const GROUPS: { type: SearchEntry["type"]; label: string }[] = [
@@ -198,7 +199,7 @@ export function SearchBox({ size = "md", placeholder = "Search", primary, indexU
                             <Folder className={s.iconXs} />
                           </span>
                         ) : (
-                          <Logo name={h.title} hue={h.hue ?? "well"} size="sm" face={h.type !== "startup"} />
+                          <Logo name={h.title} hue={h.hue ?? "well"} size="sm" face={h.type === "person"} src={h.logo} />
                         )}
                         <span className={s.hitText}>
                           <span className={s.hitTitle}>{highlight(h.title, query)}</span>

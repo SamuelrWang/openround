@@ -85,6 +85,7 @@ Collectors (maintainers, or scheduled jobs):
 npm run collect:roles   # job boards → data/roles/
 npm run collect:news    # Google News RSS → data/news/
 npm run collect:formd   # SEC EDGAR full-text search → data/leads/ (set SEC_USER_AGENT)
+npm run collect:logos   # logo from each site → public/logos/, recorded in the YAML
 npm run collect:yc      # YC directory → programs and team size; --import <yc-slug> --category <id> starts a new file
 ```
 

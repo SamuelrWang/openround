@@ -50,8 +50,8 @@ let cache: Promise<Db> | null = null;
 
 function build(store: Store): Db {
   const categories: Category[] = store.categories.map((c) => ({ slug: c.id, name: c.name, label: c.label }));
-  const investors = new Map<string, Investor>(store.investors.map((r) => [r.id, { slug: r.id, name: r.name, type: r.type as InvestorType, hue: hueOf(r.id), href: `/investors/${r.id}` }]));
-  const personRefs = new Map<string, Investor>(store.people.map((r) => [r.id, { slug: r.id, name: r.name, type: "person" as const, hue: hueOf(r.id), href: `/people/${r.id}` }]));
+  const investors = new Map<string, Investor>(store.investors.map((r) => [r.id, { slug: r.id, name: r.name, type: r.type as InvestorType, hue: hueOf(r.id), href: `/investors/${r.id}`, logo: r.logo ? `/${r.logo.file}` : null }]));
+  const personRefs = new Map<string, Investor>(store.people.map((r) => [r.id, { slug: r.id, name: r.name, type: "person" as const, hue: hueOf(r.id), href: `/people/${r.id}`, logo: null }]));
   const participant = (id: string) => investors.get(id) ?? personRefs.get(id)!;
 
   const startups = store.startups.map((d): Startup => {
@@ -100,6 +100,7 @@ function build(store: Store): Db {
       hq: d.hq ?? "",
       stage: d.stage as Stage,
       status: d.status,
+      logo: d.logo ? `/${d.logo.file}` : null,
       exit: d.exit ? { date: d.exit.date, note: d.exit.note, source: source(d.exit.source) } : null,
       valuation: d.valuation_usd_m ?? null,
       raised: d.total_raised_usd_m ?? null,
@@ -265,12 +266,12 @@ export async function searchIndex(): Promise<SearchItem[]> {
   const d = await db();
   const items: SearchItem[] = [];
   for (const s of d.startups) {
-    items.push({ type: "startup", title: s.name, sub: s.oneLiner, href: `/s/${s.slug}`, terms: [s.name, s.oneLiner, s.category.name, ...s.tags].join(" ").toLowerCase(), hue: s.hue });
+    items.push({ type: "startup", title: s.name, sub: s.oneLiner, href: `/s/${s.slug}`, terms: [s.name, s.oneLiner, s.category.name, ...s.tags].join(" ").toLowerCase(), hue: s.hue, logo: s.logo ?? undefined });
   }
   for (const p of d.people) items.push({ type: "person", title: p.name, sub: p.headline, href: `/people/${p.slug}`, terms: [p.name, p.headline, ...p.companies.map((c) => c.startup.name)].join(" ").toLowerCase(), hue: p.hue });
   const counts = new Map(d.categories.map((c) => [c.slug, d.startups.filter((s) => s.category.slug === c.slug).length]));
   for (const c of d.categories) items.push({ type: "category", title: c.name, sub: `${counts.get(c.slug)} tracked · ${c.label}`, href: `/c/${c.slug}`, terms: [c.name, c.label].join(" ").toLowerCase() });
-  for (const i of d.investorProfiles) items.push({ type: "investor", title: i.investor.name, sub: `${INVESTOR_LABEL[i.type]}${i.deals.length ? ` · ${new Set(i.deals.map((x) => x.startup.slug)).size} tracked` : ""}`, href: i.investor.href, terms: i.investor.name.toLowerCase(), hue: i.investor.hue });
+  for (const i of d.investorProfiles) items.push({ type: "investor", title: i.investor.name, sub: `${INVESTOR_LABEL[i.type]}${i.deals.length ? ` · ${new Set(i.deals.map((x) => x.startup.slug)).size} tracked` : ""}`, href: i.investor.href, terms: i.investor.name.toLowerCase(), hue: i.investor.hue, logo: i.investor.logo ?? undefined });
   return items;
 }
 
