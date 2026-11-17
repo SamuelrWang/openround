@@ -1,0 +1,25 @@
+name: Report a correction
+description: Something on a startup's page is wrong or missing.
+title: "Correction: "
+labels: ["correction"]
+body:
+  - type: input
+    id: startup
+    attributes:
+      label: Startup id
+      description: The last part of the page URL, e.g. supabase for /s/supabase.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong, and what is right
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: A public URL that shows the correct fact.
+    validations:
+      required: true

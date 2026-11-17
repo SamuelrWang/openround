@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Atlas startup tracker
 
-## Getting Started
+An open dataset of startups (profiles, founders, funding rounds and participants, programs, open roles, news, headcount), every fact sourced, plus the site that presents it.
 
-First, run the development server:
+- **Data:** plain YAML in `data/`, validated by `npm run data:check`. CC BY 4.0.
+- **Contribute:** see [CONTRIBUTING.md](CONTRIBUTING.md). Research method: [docs/RESEARCH.md](docs/RESEARCH.md).
+- **Downloads:** the build writes `public/data/startups.xlsx`, `public/data/csv/*.csv` and `public/data/startups.json`; the site serves them at `/data`.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Layout
+
+```
+data/                 source of truth (YAML), one file per startup / investor
+  categories.yaml
+  startups/<id>.yaml  hand-edited by PR
+  investors/<id>.yaml
+  roles/ news/ leads/ machine-written by scripts/collect/
+schemas/              JSON Schema generated from src/data/files.ts
+scripts/              check, export, collectors
+src/data/             schemas (zod), loader, view models, export tables
+src/design/           design system; src/app/playground shows every component
+src/app/(site)/       /, /c/[category], /s/[startup], /i/[investor], /data
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Commands
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run data:check     # gate: schema, cross-references, sources
+npm run dev            # regenerates exports + search index, then next dev
+npm run build          # same, then next build (bad data fails the build)
+npm run data:schemas   # rewrite schemas/ after changing src/data/files.ts
+npm run collect:roles | collect:news | collect:formd | collect:yc
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The GitHub repository URL used by "Suggest an edit" and "Report an issue" is set in `src/config.ts`.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Code: MIT. Data: CC BY 4.0.

@@ -1,4 +1,5 @@
 /** Page parts and surfaces: nav, cards, wells, the ink panel, lists. Compose these; never restyle them. */
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import b from "./base.module.css";
@@ -185,11 +186,11 @@ export function Crumbs({ items }: { items: { label: string; href?: string }[] })
 }
 
 /** Chips that navigate (categories). `on` marks the current one. */
-export function ChipLinks({ items, label }: { items: { label: string; href: string; on?: boolean; count?: number }[]; label: string }) {
+export function ChipLinks({ items, label, onInk }: { items: { label: string; href: string; on?: boolean; count?: number }[]; label: string; onInk?: boolean }) {
   return (
     <nav aria-label={label} className={cx(b.row, b.g1, b.wrap)}>
       {items.map((it) => (
-        <Link key={it.href} href={it.href} aria-current={it.on ? "page" : undefined} className={cx(b.chip, it.on && b.chipOn)}>
+        <Link key={it.href} href={it.href} aria-current={it.on ? "page" : undefined} className={cx(b.chip, onInk && b.chipOnInk, it.on && b.chipOn)}>
           {it.label}
           {it.count !== undefined && <span className={b.chipCount}>{it.count}</span>}
         </Link>
@@ -209,5 +210,36 @@ export function Facts({ items }: { items: { label: string; value: ReactNode }[] 
         </div>
       ))}
     </dl>
+  );
+}
+
+/** Outbound links (website, socials, careers) as hugging chips. Blank hrefs are skipped. */
+export function ExternalLinks({ links, label }: { links: { label: string; href: string }[]; label: string }) {
+  const shown = links.filter((l) => l.href);
+  if (!shown.length) return null;
+  return (
+    <nav aria-label={label} className={cx(b.row, b.g1, b.wrap)}>
+      {shown.map((l) => (
+        <a key={l.label + l.href} href={l.href} target="_blank" rel="noreferrer" className={b.chip}>
+          {l.label}
+          <ArrowUpRight className={b.iconSm} />
+        </a>
+      ))}
+    </nav>
+  );
+}
+
+/** The home hero: an ink panel with display type, the main search, jump-in chips and a data motif. */
+export function Hero({ eyebrow, title, search, chips, art }: { eyebrow: ReactNode; title: ReactNode; search: ReactNode; chips?: ReactNode; art?: ReactNode }) {
+  return (
+    <section className={s.hero}>
+      <div className={s.heroBody}>
+        <div className={s.heroEyebrow}>{eyebrow}</div>
+        <h1 className={s.heroTitle}>{title}</h1>
+        <div className={s.heroSearch}>{search}</div>
+        {chips && <div className={s.heroChips}>{chips}</div>}
+      </div>
+      {art && <div className={s.heroArt} aria-hidden>{art}</div>}
+    </section>
   );
 }

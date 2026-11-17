@@ -1,0 +1,123 @@
+/**
+ * Reads every YAML file under data/, parses it with the schemas in files.ts and checks references
+ * across files. Used by the site at build time and by every script. Relative imports only.
+ */
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { basename, join, relative } from "node:path";
+import { parse } from "yaml";
+import type { z } from "zod";
+import { CategoriesFile, InvestorFile, LeadsFile, NewsFile, RolesFile, StartupFile, type CategoryDoc, type InvestorDoc, type LeadsDoc, type NewsDoc, type RolesDoc, type StartupDoc } from "./files";
+
+export const DATA_DIR = "data";
+
+export interface Store {
+  categories: CategoryDoc[];
+  investors: InvestorDoc[];
+  startups: StartupDoc[];
+  roles: RolesDoc[];
+  news: NewsDoc[];
+  leads: LeadsDoc[];
+}
+
+export interface Issue {
+  file: string;
+  path: string;
+  message: string;
+}
+
+function files(dir: string) {
+  return existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".yaml")).sort().map((f) => join(dir, f)) : [];
+}
+
+function read<T>(file: string, schema: z.ZodType<T>, errors: Issue[]): T | null {
+  let raw: unknown;
+  try {
+    raw = parse(readFileSync(file, "utf8"));
+  } catch (e) {
+    errors.push({ file, path: "", message: `not valid YAML: ${(e as Error).message.split("\n")[0]}` });
+    return null;
+  }
+  const r = schema.safeParse(raw);
+  if (!r.success) {
+    for (const i of r.error.issues) errors.push({ file, path: i.path.join("."), message: i.message });
+    return null;
+  }
+  return r.data;
+}
+
+export function loadStore(root = process.cwd()): { store: Store; errors: Issue[]; warnings: Issue[] } {
+  const dir = join(root, DATA_DIR);
+  const errors: Issue[] = [];
+  const warnings: Issue[] = [];
+  const many = <T>(sub: string, schema: z.ZodType<T>) => files(join(dir, sub)).map((f) => ({ f, d: read(f, schema, errors) })).filter((x): x is { f: string; d: T } => x.d !== null);
+
+  const categories = read(join(dir, "categories.yaml"), CategoriesFile, errors) ?? [];
+  const investors = many("investors", InvestorFile);
+  const startups = many("startups", StartupFile);
+  const roles = many("roles", RolesFile);
+  const news = many("news", NewsFile);
+  const leads = many("leads", LeadsFile);
+
+  const err = (file: string, path: string, message: string) => errors.push({ file, path, message });
+  const cats = new Set(categories.map((c) => c.id));
+  const invById = new Map(investors.map((x) => [x.d.id, x.d]));
+  const ids = new Set<string>();
+  const names = new Map<string, string>();
+
+  for (const { f, d } of investors) {
+    if (basename(f, ".yaml") !== d.id) err(f, "id", `must match the file name (${basename(f, ".yaml")})`);
+    if (!d.sources[d.source]) err(f, "source", `"${d.source}" is not a key in sources`);
+  }
+
+  for (const { f, d } of startups) {
+    if (basename(f, ".yaml") !== d.id) err(f, "id", `must match the file name (${basename(f, ".yaml")})`);
+    if (ids.has(d.id)) err(f, "id", `duplicate startup id "${d.id}"`);
+    ids.add(d.id);
+    const n = d.name.toLowerCase();
+    if (names.has(n)) err(f, "name", `same name as ${names.get(n)}`);
+    names.set(n, f);
+    if (!cats.has(d.category)) err(f, "category", `"${d.category}" is not in data/categories.yaml`);
+
+    const used = new Set<string>();
+    const cite = (path: string, key: string) => {
+      used.add(key);
+      if (!d.sources[key]) err(f, path, `source "${key}" is not a key in sources`);
+    };
+    cite("source", d.source);
+    d.people.forEach((p, i) => cite(`people.${i}.source`, p.source));
+    d.programs.forEach((p, i) => {
+      cite(`programs.${i}.source`, p.source);
+      const inv = invById.get(p.program);
+      if (!inv) err(f, `programs.${i}.program`, `"${p.program}" has no file in data/investors/`);
+      else if (inv.type !== "accelerator" && inv.type !== "incubator") err(f, `programs.${i}.program`, `${inv.name} is a ${inv.type}, not an accelerator or incubator`);
+    });
+    d.headcount.forEach((h, i) => cite(`headcount.${i}.source`, h.source));
+    const seenRounds = new Set<string>();
+    d.rounds.forEach((r, i) => {
+      cite(`rounds.${i}.source`, r.source);
+      const key = `${r.round} ${r.date}`;
+      if (seenRounds.has(key)) err(f, `rounds.${i}`, `duplicate round ${key}`);
+      seenRounds.add(key);
+      [...r.leads, ...r.investors].forEach((id) => invById.has(id) || err(f, `rounds.${i}`, `investor "${id}" has no file in data/investors/`));
+      const both = r.leads.filter((x) => r.investors.includes(x));
+      if (both.length) err(f, `rounds.${i}`, `${both.join(", ")} listed as both lead and investor`);
+      if (r.valuation_usd_m !== undefined && !r.valuation_basis) err(f, `rounds.${i}.valuation_basis`, "say pre or post");
+    });
+    for (const k of Object.keys(d.sources)) if (!used.has(k)) warnings.push({ file: f, path: `sources.${k}`, message: "not cited by any fact" });
+    if (!d.people.some((p) => p.founder)) warnings.push({ file: f, path: "people", message: "no founder listed" });
+  }
+
+  for (const [label, list] of [["roles", roles], ["news", news], ["leads", leads]] as const)
+    for (const { f, d } of list) {
+      if (!ids.has(d.startup)) err(f, "startup", `"${d.startup}" has no file in data/startups/`);
+      if (basename(f, ".yaml") !== d.startup) err(f, "startup", `must match the file name in data/${label}/`);
+    }
+
+  return {
+    store: { categories, investors: investors.map((x) => x.d), startups: startups.map((x) => x.d), roles: roles.map((x) => x.d), news: news.map((x) => x.d), leads: leads.map((x) => x.d) },
+    errors,
+    warnings,
+  };
+}
+
+export const formatIssue = (i: Issue) => `${relative(process.cwd(), i.file)}${i.path ? ` › ${i.path}` : ""}: ${i.message}`;

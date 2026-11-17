@@ -1,51 +1,62 @@
-import { ExternalLink } from "lucide-react";
+import { Briefcase, ExternalLink, Flag, Newspaper, Pencil } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getStartup, getStartups, related } from "@/data";
-import { StarToggle } from "@/design/interactive";
-import { money, month, RoundTimeline } from "@/design/ui-blocks";
+import { editUrl, issueUrl } from "@/config";
+import { getStartup, getStartups, INVESTOR_LABEL, related } from "@/data";
+import { ArticleList, day, FundingTimeline, HeadcountView, InvestorLegend, money, month, RoleTracker, SourceList } from "@/design/ui-blocks";
 import { Figure } from "@/design/ui-data";
-import { Card, CardHead, ChipLinks, Crumbs, Facts, InkPanel, List, ListRow, PageHead } from "@/design/ui-page";
-import { Button, Identity, Logo, Page, Prose, Row, Split, Stack, StageBadge, Text } from "@/design/ui";
+import { Card, CardHead, Crumbs, ExternalLinks, Facts, InkPanel, List, ListRow, PageHead } from "@/design/ui-page";
+import { Button, EmptyState, Identity, Logo, Page, Pill, PillLink, Prose, Row, Split, Stack, StageBadge, Text } from "@/design/ui";
 
-export function generateStaticParams() {
-  return getStartups().map((s) => ({ startup: s.slug }));
+export async function generateStaticParams() {
+  return (await getStartups()).map((s) => ({ startup: s.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/s/[startup]">): Promise<Metadata> {
-  const s = getStartup((await params).startup);
+  const s = await getStartup((await params).startup);
   return s ? { title: `${s.name} · Atlas`, description: s.oneLiner } : { title: "Not found" };
 }
 
+const valuationNote = (v: number | null, basis: string) => (v === null ? null : `${money(v)} ${basis === "pre" ? "pre-money" : "post-money"}`);
+
 export default async function Dossier({ params }: PageProps<"/s/[startup]">) {
-  const s = getStartup((await params).startup);
+  const s = await getStartup((await params).startup);
   if (!s) notFound();
   const latest = s.rounds[0];
-  const primary = s.categories[0];
-  const investors = s.investors.map((inv) => {
-    const led = s.rounds.filter((r) => r.lead.slug === inv.slug).map((r) => r.stage);
-    const joined = s.rounds.filter((r) => r.lead.slug === inv.slug || r.participants.some((p) => p.slug === inv.slug)).length;
-    return { inv, led, joined };
-  }).sort((a, c) => c.led.length - a.led.length || c.joined - a.joined);
+  const priced = s.rounds.find((r) => r.valuation !== null);
+  const teams = Object.entries(s.roles.reduce<Record<string, number>>((a, r) => ((a[r.team || "Other"] = (a[r.team || "Other"] ?? 0) + 1), a), {}))
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 6)
+    .map(([label, value]) => ({ label: label.replace(/ Department$/, ""), value }));
+  const nearby = await related(s, 5);
+  const file = `data/startups/${s.slug}.yaml`;
 
   return (
     <Page>
-      <Crumbs items={[{ label: "Categories", href: "/" }, { label: primary.name, href: `/c/${primary.slug}` }, { label: s.name }]} />
-      <PageHead
-        lead={<Logo name={s.name} hue={s.hue} size="lg" />}
-        title={s.name}
-        sub={s.oneLiner}
-        end={
-          <>
-            <StarToggle name={s.name} />
-            <Button href={s.website} icon={ExternalLink}>{s.website.replace("https://", "")}</Button>
-          </>
-        }
-      />
+      <Crumbs items={[{ label: "Categories", href: "/#categories" }, { label: s.category.name, href: `/c/${s.category.slug}` }, { label: s.name }]} />
+      <PageHead lead={<Logo name={s.name} hue={s.hue} size="lg" />} title={s.name} sub={s.oneLiner} end={<Button href={s.links.website} icon={ExternalLink}>{new URL(s.links.website).host.replace(/^www\./, "")}</Button>} />
       <Row gap={2} wrap>
         <StageBadge stage={s.stage} />
-        <ChipLinks label="Categories" items={s.categories.map((c) => ({ label: c.name, href: `/c/${c.slug}` }))} />
+        <PillLink href={`/c/${s.category.slug}`} tone="ink">{s.category.name}</PillLink>
+        {s.programs.map((p) => (
+          <PillLink key={p.investor.slug} href={`/i/${p.investor.slug}`} tone="info">{`${p.investor.name}${p.batch ? ` ${p.batch}` : ""}`}</PillLink>
+        ))}
+        {s.tags.map((t) => (
+          <Pill key={t} tone="outline">{t}</Pill>
+        ))}
       </Row>
+      <ExternalLinks
+        label="Links"
+        links={[
+          { label: "Careers", href: s.links.careers },
+          { label: "X", href: s.links.x },
+          { label: "LinkedIn", href: s.links.linkedin },
+          { label: "Instagram", href: s.links.instagram },
+          { label: "GitHub", href: s.links.github },
+          { label: "YouTube", href: s.links.youtube },
+          ...s.links.other.map((u) => ({ label: new URL(u).host.replace(/^www\./, ""), href: u })),
+        ]}
+      />
 
       <Split asideFirst>
         <Stack gap={4}>
@@ -53,54 +64,117 @@ export default async function Dossier({ params }: PageProps<"/s/[startup]">) {
             <CardHead title="About" />
             <Prose paragraphs={s.description} />
           </Card>
+
           <Card>
-            <CardHead title="Funding rounds" sub={`${money(s.raised)} across ${s.rounds.length} ${s.rounds.length === 1 ? "round" : "rounds"}`} />
-            <RoundTimeline rounds={s.rounds.map((r) => ({ stage: r.stage, date: month(r.date), amount: r.amount, lead: r.lead.name, others: r.participants.length }))} />
+            <CardHead title="Funding" sub={`${s.raised !== null ? `${money(s.raised)} raised · ` : ""}${s.rounds.length} ${s.rounds.length === 1 ? "round" : "rounds"} recorded`} end={<InvestorLegend />} />
+            {s.rounds.length ? (
+              <FundingTimeline
+                rounds={s.rounds.map((r) => ({
+                  id: r.id,
+                  round: r.round,
+                  date: day(r.date),
+                  amount: r.amount !== null ? money(r.amount) : null,
+                  valuation: valuationNote(r.valuation, r.basis),
+                  participants: r.participants.map((p) => ({ name: p.investor.name, href: `/i/${p.investor.slug}`, kind: p.investor.type, lead: p.lead })),
+                  source: { label: r.source.publisher || new URL(r.source.url).host, href: r.source.url },
+                }))}
+              />
+            ) : (
+              <EmptyState icon={Flag} title="No rounds recorded" action={<Button href={editUrl(file)} size="sm" icon={Pencil}>Add a round</Button>} />
+            )}
           </Card>
+
           <Card>
-            <CardHead title="Investors" />
-            <List>
-              {investors.map(({ inv, led, joined }) => (
-                <ListRow key={inv.slug} tight end={<Text size="small" tone="muted">{`${joined} ${joined === 1 ? "round" : "rounds"}`}</Text>}>
-                  <Identity name={inv.name} hue={inv.hue} face sub={led.length ? `Led ${led.join(", ")}` : "Participated"} />
-                </ListRow>
-              ))}
-            </List>
+            <CardHead title="Open roles" sub={s.roles.length ? `${s.roles.length} open${s.closedRoles ? ` · ${s.closedRoles} closed since tracking began` : ""}` : undefined} end={s.links.careers ? <Button href={s.links.careers} size="sm" iconEnd={ExternalLink}>Careers</Button> : undefined} />
+            {s.roles.length ? (
+              <RoleTracker roles={s.roles.map((r) => ({ title: r.title, team: r.team.replace(/ Department$/, ""), location: r.location, remote: r.remote, url: r.url, seen: month(r.firstSeen) }))} teams={teams} careersUrl={s.links.careers || undefined} />
+            ) : (
+              <EmptyState icon={Briefcase} title="No open roles tracked" />
+            )}
           </Card>
+
+          <Card>
+            <CardHead title="News" sub={s.news.length ? `${s.news.length} articles` : undefined} />
+            {s.news.length ? <ArticleList items={s.news.map((a) => ({ ...a, date: day(a.date) }))} /> : <EmptyState icon={Newspaper} title="No recent coverage" />}
+          </Card>
+
+          {s.media.length > 0 && (
+            <Card>
+              <CardHead title="Press and media" />
+              <ArticleList showType items={s.media.map((a) => ({ ...a, date: day(a.date) }))} />
+            </Card>
+          )}
         </Stack>
 
         <Stack gap={4}>
-          <InkPanel foot={[{ value: money(s.raised), label: "Raised" }, { value: String(s.rounds.length), label: "Rounds" }, { value: String(s.investors.length), label: "Investors" }]}>
-            <Figure value={s.valuation ? money(s.valuation) : "Undisclosed"} size={s.valuation ? "display" : "num"} label={`Valuation · ${latest.stage}, ${month(latest.date)}`} onInk />
+          <InkPanel foot={[{ value: s.raised !== null ? money(s.raised) : "—", label: "Raised" }, { value: String(s.rounds.length), label: "Rounds" }, { value: String(s.roles.length), label: "Open roles" }]}>
+            <Figure value={s.valuation !== null ? money(s.valuation) : "Undisclosed"} size={s.valuation !== null ? "display" : "num"} label={priced ? `Valuation · ${priced.round}, ${month(priced.date)}` : "Valuation"} onInk />
           </InkPanel>
-          <Card size="sm">
-            <CardHead title="Founders" />
-            <List>
-              {s.founders.map((f) => (
-                <ListRow key={f.name} tight>
-                  <Identity name={f.name} sub={f.role} face hue="well" />
-                </ListRow>
-              ))}
-            </List>
-          </Card>
+
+          {s.people.length > 0 && (
+            <Card size="sm">
+              <CardHead title="People" />
+              <List>
+                {s.people.map((p) => (
+                  <ListRow key={p.name} tight end={p.linkedin ? <Button href={p.linkedin} size="sm" variant="ghost">LinkedIn</Button> : undefined}>
+                    <Identity name={p.name} sub={p.founder && !/founder/i.test(p.role) ? `${p.role} · Founder` : p.role} face hue="well" />
+                  </ListRow>
+                ))}
+              </List>
+            </Card>
+          )}
+
+          {s.headcount.length > 0 && (
+            <Card size="sm">
+              <CardHead title="Headcount" />
+              <HeadcountView points={s.headcount.map((h) => ({ label: month(h.date), count: h.count, source: h.source.publisher || "source" }))} />
+            </Card>
+          )}
+
           <Card size="sm">
             <Facts
               items={[
-                { label: "Founded", value: s.founded },
-                { label: "HQ", value: s.hq },
-                { label: "Last round", value: `${money(latest.amount)} · ${month(latest.date)}` },
+                ...(s.founded ? [{ label: "Founded", value: s.founded }] : []),
+                ...(s.hq ? [{ label: "HQ", value: s.hq }] : []),
+                ...(latest ? [{ label: "Last round", value: `${latest.amount !== null ? `${money(latest.amount)} · ` : ""}${month(latest.date)}` }] : []),
+                { label: "Last verified", value: day(s.lastVerified) },
               ]}
             />
           </Card>
+
+          {s.investors.length > 0 && (
+            <Card size="sm">
+              <CardHead title="Investors" sub={`${s.investors.length}`} />
+              <List>
+                {s.investors.map(({ investor: i, rounds, led }) => (
+                  <ListRow key={i.slug} tight href={`/i/${i.slug}`} end={<Text size="micro" tone="muted">{rounds ? `${rounds} ${rounds === 1 ? "round" : "rounds"}` : "Program"}</Text>}>
+                    <Identity name={i.name} hue={i.hue} face size="sm" sub={led.length ? `Led ${led.join(", ")}` : INVESTOR_LABEL[i.type]} />
+                  </ListRow>
+                ))}
+              </List>
+            </Card>
+          )}
+
+          {nearby.length > 0 && (
+            <Card size="sm">
+              <CardHead title="Related" />
+              <List>
+                {nearby.map((r) => (
+                  <ListRow key={r.slug} tight href={`/s/${r.slug}`} end={<StageBadge stage={r.stage} />}>
+                    <Identity name={r.name} hue={r.hue} sub={r.oneLiner} size="sm" />
+                  </ListRow>
+                ))}
+              </List>
+            </Card>
+          )}
+
           <Card size="sm">
-            <CardHead title="Related" />
-            <List>
-              {related(s, 5).map((r) => (
-                <ListRow key={r.slug} tight href={`/s/${r.slug}`} end={<StageBadge stage={r.stage} />}>
-                  <Identity name={r.name} hue={r.hue} sub={r.oneLiner} size="sm" />
-                </ListRow>
-              ))}
-            </List>
+            <CardHead title="Sources" sub={`${s.sources.length}`} />
+            <SourceList items={s.sources.map((x) => ({ title: x.title, url: x.url, meta: [x.publisher, x.published ? day(x.published) : null, `retrieved ${day(x.retrieved)}`].filter(Boolean).join(" · ") }))} />
+            <Row gap={2} wrap>
+              <Button href={editUrl(file)} size="sm" icon={Pencil}>Suggest an edit</Button>
+              <Button href={issueUrl("correction.yml", { title: `Correction: ${s.name}`, startup: s.slug })} size="sm" variant="ghost" icon={Flag}>Report an issue</Button>
+            </Row>
           </Card>
         </Stack>
       </Split>

@@ -1,0 +1,18 @@
+/** npm run data:schemas — writes schemas/*.schema.json from src/data/files.ts for editor autocomplete and validation. */
+import { mkdirSync, writeFileSync } from "node:fs";
+import { z } from "zod";
+import { CategoriesFile, InvestorFile, LeadsFile, NewsFile, RolesFile, StartupFile } from "../src/data/files";
+
+const out: [string, z.ZodType][] = [
+  ["startup", StartupFile],
+  ["investor", InvestorFile],
+  ["categories", CategoriesFile],
+  ["roles", RolesFile],
+  ["news", NewsFile],
+  ["leads", LeadsFile],
+];
+mkdirSync("schemas", { recursive: true });
+for (const [name, schema] of out) {
+  writeFileSync(`schemas/${name}.schema.json`, `${JSON.stringify(z.toJSONSchema(schema, { io: "input" }), null, 2)}\n`);
+}
+console.log(`Wrote ${out.length} schemas to schemas/`);

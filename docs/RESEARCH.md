@@ -1,0 +1,60 @@
+# Research methodology
+
+How every fact in `data/` is found, checked and kept fresh. The YAML files are the source of truth; the site and the downloads (xlsx, CSV, JSON) are built from them. Contribution mechanics are in `CONTRIBUTING.md`.
+
+## Principles
+
+1. **Every fact has a source and a date.** Facts in `data/startups/*.yaml` and `data/investors/*.yaml` (profile, people, rounds and their investors, programs, headcount) carry `source:` → a key in the same file's `sources:` map with `url`, `kind` and `retrieved`. Roles, news, press and leads carry their own `url` and date.
+2. **Primary before secondary.** The company's own announcement beats a regulator filing, which beats the press, which beats a database. Use the highest-priority source that states the fact.
+3. **Confidence is explicit.** `high`: stated by the company or a filing. `medium`: one reputable outlet or database, or a figure derived from sourced numbers (say so in the row's source). `low`: placeholder awaiting research (for example a YC import's stage).
+4. **Disagreements are recorded, not averaged.** If sources conflict (e.g. $80M vs $87M), use the higher-priority source and mention the other in the pull request.
+5. **No scraping of LinkedIn, X, Instagram or other logged-in sites.** Their terms forbid it. Read them by hand and type what you see, citing the page with `kind = manual`.
+6. **Polite collectors.** Public, documented endpoints only; one generic user agent; at least 1.2 s between requests per host; back off on 429/5xx.
+
+## Sources by field, in priority order
+
+| Field | Sources (in order) | How to verify |
+| --- | --- | --- |
+| Name, one-liner, description | Company site (home, about, blog) · YC company page · reputable press | One-liner in our words, ≤ 60 characters, no marketing claims. Description states what they build and verifiable milestones only. |
+| Primary category, tags | Our judgement from the description | One `category` from `data/categories.yaml`; tags are lower-case, narrower areas (e.g. `inference` under AI Infrastructure, `dating` under Social Platforms). |
+| Founded, HQ | Company about page · YC page · SEC filing (state of incorporation, address) · press | Two sources agree, or one primary. |
+| Founders, executives, roles | Company team/about page · announcement posts · YC page · press | Name and title as the company writes them. LinkedIn by hand only. |
+| Rounds (type, date, amount, valuation) | Company announcement · SEC Form D (`collect:formd`) · lead investor's post · press (TechCrunch, Fortune, Reuters, Bloomberg) · databases (Sacra, Dealroom) | Record `valuation_basis` (pre/post) exactly as stated. Date = announcement date unless only the month or year is known (`YYYY-MM`, `YYYY`). Form D gives amount sold and date of first sale; match the issuer name and CIK before use. |
+| Participants, leads | Company announcement · lead investor's post · Form D (related persons) · press | List an investor under `leads` only when a source says led or co-led; everyone else under `investors`. |
+| Investor type | Investor's own site | `vc` fund · `angel` individual or personal vehicle · `accelerator` / `incubator` program · `corporate` corporate or corporate venture arm · `other` asset managers, sovereign funds, banks. |
+| Programs | Accelerator directory (YC via `collect:yc`, Techstars, a16z speedrun, etc.) · company announcement | Batch code as the program writes it (S20, W24). |
+| Open roles | Public ATS board APIs (`collect:roles` → `data/roles/`): Greenhouse `boards-api.greenhouse.io`, Lever `api.lever.co`, Ashby `api.ashbyhq.com` | Set `ats: {type, board}`; the board token is in the careers page's job links. Roles that vanish become `closed`; never deleted. |
+| News | Google News RSS search (`collect:news` → `data/news/`) | Set `news_query` when the name is ambiguous (e.g. `"Figure AI"`). Remove off-topic items by PR. |
+| Press / media | Company blog and press page · podcasts · long-form features | Hand-curated under `press:` in the startup file. `type`: `press` (company's own), `feature`, `podcast`, `video`. |
+| Headcount | Company statements · YC team size (`collect:yc`) · press · LinkedIn employee count entered by hand | One `headcount:` entry per reading with its date; never overwrite history. |
+| Website, socials, careers | Company site footer and header | Only links the company itself publishes. |
+
+## Workflow for a new startup
+
+1. Search the company's site, blog and press page. Add each document you use to the file's `sources:` with today's `retrieved` date.
+2. Write `data/startups/<id>.yaml` (copy an existing one): profile, `links`, `people`, then `last_verified`.
+3. Build the round history: company posts first, then press, then databases. Create `data/investors/<id>.yaml` for any new investor before listing it in a round.
+4. Run `npm run collect:yc` (programs, team size), `collect:formd` (writes leads to review), `collect:roles` (after setting `ats`) and `collect:news`.
+5. Review `data/leads/<id>.yaml`: open each filing, copy confirmed facts into the startup file with the filing as a source, then set `status: accepted` or `rejected`.
+6. `npm run data:check`, then open a pull request.
+
+## Refresh cadence
+
+| What | How | How often |
+| --- | --- | --- |
+| Roles | `npm run collect:roles` | Daily |
+| News | `npm run collect:news` | Daily |
+| Form D leads | `npm run collect:formd` | Weekly |
+| YC programs, team size | `npm run collect:yc` | Monthly |
+| Rounds, valuation, people | Manual pass per startup | Monthly, and on any funding news |
+| Headcount by hand | Manual reading | Quarterly |
+| Whole file | Re-verify, bump `last_verified` | Every 6 months at least |
+
+## Pilot (2026-11-17)
+
+Supabase (Developer Tools), Modal (AI Infrastructure) and Figure (Robotics) were researched end to end: company announcements for the latest rounds, Fortune/TechCrunch/Built In/Dealroom/Sacra for earlier ones, YC for Supabase's program and team size, then all four collectors. Gaps left as found:
+
+- Supabase Series A–D participants beyond the leads, and Series A–C themselves, are not yet recorded; the three Form D leads in `data/leads/supabase.yaml` should fill them.
+- Figure's Series A lead is unstated in the source used; Figure's Form D lead needs review.
+- Modal's seed and Series A come from a database (medium) and need a primary source.
+- Total raised for Figure is a sum of sourced rounds; for Supabase it adds 2026 rounds to Fortune's "about $500 million".

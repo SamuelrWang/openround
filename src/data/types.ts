@@ -1,7 +1,10 @@
-/** The tracker's data shapes. Pages read these through src/data/index.ts, so a database can replace the seed later. */
+/** View models the pages read. Built from the workbook by src/data/index.ts. */
+import type { INVESTOR_TYPES, NEWS_TYPES, STARTUP_STAGES } from "./schema";
 
-export const STAGES = ["Pre-seed", "Seed", "Series A", "Series B", "Series C", "Series D+", "Public", "Acquired"] as const;
-export type Stage = (typeof STAGES)[number];
+export type Stage = (typeof STARTUP_STAGES)[number];
+export type InvestorType = (typeof INVESTOR_TYPES)[number];
+export type NewsType = (typeof NEWS_TYPES)[number];
+export type Confidence = "high" | "medium" | "low";
 
 /** Logo colour slot; matches the design system's Hue. */
 export type Hue = "ink" | "coral" | "black" | "sky" | "green" | "pink" | "well";
@@ -9,50 +12,125 @@ export type Hue = "ink" | "coral" | "black" | "sky" | "green" | "pink" | "well";
 export interface Category {
   slug: string;
   name: string;
-  /** Few words, shown under the name. */
   label: string;
 }
 
-export interface Founder {
-  name: string;
-  role: string;
+export interface Source {
+  id: string;
+  url: string;
+  title: string;
+  publisher: string;
+  kind: string;
+  published: string;
+  retrieved: string;
 }
 
 export interface Investor {
   slug: string;
   name: string;
+  type: InvestorType;
   hue: Hue;
+  website: string;
 }
 
 export interface FundingRound {
-  stage: Stage;
-  /** ISO month, e.g. "2026-10". */
+  id: string;
+  round: string;
+  /** YYYY, YYYY-MM or YYYY-MM-DD */
   date: string;
   /** $M */
-  amount: number;
-  lead: Investor;
-  participants: Investor[];
+  amount: number | null;
+  valuation: number | null;
+  basis: "pre" | "post" | "";
+  participants: { investor: Investor; lead: boolean }[];
+  source: Source;
+  confidence: Confidence;
+}
+
+export interface Person {
+  name: string;
+  role: string;
+  founder: boolean;
+  linkedin: string;
+  x: string;
+}
+
+export interface Program {
+  investor: Investor;
+  batch: string;
+  year: string;
+}
+
+export interface Role {
+  title: string;
+  team: string;
+  location: string;
+  remote: boolean;
+  url: string;
+  firstSeen: string;
+}
+
+export interface Article {
+  date: string;
+  headline: string;
+  outlet: string;
+  url: string;
+  type: NewsType;
+}
+
+export interface HeadcountPoint {
+  date: string;
+  count: number;
+  source: Source;
+}
+
+export interface Links {
+  website: string;
+  careers: string;
+  x: string;
+  linkedin: string;
+  instagram: string;
+  github: string;
+  youtube: string;
+  other: string[];
 }
 
 export interface Startup {
   slug: string;
   name: string;
-  monogram: string;
   hue: Hue;
   oneLiner: string;
-  /** Paragraphs. */
   description: string[];
-  categories: Category[];
-  founders: Founder[];
-  stage: Stage;
-  /** $M; null when undisclosed. */
-  valuation: number | null;
-  /** $M, all rounds. */
-  raised: number;
-  founded: number;
+  category: Category;
+  tags: string[];
+  founded: string;
   hq: string;
-  website: string;
+  stage: Stage;
+  valuation: number | null;
+  raised: number | null;
+  links: Links;
   /** Newest first. */
   rounds: FundingRound[];
-  investors: Investor[];
+  /** Every investor across rounds, leads first. */
+  investors: { investor: Investor; rounds: number; led: string[] }[];
+  people: Person[];
+  programs: Program[];
+  /** Open roles, newest first. */
+  roles: Role[];
+  closedRoles: number;
+  news: Article[];
+  media: Article[];
+  headcount: HeadcountPoint[];
+  sources: Source[];
+  lastVerified: string;
+}
+
+export interface SearchItem {
+  type: "startup" | "category" | "investor" | "person";
+  title: string;
+  sub: string;
+  href: string;
+  /** Lower-case text matched against the query. */
+  terms: string;
+  hue?: Hue;
 }

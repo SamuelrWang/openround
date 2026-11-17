@@ -5,9 +5,9 @@ import type { ReactNode } from "react";
 import b from "./base.module.css";
 import s from "./surfaces.module.css";
 import { StarToggle } from "./interactive";
-import { Barcode, Figure, Meter, Sparkline } from "./ui-data";
-import { Card, ListRow, ValueCol } from "./ui-page";
-import { AvatarStack, cx, Delta, Identity, Logo, StageBadge, Text, type Hue, type Stage } from "./ui";
+import { Barcode, Figure, LineChart, Meter, ShareBars, Sparkline } from "./ui-data";
+import { Card, List, ListRow, ValueCol } from "./ui-page";
+import { AvatarStack, Button, cx, Delta, Identity, Logo, Pill, PillLink, StageBadge, Text, type Hue, type PillTone, type Stage } from "./ui";
 
 export interface Company {
   id: string;
@@ -178,8 +178,10 @@ export function Compare({ companies, metrics }: { companies: Pick<Company, "name
 }
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-/** "2026-10" → "Oct 2026" */
-export const month = (iso: string) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
+/** "2026-10" or "2026-10-14" → "Oct 2026"; "2022" stays "2022". */
+export const month = (iso: string) => (iso.length >= 7 ? `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}` : iso);
+/** "2026-10-14" → "Oct 14, 2026"; coarser dates fall back to month(). */
+export const day = (iso: string) => (iso.length === 10 ? `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${Number(iso.slice(8, 10))}, ${iso.slice(0, 4)}` : month(iso));
 
 /** A category at a glance: what it is, capital, stage mix, who leads it. Opens the category. */
 export function CategoryCard({ name, label, href, count, raised, mix, top }: { name: string; label: string; href: string; count: number; raised: number; mix: { early: number; growth: number; late: number }; top: { name: string; hue: Hue }[] }) {
@@ -192,11 +194,180 @@ export function CategoryCard({ name, label, href, count, raised, mix, top }: { n
         </div>
         <AvatarStack people={top} max={3} square />
       </div>
-      <Figure value={money(raised)} label={`Raised across ${count} startups`} size="lead" />
+      <Figure value={money(raised)} label={`Raised across ${count} ${count === 1 ? "startup" : "startups"}`} size="lead" />
       <div className={cx(b.stack, b.g2)}>
         <Meter parts={[{ label: "Early", value: mix.early, tone: "well" }, { label: "Growth", value: mix.growth, tone: "ink" }, { label: "Late", value: mix.late, tone: "accent" }]} />
         <Text size="micro" tone="muted">{`${mix.early} early · ${mix.growth} growth · ${mix.late} late`}</Text>
       </div>
     </Card>
   );
+}
+
+/* ---------- Dossier blocks ---------- */
+
+export type InvestorKind = "vc" | "angel" | "accelerator" | "incubator" | "corporate" | "other";
+const INVESTOR_TONE: Record<InvestorKind, PillTone> = { vc: "well", angel: "tint", accelerator: "info", incubator: "info", corporate: "outline", other: "outline" };
+export const INVESTOR_KIND_LABEL: Record<InvestorKind, string> = { vc: "Fund", angel: "Angel", accelerator: "Accelerator", incubator: "Incubator", corporate: "Corporate", other: "Other" };
+
+/** Pill per investor, toned by kind; links to the investor. */
+export function InvestorPill({ name, href, kind }: { name: string; href: string; kind: InvestorKind }) {
+  return (
+    <PillLink href={href} tone={INVESTOR_TONE[kind]}>
+      {name}
+    </PillLink>
+  );
+}
+
+/** Key for investor pill tones. */
+export function InvestorLegend() {
+  return (
+    <div className={cx(b.row, b.g2, b.wrap)}>
+      {(["vc", "angel", "accelerator", "corporate"] as const).map((k) => (
+        <Pill key={k} tone={INVESTOR_TONE[k]} dot>
+          {INVESTOR_KIND_LABEL[k]}
+        </Pill>
+      ))}
+    </div>
+  );
+}
+
+export interface TimelineRound {
+  id: string;
+  round: string;
+  date: string;
+  amount: string | null;
+  valuation: string | null;
+  participants: { name: string; href: string; kind: InvestorKind; lead: boolean }[];
+  source: { label: string; href: string };
+}
+
+/** Rounds newest first: amount, valuation, who led, who joined, and the source. */
+export function FundingTimeline({ rounds }: { rounds: TimelineRound[] }) {
+  return (
+    <div className={s.timeline}>
+      {rounds.map((r, i) => {
+        const leads = r.participants.filter((p) => p.lead);
+        const rest = r.participants.filter((p) => !p.lead);
+        return (
+          <div key={r.id} className={s.tlItem}>
+            <div className={s.tlRail}>
+              <span className={cx(s.tlDot, i === 0 && s.tlDotLatest)} />
+              {i < rounds.length - 1 && <span className={s.tlLine} />}
+            </div>
+            <div className={s.tlBody}>
+              <div className={cx(b.row, b.g2)}>
+                <StageBadge stage={r.round} />
+                <Text size="small" tone="muted">{r.date}</Text>
+                {r.valuation && <Text size="small" tone="muted">{`· ${r.valuation}`}</Text>}
+              </div>
+              {leads.length > 0 && (
+                <div className={cx(b.row, b.g1, b.wrap)}>
+                  <Text size="small" tone="text2">Led by</Text>
+                  {leads.map((p) => <InvestorPill key={p.href} {...p} />)}
+                </div>
+              )}
+              {rest.length > 0 && (
+                <div className={cx(b.row, b.g1, b.wrap)}>
+                  <Text size="small" tone="text2">{leads.length ? "With" : "Investors"}</Text>
+                  {rest.map((p) => <InvestorPill key={p.href} {...p} />)}
+                </div>
+              )}
+              <a href={r.source.href} target="_blank" rel="noreferrer" className={cx(b.row, b.g0, b.micro, b.toneMuted, b.link)}>
+                {r.source.label}
+                <ArrowUpRight className={b.iconSm} />
+              </a>
+            </div>
+            <span className={s.tlAmount}>{r.amount ?? <Text tone="faint">Undisclosed</Text>}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/** Open roles: where hiring concentrates, then the newest postings. Links out to each posting. */
+export function RoleTracker({ roles, teams, careersUrl, limit = 8 }: { roles: { title: string; team: string; location: string; remote: boolean; url: string; seen: string }[]; teams: { label: string; value: number }[]; careersUrl?: string; limit?: number }) {
+  return (
+    <div className={cx(b.stack, b.g5)}>
+      {teams.length > 1 && <ShareBars data={teams.map((t, i) => ({ ...t, accent: i === 0 }))} />}
+      <List>
+        {roles.slice(0, limit).map((r) => (
+          <a key={r.url} href={r.url} target="_blank" rel="noreferrer" className={cx(s.listRow, s.listRowTight)}>
+            <div className={b.grow}>
+              <div className={b.stack}>
+                <Text weight="medium" truncate>{r.title}</Text>
+                <Text size="small" tone="muted" truncate>{[r.team, r.location].filter(Boolean).join(" · ")}</Text>
+              </div>
+            </div>
+            <div className={s.end}>
+              {r.remote && <Pill tone="info">Remote</Pill>}
+              <Text size="micro" tone="faint">{r.seen}</Text>
+              <ArrowUpRight className={cx(b.iconSm, b.toneText2)} />
+            </div>
+          </a>
+        ))}
+      </List>
+      {careersUrl && roles.length > limit && (
+        <div>
+          <Button href={careersUrl} iconEnd={ArrowUpRight} size="sm">{`All ${roles.length} roles`}</Button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Articles, newest first. Media rows carry their type. */
+export function ArticleList({ items, showType, limit = 8 }: { items: { headline: string; url: string; outlet: string; date: string; type?: string }[]; showType?: boolean; limit?: number }) {
+  return (
+    <List>
+      {items.slice(0, limit).map((a) => (
+        <a key={a.url} href={a.url} target="_blank" rel="noreferrer" className={cx(s.listRow, s.listRowTight)}>
+          <div className={b.grow}>
+            <div className={cx(b.stack, b.g0)}>
+              <Text weight="medium">{a.headline}</Text>
+              <Text size="small" tone="muted">{[a.outlet, a.date].filter(Boolean).join(" · ")}</Text>
+            </div>
+          </div>
+          <div className={s.end}>
+            {showType && a.type && <Pill tone={a.type === "press" ? "well" : "outline"}>{a.type}</Pill>}
+            <ArrowUpRight className={cx(b.iconSm, b.toneText2)} />
+          </div>
+        </a>
+      ))}
+    </List>
+  );
+}
+
+/** Where the facts on a page came from. */
+export function SourceList({ items }: { items: { title: string; url: string; meta: string }[] }) {
+  return (
+    <List>
+      {items.map((x) => (
+        <a key={x.url} href={x.url} target="_blank" rel="noreferrer" className={cx(s.listRow, s.listRowTight)}>
+          <div className={b.grow}>
+            <div className={b.stack}>
+              <Text size="small" weight="medium" truncate>{x.title}</Text>
+              <Text size="micro" tone="muted" truncate>{x.meta}</Text>
+            </div>
+          </div>
+          <ArrowUpRight className={cx(b.iconSm, b.toneText2)} />
+        </a>
+      ))}
+    </List>
+  );
+}
+
+/** Headcount readings: a line once there are two, the single reading otherwise. */
+export function HeadcountView({ points }: { points: { label: string; count: number; source: string }[] }) {
+  if (points.length >= 2) {
+    const last = points[points.length - 1];
+    return (
+      <div className={cx(b.stack, b.g4)}>
+        <Figure value={last.count.toLocaleString("en-US")} label={`${last.label} · ${last.source}`} size="lead" />
+        <LineChart series={[{ name: "Headcount", values: points.map((p) => p.count), tone: "ink", area: true }]} xLabels={[points[0].label, last.label]} yFormat={(n) => Math.round(n).toLocaleString("en-US")} />
+      </div>
+    );
+  }
+  const p = points[0];
+  return <Figure value={p.count.toLocaleString("en-US")} label={`${p.label} · ${p.source}`} size="lead" />;
 }

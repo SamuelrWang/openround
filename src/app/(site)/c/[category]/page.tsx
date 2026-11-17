@@ -1,36 +1,44 @@
+import { Inbox, Plus } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getCategories, getCategory, startupsIn } from "@/data";
+import { issueUrl } from "@/config";
+import { getCategories, getCategory, getStartups, startupsIn, summarize } from "@/data";
 import { StartupTable } from "@/design/tracker-table";
 import { money } from "@/design/ui-blocks";
 import { Card, ChipLinks, Crumbs, PageHead } from "@/design/ui-page";
-import { Page } from "@/design/ui";
+import { Button, EmptyState, Page } from "@/design/ui";
 
-export function generateStaticParams() {
-  return getCategories().map((c) => ({ category: c.slug }));
+export async function generateStaticParams() {
+  return (await getCategories()).map((c) => ({ category: c.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/c/[category]">): Promise<Metadata> {
-  const c = getCategory((await params).category);
+  const c = await getCategory((await params).category);
   return { title: c ? `${c.name} startups · Atlas` : "Not found" };
 }
 
 export default async function CategoryPage({ params }: PageProps<"/c/[category]">) {
   const { category: slug } = await params;
-  const category = getCategory(slug);
+  const category = await getCategory(slug);
   if (!category) notFound();
-  const list = startupsIn(slug);
-  const raised = list.reduce((a, s) => a + s.raised, 0);
+  const [list, categories, all] = await Promise.all([startupsIn(slug), getCategories(), getStartups()]);
+  const raised = list.reduce((a, s) => a + (s.raised ?? 0), 0);
+  const tracked = categories.map((c) => summarize(c, all)).filter((c) => c.count > 0 || c.category.slug === slug);
+
   return (
     <Page>
-      <Crumbs items={[{ label: "Categories", href: "/" }, { label: category.name }]} />
-      <PageHead title={category.name} sub={`${category.label} · ${list.length} startups · ${money(raised)} raised`} />
-      <ChipLinks label="Categories" items={getCategories().map((c) => ({ label: c.name, href: `/c/${c.slug}`, on: c.slug === slug, count: startupsIn(c.slug).length }))} />
+      <Crumbs items={[{ label: "Categories", href: "/#categories" }, { label: category.name }]} />
+      <PageHead title={category.name} sub={list.length ? `${category.label} · ${list.length} tracked · ${money(raised)} raised` : category.label} end={<Button href={issueUrl("new-startup.yml", { category: category.name })} icon={Plus} size="sm">Suggest a startup</Button>} />
+      <ChipLinks label="Categories" items={tracked.map((c) => ({ label: c.category.name, href: `/c/${c.category.slug}`, on: c.category.slug === slug, count: c.count }))} />
       <Card flush>
-        <StartupTable
-          label={`${category.name} startups`}
-          rows={list.map((s) => ({ id: s.slug, name: s.name, hue: s.hue, hq: s.hq, oneLiner: s.oneLiner, stage: s.stage, valuation: s.valuation, raised: s.raised, href: `/s/${s.slug}` }))}
-        />
+        {list.length ? (
+          <StartupTable
+            label={`${category.name} startups`}
+            rows={list.map((s) => ({ id: s.slug, name: s.name, hue: s.hue, hq: s.hq, oneLiner: s.oneLiner, stage: s.stage, valuation: s.valuation, raised: s.raised ?? 0, href: `/s/${s.slug}` }))}
+          />
+        ) : (
+          <EmptyState icon={Inbox} title={`No ${category.name.toLowerCase()} startups yet`} action={<Button href={issueUrl("new-startup.yml", { category: category.name })} variant="primary" size="sm" icon={Plus}>Suggest one</Button>} />
+        )}
       </Card>
     </Page>
   );

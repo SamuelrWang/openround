@@ -1,0 +1,63 @@
+name: Suggest a startup
+description: Add a company that isn't tracked yet.
+title: "New startup: "
+labels: ["new startup"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Company name
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Website
+      placeholder: https://
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Primary category
+      options:
+        - Foundation Models
+        - AI Infrastructure
+        - Semiconductors
+        - Quantum Computing
+        - Developer Tools
+        - Cybersecurity
+        - Enterprise Software
+        - Fintech
+        - Crypto
+        - Healthcare
+        - Biotech
+        - Neurotech
+        - Robotics
+        - Autonomous Mobility
+        - Space
+        - Defense
+        - Energy & Climate
+        - Industrial & Manufacturing
+        - Social Platforms
+        - Media & Gaming
+        - Commerce & Marketplaces
+        - Education
+    validations:
+      required: true
+  - type: input
+    id: one_liner
+    attributes:
+      label: What they build, in one line
+  - type: textarea
+    id: facts
+    attributes:
+      label: Facts you know
+      description: Founders, rounds, investors, programs. One per line.
+  - type: textarea
+    id: source
+    attributes:
+      label: Sources
+      description: A public URL for each fact. Company posts and filings first.
+    validations:
+      required: true

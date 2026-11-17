@@ -34,12 +34,13 @@ Figtree (next/font, `font.ts`): closest free match to the reference's Google-San
 
 ## Components
 
-- `ui.tsx`: Text, Stack, Row, Between, Grow, Grid, Split (`asideFirst`), Page, Divider, Prose, Button (external hrefs open a new tab), IconButton, Pill, Delta, StageBadge (`STAGES`), Logo, Identity, AvatarStack, SearchField, Tooltip, Skeleton, EmptyState, Kbd.
+- `ui.tsx`: Text, Stack, Row, Between, Grow, Grid, Split (`asideFirst`), Page, Divider, Prose, Button (external hrefs open a new tab), IconButton, Pill, Delta, StageBadge (stages and round names), PillLink, Logo, Identity, AvatarStack, SearchField, Tooltip, Skeleton, EmptyState, Kbd.
 - `interactive.tsx` (client): Segmented, ChipGroup, StarToggle, Pagination, DataTable (sortable, sticky header, `rowHref`, `clip` columns; columns defined in client code).
 - `tracker-table.tsx` (client): StartupTable, the category page table (`StartupRow`).
-- `ui-page.tsx`: TopNav, SectionHead, Toolbar, Card, CardHead, CardBar, Well, InkPanel (+ InkCenter, coral foot of three), Banded, List, ListRow, ValueCol, Pop, PageHead, Crumbs, ChipLinks, Facts.
+- `search.tsx` (client): SearchBox (`md` in the nav, `lg` in the hero; `primary` takes the `/` and ⌘K hotkeys), grouped results with keyboard navigation, loading the prebuilt `/search-index.json`.
+- `ui-page.tsx`: TopNav, SectionHead, Toolbar, Card, CardHead, CardBar, Well, InkPanel (+ InkCenter, coral foot of three), Banded, List, ListRow, ValueCol, Pop, PageHead, Crumbs, ChipLinks (`onInk`), Facts, ExternalLinks, Hero.
 - `ui-data.tsx`: Figure, Sparkline, Barcode (thin-bar histogram, black → coral), DotBurst, ArcGauge, BarChart, ShareBars, LineChart, Heatmap, Treemap, Meter.
-- `ui-blocks.tsx`: CompanyCard, SectorTile, LeaderRow, DateGroup, RoundTimeline, FeedItem, Compare, CategoryCard, `money()`, `month()`, `Company` / `Round` types.
+- `ui-blocks.tsx`: CompanyCard, SectorTile, LeaderRow, DateGroup, RoundTimeline, FeedItem, Compare, CategoryCard, FundingTimeline, InvestorPill, InvestorLegend, RoleTracker, ArticleList, SourceList, HeadcountView, `money()`, `month()`, `day()`, `Company` / `Round` types.
 
 ## Rules
 

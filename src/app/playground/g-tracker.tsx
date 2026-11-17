@@ -1,46 +1,105 @@
-import { getCategories, getStartup, startupsIn, summarize } from "@/data";
+import { ExternalLink, Inbox } from "lucide-react";
+import { getCategories, getStartup, getStartups, startupsIn, summarize } from "@/data";
+import { SearchBox } from "@/design/search";
 import { StartupTable } from "@/design/tracker-table";
-import { CategoryCard, money } from "@/design/ui-blocks";
-import { Card, ChipLinks, Crumbs, Facts, PageHead } from "@/design/ui-page";
-import { Button, Grid, Logo, Prose, Stack } from "@/design/ui";
-import { ExternalLink } from "lucide-react";
+import { ArticleList, CategoryCard, day, FundingTimeline, HeadcountView, InvestorLegend, money, month, RoleTracker, SourceList } from "@/design/ui-blocks";
+import { DotBurst } from "@/design/ui-data";
+import { Card, CardHead, ChipLinks, Crumbs, ExternalLinks, Facts, Hero, PageHead } from "@/design/ui-page";
+import { Button, EmptyState, Grid, Logo, Pill, Prose, Stack } from "@/design/ui";
 import { Group, Specimen } from "./specimen";
 
-export function Tracker() {
-  const cats = getCategories().slice(0, 3).map(summarize);
-  const s = getStartup("lumenwork")!;
+export async function Tracker() {
+  const [categories, all, s] = await Promise.all([getCategories(), getStartups(), getStartup("modal")]);
+  const tracked = categories.map((c) => summarize(c, all)).filter((c) => c.count > 0);
+  if (!s) return null;
+  const rows = await startupsIn(s.category.slug);
   return (
     <Group id="tracker" index="09" title="Tracker pages">
+      <Specimen name="Hero · SearchBox lg · ChipLinks onInk · DotBurst">
+        <Hero
+          eyebrow={<Pill tone="accent" size="md">Atlas</Pill>}
+          title="Every startup, round and open role, sourced."
+          search={<SearchBox size="lg" placeholder="Search startups, investors, founders" />}
+          chips={<ChipLinks onInk label="Tracked" items={tracked.map((c) => ({ label: c.category.name, href: `/c/${c.category.slug}`, count: c.count }))} />}
+          art={<DotBurst values={[2, 1, 3, 1, 2, 4, 1, 2, 5, 3, 1, 2, 3, 6, 2, 1, 4, 2, 3, 5, 2, 4, 3, 6]} />}
+        />
+      </Specimen>
+      <Grid min="lg">
+        <Specimen name="SearchBox md · nav">
+          <SearchBox placeholder="Search startups, investors, people" />
+        </Specimen>
+        <Specimen name="ExternalLinks">
+          <ExternalLinks label="Links" links={[{ label: "Careers", href: s.links.careers }, { label: "X", href: s.links.x }, { label: "LinkedIn", href: s.links.linkedin }, { label: "GitHub", href: s.links.github }, { label: "YouTube", href: s.links.youtube }]} />
+        </Specimen>
+      </Grid>
       <Specimen name="Crumbs · PageHead">
         <Stack gap={4}>
-          <Crumbs items={[{ label: "Categories", href: "/" }, { label: "Inference", href: "/c/inference" }, { label: s.name }]} />
-          <PageHead lead={<Logo name={s.name} hue={s.hue} size="lg" />} title={s.name} sub={s.oneLiner} end={<Button href={s.website} icon={ExternalLink}>{s.website.replace("https://", "")}</Button>} />
+          <Crumbs items={[{ label: "Categories", href: "/#categories" }, { label: s.category.name, href: `/c/${s.category.slug}` }, { label: s.name }]} />
+          <PageHead lead={<Logo name={s.name} hue={s.hue} size="lg" />} title={s.name} sub={s.oneLiner} end={<Button href={s.links.website} icon={ExternalLink}>modal.com</Button>} />
         </Stack>
-      </Specimen>
-      <Specimen name="ChipLinks · categories">
-        <ChipLinks label="Categories" items={getCategories().map((c, i) => ({ label: c.name, href: `/c/${c.slug}`, on: i === 0, count: startupsIn(c.slug).length }))} />
       </Specimen>
       <Specimen name="CategoryCard">
         <Grid min="sm">
-          {cats.map((c) => (
+          {tracked.map((c) => (
             <CategoryCard key={c.category.slug} name={c.category.name} label={c.category.label} href={`/c/${c.category.slug}`} count={c.count} raised={c.raised} mix={c.mix} top={c.top.map((x) => ({ name: x.name, hue: x.hue }))} />
           ))}
         </Grid>
       </Specimen>
-      <Specimen name="StartupTable · rows open the dossier">
-        <Card flush>
-          <StartupTable label="Neurotech startups" rows={startupsIn("neurotech").map((x) => ({ id: x.slug, name: x.name, hue: x.hue, hq: x.hq, oneLiner: x.oneLiner, stage: x.stage, valuation: x.valuation, raised: x.raised, href: `/s/${x.slug}` }))} />
+      <Specimen name="StartupTable · EmptyState">
+        <Grid min="lg">
+          <Card flush>
+            <StartupTable label="Startups" rows={rows.map((x) => ({ id: x.slug, name: x.name, hue: x.hue, hq: x.hq, oneLiner: x.oneLiner, stage: x.stage, valuation: x.valuation, raised: x.raised ?? 0, href: `/s/${x.slug}` }))} />
+          </Card>
+          <Card>
+            <EmptyState icon={Inbox} title="No quantum computing startups yet" action={<Button size="sm" variant="primary">Suggest one</Button>} />
+          </Card>
+        </Grid>
+      </Specimen>
+      <Specimen name="FundingTimeline · InvestorLegend">
+        <Card>
+          <CardHead title="Funding" sub={`${money(s.raised ?? 0)} raised`} end={<InvestorLegend />} />
+          <FundingTimeline
+            rounds={s.rounds.slice(0, 3).map((r) => ({
+              id: r.id,
+              round: r.round,
+              date: day(r.date),
+              amount: r.amount !== null ? money(r.amount) : null,
+              valuation: r.valuation !== null ? `${money(r.valuation)} ${r.basis}-money` : null,
+              participants: r.participants.map((p) => ({ name: p.investor.name, href: `/i/${p.investor.slug}`, kind: p.investor.type, lead: p.lead })),
+              source: { label: r.source.publisher, href: r.source.url },
+            }))}
+          />
         </Card>
       </Specimen>
       <Grid min="lg">
-        <Specimen name="Prose">
+        <Specimen name="RoleTracker">
           <Card>
-            <Prose paragraphs={s.description} />
+            <CardHead title="Open roles" sub={`${s.roles.length} open`} />
+            <RoleTracker limit={5} roles={s.roles.map((r) => ({ title: r.title, team: r.team.replace(/ Department$/, ""), location: r.location, remote: r.remote, url: r.url, seen: month(r.firstSeen) }))} teams={[{ label: "Engineering", value: 30 }, { label: "GTM", value: 14 }, { label: "Operations", value: 7 }]} />
           </Card>
         </Specimen>
-        <Specimen name="Facts">
+        <Specimen name="ArticleList · news and media">
+          <Card>
+            <CardHead title="News" />
+            <ArticleList limit={4} items={s.news.map((a) => ({ ...a, date: day(a.date) }))} />
+            <ArticleList showType items={s.media.map((a) => ({ ...a, date: day(a.date) }))} />
+          </Card>
+        </Specimen>
+        <Specimen name="HeadcountView · one reading, then a line">
+          <Stack gap={4}>
+            <Card size="sm">
+              <HeadcountView points={[{ label: "Oct 2026", count: 200, source: "Modal" }]} />
+            </Card>
+            <Card size="sm">
+              <HeadcountView points={[{ label: "Feb 2024", count: 80, source: "TechCrunch" }, { label: "Sep 2025", count: 260, source: "Press" }, { label: "Nov 2026", count: 410, source: "LinkedIn" }]} />
+            </Card>
+          </Stack>
+        </Specimen>
+        <Specimen name="SourceList · Facts · Prose">
           <Card size="sm">
-            <Facts items={[{ label: "Founded", value: s.founded }, { label: "HQ", value: s.hq }, { label: "Last round", value: money(s.rounds[0].amount) }]} />
+            <Facts items={[{ label: "Founded", value: s.founded }, { label: "HQ", value: s.hq }, { label: "Last verified", value: day(s.lastVerified) }]} />
+            <SourceList items={s.sources.slice(0, 3).map((x) => ({ title: x.title, url: x.url, meta: `${x.publisher} · retrieved ${day(x.retrieved)}` }))} />
+            <Prose paragraphs={s.description.slice(0, 1)} />
           </Card>
         </Specimen>
       </Grid>

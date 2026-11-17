@@ -58,7 +58,8 @@ export function Divider({ onInk, vertical }: { onInk?: boolean; vertical?: boole
 type ButtonVariant = "primary" | "accent" | "secondary" | "ghost" | "onInk";
 const BTN: Record<ButtonVariant, string | undefined> = { primary: b.btnPrimary, accent: b.btnAccent, secondary: undefined, ghost: b.btnGhost, onInk: b.btnOnInk };
 
-export function Button({ variant = "secondary", size = "md", icon: Icon, iconEnd: IconEnd, href, children }: { variant?: ButtonVariant; size?: "sm" | "md" | "lg"; icon?: LucideIcon; iconEnd?: LucideIcon; href?: string; children: ReactNode }) {
+/** A pill button. `href` makes it a link; external URLs open in a new tab; `download` links straight to a file. */
+export function Button({ variant = "secondary", size = "md", icon: Icon, iconEnd: IconEnd, href, download, children }: { variant?: ButtonVariant; size?: "sm" | "md" | "lg"; icon?: LucideIcon; iconEnd?: LucideIcon; href?: string; download?: boolean; children: ReactNode }) {
   const className = cx(b.btn, BTN[variant], size === "sm" && b.btnSm, size === "lg" && b.btnLg);
   const body = (
     <>
@@ -67,6 +68,12 @@ export function Button({ variant = "secondary", size = "md", icon: Icon, iconEnd
       {IconEnd && <IconEnd className={size === "sm" ? b.iconSm : b.icon} />}
     </>
   );
+  if (href && download)
+    return (
+      <a href={href} className={className} download>
+        {body}
+      </a>
+    );
   if (href?.startsWith("http"))
     return (
       <a href={href} className={className} target="_blank" rel="noreferrer">
@@ -122,10 +129,20 @@ export function Delta({ value, unit = "%", pill, onAccent }: { value: number; un
 
 export const STAGES = ["Pre-seed", "Seed", "Series A", "Series B", "Series C", "Series D+", "Public", "Acquired"] as const;
 export type Stage = (typeof STAGES)[number];
-const STAGE_TONE: Record<Stage, PillTone> = { "Pre-seed": "outline", Seed: "well", "Series A": "info", "Series B": "positive", "Series C": "tint", "Series D+": "accent", Public: "ink", Acquired: "black" };
+const STAGE_TONE: Record<string, PillTone> = { "Pre-seed": "outline", Seed: "well", "Series A": "info", "Series B": "positive", "Series C": "tint", "Series D+": "accent", Public: "ink", Acquired: "black", Debt: "outline", Grant: "outline", Other: "well" };
 
-export function StageBadge({ stage }: { stage: Stage }) {
-  return <Pill tone={STAGE_TONE[stage]}>{stage}</Pill>;
+/** A company stage or a round name. Series D and later, and growth rounds, share the D+ tone. */
+export function StageBadge({ stage }: { stage: Stage | string }) {
+  return <Pill tone={STAGE_TONE[stage] ?? (/^Series [D-Z]$|^Growth$/.test(stage) ? "accent" : "well")}>{stage}</Pill>;
+}
+
+/** A pill that navigates. */
+export function PillLink({ href, tone = "well", strong, children }: { href: string; tone?: PillTone; strong?: boolean; children: ReactNode }) {
+  return (
+    <Link href={href} className={cx(b.pill, PILL[tone], strong && b.wSemibold)}>
+      {children}
+    </Link>
+  );
 }
 
 /* Identity */
