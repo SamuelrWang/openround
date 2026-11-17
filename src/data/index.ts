@@ -210,7 +210,8 @@ export async function getStartup(slug: string) {
   return (await db()).startups.find((s) => s.slug === slug);
 }
 /** Rank: total raised, then the most recent round. */
-export const byRank = (a: Startup, b: Startup) => (b.raised ?? 0) - (a.raised ?? 0) || (b.rounds[0]?.date ?? "").localeCompare(a.rounds[0]?.date ?? "");
+const raisedOf = (s: Startup) => s.raised ?? s.rounds.reduce((t, r) => t + (r.amount ?? 0), 0);
+export const byRank = (a: Startup, b: Startup) => raisedOf(b) - raisedOf(a) || (b.rounds[0]?.date ?? "").localeCompare(a.rounds[0]?.date ?? "");
 
 /** A category's startups, ranked. Exited companies are returned separately. */
 export async function startupsIn(category: string) {
@@ -244,7 +245,7 @@ export function summarize(category: Category, all: Startup[]): CategorySummary {
   return {
     category,
     count: inCat.length,
-    raised: inCat.reduce((a, c) => a + (c.raised ?? 0), 0),
+    raised: inCat.reduce((a, c) => a + raisedOf(c), 0),
     mix: { early: inCat.filter((s) => tier(s) <= 1).length, growth: inCat.filter((s) => tier(s) >= 2 && tier(s) <= 3).length, late: inCat.filter((s) => tier(s) >= 4).length },
     top: inCat.slice(0, 5),
   };

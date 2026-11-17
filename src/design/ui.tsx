@@ -127,9 +127,9 @@ export function Delta({ value, unit = "%", pill, onAccent }: { value: number; un
   );
 }
 
-export const STAGES = ["Pre-seed", "Seed", "Series A", "Series B", "Series C", "Series D+", "Public", "Acquired"] as const;
+export const STAGES = ["Pre-seed", "Seed", "Series A", "Series B", "Series C", "Series D+", "Public", "Acquired", "Undisclosed"] as const;
 export type Stage = (typeof STAGES)[number];
-const STAGE_TONE: Record<string, PillTone> = { "Pre-seed": "outline", Seed: "well", "Series A": "info", "Series B": "positive", "Series C": "tint", "Series D+": "accent", Public: "ink", Acquired: "black", Debt: "outline", Grant: "outline", Other: "well" };
+const STAGE_TONE: Record<string, PillTone> = { "Pre-seed": "outline", Seed: "well", "Series A": "info", "Series B": "positive", "Series C": "tint", "Series D+": "accent", Public: "ink", Acquired: "black", Undisclosed: "outline", Debt: "outline", Grant: "outline", Other: "well" };
 
 /** A company stage or a round name. Series D and later, and growth rounds, share the D+ tone. */
 export function StageBadge({ stage }: { stage: Stage | string }) {

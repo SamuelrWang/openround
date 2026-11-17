@@ -41,6 +41,10 @@ How every fact in `data/` is found, checked and kept fresh. The YAML files are t
 5. Review `data/leads/<id>.yaml`: open each filing, copy confirmed facts into the startup file with the filing as a source, then set `status: accepted` or `rejected`.
 6. `npm run data:check`, then open a pull request.
 
+## Filling a category
+
+A research agent (or person) fills one category end to end by following `docs/research-agent-brief.md`: check `data/candidates/<category>.yaml` and existing files, research and write the YAML, log every candidate with a decision, run `collect:logos` for the new startups, and pass `data:check`.
+
 ## Refresh cadence
 
 | What | How | How often |
@@ -49,6 +53,7 @@ How every fact in `data/` is found, checked and kept fresh. The YAML files are t
 | News | `npm run collect:news` | Daily |
 | Form D leads | `npm run collect:formd` | Weekly |
 | YC programs, team size | `npm run collect:yc` | Monthly |
+| Logos | `npm run collect:logos` (new files only; `--refresh` to redo) | On import, then yearly |
 | Rounds, valuation, people | Manual pass per startup | Monthly, and on any funding news |
 | Headcount by hand | Manual reading | Quarterly |
 | Whole file | Re-verify, bump `last_verified` | Every 6 months at least |

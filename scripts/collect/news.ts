@@ -32,7 +32,8 @@ const now = today();
 
 for (const s of store.startups) {
   if (only && s.id !== only) continue;
-  const q = `${s.news_query || `"${s.name}"`} when:${days}d`;
+  // Without a news_query, require a business word next to the name so generic names ("Sunday", "Magic") stay on topic.
+  const q = `${s.news_query || `"${s.name}" (startup OR raises OR funding OR founder OR CEO OR valuation)`} when:${days}d`;
   const res = await politeFetch(`https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=en-US&gl=US&ceid=US:en`);
   if (!res.ok) {
     console.warn(`${s.id}: feed ${res.status}`);

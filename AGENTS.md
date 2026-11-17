@@ -7,3 +7,64 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+# Project context (read first)
+
+## What this
+Startup tracker site. Find + track startups by category. Open data: anyone see data, anyone suggest fix via GitHub.
+Owner: Samuel. Brand name "Atlas" = placeholder (`src/config.ts`).
+
+## Stack
+Next.js 16 App Router + TypeScript. Plain CSS modules + CSS vars. No Tailwind. No DB. Data = YAML in git, read at build time.
+
+## Data = source of truth
+- `data/categories.yaml` — 22 categories. One primary category per startup. Narrow areas = tags (dating → tag under Social Platforms, inference → tag under AI Infrastructure). No new category unless same scope as others.
+- `data/startups/<slug>.yaml` — one file per startup: profile, socials, founders (refs to people), rounds + participants, programs, headcount, news/press. Every fact has source url + retrieved date.
+- `data/people/<slug>.yaml` — one file per human. Founder, angel, fund partner = same entity.
+- `data/investors/<slug>.yaml` — firms. type: vc | cvc | accelerator | incubator | studio | family-office | angel-syndicate | other.
+- `data/roles/`, `data/news/`, `data/leads/` — bot output from collectors. Humans no edit. Keep apart so bot + human PRs no conflict.
+- `data/candidates/<category>.yaml` — considered + rejected startups with reason. Check before research, no redo.
+- `schemas/` — JSON schemas. `npm run data:check` = gate: schema, cross-refs, sources, dup slugs.
+- Portfolio, lead count, co-investors, category mix, alumni, exits = COMPUTED from rounds. Never type twice.
+- xlsx / CSV / JSON = generated exports (`npm run data:export`, runs before dev + build). Never hand-edit. Never source of truth.
+- Flow: edit YAML → data:check → build snapshot. Bad data fail build, last good deploy stay live. No live streaming from sheets.
+
+## Inclusion rules (Samuel agreed)
+Must ALL: private + independent + operating; founded ≥2016; builds product (not services/agency); ≥1 public source confirm funding.
+Plus ≥1: ≥$5M raised with known institutional investor; OR top accelerator (YC, Techstars, a16z speedrun…) AND raised since; OR real press coverage (TechCrunch, The Information, Bloomberg, Reuters, FT, WSJ, Forbes…). "Widely used" NOT required.
+Exited (acquired / IPO / dead) stay in data, status = exited, hidden from active tables by default.
+Target ~30 per category, ranked total raised then momentum. ~650 total. Quality > count.
+
+## Research
+Method: `docs/RESEARCH.md`. Free primary sources first: company site/press, SEC EDGAR Form D, YC directory JSON, accelerator portfolios, Greenhouse/Lever/Ashby job APIs, Google News RSS. LinkedIn headcount = manual only. NO scraping LinkedIn / X (ToS). Generic user agent, never personal email.
+Collectors: `npm run collect:{roles,news,formd,yc,logos}`. Idempotent, rate-limited.
+Logos: fetched from company own site → stored `public/logos/`. No hotlink. Monogram fallback. Logos = trademarks, excluded from CC BY.
+People privacy: public professional facts only. No personal contact, address, family, photos. Removal request form exists.
+
+## Routes
+`/` hero + search + categories · `/c/[category]` startup table (name, one-liner, round, valuation, raised) · `/s/[startup]` dossier · `/people/[slug]` · `/investors` + `/investors/[slug]` · `/data` downloads · `/playground` design system gallery. Unknown slug = real 404 (`src/proxy.ts`).
+
+## Design system
+`src/design/` = one implementation. Pages compose components only. No page CSS, no className overrides. New variation → add to `src/design` + show in `/playground` FIRST, then use.
+Look from `docs/reference/mobile-kit.webp`: slate ink panels, coral accent, off-white page, Figtree, tabular nums, big light display numbers, huge radius, full-round pills, soft shadow. One scale var `--u`; size scale, ratios never. Read `src/design/README.md`.
+Samuel design rules — break = he angry:
+- ≤8 options → visible buttons/segmented, not dropdown.
+- Pills hug content. Never stretch.
+- Card earn space: identity, state, number that matter, next action. No empty boxes.
+- No explainer paragraphs. Label + control. Few-word subline max.
+- No elevated buttons. No default stat-box rows.
+- No fake UI (fake search, dead buttons). Real or hide.
+- Critique like Linear/Stripe before showing.
+
+## Working rules
+- Gates at END of big change only: `npm run data:check`, `npm run build`, `npx tsc --noEmit`. Not per tweak.
+- Commit local. NO push, NO GitHub repo/remote create without Samuel yes. Repo URL placeholder in `src/config.ts`.
+- No open browser panes / apps for Samuel. Headless render for own check OK. Samuel review live himself.
+- Dev server Samuel use: :3020. Never kill it.
+- Fake data never in `data/`. Seed must be real + sourced.
+
+## Open questions (ask Samuel, no guess)
+- GitHub repo name/owner.
+- Collectors on schedule (GitHub Action opening PRs)?
+- SEC contact email (`SEC_USER_AGENT`).
+- "Removal within 30 days" promise in CONTRIBUTING — agent wrote, Samuel not confirmed.
