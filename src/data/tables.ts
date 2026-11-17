@@ -12,8 +12,16 @@ export function toTables(store: Store): Tables {
 
   t.Categories = store.categories.map((c) => ({ ...c }));
   for (const i of store.investors) {
-    for (const [k, d] of Object.entries(i.sources)) addSource(`${i.id}:${k}`, d);
-    t.Investors.push({ id: i.id, name: i.name, type: i.type, website: s(i.website), x: s(i.x), linkedin: s(i.linkedin), source_id: `${i.id}:${i.source}`, confidence: i.confidence });
+    const src = (k: string) => `investor:${i.id}:${k}`;
+    for (const [k, d] of Object.entries(i.sources)) addSource(src(k), d);
+    t.Investors.push({ id: i.id, name: i.name, type: i.type, hq: s(i.hq), founded: s(i.founded), aum_usd_m: s(i.aum_usd_m), website: s(i.links.website), x: s(i.links.x), linkedin: s(i.links.linkedin), source_id: src(i.source), confidence: i.confidence });
+    i.funds.forEach((f) => t.Funds.push({ id: `${i.id}:${f.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`, investor_id: i.id, name: f.name, vintage: s(f.vintage), size_usd_m: s(f.size_usd_m), source_id: src(f.source), confidence: f.confidence }));
+  }
+  for (const p of store.people) {
+    const src = (k: string) => `person:${p.id}:${k}`;
+    for (const [k, d] of Object.entries(p.sources)) addSource(src(k), d);
+    t.People.push({ id: p.id, name: p.name, headline: p.headline, location: s(p.location), website: s(p.links.website), x: s(p.links.x), linkedin: s(p.links.linkedin), github: s(p.links.github), source_id: src(p.source), confidence: p.confidence });
+    p.affiliations.forEach((a) => t.Affiliations.push({ id: `${p.id}:${a.investor}`, person_id: p.id, investor_id: a.investor, role: a.role, from: s(a.from), to: s(a.to), source_id: src(a.source), confidence: a.confidence }));
   }
   for (const d of store.startups) {
     const src = (k: string) => `${d.id}:${k}`;
@@ -25,7 +33,7 @@ export function toTables(store: Store): Tables {
       other_socials: (d.links.other ?? []).join(", "), careers_url: s(d.links.careers), ats_type: s(d.ats?.type), ats_board: s(d.ats?.board), news_query: s(d.news_query),
       last_verified: d.last_verified, source_id: src(d.source), confidence: d.confidence,
     });
-    d.people.forEach((p) => t.People.push({ id: `${d.id}:${p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`, startup_id: d.id, name: p.name, role: p.role, founder: yn(p.founder), linkedin: s(p.linkedin), x: s(p.x), source_id: src(p.source), confidence: p.confidence }));
+    d.people.forEach((p) => t.Team.push({ id: `${d.id}:${p.person}`, startup_id: d.id, person_id: p.person, role: p.role, founder: yn(p.founder), source_id: src(p.source), confidence: p.confidence }));
     for (const r of d.rounds) {
       const id = `${d.id}:${r.round.toLowerCase().replace(/\s+/g, "-")}:${r.date}`;
       t.Rounds.push({ id, startup_id: d.id, round: r.round, date: r.date, amount_usd_m: s(r.amount_usd_m), valuation_usd_m: s(r.valuation_usd_m), valuation_basis: s(r.valuation_basis), source_id: src(r.source), confidence: r.confidence });

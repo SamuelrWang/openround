@@ -199,12 +199,12 @@ export function ChipLinks({ items, label, onInk }: { items: { label: string; hre
   );
 }
 
-/** Label / value pairs on hairlines. */
-export function Facts({ items }: { items: { label: string; value: ReactNode }[] }) {
+/** Label / value pairs on hairlines. `long` stacks the value under its label and lets it wrap. */
+export function Facts({ items }: { items: { label: string; value: ReactNode; long?: boolean }[] }) {
   return (
     <dl className={s.facts}>
       {items.map((it) => (
-        <div key={it.label} className={s.fact}>
+        <div key={it.label} className={cx(s.fact, it.long && s.factLong)}>
           <dt>{it.label}</dt>
           <dd>{it.value}</dd>
         </div>

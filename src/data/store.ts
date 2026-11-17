@@ -6,13 +6,14 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join, relative } from "node:path";
 import { parse } from "yaml";
 import type { z } from "zod";
-import { CategoriesFile, InvestorFile, LeadsFile, NewsFile, RolesFile, StartupFile, type CategoryDoc, type InvestorDoc, type LeadsDoc, type NewsDoc, type RolesDoc, type StartupDoc } from "./files";
+import { CategoriesFile, InvestorFile, LeadsFile, NewsFile, PersonFile, RolesFile, StartupFile, type CategoryDoc, type InvestorDoc, type LeadsDoc, type NewsDoc, type PersonDoc, type RolesDoc, type StartupDoc } from "./files";
 
 export const DATA_DIR = "data";
 
 export interface Store {
   categories: CategoryDoc[];
   investors: InvestorDoc[];
+  people: PersonDoc[];
   startups: StartupDoc[];
   roles: RolesDoc[];
   news: NewsDoc[];
@@ -53,6 +54,7 @@ export function loadStore(root = process.cwd()): { store: Store; errors: Issue[]
 
   const categories = read(join(dir, "categories.yaml"), CategoriesFile, errors) ?? [];
   const investors = many("investors", InvestorFile);
+  const people = many("people", PersonFile);
   const startups = many("startups", StartupFile);
   const roles = many("roles", RolesFile);
   const news = many("news", NewsFile);
@@ -64,9 +66,26 @@ export function loadStore(root = process.cwd()): { store: Store; errors: Issue[]
   const ids = new Set<string>();
   const names = new Map<string, string>();
 
+  const personById = new Map(people.map((x) => [x.d.id, x.d]));
+  /** Every fact's source key must exist; every source should be cited. */
+  function citations(f: string, sources: Record<string, unknown>, keys: [string, string][]) {
+    const used = new Set(keys.map(([, k]) => k));
+    for (const [path, k] of keys) if (!sources[k]) err(f, path, `source "${k}" is not a key in sources`);
+    for (const k of Object.keys(sources)) if (!used.has(k)) warnings.push({ file: f, path: `sources.${k}`, message: "not cited by any fact" });
+  }
+
   for (const { f, d } of investors) {
     if (basename(f, ".yaml") !== d.id) err(f, "id", `must match the file name (${basename(f, ".yaml")})`);
-    if (!d.sources[d.source]) err(f, "source", `"${d.source}" is not a key in sources`);
+    if (personById.has(d.id)) err(f, "id", `"${d.id}" is also a person id; ids must be unique across investors and people`);
+    if (d.thesis) d.thesis.categories.forEach((c, i) => cats.has(c) || err(f, `thesis.categories.${i}`, `"${c}" is not in data/categories.yaml`));
+    if ((d.program || d.batches.length) && !["accelerator", "incubator", "studio"].includes(d.type)) err(f, "program", "only accelerators, incubators and studios have programs");
+    citations(f, d.sources, [["source", d.source], ...(d.thesis ? [["thesis.source", d.thesis.source] as [string, string]] : []), ...d.funds.map((x, i) => [`funds.${i}.source`, x.source] as [string, string]), ...(d.program ? [["program.source", d.program.source] as [string, string]] : []), ...d.batches.map((x, i) => [`batches.${i}.source`, x.source] as [string, string])]);
+  }
+
+  for (const { f, d } of people) {
+    if (basename(f, ".yaml") !== d.id) err(f, "id", `must match the file name (${basename(f, ".yaml")})`);
+    d.affiliations.forEach((a, i) => invById.has(a.investor) || err(f, `affiliations.${i}.investor`, `"${a.investor}" has no file in data/investors/`));
+    citations(f, d.sources, [["source", d.source], ...d.experience.map((x, i) => [`experience.${i}.source`, x.source] as [string, string]), ...d.education.map((x, i) => [`education.${i}.source`, x.source] as [string, string]), ...d.affiliations.map((x, i) => [`affiliations.${i}.source`, x.source] as [string, string])]);
   }
 
   for (const { f, d } of startups) {
@@ -84,7 +103,10 @@ export function loadStore(root = process.cwd()): { store: Store; errors: Issue[]
       if (!d.sources[key]) err(f, path, `source "${key}" is not a key in sources`);
     };
     cite("source", d.source);
-    d.people.forEach((p, i) => cite(`people.${i}.source`, p.source));
+    d.people.forEach((p, i) => {
+      cite(`people.${i}.source`, p.source);
+      if (!personById.has(p.person)) err(f, `people.${i}.person`, `"${p.person}" has no file in data/people/`);
+    });
     d.programs.forEach((p, i) => {
       cite(`programs.${i}.source`, p.source);
       const inv = invById.get(p.program);
@@ -98,7 +120,7 @@ export function loadStore(root = process.cwd()): { store: Store; errors: Issue[]
       const key = `${r.round} ${r.date}`;
       if (seenRounds.has(key)) err(f, `rounds.${i}`, `duplicate round ${key}`);
       seenRounds.add(key);
-      [...r.leads, ...r.investors].forEach((id) => invById.has(id) || err(f, `rounds.${i}`, `investor "${id}" has no file in data/investors/`));
+      [...r.leads, ...r.investors].forEach((id) => invById.has(id) || personById.has(id) || err(f, `rounds.${i}`, `"${id}" has no file in data/investors/ or data/people/`));
       const both = r.leads.filter((x) => r.investors.includes(x));
       if (both.length) err(f, `rounds.${i}`, `${both.join(", ")} listed as both lead and investor`);
       if (r.valuation_usd_m !== undefined && !r.valuation_basis) err(f, `rounds.${i}.valuation_basis`, "say pre or post");
@@ -114,7 +136,7 @@ export function loadStore(root = process.cwd()): { store: Store; errors: Issue[]
     }
 
   return {
-    store: { categories, investors: investors.map((x) => x.d), startups: startups.map((x) => x.d), roles: roles.map((x) => x.d), news: news.map((x) => x.d), leads: leads.map((x) => x.d) },
+    store: { categories, investors: investors.map((x) => x.d), people: people.map((x) => x.d), startups: startups.map((x) => x.d), roles: roles.map((x) => x.d), news: news.map((x) => x.d), leads: leads.map((x) => x.d) },
     errors,
     warnings,
   };

@@ -12,13 +12,14 @@ An open dataset of startups (profiles, founders, funding rounds and participants
 data/                 source of truth (YAML), one file per startup / investor
   categories.yaml
   startups/<id>.yaml  hand-edited by PR
-  investors/<id>.yaml
+  investors/<id>.yaml funds, corporates, accelerators, studios…
+  people/<id>.yaml    founders, executives, angels, partners
   roles/ news/ leads/ machine-written by scripts/collect/
 schemas/              JSON Schema generated from src/data/files.ts
 scripts/              check, export, collectors
 src/data/             schemas (zod), loader, view models, export tables
 src/design/           design system; src/app/playground shows every component
-src/app/(site)/       /, /c/[category], /s/[startup], /i/[investor], /data
+src/app/(site)/       /, /c/[category], /s/[startup], /investors, /investors/[investor], /people/[person], /data
 ```
 
 ## Commands

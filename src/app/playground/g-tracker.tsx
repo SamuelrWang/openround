@@ -1,17 +1,17 @@
 import { ExternalLink, Inbox } from "lucide-react";
-import { getCategories, getStartup, getStartups, startupsIn, summarize } from "@/data";
+import { getCategories, getInvestor, getPerson, getStartup, getStartups, startupsIn, summarize } from "@/data";
 import { SearchBox } from "@/design/search";
-import { StartupTable } from "@/design/tracker-table";
-import { ArticleList, CategoryCard, day, FundingTimeline, HeadcountView, InvestorLegend, money, month, RoleTracker, SourceList } from "@/design/ui-blocks";
+import { PortfolioTable, StartupTable } from "@/design/tracker-table";
+import { ArticleList, CategoryCard, day, EntityList, ExperienceList, FundingTimeline, HeadcountView, InvestorLegend, money, month, RoleTracker, SourceList } from "@/design/ui-blocks";
 import { DotBurst } from "@/design/ui-data";
 import { Card, CardHead, ChipLinks, Crumbs, ExternalLinks, Facts, Hero, PageHead } from "@/design/ui-page";
 import { Button, EmptyState, Grid, Logo, Pill, Prose, Stack } from "@/design/ui";
 import { Group, Specimen } from "./specimen";
 
 export async function Tracker() {
-  const [categories, all, s] = await Promise.all([getCategories(), getStartups(), getStartup("modal")]);
+  const [categories, all, s, accel, brett] = await Promise.all([getCategories(), getStartups(), getStartup("modal"), getInvestor("accel"), getPerson("brett-adcock")]);
   const tracked = categories.map((c) => summarize(c, all)).filter((c) => c.count > 0);
-  if (!s) return null;
+  if (!s || !accel || !brett) return null;
   const rows = await startupsIn(s.category.slug);
   return (
     <Group id="tracker" index="09" title="Tracker pages">
@@ -65,12 +65,31 @@ export async function Tracker() {
               date: day(r.date),
               amount: r.amount !== null ? money(r.amount) : null,
               valuation: r.valuation !== null ? `${money(r.valuation)} ${r.basis}-money` : null,
-              participants: r.participants.map((p) => ({ name: p.investor.name, href: `/i/${p.investor.slug}`, kind: p.investor.type, lead: p.lead })),
+              participants: r.participants.map((p) => ({ name: p.investor.name, href: p.investor.href, kind: p.investor.type, lead: p.lead })),
               source: { label: r.source.publisher, href: r.source.url },
             }))}
           />
         </Card>
       </Specimen>
+      <Specimen name="PortfolioTable · investor and angel deals">
+        <Card flush>
+          <PortfolioTable label="Accel deals" rows={accel.deals.map((d) => ({ id: d.round.id, name: d.startup.name, hue: d.startup.hue, href: `/s/${d.startup.slug}`, category: d.startup.category.name, round: d.round.round, date: month(d.round.date), dateKey: d.round.date, amount: d.round.amount, lead: d.lead }))} />
+        </Card>
+      </Specimen>
+      <Grid min="lg">
+        <Specimen name="ExperienceList · person page">
+          <Card>
+            <CardHead title="Experience" />
+            <ExperienceList items={brett.experience.map((e) => ({ org: e.org, title: e.role, years: e.from ? `${month(e.from)} – ${e.to ? month(e.to) : "now"}` : "", outcome: e.outcome }))} />
+          </Card>
+        </Specimen>
+        <Specimen name="EntityList · co-investors, team, alumni">
+          <Card>
+            <CardHead title="Co-investors" />
+            <EntityList items={accel.coinvestors.slice(0, 5).map((c) => ({ name: c.investor.name, href: c.investor.href, hue: c.investor.hue, sub: c.investor.type === "person" ? "Angel" : "Fund", face: c.investor.type === "person", end: <Pill tone="well">{`${c.count}×`}</Pill> }))} />
+          </Card>
+        </Specimen>
+      </Grid>
       <Grid min="lg">
         <Specimen name="RoleTracker">
           <Card>

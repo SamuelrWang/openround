@@ -9,6 +9,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
         brand={SITE_NAME}
         links={[
           { label: "Categories", href: "/#categories" },
+          { label: "Investors", href: "/investors" },
           { label: "Data", href: "/data" },
           { label: "Contribute", href: REPO_URL },
         ]}

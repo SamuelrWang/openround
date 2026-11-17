@@ -3,7 +3,7 @@
 /** The startups table used on category pages: identity, one-liner, round, valuation, raised. Rows open the dossier. */
 import { DataTable, type Column } from "./interactive";
 import { money } from "./ui-blocks";
-import { Identity, StageBadge, STAGES, Text, type Hue, type Stage } from "./ui";
+import { Identity, Pill, StageBadge, STAGES, Text, type Hue, type Stage } from "./ui";
 
 export interface StartupRow {
   id: string;
@@ -27,4 +27,31 @@ const COLUMNS: Column<StartupRow>[] = [
 
 export function StartupTable({ rows, label }: { rows: StartupRow[]; label: string }) {
   return <DataTable label={label} columns={COLUMNS} rows={rows} free initialSort={{ key: "valuation", dir: "desc" }} rowHref={(r) => r.href} />;
+}
+
+export interface DealRow {
+  id: string;
+  name: string;
+  hue: Hue;
+  href: string;
+  category: string;
+  round: string;
+  /** Display date and a sortable key. */
+  date: string;
+  dateKey: string;
+  amount: number | null;
+  lead: boolean;
+}
+
+const DEAL_COLUMNS: Column<DealRow>[] = [
+  { key: "name", label: "Company", sort: (r) => r.name, render: (r) => <Identity name={r.name} hue={r.hue} sub={r.category} size="sm" href={r.href} /> },
+  { key: "round", label: "Round", sort: (r) => r.round, render: (r) => <StageBadge stage={r.round} /> },
+  { key: "lead", label: "Role", sort: (r) => Number(r.lead), render: (r) => (r.lead ? <Pill tone="black">Lead</Pill> : <Text size="small" tone="muted">Participant</Text>) },
+  { key: "date", label: "Date", sort: (r) => r.dateKey, render: (r) => r.date },
+  { key: "amount", label: "Round size", numeric: true, sort: (r) => r.amount ?? -1, render: (r) => (r.amount !== null ? money(r.amount) : <Text tone="faint">Undisclosed</Text>) },
+];
+
+/** An investor's deals: one row per round, newest first; rows open the startup. */
+export function PortfolioTable({ rows, label }: { rows: DealRow[]; label: string }) {
+  return <DataTable label={label} columns={DEAL_COLUMNS} rows={rows} free initialSort={{ key: "date", dir: "desc" }} rowHref={(r) => r.href} />;
 }

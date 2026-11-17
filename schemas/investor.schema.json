@@ -14,25 +14,297 @@
       "type": "string",
       "enum": [
         "vc",
-        "angel",
+        "cvc",
         "accelerator",
         "incubator",
-        "corporate",
+        "studio",
+        "family-office",
+        "angel-syndicate",
         "other"
       ],
-      "description": "vc fund · angel (person or personal vehicle) · accelerator · incubator · corporate · other"
+      "description": "vc · cvc (corporate or corporate venture arm) · accelerator · incubator · studio · family-office · angel-syndicate · other (asset manager, sovereign fund, bank)"
     },
-    "website": {
-      "type": "string",
-      "format": "uri"
+    "hq": {
+      "type": "string"
     },
-    "x": {
-      "type": "string",
-      "format": "uri"
+    "founded": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
     },
-    "linkedin": {
+    "aum_usd_m": {
+      "description": "Assets under management, US$ millions",
+      "type": "number",
+      "minimum": 0
+    },
+    "links": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "website": {
+          "type": "string",
+          "format": "uri"
+        },
+        "x": {
+          "type": "string",
+          "format": "uri"
+        },
+        "linkedin": {
+          "type": "string",
+          "format": "uri"
+        },
+        "github": {
+          "type": "string",
+          "format": "uri"
+        },
+        "youtube": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "additionalProperties": false
+    },
+    "source": {
       "type": "string",
-      "format": "uri"
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Key into this file's sources"
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "thesis": {
+      "description": "Stated focus; the site also computes the actual mix from rounds",
+      "type": "object",
+      "properties": {
+        "stages": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Pre-seed",
+              "Seed",
+              "Series A",
+              "Series B",
+              "Series C",
+              "Series D",
+              "Series E",
+              "Series F",
+              "Series G",
+              "Growth",
+              "Debt",
+              "Grant",
+              "Other"
+            ]
+          }
+        },
+        "check_min_usd_m": {
+          "type": "number"
+        },
+        "check_max_usd_m": {
+          "type": "number"
+        },
+        "categories": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          }
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "Key into this file's sources"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        }
+      },
+      "required": [
+        "source",
+        "confidence"
+      ],
+      "additionalProperties": false
+    },
+    "funds": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "vintage": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "size_usd_m": {
+            "type": "number"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$",
+            "description": "Key into this file's sources"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "source",
+          "confidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "program": {
+      "description": "Accelerators and incubators: the standard deal",
+      "type": "object",
+      "properties": {
+        "terms": {
+          "type": "string",
+          "minLength": 1
+        },
+        "application_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "next_deadline": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "Key into this file's sources"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        }
+      },
+      "required": [
+        "terms",
+        "source",
+        "confidence"
+      ],
+      "additionalProperties": false
+    },
+    "batches": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "start": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+          },
+          "end": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$",
+            "description": "Key into this file's sources"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "source",
+          "confidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "press": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "outlet": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "press",
+              "feature",
+              "podcast",
+              "video",
+              "talk",
+              "news"
+            ]
+          },
+          "retrieved": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "required": [
+          "date",
+          "title",
+          "url",
+          "type",
+          "retrieved"
+        ],
+        "additionalProperties": false
+      }
     },
     "sources": {
       "type": "object",
@@ -84,28 +356,15 @@
         ],
         "additionalProperties": false
       }
-    },
-    "source": {
-      "type": "string",
-      "pattern": "^[a-z0-9-]+$",
-      "description": "Key into this file's sources"
-    },
-    "confidence": {
-      "type": "string",
-      "enum": [
-        "high",
-        "medium",
-        "low"
-      ]
     }
   },
   "required": [
     "id",
     "name",
     "type",
-    "sources",
     "source",
-    "confidence"
+    "confidence",
+    "sources"
   ],
   "additionalProperties": false
 }

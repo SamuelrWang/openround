@@ -45,7 +45,7 @@ const pageOf = (c: YC) => `https://www.ycombinator.com/companies/${c.slug}`;
 
 function ensureYC(c: YC) {
   if (existsSync(dataPath("investors", "y-combinator.yaml"))) return;
-  writeInvestor({ id: "y-combinator", name: "Y Combinator", type: "accelerator", website: "https://www.ycombinator.com", source: "yc", confidence: "high", sources: { yc: { url: pageOf(c), title: `${c.name} — Y Combinator company page`, publisher: "Y Combinator", kind: "database", retrieved: now } } });
+  writeInvestor({ id: "y-combinator", name: "Y Combinator", type: "accelerator", links: { website: "https://www.ycombinator.com" }, source: "yc", confidence: "high", sources: { yc: { url: pageOf(c), title: `${c.name} — Y Combinator company page`, publisher: "Y Combinator", kind: "database", retrieved: now } } });
 }
 
 function apply(doc: StartupDoc, c: YC) {

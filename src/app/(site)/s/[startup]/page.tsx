@@ -39,7 +39,7 @@ export default async function Dossier({ params }: PageProps<"/s/[startup]">) {
         <StageBadge stage={s.stage} />
         <PillLink href={`/c/${s.category.slug}`} tone="ink">{s.category.name}</PillLink>
         {s.programs.map((p) => (
-          <PillLink key={p.investor.slug} href={`/i/${p.investor.slug}`} tone="info">{`${p.investor.name}${p.batch ? ` ${p.batch}` : ""}`}</PillLink>
+          <PillLink key={p.investor.slug} href={p.investor.href} tone="info">{`${p.investor.name}${p.batch ? ` ${p.batch}` : ""}`}</PillLink>
         ))}
         {s.tags.map((t) => (
           <Pill key={t} tone="outline">{t}</Pill>
@@ -75,7 +75,7 @@ export default async function Dossier({ params }: PageProps<"/s/[startup]">) {
                   date: day(r.date),
                   amount: r.amount !== null ? money(r.amount) : null,
                   valuation: valuationNote(r.valuation, r.basis),
-                  participants: r.participants.map((p) => ({ name: p.investor.name, href: `/i/${p.investor.slug}`, kind: p.investor.type, lead: p.lead })),
+                  participants: r.participants.map((p) => ({ name: p.investor.name, href: p.investor.href, kind: p.investor.type, lead: p.lead })),
                   source: { label: r.source.publisher || new URL(r.source.url).host, href: r.source.url },
                 }))}
               />
@@ -116,8 +116,8 @@ export default async function Dossier({ params }: PageProps<"/s/[startup]">) {
               <CardHead title="People" />
               <List>
                 {s.people.map((p) => (
-                  <ListRow key={p.name} tight end={p.linkedin ? <Button href={p.linkedin} size="sm" variant="ghost">LinkedIn</Button> : undefined}>
-                    <Identity name={p.name} sub={p.founder && !/founder/i.test(p.role) ? `${p.role} · Founder` : p.role} face hue="well" />
+                  <ListRow key={p.slug} tight href={`/people/${p.slug}`}>
+                    <Identity name={p.name} sub={p.founder && !/founder/i.test(p.role) ? `${p.role} · Founder` : p.role} face hue={p.hue} />
                   </ListRow>
                 ))}
               </List>
@@ -147,7 +147,7 @@ export default async function Dossier({ params }: PageProps<"/s/[startup]">) {
               <CardHead title="Investors" sub={`${s.investors.length}`} />
               <List>
                 {s.investors.map(({ investor: i, rounds, led }) => (
-                  <ListRow key={i.slug} tight href={`/i/${i.slug}`} end={<Text size="micro" tone="muted">{rounds ? `${rounds} ${rounds === 1 ? "round" : "rounds"}` : "Program"}</Text>}>
+                  <ListRow key={i.slug} tight href={i.href} end={<Text size="micro" tone="muted">{rounds ? `${rounds} ${rounds === 1 ? "round" : "rounds"}` : "Program"}</Text>}>
                     <Identity name={i.name} hue={i.hue} face size="sm" sub={led.length ? `Led ${led.join(", ")}` : INVESTOR_LABEL[i.type]} />
                   </ListRow>
                 ))}
@@ -173,7 +173,7 @@ export default async function Dossier({ params }: PageProps<"/s/[startup]">) {
             <SourceList items={s.sources.map((x) => ({ title: x.title, url: x.url, meta: [x.publisher, x.published ? day(x.published) : null, `retrieved ${day(x.retrieved)}`].filter(Boolean).join(" · ") }))} />
             <Row gap={2} wrap>
               <Button href={editUrl(file)} size="sm" icon={Pencil}>Suggest an edit</Button>
-              <Button href={issueUrl("correction.yml", { title: `Correction: ${s.name}`, startup: s.slug })} size="sm" variant="ghost" icon={Flag}>Report an issue</Button>
+              <Button href={issueUrl("correction.yml", { title: `Correction: ${s.name}`, page: `/s/${s.slug}` })} size="sm" variant="ghost" icon={Flag}>Report an issue</Button>
             </Row>
           </Card>
         </Stack>

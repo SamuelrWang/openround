@@ -25,12 +25,13 @@ export interface Source {
   retrieved: string;
 }
 
+/** Anything that can sit in a round: an investing organisation or a person investing personally. */
 export interface Investor {
   slug: string;
   name: string;
-  type: InvestorType;
+  type: InvestorType | "person";
   hue: Hue;
-  website: string;
+  href: string;
 }
 
 export interface FundingRound {
@@ -48,11 +49,66 @@ export interface FundingRound {
 }
 
 export interface Person {
+  slug: string;
   name: string;
   role: string;
   founder: boolean;
-  linkedin: string;
-  x: string;
+  hue: Hue;
+}
+
+export interface MediaItem {
+  date: string;
+  title: string;
+  outlet: string;
+  url: string;
+  type: string;
+}
+
+/** One deal an investor (org or person) took part in. */
+export interface Deal {
+  startup: Startup;
+  round: FundingRound;
+  lead: boolean;
+}
+
+export interface PersonProfile {
+  slug: string;
+  name: string;
+  hue: Hue;
+  headline: string;
+  location: string;
+  links: { website: string; x: string; linkedin: string; github: string; youtube: string };
+  /** Tracked startups this person founded or works at. */
+  companies: { startup: Startup; role: string; founder: boolean; from: string; to: string }[];
+  experience: { org: string; role: string; from: string; to: string; outcome: string; source: Source }[];
+  education: { school: string; degree: string; year: string; source: Source }[];
+  affiliations: { investor: Investor; role: string; from: string; to: string; source: Source }[];
+  deals: Deal[];
+  cofounders: { person: Investor; startup: Startup }[];
+  coinvestors: { investor: Investor; count: number }[];
+  media: MediaItem[];
+  sources: Source[];
+}
+
+export interface InvestorProfile {
+  investor: Investor;
+  type: InvestorType;
+  hq: string;
+  founded: string;
+  aum: number | null;
+  links: { website: string; x: string; linkedin: string; github: string; youtube: string };
+  thesis: { stages: string[]; checkMin: number | null; checkMax: number | null; categories: Category[] } | null;
+  funds: { name: string; vintage: string; size: number | null }[];
+  program: { terms: string; applicationUrl: string; nextDeadline: string } | null;
+  batches: { name: string; start: string; end: string; size: number | null }[];
+  team: { person: Investor; role: string }[];
+  deals: Deal[];
+  alumni: { startup: Startup; batch: string; year: string }[];
+  coinvestors: { investor: Investor; count: number }[];
+  categoryMix: { category: Category; count: number }[];
+  exits: Startup[];
+  media: MediaItem[];
+  sources: Source[];
 }
 
 export interface Program {

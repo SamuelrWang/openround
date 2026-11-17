@@ -1,0 +1,25 @@
+name: Request removal
+description: Ask us to remove or correct information about you.
+title: "Removal request: "
+labels: ["privacy"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The page path, e.g. /people/jane-doe.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What should be removed or changed
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I am the person on this page, or authorised to act for them.
+          required: true

@@ -5,7 +5,8 @@
 
 export const STARTUP_STAGES = ["Pre-seed", "Seed", "Series A", "Series B", "Series C", "Series D+", "Public", "Acquired"] as const;
 export const ROUND_TYPES = ["Pre-seed", "Seed", "Series A", "Series B", "Series C", "Series D", "Series E", "Series F", "Series G", "Growth", "Debt", "Grant", "Other"] as const;
-export const INVESTOR_TYPES = ["vc", "angel", "accelerator", "incubator", "corporate", "other"] as const;
+/** Investing organisations. Individual angels are people (data/people/), not investors. */
+export const INVESTOR_TYPES = ["vc", "cvc", "accelerator", "incubator", "studio", "family-office", "angel-syndicate", "other"] as const;
 export const CONFIDENCE = ["high", "medium", "low"] as const;
 export const SOURCE_KINDS = ["company", "press", "registry", "database", "ats", "feed", "manual"] as const;
 export const ATS_TYPES = ["greenhouse", "lever", "ashby", "other", "none"] as const;
@@ -39,7 +40,7 @@ export interface SheetDef {
   about: string;
 }
 
-export type SheetName = "Categories" | "Sources" | "Startups" | "People" | "Investors" | "Rounds" | "RoundParticipants" | "Programs" | "Roles" | "News" | "Headcount" | "Leads";
+export type SheetName = "Categories" | "Sources" | "Startups" | "People" | "Team" | "Investors" | "Funds" | "Affiliations" | "Rounds" | "RoundParticipants" | "Programs" | "Roles" | "News" | "Headcount" | "Leads";
 
 const SOURCE_COLS: Col[] = [
   { key: "source_id", type: "ref", ref: "Sources", required: true, width: 14, note: "Sources.id backing this row" },
@@ -106,29 +107,73 @@ export const SHEETS: SheetDef[] = [
   {
     name: "People",
     sourced: true,
-    about: "Founders and executives.",
+    about: "Founders, executives, angels and fund partners. Public professional facts only.",
     cols: [
-      { key: "id", type: "id", required: true, width: 26 },
-      { key: "startup_id", type: "ref", ref: "Startups", required: true, width: 18 },
+      { key: "id", type: "id", required: true, width: 22 },
       { key: "name", type: "string", required: true, width: 22 },
+      { key: "headline", type: "string", required: true, width: 32 },
+      { key: "location", type: "string", width: 18 },
+      { key: "website", type: "url", width: 26 },
+      { key: "x", type: "url", width: 26 },
+      { key: "linkedin", type: "url", width: 34 },
+      { key: "github", type: "url", width: 26 },
+      ...SOURCE_COLS,
+    ],
+  },
+  {
+    name: "Team",
+    sourced: true,
+    about: "Who works at each startup, and who founded it.",
+    cols: [
+      { key: "id", type: "id", required: true, width: 32 },
+      { key: "startup_id", type: "ref", ref: "Startups", required: true, width: 18 },
+      { key: "person_id", type: "ref", ref: "People", required: true, width: 22 },
       { key: "role", type: "string", required: true, width: 22 },
       { key: "founder", type: "enum", values: YES_NO, required: true, width: 9 },
-      { key: "linkedin", type: "url", width: 34 },
-      { key: "x", type: "url", width: 26 },
       ...SOURCE_COLS,
     ],
   },
   {
     name: "Investors",
     sourced: true,
-    about: "Funds, angels, accelerators, incubators and corporates. One row per investing entity.",
+    about: "Investing organisations: funds, corporates, accelerators, incubators, studios, family offices, syndicates.",
     cols: [
       { key: "id", type: "id", required: true, width: 24 },
       { key: "name", type: "string", required: true, width: 28 },
-      { key: "type", type: "enum", values: INVESTOR_TYPES, required: true, width: 12 },
+      { key: "type", type: "enum", values: INVESTOR_TYPES, required: true, width: 14 },
+      { key: "hq", type: "string", width: 18 },
+      { key: "founded", type: "int", width: 9 },
+      { key: "aum_usd_m", type: "number", width: 12 },
       { key: "website", type: "url", width: 28 },
       { key: "x", type: "url", width: 26 },
       { key: "linkedin", type: "url", width: 34 },
+      ...SOURCE_COLS,
+    ],
+  },
+  {
+    name: "Funds",
+    sourced: true,
+    about: "Named funds raised by investors.",
+    cols: [
+      { key: "id", type: "id", required: true, width: 30 },
+      { key: "investor_id", type: "ref", ref: "Investors", required: true, width: 22 },
+      { key: "name", type: "string", required: true, width: 26 },
+      { key: "vintage", type: "int", width: 9 },
+      { key: "size_usd_m", type: "number", width: 12 },
+      ...SOURCE_COLS,
+    ],
+  },
+  {
+    name: "Affiliations",
+    sourced: true,
+    about: "People's roles at investors (partner, GP, scout).",
+    cols: [
+      { key: "id", type: "id", required: true, width: 32 },
+      { key: "person_id", type: "ref", ref: "People", required: true, width: 22 },
+      { key: "investor_id", type: "ref", ref: "Investors", required: true, width: 22 },
+      { key: "role", type: "string", required: true, width: 20 },
+      { key: "from", type: "date", width: 10 },
+      { key: "to", type: "date", width: 10 },
       ...SOURCE_COLS,
     ],
   },
@@ -154,7 +199,7 @@ export const SHEETS: SheetDef[] = [
     cols: [
       { key: "id", type: "id", required: true, width: 40, note: "round_id:investor_id" },
       { key: "round_id", type: "ref", ref: "Rounds", required: true, width: 24 },
-      { key: "investor_id", type: "ref", ref: "Investors", required: true, width: 24 },
+      { key: "investor_id", type: "string", required: true, width: 24, note: "Investors.id, or People.id for a person investing personally" },
       { key: "lead", type: "enum", values: YES_NO, required: true, width: 7 },
       ...SOURCE_COLS,
     ],

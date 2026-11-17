@@ -7,7 +7,7 @@ import { Button, Page, Row, Split, Stack, Text } from "@/design/ui";
 
 export const metadata: Metadata = { title: "Data · Atlas" };
 
-const TABLES = ["startups", "people", "rounds", "roundparticipants", "investors", "programs", "headcount", "news", "roles", "sources", "categories", "leads"];
+const TABLES = ["startups", "people", "team", "rounds", "roundparticipants", "investors", "funds", "affiliations", "programs", "headcount", "news", "roles", "sources", "categories", "leads"];
 
 export default async function DataPage() {
   const [startups, investors] = await Promise.all([getStartups(), getInvestors()]);

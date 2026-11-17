@@ -205,9 +205,9 @@ export function CategoryCard({ name, label, href, count, raised, mix, top }: { n
 
 /* ---------- Dossier blocks ---------- */
 
-export type InvestorKind = "vc" | "angel" | "accelerator" | "incubator" | "corporate" | "other";
-const INVESTOR_TONE: Record<InvestorKind, PillTone> = { vc: "well", angel: "tint", accelerator: "info", incubator: "info", corporate: "outline", other: "outline" };
-export const INVESTOR_KIND_LABEL: Record<InvestorKind, string> = { vc: "Fund", angel: "Angel", accelerator: "Accelerator", incubator: "Incubator", corporate: "Corporate", other: "Other" };
+export type InvestorKind = "vc" | "cvc" | "accelerator" | "incubator" | "studio" | "family-office" | "angel-syndicate" | "other" | "person";
+const INVESTOR_TONE: Record<InvestorKind, PillTone> = { vc: "well", cvc: "outline", accelerator: "info", incubator: "info", studio: "info", "family-office": "outline", "angel-syndicate": "tint", other: "outline", person: "tint" };
+export const INVESTOR_KIND_LABEL: Record<InvestorKind, string> = { vc: "Fund", cvc: "Corporate", accelerator: "Accelerator", incubator: "Incubator", studio: "Studio", "family-office": "Family office", "angel-syndicate": "Syndicate", other: "Other", person: "Angel" };
 
 /** Pill per investor, toned by kind; links to the investor. */
 export function InvestorPill({ name, href, kind }: { name: string; href: string; kind: InvestorKind }) {
@@ -222,7 +222,7 @@ export function InvestorPill({ name, href, kind }: { name: string; href: string;
 export function InvestorLegend() {
   return (
     <div className={cx(b.row, b.g2, b.wrap)}>
-      {(["vc", "angel", "accelerator", "corporate"] as const).map((k) => (
+      {(["vc", "person", "accelerator", "cvc"] as const).map((k) => (
         <Pill key={k} tone={INVESTOR_TONE[k]} dot>
           {INVESTOR_KIND_LABEL[k]}
         </Pill>
@@ -370,4 +370,51 @@ export function HeadcountView({ points }: { points: { label: string; count: numb
   }
   const p = points[0];
   return <Figure value={p.count.toLocaleString("en-US")} label={`${p.label} · ${p.source}`} size="lead" />;
+}
+
+/** People or organisations as rows: mark, name, a short line, and a value on the right. */
+export function EntityList({ items, empty }: { items: { name: string; href: string; hue: Hue; sub?: string; end?: ReactNode; face?: boolean }[]; empty?: string }) {
+  if (!items.length) return empty ? <Text size="small" tone="muted">{empty}</Text> : null;
+  return (
+    <List>
+      {items.map((i) => (
+        <ListRow key={i.href + (i.sub ?? "")} tight href={i.href} end={i.end}>
+          <Identity name={i.name} hue={i.hue} sub={i.sub} face={i.face} size="sm" />
+        </ListRow>
+      ))}
+    </List>
+  );
+}
+
+/** Roles over time: title, organisation, years, and an outcome when there is one. */
+export function ExperienceList({ items }: { items: { title: string; org: string; years: string; outcome?: string; href?: string }[] }) {
+  return (
+    <List>
+      {items.map((x) => {
+        const body = (
+          <>
+            <div className={b.grow}>
+              <div className={b.stack}>
+                <Text weight="medium">{x.org}</Text>
+                <Text size="small" tone="muted">{x.title}</Text>
+              </div>
+            </div>
+            <div className={s.end}>
+              {x.outcome && <Pill tone="outline">{x.outcome}</Pill>}
+              {x.years && <Text size="small" tone="muted">{x.years}</Text>}
+            </div>
+          </>
+        );
+        return x.href ? (
+          <Link key={x.org + x.title} href={x.href} className={cx(s.listRow, s.listRowTight)}>
+            {body}
+          </Link>
+        ) : (
+          <div key={x.org + x.title} className={cx(s.listRow, s.listRowTight)}>
+            {body}
+          </div>
+        );
+      })}
+    </List>
+  );
 }

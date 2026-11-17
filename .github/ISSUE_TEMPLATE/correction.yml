@@ -1,13 +1,13 @@
 name: Report a correction
-description: Something on a startup's page is wrong or missing.
+description: Something on a startup, investor or person page is wrong or missing.
 title: "Correction: "
 labels: ["correction"]
 body:
   - type: input
-    id: startup
+    id: page
     attributes:
-      label: Startup id
-      description: The last part of the page URL, e.g. supabase for /s/supabase.
+      label: Page
+      description: The page path, e.g. /s/supabase or /people/paul-copplestone.
     validations:
       required: true
   - type: textarea

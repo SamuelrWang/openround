@@ -165,9 +165,10 @@
       "items": {
         "type": "object",
         "properties": {
-          "name": {
+          "person": {
             "type": "string",
-            "minLength": 1
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "description": "Person id from data/people/"
           },
           "role": {
             "type": "string",
@@ -176,13 +177,13 @@
           "founder": {
             "type": "boolean"
           },
-          "linkedin": {
+          "from": {
             "type": "string",
-            "format": "uri"
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
           },
-          "x": {
+          "to": {
             "type": "string",
-            "format": "uri"
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
           },
           "source": {
             "type": "string",
@@ -199,7 +200,7 @@
           }
         },
         "required": [
-          "name",
+          "person",
           "role",
           "founder",
           "source",
@@ -255,7 +256,7 @@
           },
           "leads": {
             "default": [],
-            "description": "Investor ids that led or co-led",
+            "description": "Ids that led or co-led: investors (data/investors/) or people investing personally (data/people/)",
             "type": "array",
             "items": {
               "type": "string",
@@ -264,7 +265,7 @@
           },
           "investors": {
             "default": [],
-            "description": "Other participating investor ids",
+            "description": "Other participants: investor or person ids",
             "type": "array",
             "items": {
               "type": "string",

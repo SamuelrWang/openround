@@ -25,15 +25,39 @@ export const SourceDef = z.strictObject({
 
 export const CategoriesFile = z.array(z.strictObject({ id: slug, name: z.string().min(1), label: z.string().min(1) }));
 
+const socials = z.strictObject({ website: url.optional(), x: url.optional(), linkedin: url.optional(), github: url.optional(), youtube: url.optional() });
+const media = z.array(z.strictObject({ date, title: z.string().min(1), outlet: z.string().optional(), url, type: z.enum(["press", "feature", "podcast", "video", "talk", "news"]), retrieved: day })).default([]);
+
 export const InvestorFile = z.strictObject({
   id: slug,
   name: z.string().min(1),
-  type: z.enum(INVESTOR_TYPES).describe("vc fund · angel (person or personal vehicle) · accelerator · incubator · corporate · other"),
-  website: url.optional(),
-  x: url.optional(),
-  linkedin: url.optional(),
-  sources: z.record(sourceKey, SourceDef),
+  type: z.enum(INVESTOR_TYPES).describe("vc · cvc (corporate or corporate venture arm) · accelerator · incubator · studio · family-office · angel-syndicate · other (asset manager, sovereign fund, bank)"),
+  hq: z.string().optional(),
+  founded: z.number().int().optional(),
+  aum_usd_m: z.number().nonnegative().optional().describe("Assets under management, US$ millions"),
+  links: socials.default({}),
   ...cited,
+  thesis: z.strictObject({ stages: z.array(z.enum(ROUND_TYPES)).default([]), check_min_usd_m: z.number().optional(), check_max_usd_m: z.number().optional(), categories: z.array(slug).default([]), ...cited }).optional().describe("Stated focus; the site also computes the actual mix from rounds"),
+  funds: z.array(z.strictObject({ name: z.string().min(1), vintage: z.number().int().optional(), size_usd_m: z.number().optional(), ...cited })).default([]),
+  program: z.strictObject({ terms: z.string().min(1), application_url: url.optional(), next_deadline: day.optional(), ...cited }).optional().describe("Accelerators and incubators: the standard deal"),
+  batches: z.array(z.strictObject({ name: z.string().min(1), start: date.optional(), end: date.optional(), size: z.number().int().optional(), ...cited })).default([]),
+  press: media,
+  sources: z.record(sourceKey, SourceDef),
+});
+
+export const PersonFile = z.strictObject({
+  id: slug,
+  name: z.string().min(1),
+  headline: z.string().min(1).describe("Current role in a few words"),
+  location: z.string().optional().describe("City or region only; never a home address"),
+  links: socials.default({}),
+  ...cited,
+  /** Untracked companies only; roles at tracked startups come from each startup's people list. */
+  experience: z.array(z.strictObject({ org: z.string().min(1), role: z.string().min(1), from: date.optional(), to: date.optional(), outcome: z.string().optional().describe("e.g. Acquired by X, 2018"), ...cited })).default([]),
+  education: z.array(z.strictObject({ school: z.string().min(1), degree: z.string().optional(), year: z.number().int().optional(), ...cited })).default([]),
+  affiliations: z.array(z.strictObject({ investor: slug, role: z.string().min(1), from: date.optional(), to: date.optional(), ...cited })).default([]).describe("Partner, GP or scout roles at investors in data/investors/"),
+  media: media.describe("Talks, podcasts, interviews, press"),
+  sources: z.record(sourceKey, SourceDef),
 });
 
 export const StartupFile = z.strictObject({
@@ -63,7 +87,7 @@ export const StartupFile = z.strictObject({
   news_query: z.string().optional().describe("News search phrase when the name alone is ambiguous"),
   last_verified: day,
   ...cited,
-  people: z.array(z.strictObject({ name: z.string().min(1), role: z.string().min(1), founder: z.boolean(), linkedin: url.optional(), x: url.optional(), ...cited })).default([]),
+  people: z.array(z.strictObject({ person: slug.describe("Person id from data/people/"), role: z.string().min(1), founder: z.boolean(), from: date.optional(), to: date.optional(), ...cited })).default([]),
   rounds: z
     .array(
       z.strictObject({
@@ -72,8 +96,8 @@ export const StartupFile = z.strictObject({
         amount_usd_m: money.optional(),
         valuation_usd_m: money.optional(),
         valuation_basis: z.enum(VALUATION_BASIS).optional(),
-        leads: z.array(slug).default([]).describe("Investor ids that led or co-led"),
-        investors: z.array(slug).default([]).describe("Other participating investor ids"),
+        leads: z.array(slug).default([]).describe("Ids that led or co-led: investors (data/investors/) or people investing personally (data/people/)"),
+        investors: z.array(slug).default([]).describe("Other participants: investor or person ids"),
         ...cited,
       }),
     )
@@ -116,6 +140,7 @@ export const LeadsFile = z.strictObject({
 
 export type StartupDoc = z.infer<typeof StartupFile>;
 export type InvestorDoc = z.infer<typeof InvestorFile>;
+export type PersonDoc = z.infer<typeof PersonFile>;
 export type CategoryDoc = z.infer<typeof CategoriesFile>[number];
 export type RolesDoc = z.infer<typeof RolesFile>;
 export type NewsDoc = z.infer<typeof NewsFile>;

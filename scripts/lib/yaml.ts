@@ -9,7 +9,7 @@ export const today = () => new Date().toISOString().slice(0, 10);
 
 function ordered<T extends Record<string, unknown>>(doc: T, order: string[]): T {
   const out: Record<string, unknown> = {};
-  for (const k of order) if (doc[k] !== undefined && !(Array.isArray(doc[k]) && (doc[k] as unknown[]).length === 0 && !["roles", "items"].includes(k))) out[k] = doc[k];
+  for (const k of order) if (doc[k] !== undefined && !(Array.isArray(doc[k]) && (doc[k] as unknown[]).length === 0 && !["roles", "items"].includes(k)) && !(k === "links" && doc[k] && typeof doc[k] === "object" && !Object.keys(doc[k] as object).length)) out[k] = doc[k];
   for (const k of Object.keys(doc)) if (!(k in out) && doc[k] !== undefined && !order.includes(k)) out[k] = doc[k];
   return out as T;
 }
@@ -27,7 +27,10 @@ export function writeStartup(doc: Record<string, unknown> & { id: string }) {
   write(dataPath("startups", `${doc.id}.yaml`), ordered(doc, STARTUP_KEY_ORDER), "startup.schema.json");
 }
 export function writeInvestor(doc: Record<string, unknown> & { id: string }) {
-  write(dataPath("investors", `${doc.id}.yaml`), ordered(doc, ["id", "name", "type", "website", "x", "linkedin", "source", "confidence", "sources"]), "investor.schema.json");
+  write(dataPath("investors", `${doc.id}.yaml`), ordered(doc, ["id", "name", "type", "hq", "founded", "aum_usd_m", "links", "source", "confidence", "thesis", "funds", "program", "batches", "press", "sources"]), "investor.schema.json");
+}
+export function writePerson(doc: Record<string, unknown> & { id: string }) {
+  write(dataPath("people", `${doc.id}.yaml`), ordered(doc, ["id", "name", "headline", "location", "links", "source", "confidence", "experience", "education", "affiliations", "media", "sources"]), "person.schema.json");
 }
 export function writeCategories(list: unknown[]) {
   write(dataPath("categories.yaml"), list, "categories.schema.json");

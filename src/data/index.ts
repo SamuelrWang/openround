@@ -5,7 +5,8 @@
  */
 import { STARTUP_STAGES } from "./schema";
 import { formatIssue, loadStore, type Store } from "./store";
-import type { Article, Category, Confidence, FundingRound, Hue, Investor, InvestorType, SearchItem, Source, Stage, Startup } from "./types";
+import type { SourceDoc } from "./files";
+import type { Article, Category, Confidence, Deal, FundingRound, Hue, Investor, InvestorProfile, InvestorType, MediaItem, PersonProfile, SearchItem, Source, Stage, Startup } from "./types";
 
 export * from "./types";
 
@@ -19,20 +20,42 @@ function hueOf(s: string): Hue {
 interface Db {
   categories: Category[];
   startups: Startup[];
+  /** Organisations only. */
   investors: Investor[];
+  people: PersonProfile[];
+  investorProfiles: InvestorProfile[];
+}
+
+const toSource = (prefix: string, sources: Record<string, SourceDoc>) => (k: string): Source => {
+  const x = sources[k];
+  return { id: `${prefix}:${k}`, url: x.url, title: x.title, publisher: x.publisher ?? "", kind: x.kind, published: x.published ?? "", retrieved: x.retrieved };
+};
+const byDate = (a: Source, b: Source) => (b.published || b.retrieved).localeCompare(a.published || a.retrieved);
+const linksOf = (l: { website?: string; x?: string; linkedin?: string; github?: string; youtube?: string }) => ({ website: l.website ?? "", x: l.x ?? "", linkedin: l.linkedin ?? "", github: l.github ?? "", youtube: l.youtube ?? "" });
+
+/** Count co-participants across deals, excluding the subject. */
+function coCount(deals: Deal[], self: string) {
+  const m = new Map<string, { investor: Investor; count: number }>();
+  for (const d of deals)
+    for (const p of d.round.participants) {
+      if (p.investor.slug === self) continue;
+      const e = m.get(p.investor.slug) ?? { investor: p.investor, count: 0 };
+      e.count++;
+      m.set(p.investor.slug, e);
+    }
+  return [...m.values()].sort((a, b) => b.count - a.count || a.investor.name.localeCompare(b.investor.name));
 }
 
 let cache: Promise<Db> | null = null;
 
 function build(store: Store): Db {
   const categories: Category[] = store.categories.map((c) => ({ slug: c.id, name: c.name, label: c.label }));
-  const investors = new Map<string, Investor>(store.investors.map((r) => [r.id, { slug: r.id, name: r.name, type: r.type as InvestorType, hue: hueOf(r.id), website: r.website ?? "" }]));
+  const investors = new Map<string, Investor>(store.investors.map((r) => [r.id, { slug: r.id, name: r.name, type: r.type as InvestorType, hue: hueOf(r.id), href: `/investors/${r.id}` }]));
+  const personRefs = new Map<string, Investor>(store.people.map((r) => [r.id, { slug: r.id, name: r.name, type: "person" as const, hue: hueOf(r.id), href: `/people/${r.id}` }]));
+  const participant = (id: string) => investors.get(id) ?? personRefs.get(id)!;
 
   const startups = store.startups.map((d): Startup => {
-    const source = (k: string): Source => {
-      const x = d.sources[k];
-      return { id: `${d.id}:${k}`, url: x.url, title: x.title, publisher: x.publisher ?? "", kind: x.kind, published: x.published ?? "", retrieved: x.retrieved };
-    };
+    const source = toSource(d.id, d.sources);
     const rounds: FundingRound[] = d.rounds
       .map((x) => ({
         id: `${d.id}:${x.round}:${x.date}`,
@@ -41,7 +64,7 @@ function build(store: Store): Db {
         amount: x.amount_usd_m ?? null,
         valuation: x.valuation_usd_m ?? null,
         basis: (x.valuation_basis ?? "") as FundingRound["basis"],
-        participants: [...x.leads.map((id) => ({ investor: investors.get(id)!, lead: true })), ...x.investors.map((id) => ({ investor: investors.get(id)!, lead: false }))],
+        participants: [...x.leads.map((id) => ({ investor: participant(id), lead: true })), ...x.investors.map((id) => ({ investor: participant(id), lead: false }))],
         source: source(x.source),
         confidence: x.confidence as Confidence,
       }))
@@ -81,7 +104,7 @@ function build(store: Store): Db {
       links: { website: d.links.website, careers: d.links.careers ?? "", x: d.links.x ?? "", linkedin: d.links.linkedin ?? "", instagram: d.links.instagram ?? "", github: d.links.github ?? "", youtube: d.links.youtube ?? "", other: d.links.other ?? [] },
       rounds,
       investors: [...inv.values()].sort((a, b) => b.led.length - a.led.length || b.rounds - a.rounds || a.investor.name.localeCompare(b.investor.name)),
-      people: d.people.map((p) => ({ name: p.name, role: p.role, founder: p.founder, linkedin: p.linkedin ?? "", x: p.x ?? "" })).sort((a, b) => Number(b.founder) - Number(a.founder)),
+      people: d.people.map((p) => ({ slug: p.person, name: personRefs.get(p.person)!.name, role: p.role, founder: p.founder, hue: personRefs.get(p.person)!.hue })).sort((a, b) => Number(b.founder) - Number(a.founder)),
       programs,
       roles: (roleFile?.roles ?? [])
         .filter((x) => x.status === "open")
@@ -96,7 +119,70 @@ function build(store: Store): Db {
     };
   });
 
-  return { categories, startups, investors: [...investors.values()] };
+  const dealsOf = (id: string): Deal[] =>
+    startups
+      .flatMap((s) => s.rounds.map((round) => ({ startup: s, round, lead: round.participants.find((p) => p.investor.slug === id)?.lead })))
+      .filter((d): d is Deal => d.lead !== undefined)
+      .sort((a, b) => b.round.date.localeCompare(a.round.date));
+  const mediaOf = (m: { date: string; title: string; outlet?: string; url: string; type: string }[]): MediaItem[] => m.map((x) => ({ date: x.date, title: x.title, outlet: x.outlet ?? "", url: x.url, type: x.type })).sort((a, b) => b.date.localeCompare(a.date));
+
+  const people: PersonProfile[] = store.people.map((d) => {
+    const src = toSource(`person:${d.id}`, d.sources);
+    const companies = startups.flatMap((s) => {
+      const doc = store.startups.find((x) => x.id === s.slug)!;
+      return doc.people.filter((p) => p.person === d.id).map((p) => ({ startup: s, role: p.role, founder: p.founder, from: p.from ?? "", to: p.to ?? "" }));
+    });
+    const deals = dealsOf(d.id);
+    const cofounders = companies.flatMap((c) => c.startup.people.filter((p) => p.slug !== d.id && p.founder).map((p) => ({ person: personRefs.get(p.slug)!, startup: c.startup })));
+    return {
+      slug: d.id,
+      name: d.name,
+      hue: hueOf(d.id),
+      headline: d.headline,
+      location: d.location ?? "",
+      links: linksOf(d.links),
+      companies,
+      experience: d.experience.map((e) => ({ org: e.org, role: e.role, from: e.from ?? "", to: e.to ?? "", outcome: e.outcome ?? "", source: src(e.source) })),
+      education: d.education.map((e) => ({ school: e.school, degree: e.degree ?? "", year: e.year ? String(e.year) : "", source: src(e.source) })),
+      affiliations: d.affiliations.map((a) => ({ investor: investors.get(a.investor)!, role: a.role, from: a.from ?? "", to: a.to ?? "", source: src(a.source) })),
+      deals,
+      cofounders,
+      coinvestors: coCount(deals, d.id),
+      media: mediaOf(d.media),
+      sources: Object.keys(d.sources).map(src).sort(byDate),
+    };
+  });
+
+  const investorProfiles: InvestorProfile[] = store.investors.map((d) => {
+    const src = toSource(`investor:${d.id}`, d.sources);
+    const deals = dealsOf(d.id);
+    const backed = [...new Map(deals.map((x) => [x.startup.slug, x.startup])).values()];
+    const alumni = startups.flatMap((s) => s.programs.filter((p) => p.investor.slug === d.id).map((p) => ({ startup: s, batch: p.batch, year: p.year })));
+    const mixMap = new Map<string, number>();
+    for (const s of [...backed, ...alumni.map((a) => a.startup)].filter((x, i, a) => a.indexOf(x) === i)) mixMap.set(s.category.slug, (mixMap.get(s.category.slug) ?? 0) + 1);
+    return {
+      investor: investors.get(d.id)!,
+      type: d.type,
+      hq: d.hq ?? "",
+      founded: d.founded ? String(d.founded) : "",
+      aum: d.aum_usd_m ?? null,
+      links: linksOf(d.links),
+      thesis: d.thesis ? { stages: d.thesis.stages, checkMin: d.thesis.check_min_usd_m ?? null, checkMax: d.thesis.check_max_usd_m ?? null, categories: d.thesis.categories.map((c) => categories.find((x) => x.slug === c)!) } : null,
+      funds: d.funds.map((f) => ({ name: f.name, vintage: f.vintage ? String(f.vintage) : "", size: f.size_usd_m ?? null })).sort((a, b) => b.vintage.localeCompare(a.vintage)),
+      program: d.program ? { terms: d.program.terms, applicationUrl: d.program.application_url ?? "", nextDeadline: d.program.next_deadline ?? "" } : null,
+      batches: d.batches.map((b) => ({ name: b.name, start: b.start ?? "", end: b.end ?? "", size: b.size ?? null })),
+      team: store.people.flatMap((p) => p.affiliations.filter((a) => a.investor === d.id).map((a) => ({ person: personRefs.get(p.id)!, role: a.role }))),
+      deals,
+      alumni,
+      coinvestors: coCount(deals, d.id),
+      categoryMix: [...mixMap.entries()].map(([c, count]) => ({ category: categories.find((x) => x.slug === c)!, count })).sort((a, b) => b.count - a.count),
+      exits: backed.filter((s) => s.stage === "Acquired" || s.stage === "Public"),
+      media: mediaOf(d.press),
+      sources: Object.keys(d.sources).map(src).sort(byDate),
+    };
+  });
+
+  return { categories, startups, investors: [...investors.values()], people, investorProfiles };
 }
 
 function db(): Promise<Db> {
@@ -127,13 +213,13 @@ export async function getInvestors() {
   return (await db()).investors;
 }
 export async function getInvestor(slug: string) {
-  const d = await db();
-  const investor = d.investors.find((i) => i.slug === slug);
-  if (!investor) return undefined;
-  const portfolio = d.startups
-    .map((s) => ({ startup: s, entry: s.investors.find((x) => x.investor.slug === slug), rounds: s.rounds.filter((r) => r.participants.some((p) => p.investor.slug === slug)), programs: s.programs.filter((p) => p.investor.slug === slug) }))
-    .filter((x) => x.entry);
-  return { investor, portfolio };
+  return (await db()).investorProfiles.find((i) => i.investor.slug === slug);
+}
+export async function getPeople() {
+  return (await db()).people;
+}
+export async function getPerson(slug: string) {
+  return (await db()).people.find((p) => p.slug === slug);
 }
 
 export interface CategorySummary {
@@ -173,12 +259,12 @@ export async function searchIndex(): Promise<SearchItem[]> {
   const items: SearchItem[] = [];
   for (const s of d.startups) {
     items.push({ type: "startup", title: s.name, sub: s.oneLiner, href: `/s/${s.slug}`, terms: [s.name, s.oneLiner, s.category.name, ...s.tags].join(" ").toLowerCase(), hue: s.hue });
-    for (const p of s.people) items.push({ type: "person", title: p.name, sub: `${p.role} · ${s.name}`, href: `/s/${s.slug}`, terms: [p.name, p.role, s.name].join(" ").toLowerCase() });
   }
+  for (const p of d.people) items.push({ type: "person", title: p.name, sub: p.headline, href: `/people/${p.slug}`, terms: [p.name, p.headline, ...p.companies.map((c) => c.startup.name)].join(" ").toLowerCase(), hue: p.hue });
   const counts = new Map(d.categories.map((c) => [c.slug, d.startups.filter((s) => s.category.slug === c.slug).length]));
   for (const c of d.categories) items.push({ type: "category", title: c.name, sub: `${counts.get(c.slug)} tracked · ${c.label}`, href: `/c/${c.slug}`, terms: [c.name, c.label].join(" ").toLowerCase() });
-  for (const i of d.investors) items.push({ type: "investor", title: i.name, sub: INVESTOR_LABEL[i.type], href: `/i/${i.slug}`, terms: i.name.toLowerCase(), hue: i.hue });
+  for (const i of d.investorProfiles) items.push({ type: "investor", title: i.investor.name, sub: `${INVESTOR_LABEL[i.type]}${i.deals.length ? ` · ${new Set(i.deals.map((x) => x.startup.slug)).size} tracked` : ""}`, href: i.investor.href, terms: i.investor.name.toLowerCase(), hue: i.investor.hue });
   return items;
 }
 
-export const INVESTOR_LABEL: Record<InvestorType, string> = { vc: "Fund", angel: "Angel", accelerator: "Accelerator", incubator: "Incubator", corporate: "Corporate", other: "Other" };
+export const INVESTOR_LABEL: Record<InvestorType | "person", string> = { vc: "Venture fund", cvc: "Corporate", accelerator: "Accelerator", incubator: "Incubator", studio: "Studio", "family-office": "Family office", "angel-syndicate": "Angel syndicate", other: "Other", person: "Angel" };
