@@ -1,0 +1,152 @@
+"use client";
+
+/** Stateful controls. Choices of eight or fewer are visible buttons, never a dropdown. */
+import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, ChevronsUpDown, Star } from "lucide-react";
+import { useMemo, useState, type ReactNode } from "react";
+import b from "./base.module.css";
+import d from "./data.module.css";
+import { cx } from "./ui";
+
+export function Segmented<T extends string>({ options, value, onChange, size = "sm", tone = "light", label }: { options: readonly T[]; value?: T; onChange?: (v: T) => void; size?: "sm" | "md"; tone?: "light" | "ink"; label: string }) {
+  const [own, setOwn] = useState<T>(value ?? options[0]);
+  const current = value ?? own;
+  return (
+    <div role="radiogroup" aria-label={label} className={cx(b.seg, size === "md" && b.segMd, tone === "ink" && b.segInk)}>
+      {options.map((o) => (
+        <button
+          key={o}
+          type="button"
+          role="radio"
+          aria-checked={o === current}
+          className={cx(b.segBtn, o === current && b.segOn)}
+          onClick={() => {
+            setOwn(o);
+            onChange?.(o);
+          }}
+        >
+          {o}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** Sector chips. Multi-select; an empty selection means all. */
+export function ChipGroup({ options, initial = [], label }: { options: { label: string; count?: number }[]; initial?: string[]; label: string }) {
+  const [on, setOn] = useState<string[]>(initial);
+  return (
+    <div role="group" aria-label={label} className={cx(b.row, b.g1, b.wrap)}>
+      <button type="button" aria-pressed={on.length === 0} className={cx(b.chip, on.length === 0 && b.chipOn)} onClick={() => setOn([])}>
+        All
+      </button>
+      {options.map((o) => {
+        const active = on.includes(o.label);
+        return (
+          <button key={o.label} type="button" aria-pressed={active} className={cx(b.chip, active && b.chipOn)} onClick={() => setOn(active ? on.filter((x) => x !== o.label) : [...on, o.label])}>
+            {o.label}
+            {o.count !== undefined && <span className={b.chipCount}>{o.count}</span>}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+export function StarToggle({ initial = false, name }: { initial?: boolean; name: string }) {
+  const [on, setOn] = useState(initial);
+  return (
+    <button type="button" aria-pressed={on} aria-label={on ? `Unwatch ${name}` : `Watch ${name}`} className={cx(b.star, on && b.starOn)} onClick={() => setOn(!on)}>
+      <Star className={b.iconSm} />
+    </button>
+  );
+}
+
+export function Pagination({ pages, initial = 1 }: { pages: number; initial?: number }) {
+  const [page, setPage] = useState(initial);
+  const shown = useMemo(() => {
+    const set = new Set([1, pages, page - 1, page, page + 1].filter((p) => p >= 1 && p <= pages));
+    return [...set].sort((a, c) => a - c);
+  }, [page, pages]);
+  return (
+    <nav aria-label="Pages" className={b.pager}>
+      <button type="button" className={b.pageBtn} aria-label="Previous page" disabled={page === 1} onClick={() => setPage(Math.max(1, page - 1))}>
+        <ChevronLeft className={b.iconSm} />
+      </button>
+      {shown.map((p, i) => (
+        <span key={p} className={cx(b.row, b.g0)}>
+          {i > 0 && p - shown[i - 1] > 1 && <span className={b.pageGap}>…</span>}
+          <button type="button" aria-current={p === page ? "page" : undefined} className={cx(b.pageBtn, p === page && b.pageOn)} onClick={() => setPage(p)}>
+            {p}
+          </button>
+        </span>
+      ))}
+      <button type="button" className={b.pageBtn} aria-label="Next page" disabled={page === pages} onClick={() => setPage(Math.min(pages, page + 1))}>
+        <ChevronRight className={b.iconSm} />
+      </button>
+    </nav>
+  );
+}
+
+/* Dense sortable table with a sticky header. Columns are defined in client code (they carry renderers). */
+export interface Column<R> {
+  key: string;
+  label: string;
+  numeric?: boolean;
+  muted?: boolean;
+  strong?: boolean;
+  sort?: (row: R) => number | string;
+  render: (row: R) => ReactNode;
+}
+
+export function DataTable<R extends { id: string }>({ columns, rows, initialSort, free, label }: { columns: Column<R>[]; rows: R[]; initialSort?: { key: string; dir: "asc" | "desc" }; free?: boolean; label: string }) {
+  const [sort, setSort] = useState(initialSort);
+  const sorted = useMemo(() => {
+    const col = columns.find((c) => c.key === sort?.key);
+    if (!col?.sort || !sort) return rows;
+    const by = col.sort;
+    return [...rows].sort((a, c) => {
+      const x = by(a);
+      const y = by(c);
+      const n = typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y));
+      return sort.dir === "asc" ? n : -n;
+    });
+  }, [rows, columns, sort]);
+
+  return (
+    <div className={cx(d.tableWrap, free && d.tableWrapFree)}>
+      <table className={d.table} aria-label={label}>
+        <thead>
+          <tr>
+            {columns.map((c) => {
+              const on = sort?.key === c.key;
+              const Icon = on ? (sort?.dir === "asc" ? ArrowUp : ArrowDown) : ChevronsUpDown;
+              return (
+                <th key={c.key} scope="col" className={cx(d.th, c.numeric && d.thNum)} aria-sort={on ? (sort?.dir === "asc" ? "ascending" : "descending") : undefined}>
+                  {c.sort ? (
+                    <button type="button" className={cx(d.sortBtn, on && d.sortOn)} onClick={() => setSort({ key: c.key, dir: on && sort?.dir === "desc" ? "asc" : "desc" })}>
+                      {c.label}
+                      <Icon className={b.iconSm} />
+                    </button>
+                  ) : (
+                    c.label
+                  )}
+                </th>
+              );
+            })}
+          </tr>
+        </thead>
+        <tbody>
+          {sorted.map((r) => (
+            <tr key={r.id} className={d.tr}>
+              {columns.map((c) => (
+                <td key={c.key} className={cx(d.td, c.numeric && d.tdNum, c.muted && d.tdMuted, c.strong && d.tdStrong)}>
+                  {c.render(r)}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}

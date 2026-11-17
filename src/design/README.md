@@ -1,0 +1,50 @@
+# Atlas design system
+
+One implementation for the playground (`/playground`) and every page of the tracker, so a page cannot drift from what the playground shows. Source of taste: `docs/reference/mobile-kit.webp` (a mobile kit), re-cast for a dense desktop data site.
+
+## The rule
+
+Pages compose `ui.tsx`, `ui-page.tsx`, `ui-data.tsx`, `ui-blocks.tsx` and `interactive.tsx`. A page imports no `src/design/*.module.css` and has no CSS module of its own (the playground's own chrome, `playground.module.css`, is the one exception). Components take no `className`; a variation is a prop added here, shown in the playground, then used.
+
+## Scale
+
+`--u` in `tokens.module.css` is the one unit. Every length multiplies it, so one value resizes everything and no ratio can drift. `--u: 1px` on desktop, `0.92px` under 720px.
+
+Ratios taken from the reference (measured on the 466px "Total Points" panel):
+
+| Ratio | Reference | Token |
+| --- | --- | --- |
+| Panel radius ≈ 8% of panel width | 38 / 466 | `--r-panel` 32u on a ~400u panel |
+| Card / well / tile radii step down by ~¾ | 32 → 24 → 18 → 14 → 10 | `--r-card`, `--r-well`, `--r-tile`, `--r-small` |
+| Panel padding ≈ radius | 40 / 38 | `.inkBody` padding `--s7` (32u) |
+| Display numeral ≈ 1/6 panel width, light | 73K | `--t-display` 72u / 300, `--t-num` 44u / 300 |
+| Label ≈ 1/5 of the numeral, muted | "Summary" | `--t-small` 12.5u, `--muted` |
+| Controls and pills fully round | all | `--r-pill`; icon buttons are circles of control height |
+| Coral foot overlaps the ink body by its own radius | | `.inkFoot` |
+| Shadows soft, low-contrast; buttons never lifted | | `--shadow-card`, `--shadow-float` |
+| Dividers are hairlines | | `--hair` 1u, `--line` / `--line-soft` |
+
+## Palette (sampled)
+
+`page #EAEAE4` · `surface #F9F9F7` · `well #EEEEE9` · `well-strong #E3E3DD` · `line #DCDCD5` · `ink #455754` (slate-green panels) · `accent #FD6960` (coral) · `primary #2A2A27` (primary pills, icons) · `text #1C1C1A` · `muted #84847E` · status fills `positive #75E45E`, `info #5ACCF3`, `negative #EDA893`. Components read the semantic names (`--ink`, `--accent`, `--well`, `--positive`…), never raw hex. Light theme is the product.
+
+## Type
+
+Figtree (next/font, `font.ts`): closest free match to the reference's Google-Sans-like grotesk (double-storey a, single-storey g, round o, slanted t, open 3). Tabular numerals are on for the whole scope (`tnum`; Figtree ships it).
+
+## Components
+
+- `ui.tsx`: Text, Stack, Row, Between, Grow, Grid, Split, Page, Divider, Button, IconButton, Pill, Delta, StageBadge (`STAGES`), Logo, Identity, AvatarStack, SearchField, Tooltip, Skeleton, EmptyState, Kbd.
+- `interactive.tsx` (client): Segmented, ChipGroup, StarToggle, Pagination, DataTable (sortable, sticky header; columns defined in client code).
+- `ui-page.tsx`: TopNav, SectionHead, Toolbar, Card, CardHead, CardBar, Well, InkPanel (+ InkCenter, coral foot of three), Banded, List, ListRow, ValueCol, Pop.
+- `ui-data.tsx`: Figure, Sparkline, Barcode (thin-bar histogram, black → coral), DotBurst, ArcGauge, BarChart, ShareBars, LineChart, Heatmap, Treemap, Meter.
+- `ui-blocks.tsx`: CompanyCard, SectorTile, LeaderRow, DateGroup, RoundTimeline, FeedItem, Compare, `money()`, `Company` / `Round` types.
+
+## Rules
+
+- Eight or fewer choices are visible buttons (Segmented, ChipGroup), never a dropdown.
+- Pills hug their content; nothing stretches a pill.
+- A card earns its space: identity, state, the number that matters, the next action.
+- No explainer paragraphs: labels and controls, few-word sublines at most.
+- No elevated buttons. No stat-box rows by default (the ink panel's coral foot is the one sanctioned trio).
+- Coral marks one thing per view: the peak, the latest, the selected.

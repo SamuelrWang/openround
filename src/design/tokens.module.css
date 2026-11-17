@@ -1,0 +1,134 @@
+/*
+ * The design system's one source of values. Put .scope on the root (the layout does).
+ * --u is the one unit: every length in src/design multiplies it, so one value resizes everything
+ * and no ratio can drift. Colours were sampled from docs/reference/mobile-kit.webp (see README).
+ */
+.scope {
+  --u: 1px;
+
+  /* Palette, sampled */
+  --c-page: #eaeae4; /* behind the phones; the site's page */
+  --c-surface: #f9f9f7; /* the phone screen; raised cards */
+  --c-well: #eeeee9; /* recessed wells inside a card */
+  --c-well-strong: #e3e3dd; /* wells on the page, track fills */
+  --c-ink: #455754; /* slate-green panels */
+  --c-ink-2: #536661; /* ink hover, second series */
+  --c-ink-3: #8a9a96; /* ink at rest on light */
+  --c-coral: #fd6960; /* the accent */
+  --c-coral-strong: #e9554c;
+  --c-coral-tint: #fbd8d2;
+  --c-black: #2a2a27; /* primary pill, icons */
+  --c-text: #1c1c1a;
+  --c-text-2: #4b4b47;
+  --c-muted: #84847e;
+  --c-faint: #b3b3ad;
+  --c-line: #dcdcd5;
+  --c-line-soft: #e7e7e1;
+  --c-green: #75e45e; /* "68%" pill */
+  --c-sky: #5accf3; /* "+12%" pill */
+  --c-pink: #eda893; /* "24%" pill */
+  --c-on-ink: #f9f9f7;
+  --c-on-ink-muted: rgba(249, 249, 247, 0.62);
+  --c-on-ink-line: rgba(249, 249, 247, 0.16);
+
+  /* Semantic roles. Components read these, never the swatches above. */
+  --page: var(--c-page);
+  --surface: var(--c-surface);
+  --well: var(--c-well);
+  --well-strong: var(--c-well-strong);
+  --ink: var(--c-ink);
+  --ink-2: var(--c-ink-2);
+  --ink-3: var(--c-ink-3);
+  --accent: var(--c-coral);
+  --accent-strong: var(--c-coral-strong);
+  --accent-tint: var(--c-coral-tint);
+  --primary: var(--c-black);
+  --text: var(--c-text);
+  --text-2: var(--c-text-2);
+  --muted: var(--c-muted);
+  --faint: var(--c-faint);
+  --line: var(--c-line);
+  --line-soft: var(--c-line-soft);
+  --on-ink: var(--c-on-ink);
+  --on-ink-muted: var(--c-on-ink-muted);
+  --on-ink-line: var(--c-on-ink-line);
+  --positive: #2f8f3c; /* delta text on light */
+  --positive-fill: var(--c-green);
+  --negative: var(--c-coral-strong);
+  --negative-fill: var(--c-pink);
+  --info: #1f7ea3;
+  --info-fill: var(--c-sky);
+
+  /* Spacing */
+  --s-1: calc(2 * var(--u));
+  --s0: calc(4 * var(--u));
+  --s1: calc(6 * var(--u));
+  --s2: calc(8 * var(--u));
+  --s3: calc(12 * var(--u));
+  --s4: calc(16 * var(--u));
+  --s5: calc(20 * var(--u));
+  --s6: calc(24 * var(--u));
+  --s7: calc(32 * var(--u));
+  --s8: calc(40 * var(--u));
+  --s9: calc(56 * var(--u));
+
+  /* Radii. Panel radius = 8% of a ~400u panel, as in the reference (38 / 466). */
+  --r-panel: calc(32 * var(--u));
+  --r-card: calc(24 * var(--u));
+  --r-well: calc(18 * var(--u));
+  --r-tile: calc(14 * var(--u));
+  --r-small: calc(10 * var(--u));
+  --r-pill: 999px;
+
+  /* Heights: controls are pills, icon buttons are circles of the same height */
+  --h-xs: calc(22 * var(--u));
+  --h-sm: calc(30 * var(--u));
+  --h-md: calc(38 * var(--u));
+  --h-lg: calc(46 * var(--u));
+  --row-h: calc(52 * var(--u));
+  --row-head-h: calc(40 * var(--u));
+
+  /* Type. Display numerals are light; labels are small and muted. */
+  --t-micro: calc(11 * var(--u));
+  --t-small: calc(12.5 * var(--u));
+  --t-body: calc(14 * var(--u));
+  --t-lead: calc(16 * var(--u));
+  --t-h3: calc(19 * var(--u));
+  --t-h2: calc(26 * var(--u));
+  --t-h1: calc(34 * var(--u));
+  --t-num: calc(44 * var(--u));
+  --t-display: calc(72 * var(--u));
+  --w-light: 300;
+  --w-regular: 400;
+  --w-medium: 500;
+  --w-semibold: 600;
+  --track-tight: -0.02em;
+  --track-display: -0.035em;
+
+  /* Lines and shadows: hairlines and soft, low-contrast lift only */
+  --hair: calc(1 * var(--u));
+  --shadow-card: 0 calc(1 * var(--u)) calc(2 * var(--u)) rgba(28, 28, 26, 0.04), 0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(28, 28, 26, 0.05);
+  --shadow-float: 0 calc(2 * var(--u)) calc(4 * var(--u)) rgba(28, 28, 26, 0.05), 0 calc(18 * var(--u)) calc(44 * var(--u)) rgba(28, 28, 26, 0.12);
+  --focus: 0 0 0 calc(3 * var(--u)) var(--accent-tint);
+
+  /* Chart ramp: the histogram runs black to coral */
+  --ramp-0: var(--well-strong);
+  --ramp-1: #c9d0cd;
+  --ramp-2: var(--ink-3);
+  --ramp-3: var(--ink-2);
+  --ramp-4: var(--ink);
+
+  color: var(--text);
+  background: var(--page);
+  font-size: var(--t-body);
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (max-width: 720px) {
+  .scope {
+    --u: 0.92px;
+  }
+}

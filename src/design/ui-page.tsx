@@ -1,0 +1,158 @@
+/** Page parts and surfaces: nav, cards, wells, the ink panel, lists. Compose these; never restyle them. */
+import Link from "next/link";
+import type { ReactNode } from "react";
+import b from "./base.module.css";
+import s from "./surfaces.module.css";
+import { cx, Text } from "./ui";
+
+export function TopNav({ brand, links, search, end }: { brand: string; links: { label: string; href: string; on?: boolean }[]; search?: ReactNode; end?: ReactNode }) {
+  return (
+    <header className={b.nav}>
+      <Link href="/" className={b.brand}>
+        <span className={b.brandMark} aria-hidden />
+        {brand}
+      </Link>
+      <nav className={b.navLinks} aria-label="Primary">
+        {links.map((l) => (
+          <Link key={l.label} href={l.href} className={cx(b.navLink, l.on && b.navLinkOn)} aria-current={l.on ? "page" : undefined}>
+            {l.label}
+          </Link>
+        ))}
+      </nav>
+      <div className={b.navEnd}>
+        {search}
+        {end}
+      </div>
+    </header>
+  );
+}
+
+/** A labelled band of a page: title, optional count, controls on the right. */
+export function SectionHead({ title, count, end }: { title: string; count?: ReactNode; end?: ReactNode }) {
+  return (
+    <div className={b.between}>
+      <div className={cx(b.row, b.g2, b.alignBaseline)}>
+        <Text as="h2" size="h3">{title}</Text>
+        {count !== undefined && <Text size="small" tone="muted">{count}</Text>}
+      </div>
+      {end && <div className={cx(b.row, b.g2, b.wrap)}>{end}</div>}
+    </div>
+  );
+}
+
+/** Filters, sort and view controls in one wrapping line. */
+export function Toolbar({ children }: { children: ReactNode }) {
+  return <div className={cx(b.row, b.g3, b.wrap)}>{children}</div>;
+}
+
+export function Card({ size = "md", flush, href, children }: { size?: "sm" | "md" | "lg"; flush?: boolean; href?: string; children: ReactNode }) {
+  const className = cx(s.card, size === "sm" && s.cardSm, size === "lg" && s.cardLg, flush && s.cardFlush, href && s.cardLink);
+  return href ? (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
+  ) : (
+    <section className={className}>{children}</section>
+  );
+}
+
+/** Title, short subline, controls. `pad` when the card is flush (tables, lists). */
+export function CardHead({ title, sub, end, pad }: { title: ReactNode; sub?: ReactNode; end?: ReactNode; pad?: boolean }) {
+  return (
+    <div className={cx(s.head, pad && s.headPad)}>
+      <div className={s.headText}>
+        <Text size="lead" weight="medium">{title}</Text>
+        {sub && <Text size="small" tone="muted">{sub}</Text>}
+      </div>
+      {end && <div className={cx(b.row, b.g2)}>{end}</div>}
+    </div>
+  );
+}
+
+export function Well({ flush, children }: { flush?: boolean; children: ReactNode }) {
+  return <div className={cx(s.well, flush && s.wellFlush)}>{children}</div>;
+}
+
+/** The signature panel: slate ink body, coral foot band of exactly three stats. */
+export function InkPanel({ children, foot }: { children: ReactNode; foot?: [FootStat, FootStat, FootStat] }) {
+  return (
+    <section className={s.ink}>
+      <div className={s.inkBody}>{children}</div>
+      {foot && (
+        <div className={s.inkFoot}>
+          {foot.map((f) => (
+            <div key={f.label} className={s.inkFootCell}>
+              <span className={s.inkFootValue}>
+                {f.value}
+                {f.unit && <span className={s.inkFootUnit}>{f.unit}</span>}
+              </span>
+              <span className={s.inkFootLabel}>{f.label}</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+export interface FootStat {
+  value: string;
+  unit?: string;
+  label: string;
+}
+export function InkCenter({ children }: { children: ReactNode }) {
+  return <div className={s.inkCenter}>{children}</div>;
+}
+
+/** A light card that sits on an ink band (the reference's card-over-strip). */
+export function Banded({ children, band }: { children: ReactNode; band: ReactNode }) {
+  return (
+    <div className={b.stack}>
+      <div className={s.banded}>
+        <Card size="lg">{children}</Card>
+      </div>
+      <div className={s.band}>{band}</div>
+    </div>
+  );
+}
+
+export function List({ children }: { children: ReactNode }) {
+  return <div className={s.list}>{children}</div>;
+}
+
+/** One row of a list. `rank` draws the leaderboard number; top three in coral. */
+export function ListRow({ rank, href, tight, children, end }: { rank?: number; href?: string; tight?: boolean; children: ReactNode; end?: ReactNode }) {
+  const body = (
+    <>
+      {rank !== undefined && <span className={cx(s.rank, rank <= 3 && s.rankTop)}>{rank}</span>}
+      <div className={b.grow}>{children}</div>
+      {end && <div className={s.end}>{end}</div>}
+    </>
+  );
+  const className = cx(s.listRow, tight && s.listRowTight);
+  return href ? (
+    <Link href={href} className={className}>
+      {body}
+    </Link>
+  ) : (
+    <div className={className}>{body}</div>
+  );
+}
+
+/** Right-aligned value with a small line under it. */
+export function ValueCol({ value, sub }: { value: ReactNode; sub?: ReactNode }) {
+  return (
+    <div className={s.valueCol}>
+      <span className={s.value}>{value}</span>
+      {sub}
+    </div>
+  );
+}
+
+export function Pop({ children }: { children: ReactNode }) {
+  return <div className={s.pop}>{children}</div>;
+}
+
+/** A padded line inside a flush card: a table's toolbar, or (`line`) its footer. */
+export function CardBar({ line, children }: { line?: boolean; children: ReactNode }) {
+  return <div className={cx(s.cardBar, line && s.cardBarLine)}>{children}</div>;
+}
