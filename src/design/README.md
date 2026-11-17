@@ -34,11 +34,12 @@ Figtree (next/font, `font.ts`): closest free match to the reference's Google-San
 
 ## Components
 
-- `ui.tsx`: Text, Stack, Row, Between, Grow, Grid, Split, Page, Divider, Button, IconButton, Pill, Delta, StageBadge (`STAGES`), Logo, Identity, AvatarStack, SearchField, Tooltip, Skeleton, EmptyState, Kbd.
-- `interactive.tsx` (client): Segmented, ChipGroup, StarToggle, Pagination, DataTable (sortable, sticky header; columns defined in client code).
-- `ui-page.tsx`: TopNav, SectionHead, Toolbar, Card, CardHead, CardBar, Well, InkPanel (+ InkCenter, coral foot of three), Banded, List, ListRow, ValueCol, Pop.
+- `ui.tsx`: Text, Stack, Row, Between, Grow, Grid, Split (`asideFirst`), Page, Divider, Prose, Button (external hrefs open a new tab), IconButton, Pill, Delta, StageBadge (`STAGES`), Logo, Identity, AvatarStack, SearchField, Tooltip, Skeleton, EmptyState, Kbd.
+- `interactive.tsx` (client): Segmented, ChipGroup, StarToggle, Pagination, DataTable (sortable, sticky header, `rowHref`, `clip` columns; columns defined in client code).
+- `tracker-table.tsx` (client): StartupTable, the category page table (`StartupRow`).
+- `ui-page.tsx`: TopNav, SectionHead, Toolbar, Card, CardHead, CardBar, Well, InkPanel (+ InkCenter, coral foot of three), Banded, List, ListRow, ValueCol, Pop, PageHead, Crumbs, ChipLinks, Facts.
 - `ui-data.tsx`: Figure, Sparkline, Barcode (thin-bar histogram, black → coral), DotBurst, ArcGauge, BarChart, ShareBars, LineChart, Heatmap, Treemap, Meter.
-- `ui-blocks.tsx`: CompanyCard, SectorTile, LeaderRow, DateGroup, RoundTimeline, FeedItem, Compare, `money()`, `Company` / `Round` types.
+- `ui-blocks.tsx`: CompanyCard, SectorTile, LeaderRow, DateGroup, RoundTimeline, FeedItem, Compare, CategoryCard, `money()`, `month()`, `Company` / `Round` types.
 
 ## Rules
 

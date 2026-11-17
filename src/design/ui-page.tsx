@@ -156,3 +156,58 @@ export function Pop({ children }: { children: ReactNode }) {
 export function CardBar({ line, children }: { line?: boolean; children: ReactNode }) {
   return <div className={cx(s.cardBar, line && s.cardBarLine)}>{children}</div>;
 }
+
+/** Page title block: title, short subline, controls on the right. */
+export function PageHead({ title, sub, end, lead }: { title: ReactNode; sub?: ReactNode; end?: ReactNode; lead?: ReactNode }) {
+  return (
+    <div className={s.pageHead}>
+      {lead}
+      <div className={s.pageHeadText}>
+        <Text as="h1" size="h1">{title}</Text>
+        {sub && <Text size="lead" tone="muted">{sub}</Text>}
+      </div>
+      {end && <div className={cx(b.row, b.g2, s.pageHeadEnd)}>{end}</div>}
+    </div>
+  );
+}
+
+export function Crumbs({ items }: { items: { label: string; href?: string }[] }) {
+  return (
+    <nav aria-label="Breadcrumb" className={b.crumbs}>
+      {items.map((it, i) => (
+        <span key={it.label} className={cx(b.row, b.g1)}>
+          {i > 0 && <span className={b.crumbSep}>/</span>}
+          {it.href ? <Link href={it.href}>{it.label}</Link> : <span aria-current="page">{it.label}</span>}
+        </span>
+      ))}
+    </nav>
+  );
+}
+
+/** Chips that navigate (categories). `on` marks the current one. */
+export function ChipLinks({ items, label }: { items: { label: string; href: string; on?: boolean; count?: number }[]; label: string }) {
+  return (
+    <nav aria-label={label} className={cx(b.row, b.g1, b.wrap)}>
+      {items.map((it) => (
+        <Link key={it.href} href={it.href} aria-current={it.on ? "page" : undefined} className={cx(b.chip, it.on && b.chipOn)}>
+          {it.label}
+          {it.count !== undefined && <span className={b.chipCount}>{it.count}</span>}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+/** Label / value pairs on hairlines. */
+export function Facts({ items }: { items: { label: string; value: ReactNode }[] }) {
+  return (
+    <dl className={s.facts}>
+      {items.map((it) => (
+        <div key={it.label} className={s.fact}>
+          <dt>{it.label}</dt>
+          <dd>{it.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}

@@ -43,9 +43,9 @@ export function Grow({ children }: { children: ReactNode }) {
 export function Grid({ min = "md", children }: { min?: "xs" | "sm" | "md" | "lg"; children: ReactNode }) {
   return <div className={cx(b.grid, min === "xs" ? b.gridXs : min === "sm" ? b.gridSm : min === "lg" ? b.gridLg : b.gridMd)}>{children}</div>;
 }
-/** Main column plus a fixed side rail; stacks under 960u. */
-export function Split({ children }: { children: ReactNode }) {
-  return <div className={b.split}>{children}</div>;
+/** Main column plus a fixed side rail; stacks under 960u. `asideFirst` puts the rail on top when stacked. */
+export function Split({ asideFirst, children }: { asideFirst?: boolean; children: ReactNode }) {
+  return <div className={cx(b.split, asideFirst && b.splitAsideFirst)}>{children}</div>;
 }
 export function Page({ children }: { children: ReactNode }) {
   return <main className={b.page}>{children}</main>;
@@ -67,6 +67,12 @@ export function Button({ variant = "secondary", size = "md", icon: Icon, iconEnd
       {IconEnd && <IconEnd className={size === "sm" ? b.iconSm : b.icon} />}
     </>
   );
+  if (href?.startsWith("http"))
+    return (
+      <a href={href} className={className} target="_blank" rel="noreferrer">
+        {body}
+      </a>
+    );
   return href ? (
     <Link href={href} className={className}>
       {body}
@@ -139,11 +145,11 @@ export function Logo({ name, hue = "ink", size = "md", face }: { name: string; h
   );
 }
 
-export function Identity({ name, sub, hue, size = "md", href, end }: { name: string; sub?: ReactNode; hue?: Hue; size?: "sm" | "md" | "lg"; href?: string; end?: ReactNode }) {
+export function Identity({ name, sub, hue, size = "md", href, end, face }: { name: string; sub?: ReactNode; hue?: Hue; size?: "sm" | "md" | "lg"; href?: string; end?: ReactNode; face?: boolean }) {
   const nameEl = <Text size={size === "lg" ? "h3" : size === "sm" ? "small" : "body"} weight="medium" truncate>{name}</Text>;
   return (
     <div className={cx(b.row, size === "sm" ? b.g2 : b.g3)}>
-      <Logo name={name} hue={hue} size={size} />
+      <Logo name={name} hue={hue} size={size} face={face} />
       <div className={b.stack}>
         <div className={cx(b.row, b.g2)}>
           {href ? <Link href={href} className={b.link}>{nameEl}</Link> : nameEl}
@@ -155,15 +161,16 @@ export function Identity({ name, sub, hue, size = "md", href, end }: { name: str
   );
 }
 
-export function AvatarStack({ people, max = 4, size = "sm" }: { people: { name: string; hue?: Hue }[]; max?: number; size?: "sm" | "md" }) {
+/** Overlapping people (circles) or, with `square`, company marks. */
+export function AvatarStack({ people, max = 4, size = "sm", square }: { people: { name: string; hue?: Hue }[]; max?: number; size?: "sm" | "md"; square?: boolean }) {
   const shown = people.slice(0, max);
   const rest = people.length - shown.length;
   return (
     <span className={b.stackFaces} title={people.map((p) => p.name).join(", ")}>
       {shown.map((p) => (
-        <Logo key={p.name} name={p.name} hue={p.hue ?? "well"} size={size} face />
+        <Logo key={p.name} name={p.name} hue={p.hue ?? "well"} size={size} face={!square} />
       ))}
-      {rest > 0 && <span className={cx(b.logo, b.face, b.more, size === "sm" && b.logoSm)}>+{rest}</span>}
+      {rest > 0 && <span className={cx(b.logo, !square && b.face, b.more, size === "sm" && b.logoSm)}>+{rest}</span>}
     </span>
   );
 }
@@ -216,4 +223,15 @@ export function EmptyState({ icon: Icon, title, sub, action }: { icon: LucideIco
 
 export function Kbd({ children }: { children: ReactNode }) {
   return <span className={b.kbd}>{children}</span>;
+}
+
+/** Long-form text: paragraphs at a readable measure. */
+export function Prose({ paragraphs }: { paragraphs: string[] }) {
+  return (
+    <div className={b.prose}>
+      {paragraphs.map((p) => (
+        <p key={p.slice(0, 32)}>{p}</p>
+      ))}
+    </div>
+  );
 }

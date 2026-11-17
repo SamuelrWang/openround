@@ -2,6 +2,7 @@
 
 /** Stateful controls. Choices of eight or fewer are visible buttons, never a dropdown. */
 import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, ChevronsUpDown, Star } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useMemo, useState, type ReactNode } from "react";
 import b from "./base.module.css";
 import d from "./data.module.css";
@@ -94,11 +95,14 @@ export interface Column<R> {
   numeric?: boolean;
   muted?: boolean;
   strong?: boolean;
+  /** Long text: one line, cut with an ellipsis. */
+  clip?: boolean;
   sort?: (row: R) => number | string;
   render: (row: R) => ReactNode;
 }
 
-export function DataTable<R extends { id: string }>({ columns, rows, initialSort, free, label }: { columns: Column<R>[]; rows: R[]; initialSort?: { key: string; dir: "asc" | "desc" }; free?: boolean; label: string }) {
+export function DataTable<R extends { id: string }>({ columns, rows, initialSort, free, label, rowHref }: { columns: Column<R>[]; rows: R[]; initialSort?: { key: string; dir: "asc" | "desc" }; free?: boolean; label: string; rowHref?: (row: R) => string }) {
+  const router = useRouter();
   const [sort, setSort] = useState(initialSort);
   const sorted = useMemo(() => {
     const col = columns.find((c) => c.key === sort?.key);
@@ -137,9 +141,9 @@ export function DataTable<R extends { id: string }>({ columns, rows, initialSort
         </thead>
         <tbody>
           {sorted.map((r) => (
-            <tr key={r.id} className={d.tr}>
+            <tr key={r.id} className={cx(d.tr, rowHref && d.trLink)} onClick={rowHref ? (e) => !(e.target as HTMLElement).closest("a,button") && router.push(rowHref(r)) : undefined}>
               {columns.map((c) => (
-                <td key={c.key} className={cx(d.td, c.numeric && d.tdNum, c.muted && d.tdMuted, c.strong && d.tdStrong)}>
+                <td key={c.key} className={cx(d.td, c.numeric && d.tdNum, c.muted && d.tdMuted, c.strong && d.tdStrong, c.clip && d.tdClip)}>
                   {c.render(r)}
                 </td>
               ))}

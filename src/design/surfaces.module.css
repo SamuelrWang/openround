@@ -148,3 +148,17 @@ a.listRow:hover { background: var(--well); }
 /* Bars inside flush cards: toolbars above a table, footers below */
 .cardBar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--s3); padding: var(--s3) var(--s6); min-width: 0; }
 .cardBarLine { box-shadow: inset 0 var(--hair) 0 var(--line); }
+
+/* Page head */
+.pageHead { display: flex; align-items: flex-start; gap: var(--s5); flex-wrap: wrap; min-width: 0; }
+.pageHeadText { display: flex; flex-direction: column; gap: var(--s1); min-width: 0; flex: 1 1 calc(320 * var(--u)); }
+.pageHeadEnd { flex-shrink: 0; }
+
+/* Facts */
+.facts { margin: 0; display: flex; flex-direction: column; min-width: 0; }
+.fact { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s4); padding: var(--s2) 0; font-size: var(--t-body); min-width: 0; }
+.fact + .fact { box-shadow: inset 0 var(--hair) 0 var(--line-soft); }
+.fact dt { color: var(--muted); font-size: var(--t-small); flex-shrink: 0; }
+.fact dd { margin: 0; text-align: right; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fact dd a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 0.2em; }
+.fact dd a:hover { text-decoration-color: var(--text); }

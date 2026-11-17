@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import b from "./base.module.css";
 import s from "./surfaces.module.css";
 import { StarToggle } from "./interactive";
-import { Barcode, Figure, Sparkline } from "./ui-data";
+import { Barcode, Figure, Meter, Sparkline } from "./ui-data";
 import { Card, ListRow, ValueCol } from "./ui-page";
 import { AvatarStack, cx, Delta, Identity, Logo, StageBadge, Text, type Hue, type Stage } from "./ui";
 
@@ -174,5 +174,29 @@ export function Compare({ companies, metrics }: { companies: Pick<Company, "name
         </div>
       ))}
     </div>
+  );
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** "2026-10" → "Oct 2026" */
+export const month = (iso: string) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
+
+/** A category at a glance: what it is, capital, stage mix, who leads it. Opens the category. */
+export function CategoryCard({ name, label, href, count, raised, mix, top }: { name: string; label: string; href: string; count: number; raised: number; mix: { early: number; growth: number; late: number }; top: { name: string; hue: Hue }[] }) {
+  return (
+    <Card size="sm" href={href}>
+      <div className={b.between}>
+        <div className={b.stack}>
+          <Text size="lead" weight="medium">{name}</Text>
+          <Text size="small" tone="muted">{label}</Text>
+        </div>
+        <AvatarStack people={top} max={3} square />
+      </div>
+      <Figure value={money(raised)} label={`Raised across ${count} startups`} size="lead" />
+      <div className={cx(b.stack, b.g2)}>
+        <Meter parts={[{ label: "Early", value: mix.early, tone: "well" }, { label: "Growth", value: mix.growth, tone: "ink" }, { label: "Late", value: mix.late, tone: "accent" }]} />
+        <Text size="micro" tone="muted">{`${mix.early} early · ${mix.growth} growth · ${mix.late} late`}</Text>
+      </div>
+    </Card>
   );
 }

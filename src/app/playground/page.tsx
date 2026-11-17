@@ -10,6 +10,7 @@ import { Lists } from "./g-lists";
 import { Signatures } from "./g-signatures";
 import { States } from "./g-states";
 import { TableGroup } from "./g-table";
+import { Tracker } from "./g-tracker";
 import p from "./playground.module.css";
 
 export const metadata: Metadata = { title: "Design playground · Atlas" };
@@ -23,6 +24,7 @@ const TOC = [
   ["charts", "Charts"],
   ["lists", "Lists"],
   ["states", "States"],
+  ["tracker", "Tracker"],
 ] as const;
 
 export default function Playground() {
@@ -31,10 +33,7 @@ export default function Playground() {
       <TopNav
         brand="Atlas"
         links={[
-          { label: "Companies", href: "#table" },
-          { label: "Sectors", href: "#cards" },
-          { label: "Investors", href: "#lists" },
-          { label: "Rounds", href: "#charts" },
+          { label: "Categories", href: "/" },
           { label: "Playground", href: "/playground", on: true },
         ]}
         search={<SearchField placeholder="Search companies, investors" />}
@@ -67,6 +66,7 @@ export default function Playground() {
         <Charts />
         <Lists />
         <States />
+        <Tracker />
       </Page>
     </>
   );
