@@ -6,7 +6,8 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join, relative } from "node:path";
 import { parse } from "yaml";
 import type { z } from "zod";
-import { CategoriesFile, InvestorFile, LeadsFile, NewsFile, PersonFile, RolesFile, StartupFile, type CategoryDoc, type InvestorDoc, type LeadsDoc, type NewsDoc, type PersonDoc, type RolesDoc, type StartupDoc } from "./files";
+import { MIN_FOUNDED, signals } from "./inclusion";
+import { CandidatesFile, CategoriesFile, InvestorFile, LeadsFile, NewsFile, PersonFile, RolesFile, StartupFile, type CandidatesDoc, type CategoryDoc, type InvestorDoc, type LeadsDoc, type NewsDoc, type PersonDoc, type RolesDoc, type StartupDoc } from "./files";
 
 export const DATA_DIR = "data";
 
@@ -18,6 +19,7 @@ export interface Store {
   roles: RolesDoc[];
   news: NewsDoc[];
   leads: LeadsDoc[];
+  candidates: CandidatesDoc[];
 }
 
 export interface Issue {
@@ -59,6 +61,7 @@ export function loadStore(root = process.cwd()): { store: Store; errors: Issue[]
   const roles = many("roles", RolesFile);
   const news = many("news", NewsFile);
   const leads = many("leads", LeadsFile);
+  const candidates = many("candidates", CandidatesFile);
 
   const err = (file: string, path: string, message: string) => errors.push({ file, path, message });
   const cats = new Set(categories.map((c) => c.id));
@@ -103,6 +106,7 @@ export function loadStore(root = process.cwd()): { store: Store; errors: Issue[]
       if (!d.sources[key]) err(f, path, `source "${key}" is not a key in sources`);
     };
     cite("source", d.source);
+    if (d.exit) cite("exit.source", d.exit.source);
     d.people.forEach((p, i) => {
       cite(`people.${i}.source`, p.source);
       if (!personById.has(p.person)) err(f, `people.${i}.person`, `"${p.person}" has no file in data/people/`);
@@ -127,6 +131,23 @@ export function loadStore(root = process.cwd()): { store: Store; errors: Issue[]
     });
     for (const k of Object.keys(d.sources)) if (!used.has(k)) warnings.push({ file: f, path: `sources.${k}`, message: "not cited by any fact" });
     if (!d.people.some((p) => p.founder)) warnings.push({ file: f, path: "people", message: "no founder listed" });
+
+    // Inclusion rules (CONTRIBUTING.md › Inclusion)
+    if (d.founded === undefined) warnings.push({ file: f, path: "founded", message: `missing; the ${MIN_FOUNDED}+ rule is unconfirmed` });
+    else if (d.founded < MIN_FOUNDED) err(f, "founded", `${d.founded} is before ${MIN_FOUNDED}; not eligible`);
+    if (!d.rounds.length) err(f, "rounds", "at least one sourced round is required");
+    if (!signals(d, invById).length) err(f, "rounds", "no inclusion signal: needs ≥ $5M with an institutional investor, a top accelerator plus a later round, or press from a recognised outlet");
+    const exited = d.status !== "active";
+    if (exited && !d.exit) err(f, "exit", `status ${d.status} needs exit: { date, note, source }`);
+    if (!exited && (d.stage === "Public" || d.stage === "Acquired")) err(f, "status", `stage ${d.stage} but status active`);
+  }
+
+  for (const { f, d } of candidates) {
+    if (!cats.has(d.category)) err(f, "category", `"${d.category}" is not in data/categories.yaml`);
+    if (basename(f, ".yaml") !== d.category) err(f, "category", "must match the file name");
+    d.items.forEach((c, i) => {
+      if (c.decision === "included" && (!c.startup || !ids.has(c.startup))) err(f, `items.${i}.startup`, `included candidate needs a startup id that exists in data/startups/`);
+    });
   }
 
   for (const [label, list] of [["roles", roles], ["news", news], ["leads", leads]] as const)
@@ -136,7 +157,7 @@ export function loadStore(root = process.cwd()): { store: Store; errors: Issue[]
     }
 
   return {
-    store: { categories, investors: investors.map((x) => x.d), people: people.map((x) => x.d), startups: startups.map((x) => x.d), roles: roles.map((x) => x.d), news: news.map((x) => x.d), leads: leads.map((x) => x.d) },
+    store: { categories, investors: investors.map((x) => x.d), people: people.map((x) => x.d), startups: startups.map((x) => x.d), roles: roles.map((x) => x.d), news: news.map((x) => x.d), leads: leads.map((x) => x.d), candidates: candidates.map((x) => x.d) },
     errors,
     warnings,
   };

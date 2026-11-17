@@ -4,9 +4,9 @@ import { notFound } from "next/navigation";
 import { issueUrl } from "@/config";
 import { getCategories, getCategory, getStartups, startupsIn, summarize } from "@/data";
 import { StartupTable } from "@/design/tracker-table";
-import { money } from "@/design/ui-blocks";
-import { Card, ChipLinks, Crumbs, PageHead } from "@/design/ui-page";
-import { Button, EmptyState, Page } from "@/design/ui";
+import { EntityList, money, month } from "@/design/ui-blocks";
+import { Card, CardHead, ChipLinks, Crumbs, PageHead } from "@/design/ui-page";
+import { Button, EmptyState, Page, StageBadge } from "@/design/ui";
 
 export async function generateStaticParams() {
   return (await getCategories()).map((c) => ({ category: c.slug }));
@@ -21,7 +21,7 @@ export default async function CategoryPage({ params }: PageProps<"/c/[category]"
   const { category: slug } = await params;
   const category = await getCategory(slug);
   if (!category) notFound();
-  const [list, categories, all] = await Promise.all([startupsIn(slug), getCategories(), getStartups()]);
+  const [{ active: list, exited }, categories, all] = await Promise.all([startupsIn(slug), getCategories(), getStartups()]);
   const raised = list.reduce((a, s) => a + (s.raised ?? 0), 0);
   const tracked = categories.map((c) => summarize(c, all)).filter((c) => c.count > 0 || c.category.slug === slug);
 
@@ -40,6 +40,12 @@ export default async function CategoryPage({ params }: PageProps<"/c/[category]"
           <EmptyState icon={Inbox} title={`No ${category.name.toLowerCase()} startups yet`} action={<Button href={issueUrl("new-startup.yml", { category: category.name })} variant="primary" size="sm" icon={Plus}>Suggest one</Button>} />
         )}
       </Card>
+      {exited.length > 0 && (
+        <Card flush>
+          <CardHead pad title="Exited" sub={`${exited.length} acquired, listed or shut down`} />
+          <EntityList items={exited.map((s) => ({ name: s.name, href: `/s/${s.slug}`, hue: s.hue, sub: s.exit ? `${s.exit.note} · ${month(s.exit.date)}` : s.status, end: <StageBadge stage={s.stage} /> }))} />
+        </Card>
+      )}
     </Page>
   );
 }

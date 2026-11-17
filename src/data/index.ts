@@ -99,6 +99,8 @@ function build(store: Store): Db {
       founded: d.founded ? String(d.founded) : "",
       hq: d.hq ?? "",
       stage: d.stage as Stage,
+      status: d.status,
+      exit: d.exit ? { date: d.exit.date, note: d.exit.note, source: source(d.exit.source) } : null,
       valuation: d.valuation_usd_m ?? null,
       raised: d.total_raised_usd_m ?? null,
       links: { website: d.links.website, careers: d.links.careers ?? "", x: d.links.x ?? "", linkedin: d.links.linkedin ?? "", instagram: d.links.instagram ?? "", github: d.links.github ?? "", youtube: d.links.youtube ?? "", other: d.links.other ?? [] },
@@ -206,8 +208,13 @@ export async function getStartups() {
 export async function getStartup(slug: string) {
   return (await db()).startups.find((s) => s.slug === slug);
 }
+/** Rank: total raised, then the most recent round. */
+export const byRank = (a: Startup, b: Startup) => (b.raised ?? 0) - (a.raised ?? 0) || (b.rounds[0]?.date ?? "").localeCompare(a.rounds[0]?.date ?? "");
+
+/** A category's startups, ranked. Exited companies are returned separately. */
 export async function startupsIn(category: string) {
-  return (await db()).startups.filter((s) => s.category.slug === category).sort((a, b) => (b.valuation ?? -1) - (a.valuation ?? -1));
+  const all = (await db()).startups.filter((s) => s.category.slug === category).sort(byRank);
+  return { active: all.filter((s) => s.status === "active"), exited: all.filter((s) => s.status !== "active") };
 }
 export async function getInvestors() {
   return (await db()).investors;
@@ -231,7 +238,7 @@ export interface CategorySummary {
   top: Startup[];
 }
 export function summarize(category: Category, all: Startup[]): CategorySummary {
-  const inCat = all.filter((s) => s.category.slug === category.slug).sort((a, b) => (b.valuation ?? -1) - (a.valuation ?? -1));
+  const inCat = all.filter((s) => s.category.slug === category.slug && s.status === "active").sort(byRank);
   const tier = (s: Startup) => STARTUP_STAGES.indexOf(s.stage);
   return {
     category,

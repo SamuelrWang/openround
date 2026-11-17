@@ -162,6 +162,8 @@ export interface Startup {
   founded: string;
   hq: string;
   stage: Stage;
+  status: "active" | "acquired" | "public" | "shut-down";
+  exit: { date: string; note: string; source: Source } | null;
   valuation: number | null;
   raised: number | null;
   links: Links;

@@ -69,7 +69,7 @@ if (importSlug) {
   ensureYC(c);
   const doc: StartupDoc = {
     id: c.slug, name: c.name, one_liner: c.one_liner.slice(0, 90), description: c.long_description || c.one_liner, category, tags: [],
-    founded: c.launched_at ? new Date(c.launched_at * 1000).getUTCFullYear() : undefined, hq: c.all_locations || undefined, stage: "Seed",
+    founded: c.launched_at ? new Date(c.launched_at * 1000).getUTCFullYear() : undefined, hq: c.all_locations || undefined, stage: "Seed", status: "active",
     links: { website: c.website }, last_verified: now, source: "yc", confidence: "low", people: [], rounds: [], programs: [], headcount: [], press: [], sources: {},
   };
   apply(doc, c);

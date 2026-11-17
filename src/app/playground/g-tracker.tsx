@@ -12,7 +12,7 @@ export async function Tracker() {
   const [categories, all, s, accel, brett] = await Promise.all([getCategories(), getStartups(), getStartup("modal"), getInvestor("accel"), getPerson("brett-adcock")]);
   const tracked = categories.map((c) => summarize(c, all)).filter((c) => c.count > 0);
   if (!s || !accel || !brett) return null;
-  const rows = await startupsIn(s.category.slug);
+  const rows = (await startupsIn(s.category.slug)).active;
   return (
     <Group id="tracker" index="09" title="Tracker pages">
       <Specimen name="Hero · SearchBox lg · ChipLinks onInk · DotBurst">

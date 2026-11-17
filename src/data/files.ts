@@ -4,7 +4,7 @@
  * Relative imports only, so scripts can run this through tsx.
  */
 import { z } from "zod";
-import { CONFIDENCE, INVESTOR_TYPES, NEWS_TYPES, ROUND_TYPES, SOURCE_KINDS, STARTUP_STAGES, VALUATION_BASIS, ATS_TYPES, LEAD_KINDS, LEAD_STATUS } from "./schema";
+import { CANDIDATE_DECISIONS, STARTUP_STATUS, CONFIDENCE, INVESTOR_TYPES, NEWS_TYPES, ROUND_TYPES, SOURCE_KINDS, STARTUP_STAGES, VALUATION_BASIS, ATS_TYPES, LEAD_KINDS, LEAD_STATUS } from "./schema";
 
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "lower-case words joined by hyphens");
 const date = z.string().regex(/^\d{4}(-\d{2}(-\d{2})?)?$/, "YYYY-MM-DD, YYYY-MM or YYYY");
@@ -71,6 +71,8 @@ export const StartupFile = z.strictObject({
   founded: z.number().int().min(1900).max(2100).optional(),
   hq: z.string().optional(),
   stage: z.enum(STARTUP_STAGES),
+  status: z.enum(STARTUP_STATUS).default("active").describe("Exited companies stay in the data and leave the active tables"),
+  exit: z.strictObject({ date, note: z.string().min(1).describe("e.g. Acquired by X; Listed on NYSE"), source: sourceKey, confidence: z.enum(CONFIDENCE) }).optional(),
   valuation_usd_m: money.optional().describe("Latest post-money, US$ millions"),
   total_raised_usd_m: money.optional(),
   links: z.strictObject({
@@ -138,7 +140,22 @@ export const LeadsFile = z.strictObject({
   items: z.array(z.strictObject({ id: z.string(), kind: z.enum(LEAD_KINDS), title: z.string(), url, details: z.string().optional(), found: day, status: z.enum(LEAD_STATUS) })),
 });
 
+export const CandidatesFile = z.strictObject({
+  category: slug,
+  updated: day,
+  items: z.array(
+    z.strictObject({
+      name: z.string().min(1),
+      website: url.optional(),
+      decision: z.enum(CANDIDATE_DECISIONS),
+      reason: z.string().min(1).describe("Why included, rejected or deferred, e.g. founded 2014; acquired by X 2025; below top 30"),
+      startup: slug.optional().describe("Startup id when included"),
+    }),
+  ),
+});
+
 export type StartupDoc = z.infer<typeof StartupFile>;
+export type CandidatesDoc = z.infer<typeof CandidatesFile>;
 export type InvestorDoc = z.infer<typeof InvestorFile>;
 export type PersonDoc = z.infer<typeof PersonFile>;
 export type CategoryDoc = z.infer<typeof CategoriesFile>[number];
@@ -148,4 +165,4 @@ export type LeadsDoc = z.infer<typeof LeadsFile>;
 export type SourceDoc = z.infer<typeof SourceDef>;
 
 /** Key order for writing files, so diffs stay small and stable. */
-export const STARTUP_KEY_ORDER = ["id", "name", "legal_name", "one_liner", "description", "category", "tags", "founded", "hq", "stage", "valuation_usd_m", "total_raised_usd_m", "links", "ats", "news_query", "last_verified", "source", "confidence", "people", "rounds", "programs", "headcount", "press", "sources"];
+export const STARTUP_KEY_ORDER = ["id", "name", "legal_name", "one_liner", "description", "category", "tags", "founded", "hq", "stage", "status", "exit", "logo", "valuation_usd_m", "total_raised_usd_m", "links", "ats", "news_query", "last_verified", "source", "confidence", "people", "rounds", "programs", "headcount", "press", "sources"];

@@ -1,6 +1,6 @@
 "use client";
 
-/** The startups table used on category pages: identity, one-liner, round, valuation, raised. Rows open the dossier. */
+/** The startups table used on category pages: identity, one-liner, round, valuation, raised. Rows arrive ranked; headers re-sort. Rows open the dossier. */
 import { DataTable, type Column } from "./interactive";
 import { money } from "./ui-blocks";
 import { Identity, Pill, StageBadge, STAGES, Text, type Hue, type Stage } from "./ui";
@@ -26,7 +26,7 @@ const COLUMNS: Column<StartupRow>[] = [
 ];
 
 export function StartupTable({ rows, label }: { rows: StartupRow[]; label: string }) {
-  return <DataTable label={label} columns={COLUMNS} rows={rows} free initialSort={{ key: "valuation", dir: "desc" }} rowHref={(r) => r.href} />;
+  return <DataTable label={label} columns={COLUMNS} rows={rows} free rowHref={(r) => r.href} />;
 }
 
 export interface DealRow {

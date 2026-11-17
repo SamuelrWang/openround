@@ -59,6 +59,51 @@
         "Acquired"
       ]
     },
+    "status": {
+      "default": "active",
+      "description": "Exited companies stay in the data and leave the active tables",
+      "type": "string",
+      "enum": [
+        "active",
+        "acquired",
+        "public",
+        "shut-down"
+      ]
+    },
+    "exit": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "description": "e.g. Acquired by X; Listed on NYSE"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "Key into this file's sources"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        }
+      },
+      "required": [
+        "date",
+        "note",
+        "source",
+        "confidence"
+      ],
+      "additionalProperties": false
+    },
     "valuation_usd_m": {
       "description": "Latest post-money, US$ millions",
       "type": "number",

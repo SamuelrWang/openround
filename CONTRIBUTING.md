@@ -18,6 +18,7 @@ The data lives as plain YAML in `data/`. Anyone can correct a fact or add a star
 | `data/roles/<id>.yaml` | Open roles from the startup's job board | Bot (`collect:roles`) |
 | `data/news/<id>.yaml` | News coverage | Bot (`collect:news`); remove wrong items by PR |
 | `data/leads/<id>.yaml` | Unverified findings (Form D filings) for reviewers | Bot, reviewers set `status` |
+| `data/candidates/<category>.yaml` | Every company considered for a category, with decision and reason | Researchers, by PR |
 | `schemas/*.schema.json` | JSON Schema for the YAML, for editor autocomplete | Generated (`npm run data:schemas`) |
 | `public/data/` | xlsx, CSV and JSON downloads | Generated on build, never committed |
 
@@ -32,6 +33,27 @@ Editors that support the YAML language server pick up the schema from each file'
 5. **Say pre or post.** Any `valuation_usd_m` on a round needs `valuation_basis`.
 6. **Money is US$ millions**; dates are `YYYY-MM-DD`, `YYYY-MM` or `YYYY`.
 7. **Ids never change.** The file name is the id and the URL. Pick a lower-case slug once.
+
+## Inclusion
+
+The tracker covers startups people in the industry would want to follow, not every company that exists. A startup is included only if **all** of these hold:
+
+1. **Private, independent and operating.** Companies that are acquired, listed or shut down stay in the data with `status` and `exit`, and drop out of the active tables.
+2. **Founded in 2016 or later.**
+3. **Builds a product**, not services, consulting or an agency.
+4. **At least one public source confirms a funding round.**
+
+And at least **one signal**:
+
+- **a.** ≥ $5M raised with a recognised institutional investor (a venture fund or corporate venture arm);
+- **b.** a top accelerator (Y Combinator, Techstars, a16z speedrun, Neo, South Park Commons, Entrepreneur First, HF0…) **and** a round raised since;
+- **c.** real press coverage (TechCrunch, The Information, Bloomberg, Reuters, FT, WSJ, Forbes, Fortune, Axios, CNBC…).
+
+A widely used product is **not** required. Each category aims for about 30 startups, ranked by total raised, then by recent momentum (a round in the last 12 months).
+
+`npm run data:check` enforces what it can: the founding year (missing years are flagged as warnings), at least one sourced round, at least one signal (a: raised plus an investor file; b: an accelerator program plus a later round; c: a source whose publisher is on the outlet list in `src/data/inclusion.ts`), and `exit` details for any non-active status. Product-versus-services and independence are judged in review.
+
+Every company considered for a category, included or not, is logged in `data/candidates/<category>.yaml` with the decision and the reason, so nobody researches the same rejection twice.
 
 ## People and privacy
 

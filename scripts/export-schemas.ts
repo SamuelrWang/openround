@@ -1,7 +1,7 @@
 /** npm run data:schemas — writes schemas/*.schema.json from src/data/files.ts for editor autocomplete and validation. */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { z } from "zod";
-import { CategoriesFile, InvestorFile, LeadsFile, NewsFile, PersonFile, RolesFile, StartupFile } from "../src/data/files";
+import { CandidatesFile, CategoriesFile, InvestorFile, LeadsFile, NewsFile, PersonFile, RolesFile, StartupFile } from "../src/data/files";
 
 const out: [string, z.ZodType][] = [
   ["startup", StartupFile],
@@ -11,6 +11,7 @@ const out: [string, z.ZodType][] = [
   ["roles", RolesFile],
   ["news", NewsFile],
   ["leads", LeadsFile],
+  ["candidates", CandidatesFile],
 ];
 mkdirSync("schemas", { recursive: true });
 for (const [name, schema] of out) {
