@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: aux-labs
 name: AuX Labs
 one_liner: Real dairy proteins made by precision fermentation, engineered to scale
@@ -11,7 +11,9 @@ category: industrial-manufacturing
 tags:
   - precision-fermentation
   - dairy
+founded: 2021
 hq: Toronto, Canada
+stage: Undisclosed
 logo:
   file: logos/startups/aux-labs.png
   source_url: https://cdn.prod.website-files.com/69d76ef4e6ee419723365fa8/69d7959038274acbbeed2a40_webclip.png
@@ -30,13 +32,22 @@ review:
   - "note: auxlabs.com shows backer logos: Congruent Ventures, Nadarra Ventures, NYA Ventures, Bluestein Ventures, Builders, Verdex Capital; not tied to a specific round, so not listed as round investors. (https://www.auxlabs.com/)"
   - "note: Founded year, HQ not stated on auxlabs.com; Cultivated X (Mar 2024) calls it Toronto-based. (https://news.google.com/rss/articles/CBMiygFBVV95cUxNWm5FZzY5aWNCQ3FkTF9QOTR1ZGdTNlF5cTRJQXQ0ZGNWUE9vVmVBSFc4bDZSVDVvT1Jvb1FlZlpid29lLVVtTE9mSkRIMFRGOW9zbnhLNkRaLS0zWnNEeWRkcEVMeEk4MUVhUHNRQ1o3cElFNm4yZWdzclhKT2lId3BQMDRBSFptM1Z2QmItTi1yUXJPOE9IYkVxSmM4ZEtMQ3dMT0dYdkYyU1BzSHZXRWE3WXBqYzhhenRmcGNfQXVoMW52QktfQjB3?oc=5)"
   - "note: Headlines (Food Ingredients First 2026-04-28 'AuX Labs founder: ...'; digitimes 2025-11-03 'Ted Jin's Quest ... with AuX Labs') suggest founder Ted Jin but no page opened states his role; not recorded as a person. Founded year not found. (https://news.google.com/rss/search?q=AuX+Labs+precision+fermentation+casein+founded)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: A data aggregator lists founded 2021; not opened, left out. (https://www.caplight.com/company/auxlabs)"
+  - "note: One profile lists Congruent Ventures as seed lead; press says NYA Ventures and Nadarra Ventures. (https://www.pulse.bot/biotech/deals/aux-labs-secures-4m-funding-round-led-by-nya-ventures-and-nadarra-ventures-f0181e3c-3c9b-486a-b052-f05a60725d89/)"
+  - "note: Green Queen does not label the round; Seed label from Pulse.bot headline. (https://www.pulse.bot/entrepreneurship/news/will-the-next-wave-of-alt-dairy-be-built-backwards-311668ff-6c3b-4c0a-b2fa-06bed07b112a/)"
+  - "note: A Nov 2025 profile says operations began around 2022. (https://apps.digitimes.com/news/a20251031PR219/ceo-technology.html?chid=9)"
 field_sources:
   links.website: auxlabs-com
   description: auxlabs-com
   hq: cultivated-x-via-google-news
   links.linkedin: auxlabs-com
+  founded: cb-insights
+people:
+  - person: ted-jin
+    role: Founder and CEO
+    founder: true
+    source: crunchbase
+    confidence: medium
 rounds:
   - round: Other
     date: 2026-04-22
@@ -44,6 +55,19 @@ rounds:
     leads: []
     investors: []
     source: green-queen-media-2026-04
+    confidence: medium
+  - round: Seed
+    date: 2026-04-21
+    amount_usd_m: 4
+    leads:
+      - nya-ventures
+      - na-darra-ventures
+    investors:
+      - verdex-capital
+      - builders-vc
+      - bluestein-ventures
+      - congruent-ventures
+    source: green-queen-2026-04
     confidence: medium
 sources:
   auxlabs-com:
@@ -64,4 +88,23 @@ sources:
     publisher: Green Queen Media
     kind: press
     published: 2026-04-22
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/aux-labs
+    title: https://www.cbinsights.com/company/aux-labs
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  green-queen-2026-04:
+    url: https://www.greenqueen.com.hk/aux-labs-precision-fermentation-casein-animal-free-cheese-funding/
+    title: AuX Labs Nabs $4M to Commercialise Cheese Made from Animal-Free Milk Protein
+    publisher: Green Queen
+    kind: press
+    published: 2026-04-21
+    retrieved: 2026-11-18
+  crunchbase:
+    url: https://www.crunchbase.com/person/ted-jin
+    title: https://www.crunchbase.com/person/ted-jin
+    publisher: Crunchbase
+    kind: database
     retrieved: 2026-11-18

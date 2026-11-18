@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: amca
 name: Amca
 one_liner: Positions itself as building America's new industrial base
@@ -10,6 +10,9 @@ description: |-
 category: industrial-manufacturing
 tags:
   - industrial-base
+founded: 2024
+hq: El Segundo, CA
+stage: Series B
 logo:
   file: logos/startups/amca.svg
   source_url: https://www.amca.com/icon-12bdhp?726ca1b48fbde9a9
@@ -36,10 +39,25 @@ review:
   - "note: Pulse 2.0 does not label the round; Lightspeed's Series B post says it also backed the Series A. (https://lsvp.com/stories/a-golden-age-of-engineered-parts-amcas-series-b/)"
   - "note: Valuation stated as $1B+ with no pre/post basis, so left off the round. Lightspeed post does not name a lead. (https://lsvp.com/stories/a-golden-age-of-engineered-parts-amcas-series-b/)"
   - "note: No founders, Amca founding year or HQ on home or who-we-are pages. Years 1950-1985 on the site are for acquired factories, not Amca. (https://www.amca.com/who-we-are)"
-  - "not promoted: no sourced founding year"
+  - "note: Founded year not stated; Pulse 2.0 says 'founded just eighteen months ago' (May 2026). Search summaries disagree (2024 vs 2025). (https://pulse2.com/amca-300-million-series-b-raised-at-1-billion-valuation-to-strengthen-component-supply-chains/)"
+  - "note: Valuation exceeding $1B, no pre/post basis, left off round. (https://pulse2.com/amca-300-million-series-b-raised-at-1-billion-valuation-to-strengthen-component-supply-chains/)"
+  - "note: Jobicy says founded 2025; Dealroom says 2024 (matches Pulse 2.0 timing). Picked 2024. (https://jobicy.com/company/amca.md)"
 field_sources:
   description: amca-com
   links.careers: amca-com
+  founded: dealroom
+  hq: vc-backed
+people:
+  - person: jai-malik
+    role: Co-founder and CEO
+    founder: true
+    source: lightspeed
+    confidence: high
+  - person: eli-giovanetti
+    role: Co-founder and COO
+    founder: true
+    source: lightspeed
+    confidence: high
 rounds:
   - round: Series B
     date: 2026-05-20
@@ -52,6 +70,7 @@ rounds:
       - lux-capital
       - construct-capital
       - house-capital
+      - lightspeed-venture-partners
     source: pulse-2-0-2026-05
     confidence: high
   - round: Series A
@@ -64,6 +83,17 @@ rounds:
       - lux-capital
       - andreessen-horowitz
     source: pulse-2-0-2025-04
+    confidence: medium
+  - round: Other
+    date: 2025-04-12
+    amount_usd_m: 76.5
+    leads: []
+    investors:
+      - caffeinated-capital
+      - founders-fund
+      - lux-capital
+      - andreessen-horowitz
+    source: pulse-2-0-2025-04-2
     confidence: medium
 sources:
   amca-com:
@@ -85,4 +115,29 @@ sources:
     publisher: Pulse 2.0
     kind: press
     published: 2026-05-21
+    retrieved: 2026-11-18
+  dealroom:
+    url: https://dealroom.co/companies/amca/
+    title: https://dealroom.co/companies/amca/
+    publisher: Dealroom
+    kind: database
+    retrieved: 2026-11-18
+  vc-backed:
+    url: https://www.vcbacked.co/company/amca
+    title: https://www.vcbacked.co/company/amca
+    publisher: VC Backed
+    kind: database
+    retrieved: 2026-11-18
+  pulse-2-0-2025-04-2:
+    url: https://pulse2.com/amca-76-5-million-raised-to-acquire-and-develop-aerospace-and-defense-products
+    title: "Amca: $76.5 Million Raised To Acquire And Develop Aerospace And Defense Products"
+    publisher: Pulse 2.0
+    kind: press
+    published: 2025-04-12
+    retrieved: 2026-11-18
+  lightspeed:
+    url: https://lsvp.com/company/amca/
+    title: https://lsvp.com/company/amca/
+    publisher: Lightspeed
+    kind: press
     retrieved: 2026-11-18
