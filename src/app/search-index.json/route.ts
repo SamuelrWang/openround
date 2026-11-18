@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { searchIndex } from "@/data";
 import { encodeIndex } from "@/design/search-index";
 
@@ -7,5 +8,7 @@ import { encodeIndex } from "@/design/search-index";
  * keep it small, and the server compresses it.
  */
 export async function GET() {
+  // In dev, answer per request so data/ edits show up; the build still prerenders it.
+  if (process.env.NODE_ENV === "development") await connection();
   return Response.json(encodeIndex(await searchIndex()));
 }

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Briefcase, ExternalLink, Flag, Newspaper, Pencil } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -5,7 +6,7 @@ import { editUrl, issueUrl } from "@/config";
 import { getStartup, getStartups, INVESTOR_LABEL, related } from "@/data";
 import { ArticleList, day, FundingTimeline, HeadcountView, InvestorLegend, money, month, RoleTracker, SourceList } from "@/design/ui-blocks";
 import { Figure } from "@/design/ui-data";
-import { Card, CardHead, Crumbs, ExternalLinks, Facts, InkPanel, List, ListRow, PageHead } from "@/design/ui-page";
+import { Card, CardHead, Crumbs, ExternalLinks, Facts, InkPanel, List, ListRow, PageHead, PageLoading } from "@/design/ui-page";
 import { Button, EmptyState, Identity, Logo, Page, Pill, PillLink, ProfileLinks, Prose, Row, Split, Stack, StageBadge, Text, TierBadge } from "@/design/ui";
 
 /** Tracked dossiers are prerendered; discovered ones (thousands, light) render on demand from the same data. */
@@ -20,7 +21,16 @@ export async function generateMetadata({ params }: PageProps<"/s/[startup]">): P
 
 const valuationNote = (v: number | null, basis: string) => (v === null ? null : `${money(v)} ${basis === "pre" ? "pre-money" : "post-money"}`);
 
-export default async function Dossier({ params }: PageProps<"/s/[startup]">) {
+/** The URL is read inside Suspense, so the shared App Shell stays URL-independent (Partial Prefetching). */
+export default function Dossier({ params }: PageProps<"/s/[startup]">) {
+  return (
+    <Suspense fallback={<PageLoading />}>
+      <DossierContent params={params} />
+    </Suspense>
+  );
+}
+
+async function DossierContent({ params }: { params: PageProps<"/s/[startup]">["params"] }) {
   const s = await getStartup((await params).startup);
   if (!s) notFound();
   if (s.tier === "discovered") return <Discovered s={s} />;

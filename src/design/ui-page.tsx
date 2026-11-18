@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import b from "./base.module.css";
 import s from "./surfaces.module.css";
-import { cx, Text } from "./ui";
+import { cx, Skeleton, Text } from "./ui";
 
 export function TopNav({ brand, links, search, end }: { brand: string; links: { label: string; href: string; on?: boolean }[]; search?: ReactNode; end?: ReactNode }) {
   return (
@@ -241,5 +241,22 @@ export function Hero({ eyebrow, title, search, chips, art }: { eyebrow: ReactNod
       </div>
       {art && <div className={s.heroArt} aria-hidden>{art}</div>}
     </section>
+  );
+}
+
+/** Placeholder while a page's URL-specific content streams in: title, subline and a few rows. */
+export function PageLoading() {
+  return (
+    <main className={b.page} aria-busy="true">
+      <div className={cx(b.stack, b.g3)}>
+        <Skeleton width="md" />
+        <Skeleton width="lg" />
+      </div>
+      <div className={cx(b.stack, b.g2)}>
+        {[0, 1, 2, 3, 4].map((i) => (
+          <Skeleton key={i} width="full" />
+        ))}
+      </div>
+    </main>
   );
 }

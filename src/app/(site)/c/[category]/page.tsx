@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Inbox, Plus } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -5,7 +6,7 @@ import { issueUrl } from "@/config";
 import { getCategories, getCategory, getStartups, startupsIn, summarize } from "@/data";
 import { StartupTable } from "@/design/tracker-table";
 import { EntityList, money, month } from "@/design/ui-blocks";
-import { Card, CardHead, ChipLinks, Crumbs, PageHead } from "@/design/ui-page";
+import { Card, CardHead, ChipLinks, Crumbs, PageHead, PageLoading } from "@/design/ui-page";
 import { Button, EmptyState, Page, StageBadge } from "@/design/ui";
 
 export async function generateStaticParams() {
@@ -17,7 +18,16 @@ export async function generateMetadata({ params }: PageProps<"/c/[category]">): 
   return { title: c ? `${c.name} startups · Atlas` : "Not found" };
 }
 
-export default async function CategoryPage({ params }: PageProps<"/c/[category]">) {
+/** The URL is read inside Suspense, so the shared App Shell stays URL-independent (Partial Prefetching). */
+export default function CategoryPage({ params }: PageProps<"/c/[category]">) {
+  return (
+    <Suspense fallback={<PageLoading />}>
+      <CategoryPageContent params={params} />
+    </Suspense>
+  );
+}
+
+async function CategoryPageContent({ params }: { params: PageProps<"/c/[category]">["params"] }) {
   const { category: slug } = await params;
   const category = await getCategory(slug);
   if (!category) notFound();

@@ -1,7 +1,7 @@
 import { SearchX, Star } from "lucide-react";
 import { money } from "@/design/ui-blocks";
 import { Figure, Sparkline } from "@/design/ui-data";
-import { Card, CardHead, List, ListRow, Pop } from "@/design/ui-page";
+import { Card, CardHead, List, ListRow, PageLoading, Pop } from "@/design/ui-page";
 import { AvatarStack, Between, Button, Delta, Grid, Identity, Row, Skeleton, StageBadge, Stack, EmptyState, Text } from "@/design/ui";
 import { COMPANIES } from "./data";
 import { Group, Specimen } from "./specimen";
@@ -39,6 +39,11 @@ export function States() {
               <EmptyState icon={SearchX} title="No matches for “quantum dental”" action={<Button size="sm">Clear filters</Button>} />
             </Card>
           </Stack>
+        </Specimen>
+        <Specimen name="PageLoading · URL content streaming in">
+          <Card size="sm">
+            <PageLoading />
+          </Card>
         </Specimen>
         <Specimen name="Pop · hover preview">
           <Pop>

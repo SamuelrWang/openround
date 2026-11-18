@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { ExternalLink, Flag, Inbox, Pencil } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -6,7 +7,7 @@ import { getInvestor, getInvestors, INVESTOR_LABEL } from "@/data";
 import { PortfolioTable } from "@/design/tracker-table";
 import { ArticleList, day, EntityList, money, month, SourceList } from "@/design/ui-blocks";
 import { Barcode, ShareBars } from "@/design/ui-data";
-import { Card, CardHead, Crumbs, ExternalLinks, Facts, PageHead } from "@/design/ui-page";
+import { Card, CardHead, Crumbs, ExternalLinks, Facts, PageHead, PageLoading } from "@/design/ui-page";
 import { Button, EmptyState, Logo, Page, Pill, Row, Split, Stack, StageBadge, Text } from "@/design/ui";
 
 export async function generateStaticParams() {
@@ -29,7 +30,16 @@ function quarters(dates: string[]) {
 
 const PROGRAM_TYPES = new Set(["accelerator", "incubator", "studio"]);
 
-export default async function InvestorPage({ params }: PageProps<"/investors/[investor]">) {
+/** The URL is read inside Suspense, so the shared App Shell stays URL-independent (Partial Prefetching). */
+export default function InvestorPage({ params }: PageProps<"/investors/[investor]">) {
+  return (
+    <Suspense fallback={<PageLoading />}>
+      <InvestorPageContent params={params} />
+    </Suspense>
+  );
+}
+
+async function InvestorPageContent({ params }: { params: PageProps<"/investors/[investor]">["params"] }) {
   const p = await getInvestor((await params).investor);
   if (!p) notFound();
   const { investor: i } = p;

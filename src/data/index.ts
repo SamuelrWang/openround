@@ -219,29 +219,35 @@ function build(store: Store): Db {
  * never watch: they read data/ once.
  */
 const REBUILD_MS = 5000;
-type Watch = { dirty: boolean; builtAt: number };
-const g = globalThis as typeof globalThis & { __dataWatch?: Watch };
+/**
+ * The watcher is shared through globalThis (one per process), but each module instance (route handlers and
+ * pages are bundled separately) keeps its own cache, so it compares a shared version, never consumes a flag.
+ */
+type Watch = { version: number };
+const g = globalThis as typeof globalThis & { __dataVersion?: Watch };
 function watcher(): Watch | null {
   if (process.env.NODE_ENV !== "development") return null;
-  if (!g.__dataWatch) {
-    const state: Watch = { dirty: false, builtAt: Date.now() };
+  if (!g.__dataVersion) {
+    const state: Watch = { version: 0 };
     try {
       watch(join(process.cwd(), "data"), { recursive: true }, (_event, file) => {
-        if (file && !String(file).startsWith("_staging")) state.dirty = true;
+        if (file && !String(file).startsWith("_staging")) state.version++;
       });
     } catch {
-      // No watcher available: fall back to never invalidating; restart the dev server to reload.
+      // No watcher available: restart the dev server to reload data.
     }
-    g.__dataWatch = state;
+    g.__dataVersion = state;
   }
-  return g.__dataWatch;
+  return g.__dataVersion;
 }
+let builtVersion = -1;
+let builtAt = 0;
 
 function db(): Promise<Db> {
   const w = watcher();
-  if (w?.dirty && Date.now() - w.builtAt > REBUILD_MS) {
-    w.dirty = false;
-    w.builtAt = Date.now();
+  if (w && w.version !== builtVersion && (builtVersion < 0 || Date.now() - builtAt > REBUILD_MS)) {
+    builtVersion = w.version;
+    builtAt = Date.now();
     cache = null;
   }
   cache ??= Promise.resolve().then(() => {

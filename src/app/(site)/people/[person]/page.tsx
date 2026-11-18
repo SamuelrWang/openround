@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { ExternalLink, Flag, Pencil, UserX } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -5,7 +6,7 @@ import { editUrl, issueUrl } from "@/config";
 import { getPeople, getPerson, INVESTOR_LABEL } from "@/data";
 import { PortfolioTable } from "@/design/tracker-table";
 import { ArticleList, day, EntityList, ExperienceList, month, SourceList } from "@/design/ui-blocks";
-import { Card, CardHead, Crumbs, ExternalLinks, Facts, PageHead } from "@/design/ui-page";
+import { Card, CardHead, Crumbs, ExternalLinks, Facts, PageHead, PageLoading } from "@/design/ui-page";
 import { Button, Logo, Page, ProfileLinks, Row, Split, Stack, Text } from "@/design/ui";
 
 export async function generateStaticParams() {
@@ -20,7 +21,16 @@ export async function generateMetadata({ params }: PageProps<"/people/[person]">
 /** "Feb 2015 – Jan 2021"; an open end shows only the start, since "now" is not known. */
 const span = (from: string, to: string) => (from && to ? `${month(from)} – ${month(to)}` : from ? `From ${month(from)}` : to ? `Until ${month(to)}` : "");
 
-export default async function PersonPage({ params }: PageProps<"/people/[person]">) {
+/** The URL is read inside Suspense, so the shared App Shell stays URL-independent (Partial Prefetching). */
+export default function PersonPage({ params }: PageProps<"/people/[person]">) {
+  return (
+    <Suspense fallback={<PageLoading />}>
+      <PersonPageContent params={params} />
+    </Suspense>
+  );
+}
+
+async function PersonPageContent({ params }: { params: PageProps<"/people/[person]">["params"] }) {
   const p = await getPerson((await params).person);
   if (!p) notFound();
   const file = `data/people/${p.slug}.yaml`;
