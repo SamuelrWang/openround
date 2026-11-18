@@ -10,6 +10,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # Project context (read first)
 
+> **Start here:** `docs/LAUNCH-PLAN.md` = current state, Samuel decisions, launch plan, open questions. Read before any work.
+
 ## RULE ZERO — NOTHING FROM MEMORY (Samuel, set rule)
 Model memory = untrusted. Can be wrong, lost, outdated. EVERY fact (founded year, founders, website, amounts, valuations, investors, status, rejection reasons too) must come from page actually opened online, with url + retrieved date. No source → leave field empty, log deferred. Estimates, "from memory", "likely" = forbidden. Snippet-only = confidence medium, still needs url. Applies to every agent, every wave, every field.
 
