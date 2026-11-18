@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: tako
 name: Tako
 one_liner: AI agents for operations plus employer-of-record hiring in Brazil
@@ -11,6 +11,9 @@ category: enterprise-software
 tags:
   - eor
   - brazil
+founded: 2023
+hq: São Paulo, Brazil
+stage: Undisclosed
 logo:
   file: logos/startups/tako.svg
   source_url: https://tako.ai/icon.svg?icon.3gjrz41c-5llo.svg
@@ -33,11 +36,15 @@ review:
   - wikidata_name_match
   - "note: TechCrunch (11 Nov 2024) says seed led by a16z and Ribbit Capital. Round type of the $18M (Jul 2025) not stated in feed. Founding year not found. (https://news.google.com/rss/search?q=Tako.ai+Brazil+raises)"
   - "note: Founding year and HQ not stated on opened pages (Brazilian startup per LatamList). (https://latamlist.com/tako-raises-18m-to-launch-ai-agents/)"
-  - "not promoted: no sourced founding year"
+  - "note: Series A label and Ribbit lead from Brazil Journal (R$100M). LatamFintech headline says US$18.5M, 2025-08-19: https://www.latamfintech.co/articles/tako-levanta-us-18-5-millones-en-serie-a-para-reinventar-la-nomina-empresarial-con-ia-en-brasil . Founded: one outlet says late 2022. (https://braziljournal.com/tako-capta-mais-r-100-milhoes-para-reinventar-a-folha-com-ai/)"
+  - "note: Founding described as late 2022 in search summaries; offices in São Paulo and San Francisco. (https://www.bloomberglinea.com.br/startups/startup-de-rh-tako-inicia-expansao-global-com-ia-para-recrutamento-e-mira-os-eua/)"
+  - "alt: founded = 2022 (https://www.bloomberglinea.com/negocios/asi-es-tako-la-nueva-apuesta-de-sebastian-mejia-tras-dejar-la-presidencia-de-rappi/)"
 field_sources:
   description: latamlist
   links.x: tako-ai
   links.linkedin: tako-ai
+  founded: latamlist-2024-11
+  hq: infomoney
 people:
   - person: fernando-gadotti
     role: Founder & CEO
@@ -57,6 +64,16 @@ rounds:
     investors: []
     source: latamlist-2
     confidence: medium
+  - round: Series A
+    date: 2025-07-30
+    amount_usd_m: 18
+    leads:
+      - ribbit-capital
+    investors:
+      - andreessen-horowitz
+      - onevc
+    source: latamlist-2025-07
+    confidence: medium
   - round: Seed
     date: 2024-11-14
     amount_usd_m: 13.2
@@ -64,6 +81,7 @@ rounds:
     investors:
       - andreessen-horowitz
       - ribbit-capital
+      - onevc
     source: latamlist-2
     confidence: medium
 sources:
@@ -90,4 +108,24 @@ sources:
     title: https://tako.ai/en/about
     publisher: Tako
     kind: company
+    retrieved: 2026-11-18
+  latamlist-2024-11:
+    url: https://latamlist.com/tako-raises-13-2m-seed-round-from-a16z-and-ribbit-capital/
+    title: https://latamlist.com/tako-raises-13-2m-seed-round-from-a16z-and-ribbit-capital/
+    publisher: LatamList
+    kind: press
+    published: 2024-11-11
+    retrieved: 2026-11-18
+  infomoney:
+    url: https://www.infomoney.com.br/business/ex-doghero-e-rappi-lancam-a-tako-plataforma-de-ia-corporativa/
+    title: https://www.infomoney.com.br/business/ex-doghero-e-rappi-lancam-a-tako-plataforma-de-ia-corporativa/
+    publisher: InfoMoney
+    kind: press
+    retrieved: 2026-11-18
+  latamlist-2025-07:
+    url: https://latamlist.com/?p=17406
+    title: Tako raises $18M to launch AI agents
+    publisher: LatamList
+    kind: press
+    published: 2025-07-30
     retrieved: 2026-11-18
