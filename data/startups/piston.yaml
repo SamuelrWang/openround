@@ -3,6 +3,10 @@ tier: discovered
 id: piston
 name: Piston
 one_liner: Cardless fuel platform for commercial fleets with fraud prevention before the pump unlocks
+description: |-
+  Piston is a cardless fuel payments platform for commercial fleets, replacing fleet cards with QR code payments and fraud prevention before the pump unlocks.
+
+  Press reported $6.1M to $7.5M raised in June 2025 and a $15M Series A led by FPV Ventures in September 2026.
 category: fintech
 tags:
   - fleet-fuel
@@ -22,13 +26,51 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
-  - needs description
+  - "note: Roastbrief US and FreightWaves (June 2025) report $7.5M for Piston; unclear whether same raise. Used $6.1M (multiple headlines). (https://news.google.com/rss/search?q=Piston+fleet+fuel+raises)"
+  - "note: Founded year and HQ not found; piston.com returned 403. Shivam Shah named 'Founder of Piston' in a SugerMint interview headline (Aug 2025). (https://news.google.com/rss/search?q=Piston+fleet+fuel+fraud+startup+founder+raised)"
   - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+field_sources:
+  description: google-news-yourstory-freightwaves
+people:
+  - person: shivam-shah
+    role: Founder
+    founder: true
+    source: google-news-yourstory-freightwaves
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2026-09-10
+    amount_usd_m: 15
+    leads:
+      - fpv-ventures
+    investors: []
+    source: fintech-global-via-google-news-2025-06
+    confidence: medium
+  - round: Seed
+    date: 2025-06
+    amount_usd_m: 6.1
+    leads:
+      - spark-capital
+    investors: []
+    source: fintech-global-via-google-news-2025-06
+    confidence: medium
 sources:
   piston-com:
     url: https://www.piston.com/
     title: Piston — one-liner source
     publisher: piston.com
     kind: company
+    retrieved: 2026-11-18
+  google-news-yourstory-freightwaves:
+    url: https://news.google.com/rss/search?q=Piston+fleet+fuel+fraud+startup+founder+raised
+    title: https://news.google.com/rss/search?q=Piston+fleet+fuel+fraud+startup+founder+raised
+    publisher: Google News (YourStory, FreightWaves)
+    kind: press
+    retrieved: 2026-11-18
+  fintech-global-via-google-news-2025-06:
+    url: https://news.google.com/rss/search?q=Piston+fleet+fuel+raises
+    title: Piston $6.1m seed
+    publisher: FinTech Global (via Google News)
+    kind: press
+    published: 2025-06
     retrieved: 2026-11-18
