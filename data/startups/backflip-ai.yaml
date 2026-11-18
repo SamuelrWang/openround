@@ -1,18 +1,25 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: backflip-ai
 name: Backflip AI
 one_liner: AI copilot that automates CAD and 3D modeling workflows
+description: |-
+  Backflip makes an AI copilot for CAD. Its site says a foundation model creates parametric 3D models with full feature trees, with products to turn drawings, 3D scans and photos into editable CAD models, available as an Autodesk Fusion add-in and a standalone web app.
+
+  Its site says it is working toward a SOC 2 Type II audit, and its about page says the team previously founded Markforged. SiliconANGLE's December 2024 article reports a $30M funding round.
 category: developer-tools
 tags:
   - cad
   - 3d-modeling
+founded: 2022
+stage: Series A
 logo:
   file: logos/startups/backflip-ai.svg
   source_url: https://framerusercontent.com/images/FN73jhBuN23shETi1QAMkVV4OQ.svg
   retrieved: 2026-11-18
 links:
   website: https://www.backflip.ai/
+  careers: https://backflip.ai/careers
 last_verified: 2026-11-17
 source: backflip-ai
 confidence: high
@@ -22,9 +29,34 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+field_sources:
+  founded: techcrunch-2024-12
+  description: backflip-ai
+  links.careers: backflip-ai
+people:
+  - person: greg-mark
+    role: CEO
+    founder: true
+    source: backflip-ai-2
+    confidence: high
+  - person: david-benhaim
+    role: CTO
+    founder: true
+    source: siliconangle
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2024-12-19
+    amount_usd_m: 30
+    leads:
+      - nea
+      - andreessen-horowitz
+    investors:
+      - kevin-scott
+      - rich-miner
+      - ashish-vaswani
+    source: techcrunch-2024-12
+    confidence: high
 sources:
   backflip-ai:
     url: https://www.backflip.ai/
@@ -32,3 +64,22 @@ sources:
     publisher: backflip.ai
     kind: company
     retrieved: 2026-11-18
+  techcrunch-2024-12:
+    url: https://techcrunch.com/2024/12/19/backed-by-a16z-and-nea-backflip-raises-30m-series-a-to-turn-text-into-ai-generated-designs
+    title: https://techcrunch.com/2024/12/19/backed-by-a16z-and-nea-backflip-raises-30m-series-a-to-turn-text-into-ai-generated-designs
+    publisher: TechCrunch
+    kind: press
+    published: 2024-12-19
+    retrieved: 2026-11-17
+  backflip-ai-2:
+    url: https://backflip.ai/blog/the-reverse-replicator
+    title: https://backflip.ai/blog/the-reverse-replicator
+    publisher: Backflip AI
+    kind: company
+    retrieved: 2026-11-17
+  siliconangle:
+    url: https://siliconangle.com/2024/12/19/ai-powered-3d-modeling-startup-backflip-closes-30m-round/
+    title: https://siliconangle.com/2024/12/19/ai-powered-3d-modeling-startup-backflip-closes-30m-round/
+    publisher: SiliconANGLE
+    kind: press
+    retrieved: 2026-11-17
