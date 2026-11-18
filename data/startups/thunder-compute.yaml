@@ -1,18 +1,27 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: thunder-compute
 name: Thunder Compute
 one_liner: CPU and GPU sandboxes for AI agents and persistent GPU instances
+description: |-
+  Thunder Compute describes itself as the GPU sandbox company, building GPU sandboxes for AI agents and GPU instances for developers.
+
+  The company went through Y Combinator in Summer 2024 and is based in San Francisco.
 category: ai-infrastructure
 tags:
   - gpu
   - sandboxes
+founded: 2022
+hq: San Francisco
+stage: Series A
 logo:
   file: logos/startups/thunder-compute.svg
   source_url: https://www.thundercompute.com/icon.svg
   retrieved: 2026-11-18
 links:
   website: https://www.thundercompute.com/
+  x: https://x.com/ThunderCompute
+  linkedin: https://www.linkedin.com/company/thundercompute/
 last_verified: 2026-11-17
 source: thundercompute-com
 confidence: high
@@ -20,6 +29,42 @@ found_via:
   - label: Y Combinator company directory (batch Summer 2024)
     url: https://www.ycombinator.com/companies/thunder-compute
     retrieved: 2026-11-17
+field_sources:
+  founded: y-combinator
+  description: y-combinator
+  hq: y-combinator
+  links.x: y-combinator
+  links.linkedin: y-combinator
+people:
+  - person: carl-peterson
+    role: CEO
+    founder: true
+    source: y-combinator
+    confidence: medium
+  - person: brian-model
+    role: CTO
+    founder: true
+    source: y-combinator
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2026-08-21
+    amount_usd_m: 13
+    leads:
+      - matrix-partners
+    investors:
+      - y-combinator
+      - ceas-investments
+    source: pulse-2-0-2026-08
+    confidence: high
+  - round: Seed
+    date: 2026-03
+    amount_usd_m: 4.5
+    leads:
+      - matrix-partners
+    investors: []
+    source: dealroom
+    confidence: medium
 sources:
   thundercompute-com:
     url: https://www.thundercompute.com/
@@ -27,3 +72,22 @@ sources:
     publisher: thundercompute.com
     kind: company
     retrieved: 2026-11-18
+  y-combinator:
+    url: https://www.ycombinator.com/companies/thunder-compute
+    title: https://www.ycombinator.com/companies/thunder-compute
+    publisher: Y Combinator
+    kind: database
+    retrieved: 2026-11-17
+  dealroom:
+    url: https://app.dealroom.co/news/feed/thunder-compute-raises-4-5m-led-by-matrix-partners-for-cloud-gpu-platform
+    title: https://app.dealroom.co/news/feed/thunder-compute-raises-4-5m-led-by-matrix-partners-for-cloud-gpu-platform
+    publisher: Dealroom
+    kind: database
+    retrieved: 2026-11-17
+  pulse-2-0-2026-08:
+    url: https://pulse2.com/thunder-compute-raises-13-million-series-a-to-unlock-200-billion-of-idle-gpu-capacity/
+    title: https://pulse2.com/thunder-compute-raises-13-million-series-a-to-unlock-200-billion-of-idle-gpu-capacity/
+    publisher: Pulse 2.0
+    kind: press
+    published: 2026-08-21
+    retrieved: 2026-11-17
