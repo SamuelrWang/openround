@@ -1,5 +1,6 @@
 /** View models the pages read. Built from the workbook by src/data/index.ts. */
 import type { INVESTOR_TYPES, NEWS_TYPES, STARTUP_STAGES } from "./schema";
+import type { RoleCategory } from "./role-category";
 
 export type Stage = (typeof STARTUP_STAGES)[number];
 export type InvestorType = (typeof INVESTOR_TYPES)[number];
@@ -129,6 +130,10 @@ export interface Role {
   remote: boolean;
   url: string;
   firstSeen: string;
+  /** Job function from the role index. */
+  category: RoleCategory;
+  /** Normalized places: "Remote", cities, or a country. */
+  locations: string[];
 }
 
 export interface Article {

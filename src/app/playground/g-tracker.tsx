@@ -6,14 +6,15 @@ import { mcpSnippets } from "@/mcp/snippets";
 import { Suspense } from "react";
 import { CategoryExplorer, PortfolioTable, StartupTable } from "@/design/tracker-table";
 import { REGIONS, regionOf } from "@/data/regions";
-import { ArticleList, CategoryCard, day, EntityList, ExperienceList, FundingTimeline, HeadcountView, InvestorLegend, money, month, RoleTracker, SourceList } from "@/design/ui-blocks";
+import { ArticleList, CategoryCard, day, EntityList, ExperienceList, FundingTimeline, HeadcountView, InvestorLegend, money, month, SourceList } from "@/design/ui-blocks";
+import { RoleTracker } from "@/design/role-tracker";
 import { DotBurst } from "@/design/ui-data";
 import { Card, CardHead, ChipLinks, Crumbs, ExternalLinks, Facts, Hero, PageHead } from "@/design/ui-page";
 import { Button, EmptyState, FirmTier, Grid, Logo, Pill, Prose, Row, Stack, Text, TierBadge } from "@/design/ui";
 import { Group, Specimen } from "./specimen";
 
 export async function Tracker() {
-  const [categories, all, s, accel, brett] = await Promise.all([getCategories(), getStartups(), getStartup("modal"), getInvestor("accel"), getPerson("brett-adcock")]);
+  const [categories, all, s, accel, brett, wide] = await Promise.all([getCategories(), getStartups(), getStartup("modal"), getInvestor("accel"), getPerson("brett-adcock"), getStartup("anduril")]);
   const tracked = categories.map((c) => summarize(c, all)).filter((c) => c.count > 0);
   if (!s || !accel || !brett) return null;
   const rows = (await startupsIn(s.category.slug)).active;
@@ -137,12 +138,20 @@ export async function Tracker() {
         </Specimen>
       </Grid>
       <Grid min="lg">
-        <Specimen name="RoleTracker">
+        <Specimen name="RoleTracker · search, function, location">
           <Card>
             <CardHead title="Open roles" sub={`${s.roles.length} open`} />
-            <RoleTracker pageSize={4} roles={s.roles.map((r) => ({ title: r.title, team: r.team.replace(/ Department$/, ""), location: r.location, remote: r.remote, url: r.url, seen: month(r.firstSeen) }))} teams={[{ label: "Engineering", value: 30 }, { label: "GTM", value: 14 }, { label: "Operations", value: 7 }]} />
+            <RoleTracker pageSize={4} roles={s.roles.map((r) => ({ title: r.title, team: r.team.replace(/ Department$/, ""), location: r.location, remote: r.remote, url: r.url, seen: month(r.firstSeen), category: r.category, locations: r.locations }))} teams={[{ label: "Engineering", value: 30 }, { label: "GTM", value: 14 }, { label: "Operations", value: 7 }]} />
           </Card>
         </Specimen>
+        {wide && (
+          <Specimen name="RoleTracker · many locations: ToggleChips max, +N reveals the rest">
+            <Card>
+              <CardHead title="Open roles" sub={`${wide.roles.length} open`} />
+              <RoleTracker pageSize={4} roles={wide.roles.map((r) => ({ title: r.title, team: r.team, location: r.location, remote: r.remote, url: r.url, seen: month(r.firstSeen), category: r.category, locations: r.locations }))} teams={[]} />
+            </Card>
+          </Specimen>
+        )}
         <Specimen name="ArticleList · news and media">
           <Card>
             <CardHead title="News" />

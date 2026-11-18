@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import b from "./base.module.css";
 import s from "./surfaces.module.css";
 import { PagedList, StarToggle } from "./interactive";
-import { Barcode, Figure, LineChart, Meter, ShareBars, Sparkline } from "./ui-data";
+import { Barcode, Figure, LineChart, Meter, Sparkline } from "./ui-data";
 import { Card, List, ListRow, ValueCol } from "./ui-page";
 import { AvatarStack, cx, Delta, Identity, Logo, Pill, PillLink, StageBadge, Text, type Hue, type PillTone, type Stage } from "./ui";
 
@@ -285,33 +285,6 @@ export function FundingTimeline({ rounds }: { rounds: TimelineRound[] }) {
   );
 }
 
-/** Open roles: where hiring concentrates, then every posting in a fixed-height list paged in place. Links out to each posting. */
-export function RoleTracker({ roles, teams, pageSize = 6 }: { roles: { title: string; team: string; location: string; remote: boolean; url: string; seen: string }[]; teams: { label: string; value: number }[]; pageSize?: number }) {
-  return (
-    <div className={cx(b.stack, b.g5)}>
-      {teams.length > 1 && <ShareBars data={teams.map((t, i) => ({ ...t, accent: i === 0 }))} />}
-      <PagedList
-        label="roles"
-        pageSize={pageSize}
-        rows={roles.map((r) => (
-          <a key={r.url} href={r.url} target="_blank" rel="noreferrer" className={cx(s.listRow, s.listRowTight)}>
-            <div className={b.grow}>
-              <div className={b.stack}>
-                <Text weight="medium" truncate>{r.title}</Text>
-                <Text size="small" tone="muted" truncate>{[r.team, r.location].filter(Boolean).join(" · ")}</Text>
-              </div>
-            </div>
-            <div className={s.end}>
-              {r.remote && <Pill tone="info">Remote</Pill>}
-              <Text size="micro" tone="faint">{r.seen}</Text>
-              <ArrowUpRight className={cx(b.iconSm, b.toneText2)} />
-            </div>
-          </a>
-        ))}
-      />
-    </div>
-  );
-}
 
 /** Articles, newest first, in a fixed-height list paged in place. Media rows carry their type. */
 export function ArticleList({ items, showType, pageSize = 6 }: { items: { headline: string; url: string; outlet: string; date: string; type?: string }[]; showType?: boolean; pageSize?: number }) {

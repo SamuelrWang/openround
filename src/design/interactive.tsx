@@ -186,15 +186,21 @@ export function DataTable<R extends { id: string }>({ columns, rows, initialSort
   );
 }
 
-/** Multi-select filter chips with counts. "All" clears. Controlled; options with no rows are hidden by the caller. */
-export function ToggleChips({ options, selected, onChange, label }: { options: { value: string; label: string; count?: number }[]; selected: string[]; onChange: (next: string[]) => void; label: string }) {
+/**
+ * Multi-select filter chips with counts. "All" clears. Controlled; options with no rows are hidden by the caller.
+ * `max`: show the first `max` options (callers pass them ranked) plus any selected one, and a "+N" chip that reveals the rest.
+ */
+export function ToggleChips({ options, selected, onChange, label, max }: { options: { value: string; label: string; count?: number }[]; selected: string[]; onChange: (next: string[]) => void; label: string; max?: number }) {
+  const [open, setOpen] = useState(false);
+  const capped = !open && max !== undefined && options.length > max + 1;
+  const shown = capped ? options.filter((o, i) => i < max || selected.includes(o.value)) : options;
   return (
     <div role="group" aria-label={label} className={cx(b.row, b.g1, b.wrap)}>
       <span className={cx(b.small, b.toneMuted, b.chipLabel)}>{label}</span>
       <button type="button" aria-pressed={selected.length === 0} className={cx(b.chip, selected.length === 0 && b.chipOn)} onClick={() => onChange([])}>
         All
       </button>
-      {options.map((o) => {
+      {shown.map((o) => {
         const on = selected.includes(o.value);
         return (
           <button key={o.value} type="button" aria-pressed={on} className={cx(b.chip, on && b.chipOn)} onClick={() => onChange(on ? selected.filter((x) => x !== o.value) : [...selected, o.value])}>
@@ -203,6 +209,11 @@ export function ToggleChips({ options, selected, onChange, label }: { options: {
           </button>
         );
       })}
+      {capped && (
+        <button type="button" className={b.chip} aria-label={`Show ${options.length - shown.length} more ${label.toLowerCase()} options`} onClick={() => setOpen(true)}>
+          {`+${options.length - shown.length}`}
+        </button>
+      )}
     </div>
   );
 }

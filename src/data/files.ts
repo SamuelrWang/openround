@@ -4,6 +4,7 @@
  * Relative imports only, so scripts can run this through tsx.
  */
 import { z } from "zod";
+import { ROLE_CATEGORIES } from "./role-category";
 import { CANDIDATE_DECISIONS, STARTUP_STATUS, CONFIDENCE, INVESTOR_TYPES, NEWS_TYPES, ROUND_TYPES, SOURCE_KINDS, STARTUP_STAGES, VALUATION_BASIS, ATS_TYPES, LEAD_KINDS, LEAD_STATUS } from "./schema";
 
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "lower-case words joined by hyphens");
@@ -139,6 +140,7 @@ export const RolesFile = z.strictObject({
       first_seen: day,
       last_seen: day,
       status: z.enum(["open", "closed"]),
+      category: z.enum(ROLE_CATEGORIES).optional().describe("Job function from the role index (src/data/role-category.ts)"),
     }),
   ),
 });

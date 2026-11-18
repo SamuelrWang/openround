@@ -1,5 +1,5 @@
 /**
- * npm run collect:roles [-- --only <startup id>] [--no-detect]
+ * npm run collect:roles [-- --only <startup id>] [--core] [--no-detect]
  * Syncs data/roles/<id>.yaml from each startup's public job board: new roles get first_seen, listed
  * roles get last_seen = today, roles gone from the board become closed (never deleted).
  *
@@ -17,6 +17,7 @@ import { loadStore } from "../../src/data/store";
 import { arg, getJson, politeFetch } from "../lib/http";
 import { clean, dataPath, today, writeRoles } from "../lib/yaml";
 import { genericName } from "./roles-rules";
+import { roleCategory } from "../../src/data/role-category";
 
 interface Job {
   id: string;
@@ -128,6 +129,8 @@ function insertAts(id: string, type: string, board: string) {
 }
 
 const only = arg("only");
+// --core: only the startups in data/core.yaml (npm run data:core)
+const coreIds = process.argv.includes("--core") ? new Set(readFileSync("data/core.yaml", "utf8").match(/^    - (\S+)$/gm)?.map((l) => l.trim().slice(2)) ?? []) : null;
 const detect = !process.argv.includes("--no-detect");
 const { store, errors } = loadStore();
 if (errors.length) console.warn(`data/ has ${errors.length} errors; continuing for roles only`);
@@ -136,6 +139,7 @@ const report = { boards: 0, detectedLink: 0, detectedProbe: 0, unsupported: [] a
 
 for (const s of store.startups) {
   if (only && s.id !== only) continue;
+  if (coreIds && !coreIds.has(s.id)) continue;
   let ats = s.ats ? { type: s.ats.type as string, board: s.ats.board } : null;
   let board: Board | null = null;
 
@@ -195,7 +199,7 @@ for (const s of store.startups) {
     live.add(id);
     const old = byId.get(id);
     if (!old) added++;
-    byId.set(id, clean({ id, title: j.title, team: j.team, location: j.location, remote: j.remote, url: j.url, first_seen: old?.first_seen ?? now, last_seen: now, status: "open" as const }));
+    byId.set(id, clean({ id, title: j.title, team: j.team, location: j.location, remote: j.remote, url: j.url, first_seen: old?.first_seen ?? now, last_seen: now, status: "open" as const, category: roleCategory(j.title, j.team) }));
   }
   let closed = 0;
   for (const [id, r] of byId)

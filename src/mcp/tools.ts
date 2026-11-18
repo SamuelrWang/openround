@@ -167,6 +167,8 @@ export async function getStartupDossier(args: { slug: string }) {
     exit: s.exit ? { date: s.exit.date, note: s.exit.note, source_url: s.exit.source.url } : null,
     headcount: head ? { date: head.date, count: head.count, source_url: head.source.url } : null,
     open_roles: s.roles.length,
+    /** Open roles per job function (role index in src/data/role-category.ts). */
+    open_roles_by_function: s.roles.reduce<Record<string, number>>((a, r) => ((a[r.category] = (a[r.category] ?? 0) + 1), a), {}),
     found_via: s.foundVia,
     sources: s.sources.map(src),
     last_verified: s.lastVerified,

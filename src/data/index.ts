@@ -6,6 +6,7 @@
 import { watch } from "node:fs";
 import { join } from "node:path";
 import { STARTUP_STAGES } from "./schema";
+import { roleCategory, roleLocations } from "./role-category";
 import { formatIssue, loadStore, type Store } from "./store";
 import type { SourceDoc } from "./files";
 import type { Article, Category, Confidence, Deal, FundingRound, Hue, Investor, InvestorProfile, InvestorType, MediaItem, PersonProfile, SearchItem, Source, Stage, Startup } from "./types";
@@ -125,7 +126,7 @@ function build(store: Store): Db {
       programs,
       roles: (roleFile?.roles ?? [])
         .filter((x) => x.status === "open")
-        .map((x) => ({ title: x.title, team: x.team ?? "", location: x.location ?? "", remote: x.remote, url: x.url, firstSeen: x.first_seen }))
+        .map((x) => ({ title: x.title, team: x.team ?? "", location: x.location ?? "", remote: x.remote, url: x.url, firstSeen: x.first_seen, category: x.category ?? roleCategory(x.title, x.team), locations: roleLocations(x.location ?? "", x.remote) }))
         .sort((a, b) => b.firstSeen.localeCompare(a.firstSeen) || a.title.localeCompare(b.title)),
       closedRoles: (roleFile?.roles ?? []).filter((x) => x.status === "closed").length,
       news,
