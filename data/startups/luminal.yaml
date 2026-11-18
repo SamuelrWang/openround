@@ -1,18 +1,29 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: luminal
 name: Luminal
 one_liner: AI inference compiler optimizing models for GPUs and ASICs
+description: |-
+  Luminal is an inference platform that compiles AI models ahead of time for GPUs and ASICs. Its site describes a Hyperscale Inference OS for scheduling workloads across clusters, offered as Luminal Cloud or on-prem, and its Y Combinator page says it builds an ML framework and compiler that generates GPU code.
+
+  Luminal is part of Y Combinator's Summer 2025 batch and maintains an open-source repository on GitHub. Its site reports vendor-measured benchmarks, including 36k tokens per second for GPT-OSS 120B on 8xH100 against 26k for vLLM.
 category: ai-infrastructure
 tags:
   - inference
   - compiler
+founded: 2025
+hq: San Francisco
+stage: Series A
 logo:
   file: logos/startups/luminal.svg
   source_url: https://www.luminal.com/icon.svg?icon.92a21eff.svg
   retrieved: 2026-11-18
 links:
   website: https://www.luminal.com/
+  careers: https://www.luminal.com/careers
+  x: https://x.com/luminal_ai
+  linkedin: https://www.linkedin.com/company/luminalai
+  github: https://github.com/luminal-ai/luminal
 last_verified: 2026-11-17
 source: luminal-com
 confidence: high
@@ -23,6 +34,51 @@ found_via:
   - label: Axios Pro Deals listing (Nov 2026)
     url: https://www.axios.com/pro/all-deals
     retrieved: 2026-11-17
+field_sources:
+  founded: y-combinator
+  description: luminal-com
+  hq: y-combinator
+  links.careers: luminal-com
+  links.x: y-combinator
+  links.linkedin: y-combinator
+  links.github: luminal-com
+people:
+  - person: joe-fioti
+    role: CEO
+    founder: true
+    source: y-combinator
+    confidence: medium
+  - person: matthew-gunton
+    role: CTO
+    founder: true
+    source: y-combinator
+    confidence: medium
+  - person: jake-stevens
+    role: Founder
+    founder: true
+    source: y-combinator
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2026-11-14
+    amount_usd_m: 25
+    leads:
+      - standard-capital
+    investors: []
+    source: let-s-data-science-2026-11
+    confidence: medium
+  - round: Seed
+    date: 2025-11-17
+    amount_usd_m: 5.3
+    leads:
+      - felicis-ventures
+    investors:
+      - paul-graham
+      - guillermo-rauch
+      - ben-porterfield
+      - y-combinator
+    source: techcrunch-2025-11
+    confidence: high
 sources:
   luminal-com:
     url: https://www.luminal.com/
@@ -30,3 +86,23 @@ sources:
     publisher: luminal.com
     kind: company
     retrieved: 2026-11-18
+  y-combinator:
+    url: https://www.ycombinator.com/companies/luminal
+    title: https://www.ycombinator.com/companies/luminal
+    publisher: Y Combinator
+    kind: database
+    retrieved: 2026-11-17
+  techcrunch-2025-11:
+    url: https://techcrunch.com/2025/11/17/luminal-raises-5-3-million-to-build-a-better-gpu-code-framework/
+    title: https://techcrunch.com/2025/11/17/luminal-raises-5-3-million-to-build-a-better-gpu-code-framework/
+    publisher: TechCrunch
+    kind: press
+    published: 2025-11-17
+    retrieved: 2026-11-17
+  let-s-data-science-2026-11:
+    url: https://letsdatascience.com/news/luminal-raises-25m-series-a-for-inference-compiler-and-cloud-c82a1a6b
+    title: https://letsdatascience.com/news/luminal-raises-25m-series-a-for-inference-compiler-and-cloud-c82a1a6b
+    publisher: Let's Data Science
+    kind: press
+    published: 2026-11-14
+    retrieved: 2026-11-17
