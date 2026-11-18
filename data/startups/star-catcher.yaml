@@ -1,18 +1,26 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: star-catcher
 name: Star Catcher
 one_liner: Space power grid delivering on-demand energy to satellites
+description: |-
+  Star Catcher operates an optical power beaming network. It transmits concentrated solar energy to satellites' existing solar arrays, which the company says can scale a satellite's available power by up to 10x without hardware modifications.
+
+  In October 2026 the company launched a mission to beam power between two free-flying spacecraft, and in August 2026 Aethero agreed to purchase power from Star Catcher for in-orbit advanced computing.
 category: space
 tags:
   - space-power
   - satellites
+founded: 2024
+stage: Series A
 logo:
   file: logos/startups/star-catcher.png
   source_url: https://framerusercontent.com/images/rug2X1VDvV8ZW4Vv5ZuwKlAu040.png
   retrieved: 2026-11-18
+total_raised_usd_m: 88
 links:
   website: https://www.star-catcher.com/
+  careers: https://star-catcher.com/careers
 last_verified: 2026-11-17
 source: star-catcher-com
 confidence: high
@@ -21,13 +29,92 @@ found_via:
     url: https://initialized.com/portfolio
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: About page says '$22.9M Seed round' dated July 2024 on its timeline, vs $12.25M seed per SpaceNews/Via Satellite; 12.25+65=77.25 vs stated total $88M. Recorded press figures; flagged. (https://www.star-catcher.com/about)"
+  - "note: HQ not stated on company pages opened; no founded year on site (about page says Founded: 2024 per fetch summary). (https://www.star-catcher.com/about)"
+field_sources:
+  founded: star-catcher
+  total_raised_usd_m: via-satellite-2026-05
+  description: star-catcher-com
+  links.careers: star-catcher-com
+people:
+  - person: andrew-rush
+    role: CEO & Board Chairman
+    founder: true
+    source: star-catcher
+    confidence: high
+  - person: michael-snyder
+    role: CTO
+    founder: true
+    source: star-catcher
+    confidence: high
+  - person: bryan-lyandvert
+    role: CBO
+    founder: true
+    source: star-catcher
+    confidence: high
+  - person: camille-bergin
+    role: CMO
+    founder: false
+    source: star-catcher
+    confidence: high
+  - person: brinson-white
+    role: VP of Engineering
+    founder: false
+    source: star-catcher
+    confidence: high
+  - person: mike-mineiro
+    role: General Counsel
+    founder: false
+    source: star-catcher-com
+    confidence: high
+rounds:
+  - round: Series A
+    date: 2026-05-12
+    amount_usd_m: 65
+    leads:
+      - b-capital
+      - shield-capital
+      - cerberus-ventures
+    investors:
+      - greatpoint-ventures
+      - helena
+      - oceans-ventures
+      - mvp-ventures
+    source: via-satellite-2026-05
+    confidence: high
+  - round: Seed
+    date: 2024-07-24
+    amount_usd_m: 12.25
+    leads:
+      - initialized-capital
+      - b-capital
+    investors:
+      - rogue-vc
+    source: spacenews
+    confidence: high
 sources:
   star-catcher-com:
     url: https://www.star-catcher.com/
     title: Star Catcher — one-liner source
     publisher: star-catcher.com
     kind: company
+    retrieved: 2026-11-18
+  star-catcher:
+    url: https://www.star-catcher.com/about
+    title: https://www.star-catcher.com/about
+    publisher: Star Catcher
+    kind: company
+    retrieved: 2026-11-18
+  via-satellite-2026-05:
+    url: https://www.satellitetoday.com/finance/2026/05/12/star-catcher-raises-65m-series-a-to-fuel-in-orbit-power-grid/
+    title: https://www.satellitetoday.com/finance/2026/05/12/star-catcher-raises-65m-series-a-to-fuel-in-orbit-power-grid/
+    publisher: Via Satellite
+    kind: press
+    published: 2026-05-12
+    retrieved: 2026-11-18
+  spacenews:
+    url: https://spacenews.com/star-catcher-banks-12-25-million-for-orbital-energy-grid/
+    title: Star Catcher banks $12.25 million for orbital energy grid
+    publisher: SpaceNews
+    kind: press
     retrieved: 2026-11-18
