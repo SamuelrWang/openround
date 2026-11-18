@@ -1,18 +1,27 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: silverflow
 name: Silverflow
 one_liner: Direct connection to the card networks for PSPs, payfacs, merchants and acquirers
+description: |-
+  Silverflow builds a cloud-based card payment processing platform with a direct connection to the card networks, aimed at payment service providers, payfacs, acquirers and merchants. Core features listed on its site include 3D-Secure, network tokenization, direct-to-card payouts and a dispute management portal.
+
+  Its founders came from Adyen. The company raised a seed round in October 2020 and, per press coverage, a EUR 37 million Series B in March 2026.
 category: fintech
 tags:
   - card-networks
   - acquiring
+founded: 2019
+hq: Amsterdam
+stage: Series B
 logo:
   file: logos/startups/silverflow.png
   source_url: https://www.google.com/s2/favicons?domain=www.silverflow.com&sz=128
   retrieved: 2026-11-18
 links:
   website: https://www.silverflow.com/
+  x: https://twitter.com/silverflow
+  linkedin: https://www.linkedin.com/company/silverflow/
 last_verified: 2026-11-17
 source: silverflow-com
 confidence: high
@@ -21,13 +30,101 @@ found_via:
     url: https://www.coatue.com/portfolio
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founded 2019 per search snippets only; seed press release says only 'in development for over two years' (Oct 2020). (https://silverflow.com/blog/press-release-silverflow-raise-e3m)"
+  - "note: Search snippet conflict: one source says Series B was led by Inkef; Tech.eu says Picus Capital. (https://tech.eu/2026/03/05/silverflow-raises-40m-series-b-to-expand-cloud-native-payments-platform/)"
+  - "note: EUR 2.6M seed, EUR 3M total; no USD on page."
+  - "note: Search snippet (CB Insights, siliconcanals) says 2019; tech.eu 2020 article gives no year. (https://tech.eu/2020/10/22/silverflow-seed-funding/)"
+  - "note: Search snippets call him a co-founder; the opened page lists title only. (https://tech.eu/2020/10/22/silverflow-seed-funding/)"
+  - "note: Search snippet lists him among founders; opened page lists title only. (https://tech.eu/2020/10/22/silverflow-seed-funding/)"
+field_sources:
+  description: tech-eu
+  founded: cb-insights
+  hq: tech-eu
+  links.x: silverflow-com
+  links.linkedin: silverflow-com
+people:
+  - person: anne-willem-de-vries
+    role: CEO
+    founder: true
+    source: tech-eu
+    confidence: medium
+  - person: robert-kraal
+    role: CBDO
+    founder: false
+    source: tech-eu
+    confidence: medium
+  - person: paul-buying
+    role: CTO
+    founder: false
+    source: tech-eu
+    confidence: medium
+rounds:
+  - round: Series B
+    date: 2026-03-05
+    amount_usd_m: 40
+    leads:
+      - picus-capital
+    investors:
+      - rabo-investments
+      - inkef-capital
+      - global-paytech-ventures
+      - crane-venture-partners
+      - coatue
+    source: tech-eu-2
+    confidence: medium
+  - round: Series A
+    date: 2021-12
+    amount_usd_m: 17
+    leads:
+      - coatue
+    investors:
+      - crane-venture-partners
+      - inkef-capital
+      - global-paytech-ventures
+    source: the-block
+    confidence: medium
+  - round: Seed
+    date: 2020-10-22
+    leads:
+      - crane-venture-partners
+    investors:
+      - inkef-capital
+    source: silverflow
+    confidence: high
 sources:
   silverflow-com:
     url: https://www.silverflow.com/
     title: Silverflow — one-liner source
     publisher: silverflow.com
     kind: company
+    retrieved: 2026-11-18
+  tech-eu:
+    url: https://tech.eu/2020/10/22/silverflow-seed-funding/
+    title: https://tech.eu/2020/10/22/silverflow-seed-funding/
+    publisher: tech.eu
+    kind: press
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/silverflow
+    title: https://www.cbinsights.com/company/silverflow
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  silverflow:
+    url: https://silverflow.com/blog/press-release-silverflow-raise-e3m
+    title: "Official Press Release: Silverflow Raises EUR 3M"
+    publisher: Silverflow
+    kind: company
+    retrieved: 2026-11-18
+  the-block:
+    url: https://www.theblock.co/news/business/2021-12-16-payments-startup-silverflow-closes-17-million-round-led-by-coatue-127739
+    title: Payments startup Silverflow closes $17 million round led by Coatue
+    publisher: The Block
+    kind: press
+    retrieved: 2026-11-18
+  tech-eu-2:
+    url: https://tech.eu/2026/03/05/silverflow-raises-40m-series-b-to-expand-cloud-native-payments-platform/
+    title: Silverflow raises $40M Series B to expand cloud-native payments platform
+    publisher: Tech.eu
+    kind: press
     retrieved: 2026-11-18

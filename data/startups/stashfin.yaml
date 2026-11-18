@@ -1,12 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: stashfin
 name: StashFin
 one_liner: Financial services platform providing fair, fast access to credit
+description: |-
+  StashFin is a lending technology platform offering personal loans and credit lines in India. Its credit line card is its flagship product, per Inc42.
+
+  Inc42 states it was founded in 2016.
 category: fintech
 tags:
   - lending
   - india
+founded: 2016
+stage: Series B
 logo:
   file: logos/startups/stashfin.png
   source_url: https://www.google.com/s2/favicons?domain=www.stashfin.com&sz=128
@@ -23,13 +29,51 @@ found_via:
 review:
   - category_unsure
   - one_liner_from_directory
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Operator named as Morus Technologies Pte Ltd, Singapore-based; India lending tag on record. Cumulative funding ~$55M per one search snippet only. (https://hubbis.com/news/singapore-based-neobanking-start-up-stashfin-raises-usd40-million-in-series-b-extension-equity-financing)"
+  - "note: Series B extension."
+  - "note: stashfin.com blocks automated fetch (Cloudflare); facts from Inc42 only. HQ: search snippet says Singapore and New Delhi, unopened."
+field_sources:
+  founded: hubbis
+  description: inc42
+people:
+  - person: tushar-aggarwal
+    role: Founder and CEO
+    founder: true
+    source: inc42
+    confidence: medium
+rounds:
+  - round: Series B
+    date: 2021-04-08
+    amount_usd_m: 40
+    leads: []
+    investors:
+      - altara-ventures
+      - uncorrelated-ventures
+      - integrated-capital
+      - kravis-investment-partners
+      - saison-capital
+      - tencent-cloud-europe-bv
+      - alto-partners
+      - snow-leopard-ventures
+      - positive-moves
+    source: hubbis
+    confidence: medium
 sources:
   abstract-com:
     url: https://www.abstract.com/companies-list/
     title: StashFin — one-liner source
     publisher: abstract.com
+    kind: database
+    retrieved: 2026-11-18
+  hubbis:
+    url: https://hubbis.com/news/singapore-based-neobanking-start-up-stashfin-raises-usd40-million-in-series-b-extension-equity-financing
+    title: https://hubbis.com/news/singapore-based-neobanking-start-up-stashfin-raises-usd40-million-in-series-b-extension-equity-financing
+    publisher: Hubbis
+    kind: press
+    retrieved: 2026-11-18
+  inc42:
+    url: https://inc42.com/company/stashfin/people/
+    title: https://inc42.com/company/stashfin/people/
+    publisher: Inc42
     kind: database
     retrieved: 2026-11-18
