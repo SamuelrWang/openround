@@ -1,12 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: amplify-md
 name: Amplify MD
 one_liner: EHR-integrated virtual care platform for hospitals and health systems
+description: |-
+  AmplifyMD is an EHR-integrated virtual care platform for hospitals and health systems, delivering virtual specialty care.
+
+  The company says it was founded in 2019. It raised a $20 million Series B in September 2025.
 category: healthcare
 tags:
   - telehealth
   - hospitals
+founded: 2019
+hq: Los Gatos, California
+stage: Series B
 logo:
   file: logos/startups/amplify-md.svg
   source_url: https://amplifymd.com/wp-content/themes/amplifymd/theme/images/icon.svg
@@ -24,13 +31,82 @@ found_via:
     url: https://www.forerunnerventures.com/investments
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: 2022 PR Newswire dateline says San Francisco; used Los Gatos from the 2025 company release. (https://www.prnewswire.com/news-releases/amplifymd-raises-23-million-to-improve-patient-access-to-specialty-care-301511766.html)"
+  - "note: $23M total covers seed (co-led by Forerunner and Greylock) plus Series A (led by F-Prime Capital); split not stated."
+  - "note: HQ not stated; footer lists 'T SQRD, Inc dba AmplifyMD'. Series B $20M Sept 2025. (https://news.google.com/rss/search?q=AmplifyMD+founder+CEO)"
+field_sources:
+  founded: amplifymd
+  hq: amplifymd-2025-09
+  description: amplifymd-2
+people:
+  - person: meena-mallipeddi
+    role: CEO, Co-founder
+    founder: true
+    source: amplifymd-2
+    confidence: high
+  - person: anand-nathan
+    role: CPO, Co-founder
+    founder: true
+    source: amplifymd-2
+    confidence: high
+rounds:
+  - round: Series B
+    date: 2025-09-24
+    amount_usd_m: 20
+    leads:
+      - forerunner-ventures
+    investors:
+      - f-prime-capital
+      - greylock
+      - tau-ventures
+      - memorial-hermann-health-system
+    source: amplifymd-2025-09
+    confidence: high
+  - round: Seed
+    date: 2022-03-28
+    leads:
+      - forerunner-ventures
+      - greylock
+    investors: []
+    source: pr-newswire-2022-03
+    confidence: medium
+  - round: Series A
+    date: 2022-03-28
+    leads:
+      - f-prime-capital
+    investors: []
+    source: pr-newswire-2022-03
+    confidence: medium
 sources:
   amplifymd-com:
     url: https://amplifymd.com/
     title: Amplify MD — one-liner source
     publisher: amplifymd.com
     kind: company
+    retrieved: 2026-11-18
+  amplifymd:
+    url: https://amplifymd.com/about-amplifymd/
+    title: https://amplifymd.com/about-amplifymd/
+    publisher: AmplifyMD
+    kind: company
+    retrieved: 2026-11-18
+  amplifymd-2025-09:
+    url: https://amplifymd.com/amplifymd-raises-20-million-series-b-to-accelerate-transformation-of-health-system-care-delivery/
+    title: https://amplifymd.com/amplifymd-raises-20-million-series-b-to-accelerate-transformation-of-health-system-care-delivery/
+    publisher: AmplifyMD
+    kind: company
+    published: 2025-09-24
+    retrieved: 2026-11-18
+  amplifymd-2:
+    url: https://amplifymd.com/about
+    title: https://amplifymd.com/about
+    publisher: AmplifyMD
+    kind: company
+    retrieved: 2026-11-18
+  pr-newswire-2022-03:
+    url: https://www.prnewswire.com/news-releases/amplifymd-raises-23-million-to-improve-patient-access-to-specialty-care-301511766.html
+    title: AmplifyMD Raises $23 Million to Improve Patient Access to Specialty Care
+    publisher: PR Newswire
+    kind: press
+    published: 2022-03-28
     retrieved: 2026-11-18
