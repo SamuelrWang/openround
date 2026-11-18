@@ -1,18 +1,29 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: turnkey
 name: Turnkey
 one_liner: Wallet infrastructure API for key management, signing and onchain automation
+description: |-
+  Turnkey provides wallet infrastructure: its site describes secure, flexible and scalable wallet infrastructure for people, software and AI to operate while keeping control.
+
+  The about page says the founding team met while building Coinbase Custody.
 category: crypto
 tags:
   - wallets
   - key-management
+founded: 2022
+hq: New York, NY
+stage: Undisclosed
 logo:
   file: logos/startups/turnkey.png
   source_url: https://cdn.prod.website-files.com/676848b756c25a3a99d7f262/677680514040d89a9e94fb1f_webclip.png
   retrieved: 2026-11-18
 links:
   website: https://www.turnkey.com/
+  careers: https://www.turnkey.com/careers
+  x: https://x.com/turnkeyhq
+  linkedin: https://www.linkedin.com/company/turnkeyhq
+  github: https://github.com/tkhq
 last_verified: 2026-11-17
 source: turnkey-com
 confidence: high
@@ -24,13 +35,70 @@ found_via:
     url: https://variant.fund/portfolio/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: turnkey.com/about lists investors Sequoia, Bain Capital, Faction, Galaxy, Coinbase, Circle, Archetype (logos). (https://www.turnkey.com/about)"
+  - "note: Page lists Ferguson as CEO without a founder label; marked founder false. Founding year 2022 as stated on the about page. (https://www.turnkey.com/about)"
+field_sources:
+  founded: turnkey
+  description: turnkey
+  hq: turnkey
+  links.careers: turnkey
+  links.x: turnkey
+  links.linkedin: turnkey
+  links.github: turnkey
+people:
+  - person: bryce-ferguson
+    role: CEO
+    founder: false
+    source: turnkey
+    confidence: high
+  - person: jack-kearney
+    role: Founder
+    founder: true
+    source: turnkey
+    confidence: high
+rounds:
+  - round: Other
+    date: 2026-05-06
+    amount_usd_m: 12.5
+    leads: []
+    investors:
+      - circle-ventures
+      - sequoia-capital
+    source: coindesk-2024-04
+    confidence: medium
+  - round: Series B
+    date: 2025-06-09
+    amount_usd_m: 30
+    leads: []
+    investors: []
+    source: coindesk-2024-04
+    confidence: medium
+  - round: Other
+    date: 2024-04-23
+    amount_usd_m: 15
+    leads:
+      - galaxy
+      - lightspeed-faction
+    investors: []
+    source: coindesk-2024-04
+    confidence: medium
 sources:
   turnkey-com:
     url: https://www.turnkey.com/
     title: Turnkey — one-liner source
     publisher: turnkey.com
     kind: company
+    retrieved: 2026-11-18
+  turnkey:
+    url: https://www.turnkey.com/about
+    title: https://www.turnkey.com/about
+    publisher: Turnkey
+    kind: company
+    retrieved: 2026-11-18
+  coindesk-2024-04:
+    url: https://news.google.com/rss/search?q=Turnkey+wallet+infrastructure+raised+Series
+    title: Galaxy, Lightspeed Faction Lead $15M Raise for Turnkey, Crypto Wallet Startup From Former Coinbase Employees
+    publisher: CoinDesk
+    kind: press
+    published: 2024-04-23
     retrieved: 2026-11-18
