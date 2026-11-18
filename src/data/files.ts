@@ -44,6 +44,10 @@ export const InvestorFile = z.strictObject({
   funds: z.array(z.strictObject({ name: z.string().min(1), vintage: z.number().int().optional(), size_usd_m: z.number().optional(), ...cited })).default([]),
   program: z.strictObject({ terms: z.string().min(1), application_url: url.optional(), next_deadline: day.optional(), ...cited }).optional().describe("Accelerators and incubators: the standard deal"),
   batches: z.array(z.strictObject({ name: z.string().min(1), start: date.optional(), end: date.optional(), size: z.number().int().optional(), ...cited })).default([]),
+  portfolio_url: url.optional().describe("The firm's own portfolio page"),
+  reputation_tier: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional().describe("npm run data:firm-tiers. 1 = on a curated ranking (data/firm-rankings.yaml); 2 = led ≥3 or in ≥8 tracked rounds, or a sourced fund/AUM ≥ $100M; 3 = the rest"),
+  tier_reason: z.string().optional().describe("Why this tier: the ranking, or the computed counts"),
+  tier_source: sourceKey.optional().describe("Tier 1: the ranking page in sources"),
   press: media,
   sources: z.record(sourceKey, SourceDef),
 });

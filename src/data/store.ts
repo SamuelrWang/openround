@@ -91,7 +91,8 @@ export function loadStore(root = process.cwd(), opts: { strict?: boolean } = {})
     if (personById.has(d.id)) err(f, "id", `"${d.id}" is also a person id; ids must be unique across investors and people`);
     if (d.thesis) d.thesis.categories.forEach((c, i) => cats.has(c) || err(f, `thesis.categories.${i}`, `"${c}" is not in data/categories.yaml`));
     if ((d.program || d.batches.length) && !["accelerator", "incubator", "studio"].includes(d.type)) err(f, "program", "only accelerators, incubators and studios have programs");
-    citations(f, d.sources, [["source", d.source], ...(d.thesis ? [["thesis.source", d.thesis.source] as [string, string]] : []), ...d.funds.map((x, i) => [`funds.${i}.source`, x.source] as [string, string]), ...(d.program ? [["program.source", d.program.source] as [string, string]] : []), ...d.batches.map((x, i) => [`batches.${i}.source`, x.source] as [string, string])]);
+    citations(f, d.sources, [["source", d.source], ...(d.thesis ? [["thesis.source", d.thesis.source] as [string, string]] : []), ...d.funds.map((x, i) => [`funds.${i}.source`, x.source] as [string, string]), ...(d.program ? [["program.source", d.program.source] as [string, string]] : []), ...d.batches.map((x, i) => [`batches.${i}.source`, x.source] as [string, string]), ...(d.tier_source ? [["tier_source", d.tier_source] as [string, string]] : [])]);
+    if (d.reputation_tier === 1 && !d.tier_source) err(f, "tier_source", "tier 1 needs the ranking page as tier_source");
   }
 
   for (const { f, d } of people) {

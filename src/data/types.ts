@@ -99,6 +99,8 @@ export interface InvestorProfile {
   hq: string;
   founded: string;
   aum: number | null;
+  /** Reputation tier (data:firm-tiers); null until tiered. */
+  tier: 1 | 2 | 3 | null;
   links: { website: string; x: string; linkedin: string; github: string; youtube: string };
   thesis: { stages: string[]; checkMin: number | null; checkMax: number | null; categories: Category[] } | null;
   funds: { name: string; vintage: string; size: number | null }[];

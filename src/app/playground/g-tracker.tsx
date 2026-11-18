@@ -7,7 +7,7 @@ import { REGIONS, regionOf } from "@/data/regions";
 import { ArticleList, CategoryCard, day, EntityList, ExperienceList, FundingTimeline, HeadcountView, InvestorLegend, money, month, RoleTracker, SourceList } from "@/design/ui-blocks";
 import { DotBurst } from "@/design/ui-data";
 import { Card, CardHead, ChipLinks, Crumbs, ExternalLinks, Facts, Hero, PageHead } from "@/design/ui-page";
-import { Button, EmptyState, Grid, Logo, Pill, Prose, Row, Stack, Text, TierBadge } from "@/design/ui";
+import { Button, EmptyState, FirmTier, Grid, Logo, Pill, Prose, Row, Stack, Text, TierBadge } from "@/design/ui";
 import { Group, Specimen } from "./specimen";
 
 export async function Tracker() {
@@ -31,6 +31,13 @@ export async function Tracker() {
         <Row gap={2}>
           <TierBadge tier="discovered" />
           <Text size="micro" tone="muted">tracked renders nothing</Text>
+        </Row>
+      </Specimen>
+      <Specimen name="FirmTier · investor reputation">
+        <Row gap={2}>
+          <FirmTier tier={1} />
+          <FirmTier tier={2} />
+          <Text size="micro" tone="muted">tier 3 renders nothing</Text>
         </Row>
       </Specimen>
       <Specimen name="Logo · stored image, monogram fallback">

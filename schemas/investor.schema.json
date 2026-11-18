@@ -282,6 +282,37 @@
         "additionalProperties": false
       }
     },
+    "portfolio_url": {
+      "description": "The firm's own portfolio page",
+      "type": "string",
+      "format": "uri"
+    },
+    "reputation_tier": {
+      "description": "npm run data:firm-tiers. 1 = on a curated ranking (data/firm-rankings.yaml); 2 = led ≥3 or in ≥8 tracked rounds, or a sourced fund/AUM ≥ $100M; 3 = the rest",
+      "anyOf": [
+        {
+          "type": "number",
+          "const": 1
+        },
+        {
+          "type": "number",
+          "const": 2
+        },
+        {
+          "type": "number",
+          "const": 3
+        }
+      ]
+    },
+    "tier_reason": {
+      "description": "Why this tier: the ranking, or the computed counts",
+      "type": "string"
+    },
+    "tier_source": {
+      "description": "Tier 1: the ranking page in sources",
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
     "press": {
       "default": [],
       "type": "array",

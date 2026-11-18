@@ -8,7 +8,7 @@ import { PortfolioTable } from "@/design/tracker-table";
 import { ArticleList, day, EntityList, money, month, SourceList } from "@/design/ui-blocks";
 import { Barcode, ShareBars } from "@/design/ui-data";
 import { Card, CardHead, Crumbs, ExternalLinks, Facts, PageHead, PageLoading } from "@/design/ui-page";
-import { Button, EmptyState, Logo, Page, Pill, Row, Split, Stack, StageBadge, Text } from "@/design/ui";
+import { Button, EmptyState, FirmTier, Logo, Page, Pill, Row, Split, Stack, StageBadge, Text } from "@/design/ui";
 
 export async function generateStaticParams() {
   return (await getInvestors()).map((i) => ({ investor: i.slug }));
@@ -57,7 +57,7 @@ async function InvestorPageContent({ params }: { params: PageProps<"/investors/[
         lead={<Logo name={i.name} hue={i.hue} size="lg" src={i.logo} />}
         title={i.name}
         sub={[INVESTOR_LABEL[p.type], p.hq, p.founded && `Founded ${p.founded}`].filter(Boolean).join(" · ")}
-        end={host ? <Button href={p.links.website} icon={ExternalLink}>{host}</Button> : undefined}
+        end={host || p.tier ? <><FirmTier tier={p.tier} />{host && <Button href={p.links.website} icon={ExternalLink}>{host}</Button>}</> : undefined}
       />
       <ExternalLinks label="Links" links={[{ label: "X", href: p.links.x }, { label: "LinkedIn", href: p.links.linkedin }, { label: "YouTube", href: p.links.youtube }]} />
 

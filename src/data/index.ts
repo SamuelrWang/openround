@@ -193,6 +193,7 @@ function build(store: Store): Db {
       hq: d.hq ?? "",
       founded: d.founded ? String(d.founded) : "",
       aum: d.aum_usd_m ?? null,
+      tier: d.reputation_tier ?? null,
       links: linksOf(d.links),
       thesis: d.thesis ? { stages: d.thesis.stages, checkMin: d.thesis.check_min_usd_m ?? null, checkMax: d.thesis.check_max_usd_m ?? null, categories: d.thesis.categories.map((c) => categories.find((x) => x.slug === c)!) } : null,
       funds: d.funds.map((f) => ({ name: f.name, vintage: f.vintage ? String(f.vintage) : "", size: f.size_usd_m ?? null })).sort((a, b) => b.vintage.localeCompare(a.vintage)),
