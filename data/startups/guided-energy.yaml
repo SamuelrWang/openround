@@ -1,13 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: guided-energy
 name: Guided Energy
 one_liner: AI fleet and energy management platform for electric and renewable fleets
+description: |-
+  Guided Energy offers an AI-powered EV fleet and energy management system that helps fleets automate and optimize electric vehicle operations, from planning charging and dispatch through to reporting.
+
+  In February 2024 it raised over $5 million from Sequoia Capital and Dynamo Ventures.
 category: energy-climate
 tags:
   - fleets
   - ev
 founded: 2023
+hq: Paris, France
+stage: Seed
 logo:
   file: logos/startups/guided-energy.png
   source_url: https://www.google.com/s2/favicons?domain=www.guided.energy&sz=128
@@ -25,10 +31,34 @@ review:
   - one_liner_from_directory
   - "note: No funding round amount found. Sequoia page lists Partnered 2023 only. (https://sequoiacap.com/companies/guided-energy/)"
   - "note: Site returned only a title via fetch; /about 404; nothing found. (https://www.guided.energy/)"
-  - needs description
-  - "not promoted: no sourced round"
+  - "note: CB Insights lists $6.2M over 3 rounds; $5.2M per company announcement and press used. (https://www.cbinsights.com/company/guided-energy/financials)"
+  - "note: Company's own announcement URL (blog) returned 404 on fetch; tech.eu used. (https://guided.energy/blog/guided-energy-raises-5-2-million-to-redefine-electric-fleet-operations)"
+  - "note: Page calls it an 'investment round'; Seed per search-result summaries (SeedTable, others). (https://seedtable.com/startups/guided-energy)"
 field_sources:
   founded: sequoia-capital
+  hq: tech-eu
+  description: tech-eu
+people:
+  - person: anant-kapoor
+    role: CEO
+    founder: true
+    source: dynamo-ventures
+    confidence: medium
+  - person: eric-daoud-attoyan
+    role: CTO
+    founder: true
+    source: dynamo-ventures
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2024-02-07
+    amount_usd_m: 5.2
+    leads:
+      - sequoia-capital
+      - dynamo-ventures
+    investors: []
+    source: tech-eu
+    confidence: high
 sources:
   guided-energy:
     url: https://guided.energy/
@@ -40,5 +70,17 @@ sources:
     url: https://sequoiacap.com/companies/guided-energy/
     title: https://sequoiacap.com/companies/guided-energy/
     publisher: Sequoia Capital
+    kind: press
+    retrieved: 2026-11-18
+  tech-eu:
+    url: https://tech.eu/2024/02/07/sequoia-co-leads-investment-in-ev-fleet-management-startup-guided-energy/
+    title: https://tech.eu/2024/02/07/sequoia-co-leads-investment-in-ev-fleet-management-startup-guided-energy/
+    publisher: Tech.eu
+    kind: press
+    retrieved: 2026-11-18
+  dynamo-ventures:
+    url: https://dynamo.vc/portfolio-company-db/guided-energy
+    title: https://dynamo.vc/portfolio-company-db/guided-energy
+    publisher: Dynamo Ventures
     kind: press
     retrieved: 2026-11-18

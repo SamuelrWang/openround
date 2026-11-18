@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: graphitic-energy
 name: Graphitic Energy
 one_liner: Breaks hydrocarbons into clean hydrogen and solid carbon
@@ -11,6 +11,8 @@ category: energy-climate
 tags:
   - hydrogen
   - natural-gas
+founded: 2020
+stage: Series A
 logo:
   file: logos/startups/graphitic-energy.png
   source_url: https://cdn.prod.website-files.com/67ae46529b347159396cbe10/67c6df6ee953e6e848f47287_graphitic-webclip.png
@@ -28,12 +30,38 @@ found_via:
 review:
   - "note: Page says Breakthrough Energy Ventures led the first investment round in 2020, when the company was known as C-Zero. No amount or round name stated. Research began 2017 at UCSB; founding year not stated. (https://www.graphitic.com/company)"
   - "note: No founders, year or HQ on company homepage; /about returns 404. (https://www.graphitic.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Founded year conflicts: SeedTable 2020 (used, matches first BEV investment 2020), Preqin 2018, Bloomberg via TT News 2021. (https://www.preqin.com/data/profile/asset/graphitic-energy/422953)"
+  - "note: Search snippet reports a $15M Series A extension in March 2025 and total over $65M; page not opened, not recorded. (https://www.chemicalonline.com/doc/graphitic-energy-commissions-pilot-plant-produce-clean-hydrogen-graphite-0001)"
+  - "note: Caplight lists total $30.5M, conflicting with $65M+. (https://www.caplight.com/company/c-zero)"
+  - "note: Company was then named C-Zero; now Graphitic Energy. (https://www.graphitic.com/company)"
+  - "note: Roles per Crunchbase listing (C-Zero); Latitude says Zach and Eric founded the company as C-Zero. Founded year and HQ not found. (https://crunchbase.com/organization/c-zero)"
 field_sources:
   description: graphitic-com
   links.linkedin: graphitic-com
+  founded: seedtable
+people:
+  - person: zach-jones
+    role: President & CEO
+    founder: true
+    source: latitude-media
+    confidence: medium
+  - person: eric-mcfarland
+    role: Chief Technology Officer & Chairman
+    founder: true
+    source: latitude-media
+    confidence: medium
 rounds:
+  - round: Series A
+    date: 2021-02-09
+    amount_usd_m: 11.5
+    leads:
+      - breakthrough-energy-ventures
+      - eni-next
+    investors:
+      - mitsubishi-heavy-industries
+      - ap-ventures
+    source: ucsb-cnsi-2021-02
+    confidence: high
   - round: Other
     date: "2020"
     leads:
@@ -53,4 +81,23 @@ sources:
     title: Graphitic Energy company page
     publisher: Graphitic Energy
     kind: company
+    retrieved: 2026-11-18
+  seedtable:
+    url: https://seedtable.com/companies/c-zero/funding-rounds/series-a-2022-06
+    title: https://seedtable.com/companies/c-zero/funding-rounds/series-a-2022-06
+    publisher: SeedTable
+    kind: database
+    retrieved: 2026-11-18
+  ucsb-cnsi-2021-02:
+    url: https://www.cnsi.ucsb.edu/news/all/2021/c-zero-raises-funds-produce-clean-hydrogen-natural-gas
+    title: C-Zero Raises Funds to Produce Clean Hydrogen from Natural Gas
+    publisher: UCSB CNSI
+    kind: press
+    published: 2021-02-09
+    retrieved: 2026-11-18
+  latitude-media:
+    url: https://www.latitudemedia.com/news/how-a-mutiny-transformed-graphitic-energys-approach-to-technology/
+    title: https://www.latitudemedia.com/news/how-a-mutiny-transformed-graphitic-energys-approach-to-technology/
+    publisher: Latitude Media
+    kind: press
     retrieved: 2026-11-18
