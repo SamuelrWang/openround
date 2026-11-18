@@ -1,14 +1,23 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: attio
 name: Attio
 one_liner: CRM for revenue teams to build pipeline, accelerate deals and grow accounts
+description: |-
+  Attio is a CRM platform for agentic revenue, with products for customer context, orchestration (workflows, custom agents, sequences) and an ecosystem of APIs, MCP and an SDK.
+
+  The company began in London, was founded by Nicolas Sharp and Alexander Christie, and has more than 200 team members.
 category: enterprise-software
 tags:
   - crm
   - revenue
+founded: 2019
+hq: London
+stage: Series B
+total_raised_usd_m: 116
 links:
   website: https://attio.com/
+  linkedin: https://linkedin.com/company/attio
 last_verified: 2026-11-17
 source: attio-com
 confidence: high
@@ -17,13 +26,91 @@ found_via:
     url: https://www.redpoint.com/companies/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Sacra does not state the round type; Seedtable labels an Aug 2024 round Series B (conflicts with Aug 2025 Series B) (https://seedtable.com/companies/attio/funding-rounds/series-b-2024-08)"
+  - "note: Dealroom lists 2017, tied to predecessor Fundstack; 2019 used. (https://dealroom.co/companies/attio/)"
+  - "alt: founded = 2017 (https://sacra.com/c/attio/)"
+  - "alt: hq = London, UK (https://sacra.com/c/attio/)"
+field_sources:
+  founded: stacksync
+  hq: attio
+  total_raised_usd_m: attio-2025-08
+  description: attio
+  links.linkedin: attio
+people:
+  - person: nicolas-sharp
+    role: CEO and founder
+    founder: true
+    source: attio
+    confidence: high
+  - person: alexander-christie
+    role: Co-founder and CTO
+    founder: true
+    source: attio
+    confidence: high
+rounds:
+  - round: Series B
+    date: 2025-08-26
+    amount_usd_m: 52
+    leads:
+      - gv
+    investors:
+      - redpoint
+      - balderton-capital
+      - point-nine
+      - 01a
+    source: attio-2025-08
+    confidence: high
+  - round: Other
+    date: 2024-08
+    amount_usd_m: 33
+    leads: []
+    investors: []
+    source: sacra
+    confidence: medium
+  - round: Series A
+    date: 2023-03
+    amount_usd_m: 23.5
+    leads: []
+    investors: []
+    source: sacra
+    confidence: medium
+  - round: Seed
+    date: 2021-11
+    amount_usd_m: 7.7
+    leads:
+      - balderton-capital
+    investors: []
+    source: sacra
+    confidence: medium
 sources:
   attio-com:
     url: https://attio.com/
     title: Attio — one-liner source
     publisher: attio.com
     kind: company
+    retrieved: 2026-11-18
+  stacksync:
+    url: https://www.stacksync.com/blog/the-three-year-silence-the-origin-story-of-attio
+    title: https://www.stacksync.com/blog/the-three-year-silence-the-origin-story-of-attio
+    publisher: StackSync
+    kind: press
+    retrieved: 2026-11-18
+  attio:
+    url: https://attio.com/about
+    title: https://attio.com/about
+    publisher: Attio
+    kind: company
+    retrieved: 2026-11-18
+  attio-2025-08:
+    url: https://attio.com/blog/attio-raises-52m-series-b
+    title: https://attio.com/blog/attio-raises-52m-series-b
+    publisher: Attio
+    kind: company
+    published: 2025-08
+    retrieved: 2026-11-18
+  sacra:
+    url: https://sacra.com/c/attio/
+    title: https://sacra.com/c/attio/
+    publisher: Sacra
+    kind: database
     retrieved: 2026-11-18
