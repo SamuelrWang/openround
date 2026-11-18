@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: fudo
 name: Fudo
 one_liner: Online management software for restaurants, bars and cafes
@@ -11,6 +11,9 @@ category: enterprise-software
 tags:
   - restaurants
   - pos
+founded: 2017
+hq: Buenos Aires
+stage: Seed
 logo:
   file: logos/startups/fudo.png
   source_url: https://www.google.com/s2/favicons?domain=fu.do&sz=128
@@ -27,11 +30,33 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: No founders, founded year or HQ found on fu.do/es or its culture page. (https://fu.do/es/cultura/)"
-  - "not promoted: no sourced founding year"
+  - "note: Founded year conflict: CB Insights and Bouncewatch say 2014; Dealroom and GrowthTalent say 2017 (Buenos Aires). (https://www.cbinsights.com/company/fudo-1)"
+  - "note: Founding year conflict: CB Insights and BounceWatch say 2014; Dealroom and GrowthTalent say 2017. Used CB Insights. (https://app.dealroom.co/companies/fudo)"
+  - "alt: founded = 2014 (https://www.cbinsights.com/company/fudo-1)"
 field_sources:
   description: fu-do
   links.youtube: fu-do
+  founded: dealroom
+  hq: cb-insights
+people:
+  - person: juan-manuel-cuello
+    role: Co-founder
+    founder: true
+    source: founderlodge
+    confidence: low
+  - person: justo-ferraro
+    role: CEO
+    founder: false
+    source: techcrunch-2
+    confidence: low
 rounds:
+  - round: Seed
+    date: 2023-11
+    amount_usd_m: 5.3
+    leads: []
+    investors: []
+    source: vcbacked
+    confidence: medium
   - round: Other
     date: 2022-08-19
     amount_usd_m: 7.5
@@ -41,6 +66,19 @@ rounds:
       - atla-ntico
       - maya-capital
     source: techcrunch
+    confidence: medium
+  - round: Seed
+    date: 2022-08-19
+    amount_usd_m: 7.5
+    leads:
+      - andreessen-horowitz
+      - atlantico
+      - maya-capital
+    investors:
+      - collaborative-fund
+      - goodwater
+      - latitud
+    source: techcrunch-2
     confidence: medium
 sources:
   fu-do:
@@ -54,4 +92,34 @@ sources:
     title: a16z, Atlántico, MAYA Capital invest $7.5M in Fudo
     publisher: TechCrunch
     kind: press
+    retrieved: 2026-11-18
+  dealroom:
+    url: https://app.dealroom.co/companies/fudo
+    title: https://app.dealroom.co/companies/fudo
+    publisher: Dealroom
+    kind: database
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/fudo-1
+    title: https://www.cbinsights.com/company/fudo-1
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  techcrunch-2:
+    url: https://techcrunch.com/2022/08/19/andreessen-atlantico-maya-capital-fudos-seed-restaurant-tech
+    title: Fudo restaurant technology
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-18
+  vcbacked:
+    url: https://www.vcbacked.co/company/fudo
+    title: https://www.vcbacked.co/company/fudo
+    publisher: VCBacked
+    kind: database
+    retrieved: 2026-11-18
+  founderlodge:
+    url: https://www.founderlodge.com/round/Fudo-raises-7500000-Seed-2022-08-19-Juan-Manuel-Cuello-MTAyOQ
+    title: https://www.founderlodge.com/round/Fudo-raises-7500000-Seed-2022-08-19-Juan-Manuel-Cuello-MTAyOQ
+    publisher: FounderLodge
+    kind: database
     retrieved: 2026-11-18

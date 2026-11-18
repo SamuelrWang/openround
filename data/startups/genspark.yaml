@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: genspark
 name: Genspark
 one_liner: All-in-one AI workspace for slides, docs, images, video and code
@@ -10,6 +10,9 @@ description: |-
 category: enterprise-software
 tags:
   - ai-workspace
+founded: 2023
+hq: Palo Alto
+stage: Series B
 logo:
   file: logos/startups/genspark.png
   source_url: https://www.google.com/s2/favicons?domain=www.genspark.ai&sz=128
@@ -34,11 +37,27 @@ review:
   - "note: Wikipedia says developed by MainFunc, released June 2024; no founding year stated. (https://en.wikipedia.org/wiki/Genspark)"
   - "note: Series 'Seed' label for $60M Jun 2024 round is mine: headline gives no stage. (https://news.google.com/rss/search?q=Genspark+raised)"
   - "note: No founders, founding year or HQ found: company site returned 403, search budget exhausted. (https://www.genspark.ai/)"
-  - "not promoted: no sourced founding year"
+  - "note: SiliconAngle labels the $275M round a Series C; Crowdfund Insider says Series B. (https://siliconangle.com/2025/11/20/genspark-raises-275m-funding/)"
+  - "note: Seed valuation $260M and 'late 2023' founding per snippet; valuation basis assumed post. (https://www.tmtpost.com/7135172.html)"
+  - "note: Layer3 Labs cites later valuation $2.6B and total over $645M; existing record has $485M total. (https://www.layer3labs.io/guides/who-owns-genspark)"
+  - "note: Founded late 2023 per multiple search snippets; offices Palo Alto and Singapore. Kay Zhu also appears as Kaihua Zhu. (https://www.tmtpost.com/7135172.html)"
 field_sources:
   valuation_usd_m: axios
   total_raised_usd_m: axios
   description: wikipedia
+  founded: tmtpost
+  hq: tmtpost
+people:
+  - person: eric-jing
+    role: CEO & Co-founder
+    founder: true
+    source: tmtpost
+    confidence: medium
+  - person: kay-zhu
+    role: CTO & Co-founder
+    founder: true
+    source: dealroom
+    confidence: low
 rounds:
   - round: Series B
     date: 2026-06-11
@@ -68,7 +87,8 @@ rounds:
     date: 2024-06-18
     amount_usd_m: 60
     leads: []
-    investors: []
+    investors:
+      - lanchi-ventures
     source: axios
     confidence: medium
 sources:
@@ -88,5 +108,17 @@ sources:
     url: https://en.wikipedia.org/wiki/Genspark
     title: https://en.wikipedia.org/wiki/Genspark
     publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-18
+  tmtpost:
+    url: https://www.tmtpost.com/7135172.html
+    title: https://www.tmtpost.com/7135172.html
+    publisher: TMTPost
+    kind: press
+    retrieved: 2026-11-18
+  dealroom:
+    url: https://dealroom.co/companies/mainfunc/
+    title: https://dealroom.co/companies/mainfunc/
+    publisher: Dealroom
     kind: database
     retrieved: 2026-11-18

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: genera
 name: Genera
 one_liner: AI deployment company deploying enterprise AI for outcome-based pay
@@ -10,6 +10,8 @@ description: |-
 category: enterprise-software
 tags:
   - ai-deployment
+founded: 2024
+stage: Seed
 logo:
   file: logos/startups/genera.png
   source_url: https://cdn.prod.website-files.com/698a637a9c1665732cf81764/698d5021a2df38a2e60f72f0_genera-webc.jpg
@@ -28,12 +30,14 @@ found_via:
 review:
   - "note: Genera about page lists Will Patterson (CEO), James Honsa (President); backers shown as logos: First Round, Box Group, WndrCo, Carpenter Capital, Success Venture Partners. No amounts/dates found; Google News RSS empty. (https://www.withgenera.com/about)"
   - "note: No founder, founding year or HQ found; site does not state them and Google News feed returned nothing. (https://news.google.com/rss/search?q=Genera+withgenera+founded+raised)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Dealroom lists a $40M valuation for the round; pre/post not stated. (https://dealroom.co/news/144512-genera-raises-10m-seed-to-speed-up-enterprise-ai-deployments/)"
+  - "note: Headquarters conflict across sources (Florida, Tennessee, San Francisco). (https://traded.co/vc/deal/genera-raises-10-million-led-by-first-round-capital-to-automate-ai-deployment/)"
+  - "note: About page does not say who founded Genera; no person marked founder. Existing record lists Jeremy Smith as President, current page lists James Honsa. Dealroom: $10M seed (not opened); another Dealroom profile gives 2022 and Plantation, FL, possibly a different Genera. (https://dealroom.co/news/144512-genera-raises-10m-seed-to-speed-up-enterprise-ai-deployments/)"
 field_sources:
   description: withgenera-com
   links.x: withgenera-com
   links.linkedin: withgenera-com
+  founded: dealroom
 people:
   - person: jeremy-smith
     role: President
@@ -45,10 +49,51 @@ people:
     founder: false
     source: withgenera-com
     confidence: high
+  - person: will-patterson
+    role: CEO
+    founder: false
+    source: genera
+    confidence: high
+  - person: james-honsa
+    role: President
+    founder: false
+    source: genera
+    confidence: high
+rounds:
+  - round: Seed
+    date: 2026-08-11
+    amount_usd_m: 10
+    leads:
+      - first-round-capital
+    investors:
+      - boxgroup
+      - wndrco
+      - carpenter-capital
+      - success-venture-partners
+    source: gunderson-dettmer
+    confidence: medium
 sources:
   withgenera-com:
     url: https://www.withgenera.com/
     title: Genera — one-liner source
     publisher: withgenera.com
+    kind: company
+    retrieved: 2026-11-18
+  dealroom:
+    url: https://dealroom.co/companies/genera/
+    title: https://dealroom.co/companies/genera/
+    publisher: Dealroom
+    kind: database
+    retrieved: 2026-11-18
+  gunderson-dettmer:
+    url: https://www.gunder.com/en/news-insights/client-news/genera-announces-dollar10-million-financing
+    title: Genera Announces $10 Million Financing
+    publisher: Gunderson Dettmer
+    kind: press
+    retrieved: 2026-11-18
+  genera:
+    url: https://www.withgenera.com/about
+    title: https://www.withgenera.com/about
+    publisher: Genera
     kind: company
     retrieved: 2026-11-18

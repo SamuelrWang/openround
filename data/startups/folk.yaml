@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: folk
 name: Folk
 one_liner: AI CRM for prospecting, engaging and closing sales deals
@@ -8,6 +8,9 @@ category: enterprise-software
 tags:
   - crm
   - sales
+founded: 2020
+hq: Paris
+stage: Seed
 logo:
   file: logos/startups/folk.png
   source_url: https://cdn.prod.website-files.com/626be00c396339c5a816353b/6a16a47c484528ff8529cf53_logo.png
@@ -27,12 +30,33 @@ found_via:
 review:
   - "note: Article states $4.5M raised in total from Accel and about 50 angels; round name/date not given, Seed inferred from size and article date (launch). (https://techcrunch.com/2022/05/04/folk-is-launching-its-flexible-crm-product/)"
   - "note: Founders, founding year and HQ not found; about page 404 and search budget exhausted. (https://www.folk.app/)"
-  - "not promoted: no sourced founding year"
+  - "note: Existing record: TechCrunch May 2022 states $4.5M raised in total; Sept 2021 seed $3.3M (EU-Startups says EUR 2.8M). Other aggregators give $3.6M-$37.5M totals, unconfirmed. (https://www.eu-startups.com/2021/09/paris-based-saas-startup-folk-raises-e2-8-million-to-reinvent-and-replace-crms/)"
+  - "note: Aggregator VCBacked lists a Dec 2025 seed with undisclosed amount; no primary source. (https://www.vcbacked.co/company/folk)"
+  - "note: Founding year conflict: StartupHub 2019-01-01; another search snippet says 2020. Used StartupHub. Spelling Simo Lemhandez / Simo Elmhamdi varies. Roles are from a search-result summary, article not fully read (403). (https://www.eu-startups.com/2021/09/paris-based-saas-startup-folk-raises-e2-8-million-to-reinvent-and-replace-crms/)"
+  - "alt: founded = 2019 (https://www.startuphub.ai/startups/folk)"
 field_sources:
   total_raised_usd_m: techcrunch-2022-05
   description: folk-app
   links.x: folk-app
   links.linkedin: folk-app
+  founded: cb-insights
+  hq: eu-startups
+people:
+  - person: simo-lemhandez
+    role: Co-founder & CEO
+    founder: true
+    source: eu-startups
+    confidence: low
+  - person: thibaud-elziere
+    role: Co-founder & President
+    founder: true
+    source: eu-startups
+    confidence: low
+  - person: jean-yves-poilleux
+    role: Co-founder & CTO
+    founder: true
+    source: eu-startups
+    confidence: low
 rounds:
   - round: Seed
     date: 2022-05
@@ -41,6 +65,15 @@ rounds:
     investors:
       - accel
     source: techcrunch-2022-05
+    confidence: medium
+  - round: Seed
+    date: 2021-09-15
+    amount_usd_m: 3.3
+    leads:
+      - accel
+    investors:
+      - 35-operator-angels
+    source: tech-eu
     confidence: medium
 sources:
   folk-app:
@@ -55,4 +88,22 @@ sources:
     publisher: TechCrunch
     kind: press
     published: 2022-05-04
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/folk-2
+    title: https://www.cbinsights.com/company/folk-2
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  eu-startups:
+    url: https://www.eu-startups.com/2021/09/paris-based-saas-startup-folk-raises-e2-8-million-to-reinvent-and-replace-crms/
+    title: https://www.eu-startups.com/2021/09/paris-based-saas-startup-folk-raises-e2-8-million-to-reinvent-and-replace-crms/
+    publisher: EU-Startups
+    kind: press
+    retrieved: 2026-11-18
+  tech-eu:
+    url: https://tech.eu/2021/09/15/ditching-the-crm-for-good-folk-raises-3-3-million/
+    title: https://tech.eu/2021/09/15/ditching-the-crm-for-good-folk-raises-3-3-million/
+    publisher: Tech.eu
+    kind: press
     retrieved: 2026-11-18

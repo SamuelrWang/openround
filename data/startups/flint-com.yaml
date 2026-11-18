@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: flint-com
 name: Flint
 one_liner: System linking ads and landing pages to improve conversion and CAC
@@ -11,6 +11,8 @@ category: enterprise-software
 tags:
   - performance-marketing
   - cro
+founded: 2025
+stage: Seed
 logo:
   file: logos/startups/flint-com.svg
   source_url: https://www.flint.com/images/favicon.svg
@@ -32,17 +34,59 @@ review:
   - wikidata_name_match_would_drop_defunct
   - "note: Company site names customers (Cognition, Glean, Airtable) but no funding or founding year; no round found. (https://www.flint.com)"
   - "note: No founder found on pages opened; search budget exhausted. Possible name clash with other companies called Flint; Google News headlines mention TechCrunch/Business Wire coverage of a $5M raise but no article URL was opened. (https://www.flint.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founded year conflict: EverDev says March 2025; AIPure and FastAIJobs say 2024; PitchBook/Rocketlist 2025. (https://www.everydev.ai/developers/flint-technologies)"
+  - "note: Matched to flint.com by Accel backing and customers named (Cognition, Modal, Graphite). (https://www.flint.com/blog/announcement)"
+  - "note: Flint raised a $5M seed led by Accel (Oct 2025, Business Wire) and counts Cognition, Modal, Graphite as customers (search summary); the match to flint.com (vs tryflint.com) is not confirmed. A different Flint (flintk12.com, AI education, $15M Series A Nov 2025) is unrelated; nothing taken. (https://www.businesswire.com/news/home/20251010047167/en/Flint-Raises-%245M-for-Autonomous-Websites)"
 field_sources:
   description: flint-com
   links.careers: flint-com
   links.x: flint-com
   links.linkedin: flint-com
+  founded: pitchbook
+people:
+  - person: michelle-lim
+    role: Co-founder & CEO
+    founder: true
+    source: pulse-2-0
+    confidence: medium
+  - person: max-levenson
+    role: Co-founder & CTO
+    founder: true
+    source: pulse-2-0
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2025-10
+    amount_usd_m: 5
+    leads:
+      - accel
+    investors:
+      - sandberg-bernthal-venture-partners
+      - neo
+    source: business-wire
+    confidence: medium
 sources:
   flint-com:
     url: https://www.flint.com/
     title: Flint — one-liner source
     publisher: flint.com
     kind: company
+    retrieved: 2026-11-18
+  pitchbook:
+    url: https://pitchbook.com/profiles/company/845212-33
+    title: https://pitchbook.com/profiles/company/845212-33
+    publisher: PitchBook
+    kind: database
+    retrieved: 2026-11-18
+  business-wire:
+    url: https://www.businesswire.com/news/home/20251010047167/en/Flint-Raises-%245M-for-Autonomous-Websites
+    title: Flint Raises $5M for Autonomous Websites
+    publisher: Business Wire
+    kind: press
+    retrieved: 2026-11-18
+  pulse-2-0:
+    url: https://pulse2.com/flint-5-million-seed-funding/
+    title: https://pulse2.com/flint-5-million-seed-funding/
+    publisher: Pulse 2.0
+    kind: press
     retrieved: 2026-11-18

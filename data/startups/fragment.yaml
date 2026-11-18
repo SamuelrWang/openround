@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: fragment
 name: Fragment
 one_liner: AI agents resolving PO changes and invoice exceptions inside your ERP
@@ -11,7 +11,9 @@ category: enterprise-software
 tags:
   - procurement
   - erp
+founded: 2025
 hq: San Francisco
+stage: Series A
 logo:
   file: logos/startups/fragment.svg
   source_url: https://fragment.ai/favicon.svg
@@ -38,19 +40,46 @@ review:
   - "note: $56M is total funding across Series A (led by 8VC) and seed (co-led by General Catalyst and A*); split not stated. Angels: Roelof Botha, Nikesh Arora, Jeff Wilke, Eric Wu, Dennis Cinelli. Founder: Pranav Mulgund (CEO). (https://pulse2.com/fragment-raises-56-million-to-automate-complex-enterprise-procurement-work/)"
   - "note: fragment.ai/about names founders only as 'Pranav and Naveen' (first names); no surnames or titles, so no person records added. (https://fragment.ai/about)"
   - "note: Separate YC-backed company named Fragment was bought by Sierra in April 2026 per TechCrunch headline; nothing taken from it. (https://news.google.com/rss/search?q=Fragment+Data+Technologies+founder+procurement)"
-  - "not promoted: no sourced founding year"
+  - "note: $56M total across seed and Series A; split not stated. One outlet has General Catalyst alone leading seed. (https://valueaddvc.com/pulse/fragment-56m-launch-8vc-general-catalyst-2026)"
+  - "note: A different Fragment raised a $12M Series A for AI financial infrastructure; nothing taken. (https://letsdatascience.com/news/fragment-raises-series-a-for-ai-financial-infrastructure-74299e3a)"
+  - "note: Founded 2025 and CTO Naveen Kashyap per search-result summary; fragment.ai/about names 'Pranav and Naveen' by first name only. (https://fragment.ai/about)"
 field_sources:
   total_raised_usd_m: pulse-2-0
   description: fragment-ai
   hq: hoodline
   links.x: fragment-ai
   links.linkedin: fragment-ai
+  founded: ai-magazine
+people:
+  - person: pranav-mulgund
+    role: Co-founder & CEO
+    founder: true
+    source: pulse-2-0
+    confidence: medium
+  - person: naveen-kashyap
+    role: Co-founder & CTO
+    founder: true
+    source: ai-magazine
+    confidence: low
 rounds:
   - round: Series A
     date: 2026-10-31
     leads:
       - 8vc
     investors: []
+    source: pulse-2-0
+    confidence: medium
+  - round: Seed
+    date: 2026-10-28
+    leads:
+      - general-catalyst
+      - a
+    investors:
+      - roelof-botha
+      - nikesh-arora
+      - jeff-wilke
+      - eric-wu
+      - dennis-cinelli
     source: pulse-2-0
     confidence: medium
 sources:
@@ -71,4 +100,10 @@ sources:
     title: https://news.google.com/rss/search?q=Fragment+Data+Technologies+founder+procurement
     publisher: Hoodline
     kind: feed
+    retrieved: 2026-11-18
+  ai-magazine:
+    url: https://aimagazine.com/news/what-is-fragment-how-the-procurement-startup-raised-56m
+    title: https://aimagazine.com/news/what-is-fragment-how-the-procurement-startup-raised-56m
+    publisher: AI Magazine
+    kind: press
     retrieved: 2026-11-18
