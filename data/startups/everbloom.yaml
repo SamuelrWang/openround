@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: everbloom
 name: Everbloom
 one_liner: Fibers from discarded proteins that mimic cashmere
@@ -11,6 +11,8 @@ category: industrial-manufacturing
 tags:
   - fibers
   - materials
+founded: 2019
+stage: Undisclosed
 logo:
   file: logos/startups/everbloom.png
   source_url: https://www.google.com/s2/favicons?domain=www.everbloom.bio&sz=128
@@ -30,11 +32,26 @@ review:
   - "note: No founding year found."
   - "note: Investors not named in feed; Everbloom homepage lists Hoxton Ventures, SOSV, Breakthrough Energy, Clocktower Group, Endgame Capital as partners (role not stated)."
   - "note: No founders, founded year or HQ on site; FTC approval per Business Wire/WWD/Fashion United headlines, Sep 2026. (https://news.google.com/rss/search?q=Everbloom+Renoa+founder)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Founded conflict: IndieBio Bloom Labs page says 2019, IndieBio Everbloom page says 2023 (search snippet). Rename from Bloom Labs; June 2023 launch press release. (https://indiebio.co/company/everbloom)"
+  - "note: VCBacked lists a $7.5M seed with other investors incl. Breakthrough Energy Ventures; Wilson Sonsini says round led by Hoxton Ventures with SOSV, Tuesday Capital and others (snippet). (https://www.vcbacked.co/company/everbloom)"
+  - "note: Search snippet gives New York-based and former name Bloom Labs; no page opened, HQ not recorded. (https://indiebio.co/company/everbloom)"
+  - "note: Search snippet: technology under development eight years by the cofounders, suggesting earlier origin; IndieBio also lists 2023. (https://indiebio.co/company/everbloom)"
+  - "alt: founded = 2023 (https://hoxtonventures.com/portfolio/everbloom-bio)"
 field_sources:
   description: everbloom-bio
   links.linkedin: everbloom-bio
+  founded: indiebio
+people:
+  - person: sim-gulati
+    role: Co-founder and CEO
+    founder: true
+    source: techcrunch
+    confidence: high
+  - person: michael-jaffe
+    role: Co-founder
+    founder: true
+    source: ppai
+    confidence: medium
 rounds:
   - round: Other
     date: 2025-08-19
@@ -42,6 +59,16 @@ rounds:
     leads: []
     investors: []
     source: fashion-united-2025-08
+    confidence: medium
+  - round: Seed
+    date: 2025-08-19
+    amount_usd_m: 8
+    leads:
+      - hoxton-ventures
+    investors:
+      - sosv
+      - tuesday-capital
+    source: wilson-sonsini-2025-08
     confidence: medium
 sources:
   everbloom-bio:
@@ -56,4 +83,29 @@ sources:
     publisher: Fashion United
     kind: press
     published: 2025-08-19
+    retrieved: 2026-11-18
+  indiebio:
+    url: https://indiebio.co/company/bloom-labs
+    title: Bloom Labs - IndieBio
+    publisher: IndieBio
+    kind: database
+    retrieved: 2026-11-18
+  wilson-sonsini-2025-08:
+    url: https://www.wsgr.com/en/insights/wilson-sonsini-advises-everbloom-on-dollar8-million-financing-to-advance-sustainable-luxury-textiles.html
+    title: Wilson Sonsini advises Everbloom on $8 million financing
+    publisher: Wilson Sonsini
+    kind: press
+    published: 2025-08-19
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2025/12/16/everbloom-built-an-ai-to-turn-chicken-feathers-into-cashmere
+    title: https://techcrunch.com/2025/12/16/everbloom-built-an-ai-to-turn-chicken-feathers-into-cashmere
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-18
+  ppai:
+    url: https://www.ppai.org/media-hub/ftc-approves-first-new-apparel-fiber-classification-in-nearly-25-years/
+    title: https://www.ppai.org/media-hub/ftc-approves-first-new-apparel-fiber-classification-in-nearly-25-years/
+    publisher: PPAI
+    kind: press
     retrieved: 2026-11-18
