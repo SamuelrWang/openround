@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: remedio
 name: Remedio
 one_liner: Autonomous exposure remediation for devices and AI with on-demand rollback
@@ -10,6 +10,9 @@ description: |-
 category: cybersecurity
 tags:
   - exposure-management
+founded: 2019
+hq: Tel Aviv
+stage: Series A
 logo:
   file: logos/startups/remedio.png
   source_url: https://remedio.io/wp-content/uploads/2026/02/cropped-512x512-1-1-192x192.png
@@ -30,14 +33,17 @@ found_via:
 review:
   - "note: No funding, founding year or investors found on company site/news pages (first news page only) nor Google News feed. (https://remedio.io/company/news/)"
   - "note: Founded year and HQ not stated. (https://remedio.io/about/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Formerly GYTPOL; six years bootstrapped before the round. (https://gytpol.com/blog/remedio-raises-65m-to-usher-in-a-new-era-of-device-posture-management)"
+  - "note: SecurityWeek calls it the first funding round and gives no series name; Series A label from BVP and other reports; Preqin calls it seed. (https://www.bvp.com/news/remedio-redefines-device-posture-management-with-its-proactive-remediation-platform)"
+  - "note: Dealroom gives founded 2018; company formerly GYTPOL. (https://dealroom.co/companies/gytpol/)"
 field_sources:
   description: remedio
   links.careers: remedio-io
   links.x: remedio-io
   links.linkedin: remedio-io
   links.youtube: remedio-io
+  founded: securityweek-2025-09
+  hq: startupim
 people:
   - person: tal-kollender
     role: Co-founder & CEO
@@ -48,6 +54,22 @@ people:
     role: Co-founder & VP Technology
     founder: true
     source: remedio
+    confidence: high
+  - person: yakov-kogan
+    role: Co-founder
+    founder: true
+    source: dealroom
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2025-09-16
+    amount_usd_m: 65
+    leads:
+      - bessemer-venture-partners
+    investors:
+      - picture-capital
+      - tlv-partners
+    source: securityweek-2025-09
     confidence: high
 sources:
   remedio-io:
@@ -61,4 +83,23 @@ sources:
     title: https://remedio.io/about/
     publisher: Remedio
     kind: company
+    retrieved: 2026-11-18
+  securityweek-2025-09:
+    url: https://www.securityweek.com/endpoint-security-firm-remedio-raises-65-million-in-first-funding-round/
+    title: Remedio raises $65 million in first funding round
+    publisher: SecurityWeek
+    kind: press
+    published: 2025-09-16
+    retrieved: 2026-11-18
+  startupim:
+    url: https://startupim.com/company/remedio
+    title: https://startupim.com/company/remedio
+    publisher: Startupim
+    kind: database
+    retrieved: 2026-11-18
+  dealroom:
+    url: https://dealroom.co/companies/gytpol/
+    title: https://dealroom.co/companies/gytpol/
+    publisher: Dealroom
+    kind: database
     retrieved: 2026-11-18

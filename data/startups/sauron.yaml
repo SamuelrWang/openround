@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: sauron
 name: Sauron
 one_liner: Home security platform that identifies, understands and deters threats with trained opera…
@@ -10,6 +10,9 @@ description: |-
 category: cybersecurity
 tags:
   - home-security
+founded: 2024
+hq: San Francisco
+stage: Seed
 logo:
   file: logos/startups/sauron.png
   source_url: https://cdn.prod.website-files.com/6a8348b6f26d24502d0acf7b/6a8795d531987dfede48a820_Webclip%20Dark.png
@@ -29,12 +32,16 @@ review:
   - one_liner_truncated
   - "note: No funding or founding year on about page; founders listed Kevin Hartz and Jack Abraham. Google News feed: no funding items. (https://www.sauron.systems/about)"
   - "note: Founding year and HQ not stated on sauron.systems. (https://www.sauron.systems/about)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: A different company, Sauron Security (London, founded 2018), exists; nothing taken from it. (https://www.cbinsights.com/company/sauron)"
+  - "note: Futurism (2024-12-12) says $18M, citing a Washington Post report of 2024-12-05; TechCrunch (2025-12-28) says $24M after a correction without giving the right figure. Round name and lead not stated; 'Seed' per aggregators (CB Insights). (https://www.cbinsights.com/company/sauron/financials)"
+  - "note: 8VC, Atomic, A* named as investors by TechCrunch; no lead named. (https://techcrunch.com/2025/12/28/from-sonos-to-sauron-new-ceo-takes-on-high-end-home-security-startup-still-in-development)"
+  - "note: CB Insights gives founded 2023. (https://www.cbinsights.com/company/sauron)"
 field_sources:
   description: sauron
   links.careers: sauron-2
   links.linkedin: sauron-2
+  founded: techcrunch-2025-12
+  hq: techcrunch-2025-12
 people:
   - person: kevin-hartz
     role: Co-founder & Chairman
@@ -46,6 +53,27 @@ people:
     founder: true
     source: sauron
     confidence: high
+  - person: maxime-bouvat-merlin
+    role: CEO
+    founder: false
+    source: techcrunch-2025-12
+    confidence: medium
+  - person: vasu-raman
+    role: Co-founder
+    founder: true
+    source: cb-insights
+    confidence: low
+rounds:
+  - round: Seed
+    date: 2024-12
+    amount_usd_m: 18
+    leads: []
+    investors:
+      - 8vc
+      - atomic-2
+      - a
+    source: futurism-2024-12
+    confidence: medium
 sources:
   sauron-systems:
     url: https://www.sauron.systems/
@@ -64,4 +92,24 @@ sources:
     title: https://sauron.systems/
     publisher: Sauron
     kind: company
+    retrieved: 2026-11-18
+  techcrunch-2025-12:
+    url: https://techcrunch.com/2025/12/28/from-sonos-to-sauron-new-ceo-takes-on-high-end-home-security-startup-still-in-development
+    title: "From Sonos to Sauron: new CEO takes on high-end home security startup"
+    publisher: TechCrunch
+    kind: press
+    published: 2025-12-28
+    retrieved: 2026-11-18
+  futurism-2024-12:
+    url: https://futurism.com/the-byte/sauron-secures-funding
+    title: Sauron secures funding
+    publisher: Futurism
+    kind: press
+    published: 2024-12-12
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/sauron
+    title: https://www.cbinsights.com/company/sauron
+    publisher: CB Insights
+    kind: database
     retrieved: 2026-11-18
