@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: uplift
 name: Uplift
 one_liner: Off-grid factory-built homes delivered complete and ready to live in
@@ -13,6 +13,7 @@ tags:
   - off-grid-housing
 founded: 2025
 hq: Austin, TX
+stage: Seed
 logo:
   file: logos/startups/uplift.svg
   source_url: https://uplift.us/favicon/uplift_favicon-3key-svg.svg
@@ -36,7 +37,9 @@ review:
   - "note: Homepage states $7M seed from a16z and Valor, no date, so no round recorded. Dealroom lists a $7.0M seed for Uplift Microhome Corp (Boston/Newton; founders Charlie Nitschelm, Trevor O'Leary); not confirmed to be the same company as uplift.us. (https://uplift.us/)"
   - "note: No founded year found. (https://uplift.us/manifesto)"
   - "note: Capability statement lists UPLIFT MICROHOME CORP., founded September 2025, HQ Boston MA; job post says homes are built in an Austin factory. Existing record uses Austin TX. (https://landing-page-2wr.pages.dev/docs/uplift-capability-statement-2026-05.pdf)"
-  - "not promoted: no sourced round"
+  - "note: Fundz lists a16z as lead and sole investor; Valor Equity Partners comes from the company homepage ('a $7M seed round funded by Andreessen Horowitz and Valor Equity Partners'), not Fundz. Homepage gives no date; Fundz dates it 2026-09-28. (https://uplift.us/)"
+  - "note: Uplift360 (European composites recycler, EUR 7.4M seed) is a different company; nothing taken. (https://pulse2.com/uplift360-e7-4-million-seed-funding-raised-to-regenerate-composite-waste-for-european-supply-chains)"
+  - "note: Dealroom lists Uplift Microhome Corp in Newton, MA; site states Austin, TX; Austin recorded. (https://app.dealroom.co/companies/uplift_14)"
 field_sources:
   description: uplift-us
   hq: uplift-us
@@ -54,6 +57,16 @@ people:
     role: Co-founder
     founder: true
     source: mit-climate
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2026-09-28
+    amount_usd_m: 7
+    leads:
+      - andreessen-horowitz
+    investors:
+      - valor-equity-partners
+    source: fundz-2026-09
     confidence: medium
 sources:
   uplift-us:
@@ -73,4 +86,11 @@ sources:
     title: https://climate.mit.edu/posts/startup-making-reusable-emergency-housing-wins-mit-100k-competition
     publisher: MIT Climate
     kind: press
+    retrieved: 2026-11-18
+  fundz-2026-09:
+    url: https://app.fundz.net/fundings/uplift-funding-round-seed-ce59c7
+    title: Uplift seed round - Fundz
+    publisher: Fundz
+    kind: database
+    published: 2026-09-28
     retrieved: 2026-11-18
