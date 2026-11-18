@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: lighter
 name: Lighter
 one_liner: Perpetuals exchange on an Ethereum L2 using ZK circuits for matching
@@ -11,6 +11,8 @@ category: crypto
 tags:
   - perps
   - zk
+founded: 2022
+stage: Undisclosed
 logo:
   file: logos/startups/lighter.png
   source_url: https://lighter.xyz/media/apple-touch-icon.png
@@ -35,15 +37,23 @@ review:
   - "note: $1.5B valuation (The Block/CoinDesk, 11 Nov 2025) has no pre/post basis stated; left off round. Lead not stated. (https://news.google.com/rss/search?q=Lighter+perpetuals+exchange+raised+Founders+Fund)"
   - "note: Fortune Nov 2025 headline 'DeFi founder who graduated Harvard at 18 raises $68 million ... Lighter' does not name the person; likely Novakovski but founder=false pending confirmation. (https://news.google.com/rss/search?q=Lighter+DEX+founder+Vladimir+Novakovski)"
   - "note: Founded year and HQ not found. (https://lighter.xyz/)"
-  - "not promoted: no sourced founding year"
+  - "note: $1.5B valuation (The Block) with no pre/post stated; left off round. (https://www.theblock.co/post/378358/lighter-raises-68-million-1-5-billion-valuation-vc-bets-flood-perp-dex-infrastructure-report)"
+  - "note: Earlier ~$21M round led by Haun Ventures and Craft Ventures reported; total ~$90M; not confirmed from a primary page. (https://thedefiant.io/news/defi/lighter-becomes-top-perp-dex-by-volume-reveals-usd68-million-raise)"
+  - "note: Described as pivot from Lunchclub; started as spot DEX on Arbitrum. (https://hodlhub.blogspot.com/2025/04/lighter-building-next-generation-order.html)"
 field_sources:
   description: lighter-xyz
   links.x: lighter-xyz
+  founded: fortune
 people:
   - person: vlad-novakovski
     role: CEO
     founder: false
     source: google-news-fortune
+    confidence: medium
+  - person: vladimir-novakovski
+    role: Founder and CEO
+    founder: true
+    source: iq-wiki
     confidence: medium
 rounds:
   - round: Other
@@ -53,6 +63,8 @@ rounds:
     investors:
       - founders-fund
       - robinhood-2
+      - ribbit-capital
+      - haun-ventures
     source: the-block-2025-11
     confidence: medium
 programs:
@@ -84,4 +96,16 @@ sources:
     title: https://news.google.com/rss/search?q=Lighter+DEX+founder+Vladimir+Novakovski
     publisher: Google News (Fortune)
     kind: press
+    retrieved: 2026-11-18
+  fortune:
+    url: https://fortune.com/2025/11/11/lighter-fundraise-founders-fund-ribbit-capital-haun-ventures-robinhood-vladimir-novakovski/
+    title: https://fortune.com/2025/11/11/lighter-fundraise-founders-fund-ribbit-capital-haun-ventures-robinhood-vladimir-novakovski/
+    publisher: Fortune
+    kind: press
+    retrieved: 2026-11-18
+  iq-wiki:
+    url: https://iq.wiki/en/wiki/vlad-novakovski
+    title: https://iq.wiki/en/wiki/vlad-novakovski
+    publisher: IQ.wiki
+    kind: database
     retrieved: 2026-11-18

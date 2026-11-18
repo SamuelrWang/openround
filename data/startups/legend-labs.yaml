@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: legend-labs
 name: Legend Labs
 one_liner: Mobile app to earn, trade and borrow digital assets onchain
@@ -11,7 +11,9 @@ category: crypto
 tags:
   - defi
   - mobile-app
+founded: 2023
 hq: San Francisco, CA
+stage: Undisclosed
 logo:
   file: logos/startups/legend-labs.png
   source_url: https://www.google.com/s2/favicons?domain=legend.xyz&sz=128
@@ -33,11 +35,33 @@ review:
   - "note: TradingView headline 12 May 2026: 'Legend becomes latest DeFi app to throw in towel'; possibly shut down; verify. Investor 'Coinbase' recorded as Coinbase Ventures, unverified. (https://news.google.com/rss/search?q=Legend+Labs+legend.xyz+raised)"
   - "note: Site: 'Legend is winding down in 60 days. Please withdraw your funds.' TheStreet reported shutdown 14 May 2026. (https://news.google.com/rss/search?q=Legend+Labs+Legend+app+founder+Jayson+Hobby)"
   - "note: Founders and founded year not found. (https://legend.xyz/)"
-  - "not promoted: no sourced founding year"
+  - "note: Round label Seed per TheSaaSNews; Fortune does not say who led (one report says a16z led). (https://www.thesaasnews.com/news/legend-raises-15m-seed/)"
+  - "note: Winding down; app offline July 12 2026 per Cointelegraph. Status exited/shut down. (https://cointelegraph.com/news/legend-defi-app-announces-shutdown?rand=6792)"
+  - "note: BuiltIn also lists founded 2024. 'Legend Labs' Austin brand firm (2016) is a different company. (https://www.builtinla.com/company/legend-labs-inc)"
+  - "note: Founded 2023 inferred from headline 'go offline in July after two years'; low confidence. Legend announced wind-down, app offline July 12 (2026). (https://crypto.news/defi-superapp-legend-to-go-offline-in-july-after-two-years/)"
+  - "note: Some listings for legend.xyz describe an unrelated brand-strategy firm called Legend Labs; nothing taken. (https://www.cbinsights.com/company/legend-labs)"
+  - "alt: founded = 2024 (https://dealroom.co/companies/legend/)"
 field_sources:
   description: legend-xyz
   hq: legend-xyz
   links.x: legend-xyz
+  founded: crypto-news
+people:
+  - person: jayson-hobby
+    role: CEO and co-founder
+    founder: true
+    source: cointelegraph
+    confidence: medium
+  - person: geoffrey-hayes
+    role: Co-founder
+    founder: true
+    source: cryip
+    confidence: medium
+  - person: mykel-pereira
+    role: Co-founder
+    founder: true
+    source: cryip
+    confidence: medium
 rounds:
   - round: Other
     date: 2025-02-11
@@ -47,6 +71,15 @@ rounds:
       - andreessen-horowitz
       - coinbase-ventures
     source: fortune-2025-02
+    confidence: medium
+  - round: Seed
+    date: 2025-02-11
+    amount_usd_m: 15
+    leads: []
+    investors:
+      - andreessen-horowitz
+      - coinbase-ventures
+    source: fortune-2025-02-2
     confidence: medium
 sources:
   legend-xyz:
@@ -61,4 +94,29 @@ sources:
     publisher: Fortune
     kind: press
     published: 2025-02-11
+    retrieved: 2026-11-18
+  crypto-news:
+    url: https://crypto.news/defi-superapp-legend-to-go-offline-in-july-after-two-years/
+    title: https://crypto.news/defi-superapp-legend-to-go-offline-in-july-after-two-years/
+    publisher: crypto.news
+    kind: press
+    retrieved: 2026-11-18
+  fortune-2025-02-2:
+    url: https://fortune.com/crypto/2025/02/11/decentralized-finance-platform-legends-raises-15-million-from-a16z-and-coinbase/
+    title: Decentralized finance platform Legend raises $15 million from a16z and Coinbase
+    publisher: Fortune
+    kind: press
+    published: 2025-02-11
+    retrieved: 2026-11-18
+  cointelegraph:
+    url: https://cointelegraph.com/news/legend-defi-app-announces-shutdown?rand=6792
+    title: https://cointelegraph.com/news/legend-defi-app-announces-shutdown?rand=6792
+    publisher: Cointelegraph
+    kind: press
+    retrieved: 2026-11-18
+  cryip:
+    url: https://cryip.co/legend-defi-superapp-shutdown-july-sustain-growth/
+    title: https://cryip.co/legend-defi-superapp-shutdown-july-sustain-growth/
+    publisher: Cryip
+    kind: database
     retrieved: 2026-11-18

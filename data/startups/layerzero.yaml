@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: layerzero
 name: LayerZero
 one_liner: Omnichain interoperability protocol
@@ -11,10 +11,14 @@ category: crypto
 tags:
   - interoperability
   - omnichain
+founded: 2021
+hq: Vancouver, Canada
+stage: Series B
 logo:
   file: logos/startups/layerzero.png
   source_url: https://www.google.com/s2/favicons?domain=layerzero.network&sz=128
   retrieved: 2026-11-18
+valuation_usd_m: 3000
 links:
   website: https://layerzero.network/
   x: https://x.com/layerzero_core
@@ -37,16 +41,32 @@ review:
   - "note: Valuations ($1B 2022, $3B 2023) stated without pre/post basis; left off rounds. $3B in Reuters/Fortune/TechCrunch 4 Apr 2023. (https://news.google.com/rss/search?q=LayerZero+Labs+raised)"
   - "note: Blockworks headline 12 Mar 2026: '$6.3M Series A led by Binance Labs and Multicoin Capital' conflicts with later-stage data; likely a stale aggregator item, not recorded. (https://news.google.com/rss/search?q=LayerZero+Labs+raised)"
   - "note: Founded year and HQ not on site. The Logic (Jun 2023) profiles 'Vancouver's Pellegrino'; HQ not confirmed. (https://news.google.com/rss/search?q=LayerZero+Labs+CEO+Bryan+Pellegrino+co-founder)"
-  - "not promoted: no sourced founding year"
+  - "note: $1B valuation at Series A per CoinDesk (basis not stated here, left off round). (https://www.coindesk.com/business/2022/03/30/a16z-ftx-and-sequoia-lead-155m-round-for-layerzero-at-1b-valuation/amp/)"
+  - "note: Search summary lists $3B as post-money for Series B; Crunchbase page not opened directly. (https://news.crunchbase.com/web3/blockchain-venture-funding-valuation-layerzero-a16z)"
+  - "note: startupintros lists San Francisco HQ (outlier). (https://startupintros.com/people/bryan-pellegrino)"
+  - "alt: hq = Vancouver (https://linkedin.com/company/layerzerolabs)"
 field_sources:
   description: layerzero
   links.x: layerzero
   links.github: layerzero
+  founded: sequoia-capital
+  hq: techcouver
+  valuation_usd_m: crunchbase-news
 people:
   - person: bryan-pellegrino
     role: Co-founder and CEO
     founder: true
     source: google-news-phemex
+    confidence: medium
+  - person: ryan-zarick
+    role: CTO and co-founder
+    founder: true
+    source: unh-today
+    confidence: medium
+  - person: caleb-banister
+    role: Co-founder
+    founder: true
+    source: unh-today
     confidence: medium
 rounds:
   - round: Series B
@@ -55,6 +75,12 @@ rounds:
     leads: []
     investors:
       - andreessen-horowitz
+      - a16z-crypto
+      - circle-ventures
+      - okx-ventures
+      - opensea-ventures
+      - samsung-next
+      - sequoia-capital
     source: siliconangle-2022-03
     confidence: medium
   - round: Other
@@ -63,6 +89,16 @@ rounds:
     leads: []
     investors: []
     source: siliconangle-2022-03
+    confidence: medium
+  - round: Series A
+    date: 2022-03-30
+    amount_usd_m: 135
+    leads:
+      - sequoia-capital
+      - andreessen-horowitz
+      - ftx-ventures
+    investors: []
+    source: the-block-2022-03
     confidence: medium
 sources:
   multicoin-capital:
@@ -88,5 +124,36 @@ sources:
     url: https://news.google.com/rss/search?q=LayerZero+Labs+CEO+Bryan+Pellegrino+co-founder
     title: https://news.google.com/rss/search?q=LayerZero+Labs+CEO+Bryan+Pellegrino+co-founder
     publisher: Google News (Phemex)
+    kind: press
+    retrieved: 2026-11-18
+  sequoia-capital:
+    url: https://sequoiacap.com/?p=10423
+    title: https://sequoiacap.com/?p=10423
+    publisher: Sequoia Capital
+    kind: company
+    retrieved: 2026-11-18
+  techcouver:
+    url: https://techcouver.com/2022/09/27/rapture-labs-adds-layerzero-co-founders/
+    title: https://techcouver.com/2022/09/27/rapture-labs-adds-layerzero-co-founders/
+    publisher: Techcouver
+    kind: press
+    retrieved: 2026-11-18
+  crunchbase-news:
+    url: https://news.crunchbase.com/web3/blockchain-venture-funding-valuation-layerzero-a16z
+    title: https://news.crunchbase.com/web3/blockchain-venture-funding-valuation-layerzero-a16z
+    publisher: Crunchbase News
+    kind: press
+    retrieved: 2026-11-18
+  the-block-2022-03:
+    url: https://www.theblock.co/post/139947/layerzero-raises-135-million-from-sequoia-capital-a16z-and-ftx-ventures
+    title: LayerZero raises $135 million from Sequoia Capital, a16z and FTX Ventures
+    publisher: The Block
+    kind: press
+    published: 2022-03-30
+    retrieved: 2026-11-18
+  unh-today:
+    url: https://www.unh.edu/unhtoday/node/19444
+    title: https://www.unh.edu/unhtoday/node/19444
+    publisher: UNH Today
     kind: press
     retrieved: 2026-11-18

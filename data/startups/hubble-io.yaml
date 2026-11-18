@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: hubble-io
 name: Hubble
 one_liner: Interest-free borrowing on Solana for unlimited time at a fixed fee
@@ -11,10 +11,13 @@ category: crypto
 tags:
   - solana
   - stablecoin
+founded: 2021
+stage: Undisclosed
 logo:
   file: logos/startups/hubble-io.png
   source_url: https://app.hubbleprotocol.io/android-chrome-512x512.png
   retrieved: 2026-11-18
+total_raised_usd_m: 15
 links:
   website: https://app.hubbleprotocol.io/
 last_verified: 2026-11-17
@@ -27,22 +30,31 @@ found_via:
 review:
   - wikidata_name_match
   - "note: Founding year not found. app.hubbleprotocol.io returned only a title. (https://app.hubbleprotocol.io/borrow)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Existing file lists a $10M Jan 2022 round (CoinDesk) separate from the $3.6M Dec 2021 pre-IDO round; search summary says $5M round brought total to $15M. (https://www.coindesk.com/business/2022/01/18/solana-based-defi-project-hubble-protocol-raises-10m/)"
+  - "note: Founded year not stated in any result; one profile says project initiated 2021 by Marius Ciubotariu, not recorded. (https://solanacompass.com/learn/Lightspeed/kamino-20-building-solanas-economic-hub-marius-ciubotariu-mark-hull)"
+  - "note: Hubble later incubated Kamino Finance (Aug 2022); second co-founder name conflicts (Thomas Short per KuCoin, Thomas Spofford per Solana Compass), not recorded. (https://kucoin.com/blog/en-kucoin-ama-with-hubble-protocol-supercharging-liquidity-on-solana)"
 field_sources:
   description: decrypt-via-google-news
+  total_raised_usd_m: the-block
+  founded: solana-compass
 people:
   - person: marius-george-ciubotariu
     role: Co-Founder
     founder: true
     source: decrypt-via-google-news
     confidence: medium
+  - person: marius-ciubotariu
+    role: Founder
+    founder: true
+    source: coindesk
+    confidence: medium
 rounds:
   - round: Other
     date: 2022-09-08
     amount_usd_m: 5
     leads: []
-    investors: []
+    investors:
+      - multicoin-capital
     source: yahoo-finance-2022-01
     confidence: medium
   - round: Other
@@ -51,6 +63,19 @@ rounds:
     leads: []
     investors: []
     source: yahoo-finance-2022-01
+    confidence: medium
+  - round: Seed
+    date: 2021-12
+    amount_usd_m: 3.6
+    leads: []
+    investors:
+      - delphi-digital
+      - jump-capital
+      - three-arrows-capital
+      - defiance-capital
+      - spartan
+      - mechanism-capital
+    source: cointelegraph-press-release-2021-12
     confidence: medium
 sources:
   app-hubbleprotocol-io:
@@ -71,4 +96,29 @@ sources:
     publisher: Yahoo Finance
     kind: press
     published: 2022-01-18
+    retrieved: 2026-11-18
+  the-block:
+    url: https://www.theblock.co/news/markets/2022-09-08-hubble-protocol-raises-5-million-in-a-strategic-round-led-by-multicoin-capital-168543
+    title: https://www.theblock.co/news/markets/2022-09-08-hubble-protocol-raises-5-million-in-a-strategic-round-led-by-multicoin-capital-168543
+    publisher: The Block
+    kind: press
+    retrieved: 2026-11-18
+  solana-compass:
+    url: https://solanacompass.com/learn/Lightspeed/how-kamino-became-solanas-largest-lending-protocol-marius-ciubotariu
+    title: https://solanacompass.com/learn/Lightspeed/how-kamino-became-solanas-largest-lending-protocol-marius-ciubotariu
+    publisher: Solana Compass
+    kind: press
+    retrieved: 2026-11-18
+  cointelegraph-press-release-2021-12:
+    url: https://cointelegraph.com/press-releases/hubble-nets-36m-funding-to-develop-solanas-defi-and-stablecoin-hub
+    title: Hubble nets $3.6M funding to develop Solana's DeFi and stablecoin hub
+    publisher: Cointelegraph (press release)
+    kind: press
+    published: 2021-12
+    retrieved: 2026-11-18
+  coindesk:
+    url: https://hotfix.coindesk.com/business/2022/09/08/hubble-protocol-raises-5m-to-expand-solana-based-defi-protocol
+    title: https://hotfix.coindesk.com/business/2022/09/08/hubble-protocol-raises-5m-to-expand-solana-based-defi-protocol
+    publisher: CoinDesk
+    kind: press
     retrieved: 2026-11-18

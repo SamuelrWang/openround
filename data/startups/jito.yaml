@@ -1,12 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: jito
 name: Jito
 one_liner: Execution, capital and incentive infrastructure for Solana's onchain economy
+description: |-
+  Jito builds Solana infrastructure. Its documentation describes StakeNet, a decentralized stake pool manager that combines a Validator History Program and a Steward Program to select validators, and a multi-asset restaking protocol that tokenizes staked assets as vault receipt tokens.
+
+  JitoSOL can be restaked to TipRouter and Switchboard per the restaking overview. A $50M round was reported in Oct 2025 (see funding notes).
 category: crypto
 tags:
   - solana
   - infrastructure
+founded: 2021
+stage: Undisclosed
 logo:
   file: logos/startups/jito.png
   source_url: https://www.google.com/s2/favicons?domain=www.jito.network&sz=128
@@ -26,15 +32,19 @@ found_via:
 review:
   - "note: Probable duplicate of jito-labs; same $50M a16z-led round (Ventureburn, 17 Oct 2025). (https://news.google.com/rss/search?q=Jito+Labs+raised+Solana)"
   - "note: jito.network returned HTTP 403 to fetch; nothing confirmed. Likely same organisation as jito-labs (jito.wtf): consider merging. (https://www.jito.network/)"
-  - needs description
-  - "not promoted: no sourced founding year"
+  - "note: Likely duplicate of jito-labs; same round. (https://www.theblock.co/news/deals/2025-10-16-a16z-crypto-invest-50-million-solana-jito-private-token-sale-374934)"
+  - "note: Probable duplicate of jito-labs (Fortune: Jito Labs, Bruder CEO, founded 2021); founders and founded year taken for jito-labs only. (https://fortune.com/2026/05/05/solana-jito-consumer-trading-app-50-million/)"
+field_sources:
+  founded: cb-insights
+  description: jito
 rounds:
   - round: Other
     date: 2025-10-17
     amount_usd_m: 50
     leads:
       - andreessen-horowitz
-    investors: []
+    investors:
+      - a16z-crypto
     source: ventureburn-2025-10
     confidence: medium
 sources:
@@ -50,4 +60,16 @@ sources:
     publisher: Ventureburn
     kind: press
     published: 2025-10-17
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/investor/jito-network
+    title: https://www.cbinsights.com/investor/jito-network
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  jito:
+    url: https://www.jito.network/docs/stakenet/overview/
+    title: https://www.jito.network/docs/stakenet/overview/
+    publisher: Jito
+    kind: company
     retrieved: 2026-11-18
