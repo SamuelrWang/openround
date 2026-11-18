@@ -11,6 +11,8 @@ logo:
   file: logos/startups/tessl.svg
   source_url: https://tessl.io/favicon.svg
   retrieved: 2026-11-18
+valuation_usd_m: 750
+total_raised_usd_m: 125
 links:
   website: https://tessl.io/
 last_verified: 2026-11-17
@@ -24,9 +26,39 @@ found_via:
     url: https://www.indexventures.com/companies/
     retrieved: 2026-11-17
 review:
+  - "note: No page opened states a founding year. (https://www.tessl.io/blog/announcing-our-series-a-for-ai-native-software-development)"
+  - "note: Targeted founded search: Tessl blog (2024-07-06) and about page state no founding year; snippets (not opened) give 2024 (Companies House) vs 2023 (CB Insights). (https://www.tessl.io/about)"
+  - "note: Same TechCrunch URL slug says '500m valuation'; page text read says post-money $750M. Recorded as page text. (https://techcrunch.com/2024/11/14/tessl-raises-125m-at-at-500m-valuation-to-build-ai-that-writes-and-maintains-code/)"
+  - "note: TechCrunch names Index Ventures lead, 'Accel, GV, Boldstart participating', post-money $750M; Tessl blog says $100M Series A led by Index with Accel. Investor names follow TechCrunch. (https://techcrunch.com/2024/11/14/tessl-raises-125m-at-at-500m-valuation-to-build-ai-that-writes-and-maintains-code/)"
+  - "note: Tessl blog says $25M seed 'from an April round' (boldstart, GV); TechCrunch gives only combined $125M. (https://www.tessl.io/blog/announcing-our-series-a-for-ai-native-software-development)"
   - needs description
   - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+field_sources:
+  valuation_usd_m: techcrunch-2024-11
+  total_raised_usd_m: techcrunch-2024-11
+rounds:
+  - round: Series A
+    date: 2024-11-14
+    amount_usd_m: 100
+    valuation_usd_m: 750
+    valuation_basis: post
+    leads:
+      - index-ventures
+    investors:
+      - accel
+      - gv
+      - boldstart-ventures
+    source: tessl-2024-11
+    confidence: high
+  - round: Seed
+    date: 2024-04
+    amount_usd_m: 25
+    leads:
+      - gv
+      - boldstart-ventures
+    investors: []
+    source: techcrunch-2024-11
+    confidence: medium
 sources:
   tessl-io:
     url: https://tessl.io/
@@ -34,3 +66,17 @@ sources:
     publisher: tessl.io
     kind: company
     retrieved: 2026-11-18
+  techcrunch-2024-11:
+    url: https://techcrunch.com/2024/11/14/tessl-raises-125m-at-at-500m-valuation-to-build-ai-that-writes-and-maintains-code/
+    title: https://techcrunch.com/2024/11/14/tessl-raises-125m-at-at-500m-valuation-to-build-ai-that-writes-and-maintains-code/
+    publisher: TechCrunch
+    kind: press
+    published: 2024-11-14
+    retrieved: 2026-11-17
+  tessl-2024-11:
+    url: https://www.tessl.io/blog/announcing-our-series-a-for-ai-native-software-development
+    title: Announcing our Series A for AI-native software development
+    publisher: Tessl
+    kind: company
+    published: 2024-11-14
+    retrieved: 2026-11-17
