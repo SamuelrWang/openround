@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: command-zero
 name: Command Zero
 one_liner: AI SOC platform for autonomous alert investigation across identity, endpoint and cloud
@@ -11,7 +11,9 @@ category: cybersecurity
 tags:
   - soc
   - investigation
+founded: 2021
 hq: Austin, TX
+stage: Undisclosed
 logo:
   file: logos/startups/command-zero.svg
   source_url: https://www.commandzero.ai/mark-circle.svg
@@ -29,11 +31,15 @@ review:
   - "note: Dealroom headline dated 28 Sep 2026: 'Command Zero raises $10 million from Okta Ventures, SE Ventures and Crosspoint Capital'. May be the same round as the Jul 2025 PR Newswire item or a new one; article not opened. (https://news.google.com/rss/search?q=Command+Zero+raises+cybersecurity)"
   - "note: Round series not stated in the headline seen."
   - "note: Founding year not stated on pages opened. (https://www.commandzero.ai/company)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Founded 2021 per one profile naming Alfred Huger and Dov Yoran. (https://www.helpnetsecurity.com/2024/07/10/command-zero-funding-21-million/)"
+  - "note: Lead conflicts: ZoomInfo Crosspoint, Raising.fi Okta Ventures, StartupiM SE Ventures and Okta Ventures; none confirmed so no lead recorded. (https://www.zoominfo.com/financial/command-zero-inc/1322255492)"
+  - "note: Dealroom Sept 2026 headline for same $10M may be the same round. (https://dealroom.co/companies/command-zero/)"
+  - "note: Insight Partners says founded 2021; SiliconANGLE and others say 2022. Chose 2022. (https://www.insightpartners.com/ideas/command-zero-emerges-from-stealth-with-21-million-in-funding-to-resolve-the-most-significant-bottleneck-in-security-operations/)"
+  - "alt: founded = 2022 (https://siliconangle.com/2024/07/09/command-zero-launches-21m-speed-breach-investigations/)"
 field_sources:
   description: command-zero
   hq: command-zero
+  founded: help-net-security
 people:
   - person: dov-yoran
     role: CEO, Cofounder
@@ -45,14 +51,31 @@ people:
     founder: true
     source: command-zero
     confidence: high
+  - person: alfred-huger
+    role: Co-founder
+    founder: true
+    source: siliconangle
+    confidence: medium
 rounds:
   - round: Other
     date: 2025-07-31
     amount_usd_m: 10
     leads: []
-    investors: []
+    investors:
+      - okta-ventures
+      - se-ventures
+      - crosspoint-capital
     source: pr-newswire-2025-07
     confidence: medium
+  - round: Seed
+    date: 2024-07-10
+    amount_usd_m: 21
+    leads:
+      - andreessen-horowitz
+    investors:
+      - insight-partners
+    source: insight-partners-2024-07
+    confidence: high
 sources:
   commandzero-ai:
     url: https://www.commandzero.ai/
@@ -72,4 +95,23 @@ sources:
     publisher: PR Newswire
     kind: feed
     published: 2025-07-31
+    retrieved: 2026-11-18
+  help-net-security:
+    url: https://www.helpnetsecurity.com/2024/07/10/command-zero-funding-21-million/
+    title: https://www.helpnetsecurity.com/2024/07/10/command-zero-funding-21-million/
+    publisher: Help Net Security
+    kind: press
+    retrieved: 2026-11-18
+  insight-partners-2024-07:
+    url: https://www.insightpartners.com/ideas/command-zero-emerges-from-stealth-with-21-million-in-funding-to-resolve-the-most-significant-bottleneck-in-security-operations/
+    title: Command Zero emerges from stealth with $21 million in funding
+    publisher: Insight Partners
+    kind: company
+    published: 2024-07-10
+    retrieved: 2026-11-18
+  siliconangle:
+    url: https://siliconangle.com/2024/07/09/command-zero-launches-21m-speed-breach-investigations/
+    title: https://siliconangle.com/2024/07/09/command-zero-launches-21m-speed-breach-investigations/
+    publisher: SiliconANGLE
+    kind: press
     retrieved: 2026-11-18

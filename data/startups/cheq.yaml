@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: cheq
 name: CHEQ
 one_liner: Identity security that identifies the entity, identity and intent behind every web visit
@@ -11,11 +11,14 @@ category: cybersecurity
 tags:
   - bot-detection
   - identity
+founded: 2016
 hq: Tel Aviv
+stage: Series C
 logo:
   file: logos/startups/cheq.png
   source_url: https://www.google.com/s2/favicons?domain=cheq.ai&sz=128
   retrieved: 2026-11-18
+valuation_usd_m: 1000
 links:
   website: https://cheq.ai/
   careers: https://cheq.ai/careers/
@@ -33,8 +36,9 @@ review:
   - "note: Headline states $1B valuation; pre/post not stated so left off round. (https://news.google.com/rss/search?q=CHEQ+cybersecurity+raises+funding)"
   - "note: Founding year not stated on company page. (https://cheq.ai/about-us/)"
   - "note: Page lists four offices without naming an HQ; Tel Aviv listed first."
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Founded 2016 per a search-result summary naming Guy Tytunovich, Ehud Levy, Asaf Botovsky. (https://nocamels.com/2022/02/cybersecurity-cheq-funding/)"
+  - "note: Valuation about $1B reported; pre/post not stated. (https://en.globes.co.il/en/article-israeli-cybersecurity-co-cheq-raises-150m-1001403193)"
+  - "note: Founding year conflicts: Calcalist article says 'Founded in 2013'; Globes/Ctech say 2016; CNBC 2019 said July 2017. Chose 2016 (majority). (https://www.calcalistech.com/ctechnews/article/sjpliw9qfg)"
 field_sources:
   description: cheq
   hq: cheq
@@ -42,6 +46,8 @@ field_sources:
   links.x: cheq
   links.linkedin: cheq
   links.youtube: cheq
+  founded: calcalist
+  valuation_usd_m: globes
 people:
   - person: guy-tytunovich
     role: Co-Founder and CEO
@@ -63,7 +69,12 @@ rounds:
     date: 2022-02-22
     amount_usd_m: 150
     leads: []
-    investors: []
+    investors:
+      - tiger-global-2
+      - battery-ventures
+      - hanaco
+      - phoenix-insurance
+      - key1-capital
     source: calcalist-2022-02
     confidence: medium
   - round: Other
@@ -72,6 +83,15 @@ rounds:
     leads: []
     investors: []
     source: calcalist-2022-02
+    confidence: medium
+  - round: Series B
+    date: 2019-11-20
+    amount_usd_m: 16
+    leads:
+      - battery-ventures
+      - mizmaa-ventures
+    investors: []
+    source: techcrunch-2019-11
     confidence: medium
   - round: Other
     date: 2018-06-18
@@ -99,4 +119,23 @@ sources:
     publisher: Calcalist
     kind: press
     published: 2022-02-22
+    retrieved: 2026-11-18
+  calcalist:
+    url: https://www.calcalistech.com/ctechnews/article/rkq00augg9
+    title: https://www.calcalistech.com/ctechnews/article/rkq00augg9
+    publisher: Calcalist
+    kind: press
+    retrieved: 2026-11-18
+  globes:
+    url: https://en.globes.co.il/en/article-israeli-cybersecurity-co-cheq-raises-150m-1001403193
+    title: https://en.globes.co.il/en/article-israeli-cybersecurity-co-cheq-raises-150m-1001403193
+    publisher: Globes
+    kind: press
+    retrieved: 2026-11-18
+  techcrunch-2019-11:
+    url: https://techcrunch.com/2019/11/20/cheq-series-b/amp/
+    title: Cheq raises another $16M to fight ad fraud
+    publisher: TechCrunch
+    kind: press
+    published: 2019-11-20
     retrieved: 2026-11-18

@@ -1,12 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: bold-security
 name: Bold Security
 one_liner: Intent-based endpoint DLP running AI on the device to stop risk
+description: |-
+  Bold is an endpoint security company that runs AI models locally on employee devices, with an on-device agent meant to stop user-driven threats at their source and give enterprises visibility and control over how users and copilots interact with data, apps and services.
+
+  It emerged from stealth on March 12, 2026 with $40 million from Bessemer Venture Partners, Picture Capital and Red Dot Capital Partners.
 category: cybersecurity
 tags:
   - dlp
   - endpoint
+founded: 2024
+hq: Tel Aviv
+stage: Undisclosed
 logo:
   file: logos/startups/bold-security.png
   source_url: https://cdn.prod.website-files.com/6a566b524f66d1108c3a9b4c/6a7ccf17040e835dec767ba3_Webclip.png
@@ -25,17 +32,30 @@ found_via:
 review:
   - "note: Headline 'Bold raises $28 million Series A' (12 Mar 2026) conflicts with company's $40M; one headline says 'Bold Security and Onyx Security raise $40M each'. Round type unconfirmed. (https://news.google.com/rss/search?q=%22Bold+Security%22+raises+seed)"
   - "note: Funding headlines 2026-03-12 conflict: CTech says $28M Series A; Business Insider, SiliconANGLE and Globes say $40M. Founding year and HQ not found. (https://news.google.com/rss/search?q=Bold+Security+raises+founders)"
-  - needs description
-  - "not promoted: no sourced founding year"
+  - "note: 'Onyx Security $40M' headline relates to a different company; nothing taken. (https://www.securityweek.com/bold-security-emerges-from-stealth-with-40-million-in-funding/amp/)"
+  - "note: Calcalist: the $40M total includes a $12M seed in 2024; $28M is the Series A. Other outlets (Globes, SecurityWeek, Business Insider) report $40M as one raise. (https://en.globes.co.il/en/article-1001537479)"
 field_sources:
   links.careers: bold-security
   links.linkedin: bold-security
+  founded: calcalist
+  hq: globes
+  description: newswire
 people:
   - person: nati-hazut
     role: CEO and Co-Founder
     founder: true
     source: unite-ai-via-google-news
     confidence: medium
+  - person: hadar-krasner
+    role: CPO and co-founder
+    founder: true
+    source: newswire
+    confidence: high
+  - person: omri-mallis
+    role: CTO and co-founder
+    founder: true
+    source: newswire
+    confidence: high
 rounds:
   - round: Other
     date: 2026-03-12
@@ -47,6 +67,23 @@ rounds:
       - red-dot-capital-partners
     source: bold-security-2026-03
     confidence: high
+  - round: Series A
+    date: 2026-03-12
+    amount_usd_m: 28
+    leads: []
+    investors:
+      - bessemer-venture-partners
+      - picture-capital
+      - red-dot-capital-partners
+    source: calcalist
+    confidence: medium
+  - round: Seed
+    date: "2024"
+    amount_usd_m: 12
+    leads: []
+    investors: []
+    source: calcalist
+    confidence: medium
 sources:
   bold-security:
     url: https://www.bold.security/
@@ -65,5 +102,23 @@ sources:
     url: https://news.google.com/rss/search?q=Bold+Security+raises+founders
     title: https://news.google.com/rss/search?q=Bold+Security+raises+founders
     publisher: Unite.AI (via Google News)
+    kind: press
+    retrieved: 2026-11-18
+  calcalist:
+    url: https://www.calcalistech.com/ctechnews/article/skcwxqx5bl
+    title: https://www.calcalistech.com/ctechnews/article/skcwxqx5bl
+    publisher: Calcalist
+    kind: press
+    retrieved: 2026-11-18
+  globes:
+    url: https://en.globes.co.il/en/article-1001537479
+    title: https://en.globes.co.il/en/article-1001537479
+    publisher: Globes
+    kind: press
+    retrieved: 2026-11-18
+  newswire:
+    url: https://www.newswire.com/news/bold-emerges-from-stealth-with-40m-to-turn-every-endpoint-into-its-own-ai
+    title: https://www.newswire.com/news/bold-emerges-from-stealth-with-40m-to-turn-every-endpoint-into-its-own-ai
+    publisher: Newswire
     kind: press
     retrieved: 2026-11-18

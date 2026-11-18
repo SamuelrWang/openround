@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: bedrock-data
 name: Bedrock Data
 one_liner: AI and data security platform unifying data, identity and AI context
@@ -11,7 +11,9 @@ category: cybersecurity
 tags:
   - dspm
   - data-security
+founded: 2022
 hq: Menlo Park
+stage: Series A
 links:
   website: https://bedrockdata.ai/
   careers: https://ats.rippling.com/bedrock-data/jobs
@@ -30,18 +32,31 @@ found_via:
 review:
   - "note: Founding year not stated. CEO and co-founder Bruno Kurtic; Menlo Park-based. (https://pulse2.com/bedrock-data-25-million-series-a-2/)"
   - "note: Founded year not stated on any page opened. (https://pulse2.com/bedrock-data-25-million-series-a-2/)"
-  - "not promoted: no sourced founding year"
+  - "note: Founded 2022 per Dealroom; Employbl lists 2021. Company was previously named Bedrock Security. (https://www.employbl.com/companies/Bedrock-Security)"
+  - "note: Series A announcement date 2025-11-19; earlier staging row dated 2025-12-23 came from a later press item. (https://www.businesswire.com/news/home/20251119811935/en)"
+  - "note: Company was formerly Bedrock Security; Dealroom says co-founded by Adduri and Shanmuganathan, Kurtic named CEO July 2024 and called co-founder by Business Wire. (https://businesswire.com/news/home/20240723928182/en/Bedrock-Security-Names-Co-Founder-Bruno-Kurtic-as-New-Chief-Executive-Officer)"
 field_sources:
   description: pulse-2-0
   hq: pulse-2-0
   links.careers: bedrockdata-ai
   links.x: bedrockdata-ai
   links.linkedin: bedrockdata-ai
+  founded: dealroom
 people:
   - person: bruno-kurtic
     role: CEO and co-founder
     founder: true
     source: pulse-2-0
+    confidence: medium
+  - person: pranava-adduri
+    role: Co-founder (initial CEO)
+    founder: true
+    source: dealroom
+    confidence: medium
+  - person: ganesha-shanmuganathan
+    role: Co-founder, CTO
+    founder: true
+    source: dealroom
     confidence: medium
 rounds:
   - round: Series A
@@ -51,6 +66,25 @@ rounds:
       - greylock-partners
     investors: []
     source: pulse-2-0
+    confidence: medium
+  - round: Series A
+    date: 2025-11-19
+    amount_usd_m: 25
+    leads:
+      - greylock-partners
+    investors:
+      - mangusta-capital
+      - mantis-venture-capital
+      - pier-88-investment-partners
+    source: business-wire-2025-11
+    confidence: medium
+  - round: Seed
+    date: 2024-03-26
+    amount_usd_m: 10
+    leads:
+      - greylock
+    investors: []
+    source: business-wire-2024-03
     confidence: medium
 sources:
   bedrockdata-ai:
@@ -64,4 +98,24 @@ sources:
     title: https://pulse2.com/bedrock-data-25-million-series-a-2/
     publisher: Pulse 2.0
     kind: database
+    retrieved: 2026-11-18
+  dealroom:
+    url: https://dealroom.co/companies/bedrock-security/
+    title: https://dealroom.co/companies/bedrock-security/
+    publisher: Dealroom
+    kind: database
+    retrieved: 2026-11-18
+  business-wire-2025-11:
+    url: https://www.businesswire.com/news/home/20251119811935/en
+    title: Bedrock Data Announces $25 Million Series A to Fuel Growth of Its AI Native Data Security Platform
+    publisher: Business Wire
+    kind: press
+    published: 2025-11-19
+    retrieved: 2026-11-18
+  business-wire-2024-03:
+    url: https://www.businesswire.com/news/home/20240326144629/en
+    title: Bedrock Security Unveils the Data Security Platform, Announces $10 Million in Seed Funding
+    publisher: Business Wire
+    kind: press
+    published: 2024-03-26
     retrieved: 2026-11-18

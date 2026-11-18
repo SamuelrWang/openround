@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: beyond-identity
 name: Beyond Identity
 one_liner: Phishing-resistant MFA, device trust and continuous risk-based authentication
@@ -11,10 +11,15 @@ category: cybersecurity
 tags:
   - mfa
   - device-trust
+founded: 2020
+hq: New York
+stage: Series C
 logo:
   file: logos/startups/beyond-identity.png
   source_url: https://cdn.prod.website-files.com/6835aad682f16965dab48f11/6835b4b93621a962078923ad_webclip.png
   retrieved: 2026-11-18
+valuation_usd_m: 1100
+total_raised_usd_m: 205
 links:
   website: https://www.beyondidentity.com/
 last_verified: 2026-11-17
@@ -28,10 +33,17 @@ review:
   - "note: Round type not stated in headline; headline snippet only, investors not retrieved. (https://news.google.com/rss/search?q=Beyond+Identity+raises+funding)"
   - "note: Launch press release dated 2020-04-14 (GlobeNewswire headline); no stated founding year found, so founded left empty. Forbes headline 2023-06-27 names TJ Jermoluk and Jim Clark as starters. (https://news.google.com/rss/search?q=Beyond+Identity+founded+co-founder)"
   - "note: Homepage names Dan Le as founder and CEO while 2020 coverage names Clark and Jermoluk; roles not reconciled. (https://www.beyondidentity.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Founded year conflicts: one search result says 2019, another 2020; nothing authoritative seen so founded left empty. (https://www.clay.com/dossier/beyond-identity-funding)"
+  - "note: Latest equity round seen is Feb 2022; no 2025-2026 round found. 2026 coverage quotes CEO Jasson Casey. (https://letsdatascience.com/news/beyond-identity-launches-ceros-agent-security-platform-786edf9d)"
+  - "note: Valuation $1.1B reported by press as unicorn valuation; pre/post not stated so left off the round. (https://siliconangle.com/2022/02/22/beyond-identity-raises-100m-rd-unicorn-valuation-1-1b/)"
+  - "note: Round series and investors not seen; year from launch coverage (existing record shows April 2020). (https://www.beyondidentity.com/announcements/these-former-netscape-execs-helped-create-the-password-as-we-know-it-their-new-startup-beyond-identity-now-raised-30-million-to-kill-passwords-forever)"
+  - "note: Founded year chosen as public launch year 2020 (company page: 'Launched in April 2020'); other profiles say 2019 or Aug 18, 2020. (https://www.startuptalky.com/beyond-identity-success-story/)"
 field_sources:
   description: beyondidentity-com
+  valuation_usd_m: siliconangle
+  total_raised_usd_m: siliconangle
+  founded: pulse-2-0
+  hq: beyond-identity
 people:
   - person: dan-le
     role: Founder and CEO
@@ -53,7 +65,13 @@ rounds:
     date: 2022-02-22
     amount_usd_m: 100
     leads: []
-    investors: []
+    investors:
+      - evolution-equity-partners
+      - new-enterprise-associates
+      - jim-clark
+      - potentum-partners
+      - expanding-capital
+      - hbam
     source: securityweek-2022-02
     confidence: medium
   - round: Other
@@ -62,6 +80,13 @@ rounds:
     leads: []
     investors: []
     source: securityweek-2022-02
+    confidence: medium
+  - round: Other
+    date: "2020"
+    amount_usd_m: 30
+    leads: []
+    investors: []
+    source: beyond-identity-2020
     confidence: medium
 sources:
   beyondidentity-com:
@@ -82,4 +107,29 @@ sources:
     title: https://news.google.com/rss/search?q=Beyond+Identity+founded+co-founder
     publisher: GlobeNewswire (via Google News)
     kind: press
+    retrieved: 2026-11-18
+  siliconangle:
+    url: https://siliconangle.com/2022/02/22/beyond-identity-raises-100m-rd-unicorn-valuation-1-1b/
+    title: https://siliconangle.com/2022/02/22/beyond-identity-raises-100m-rd-unicorn-valuation-1-1b/
+    publisher: SiliconANGLE
+    kind: press
+    retrieved: 2026-11-18
+  pulse-2-0:
+    url: https://pulse2.com/beyond-identity-30-million-in-funding/
+    title: https://pulse2.com/beyond-identity-30-million-in-funding/
+    publisher: Pulse 2.0
+    kind: press
+    retrieved: 2026-11-18
+  beyond-identity:
+    url: https://www.beyondidentity.com/news/beyond-identity-raises-75-million
+    title: https://www.beyondidentity.com/news/beyond-identity-raises-75-million
+    publisher: Beyond Identity
+    kind: company
+    retrieved: 2026-11-18
+  beyond-identity-2020:
+    url: https://www.beyondidentity.com/announcements/these-former-netscape-execs-helped-create-the-password-as-we-know-it-their-new-startup-beyond-identity-now-raised-30-million-to-kill-passwords-forever
+    title: Former Netscape execs' startup Beyond Identity raised $30 million
+    publisher: Beyond Identity
+    kind: company
+    published: "2020"
     retrieved: 2026-11-18
