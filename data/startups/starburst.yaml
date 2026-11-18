@@ -1,18 +1,29 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: starburst
 name: Starburst
 one_liner: Enterprise data platform connecting governed data to AI agents without moving it
+description: |-
+  Starburst offers an Enterprise Intelligence Platform built around Trino and the Iceberg data lakehouse, which queries data where it lives without copying it. Its products are Starburst Galaxy, a managed SaaS option on AWS, GCP and Azure, and Starburst Enterprise, a self-managed option.
+
+  The company says it was built by the creators of Trino, and its site shows customers including British Airways, Citi and Comcast.
 category: enterprise-software
 tags:
   - data
   - query-engine
+founded: 2017
+hq: Boston
+stage: Series D+
 logo:
   file: logos/startups/starburst.png
   source_url: https://www.starburst.io/favicon-l.png
   retrieved: 2026-11-18
+valuation_usd_m: 3350
 links:
   website: https://www.starburst.io/
+  x: https://twitter.com/starburstdata
+  linkedin: https://www.linkedin.com/company/starburstdata
+  youtube: https://www.youtube.com/c/StarburstData
 last_verified: 2026-11-17
 source: starburst-io
 confidence: high
@@ -27,13 +38,73 @@ found_via:
     url: https://www.indexventures.com/companies/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Search summary: total financing $414M after round (not on page). Page says 'only 4 years old', no founded year."
+  - "note: About page lists Traverso, Fuller, Sudarsan, Kokosinski, Osipiuk, Findeisen under a 'Founders' heading but text calls only Borgman and Bajda-Pawlikowski founders; Traverso recorded founder=false per brief. (https://www.starburst.io/about/)"
+  - "note: Search snippet; company about page states no HQ."
+field_sources:
+  valuation_usd_m: starburst-2022-02
+  description: starburst-io
+  founded: starburst
+  hq: built-in-boston
+  links.x: starburst-io
+  links.linkedin: starburst-io
+  links.youtube: starburst-io
+people:
+  - person: justin-borgman
+    role: Founder & CEO
+    founder: true
+    source: starburst
+    confidence: high
+  - person: kamil-bajda-pawlikowski
+    role: Co-founder
+    founder: true
+    source: starburst
+    confidence: high
+  - person: martin-traverso
+    role: Chief Technology Officer
+    founder: false
+    source: starburst
+    confidence: high
+rounds:
+  - round: Series D
+    date: 2022-02-09
+    amount_usd_m: 250
+    valuation_usd_m: 3350
+    valuation_basis: post
+    leads:
+      - alkeon-capital
+    investors:
+      - altimeter-capital
+      - b-capital-group
+      - andreessen-horowitz
+      - coatue-management
+      - index-ventures
+      - salesforce-ventures
+    source: starburst-2022-02
+    confidence: high
 sources:
   starburst-io:
     url: https://www.starburst.io/
     title: Starburst — one-liner source
     publisher: starburst.io
     kind: company
+    retrieved: 2026-11-18
+  starburst-2022-02:
+    url: https://www.starburst.io/blog/starburst-announces-250m-series-d/
+    title: https://www.starburst.io/blog/starburst-announces-250m-series-d/
+    publisher: Starburst
+    kind: company
+    published: 2022-02-09
+    retrieved: 2026-11-18
+  starburst:
+    url: https://www.starburst.io/about/
+    title: https://www.starburst.io/about/
+    publisher: Starburst
+    kind: company
+    retrieved: 2026-11-18
+  built-in-boston:
+    url: https://www.builtinboston.com/company/starburst
+    title: https://www.builtinboston.com/company/starburst
+    publisher: Built In Boston
+    kind: database
     retrieved: 2026-11-18

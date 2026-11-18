@@ -1,18 +1,27 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: swile
 name: Swile
 one_liner: Employee benefits card and app for engagement
+description: |-
+  Swile is a French company that builds an employee benefits card and app. The Swile Card combines meal vouchers, gift vouchers, mobility and culture checks, and the company also offers business travel booking.
+
+  It began as the lunch pre-ordering app Lunchr, was renamed Swile in March 2020, and acquired Briq (November 2020) and Okarito (May 2022). Wikipedia reports a $200 million round in October 2021 at a $1 billion valuation.
 category: enterprise-software
 tags:
   - benefits
   - employee-engagement
+founded: 2016
+hq: Montpellier
+stage: Series D+
 logo:
   file: logos/startups/swile.svg
   source_url: https://www.swile.co/icon.svg?icon.2k8bgiry6ujhb.svg
   retrieved: 2026-11-18
 links:
   website: https://www.swile.co/
+  linkedin: https://www.linkedin.com/company/swile
+  youtube: https://www.youtube.com/channel/UCBxJsy2CPRDiQOlEY2P6RPQ
 last_verified: 2026-11-17
 source: swile-co
 confidence: high
@@ -25,13 +34,71 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Valuation stated as '$1 billion or more'; 1000 is the floor."
+  - "note: EUR 70M; TechCrunch lists Series C as $81M (2020), Series B $34.7M (2019), Series A $17.4M (2018). Index page: total EUR 115M since launch in 2018. (https://techcrunch.com/2021/10/11/swile-raises-200-million-for-its-employee-benefits-card-and-app)"
+  - "note: Second paragraph rests on Wikipedia; swile.co states no milestones. (https://en.wikipedia.org/wiki/SWILE)"
+  - "note: Founded as Lunchr in 2016; renamed Swile March 2020 (Wikipedia)."
+field_sources:
+  description: swile-co
+  founded: wikipedia
+  hq: wikipedia
+  links.linkedin: swile-co
+  links.youtube: swile-co
+people:
+  - person: loi-c-soubeyrand
+    role: Founder
+    founder: true
+    source: wikipedia
+    confidence: medium
+rounds:
+  - round: Series D
+    date: 2021-10-11
+    amount_usd_m: 200
+    valuation_usd_m: 1000
+    valuation_basis: post
+    leads:
+      - softbank-group-international
+    investors:
+      - eurazeo
+      - index-ventures
+      - bpifrance
+      - headline
+    source: techcrunch-2021-10
+    confidence: high
+  - round: Series C
+    date: 2020-06-23
+    leads:
+      - index-ventures
+      - large-venture
+    investors:
+      - bpifrance
+      - idinvest
+    source: index-ventures-2020-06
+    confidence: high
 sources:
   swile-co:
     url: https://www.swile.co/
     title: Swile — one-liner source
     publisher: swile.co
     kind: company
+    retrieved: 2026-11-18
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/SWILE
+    title: https://en.wikipedia.org/wiki/SWILE
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-18
+  techcrunch-2021-10:
+    url: https://techcrunch.com/2021/10/11/swile-raises-200-million-for-its-employee-benefits-card-and-app
+    title: https://techcrunch.com/2021/10/11/swile-raises-200-million-for-its-employee-benefits-card-and-app
+    publisher: TechCrunch
+    kind: press
+    published: 2021-10-11
+    retrieved: 2026-11-18
+  index-ventures-2020-06:
+    url: https://www.indexventures.com/perspectives/swile-ex-lunchr-raises-70m-to-become-the-must-have-app-for-life-at-work/
+    title: https://www.indexventures.com/perspectives/swile-ex-lunchr-raises-70m-to-become-the-must-have-app-for-life-at-work/
+    publisher: Index Ventures
+    kind: company
+    published: 2020-06-23
     retrieved: 2026-11-18

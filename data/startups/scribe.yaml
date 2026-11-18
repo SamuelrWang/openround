@@ -1,18 +1,30 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: scribe
 name: Scribe
+legal_name: Colony Labs, Inc.
 one_liner: Automatically captures and scales how work gets done for teams and AI agents
+description: |-
+  Scribe builds software for capturing and improving how work gets done. Its products are Capture, described as documentation that writes itself, and Optimize, for discovering and improving workflows with AI, plus a platform with integrations, MCP and API.
+
+  The company's site states $130M raised in funding, 6 million+ users and hundreds of thousands of organizations, and 100+ employees across 3 continents. TechCrunch is quoted on the site as reporting a $1.3B valuation.
 category: enterprise-software
 tags:
   - workflows
   - documentation
+founded: 2019
+stage: Series C
 logo:
   file: logos/startups/scribe.png
   source_url: https://cdn.prod.website-files.com/6a0c94b351f88b926e7c69db/6a34111a3401be1be75d3060_favicon.png
   retrieved: 2026-11-18
+valuation_usd_m: 1300
+total_raised_usd_m: 55
 links:
   website: https://scribe.com/
+  x: https://www.twitter.com/ScribeHow
+  linkedin: https://www.linkedin.com/company/scribehow/
+  youtube: https://www.youtube.com/@scribehow
 last_verified: 2026-11-17
 source: scribe-com
 confidence: high
@@ -23,13 +35,106 @@ found_via:
 review:
   - wikidata_name_match
   - wikidata_name_match_would_drop_pre_2016
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Page header shows September 28, 2026 but dateline reads November 12, 2025. (https://scribe.com/library/scribe-raises-series-c)"
+  - "note: Total as of Feb 2024, before the $75M Series C; no later total stated on pages opened."
+  - "note: ZoomInfo lists Series C as led by several investors incl. Redpoint; company page says StepStone led. (https://www.zoominfo.com/financial/scribe/556223410)"
+  - "note: One search result credits XYZ Venture Capital as Series B lead; TechCrunch says Redpoint led."
+  - "note: Amount from release title only (page returned 403). Search summary gave Series A $22M led by Tiger Global; unresolved. Not reconfirmed. (https://startupintros.com/news/scribe-series-a-2021-10)"
+  - "note: Site page names Jennifer Smith as CEO (caption) and links her LinkedIn/X at scribe.com/about; founder status of Smith and Podolny rests on search snippets and the Amplify Partners post naming both as leading the company. (https://amplifypartners.com/blog-posts/our-investment-in-scribe)"
+  - "note: Wikidata name match flagged earlier (pre-2016 risk); Scribe at scribe.com appears to be a different company from any pre-2016 namesake. HQ not found on any opened page."
+  - "note: Seen as search-result snippet (company founded in 2019 by Jennifer Smith and Aaron Podolny); tear sheet gave incorporation 1 Jul 2019. Company site states no founding year. (https://siliconvalleyinvestclub.com/companies/scribe/tear-sheet.pdf)"
+field_sources:
+  valuation_usd_m: scribe-2025-11
+  total_raised_usd_m: techcrunch-2024-02
+  legal_name: scribe
+  description: scribe
+  founded: wikipedia-mirror
+  links.x: scribe
+  links.linkedin: scribe
+  links.youtube: scribe
+people:
+  - person: jennifer-smith
+    role: CEO
+    founder: true
+    source: wikipedia-mirror
+    confidence: medium
+  - person: aaron-podolny
+    role: CTO
+    founder: true
+    source: wikipedia-mirror
+    confidence: medium
+rounds:
+  - round: Series C
+    date: 2025-11-12
+    amount_usd_m: 75
+    valuation_usd_m: 1300
+    valuation_basis: post
+    leads:
+      - stepstone
+    investors:
+      - amplify-partners
+      - redpoint
+      - tiger-global-2
+      - morado-ventures
+      - new-york-life-ventures
+    source: scribe-2025-11
+    confidence: high
+  - round: Series B
+    date: 2024-02-15
+    amount_usd_m: 25
+    leads:
+      - redpoint
+    investors:
+      - new-york-life-ventures
+      - amplify-partners
+      - tiger-global-2
+      - xyz-ventures
+    source: techcrunch-2024-02
+    confidence: high
+  - round: Series A
+    date: 2021-10-18
+    amount_usd_m: 30
+    leads: []
+    investors: []
+    source: business-wire-2021-10
+    confidence: medium
 sources:
   scribe-com:
     url: https://scribe.com/
     title: Scribe — one-liner source
     publisher: scribe.com
     kind: company
+    retrieved: 2026-11-18
+  scribe-2025-11:
+    url: https://scribe.com/library/scribe-raises-series-c
+    title: https://scribe.com/library/scribe-raises-series-c
+    publisher: Scribe
+    kind: company
+    published: 2025-11-12
+    retrieved: 2026-11-18
+  techcrunch-2024-02:
+    url: https://techcrunch.com/2024/02/15/scribe-raises-25m-series-b-to-automate-internal-knowledge-capture/
+    title: https://techcrunch.com/2024/02/15/scribe-raises-25m-series-b-to-automate-internal-knowledge-capture/
+    publisher: TechCrunch
+    kind: press
+    published: 2024-02-15
+    retrieved: 2026-11-18
+  scribe:
+    url: https://scribe.com/about
+    title: https://scribe.com/about
+    publisher: Scribe
+    kind: company
+    retrieved: 2026-11-18
+  wikipedia-mirror:
+    url: https://wiki.riteme.site/wiki/Scribe_(company)
+    title: https://wiki.riteme.site/wiki/Scribe_(company)
+    publisher: Wikipedia mirror
+    kind: database
+    retrieved: 2026-11-18
+  business-wire-2021-10:
+    url: https://www.businesswire.com/news/home/20211018005677/en/Scribe-Raises-30-Million-to-Build-the-First-Operating-System-for-Know-How
+    title: https://www.businesswire.com/news/home/20211018005677/en/Scribe-Raises-30-Million-to-Build-the-First-Operating-System-for-Know-How
+    publisher: Business Wire
+    kind: company
+    published: 2021-10-18
     retrieved: 2026-11-18

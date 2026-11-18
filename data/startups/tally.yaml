@@ -1,14 +1,23 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: tally
 name: Tally
 one_liner: Trade secret protection platform with expert services and litigation funding
+description: |-
+  Tangibly offers trade secret protection and litigation funding. It describes helping companies protect trade secrets, validate disputes and pursue recovery when theft occurs, with a SaaS product to identify and protect trade secrets through automated governance and documentation.
+
+  GeekWire and other coverage describe the Seattle company as founded in 2021 and backed by Madrona, which led its seed round.
 category: enterprise-software
 tags:
   - trade-secrets
   - legal
+founded: 2021
+hq: Seattle, WA
+stage: Seed
 links:
   website: https://www.tangibly.com/
+  linkedin: https://www.linkedin.com/company/tangiblyinc/
+  youtube: https://www.youtube.com/@Tangibly
 last_verified: 2026-11-17
 source: tangibly-com
 confidence: high
@@ -19,15 +28,50 @@ found_via:
 review:
   - wikidata_name_match
   - wikidata_name_match_would_drop_defunct
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Record's website is tangibly.com, which describes Tangibly (trade secrets, litigation funding); page makes no mention of name Tally. Tally onchain-governance firm ($8M Series A) is a different company; no facts taken. (https://www.tangibly.com/)"
+  - "note: Search snippet only (page not opened): $6.5M seed July 2023 with Madrona. raising.fi shows one round 14 Jul 2023 '$1M+', details paywalled. Unresolved. (https://raising.fi/company/tangibly)"
+  - "note: Record name 'Tally' does not match the company at tangibly.com, which calls itself Tangibly. Possible mismatch or rename; no page opened says it was formerly Tally. Other Tallys (Tally DAO tooling; a sports-prediction app) are unrelated; no facts taken from them. (https://www.tangibly.com/)"
+  - "note: Founder status of Londergan unconfirmed (GeekWire headline says former Intellectual Ventures leaders launched it); tangibly.com/founders returned 404. (https://parsers.vc/startup/tangibly.com/)"
+  - "note: Second paragraph from search snippets (parsers.vc), not an opened primary page. (https://parsers.vc/startup/tangibly.com/)"
 field_sources:
   links.website: tangibly-com
+  description: tangibly-com
+  founded: parsers-vc
+  hq: parsers-vc
+  links.linkedin: tangibly-com
+  links.youtube: tangibly-com
+people:
+  - person: tim-londergan
+    role: CEO
+    founder: false
+    source: parsers-vc
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2023-07
+    amount_usd_m: 6.5
+    leads: []
+    investors:
+      - madrona
+    source: cb-insights-2023-07
+    confidence: medium
 sources:
   tangibly-com:
     url: https://www.tangibly.com/
     title: Tally — one-liner source
     publisher: tangibly.com
     kind: company
+    retrieved: 2026-11-18
+  parsers-vc:
+    url: https://parsers.vc/startup/tangibly.com/
+    title: https://parsers.vc/startup/tangibly.com/
+    publisher: Parsers.vc
+    kind: database
+    retrieved: 2026-11-18
+  cb-insights-2023-07:
+    url: https://www.cbinsights.com/company/tangibly/financials
+    title: https://www.cbinsights.com/company/tangibly/financials
+    publisher: CB Insights
+    kind: database
+    published: 2023-07
     retrieved: 2026-11-18
