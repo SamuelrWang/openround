@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: warbler-labs-incorporated
 name: Warbler Labs, Incorporated
 one_liner: Onchain exposure to institutional private credit funds
@@ -11,6 +11,8 @@ category: crypto
 tags:
   - private-credit
   - defi
+founded: 2020
+stage: Series A
 logo:
   file: logos/startups/warbler-labs-incorporated.png
   source_url: https://www.goldfinch.finance/favicon/apple-touch-icon.png
@@ -32,16 +34,78 @@ found_via:
 review:
   - "note: Goldfinch protocol reported shifting to maintenance mode and halting development (Digital Today, 2026-06-27). No funding or founding facts found in feed. (https://news.google.com/rss/search?q=Goldfinch+Warbler+Labs+raised+a16z)"
   - "note: Homepage says Goldfinch Prime is shutting down, no new deposits (status question). Entity name Warbler Labs not confirmed on this page. (https://www.goldfinch.finance/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Series A extension; Bill Ackman also named as investor (individual). (https://www.coindesk.com/business/2022/01/06/a16z-leads-additional-25m-round-for-defi-credit-protocol-goldfinch/)"
+  - "note: Total raised differs: Parsers.vc $36M vs Caplight $37M; CB Insights lists stage Seed. Not recorded. (https://parsers.vc/startup/goldfinch.finance)"
+  - "note: Axios says Warbler Labs spun out in 2022 (alternative to CB Insights/TrueUp 2020 founding); Goldfinch said to be co-founded July 2020 by Sall and West. (https://www.axios.com/2023/12/05/exclusive-robo-advisor-blockchain-heron-goldfinch)"
+  - |-
+    alt: description = Warbler Labs is the company behind Goldfinch, a protocol offering onchain access to private credit. It was spun out in 2022 to support the broader DeFi ecosystem while continuing to maintain the Goldfinch protocol.
+
+    In December 2023 Axios reported Warbler Labs launched an SEC-registered robo-adviser on a blockchain. (https://www.axios.com/2023/12/05/exclusive-robo-advisor-blockchain-heron-goldfinch)
 field_sources:
   description: goldfinch-finance
   links.x: goldfinch-finance
   links.github: goldfinch-finance
+  founded: cb-insights
+people:
+  - person: mike-sall
+    role: Co-founder & CEO
+    founder: true
+    source: crunchbase
+    confidence: medium
+  - person: blake-west
+    role: Co-founder & CTO
+    founder: true
+    source: crunchbase
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2022-01-06
+    amount_usd_m: 25
+    leads:
+      - andreessen-horowitz
+    investors:
+      - blocktower
+      - kingsway-capital
+    source: coindesk-2022-01
+    confidence: medium
+  - round: Series A
+    date: 2021-06-16
+    amount_usd_m: 11
+    leads:
+      - andreessen-horowitz
+    investors: []
+    source: coindesk-2021-06
+    confidence: medium
 sources:
   goldfinch-finance:
     url: https://www.goldfinch.finance/
     title: Warbler Labs, Incorporated — one-liner source
     publisher: goldfinch.finance
     kind: company
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/warbler-labs
+    title: https://www.cbinsights.com/company/warbler-labs
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  coindesk-2021-06:
+    url: https://coindesk.com/markets/2021/06/16/decentralized-credit-protocol-goldfinch-raises-11m-in-series-a-funding
+    title: Decentralized Credit Protocol Goldfinch Raises $11M in Series A Funding
+    publisher: CoinDesk
+    kind: press
+    published: 2021-06-16
+    retrieved: 2026-11-18
+  coindesk-2022-01:
+    url: https://www.coindesk.com/business/2022/01/06/a16z-leads-additional-25m-round-for-defi-credit-protocol-goldfinch/
+    title: A16z Leads Additional $25M Round for DeFi Credit Protocol Goldfinch
+    publisher: CoinDesk
+    kind: press
+    published: 2022-01-06
+    retrieved: 2026-11-18
+  crunchbase:
+    url: https://crunchbase.com/organization/warbler-labs
+    title: https://crunchbase.com/organization/warbler-labs
+    publisher: Crunchbase
+    kind: database
     retrieved: 2026-11-18

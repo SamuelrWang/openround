@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: zama
 name: Zama
 one_liner: Fully homomorphic encryption for confidential assets on public blockchains
@@ -11,6 +11,9 @@ category: crypto
 tags:
   - fhe
   - confidential
+founded: 2020
+hq: Paris
+stage: Series B
 logo:
   file: logos/startups/zama.png
   source_url: https://cdn.prod.website-files.com/61bc21e3a843412266a08eb3/6a7dc31ea1c08f2e8e97981a_Zama_iOS_icon.png
@@ -32,19 +35,37 @@ review:
   - "note: zama.org lists Multicoin Capital, Protocol Labs, Metaplanet, Lunar VC, BlockChange VC, V Squared VC, Hack VC, Pantera Capital logos as investors. (https://www.zama.org/about)"
   - "note: Tech.eu headline calls it first FHE unicorn; valuation figure not stated."
   - "note: Footer reads (c) 2020-2026 Zama SAS; no explicit founding year, founders or HQ on site. (https://www.zama.org/about)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Valuation 'over $1 billion' with no pre/post stated; left off round. Total funding over $150M per press release. (https://thedefiant.io/news/press-releases/zama-raises-57m-in-series-b-to-bring-end-to-end-encryption-to-public-blockchains)"
+  - |-
+    alt: description = Zama is a French open source cryptography company building fully homomorphic encryption (FHE) solutions for blockchain. It was founded by Rand Hindi and Pascal Paillier.
+
+    It raised a $57 million Series B in June 2025 led by Pantera and BlockChange, becoming the first FHE unicorn. (https://tech.eu/2025/06/25/zama-becomes-1st-i-fhe-unicorn-with-57m-raise-led-by-pantera-and-blockchange)
 field_sources:
   description: zama-org
   links.x: zama-org
   links.linkedin: zama-org
   links.github: zama-org
+  founded: startup-to-follow
+  hq: chainwire-unchained
+people:
+  - person: rand-hindi
+    role: CEO
+    founder: true
+    source: startup-to-follow
+    confidence: medium
+  - person: pascal-paillier
+    role: CTO
+    founder: true
+    source: startup-to-follow
+    confidence: medium
 rounds:
   - round: Series B
     date: 2025-06-25
     amount_usd_m: 57
     leads: []
-    investors: []
+    investors:
+      - blockchange-ventures
+      - pantera-capital
     source: zama-2025-06
     confidence: medium
 sources:
@@ -60,4 +81,16 @@ sources:
     publisher: Zama
     kind: company
     published: 2025-06-25
+    retrieved: 2026-11-18
+  startup-to-follow:
+    url: https://www.startuptofollow.com/article/zama-rewriting-the-rules-of-the-internet-with-fully-homomorphic-encryption
+    title: https://www.startuptofollow.com/article/zama-rewriting-the-rules-of-the-internet-with-fully-homomorphic-encryption
+    publisher: Startup to Follow
+    kind: press
+    retrieved: 2026-11-18
+  chainwire-unchained:
+    url: https://unchainedcrypto.com/press-release/zama-raises-57m-in-series-b-to-bring-end-to-end-encryption-to-public-blockchains/
+    title: https://unchainedcrypto.com/press-release/zama-raises-57m-in-series-b-to-bring-end-to-end-encryption-to-public-blockchains/
+    publisher: Chainwire / Unchained
+    kind: press
     retrieved: 2026-11-18

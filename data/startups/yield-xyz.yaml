@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: yield-xyz
 name: Yield.xyz
 one_liner: Single API for staking, stablecoin yields and DeFi across 75+ networks
@@ -8,6 +8,8 @@ category: crypto
 tags:
   - staking
   - yield
+founded: 2021
+stage: Undisclosed
 logo:
   file: logos/startups/yield-xyz.png
   source_url: https://www.yield.xyz/favicon.png
@@ -24,9 +26,22 @@ found_via:
 review:
   - "note: Round series and lead not stated in headline."
   - "note: Only page title retrieved; no founders, year or HQ. /about returns 404. (https://www.yield.xyz/about)"
-  - "not promoted: no sourced founding year"
+  - "note: Date conflict: round dated June 2025 (VC Backed, Lightspeed) vs existing record 2026-03-14 from Blockworks feed; same $5M Multicoin round, likely one round. (https://www.vcbacked.co/company/yieldxyz)"
+  - "note: CB Insights: formerly Omni (steakwallet), founded 2021, Panama City; VC Backed says HQ New York. (https://www.cbinsights.com/company/steakwallet)"
+  - "note: Blockworks dates the round 2026-03-14 in our record; Solana Compass says June 2025. Founded year not found. (https://solanacompass.com/projects/yieldxyz)"
+  - |-
+    alt: description = Yield.xyz aggregates staking and DeFi yields into a unified API across more than 80 blockchain networks. It was formerly known as StakeKit.
+
+    It exited stealth with a $5 million strategic round from Multicoin Capital, dated by Solana Compass to June 2025. (https://solanacompass.com/projects/yieldxyz)
 field_sources:
   description: yield-xyz
+  founded: cb-insights
+people:
+  - person: serafin-lion-engel
+    role: Co-founder
+    founder: true
+    source: blockworks-2025-06
+    confidence: medium
 rounds:
   - round: Other
     date: 2026-03-14
@@ -35,6 +50,14 @@ rounds:
     investors:
       - multicoin-capital
     source: blockworks-2026-03
+    confidence: medium
+  - round: Seed
+    date: 2025-06
+    amount_usd_m: 5
+    leads:
+      - multicoin-capital
+    investors: []
+    source: blockworks-2025-06
     confidence: medium
 sources:
   yield-xyz:
@@ -49,4 +72,17 @@ sources:
     publisher: Blockworks
     kind: press
     published: 2026-03-14
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/steakwallet
+    title: https://www.cbinsights.com/company/steakwallet
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  blockworks-2025-06:
+    url: https://blockworks.co/news/yield-xyz-raise-backend-frankensteins
+    title: Yield.xyz nets $5M Multicoin bet to eliminate 'backend Frankensteins'
+    publisher: Blockworks
+    kind: press
+    published: 2025-06
     retrieved: 2026-11-18

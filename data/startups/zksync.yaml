@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: zksync
 name: ZKsync
 one_liner: ZKsync helps banks and companies expand into digital assets with privacy and compliance
@@ -11,6 +11,9 @@ category: crypto
 tags:
   - zk-rollup
   - institutions
+founded: 2018
+hq: Berlin
+stage: Undisclosed
 logo:
   file: logos/startups/zksync.png
   source_url: https://www.google.com/s2/favicons?domain=www.zksync.io&sz=128
@@ -31,13 +34,20 @@ found_via:
 review:
   - "note: Rounds belong to Matter Labs (company behind ZKsync); investors not named in feed. Binance Labs 2024 investment was in Sophon, an elastic chain, not Matter Labs; ignored. (https://news.google.com/rss/search?q=ZKsync+Matter+Labs+raised)"
   - "note: Founded year and HQ not stated on zksync.io or matterlabs.com (timeline starts 2019 with first ZK-rollup prototype). Founder status of Gluchowski not stated on opened pages; Wikipedia ZKsync page returned 404. (https://matterlabs.com/)"
-  - "not promoted: no sourced founding year"
+  - "note: Rounds belong to Matter Labs. Prior: $50M Series B led by a16z and $8M earlier (snippet; dates not seen). (https://www.theblock.co/post/187503/matter-labs-raises-200-million-to-boost-zksync-adoption-and-grow-its-team)"
+  - "note: Another source dates Matter Labs founding to 2019 (Berlin); Blockworks says incorporated in Cayman Islands per Crunchbase. (https://blockworks.co/news/zksync-sharpens-role-ethereum-200m-funding)"
+  - |-
+    alt: description = ZKsync is developed by Matter Labs, a Berlin-based company founded by Alex Gluchowski and Alex Vlasov. Matter Labs builds ZK-rollup technology for Ethereum.
+
+    In November 2021 a16z announced an investment in Matter Labs. (https://a16z.com/announcement/investing-in-matter-labs/)
 field_sources:
   description: zksync-io
   links.careers: matter-labs
   links.x: zksync-io
   links.linkedin: zksync-io
   links.github: zksync-io
+  founded: dealroom
+  hq: dealroom
 people:
   - person: alex-gluchowski
     role: CEO, Matter Labs
@@ -54,6 +64,11 @@ people:
     founder: false
     source: zksync-io
     confidence: high
+  - person: alex-vlasov
+    role: Co-founder of Matter Labs
+    founder: true
+    source: a16z
+    confidence: high
 rounds:
   - round: Other
     date: 2022-11-16
@@ -61,6 +76,18 @@ rounds:
     leads: []
     investors: []
     source: techcrunch-2022-11
+    confidence: medium
+  - round: Series C
+    date: 2022-11-16
+    amount_usd_m: 200
+    leads:
+      - blockchain-capital
+      - dragonfly-2
+    investors:
+      - lightspeed-venture-partners
+      - variant
+      - andreessen-horowitz
+    source: techcrunch-2022-11-2
     confidence: medium
   - round: Other
     date: 2019-09-23
@@ -88,4 +115,23 @@ sources:
     publisher: TechCrunch
     kind: press
     published: 2022-11-16
+    retrieved: 2026-11-18
+  dealroom:
+    url: https://app.dealroom.co/companies/matter_labs
+    title: https://app.dealroom.co/companies/matter_labs
+    publisher: Dealroom
+    kind: database
+    retrieved: 2026-11-18
+  techcrunch-2022-11-2:
+    url: https://techcrunch.com/2022/11/16/matter-labs-the-company-behind-zksync-raises-200-million-to-scale-ethereum
+    title: Matter Labs, the company behind zkSync, raises $200 million to scale Ethereum
+    publisher: TechCrunch
+    kind: press
+    published: 2022-11-16
+    retrieved: 2026-11-18
+  a16z:
+    url: https://a16z.com/announcement/investing-in-matter-labs/
+    title: https://a16z.com/announcement/investing-in-matter-labs/
+    publisher: a16z
+    kind: press
     retrieved: 2026-11-18
