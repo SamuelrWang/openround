@@ -8,15 +8,16 @@
  *     1 = a found_via source is a curated ranking (data/firm-rankings.yaml); tier_source = that page
  *     2 = led ≥ 3 or in ≥ 8 rounds in data/startups, or a sourced fund / AUM ≥ $100M
  *     3 = the rest
+ *  New firms get an investor file only in tier 1 or 2; new tier-3 firms go to data/archive/firms.json (sourced).
  *  Minimal edits (yaml Document insertions). Idempotent.
  */
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse, parseDocument, type YAMLMap } from "yaml";
 import { loadStore } from "../src/data/store";
 import { host, insertKey, normName, plain, slug, sourceKey } from "./lib/doc";
 import { arg } from "./lib/http";
-import { dataPath, writeInvestor } from "./lib/yaml";
+import { dataPath, today, writeInvestor } from "./lib/yaml";
 
 const dry = process.argv.includes("--dry");
 const stagingDir = arg("staging") ?? dataPath("_staging", "firms");
@@ -73,12 +74,19 @@ const invByName = new Map(store.investors.map((i) => [normName(i.name), i.id]));
 const taken = new Set([...store.investors.map((i) => i.id), ...store.people.map((p) => p.id), ...store.startups.map((s) => s.id)]);
 const firmOf = new Map<string, Firm>(); // investor id → staged firm
 const created: string[] = [];
+const archived: Record<string, unknown>[] = [];
 for (const f of staged) {
   let id = (f.website && invByDomain.get(host(f.website))) || invByName.get(normName(f.name));
   if (!id) {
     const base = slug(f.name) || "firm";
     id = base;
     for (let n = 2; taken.has(id); n++) id = `${base}-${n}`;
+    // A new firm has no rounds or funds in our data yet, so only a ranking can lift it above tier 3. New tier-3
+    // firms are directory filler: kept in data/archive/firms.json (sourced), no investor file.
+    if (!f.via.some(rankingOf)) {
+      archived.push({ name: f.name, website: f.website ?? null, type: f.type, hq: f.hq ?? null, portfolio_url: f.portfolio ?? null, found_via: f.via, reputation_tier: 3, archived_on: today() });
+      continue;
+    }
     taken.add(id);
     const v = f.via[0];
     if (!dry)
@@ -171,12 +179,28 @@ for (const id of ids) {
   }
 }
 
+/* Archive of new tier-3 firms: rewritten whole each run (merged with what is there, by domain then name) */
+const archivePath = dataPath("archive", "firms.json");
+const prior = existsSync(archivePath) ? (JSON.parse(readFileSync(archivePath, "utf8")) as { name: string; website?: string | null }[]) : [];
+const keyOf = (x: { name: string; website?: string | null }) => (x.website ? host(x.website) : "") || normName(x.name);
+const merged = new Map(prior.map((x) => [keyOf(x), x]));
+for (const x of archived as { name: string; website?: string | null }[]) if (!merged.has(keyOf(x))) merged.set(keyOf(x), x);
+for (const id of created) {
+  const f = firmOf.get(id)!;
+  merged.delete(keyOf({ name: f.name, website: f.website }));
+}
+if (!dry) {
+  mkdirSync(dataPath("archive"), { recursive: true });
+  writeFileSync(archivePath, `${JSON.stringify([...merged.values()].sort((a, b) => a.name.localeCompare(b.name)), null, 2)}\n`);
+}
+
 /* 5. Tier-1/2 firms whose portfolio was already swept (a startup's found_via points at the firm's site) */
 const sweptHosts = new Set<string>();
 for (const s of store.startups) for (const v of s.found_via ?? []) sweptHosts.add(host(v.url));
 const swept = top.filter((t) => t.domain && sweptHosts.has(t.domain));
 
-console.log(`${dry ? "[dry] " : ""}staged firms read ${read}, unique ${staged.length}: new ${created.length}, already known ${staged.length - created.length}`);
+const newTier = (t: 1 | 2) => top.filter((x) => x.tier === t && created.includes(x.id)).length;
+console.log(`${dry ? "[dry] " : ""}staged firms read ${read}, unique ${staged.length}: already known ${staged.length - created.length - archived.length}; new tier 1 ${newTier(1)}, new tier 2 ${newTier(2)}, new tier 3 archived ${archived.length} (data/archive/firms.json total ${merged.size})`);
 console.log(`tiers: 1 = ${count[1]}, 2 = ${count[2]}, 3 = ${count[3]}; investor files changed ${changed}`);
 console.log(`tier 1/2 with portfolio_url: ${withPortfolio[1]}/${count[1]} and ${withPortfolio[2]}/${count[2]}`);
 console.log(`tier 1/2 already swept (${swept.length}): ${swept.map((s) => `${s.id} (t${s.tier})`).join(", ") || "none"}`);
