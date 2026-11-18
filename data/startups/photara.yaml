@@ -1,12 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: photara
 name: Photara
 one_liner: Silicon solar cell metallization with base metals instead of silver
+description: |-
+  Photara makes equipment and consumables that replace silver with base metals, notably copper, in the metallization of silicon solar cells. It works with cell producers to integrate base-metal metallization into existing production lines.
+
+  The company began as Aluminio through a Breakthrough Energy Fellowship in 2022 and later renamed itself to reflect its focus on solar. In August 2025 it announced an $8 million seed financing.
 category: energy-climate
 tags:
   - solar-cells
   - metallization
+founded: 2022
+stage: Seed
 logo:
   file: logos/startups/photara.png
   source_url: https://www.photara.tech/favicon.png
@@ -24,15 +30,34 @@ review:
   - one_liner_from_directory
   - "note: Seed amount from headline in Google News feed only (law-firm page returned 403); investors not seen. Date is feed pubDate. (https://news.google.com/rss/search?q=Photara+solar)"
   - "note: Site photara.tech fetched returned only a title; no team/about page (404). No founders, year or HQ found; search budget exhausted. (https://www.photara.tech/)"
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Founding 2022 per Dealroom/profile snippet (began as Aluminio via Breakthrough Energy Fellows); job listing places it in San Carlos, CA. (https://app.dealroom.co/companies/photara)"
+  - "note: Dealroom dates the $8M seed to 2024; law-firm note dated 2025-08-28 used. Page returned 403 to fetch; details from search snippet. (https://app.dealroom.co/companies/photara)"
+  - "note: A profile says founded 2022 by Brian Hardin and Max L'Etoile; one database lists HQ San Carlos, CA (unverified). (https://app.gladeo.org/company/photara)"
+field_sources:
+  founded: dealroom
+  description: breakthrough-energy
+people:
+  - person: brian-hardin
+    role: CEO
+    founder: true
+    source: "2150"
+    confidence: medium
+  - person: max-l-etoile
+    role: Co-founder and CTO
+    founder: true
+    source: "2150"
+    confidence: medium
 rounds:
   - round: Seed
     date: 2025-08-28
     amount_usd_m: 8
     leads: []
-    investors: []
+    investors:
+      - voyager-ventures
+      - kibo-invest
+      - ahren-innovation-capital
+      - pace-ventures
+      - wovenearth-ventures
     source: wilson-sonsini-via-google-news-2025-08
     confidence: medium
 sources:
@@ -48,4 +73,22 @@ sources:
     publisher: Wilson Sonsini (via Google News)
     kind: press
     published: 2025-08-28
+    retrieved: 2026-11-18
+  dealroom:
+    url: https://app.dealroom.co/companies/photara
+    title: https://app.dealroom.co/companies/photara
+    publisher: Dealroom
+    kind: database
+    retrieved: 2026-11-18
+  breakthrough-energy:
+    url: https://www.breakthroughenergy.org/fellows/brian-hardin
+    title: https://www.breakthroughenergy.org/fellows/brian-hardin
+    publisher: Breakthrough Energy
+    kind: database
+    retrieved: 2026-11-18
+  "2150":
+    url: https://2150-vc.medium.com/why-we-invested-in-photara-f7512e57b8dc
+    title: https://2150-vc.medium.com/why-we-invested-in-photara-f7512e57b8dc
+    publisher: "2150"
+    kind: press
     retrieved: 2026-11-18

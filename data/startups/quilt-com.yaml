@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: quilt-com
 name: Quilt
 one_liner: Heat pumps with room-by-room control for home heating and cooling
@@ -11,6 +11,9 @@ category: energy-climate
 tags:
   - heat-pumps
   - hvac
+founded: 2022
+hq: Redwood City, California
+stage: Series B
 logo:
   file: logos/startups/quilt-com.svg
   source_url: https://www.quilt.com/dist/images/favicon.svg
@@ -30,17 +33,30 @@ found_via:
 review:
   - "note: Founder role for Paul Lambert rests on a CleanTechnica headline 'Quilt's Paul Lambert on Making Heat Pumps Cool (and Smart)' (Feb 10, 2026) seen in a Google News feed; the feed does not state the title, so founder status is unconfirmed. (https://news.google.com/rss/search?q=Quilt+heat+pump+co-founder+CEO+Paul+Lambert)"
   - "note: Palo Alto Online headline (Sep 12, 2024) mentions a Redwood City startup; unconfirmed as Quilt. HQ and founded year not stated. (https://news.google.com/rss/search?q=Quilt+heat+pump+co-founder+CEO+Paul+Lambert)"
-  - "not promoted: no sourced founding year"
+  - "note: Founded 2022 and co-founders Paul Lambert (CEO), Matthew Knoll (CTO), Bill Kee (COO) per secondary sources, not company pages. (https://bouncewatch.com/company/quilt)"
+  - "note: Kee is COO in some sources and CPO on the company site. (https://quilt.com/our-story)"
 field_sources:
   description: quilt-com
   links.careers: quilt-com
   links.linkedin: quilt-com
   links.youtube: quilt-com
+  founded: achr-news
+  hq: cb-insights
 people:
   - person: paul-lambert
     role: Executive (named in press)
     founder: false
     source: cleantechnica-via-google-news
+    confidence: medium
+  - person: matthew-knoll
+    role: Co-founder and CTO
+    founder: true
+    source: achr-news
+    confidence: medium
+  - person: bill-kee
+    role: Co-founder
+    founder: true
+    source: quilt
     confidence: medium
 rounds:
   - round: Series B
@@ -54,20 +70,31 @@ rounds:
       - gradient-ventures
       - incite-ventures
       - lowercarbon-capital
+      - galvanize-climate-solutions
     source: techcrunch-2025-12
     confidence: high
   - round: Series A
     date: 2024-04-16
     amount_usd_m: 33
     leads: []
-    investors: []
+    investors:
+      - energy-impact-partners
+      - galvanize-climate-solutions
+      - lowercarbon-capital
+      - gradient-ventures
+      - mcj-collective
+      - garage-capital
+      - incite-ventures
+      - drew-scott
     source: google-news-techcrunch-business-wire-headlines-2024-04
     confidence: medium
   - round: Seed
     date: 2023-05-16
     amount_usd_m: 9
     leads: []
-    investors: []
+    investors:
+      - lowercarbon-capital
+      - gradient-ventures
     source: google-news-techcrunch-business-wire-headlines-2024-04
     confidence: medium
 sources:
@@ -96,4 +123,22 @@ sources:
     title: https://news.google.com/rss/search?q=Quilt+heat+pump+co-founder+CEO+Paul+Lambert
     publisher: CleanTechnica (via Google News)
     kind: press
+    retrieved: 2026-11-18
+  achr-news:
+    url: https://achrnews.com/articles/154600-new-company-quilt-launches-ductless-heat-pump
+    title: https://achrnews.com/articles/154600-new-company-quilt-launches-ductless-heat-pump
+    publisher: ACHR News
+    kind: press
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/quilt
+    title: https://www.cbinsights.com/company/quilt
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  quilt:
+    url: https://quilt.com/our-story
+    title: https://quilt.com/our-story
+    publisher: Quilt
+    kind: company
     retrieved: 2026-11-18

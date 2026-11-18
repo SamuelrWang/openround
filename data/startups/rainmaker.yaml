@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: rainmaker
 name: Rainmaker
 one_liner: Drone-based cloud seeding to increase rainfall and fight drought
@@ -11,7 +11,9 @@ category: energy-climate
 tags:
   - cloud-seeding
   - drones
+founded: 2023
 hq: El Segundo, California
+stage: Series B
 logo:
   file: logos/startups/rainmaker.png
   source_url: https://www.rainmaker.com/favicon.png
@@ -35,19 +37,31 @@ review:
   - "note: No investors named in any headline seen; founder per press kit is Augustus Doricko. Founded year not found. (https://www.rainmaker.com/press-kit)"
   - "note: Round type not stated in headline; labelled Seed by position before the Series A."
   - "note: No founder, founded year found on company pages; Rainmaker site has no team page in fetch. (https://www.rainmaker.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Another source's tear sheet lists $30M+ total across three rounds (outlier). (https://siliconvalleyinvestclub.com/ar/companies/rainmaker/tear-sheet.pdf)"
+  - "note: valueaddvc.com says round was led by NOA VC, Upfront, DCVC and Lowercarbon; Pulse 2.0 names no lead. (https://valueaddvc.com/pulse/rainmaker-100m-series-b-cloud-seeding-2026)"
 field_sources:
   description: rainmaker-com
   hq: rainmaker-com
   links.x: rainmaker-com
   links.linkedin: rainmaker-com
+  founded: fast-company
+people:
+  - person: augustus-doricko
+    role: Founder and CEO
+    founder: true
+    source: fast-company
+    confidence: medium
 rounds:
   - round: Series B
     date: 2026-09-21
     amount_usd_m: 100
     leads: []
-    investors: []
+    investors:
+      - noavc
+      - upfront
+      - dcvc
+      - lowercarbon-capital
+      - dream-ventures
     source: google-news-pr-newswire-axios-business-journals-headlines-2026-09
     confidence: medium
   - round: Series A
@@ -77,4 +91,10 @@ sources:
     publisher: Google News (PR Newswire, Axios, Business Journals headlines)
     kind: feed
     published: 2026-09-21
+    retrieved: 2026-11-18
+  fast-company:
+    url: https://www.fastcompany.com/91448561/this-is-the-hardest-startup-in-america
+    title: https://www.fastcompany.com/91448561/this-is-the-hardest-startup-in-america
+    publisher: Fast Company
+    kind: press
     retrieved: 2026-11-18

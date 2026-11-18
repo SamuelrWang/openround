@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: redoxblox
 name: Redoxblox
 one_liner: Thermochemical storage delivering combustion-free industrial heat up to 1200C
@@ -11,6 +11,9 @@ category: energy-climate
 tags:
   - thermal-storage
   - industrial-heat
+founded: 2020
+hq: San Diego, California
+stage: Undisclosed
 logo:
   file: logos/startups/redoxblox.png
   source_url: https://tempoenergy.com/wp-content/uploads/2026/03/cropped-69cae2631f68079f7b62f8e5_tempo-favicon-256-192x192.png
@@ -37,13 +40,30 @@ review:
   - "note: Rebranded as Tempo per headline 'Thermochemical Energy Storage Leader Redoxblox Rebrands as Tempo'. (https://tempoenergy.com/)"
   - "note: Canary Media says $31M, Utility Dive says $40.7M (Oct/Nov 2024); see google news feed. (https://news.google.com/rss/search?q=Redoxblox+founder+founded)"
   - "note: No founders, founded year, HQ found. (https://tempoenergy.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Rebranded as Tempo 2026-03-31 (already in review). (https://tempoenergy.com/news/thermochemical-energy-storage-leader-redoxblox-rebrands-as-tempo/)"
+  - "note: Mercom roundup names TiLT Capital Partners and Quanta Services as leads (conflicts); other reports say Prelude led. (https://mercomindia.com/redoxblox-30-million-series-a-funding)"
+  - "note: Search snippet: $9.4M Series A led by Khosla; headline cites $25M total incl. grants. Founding year conflicts: 2019/2021 on other sites. (https://www.energizeinnovation.fund/innovation-partner/redoxblox)"
+  - "note: A directory lists founded 2020; MSU source says early 2021. (https://www.crunchbase.com/organization/redoxblox)"
+  - "alt: founded = 2021 (https://msufoundation.org/commercializing-clean-energy-storage-with-james-klausner/)"
+  - "alt: hq = San Diego, CA (https://dealroom.co/companies/redoxblox/)"
 field_sources:
   links.website: tempoenergy-com
   description: tempoenergy-com
   links.x: tempoenergy-com
   links.linkedin: tempoenergy-com
+  founded: msu-foundation
+  hq: pulse
+people:
+  - person: james-klausner
+    role: Co-founder
+    founder: true
+    source: msu-foundation-2
+    confidence: medium
+  - person: joerg-petrasch
+    role: CTO
+    founder: false
+    source: msu-foundation-2
+    confidence: medium
 rounds:
   - round: Other
     date: 2026-03-31
@@ -55,6 +75,26 @@ rounds:
       - new-system-ventures
       - imperative-ventures
     source: tempo-formerly-redoxblox-2026-03
+    confidence: medium
+  - round: Series A
+    date: 2024-11-04
+    amount_usd_m: 30
+    leads:
+      - prelude-ventures
+      - breakthrough-energy-ventures
+    investors:
+      - imperative-ventures
+      - khosla-ventures
+      - new-system-ventures
+    source: energytech-2024-11
+    confidence: medium
+  - round: Series A
+    date: 2024-01-11
+    amount_usd_m: 9.4
+    leads:
+      - khosla-ventures
+    investors: []
+    source: business-wire-2024-01
     confidence: medium
 sources:
   tempoenergy-com:
@@ -69,4 +109,36 @@ sources:
     publisher: Tempo (formerly Redoxblox)
     kind: company
     published: 2026-03-31
+    retrieved: 2026-11-18
+  msu-foundation:
+    url: https://msufoundation.org/?p=5755
+    title: https://msufoundation.org/?p=5755
+    publisher: MSU Foundation
+    kind: press
+    retrieved: 2026-11-18
+  pulse:
+    url: https://www.pulse.bot/energy/news/thermochemical-energy-storage-leader-redoxblox-rebrands-as-tempo-6603edb1-b0fb-46cc-92e0-18d36e79193b
+    title: https://www.pulse.bot/energy/news/thermochemical-energy-storage-leader-redoxblox-rebrands-as-tempo-6603edb1-b0fb-46cc-92e0-18d36e79193b
+    publisher: Pulse
+    kind: press
+    retrieved: 2026-11-18
+  energytech-2024-11:
+    url: https://energytech.com/energy-storage/article/55240252/thermochemical-energy-storage-startup-redoxblox-raises-30m-in-new-series-a-funding
+    title: Redoxblox raises $30M in new Series A funding
+    publisher: EnergyTech
+    kind: press
+    published: 2024-11-04
+    retrieved: 2026-11-18
+  business-wire-2024-01:
+    url: https://www.businesswire.com/news/home/20240111260321/en
+    title: RedoxBlox Receives $25M to Demonstrate Its Pioneering Long Duration Thermochemical Energy Storage Technology
+    publisher: Business Wire
+    kind: press
+    published: 2024-01-11
+    retrieved: 2026-11-18
+  msu-foundation-2:
+    url: https://msufoundation.org/commercializing-clean-energy-storage-with-james-klausner/
+    title: https://msufoundation.org/commercializing-clean-energy-storage-with-james-klausner/
+    publisher: MSU Foundation
+    kind: press
     retrieved: 2026-11-18
