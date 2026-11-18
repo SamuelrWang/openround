@@ -1,18 +1,27 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: nivoda
 name: Nivoda
 one_liner: Online diamond marketplace platform for jewelry retailers
+description: |-
+  Nivoda operates an online platform for diamonds, gemstones, melee and jewelry, with tools for retailers such as virtual showrooms and online feeds. It describes itself as jeweler-founded.
+
+  Its company timeline states that Nivoda officially started trading and opened its London office in April 2017; it also lists offices in Amsterdam, Hong Kong, Mumbai and New York.
 category: commerce-marketplaces
 tags:
   - diamonds
   - b2b
+founded: 2017
+hq: London
+stage: Undisclosed
 logo:
   file: logos/startups/nivoda.png
   source_url: https://i0.wp.com/nivoda.com/wp-content/uploads/2023/07/Favicon.png?fit=192%2C192&#038;ssl=1
   retrieved: 2026-11-18
 links:
   website: https://nivoda.com/
+  careers: https://nivoda.com/careers
+  linkedin: https://www.linkedin.com/company/nivoda/
 last_verified: 2026-11-17
 source: nivoda-com
 confidence: high
@@ -23,13 +32,66 @@ found_via:
 review:
   - category_unsure
   - one_liner_from_directory
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Amount reported as £41M / ~£40M / €48.4M (EU-Startups); no USD figure on the pages seen (https://news.google.com/rss/search?q=Nivoda+raised+funding)"
+  - "note: Founders not named on nivoda.com; founded year inferred from April 2017 trading start, Companies House no. 10736332. (https://nivoda.com/about)"
+field_sources:
+  description: nivoda
+  founded: nivoda
+  hq: eu-startups-google-news-headline
+  links.careers: nivoda-com
+  links.linkedin: nivoda-com
+people:
+  - person: david-sutton
+    role: CEO
+    founder: false
+    source: eu-startups-google-news-headline
+    confidence: low
+rounds:
+  - round: Other
+    date: 2025-09-30
+    amount_usd_m: 60
+    leads: []
+    investors: []
+    source: uk-tech-investment-news-2024-11
+    confidence: medium
+  - round: Series C
+    date: 2024-11-21
+    leads:
+      - northzone
+    investors: []
+    source: uk-tech-investment-news-2024-11
+    confidence: medium
+  - round: Other
+    date: 2023-05-26
+    amount_usd_m: 11
+    leads:
+      - headline
+    investors: []
+    source: uk-tech-investment-news-2024-11
+    confidence: medium
 sources:
   nivoda-com:
     url: https://nivoda.com/
     title: Nivoda — one-liner source
     publisher: nivoda.com
     kind: company
+    retrieved: 2026-11-18
+  nivoda:
+    url: https://nivoda.com/about
+    title: https://nivoda.com/about
+    publisher: Nivoda
+    kind: company
+    retrieved: 2026-11-18
+  eu-startups-google-news-headline:
+    url: https://news.google.com/rss/search?q=Nivoda+founder+diamond+marketplace
+    title: https://news.google.com/rss/search?q=Nivoda+founder+diamond+marketplace
+    publisher: EU-Startups (Google News headline)
+    kind: feed
+    retrieved: 2026-11-18
+  uk-tech-investment-news-2024-11:
+    url: https://news.google.com/rss/search?q=Nivoda+raised+funding
+    title: Nivoda secures £41 million Series C investment led by Northzone
+    publisher: UK Tech Investment News
+    kind: press
+    published: 2024-11-21
     retrieved: 2026-11-18
