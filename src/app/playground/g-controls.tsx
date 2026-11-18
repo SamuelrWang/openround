@@ -4,6 +4,7 @@ import { Card } from "@/design/ui-page";
 import { Button, Delta, Grid, IconButton, ProfileLinks, Identity, Logo, AvatarStack, Pill, Row, SearchField, StageBadge, STAGES, Text, Tooltip } from "@/design/ui";
 import { SECTORS } from "./data";
 import { Group, Specimen } from "./specimen";
+import { MultiSelectDemo } from "./multi-select-demo";
 
 export function Controls() {
   return (
@@ -52,6 +53,9 @@ export function Controls() {
         </Specimen>
       </Grid>
 
+      <Specimen name="Toolbar · FilterField + MultiSelect (checkbox dropdowns, one line)">
+        <MultiSelectDemo />
+      </Specimen>
       <Specimen name="ChipGroup · sectors">
         <ChipGroup label="Sectors" options={SECTORS.map((s) => ({ label: s.name, count: s.companies }))} initial={["Inference", "Compute"]} />
       </Specimen>

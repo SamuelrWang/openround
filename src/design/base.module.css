@@ -472,3 +472,55 @@ a.pill:hover { filter: brightness(0.96); }
 .pagedRow + .pagedRow { box-shadow: inset 0 var(--hair) 0 var(--line-soft); }
 .pagedRow > * { flex: 1; min-width: 0; }
 .pagedPager { display: flex; align-items: center; justify-content: flex-end; gap: var(--s1); padding-top: var(--s3); }
+
+/* Multi-select dropdown: chip trigger, floating panel of checkbox rows */
+.select { position: relative; flex-shrink: 0; }
+.selectChevron { width: calc(14 * var(--u)); height: calc(14 * var(--u)); color: var(--muted); }
+.chipOn .selectChevron { color: var(--on-ink-muted); }
+.selectPanel {
+  position: absolute;
+  top: calc(100% + var(--s1));
+  right: 0;
+  z-index: 20;
+  min-width: calc(220 * var(--u));
+  max-height: calc(320 * var(--u));
+  overflow-y: auto;
+  padding: var(--s1);
+  border-radius: var(--r-tile);
+  background: var(--surface);
+  box-shadow: var(--shadow-float), inset 0 0 0 var(--hair) var(--line-soft);
+}
+.selectOption {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  width: 100%;
+  min-height: var(--h-sm);
+  padding: 0 var(--s2);
+  border: 0;
+  border-radius: var(--r-small);
+  background: transparent;
+  font: inherit;
+  font-size: var(--t-small);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+.selectOption:hover, .selectOption:focus-visible { outline: none; background: var(--well); }
+.selectBox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(16 * var(--u));
+  height: calc(16 * var(--u));
+  border-radius: calc(5 * var(--u));
+  box-shadow: inset 0 0 0 calc(1.5 * var(--u)) var(--line);
+  flex-shrink: 0;
+  color: var(--on-ink);
+}
+.selectBoxOn { background: var(--ink); box-shadow: none; }
+.selectOptionLabel { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.selectOptionCount { color: var(--muted); font-variant-numeric: tabular-nums; }
+.selectFoot { display: flex; justify-content: flex-end; padding: var(--s1) var(--s1) 0; margin-top: var(--s1); box-shadow: inset 0 var(--hair) 0 var(--line-soft); }
+.toolbar { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; min-width: 0; }
+.toolbar > label { flex: 1 1 calc(200 * var(--u)); }

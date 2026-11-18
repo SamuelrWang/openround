@@ -1,9 +1,9 @@
 "use client";
 
 /** Stateful controls. Choices of eight or fewer are visible buttons, never a dropdown. */
-import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, ChevronsUpDown, Search, Star, X } from "lucide-react";
+import { ArrowDown, ArrowUp, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronsUpDown, Search, Star, X } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import b from "./base.module.css";
 import d from "./data.module.css";
 import { cx } from "./ui";
@@ -267,4 +267,64 @@ export function PagedList({ rows, pageSize, label }: { rows: ReactNode[]; pageSi
       )}
     </div>
   );
+}
+
+/**
+ * Multi-select dropdown: a chip that opens a panel of checkbox rows with counts. Controlled; empty selection means all.
+ * The chip reads "Label" when nothing is picked, "Label · N" (dark) when N are. Closes on outside click or Escape.
+ */
+export function MultiSelect({ options, selected, onChange, label }: { options: { value: string; label: string; count?: number }[]; selected: string[]; onChange: (next: string[]) => void; label: string }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const down = (e: MouseEvent) => {
+      if (!ref.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", down);
+    document.addEventListener("keydown", key);
+    return () => {
+      document.removeEventListener("mousedown", down);
+      document.removeEventListener("keydown", key);
+    };
+  }, [open]);
+  const on = selected.length > 0;
+  return (
+    <div ref={ref} className={b.select}>
+      <button type="button" aria-haspopup="true" aria-expanded={open} className={cx(b.chip, on && b.chipOn)} onClick={() => setOpen(!open)}>
+        {label}
+        {on && <span className={b.chipCount}>{selected.length}</span>}
+        <ChevronDown className={b.selectChevron} />
+      </button>
+      {open && (
+        <div role="group" aria-label={label} className={b.selectPanel}>
+          {options.map((o) => {
+            const checked = selected.includes(o.value);
+            return (
+              <button key={o.value} type="button" role="checkbox" aria-checked={checked} className={b.selectOption} onClick={() => onChange(checked ? selected.filter((x) => x !== o.value) : [...selected, o.value])}>
+                <span className={cx(b.selectBox, checked && b.selectBoxOn)}>{checked && <Check className={b.iconSm} />}</span>
+                <span className={b.selectOptionLabel}>{o.label}</span>
+                {o.count !== undefined && <span className={b.selectOptionCount}>{o.count.toLocaleString("en-US")}</span>}
+              </button>
+            );
+          })}
+          {on && (
+            <div className={b.selectFoot}>
+              <button type="button" className={b.chip} onClick={() => onChange([])}>
+                Clear
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** One line of list controls: a search field that takes the room, then dropdowns. */
+export function Toolbar({ children }: { children: ReactNode }) {
+  return <div className={b.toolbar}>{children}</div>;
 }

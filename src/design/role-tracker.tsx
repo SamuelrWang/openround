@@ -5,7 +5,7 @@ import { ArrowUpRight, SearchX } from "lucide-react";
 import { useMemo, useState } from "react";
 import b from "./base.module.css";
 import s from "./surfaces.module.css";
-import { FilterField, PagedList, ToggleChips } from "./interactive";
+import { FilterField, MultiSelect, PagedList, Toolbar } from "./interactive";
 import { ShareBars } from "./ui-data";
 import { Button, cx, EmptyState, Logo, Pill, Text, type Hue } from "./ui";
 
@@ -44,8 +44,6 @@ export function RoleItem({ title, team, location, remote, url, seen, company }: 
     </a>
   );
 }
-
-const FIXED = 8;
 
 function facet(rows: RoleRow[], key: (r: RoleRow) => string[]) {
   const m = new Map<string, number>();
@@ -88,11 +86,11 @@ export function RoleTracker({ roles, teams, pageSize = 6 }: { roles: RoleRow[]; 
   return (
     <div className={cx(b.stack, b.g5)}>
       {teams.length > 1 && <ShareBars data={teams.map((t, i) => ({ ...t, accent: i === 0 }))} />}
-      <div className={cx(b.stack, b.g3)}>
+      <Toolbar>
         <FilterField value={q} onChange={setQ} placeholder={`Search ${roles.length.toLocaleString("en-US")} roles`} />
-        {catOptions.length > 1 && <ToggleChips label="Function" selected={cats} onChange={setCats} options={catOptions} max={catOptions.length > FIXED ? FIXED - 1 : undefined} />}
-        {placeOptions.length > 1 && <ToggleChips label="Location" selected={places} onChange={setPlaces} options={placeOptions} max={placeOptions.length > FIXED ? FIXED - 1 : undefined} />}
-      </div>
+        {catOptions.length > 1 && <MultiSelect label="Function" selected={cats} onChange={setCats} options={catOptions} />}
+        {placeOptions.length > 1 && <MultiSelect label="Location" selected={places} onChange={setPlaces} options={placeOptions} />}
+      </Toolbar>
       {shown.length ? (
         <PagedList
           key={`${q}|${cats.join()}|${places.join()}`}
