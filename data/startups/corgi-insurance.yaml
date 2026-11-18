@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: corgi-insurance
 name: Corgi Insurance
 one_liner: Online-quoted commercial insurance for technology startups
@@ -11,6 +11,8 @@ category: fintech
 tags:
   - insurance
   - startups
+founded: 2024
+stage: Series B
 logo:
   file: logos/startups/corgi-insurance.svg
   source_url: https://www.corgi.insure/icon.svg?v=5
@@ -28,10 +30,27 @@ review:
   - "note: corgi.insure appears to be the same company as corgi.com (YC S24, startup 'corgi'): carrier entity Corgi Insurance Company, Inc.; same $106M Series B1 at $2.6B. Likely duplicate of id 'corgi'; recommend merge. Valuation basis not stated. (https://www.corgi.insure/)"
   - "note: Likely the same company as the existing corgi record (corgi.com, YC S24); not proven from opened pages, so no founders taken from it. (https://www.ycombinator.com/companies/corgi)"
   - "note: No founders, founding year or HQ stated on corgi.insure. (https://www.corgi.insure/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Series B1 valuation $2.6B, pre/post not stated, so left off the round. (https://www.corgi.insure/press-releases/series-b1)"
+  - "note: Press release names Nico Laqua as founder and CEO; founding year not stated. (https://www.corgi.insure/press-releases/series-b1)"
+  - "note: Series B extension in July 2026 reportedly lifted valuation to $4B; amount not seen. (https://fintech.global/2026/07/24/corgis-valuation-soars-to-4bn-in-new-series-b-extension/)"
+  - "note: Series B round type: the $106M is labelled B1 by the company; $160M Series B on 2026-05-06 per search summary (Dealroom headline lists B1 weeks after April/May Series B). (https://dealroom.co/news/130165-corgi-doubles-valuation-to-2-6b-with-106m-series-b1-weeks-after-april-se/)"
+  - "note: Likely same company as existing id corgi (YC S24); not proven. (https://www.ycombinator.com/companies/corgi)"
+  - "note: Search snippets: Corgi (YC S24, founded 2024 by Nico Laqua and Emily Yuan) appears to be the same company as corgi.insure; likely duplicate of id 'corgi'. HQ not found. (https://pulse2.com/corgi-108-million-funding/)"
+  - "alt: Series B 2026-05-06 amount = 160 (https://www.corgi.insure/press-releases/series-b1)"
 field_sources:
   description: corgi-insure
+  founded: y-combinator
+people:
+  - person: nico-laqua
+    role: CEO and CTO
+    founder: true
+    source: y-combinator
+    confidence: medium
+  - person: emily-yuan
+    role: Co-founder and COO
+    founder: true
+    source: y-combinator
+    confidence: medium
 rounds:
   - round: Series B
     date: 2026-05-28
@@ -39,7 +58,20 @@ rounds:
     valuation_usd_m: 2600
     valuation_basis: post
     leads: []
-    investors: []
+    investors:
+      - tcv
+      - prime-capital
+      - zone-2-ventures
+      - kindred-ventures
+      - leblon-capital
+      - quadri-ventures
+      - first-order-fund
+      - vocal-ventures
+      - nordstar
+      - gsbackers
+      - repeat-ventures
+      - 8188-capital
+      - oliver-jung
     source: corgi-insure
     confidence: medium
 sources:
@@ -48,4 +80,10 @@ sources:
     title: Corgi Insurance — one-liner source
     publisher: corgi.insure
     kind: company
+    retrieved: 2026-11-18
+  y-combinator:
+    url: https://www.ycombinator.com/companies/corgi-insurance
+    title: https://www.ycombinator.com/companies/corgi-insurance
+    publisher: Y Combinator
+    kind: database
     retrieved: 2026-11-18

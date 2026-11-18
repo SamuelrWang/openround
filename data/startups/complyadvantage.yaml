@@ -11,6 +11,8 @@ category: fintech
 tags:
   - aml
   - fraud
+founded: 2014
+hq: London
 logo:
   file: logos/startups/complyadvantage.png
   source_url: https://complyadvantage.com/wp-content/uploads/2025/05/cropped-CA-logo-192x192.jpg
@@ -28,15 +30,26 @@ review:
   - "note: Headline dates conflict: FinTech Futures item dated 2025-03-30 and ComplyAdvantage items dated 2021-11-26 both read $50M; feed dates are unreliable and may be republications of the 2020 round. Treat 2025 and 2021 $50M items as unconfirmed duplicates. Reported total $88.2M (GetLatka headline). (https://news.google.com/rss/search?q=ComplyAdvantage+raises+funding)"
   - "note: Founding year not stated on about page; founder Charles Delingpole; investors listed on about page: Balderton, Index Ventures, Ontario Teachers', Goldman Sachs, a16z. Feed lists a 2015 Crunchbase profile and 2016 raise, suggesting pre-2016 founding. (https://complyadvantage.com/about-us/)"
   - "note: Founding year and HQ not found on opened pages; Wikipedia fetches returned 404."
-  - "not promoted: no sourced founding year"
+  - "note: Founded 2014 per Tech.eu; founded before 2016 so fails the founded >=2016 rule. (https://tech.eu/brief/complyadvantage-series-c/)"
+  - "note: 2025 and 2021 $50M headline items are duplicates of the 2020 Series C (BusinessWire dated 2020-07-28). (https://www.businesswire.com/news/home/20200728005058/en/ComplyAdvantage-Closes-US%2450M-Series-C-to-Fuel-Growth-and-Expansion-in-Fight-Against-Financial-Crime)"
+  - "note: Founding year: Wikipedia 2014 (London, as Mimiro); earlier feed hint of 2015/2016 raises are funding dates, not founding. TechCrunch Series A 2016-10-13. (https://techcrunch.com/2016/10/13/complyadvantage)"
+  - "note: Founding 2014 predates 2016 cut-off: pre_2016 candidate. (https://en.wikipedia.com/wiki/ComplyAdvantage)"
+  - "not promoted: pre-2016 (founded 2014)"
 field_sources:
   description: complyadvantage
+  founded: tech-eu
+  hq: the-global-city
 people:
   - person: charles-delingpole
     role: Founder and Executive Chairman
     founder: true
     source: complyadvantage
     confidence: high
+  - person: vatsa-narasimha
+    role: CEO
+    founder: false
+    source: the-global-city
+    confidence: low
 rounds:
   - round: Series C
     date: 2025-03-30
@@ -57,7 +70,10 @@ rounds:
     date: 2020-07-28
     amount_usd_m: 50
     leads: []
-    investors: []
+    investors:
+      - ontario-teachers-pension-plan-board
+      - index-ventures
+      - balderton-capital
     source: complyadvantage-2021-05
     confidence: medium
   - round: Other
@@ -66,6 +82,13 @@ rounds:
     leads: []
     investors: []
     source: complyadvantage-2021-05
+    confidence: medium
+  - round: Series A
+    date: 2016-10-13
+    amount_usd_m: 8.2
+    leads: []
+    investors: []
+    source: business-wire-2016-10
     confidence: medium
 sources:
   complyadvantage-com:
@@ -86,4 +109,23 @@ sources:
     publisher: ComplyAdvantage
     kind: feed
     published: 2021-05-20
+    retrieved: 2026-11-18
+  tech-eu:
+    url: https://tech.eu/brief/complyadvantage-series-c/
+    title: https://tech.eu/brief/complyadvantage-series-c/
+    publisher: Tech.eu
+    kind: press
+    retrieved: 2026-11-18
+  the-global-city:
+    url: https://theglobalcity.uk/insights/case-studies/complyadvantage
+    title: https://theglobalcity.uk/insights/case-studies/complyadvantage
+    publisher: The Global City
+    kind: press
+    retrieved: 2026-11-18
+  business-wire-2016-10:
+    url: https://businesswire.com/news/home/20161013005280/en/RegTech-Firm-ComplyAdvantage-Raises-8.2-Million-Series
+    title: RegTech Firm ComplyAdvantage Raises 8.2 Million Series
+    publisher: Business Wire
+    kind: press
+    published: 2016-10-13
     retrieved: 2026-11-18

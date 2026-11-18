@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: crown
 name: Crown
 one_liner: Brazilian real stablecoin for financial markets to operate on blockchain
@@ -11,6 +11,9 @@ category: fintech
 tags:
   - stablecoin
   - brazil
+founded: 2024
+hq: São Paulo
+stage: Series A
 logo:
   file: logos/startups/crown.svg
   source_url: https://www.crown-brlv.com/icon.svg?icon.0uk__-50q16gi.svg
@@ -30,10 +33,16 @@ review:
   - "note: Ventureburn (2026-01-16) headline: 'Crown Raises $13.5 Million Series A Funding'. Crown site logo section lists investors Valor Capital Group, Paradigm, Framework Ventures, Paxos, Coinbase Ventures, Norte Ventures (round not stated). (https://www.crown-brlv.com/)"
   - "note: Founded year and HQ not stated on the company site; legal entity is A Crown Sociedade Prestadora de Servicos de Ativos Virtuais Ltda. (https://www.crown-brlv.com/)"
   - "note: Alex Gorra is titled Founding Partner, no page uses co-founder; treated as founder. (https://www.crown-brlv.com/about)"
-  - "not promoted: no sourced founding year"
+  - "note: Series A valuation about $90M ('valuing the company at $90 million'); pre/post not stated. (https://www.theblock.co/news/ecosystems/2025-12-08-crypto-vc-paradigm-bets-13-5-million-on-stablecoin-startup-crown-in-first-brazil-investment-381596)"
+  - "note: Series A size: The Block/KuCoin $13.5M; Dealroom lists $14M. Used $13.5M. (https://dealroom.co/companies/crown/)"
+  - "note: The Block names co-founders John Delaney and Vinicius Correa; founding year not stated. (https://www.theblock.co/news/ecosystems/2025-12-08-crypto-vc-paradigm-bets-13-5-million-on-stablecoin-startup-crown-in-first-brazil-investment-381596)"
+  - "note: Seed month Oct 2025 per search summary only; The Block says 'earlier this year'. (https://www.theblock.co/news/ecosystems/2025-12-08-crypto-vc-paradigm-bets-13-5-million-on-stablecoin-startup-crown-in-first-brazil-investment-381596)"
+  - "note: Founders per search snippet of Blockworks/Funds Society; Gorra listed as Head de Ecossistema, not founder. (https://www.fundssociety.com/br/news/crown-lanca-brlv-stablecoin-em-real-com-lastro-integral-em-titulos-publicos-e-aporte-de-us-81-milhoes/)"
 field_sources:
   description: crown-brlv-com
   links.linkedin: crown-brlv-com
+  founded: dealroom
+  hq: cointelegraph
 people:
   - person: alex-gorra
     role: Founding Partner and Head of Ecosystem
@@ -45,6 +54,11 @@ people:
     founder: false
     source: crown
     confidence: high
+  - person: vinicius-correa
+    role: Co-founder
+    founder: true
+    source: blockworks
+    confidence: medium
 rounds:
   - round: Series A
     date: 2025-12-08
@@ -61,6 +75,19 @@ rounds:
     investors: []
     source: the-block-via-google-news-2025-12
     confidence: medium
+  - round: Seed
+    date: "2025"
+    amount_usd_m: 8.1
+    leads:
+      - framework-ventures
+    investors:
+      - valor-capital-group
+      - coinbase-ventures
+      - norte-ventures
+      - paxos
+      - ed-wible
+    source: the-block-2025
+    confidence: high
 sources:
   crown-brlv-com:
     url: https://www.crown-brlv.com/
@@ -80,4 +107,29 @@ sources:
     title: https://www.crown-brlv.com/about
     publisher: Crown
     kind: company
+    retrieved: 2026-11-18
+  dealroom:
+    url: https://dealroom.co/companies/crown/
+    title: https://dealroom.co/companies/crown/
+    publisher: Dealroom
+    kind: database
+    retrieved: 2026-11-18
+  cointelegraph:
+    url: https://cointelegraph.com/news/brazil-brlv-stablecoin-high-yield-bond-access
+    title: https://cointelegraph.com/news/brazil-brlv-stablecoin-high-yield-bond-access
+    publisher: Cointelegraph
+    kind: press
+    retrieved: 2026-11-18
+  the-block-2025:
+    url: https://www.theblock.co/news/ecosystems/2025-12-08-crypto-vc-paradigm-bets-13-5-million-on-stablecoin-startup-crown-in-first-brazil-investment-381596
+    title: https://www.theblock.co/news/ecosystems/2025-12-08-crypto-vc-paradigm-bets-13-5-million-on-stablecoin-startup-crown-in-first-brazil-investment-381596
+    publisher: The Block
+    kind: press
+    published: "2025"
+    retrieved: 2026-11-18
+  blockworks:
+    url: https://blockworks.co/news/crown-brlv-brazilian-real-stablecoin
+    title: https://blockworks.co/news/crown-brlv-brazilian-real-stablecoin
+    publisher: Blockworks
+    kind: press
     retrieved: 2026-11-18

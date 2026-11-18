@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: duna
 name: Duna
 one_liner: Business identity platform for KYB, KYC, AML and lifecycle compliance
@@ -11,6 +11,9 @@ category: fintech
 tags:
   - kyb
   - compliance
+founded: 2023
+hq: Amsterdam
+stage: Series A
 logo:
   file: logos/startups/duna.png
   source_url: https://framerusercontent.com/images/NE8JsjXIjzJVlyyyktYN06ZoPY.png
@@ -29,9 +32,15 @@ review:
   - "note: Index Ventures led an earlier seed (per TechCrunch); seed details not read. Founded year not found. (https://techcrunch.com/2026/02/04/stripe-alumni-raise-e30m-series-a-for-duna-backed-by-stripe-and-adyen-execs/)"
   - "note: Amount is EUR 30M; USD figure not stated so amount_usd_m omitted (https://techcrunch.com/2026/02/04/stripe-alumni-raise-e30m-series-a-for-duna-backed-by-stripe-and-adyen-execs/)"
   - "note: Founding year and HQ not stated on opened pages. (https://duna.com/press)"
-  - "not promoted: no sourced founding year"
+  - "note: Series A is EUR 30M (Dealroom lists $33M); amount_usd_m omitted on round as the primary page gives no USD figure. (https://dealroom.co/companies/duna)"
+  - "note: HQ Amsterdam per Dealroom; Business Wire dateline Amsterdam & Berlin. Founders Duco van Lanschot and David Schreiber. (https://dealroom.co/companies/duna)"
+  - "note: Dealroom Series A valuation $132M, basis not stated. (https://dealroom.co/companies/duna)"
+  - "note: One snippet mentions a later $100M Series B led by CapitalG; unverified. (https://www.businesswire.com/news/home/20260205654367/en)"
+  - "note: Founders were based in Amsterdam and Berlin per Index Ventures; Seedtable credits only Schreiber as founder. (https://seedtable.com/companies/duna/funding-rounds/series-a-2026-02)"
 field_sources:
   description: duna
+  founded: the-biggish
+  hq: dealroom
 people:
   - person: duco-van-lanschot
     role: Co-founder
@@ -54,6 +63,17 @@ rounds:
       - frank-slootman
     source: techcrunch-2026-02
     confidence: high
+  - round: Seed
+    date: 2025-05
+    amount_usd_m: 12
+    leads:
+      - index-ventures
+    investors:
+      - adriaan-mol
+      - frederick-reynolds
+      - pieter-van-der-does
+    source: dealroom
+    confidence: medium
 sources:
   duna-com:
     url: https://duna.com/
@@ -73,4 +93,16 @@ sources:
     publisher: TechCrunch
     kind: press
     published: 2026-02-04
+    retrieved: 2026-11-18
+  the-biggish:
+    url: https://thebiggish.pages.dev/news/duna-raises-30m-series-a-from-google-s-capitalg-for-ai-business-identity-platform
+    title: https://thebiggish.pages.dev/news/duna-raises-30m-series-a-from-google-s-capitalg-for-ai-business-identity-platform
+    publisher: The Biggish
+    kind: press
+    retrieved: 2026-11-18
+  dealroom:
+    url: https://dealroom.co/companies/duna
+    title: https://dealroom.co/companies/duna
+    publisher: Dealroom
+    kind: database
     retrieved: 2026-11-18

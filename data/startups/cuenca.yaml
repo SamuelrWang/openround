@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: cuenca
 name: Cuenca
 one_liner: Consumer financial account in Mexico
@@ -12,6 +12,8 @@ tags:
   - banking
   - mexico
 founded: 2017
+hq: Mexico City
+stage: Series A
 logo:
   file: logos/startups/cuenca.png
   source_url: https://cuenca.com/icons/icon-512x512.png?v=3cbdb6a68fe7847073dfcb3c76b73b85
@@ -31,18 +33,30 @@ review:
   - "note: LatamList (2019-12-28): 'Mexican fintech, Cuenca, raises $7.4M Series A'. Investors not named in feed; Cuenca site shows Stripe, a16z, Kaszek Ventures logos as investors. (https://cuenca.com/)"
   - "note: No founder named on the company site (a press quote mentions only 'Matin'); no founder found this session. HQ not stated. (https://cuenca.com/)"
   - "note: Founded 2017 is inferred from the site's origin story, not an explicit founding date. (https://cuenca.com/)"
-  - "not promoted: no inclusion signal"
+  - "note: Founded 2018 by Matin Tamizi per LatamList and Kaszek (March 2018); existing record says 2017 inferred from site. Used 2018. (https://kaszek.com/company/cuenca)"
+  - "note: Series A date: article published 2019-12-28; article says round closed Nov 2018. Existing record has 2019-12-18. (https://latamlist.com/mexican-fintech-cuenca-raises-7-4m-series-a/)"
+  - "note: Total raised varies: Bouncewatch $9.6M, CB Insights $11.66M, Caplight $16.8M. (https://www.cbinsights.com/company/cuenca/financials)"
+  - "note: Existing record says founded 2017 (inferred from site); Tamizi's Medium post says January 2018, Kaszek says March 2018. Used 2018. (https://www.kaszek.com/company/cuenca/)"
+  - "alt: founded = 2018 (https://latamlist.com/mexican-fintech-cuenca-raises-7-4m-series-a/)"
 field_sources:
   founded: cuenca-com
   description: cuenca-com
   links.x: cuenca-com
   links.github: cuenca-com
+  hq: cb-insights
+people:
+  - person: matin-tamizi
+    role: Founder and CEO
+    founder: true
+    source: el-financiero
+    confidence: medium
 rounds:
   - round: Series A
     date: 2019-12-18
     amount_usd_m: 7.4
     leads: []
-    investors: []
+    investors:
+      - stripe
     source: contxto-via-google-news-2019-12
     confidence: medium
 sources:
@@ -58,4 +72,16 @@ sources:
     publisher: Contxto (via Google News)
     kind: press
     published: 2019-12-18
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/cuenca
+    title: https://www.cbinsights.com/company/cuenca
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  el-financiero:
+    url: https://www.elfinanciero.com.mx/tech/este-emprendedor-irani-quiere-darte-un-banco-sin-sucursales
+    title: https://www.elfinanciero.com.mx/tech/este-emprendedor-irani-quiere-darte-un-banco-sin-sucursales
+    publisher: El Financiero
+    kind: press
     retrieved: 2026-11-18

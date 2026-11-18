@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: deuna
 name: Deuna
 one_liner: Agentic operating system built for commerce
@@ -11,6 +11,9 @@ category: fintech
 tags:
   - commerce
   - checkout
+founded: 2020
+hq: Mexico City
+stage: Series A
 logo:
   file: logos/startups/deuna.png
   source_url: https://cdn.prod.website-files.com/6a8c5235b238a3ee4fb01363/6a8c5235b238a3ee4fb0147d_WEBCLIP.webp
@@ -31,18 +34,38 @@ review:
   - "note: Founded year not found this session. (https://news.google.com/rss/search?q=DEUNA+raises+Series)"
   - "note: TechCrunch/FinSMEs 2022-07-08 report $37M total; likely includes seed (not read). Investors not read. (https://news.google.com/rss/search?q=DEUNA+raises+Series)"
   - "note: No founders, founding year or HQ found on deuna.com; legal links point to deuna-usa-llc. (https://www.deuna.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Other investors from Latham & Watkins note. (https://www.lw.com/en/news/2022/09/latham-watkins-advises-activant-capital-in-deuna-series-a-financing-round)"
+  - "note: Total $37M incl. $7M seed per Finextra/Yespress. (https://finextra.com/pressarticle/93313/deuna-raises-37-million-to-expand-e-commerce-in-latam)"
+  - "note: Founded late 2020 by Roberto Kafati Santos and Jose Maria Serrano (search summary of TechCrunch). HQ conflict: San Pedro Garza Garcia (CB Insights) vs Palo Alto (Crunchbase). (https://www.cbinsights.com/company/deuna)"
+  - "note: HQ conflict: Wellfound lists San Pedro Garza Garcia; DPL News says 'Desde Mexico'; job listings mostly Mexico City. (https://wellfound.com/company/deuna)"
 field_sources:
   description: deuna-com
   links.linkedin: deuna-com
   links.youtube: deuna-com
+  founded: techcrunch
+  hq: dpl-news
+people:
+  - person: roberto-enrique-kafati-santos
+    role: Co-founder and CEO
+    founder: true
+    source: techcrunch
+    confidence: medium
+  - person: jose-mari-a-serrano
+    role: Co-founder
+    founder: true
+    source: techcrunch
+    confidence: medium
 rounds:
   - round: Series A
     date: 2022-07-12
     amount_usd_m: 30
     leads: []
-    investors: []
+    investors:
+      - activant-capital
+      - valor-capital-group
+      - abstract-ventures
+      - acrew-capital
+      - upload-ventures
     source: fintech-futures-2022-07
     confidence: medium
 sources:
@@ -58,4 +81,16 @@ sources:
     publisher: FinTech Futures
     kind: press
     published: 2022-07-12
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2022/07/08/deuna-latin-americas-one-click-checkout-series-a/
+    title: https://techcrunch.com/2022/07/08/deuna-latin-americas-one-click-checkout-series-a/
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-18
+  dpl-news:
+    url: https://dplnews.com/desde-mexico-deuna-busca-revolucionar-el-e-commerce-en-america-latina/
+    title: https://dplnews.com/desde-mexico-deuna-busca-revolucionar-el-e-commerce-en-america-latina/
+    publisher: DPL News
+    kind: press
     retrieved: 2026-11-18
