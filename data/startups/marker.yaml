@@ -32,14 +32,43 @@ review:
   - wikidata_name_match_would_drop_pre_2016
   - "note: No funding found; web search budget ran out before this company was researched."
   - "note: No founders or founding year on site. Existing review flag wikidata_name_match_would_drop_pre_2016 unresolved; not confirmed to be the same entity as any older Marker. (https://marker.page/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
   - "note: No funding, founders or founding year found in this session; not confirmed same entity as an older Marker (https://marker.page/)"
   - "note: Site names no founders, founding year or socials; unresolvable from pages opened. (https://marker.page/)"
+  - "note: Founders Jon Steinback and Ryan Bowman; HQ London. Founded year not stated. Amount conflicts: UKTech GBP 9.7M, StartupMag GBP 10M; USD 13M used. Nordic9 dates round Apr 2026. Fund list beyond Index/LocalGlobe from search snippet. (https://www.uktech.news/ai/ai-assisted-writing-tool-marker-secures-97m-20260713)"
+  - "note: Marker raised $13M seed led by Index Ventures with LocalGlobe, July 2026; coming out of stealth, so likely not the older Marker flagged by Wikidata. No founded year seen. (https://tech.eu/2026/07/09/ai-writing-startup-co-founded-by-deepmind-creative-lead-raises-13m-seed-investment/)"
+  - "not promoted: no sourced founding year"
 field_sources:
   description: marker-page
   hq: marker
   links.careers: marker-page
+people:
+  - person: jon-steinback
+    role: Co-founder and CEO
+    founder: true
+    source: index-ventures
+    confidence: medium
+  - person: ryan-bowman
+    role: Co-founder and CEO
+    founder: true
+    source: index-ventures
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2026-07-09
+    amount_usd_m: 13
+    leads:
+      - index-ventures
+    investors:
+      - localglobe
+      - beta-works
+      - radical-ventures
+      - tiny-vc
+      - otherwise-fund
+      - steve-newman
+      - cal-henderson
+      - thomas-wolf
+    source: tech-eu-2026-07
+    confidence: high
 sources:
   marker-page:
     url: https://marker.page/
@@ -52,4 +81,17 @@ sources:
     title: https://marker.page/jobs
     publisher: Marker
     kind: company
+    retrieved: 2026-11-18
+  tech-eu-2026-07:
+    url: https://tech.eu/2026/07/09/ai-writing-startup-co-founded-by-deepmind-creative-lead-raises-13m-seed-investment/
+    title: AI writing startup co-founded by DeepMind creative lead raises $13M seed
+    publisher: Tech.eu
+    kind: press
+    published: 2026-07-09
+    retrieved: 2026-11-18
+  index-ventures:
+    url: https://www.indexventures.com/companies/marker/
+    title: https://www.indexventures.com/companies/marker/
+    publisher: Index Ventures
+    kind: press
     retrieved: 2026-11-18

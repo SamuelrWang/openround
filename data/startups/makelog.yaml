@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: makelog
 name: Makelog
 one_liner: Communication platform built for product teams
@@ -11,6 +11,8 @@ category: enterprise-software
 tags:
   - product-teams
   - communication
+founded: 2020
+stage: Seed
 logo:
   file: logos/startups/makelog.png
   source_url: https://www.google.com/s2/favicons?domain=www.makelog.com&sz=128
@@ -28,15 +30,29 @@ review:
   - one_liner_from_directory
   - "note: Accel page links 'Our Seed in Makelog'; founder JJ Nguyen. No amount or date found. (https://accel.com/companies/makelog)"
   - "note: makelog.com now redirects to a GoDaddy for-sale page; company may be defunct. Check before promotion. (https://www.makelog.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Accel post dated 2022-06-21 confirms seed with Accel; amount and other investors come from search snippets (thesaasnews, finsmes). Founder JJ Nguyen. Founded year not stated. G2 describes Makelog in past tense; makelog.com redirects to a for-sale page, possibly defunct. (https://accel.com/news/our-seed-in-makelog-building-the-product-ledger-for-fast-moving-teams)"
+  - "note: Third-party sites say Makelog sunset its product in 2023 (secondhand). (https://www.bouncewatch.com/explore/startup/makelog)"
+  - "note: One directory lists founded 2016; TechCrunch says end of 2020. (https://www.vcbacked.co/company/makelog)"
 field_sources:
   description: accel-com
+  founded: techcrunch
 people:
   - person: jj-nguyen
     role: Founder
     founder: true
     source: accel-com
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2022-06-21
+    amount_usd_m: 3
+    leads:
+      - accel
+    investors:
+      - basecamp-fund
+      - formulate-ventures
+      - bluewatch-ventures
+    source: the-saas-news-2022-06
     confidence: medium
 sources:
   accel-com:
@@ -44,4 +60,17 @@ sources:
     title: Makelog — one-liner source
     publisher: accel.com
     kind: database
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/?p=2339560
+    title: https://techcrunch.com/?p=2339560
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-18
+  the-saas-news-2022-06:
+    url: https://www.thesaasnews.com/news/makelog-raises-3-million-in-seed-round
+    title: Makelog raises $3 million in seed round
+    publisher: The SaaS News
+    kind: press
+    published: 2022-06-21
     retrieved: 2026-11-18

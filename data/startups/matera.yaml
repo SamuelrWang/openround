@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: matera
 name: Matera
 one_liner: Online property manager platform letting co-owners run their building
@@ -13,6 +13,7 @@ tags:
   - co-ownership
 founded: 2017
 hq: Paris, France
+stage: Series B
 logo:
   file: logos/startups/matera.png
   source_url: https://assets.matera.eu/site/67596f3d132e0db412e8152a/6a82fe71bec194fad6f25427_Icon_Blue_White%404x.jpg
@@ -30,7 +31,7 @@ review:
   - "note: No founding year or funding found this session (https://www.matera.eu/fr)"
   - "note: Page names only the CEO; whether he is a founder is not stated, so founder=false. (https://matera.eu/fr/a-propos)"
   - "alt: hq = Paris (https://matera.eu/fr)"
-  - "not promoted: no sourced round"
+  - "note: Series B is EUR 35M; no USD figure on the page, so amount left off. Series A labelled Series A by Index/CB Insights snippet; TechCrunch says funding round. Sp-edge lists a different USD 7.6M Series B (Jul 2023), unverified. Founded 2017 as illiCopro per CB Insights. (https://www.cbinsights.com/company/illicopro)"
 field_sources:
   hq: matera
   description: matera-2
@@ -41,6 +42,40 @@ people:
     founder: false
     source: matera-2
     confidence: medium
+  - person: victor-prigent
+    role: CPO, co-founder
+    founder: true
+    source: mysweetimmo
+    confidence: medium
+  - person: je-re-my-krebs
+    role: CTO, co-founder
+    founder: true
+    source: mysweetimmo
+    confidence: medium
+rounds:
+  - round: Series B
+    date: 2021-05-25
+    leads:
+      - mubadala-capital
+    investors:
+      - bpifrance
+      - burda-principal-investments
+      - index-ventures
+      - samaipata
+    source: tech-eu-2021-05
+    confidence: medium
+  - round: Series A
+    date: 2020-01-16
+    amount_usd_m: 11.2
+    leads:
+      - index-ventures
+    investors:
+      - samaipata
+      - bertrand-jelensperger
+      - paulin-dementhon
+      - marc-david-choukroun
+    source: techcrunch-2020-01
+    confidence: high
 sources:
   matera-eu:
     url: https://matera.eu/fr
@@ -59,4 +94,24 @@ sources:
     title: https://matera.eu/fr/a-propos
     publisher: Matera
     kind: company
+    retrieved: 2026-11-18
+  tech-eu-2021-05:
+    url: https://tech.eu/brief/paris-based-proptech-matera-raises-e35-million-in-series-b-round-aims-to-become-the-european-residential-building-management-provider
+    title: Matera raises EUR 35 million in Series B
+    publisher: Tech.eu
+    kind: press
+    published: 2021-05-25
+    retrieved: 2026-11-18
+  techcrunch-2020-01:
+    url: https://techcrunch.com/2020/01/16/matera-raises-11-2-million-to-let-you-handle-residential-property-management-yourself
+    title: Matera raises $11.2 million
+    publisher: TechCrunch
+    kind: press
+    published: 2020-01-16
+    retrieved: 2026-11-18
+  mysweetimmo:
+    url: https://www.mysweetimmo.com/2021/01/16/copropriete-le-syndic-cooperatif-matera-ex-illicopro-leve-10-millions-pour-accelerer-son-developpement/
+    title: https://www.mysweetimmo.com/2021/01/16/copropriete-le-syndic-cooperatif-matera-ex-illicopro-leve-10-millions-pour-accelerer-son-developpement/
+    publisher: MySweetImmo
+    kind: press
     retrieved: 2026-11-18

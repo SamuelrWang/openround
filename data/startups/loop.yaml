@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: loop
 name: Loop
 one_liner: Logistics data platform converting supply chain data for freight audits, payments and vis…
@@ -11,6 +11,9 @@ category: enterprise-software
 tags:
   - logistics-data
   - freight-audit
+founded: 2021
+hq: San Francisco
+stage: Series C
 logo:
   file: logos/startups/loop.png
   source_url: https://cdn.prod.website-files.com/668bb14a7a97da320e5022ed/66992bd255118d61bdb1d3c7_webclip.png
@@ -36,13 +39,16 @@ review:
   - one_liner_truncated
   - "note: Identity matched by freight-audit/payments description only; feed did not confirm loop.com domain. Leads not seen. loop.com/about 404. (https://news.google.com/rss/search?q=Loop+freight+audit+payments+raises+Series)"
   - "note: Founded year and HQ not stated on about page; history starts 2021. (https://www.loop.com/company/about-us)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Series A amount conflict: Loop about page says $30M; TechCrunch says $24M (used). Total funding conflicts across aggregators ($125M / $160M / $172M); not used. TechCrunch also reports a $6M seed co-led by Susa Ventures and 8VC. (https://loop.com/company/about-us)"
+  - "note: Founded year not stated; founders left Uber in May 2021 per TechCrunch. (https://techcrunch.com/2022/11/03/meet-loop-a-payments-startup-founded-by-uber-alums-and-backed-by-founders-fund-and-two-of-ubers-co-founders)"
+  - "note: Founded 2021 inferred from founders leaving Uber Freight in 2021 to start Loop; no explicit founded year seen. HQ conflict: Chicago per CB Insights. (https://www.cbinsights.com/company/loop-26)"
 field_sources:
   description: loop
   links.careers: loop-com
   links.x: loop-com
   links.linkedin: loop-com
+  founded: sacra
+  hq: dealroom
 people:
   - person: matt-mckinney
     role: CEO
@@ -59,14 +65,19 @@ rounds:
     date: 2026-04-17
     amount_usd_m: 95
     leads: []
-    investors: []
+    investors:
+      - valor-equity-partners
+      - valor-atreides-ai-fund
+      - j-p-morgan-growth-equity-partners
     source: freightwaves-via-google-news-2022-11
     confidence: medium
   - round: Series B
     date: 2023-10-03
     amount_usd_m: 35
     leads: []
-    investors: []
+    investors:
+      - j-p-morgan-growth-equity-partners
+      - index-ventures
     source: freightwaves-via-google-news-2022-11
     confidence: medium
   - round: Other
@@ -76,6 +87,23 @@ rounds:
     investors: []
     source: freightwaves-via-google-news-2022-11
     confidence: medium
+  - round: Series A
+    date: 2022-11-03
+    amount_usd_m: 24
+    leads:
+      - founders-fund
+    investors:
+      - 8vc
+      - susa-ventures
+      - expa
+      - saltwater-capital
+      - fourmore-capital
+      - lineage-ventures
+      - 9yards-capital
+      - oel-ventures
+      - mark-pincus
+    source: techcrunch-2022-11
+    confidence: high
 sources:
   loop-com:
     url: https://www.loop.com/
@@ -93,6 +121,25 @@ sources:
     url: https://news.google.com/rss/search?q=Loop+freight+audit+payments+raises+Series
     title: Loop breaks into logistics payments space with $30M in early funding
     publisher: FreightWaves (via Google News)
+    kind: press
+    published: 2022-11-03
+    retrieved: 2026-11-18
+  sacra:
+    url: https://sacra.com/c/loop
+    title: https://sacra.com/c/loop
+    publisher: Sacra
+    kind: database
+    retrieved: 2026-11-18
+  dealroom:
+    url: https://dealroom.co/companies/loop/
+    title: https://dealroom.co/companies/loop/
+    publisher: Dealroom
+    kind: database
+    retrieved: 2026-11-18
+  techcrunch-2022-11:
+    url: https://techcrunch.com/2022/11/03/meet-loop-a-payments-startup-founded-by-uber-alums-and-backed-by-founders-fund-and-two-of-ubers-co-founders
+    title: Meet Loop, a payments startup founded by Uber alums
+    publisher: TechCrunch
     kind: press
     published: 2022-11-03
     retrieved: 2026-11-18

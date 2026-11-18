@@ -1,17 +1,24 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: maven-agi
 name: Maven AGI
 one_liner: Conversational AI agent platform for enterprise customer experience and support
+description: |-
+  Maven AGI builds enterprise AI agents that automate customer support, including a co-pilot for human agents and standalone chat and email agents. It reports resolving over 93% of customer inquiries without human intervention.
+
+  The company raised a $50 million Series B led by Dell and has a team of about 85 people.
 category: enterprise-software
 tags:
   - customer-support
   - ai-agents
+founded: 2023
 hq: Boston
+stage: Series B
 logo:
   file: logos/startups/maven-agi.png
   source_url: https://www.mavenagi.com/icon.png
   retrieved: 2026-11-18
+total_raised_usd_m: 78
 links:
   website: https://www.mavenagi.com/
   careers: https://www.mavenagi.com/careers
@@ -28,27 +35,54 @@ review:
   - "note: VentureBeat reports $28M for 2024 round (conflict with $20M from SiliconANGLE/citybiz) (https://news.google.com/rss/search?q=maven+agi+raises)"
   - "note: Leads and founding year not found"
   - "note: Site lists offices in Boston and San Francisco, no founders or founding year; Boston chosen because careers page says the Boston office is growing. (https://www.mavenagi.com/careers)"
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Existing yaml Series B date 2025-06-18 (press) vs company post 2025-06-16. Founded 2023 by Jonathan Corbin, Sami Shalabi, Eugene Mann per search snippet only (not opened). VentureBeat headline says $28M total (seed $8M led by Lux + Series A $20M led by M13 per M13 snippet); citybiz says $20M. (https://www.m13.co/article/investment-announcement-maven-agi-ai-customer-support)"
+  - "note: HQ conflict: VentureFizz describes an Austin hub; Boston per other profiles and careers page. (https://venturefizz.com/insights/discover-maven-agi-the-enterprise-ai-company-unifying-the-full-customer-journey/)"
 field_sources:
   hq: mavenagi-com
   links.careers: mavenagi-com
   links.x: mavenagi-com
   links.linkedin: mavenagi-com
+  founded: m13
+  total_raised_usd_m: maven-agi-2025-06
+  description: venturefizz
+people:
+  - person: jonathan-corbin
+    role: Co-founder and CEO
+    founder: true
+    source: venturefizz
+    confidence: medium
+  - person: sami-shalabi
+    role: Co-founder and CTO
+    founder: true
+    source: yespress
+    confidence: medium
+  - person: eugene-mann
+    role: Co-founder and CPO
+    founder: true
+    source: yespress
+    confidence: medium
 rounds:
   - round: Series B
     date: 2025-06-18
     amount_usd_m: 50
     leads: []
-    investors: []
+    investors:
+      - dell-technologies-capital
+      - cisco-investments
+      - se-ventures
+      - lux-capital
+      - m13
+      - e14-fund
     source: citybiz-2024-05
     confidence: medium
   - round: Series A
     date: 2024-05-30
     amount_usd_m: 20
     leads: []
-    investors: []
+    investors:
+      - m13
+      - lux-capital
+      - e14-fund
     source: citybiz-2024-05
     confidence: medium
 sources:
@@ -64,4 +98,29 @@ sources:
     publisher: citybiz
     kind: feed
     published: 2024-05-30
+    retrieved: 2026-11-18
+  m13:
+    url: https://www.m13.co/article/investment-announcement-maven-agi-ai-customer-support
+    title: https://www.m13.co/article/investment-announcement-maven-agi-ai-customer-support
+    publisher: M13
+    kind: press
+    retrieved: 2026-11-18
+  maven-agi-2025-06:
+    url: https://www.mavenagi.com/resources/post/series-b
+    title: https://www.mavenagi.com/resources/post/series-b
+    publisher: Maven AGI
+    kind: company
+    published: 2025-06-16
+    retrieved: 2026-11-18
+  venturefizz:
+    url: https://venturefizz.com/insights/discover-maven-agi-the-enterprise-ai-company-unifying-the-full-customer-journey/
+    title: https://venturefizz.com/insights/discover-maven-agi-the-enterprise-ai-company-unifying-the-full-customer-journey/
+    publisher: VentureFizz
+    kind: press
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/maven-agi
+    title: https://yespress.io/maven-agi
+    publisher: YesPress
+    kind: database
     retrieved: 2026-11-18

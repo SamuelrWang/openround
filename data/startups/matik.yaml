@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: matik
 name: Matik
 one_liner: AI that generates personalized presentations, documents and reports from your data
@@ -11,7 +11,9 @@ category: enterprise-software
 tags:
   - content-automation
   - presentations
+founded: 2019
 hq: San Francisco
+stage: Series A
 logo:
   file: logos/startups/matik.png
   source_url: https://cdn.prod.website-files.com/6169c25fc3b5f387dbc1b0ab/6ac47c0d272126522f9ec523_matik-logo-lg.png
@@ -34,18 +36,23 @@ review:
   - "note: Amounts not disclosed on Menlo post. Founders Nik Mijic (CEO) and Zak Stein (CTO) per same page (https://menlovc.com/perspective/our-investment-in-matik-empowering-the-enterprise-with-data-driven-documents/)"
   - "note: Seed year 2019 stated as 'Menlo's Seed round in 2019'"
   - "note: Founding year not stated on any page opened. (https://www.matik.ai/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Founders Nikola Mijic and Zak Stein. Crunchbase News snippet gives seed as about $3.1M; TechCrunch $3M used. (https://news.crunchbase.com/news/exclusive-menlo-ventures-leads-matiks-3m-seed-to-personalize-business-reports/)"
 field_sources:
   description: matik
   hq: matik
   links.x: matik
   links.linkedin: matik
+  founded: menlo-ventures
 people:
   - person: nik-mijic
     role: Co-Founder and CEO
     founder: true
     source: matik-ai
+    confidence: medium
+  - person: zak-stein
+    role: Co-founder and CTO
+    founder: true
+    source: menlo-ventures
     confidence: medium
 rounds:
   - round: Series A
@@ -54,8 +61,19 @@ rounds:
       - andreessen-horowitz
     investors:
       - menlo-ventures
+      - boxgroup
+      - oceans-ventures
+      - gtmfund
     source: menlo-ventures-2021-10
     confidence: high
+  - round: Seed
+    date: 2019-10
+    amount_usd_m: 3
+    leads:
+      - menlo-ventures
+    investors: []
+    source: techcrunch-2021-10
+    confidence: medium
   - round: Seed
     date: "2019"
     leads:
@@ -81,5 +99,18 @@ sources:
     title: Our Investment in Matik
     publisher: Menlo Ventures
     kind: company
+    published: 2021-10-13
+    retrieved: 2026-11-18
+  menlo-ventures:
+    url: https://menlovc.com/portfolio/matik/
+    title: https://menlovc.com/portfolio/matik/
+    publisher: Menlo Ventures
+    kind: press
+    retrieved: 2026-11-18
+  techcrunch-2021-10:
+    url: https://techcrunch.com/2021/10/13/matik-raises-20m-to-automate-the-process-of-creating-customized-presentations/
+    title: Matik raises $20M to automate customized presentations
+    publisher: TechCrunch
+    kind: press
     published: 2021-10-13
     retrieved: 2026-11-18
