@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: levels-health
 name: Levels Health
 one_liner: CGM, comprehensive labs and a personalized plan to improve metabolic health
@@ -11,6 +11,9 @@ category: healthcare
 tags:
   - metabolic-health
   - cgm
+founded: 2019
+hq: New York
+stage: Series A
 logo:
   file: logos/startups/levels-health.png
   source_url: https://www.google.com/s2/favicons?domain=www.levels.com&sz=128
@@ -31,16 +34,56 @@ found_via:
 review:
   - "note: Company homepage has no founded year, founders or funding; no other page retrieved (search and RSS rate-limited). (https://www.levels.com/)"
   - "note: No founder, founded year or HQ found on pages opened. Hustle headline (Feb 2024) says a SpaceX alum co-founded Levels; Verge (May 2025) says a surgeon general nominee cofounded a biowearables startup - not confirmed as Levels, so no founder flags set. (https://news.google.com/rss/search?q=Levels+Health+Casey+Means+Sam+Corcos+founded)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Series A page states a $300 million valuation without pre/post basis; left off the round. (https://www.levels.com/blog/levels-38m-series-a-driven-by-member-and-community-alignment-to-solve-metabolic-health-crisis)"
+  - "note: Company states $50M total raised at Series A time; later aggregator figure of $67M (latest funding 2024-08) unconfirmed. (https://vcbeast.com/companies/levels)"
+  - "note: Founded year and HQ from database snippets; one listing says remote-first. (https://employbl.com/companies/Levels)"
 field_sources:
   description: levels-com
   links.careers: levels-com
+  founded: vcbeast
+  hq: employbl
 people:
   - person: sam-corcos
     role: CEO
     founder: false
     source: fitt-insider
+    confidence: medium
+  - person: josh-clemente
+    role: President
+    founder: true
+    source: the-hustle
+    confidence: medium
+  - person: casey-means
+    role: Chief Medical Officer
+    founder: true
+    source: levels-2
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2023-01-31
+    amount_usd_m: 7
+    leads: []
+    investors: []
+    source: business-wire-2023-01
+    confidence: medium
+  - round: Series A
+    date: 2022-04-20
+    amount_usd_m: 38
+    leads: []
+    investors:
+      - andreessen-horowitz
+    source: levels-2022-04
+    confidence: high
+  - round: Seed
+    date: 2020-11
+    amount_usd_m: 12
+    leads:
+      - andreessen-horowitz
+    investors:
+      - marc-randolph
+      - dick-costolo
+      - michael-arrington
+    source: levels
     confidence: medium
 sources:
   levels-com:
@@ -54,4 +97,48 @@ sources:
     title: https://news.google.com/rss/search?q=Levels+Health+Casey+Means+Sam+Corcos+founded
     publisher: Fitt Insider
     kind: press
+    retrieved: 2026-11-18
+  vcbeast:
+    url: https://vcbeast.com/companies/levels
+    title: https://vcbeast.com/companies/levels
+    publisher: VCBeast
+    kind: database
+    retrieved: 2026-11-18
+  employbl:
+    url: https://employbl.com/companies/Levels
+    title: https://employbl.com/companies/Levels
+    publisher: Employbl
+    kind: database
+    retrieved: 2026-11-18
+  levels:
+    url: https://www.levels.com/press/levels-raises-12m-for-its-biowearable-device-that-monitors-glucose-in-real-time
+    title: Levels raises $12M for its biowearable device that monitors glucose in real time
+    publisher: Levels
+    kind: company
+    retrieved: 2026-11-18
+  levels-2022-04:
+    url: https://www.levels.com/blog/levels-38m-series-a-driven-by-member-and-community-alignment-to-solve-metabolic-health-crisis
+    title: Levels $38M Series A driven by member and community alignment to solve metabolic health crisis
+    publisher: Levels
+    kind: company
+    published: 2022-04-20
+    retrieved: 2026-11-18
+  business-wire-2023-01:
+    url: https://www.businesswire.com/news/home/20230131005295/en/Levels-Secures-7M-Series-A-Extension-Funding-to-Solve-Metabolic-Health-Crisis
+    title: Levels Secures $7M Series A Extension Funding to Solve Metabolic Health Crisis
+    publisher: Business Wire
+    kind: press
+    published: 2023-01-31
+    retrieved: 2026-11-18
+  the-hustle:
+    url: https://thehustle.co/this-spacex-alum-co-founded-levels-a-health-startup-that-measures-your-metabolism-in-real-time
+    title: https://thehustle.co/this-spacex-alum-co-founded-levels-a-health-startup-that-measures-your-metabolism-in-real-time
+    publisher: The Hustle
+    kind: press
+    retrieved: 2026-11-18
+  levels-2:
+    url: https://levels.com/podcasts/269-how-levels-got-its-start-as-a-company-setting-out-to-solve-the-metabolic-health-crisis-via-cgm-access-josh-clemente-ben-grynol
+    title: https://levels.com/podcasts/269-how-levels-got-its-start-as-a-company-setting-out-to-solve-the-metabolic-health-crisis-via-cgm-access-josh-clemente-ben-grynol
+    publisher: Levels
+    kind: company
     retrieved: 2026-11-18
