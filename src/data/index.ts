@@ -3,6 +3,8 @@
  * and joins it into view models. Invalid data throws, so a bad change fails the build and the last
  * good deploy stays up. Pages call these functions only.
  */
+import { existsSync, readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
 import { STARTUP_STAGES } from "./schema";
 import { formatIssue, loadStore, type Store } from "./store";
 import type { SourceDoc } from "./files";
@@ -24,6 +26,8 @@ interface Db {
   investors: Investor[];
   people: PersonProfile[];
   investorProfiles: InvestorProfile[];
+  /** The raw validated files, for the downloads. */
+  store: Store;
 }
 
 const toSource = (prefix: string, sources: Record<string, SourceDoc>) => (k: string): Source => {
@@ -107,7 +111,10 @@ function build(store: Store): Db {
       links: { website: d.links.website, careers: d.links.careers ?? "", x: d.links.x ?? "", linkedin: d.links.linkedin ?? "", instagram: d.links.instagram ?? "", github: d.links.github ?? "", youtube: d.links.youtube ?? "", other: d.links.other ?? [] },
       rounds,
       investors: [...inv.values()].sort((a, b) => b.led.length - a.led.length || b.rounds - a.rounds || a.investor.name.localeCompare(b.investor.name)),
-      people: d.people.map((p) => ({ slug: p.person, name: personRefs.get(p.person)!.name, role: p.role, founder: p.founder, hue: personRefs.get(p.person)!.hue })).sort((a, b) => Number(b.founder) - Number(a.founder)),
+      people: d.people.map((p) => {
+        const doc = store.people.find((x) => x.id === p.person);
+        return { slug: p.person, name: personRefs.get(p.person)!.name, role: p.role, founder: p.founder, hue: personRefs.get(p.person)!.hue, x: doc?.links.x ?? "", linkedin: doc?.links.linkedin ?? "" };
+      }).sort((a, b) => Number(b.founder) - Number(a.founder)),
       programs,
       roles: (roleFile?.roles ?? [])
         .filter((x) => x.status === "open")
@@ -185,16 +192,49 @@ function build(store: Store): Db {
     };
   });
 
-  return { categories, startups, investors: [...investors.values()], people, investorProfiles };
+  return { categories, startups, investors: [...investors.values()], people, investorProfiles, store };
+}
+
+/** In development the data can change under a running server; rebuild when any file in data/ changes. */
+let stamp = "";
+function dataStamp() {
+  if (process.env.NODE_ENV !== "development") return "";
+  const root = join(process.cwd(), "data");
+  let latest = 0;
+  let count = 0;
+  for (const sub of ["", "startups", "people", "investors", "roles", "news", "leads", "candidates"]) {
+    const dir = join(root, sub);
+    if (!existsSync(dir)) continue;
+    for (const f of readdirSync(dir)) {
+      if (!f.endsWith(".yaml")) continue;
+      latest = Math.max(latest, statSync(join(dir, f)).mtimeMs);
+      count++;
+    }
+  }
+  return `${count}:${latest}`;
 }
 
 function db(): Promise<Db> {
+  const now = dataStamp();
+  if (now !== stamp) {
+    stamp = now;
+    cache = null;
+  }
   cache ??= Promise.resolve().then(() => {
     const { store, errors } = loadStore();
     if (errors.length) throw new Error(`data/ has ${errors.length} errors (run npm run data:check):\n${errors.slice(0, 10).map(formatIssue).join("\n")}`);
     return build(store);
   });
   return cache;
+}
+
+/** The validated YAML as loaded, for exports. */
+export async function getStore() {
+  return (await db()).store;
+}
+/** The data's own date: the latest last_verified, so exports are deterministic (no clock reads during prerender). */
+export async function dataDate() {
+  return (await db()).store.startups.reduce((a, s) => (s.last_verified > a ? s.last_verified : a), "");
 }
 
 export async function getCategories() {
@@ -262,7 +302,7 @@ export async function related(s: Startup, n: number) {
   return (await db()).startups.filter((x) => x.slug !== s.slug && (x.category.slug === s.category.slug || x.tags.some((t) => s.tags.includes(t)))).slice(0, n);
 }
 
-/** Everything the search box can find. Written to public/search-index.json before each build. */
+/** Everything the search box can find. Served at /search-index.json (src/app/search-index.json/route.ts). */
 export async function searchIndex(): Promise<SearchItem[]> {
   const d = await db();
   const items: SearchItem[] = [];

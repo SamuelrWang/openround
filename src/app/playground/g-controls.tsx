@@ -1,7 +1,7 @@
 import { Bell, Download, Filter, Plus, SlidersHorizontal, Star, X } from "lucide-react";
 import { ChipGroup, Pagination, Segmented, StarToggle } from "@/design/interactive";
 import { Card } from "@/design/ui-page";
-import { Button, Delta, Grid, IconButton, Identity, Logo, AvatarStack, Pill, Row, SearchField, StageBadge, STAGES, Text, Tooltip } from "@/design/ui";
+import { Button, Delta, Grid, IconButton, ProfileLinks, Identity, Logo, AvatarStack, Pill, Row, SearchField, StageBadge, STAGES, Text, Tooltip } from "@/design/ui";
 import { SECTORS } from "./data";
 import { Group, Specimen } from "./specimen";
 
@@ -29,6 +29,11 @@ export function Controls() {
             <IconButton icon={Bell} label="Alerts" variant="ghost" />
             <IconButton icon={Star} label="Watch" size="sm" />
             <IconButton icon={X} label="Remove" size="sm" variant="ghost" />
+          </Row>
+          <Row gap={2}>
+            <ProfileLinks name="Erik Bernhardsson" x="https://x.com/bernhardsson" linkedin="https://www.linkedin.com/" />
+            <ProfileLinks name="Erik Bernhardsson" x="https://x.com/bernhardsson" size="md" />
+            <Text size="micro" tone="muted">ProfileLinks · hidden when no URL</Text>
           </Row>
         </Specimen>
         <Specimen name="SearchField">

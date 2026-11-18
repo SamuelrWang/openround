@@ -30,7 +30,7 @@ export function writeInvestor(doc: Record<string, unknown> & { id: string }) {
   write(dataPath("investors", `${doc.id}.yaml`), ordered(doc, ["id", "name", "type", "hq", "founded", "aum_usd_m", "logo", "links", "source", "confidence", "thesis", "funds", "program", "batches", "press", "sources"]), "investor.schema.json");
 }
 export function writePerson(doc: Record<string, unknown> & { id: string }) {
-  write(dataPath("people", `${doc.id}.yaml`), ordered(doc, ["id", "name", "headline", "location", "links", "source", "confidence", "experience", "education", "affiliations", "media", "sources"]), "person.schema.json");
+  write(dataPath("people", `${doc.id}.yaml`), ordered(doc, ["id", "name", "headline", "location", "links", "source", "confidence", "field_sources", "experience", "education", "affiliations", "media", "sources"]), "person.schema.json");
 }
 export function writeCategories(list: unknown[]) {
   write(dataPath("categories.yaml"), list, "categories.schema.json");

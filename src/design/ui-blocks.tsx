@@ -110,14 +110,14 @@ export interface Round {
   others: number;
 }
 
-/** Funding rounds, newest first. The newest dot is coral; a rumoured round is hollow. */
+/** Funding rounds, earliest first. The latest dot is coral; a rumoured round is hollow. */
 export function RoundTimeline({ rounds }: { rounds: Round[] }) {
   return (
     <div className={s.timeline}>
       {rounds.map((r, i) => (
         <div key={r.date + r.stage} className={s.tlItem}>
           <div className={s.tlRail}>
-            <span className={cx(s.tlDot, i === 0 && s.tlDotLatest, r.stage === "Announced" && s.tlDotEmpty)} />
+            <span className={cx(s.tlDot, i === rounds.length - 1 && s.tlDotLatest, r.stage === "Announced" && s.tlDotEmpty)} />
             {i < rounds.length - 1 && <span className={s.tlLine} />}
           </div>
           <div className={s.tlBody}>
@@ -241,7 +241,7 @@ export interface TimelineRound {
   source: { label: string; href: string };
 }
 
-/** Rounds newest first: amount, valuation, who led, who joined, and the source. */
+/** Rounds in time order, earliest first (pass them that way): amount, valuation, who led, who joined, and the source. The latest round gets the coral dot. */
 export function FundingTimeline({ rounds }: { rounds: TimelineRound[] }) {
   return (
     <div className={s.timeline}>
@@ -251,7 +251,7 @@ export function FundingTimeline({ rounds }: { rounds: TimelineRound[] }) {
         return (
           <div key={r.id} className={s.tlItem}>
             <div className={s.tlRail}>
-              <span className={cx(s.tlDot, i === 0 && s.tlDotLatest)} />
+              <span className={cx(s.tlDot, i === rounds.length - 1 && s.tlDotLatest)} />
               {i < rounds.length - 1 && <span className={s.tlLine} />}
             </div>
             <div className={s.tlBody}>

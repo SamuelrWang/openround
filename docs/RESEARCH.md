@@ -41,9 +41,21 @@ How every fact in `data/` is found, checked and kept fresh. The YAML files are t
 5. Review `data/leads/<id>.yaml`: open each filing, copy confirmed facts into the startup file with the filing as a source, then set `status: accepted` or `rejected`.
 6. `npm run data:check`, then open a pull request.
 
-## Filling a category
+## Research pipeline (Rule Zero: nothing from memory)
 
-A research agent (or person) fills one category end to end by following `docs/research-agent-brief.md`: check `data/candidates/<category>.yaml` and existing files, research and write the YAML, log every candidate with a decision, run `collect:logos` for the new startups, and pass `data:check`.
+Every fact comes from a page opened online, with its URL and retrieved date; model memory is never a source. Agents write only staging files (`data/_staging/<run-id>/*.json`, format `src/data/staging.ts`, schema `schemas/staging.schema.json`); one command merges them.
+
+| Stage | Who | Brief | Output |
+| --- | --- | --- | --- |
+| 1. Discover | LLM agent with web search, one per category | `docs/agents/discover.md` | candidates with a sourced decision each |
+| 2. Enrich | LLM agents with web search, ~15 startups per batch, split by job | `docs/agents/enrich-funding.md`, `docs/agents/enrich-people.md` | facts with `{value, source_url, retrieved, confidence, quote}` |
+| 3. Scripts | collectors, structured sources only | — | roles (ATS APIs), news (RSS), logos, Form D leads, YC programs |
+| 4. Verify | LLM agents re-opening sources | `docs/agents/verify.md` | confirmed / contradicted / not-stated / unreachable per fact |
+
+- `npm run data:merge -- <run-id>`: validates staging, dedupes investors (domain, then name) and people (LinkedIn, then name), inserts only missing facts into YAML without reformatting, never overwrites a differing value — disagreements go to `data/_staging/<run-id>/conflicts.md`. Single writer, so parallel agents never race.
+- `npm run data:recall`: share of `data/canaries.yaml` (Samuel's must-find list) that is tracked or appears in discovery output (`data/_staging/discovery/*.json`), matched by name or domain. `data:merge` prints it too, and turns discovery lists into `enrich-queue.json`, keeping every entry (those with `site_check: failed` are flagged `needs_site_check`, never dropped).
+- `npm run data:audit`: worklist of facts that rest on databases, Wikipedia, snippets, unconfirmed websites or unsourced candidate decisions, for Verify agents.
+- `npm run data:check -- --strict`: also fails on unsourced gaps (no founding year, candidate decisions without a page, low-confidence profiles, wording like "inferred"). It becomes the default after the cleanup pass.
 
 ## Refresh cadence
 

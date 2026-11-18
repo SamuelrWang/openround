@@ -26,7 +26,7 @@ export function Lists() {
         <Specimen name="RoundTimeline">
           <Card>
             <CardHead title="Lumenwork rounds" sub={`${money(182)} raised across 4 rounds`} end={<Button size="sm">All rounds</Button>} />
-            <RoundTimeline rounds={ROUNDS} />
+            <RoundTimeline rounds={[...ROUNDS].reverse()} />
           </Card>
         </Specimen>
         <Specimen name="FeedItem · activity">

@@ -7,6 +7,7 @@ import { basename, join, relative } from "node:path";
 import { parse } from "yaml";
 import type { z } from "zod";
 import { MIN_FOUNDED, signals } from "./inclusion";
+import { BANNED, BANNED_PUBLISHER } from "./staging";
 import { CandidatesFile, CategoriesFile, InvestorFile, LeadsFile, NewsFile, PersonFile, RolesFile, StartupFile, type CandidatesDoc, type CategoryDoc, type InvestorDoc, type LeadsDoc, type NewsDoc, type PersonDoc, type RolesDoc, type StartupDoc } from "./files";
 
 export const DATA_DIR = "data";
@@ -48,7 +49,7 @@ function read<T>(file: string, schema: z.ZodType<T>, errors: Issue[]): T | null 
   return r.data;
 }
 
-export function loadStore(root = process.cwd()): { store: Store; errors: Issue[]; warnings: Issue[] } {
+export function loadStore(root = process.cwd(), opts: { strict?: boolean } = {}): { store: Store; errors: Issue[]; warnings: Issue[] } {
   const dir = join(root, DATA_DIR);
   const errors: Issue[] = [];
   const warnings: Issue[] = [];
@@ -90,7 +91,7 @@ export function loadStore(root = process.cwd()): { store: Store; errors: Issue[]
   for (const { f, d } of people) {
     if (basename(f, ".yaml") !== d.id) err(f, "id", `must match the file name (${basename(f, ".yaml")})`);
     d.affiliations.forEach((a, i) => invById.has(a.investor) || err(f, `affiliations.${i}.investor`, `"${a.investor}" has no file in data/investors/`));
-    citations(f, d.sources, [["source", d.source], ...d.experience.map((x, i) => [`experience.${i}.source`, x.source] as [string, string]), ...d.education.map((x, i) => [`education.${i}.source`, x.source] as [string, string]), ...d.affiliations.map((x, i) => [`affiliations.${i}.source`, x.source] as [string, string])]);
+    citations(f, d.sources, [["source", d.source], ...Object.entries(d.field_sources ?? {}).map(([k, v]) => [`field_sources.${k}`, v] as [string, string]), ...d.experience.map((x, i) => [`experience.${i}.source`, x.source] as [string, string]), ...d.education.map((x, i) => [`education.${i}.source`, x.source] as [string, string]), ...d.affiliations.map((x, i) => [`affiliations.${i}.source`, x.source] as [string, string])]);
   }
 
   for (const { f, d } of startups) {
@@ -110,6 +111,7 @@ export function loadStore(root = process.cwd()): { store: Store; errors: Issue[]
     };
     cite("source", d.source);
     if (d.exit) cite("exit.source", d.exit.source);
+    for (const [field, k] of Object.entries(d.field_sources ?? {})) cite(`field_sources.${field}`, k);
     d.people.forEach((p, i) => {
       cite(`people.${i}.source`, p.source);
       if (!personById.has(p.person)) err(f, `people.${i}.person`, `"${p.person}" has no file in data/people/`);
@@ -136,8 +138,7 @@ export function loadStore(root = process.cwd()): { store: Store; errors: Issue[]
     if (!d.people.some((p) => p.founder)) warnings.push({ file: f, path: "people", message: "no founder listed" });
 
     // Inclusion rules (CONTRIBUTING.md › Inclusion)
-    if (d.founded === undefined) warnings.push({ file: f, path: "founded", message: `missing; the ${MIN_FOUNDED}+ rule is unconfirmed` });
-    else if (d.founded < MIN_FOUNDED) err(f, "founded", `${d.founded} is before ${MIN_FOUNDED}; not eligible`);
+    if (d.founded !== undefined && d.founded < MIN_FOUNDED) err(f, "founded", `${d.founded} is before ${MIN_FOUNDED}; not eligible`);
     if (!d.rounds.length) err(f, "rounds", "at least one sourced round is required");
     if (!signals(d, invById).length) err(f, "rounds", "no inclusion signal: needs ≥ $5M with an institutional investor, a top accelerator plus a later round, or press from a recognised outlet");
     const exited = d.status !== "active";
@@ -152,6 +153,28 @@ export function loadStore(root = process.cwd()): { store: Store; errors: Issue[]
       if (c.decision === "included" && (!c.startup || !ids.has(c.startup))) err(f, `items.${i}.startup`, `included candidate needs a startup id that exists in data/startups/`);
     });
   }
+
+  // Rule Zero: nothing from memory. Every source names a real page; nothing reads as estimated or inferred.
+  const strictOr = (f: string, path: string, message: string) => (opts.strict ? err(f, path, message) : warnings.push({ file: f, path, message }));
+  const sourceMaps: [string, Record<string, { url: string; title: string; publisher?: string }>][] = [
+    ...startups.map((x) => [x.f, x.d.sources] as [string, Record<string, { url: string; title: string; publisher?: string }>]),
+    ...investors.map((x) => [x.f, x.d.sources] as [string, Record<string, { url: string; title: string; publisher?: string }>]),
+    ...people.map((x) => [x.f, x.d.sources] as [string, Record<string, { url: string; title: string; publisher?: string }>]),
+  ];
+  for (const [f, map] of sourceMaps)
+    for (const [k, s] of Object.entries(map)) {
+      if (s.publisher && BANNED_PUBLISHER.test(s.publisher.trim())) err(f, `sources.${k}.publisher`, `"${s.publisher}" is not a page; Rule Zero needs the page the fact came from`);
+      if (BANNED.test(s.title)) strictOr(f, `sources.${k}.title`, `"${s.title}" reads as not sourced from a page (Rule Zero)`);
+    }
+  for (const { f, d } of startups) {
+    if (d.founded === undefined) strictOr(f, "founded", "no sourced founding year (Rule Zero: leave empty and log deferred if no page states it)");
+    if (d.confidence === "low") strictOr(f, "confidence", "low-confidence profile; verify against a page");
+  }
+  for (const { f, d } of candidates)
+    d.items.forEach((c, i) => {
+      if (BANNED.test(c.reason)) strictOr(f, `items.${i}.reason`, `"${c.reason}" reads as not sourced (Rule Zero)`);
+      if (c.decision !== "included" && !c.source_url) strictOr(f, `items.${i}.source_url`, `${c.decision} "${c.name}" needs the page that shows the reason`);
+    });
 
   for (const [label, list] of [["roles", roles], ["news", news], ["leads", leads]] as const)
     for (const { f, d } of list) {

@@ -6,7 +6,7 @@ import { getPeople, getPerson, INVESTOR_LABEL } from "@/data";
 import { PortfolioTable } from "@/design/tracker-table";
 import { ArticleList, day, EntityList, ExperienceList, month, SourceList } from "@/design/ui-blocks";
 import { Card, CardHead, Crumbs, ExternalLinks, Facts, PageHead } from "@/design/ui-page";
-import { Button, Logo, Page, Row, Split, Stack, Text } from "@/design/ui";
+import { Button, Logo, Page, ProfileLinks, Row, Split, Stack, Text } from "@/design/ui";
 
 export async function generateStaticParams() {
   return (await getPeople()).map((p) => ({ person: p.slug }));
@@ -33,9 +33,9 @@ export default async function PersonPage({ params }: PageProps<"/people/[person]
         lead={<Logo name={p.name} hue={p.hue} size="lg" face />}
         title={p.name}
         sub={[p.headline, p.location].filter(Boolean).join(" · ")}
-        end={site ? <Button href={p.links.website} icon={ExternalLink}>{site}</Button> : undefined}
+        end={<><ProfileLinks name={p.name} x={p.links.x} linkedin={p.links.linkedin} size="md" />{site && <Button href={p.links.website} icon={ExternalLink}>{site}</Button>}</>}
       />
-      <ExternalLinks label="Links" links={[{ label: "X", href: p.links.x }, { label: "LinkedIn", href: p.links.linkedin }, { label: "GitHub", href: p.links.github }, { label: "YouTube", href: p.links.youtube }]} />
+      <ExternalLinks label="Links" links={[{ label: "GitHub", href: p.links.github }, { label: "YouTube", href: p.links.youtube }]} />
 
       <Split asideFirst>
         <Stack gap={4}>

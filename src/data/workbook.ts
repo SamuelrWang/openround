@@ -1,9 +1,9 @@
 /**
- * Export only: writes the generated, read-only startups.xlsx (one sheet per entity, frozen headers,
- * filters, dropdowns). The YAML in data/ is the source of truth; never edit the export.
+ * Export only: builds the read-only startups.xlsx (one sheet per entity, frozen headers, filters,
+ * dropdowns) served at /data/startups.xlsx. The YAML in data/ is the source of truth.
  */
 import ExcelJS from "exceljs";
-import { SHEETS, type Tables } from "../../src/data/schema";
+import { SHEETS, type Tables } from "./schema";
 
 const MAX_ROWS = 5000;
 
@@ -34,10 +34,12 @@ function readme(ws: ExcelJS.Worksheet, generated: string) {
   });
 }
 
-export async function writeWorkbook(t: Tables, path: string) {
+export async function workbookBuffer(t: Tables, generated: string): Promise<Buffer> {
   const wb = new ExcelJS.Workbook();
   wb.creator = "startup-tracker";
-  readme(wb.addWorksheet("README", { properties: { tabColor: { argb: "FFFD6960" } } }), new Date().toISOString().slice(0, 10));
+  // Fixed timestamps from the data, so the export is deterministic and can be prerendered.
+  wb.created = wb.modified = new Date(`${generated || "2026-01-01"}T00:00:00Z`);
+  readme(wb.addWorksheet("README", { properties: { tabColor: { argb: "FFFD6960" } } }), generated);
   for (const def of SHEETS) {
     const ws = wb.addWorksheet(def.name, { views: [{ state: "frozen", ySplit: 1, xSplit: 1 }] });
     ws.columns = def.cols.map((c) => ({ header: c.key, key: c.key, width: c.width ?? 16 }));
@@ -71,7 +73,7 @@ export async function writeWorkbook(t: Tables, path: string) {
       }
     });
   }
-  await wb.xlsx.writeFile(path);
+  return Buffer.from(await wb.xlsx.writeBuffer());
 }
 
 export function summary(t: Tables) {

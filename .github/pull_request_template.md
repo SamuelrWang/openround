@@ -11,4 +11,4 @@
 - [ ] `npm run data:check` passes
 - [ ] Every new fact cites a source key, and every source has `url`, `title`, `kind` and `retrieved`
 - [ ] Ids are unchanged (renaming a file breaks links)
-- [ ] I did not edit generated files (`public/data/`, `schemas/` unless the schema changed) or machine-written files (`data/roles/`, `data/news/`, `data/leads/`) by hand, except to remove a wrong news item
+- [ ] I did not edit generated files (`schemas/` unless the schema changed) or machine-written files (`data/roles/`, `data/news/`, `data/leads/`) by hand, except to remove a wrong news item

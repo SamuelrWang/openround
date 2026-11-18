@@ -10,6 +10,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # Project context (read first)
 
+## RULE ZERO — NOTHING FROM MEMORY (Samuel, set rule)
+Model memory = untrusted. Can be wrong, lost, outdated. EVERY fact (founded year, founders, website, amounts, valuations, investors, status, rejection reasons too) must come from page actually opened online, with url + retrieved date. No source → leave field empty, log deferred. Estimates, "from memory", "likely" = forbidden. Snippet-only = confidence medium, still needs url. Applies to every agent, every wave, every field.
+
 ## What this
 Startup tracker site. Find + track startups by category. Open data: anyone see data, anyone suggest fix via GitHub.
 Owner: Samuel. Brand name "Atlas" = placeholder (`src/config.ts`).
@@ -26,7 +29,7 @@ Next.js 16 App Router + TypeScript. Plain CSS modules + CSS vars. No Tailwind. N
 - `data/candidates/<category>.yaml` — considered + rejected startups with reason. Check before research, no redo.
 - `schemas/` — JSON schemas. `npm run data:check` = gate: schema, cross-refs, sources, dup slugs.
 - Portfolio, lead count, co-investors, category mix, alumni, exits = COMPUTED from rounds. Never type twice.
-- xlsx / CSV / JSON = generated exports (`npm run data:export`, runs before dev + build). Never hand-edit. Never source of truth.
+- xlsx / CSV / JSON downloads + search index = route handlers built from `src/data` (`/data/startups.xlsx`, `/data/csv/<table>.csv`, `/data/startups.json`, `/search-index.json`): static at build, re-read when data/ changes in dev. No files to regenerate, cannot go stale. Never source of truth.
 - Flow: edit YAML → data:check → build snapshot. Bad data fail build, last good deploy stay live. No live streaming from sheets.
 
 ## Inclusion rules (Samuel agreed)

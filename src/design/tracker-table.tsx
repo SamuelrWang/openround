@@ -53,7 +53,7 @@ const DEAL_COLUMNS: Column<DealRow>[] = [
   { key: "amount", label: "Round size", numeric: true, sort: (r) => r.amount ?? -1, render: (r) => (r.amount !== null ? money(r.amount) : <Text tone="faint">Undisclosed</Text>) },
 ];
 
-/** An investor's deals: one row per round, newest first; rows open the startup. */
+/** An investor's deals: one row per round, earliest first; rows open the startup. */
 export function PortfolioTable({ rows, label }: { rows: DealRow[]; label: string }) {
-  return <DataTable label={label} columns={DEAL_COLUMNS} rows={rows} free initialSort={{ key: "date", dir: "desc" }} rowHref={(r) => r.href} />;
+  return <DataTable label={label} columns={DEAL_COLUMNS} rows={rows} free initialSort={{ key: "date", dir: "asc" }} rowHref={(r) => r.href} />;
 }

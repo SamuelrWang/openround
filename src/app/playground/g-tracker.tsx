@@ -68,7 +68,7 @@ export async function Tracker() {
         <Card>
           <CardHead title="Funding" sub={`${money(s.raised ?? 0)} raised`} end={<InvestorLegend />} />
           <FundingTimeline
-            rounds={s.rounds.slice(0, 3).map((r) => ({
+            rounds={s.rounds.slice(0, 3).reverse().map((r) => ({
               id: r.id,
               round: r.round,
               date: day(r.date),

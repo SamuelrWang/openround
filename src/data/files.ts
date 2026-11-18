@@ -55,6 +55,7 @@ export const PersonFile = z.strictObject({
   location: z.string().optional().describe("City or region only; never a home address"),
   links: socials.default({}),
   ...cited,
+  field_sources: z.record(z.string(), sourceKey).optional().describe("Per-field sources written by data:merge"),
   /** Untracked companies only; roles at tracked startups come from each startup's people list. */
   experience: z.array(z.strictObject({ org: z.string().min(1), role: z.string().min(1), from: date.optional(), to: date.optional(), outcome: z.string().optional().describe("e.g. Acquired by X, 2018"), ...cited })).default([]),
   education: z.array(z.strictObject({ school: z.string().min(1), degree: z.string().optional(), year: z.number().int().optional(), ...cited })).default([]),
@@ -93,6 +94,7 @@ export const StartupFile = z.strictObject({
   news_query: z.string().optional().describe("News search phrase when the name alone is ambiguous"),
   last_verified: day,
   ...cited,
+  field_sources: z.record(z.string(), sourceKey).optional().describe("Per-field sources written by data:merge, e.g. founded: crunchbase-2026-01; overrides `source` for that field"),
   people: z.array(z.strictObject({ person: slug.describe("Person id from data/people/"), role: z.string().min(1), founder: z.boolean(), from: date.optional(), to: date.optional(), ...cited })).default([]),
   rounds: z
     .array(
@@ -154,6 +156,8 @@ export const CandidatesFile = z.strictObject({
       decision: z.enum(CANDIDATE_DECISIONS),
       reason: z.string().min(1).describe("Why included, rejected or deferred, e.g. founded 2014; acquired by X 2025; below top 30"),
       startup: slug.optional().describe("Startup id when included"),
+      source_url: url.optional().describe("Rule Zero: the page that shows the reason (required for rejected and deferred in --strict)"),
+      retrieved: day.optional(),
     }),
   ),
 });
@@ -169,4 +173,4 @@ export type LeadsDoc = z.infer<typeof LeadsFile>;
 export type SourceDoc = z.infer<typeof SourceDef>;
 
 /** Key order for writing files, so diffs stay small and stable. */
-export const STARTUP_KEY_ORDER = ["id", "name", "legal_name", "one_liner", "description", "category", "tags", "founded", "hq", "stage", "status", "exit", "logo", "valuation_usd_m", "total_raised_usd_m", "links", "ats", "news_query", "last_verified", "source", "confidence", "people", "rounds", "programs", "headcount", "press", "sources"];
+export const STARTUP_KEY_ORDER = ["id", "name", "legal_name", "one_liner", "description", "category", "tags", "founded", "hq", "stage", "status", "exit", "logo", "valuation_usd_m", "total_raised_usd_m", "links", "ats", "news_query", "last_verified", "source", "confidence", "field_sources", "people", "rounds", "programs", "headcount", "press", "sources"];

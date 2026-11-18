@@ -55,6 +55,8 @@ export interface Person {
   role: string;
   founder: boolean;
   hue: Hue;
+  x: string;
+  linkedin: string;
 }
 
 export interface MediaItem {

@@ -4,7 +4,7 @@ An open dataset of startups (profiles, founders, funding rounds and participants
 
 - **Data:** plain YAML in `data/`, validated by `npm run data:check`. CC BY 4.0.
 - **Contribute:** see [CONTRIBUTING.md](CONTRIBUTING.md). Research method: [docs/RESEARCH.md](docs/RESEARCH.md).
-- **Downloads:** the build writes `public/data/startups.xlsx`, `public/data/csv/*.csv` and `public/data/startups.json`; the site serves them at `/data`.
+- **Downloads:** `/data/startups.xlsx`, `/data/csv/<table>.csv` and `/data/startups.json` are route handlers built from `data/` (static at build, live in dev), linked from `/data`.
 
 ## Layout
 
@@ -26,8 +26,8 @@ src/app/(site)/       /, /c/[category], /s/[startup], /investors, /investors/[in
 
 ```bash
 npm run data:check     # gate: schema, cross-references, sources
-npm run dev            # regenerates exports + search index, then next dev
-npm run build          # same, then next build (bad data fails the build)
+npm run dev            # next dev; pages, search and downloads re-read data/ when it changes
+npm run build          # data:check, then next build (bad data fails the build)
 npm run data:schemas   # rewrite schemas/ after changing src/data/files.ts
 npm run collect:roles | collect:news | collect:formd | collect:yc | collect:logos
 ```

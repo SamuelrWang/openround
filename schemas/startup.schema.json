@@ -192,6 +192,8 @@
             "greenhouse",
             "lever",
             "ashby",
+            "workable",
+            "rippling",
             "other",
             "none"
           ]
@@ -227,6 +229,18 @@
         "medium",
         "low"
       ]
+    },
+    "field_sources": {
+      "description": "Per-field sources written by data:merge, e.g. founded: crunchbase-2026-01; overrides `source` for that field",
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$",
+        "description": "Key into this file's sources"
+      }
     },
     "people": {
       "default": [],

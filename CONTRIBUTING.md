@@ -20,7 +20,7 @@ The data lives as plain YAML in `data/`. Anyone can correct a fact or add a star
 | `data/leads/<id>.yaml` | Unverified findings (Form D filings) for reviewers | Bot, reviewers set `status` |
 | `data/candidates/<category>.yaml` | Every company considered for a category, with decision and reason | Researchers, by PR |
 | `schemas/*.schema.json` | JSON Schema for the YAML, for editor autocomplete | Generated (`npm run data:schemas`) |
-| `public/data/` | xlsx, CSV and JSON downloads | Generated on build, never committed |
+| `/data/startups.xlsx`, `/data/csv/*.csv`, `/data/startups.json` | Downloads, built from `data/` by route handlers | Generated, nothing to commit |
 
 Editors that support the YAML language server pick up the schema from each file's first line and flag mistakes as you type.
 
@@ -76,7 +76,7 @@ Founders link to startups from the startup file (`people:` with `person: <id>`);
 ```bash
 npm install
 npm run data:check     # the gate: schema, references, sources
-npm run dev            # site at localhost:3000 (regenerates exports and the search index first)
+npm run dev            # site at localhost:3000; search and downloads follow data/ live
 ```
 
 Collectors (maintainers, or scheduled jobs):

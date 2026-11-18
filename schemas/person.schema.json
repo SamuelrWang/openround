@@ -59,6 +59,18 @@
         "low"
       ]
     },
+    "field_sources": {
+      "description": "Per-field sources written by data:merge",
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$",
+        "description": "Key into this file's sources"
+      }
+    },
     "experience": {
       "default": [],
       "type": "array",

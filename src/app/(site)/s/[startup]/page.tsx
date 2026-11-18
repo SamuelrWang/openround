@@ -6,7 +6,7 @@ import { getStartup, getStartups, INVESTOR_LABEL, related } from "@/data";
 import { ArticleList, day, FundingTimeline, HeadcountView, InvestorLegend, money, month, RoleTracker, SourceList } from "@/design/ui-blocks";
 import { Figure } from "@/design/ui-data";
 import { Card, CardHead, Crumbs, ExternalLinks, Facts, InkPanel, List, ListRow, PageHead } from "@/design/ui-page";
-import { Button, EmptyState, Identity, Logo, Page, Pill, PillLink, Prose, Row, Split, Stack, StageBadge, Text } from "@/design/ui";
+import { Button, EmptyState, Identity, Logo, Page, Pill, PillLink, ProfileLinks, Prose, Row, Split, Stack, StageBadge, Text } from "@/design/ui";
 
 export async function generateStaticParams() {
   return (await getStartups()).map((s) => ({ startup: s.slug }));
@@ -69,7 +69,7 @@ export default async function Dossier({ params }: PageProps<"/s/[startup]">) {
             <CardHead title="Funding" sub={`${s.raised !== null ? `${money(s.raised)} raised · ` : ""}${s.rounds.length} ${s.rounds.length === 1 ? "round" : "rounds"} recorded`} end={<InvestorLegend />} />
             {s.rounds.length ? (
               <FundingTimeline
-                rounds={s.rounds.map((r) => ({
+                rounds={[...s.rounds].reverse().map((r) => ({
                   id: r.id,
                   round: r.round,
                   date: day(r.date),
@@ -116,8 +116,8 @@ export default async function Dossier({ params }: PageProps<"/s/[startup]">) {
               <CardHead title="People" />
               <List>
                 {s.people.map((p) => (
-                  <ListRow key={p.slug} tight href={`/people/${p.slug}`}>
-                    <Identity name={p.name} sub={p.founder && !/founder/i.test(p.role) ? `${p.role} · Founder` : p.role} face hue={p.hue} />
+                  <ListRow key={p.slug} tight end={<ProfileLinks name={p.name} x={p.x} linkedin={p.linkedin} />}>
+                    <Identity name={p.name} href={`/people/${p.slug}`} sub={p.founder && !/founder/i.test(p.role) ? `${p.role} · Founder` : p.role} face hue={p.hue} />
                   </ListRow>
                 ))}
               </List>

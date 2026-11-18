@@ -21,13 +21,22 @@ export async function politeFetch(url: string, init: { headers?: Record<string, 
   throw new Error(`Gave up on ${url}`);
 }
 
-export async function getJson<T>(url: string, init?: Parameters<typeof politeFetch>[1]): Promise<T | null> {
-  const res = await politeFetch(url, init);
-  if (!res.ok) {
-    console.warn(`  ${res.status} ${url}`);
+export async function getJson<T>(url: string, init?: Parameters<typeof politeFetch>[1] & { quiet?: boolean }): Promise<T | null> {
+  let res: Response;
+  try {
+    res = await politeFetch(url, init);
+  } catch {
     return null;
   }
-  return (await res.json()) as T;
+  if (!res.ok) {
+    if (!init?.quiet) console.warn(`  ${res.status} ${url}`);
+    return null;
+  }
+  try {
+    return (await res.json()) as T;
+  } catch {
+    return null;
+  }
 }
 
 export function arg(name: string): string | undefined {
