@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: medra
 name: Medra
 one_liner: Autonomous robotic system that runs lab protocols for scientists
@@ -11,7 +11,9 @@ category: robotics
 tags:
   - lab-automation
   - biology
+founded: 2022
 hq: San Francisco
+stage: Series A
 logo:
   file: logos/startups/medra.png
   source_url: https://cdn.prod.website-files.com/68bf1d91684fd08a07b0d8e3/68bf1d91684fd08a07b0d94d_webclip.png
@@ -32,20 +34,51 @@ found_via:
     url: https://menlovc.com/portfolio/
     retrieved: 2026-11-17
 review:
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founded year conflicts: one timeline says 2021, another 2022 (search snippet). Chose 2022. Seed ~$11M Sep 2025 at $44M valuation per Dealroom snippet (basis unstated); Series A valuation $208M per Dealroom, basis unstated. (https://dealroom.co/companies/medra-/)"
+  - "note: Total funding figures vary: $52M, $60M+, $63M. (https://www.cbinsights.com/company/medra/financials)"
+  - "note: Business Wire gives 2025-12-11, Pulse 2.0 page says 2025-12-12. (https://pulse2.com/medra-52-million-series-a/)"
+  - "note: Most sources say 2022; one profile lists 2021. (https://yespress.io/medra)"
 field_sources:
   description: medra
   hq: medra
   links.careers: medra-ai
   links.x: medra-ai
   links.linkedin: medra-ai
+  founded: business-wire
 people:
   - person: michelle-lee
     role: CEO & Founder
     founder: true
     source: medra
     confidence: high
+rounds:
+  - round: Series A
+    date: 2025-12-11
+    amount_usd_m: 52
+    leads:
+      - human-capital
+    investors:
+      - lux-capital
+      - neo
+      - nfdg
+      - catalio-capital-management
+      - menlo-ventures
+      - "776"
+      - fusion-fund
+    source: business-wire
+    confidence: medium
+  - round: Seed
+    date: 2025-09
+    amount_usd_m: 11
+    leads: []
+    investors:
+      - lux-capital
+      - neo
+      - nfdg
+      - nat-friedman
+      - patrick-hsu
+    source: dealroom
+    confidence: medium
 sources:
   medra-ai:
     url: https://www.medra.ai/
@@ -58,4 +91,16 @@ sources:
     title: https://www.medra.ai/about
     publisher: Medra
     kind: company
+    retrieved: 2026-11-18
+  business-wire:
+    url: https://www.businesswire.com/news/home/20251211748411/en
+    title: https://www.businesswire.com/news/home/20251211748411/en
+    publisher: Business Wire
+    kind: press
+    retrieved: 2026-11-18
+  dealroom:
+    url: https://dealroom.co/companies/medra-/
+    title: https://dealroom.co/companies/medra-/
+    publisher: Dealroom
+    kind: database
     retrieved: 2026-11-18

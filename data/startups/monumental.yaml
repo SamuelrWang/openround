@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: monumental
 name: Monumental
 one_liner: Autonomous robots that lay bricks on active construction sites
@@ -13,6 +13,7 @@ tags:
   - bricklaying
 founded: 2021
 hq: Amsterdam, Netherlands
+stage: Series B
 logo:
   file: logos/startups/monumental.svg
   source_url: https://www.monumental.co/favicon.svg
@@ -30,13 +31,45 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: About page says founded in 2021 'by Salar and Sebas' (first names only) and links linkedin.com/in/salark and linkedin.com/in/sebastiaan-visser-443b91190; full names not stated, so no person entries. (https://www.monumental.co/about)"
-  - "not promoted: no sourced round"
+  - "note: SiliconANGLE body says $35M while headline and TNW/Tech.eu say $32M; used $32M. (https://tech.eu/2026/07/15/monumental-secures-32m-series-b-to-accelerate-construction-automation/)"
+  - "note: Company about page gives first names only (Salar, Sebas); full names from Fortune/other press. One source says the company was first called Terraform. (https://www.foundamental.com/portfolio/terraform)"
+  - "alt: hq = Amsterdam (https://constructiondigital.com/articles/are-bricklaying-robots-the-solution-to-labour-shortages)"
 field_sources:
   founded: monumental-co
   description: monumental
   hq: monumental-co
   total_raised_usd_m: monumental
   links.careers: monumental
+people:
+  - person: salar-al-khafaji
+    role: CEO and co-founder
+    founder: true
+    source: fortune
+    confidence: medium
+  - person: sebastiaan-visser
+    role: CTO and co-founder
+    founder: true
+    source: fortune
+    confidence: medium
+rounds:
+  - round: Series B
+    date: 2026-07-15
+    amount_usd_m: 32
+    leads:
+      - khosla-ventures
+    investors:
+      - plural
+      - hummingbird
+    source: the-next-web-2026-07
+    confidence: high
+  - round: Seed
+    date: 2024-02-15
+    amount_usd_m: 25
+    leads:
+      - plural
+    investors: []
+    source: the-next-web-2024-02
+    confidence: medium
 sources:
   monumental-co:
     url: https://www.monumental.co/
@@ -49,4 +82,24 @@ sources:
     title: https://www.monumental.co/about
     publisher: Monumental
     kind: company
+    retrieved: 2026-11-18
+  the-next-web-2026-07:
+    url: https://thenextweb.com/news/monumental-32m-khosla-bricklaying-robots-uk-us
+    title: https://thenextweb.com/news/monumental-32m-khosla-bricklaying-robots-uk-us
+    publisher: The Next Web
+    kind: press
+    published: 2026-07-15
+    retrieved: 2026-11-18
+  the-next-web-2024-02:
+    url: https://thenextweb.com/news/dutch-startup-ai-autonomous-bricklaying-robots
+    title: https://thenextweb.com/news/dutch-startup-ai-autonomous-bricklaying-robots
+    publisher: The Next Web
+    kind: press
+    published: 2024-02-15
+    retrieved: 2026-11-18
+  fortune:
+    url: https://fortune.com/2024/02/15/bricklaying-robotics-startup-monumental-emerges-from-stealth-with-25-million-venture-capital-round/
+    title: https://fortune.com/2024/02/15/bricklaying-robotics-startup-monumental-emerges-from-stealth-with-25-million-venture-capital-round/
+    publisher: Fortune
+    kind: press
     retrieved: 2026-11-18
