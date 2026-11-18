@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: variant-bio
 name: Variant Bio
 one_liner: Therapies developed by studying genes of people with exceptional health traits
@@ -11,6 +11,9 @@ category: biotech
 tags:
   - genetics
   - therapeutics
+founded: 2018
+hq: Seattle, WA
+stage: Series B
 logo:
   file: logos/startups/variant-bio.svg
   source_url: https://www.variantbio.com/dist/img/meta/logo-mark.svg
@@ -30,20 +33,47 @@ found_via:
 review:
   - "note: No round found: news feed returned only the unrelated crypto VC Variant (different company, nothing taken); company site gives no founding year/funding. Boehringer Ingelheim partnership announced 2026-01-07; founder Stephane Castel listed. (https://www.variantbio.com/)"
   - "note: Founded year and HQ not stated on site. (https://www.variantbio.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Series B $105M Nov 2021 (Caplight says Nov 1). Lead conflict: SoftBank Group (lead) vs SoftBank Vision Fund 2 + General Catalyst; leads left empty. Earlier Series A: Xconomy says $16M led by Lux Capital, startupintros says $25M Oct 2019. Totals $122.5M (Caplight) to $130M (CB Insights). (https://legacy.xconomy.com/?p=407322)"
+  - "note: Startupintros Series A $25M 2019-10 (https://startupintros.com/news/2019-10-01-variant-bio-series-a)"
+  - "note: Preqin lists $50M from Novo Nordisk 2025-01-07 (unverified, no round label). (https://www.preqin.com/data/profile/asset/variant-bio-inc-/377531)"
+  - "note: A Zonebourse page names Akhila Kosaraju, Kaja Wasik and Stephane Castel as 2018 founders but places the company in New York; not used. (https://zonebourse.com/insider/ANDREW-FARNUM-A32IK5)"
 field_sources:
   description: variantbio-com
+  founded: cb-insights
+  hq: cb-insights
 people:
   - person: stephane-castel
     role: Founder, Chief Technology Officer & Chief Scientific Officer
     founder: true
     source: variantbio-com
     confidence: high
+rounds:
+  - round: Series B
+    date: 2021-11-04
+    amount_usd_m: 105
+    leads: []
+    investors:
+      - softbank
+      - general-catalyst
+      - vulcan-capital
+    source: cb-insights-2
+    confidence: medium
 sources:
   variantbio-com:
     url: https://www.variantbio.com/
     title: Variant Bio — one-liner source
     publisher: variantbio.com
     kind: company
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/variant-bio
+    title: https://www.cbinsights.com/company/variant-bio
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  cb-insights-2:
+    url: https://www.cbinsights.com/company/variant-bio/financials
+    title: Variant Bio financials
+    publisher: CB Insights
+    kind: database
     retrieved: 2026-11-18

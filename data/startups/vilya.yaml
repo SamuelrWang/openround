@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: vilya
 name: Vilya
 one_liner: De novo macrocycle therapeutics designed with AI and synthetic biology
@@ -11,6 +11,9 @@ category: biotech
 tags:
   - macrocycles
   - ai
+founded: 2022
+hq: Seattle, WA
+stage: Series A
 logo:
   file: logos/startups/vilya.svg
   source_url: https://vilya.ai/favicon-light.svg
@@ -32,11 +35,13 @@ review:
   - wikidata_name_match
   - "note: Amount, round and investor names not stated in feed; founding year not stated on vilya.ai. CEO appointed 2023-10-17. (https://vilya.ai/)"
   - "note: Founded year and HQ not stated on vilya.ai; GeekWire headline says Seattle spinout of the Institute for Protein Design. (https://news.google.com/rss/search?q=vilya+macrocycle+founded+Baker+Harmon)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Launch round $50M Series A led by ARCH Venture Partners (date not seen). (https://www.fiercebiotech.com/biotech/arch-builds-bridge-new-class-medicines-leading-50m-investment-ai-enabled-vilya)"
+  - "note: Founded year from the September 2022 debut of Vilya with an ARCH-led Series A (snippet); not an explicit 'founded' statement. (https://www.fiercebiotech.com/biotech/arch-builds-bridge-new-class-medicines-leading-50m-investment-ai-enabled-vilya)"
 field_sources:
   description: vilya-ai
   links.linkedin: vilya-ai
+  founded: fierce-biotech
+  hq: geekwire
 people:
   - person: david-baker
     role: Scientific founder
@@ -74,6 +79,19 @@ people:
     source: vilya
     confidence: high
 rounds:
+  - round: Series A
+    date: 2024-06-05
+    amount_usd_m: 71
+    leads: []
+    investors:
+      - arch-venture-partners
+      - nventures
+      - menlo-ventures
+      - madrona
+      - lifeforce-capital
+      - altitude-life-science-ventures
+    source: biospace-2024-06
+    confidence: medium
   - round: Other
     date: 2024-06-04
     leads: []
@@ -99,4 +117,23 @@ sources:
     title: https://vilya.ai/about
     publisher: Vilya
     kind: company
+    retrieved: 2026-11-18
+  fierce-biotech:
+    url: https://www.fiercebiotech.com/biotech/arch-builds-bridge-new-class-medicines-leading-50m-investment-ai-enabled-vilya
+    title: https://www.fiercebiotech.com/biotech/arch-builds-bridge-new-class-medicines-leading-50m-investment-ai-enabled-vilya
+    publisher: Fierce Biotech
+    kind: press
+    retrieved: 2026-11-18
+  geekwire:
+    url: https://www.geekwire.com/2022/synthetic-molecules-open-way-for-new-types-of-drugs-and-vilya/
+    title: https://www.geekwire.com/2022/synthetic-molecules-open-way-for-new-types-of-drugs-and-vilya/
+    publisher: GeekWire
+    kind: press
+    retrieved: 2026-11-18
+  biospace-2024-06:
+    url: https://www.biospace.com/vilya-expands-series-a-financing-to-71-million-to-advance-computational-drug-design-and-develop-a-new-class-of-medicines
+    title: Vilya expands Series A financing to $71 million
+    publisher: BioSpace
+    kind: press
+    published: 2024-06-05
     retrieved: 2026-11-18

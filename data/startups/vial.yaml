@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: vial
 name: Vial
 one_liner: Pharma company combining computationally designed therapeutics and automated trials
@@ -11,6 +11,9 @@ category: biotech
 tags:
   - computational-design
   - trials
+founded: 2020
+hq: San Francisco, CA
+stage: Series B
 logo:
   file: logos/startups/vial.png
   source_url: https://vial.com/wp-content/uploads/2024/07/cropped-Group-47950-1-192x192.png
@@ -31,19 +34,30 @@ review:
   - "note: Possible identity/status question: vial.com has Stock Information and Investors pages (possibly public); not confirmed. (https://vial.com/mainpage-dev-black/investors-overview/)"
   - "note: Feed headlines describe Vial as a clinical-trial CRO (General Catalyst-backed); vial.com now presents as a pharma company with an IL-13 x TSLP bispecific and an investor/stock section. Same-company identity and current status unconfirmed; leads not stated. (https://vial.com/)"
   - "note: No founders, founded year or HQ on vial.com; /about 404. The LinkedIn/X handles (vialtrials) suggest a trials-company origin; unverified. (https://vial.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Founded 2020 and cumulative equity >$100M taken from search-result snippets of coverage of this release. Possible identity question: vial.com now presents as pharma with investor/stock section. (https://endpts.com/cro-startup-vial-scores-67m-series-b-led-by-general-catalyst/)"
+  - "note: Vial's earlier press (2022) describes a tech-enabled CRO; vial.com now presents as a pharma company; identity/status change unconfirmed. (https://vial.com/about-us)"
 field_sources:
   description: vial-com
   links.careers: vial-com
   links.x: vial-com
   links.linkedin: vial-com
+  founded: pr-newswire
+  hq: pr-newswire-2
+people:
+  - person: simon-burns
+    role: CEO and Co-Founder
+    founder: true
+    source: pr-newswire-2
+    confidence: medium
 rounds:
   - round: Series B
     date: 2022-11-30
     amount_usd_m: 67
     leads: []
-    investors: []
+    investors:
+      - general-catalyst
+      - byers-capital
+      - boxgroup
     source: fierce-biotech-2022-11
     confidence: medium
 sources:
@@ -59,4 +73,16 @@ sources:
     publisher: Fierce Biotech
     kind: feed
     published: 2022-11-30
+    retrieved: 2026-11-18
+  pr-newswire:
+    url: https://prnewswire.com/news-releases/vial-faster-better-cheaper-cro-powered-by-technology-announces-series-b-led-by-general-catalyst-301689979.html
+    title: https://prnewswire.com/news-releases/vial-faster-better-cheaper-cro-powered-by-technology-announces-series-b-led-by-general-catalyst-301689979.html
+    publisher: PR Newswire
+    kind: press
+    retrieved: 2026-11-18
+  pr-newswire-2:
+    url: https://prnewswire.com/news-releases/vial-ceo-and-co-founder-simon-burns-to-speak-at-the-bio-ceo--investor-conference-in-new-york-301733923.html
+    title: https://prnewswire.com/news-releases/vial-ceo-and-co-founder-simon-burns-to-speak-at-the-bio-ceo--investor-conference-in-new-york-301733923.html
+    publisher: PR Newswire
+    kind: press
     retrieved: 2026-11-18

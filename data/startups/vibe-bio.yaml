@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: vibe-bio
 name: Vibe Bio
 one_liner: AI for drug portfolio decisions and selection
@@ -11,6 +11,8 @@ category: biotech
 tags:
   - drug-portfolio
   - ai
+founded: 2022
+stage: Seed
 logo:
   file: logos/startups/vibe-bio.png
   source_url: https://vibebio.com/wp-content/uploads/2023/12/cropped-vibe-logo_reverse-192x192.png
@@ -32,14 +34,15 @@ review:
   - "note: Founding year not stated. Investor logos on site: Alley Corp, Afore Capital, Heart, Arkitekt Ventures (not confirmed as seed investors). (https://vibebio.com/about-vibe-bio/)"
   - "note: Page links STAT article dated 2022-06-23 (https://www.statnews.com/2022/06/23/with-cryptocurrency-and-nfts-decentralized-science-seeks-to-upend-drug-industry-financing/); date inferred from URL. (https://vibebio.com/resources/media/)"
   - "note: Founded year and HQ not stated; site mentions 2021 only in the origin story. (https://vibebio.com/about-vibe-bio/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Founded 2022 per search snippet; company site mentions 2021 in origin story. Dealroom lists $14M and Series A; CB Insights $12M over 2 rounds. AlleyCorp listed as investor by VCBacked only. (https://app.dealroom.co/companies/vibebio)"
+  - "note: Site mentions 2021 only in origin story; Dealroom says 2022 (launch announced 2022-06-22 per Business Wire). (https://www.businesswire.com/news/home/20220622005287/en)"
 field_sources:
   description: vibe-bio
   links.careers: vibebio-com
   links.x: vibebio-com
   links.linkedin: vibebio-com
   links.youtube: vibebio-com
+  founded: business-wire
 people:
   - person: alok-tayi
     role: Co-founder and CEO
@@ -51,12 +54,20 @@ people:
     founder: false
     source: vibe-bio
     confidence: high
+  - person: joshua-forman
+    role: Co-founder
+    founder: true
+    source: rare-daily
+    confidence: medium
 rounds:
   - round: Seed
     date: 2022-06
     amount_usd_m: 12
     leads: []
-    investors: []
+    investors:
+      - initialized-capital
+      - naval-ravikant
+      - lerer-hippeau
     source: vibe-bio-2022-06
     confidence: medium
 sources:
@@ -78,4 +89,16 @@ sources:
     publisher: Vibe Bio
     kind: company
     published: 2022-06
+    retrieved: 2026-11-18
+  business-wire:
+    url: https://www.businesswire.com/news/home/20220622005287/en
+    title: https://www.businesswire.com/news/home/20220622005287/en
+    publisher: Business Wire
+    kind: press
+    retrieved: 2026-11-18
+  rare-daily:
+    url: https://globalgenes.org/raredaily/vibe-bio-launches-to-transform-drug-development-for-patients-with-rare-diseases/
+    title: https://globalgenes.org/raredaily/vibe-bio-launches-to-transform-drug-development-for-patients-with-rare-diseases/
+    publisher: RARE Daily
+    kind: press
     retrieved: 2026-11-18
