@@ -1,12 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: ai-arena
 name: AI Arena
 one_liner: AI-powered NFT fighting game
+description: |-
+  AI Arena is an NFT fighting game made by ArenaX Labs in which players train AI characters through imitation learning and the characters then fight on their own against opponents of similar skill. The game uses a token called NRN.
+
+  ArenaX Labs was incorporated in 2021 with a $5 million seed round led by Paradigm.
 category: media-gaming
 tags:
   - nft
   - fighting-game
+founded: 2018
+stage: Undisclosed
 logo:
   file: logos/startups/ai-arena.png
   source_url: https://www.google.com/s2/favicons?domain=www.aiarena.io&sz=128
@@ -25,16 +31,51 @@ review:
   - "note: Crunchbase page returned 403; no founding year found."
   - "note: Headline only via Google News feed; investors not named. Paradigm portfolio listing is not a stated round investor."
   - "note: No founders, founded year or HQ found: site shows only title; news feed headlines only. AI Arena reported raising $11M (Binance headline, Jan 2024); funding job should source it. (https://news.google.com/rss/search?q=AI+Arena+NFT+game+founders)"
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Operated by ArenaX Labs. The $11M in headlines is the sum of the $5M seed (Oct 2021) and $6M round (Jan 2024). (https://www.vktr.com/the-wire/arenax-labs-raises-6-million-to-fund-ai-powered-games-in-round-led-by-framework-ventures)"
+  - "note: Founded year not stated on any page seen. (https://www.cbinsights.com/company/arenax-labs)"
+  - "note: ArenaX Labs incorporated in 2021 per same article; founded 2018 used as the company start. HQ not stated. (https://gamesbeat.com/ai-arena-lets-you-train-ai-characters-and-test-them-in-a-fighting-game/)"
+  - "note: Wei Xie shown as COO in a Triple Scoop interview. (https://triplescoop.beehiiv.com/p/ai-web3-nfts-came-together)"
+  - "alt: Other 2024-01 amount = 11 (https://news.google.com/rss/search?q=%22AI+Arena%22+NFT+game+raises+Paradigm)"
+field_sources:
+  description: gamesbeat
+  founded: gamesbeat
+people:
+  - person: brandon-da-silva
+    role: Co-founder
+    founder: true
+    source: gamesbeat
+    confidence: medium
+  - person: dylan-pereira
+    role: Co-founder
+    founder: true
+    source: gamesbeat
+    confidence: medium
+  - person: wei-xie
+    role: Co-founder
+    founder: true
+    source: gamesbeat
+    confidence: medium
 rounds:
   - round: Other
     date: 2024-01-18
-    amount_usd_m: 11
+    amount_usd_m: 6
     leads: []
-    investors: []
-    source: binance-2024-01
+    investors:
+      - framework-ventures
+      - sevenx-ventures
+      - funplus
+      - xterio
+      - moore-strategic-ventures
+    source: gamesbeat-2024-01
+    confidence: medium
+  - round: Seed
+    date: 2021-10
+    amount_usd_m: 5
+    leads:
+      - paradigm
+    investors:
+      - framework-ventures
+    source: yahoo-news-2021-10
     confidence: medium
 sources:
   paradigm-xyz:
@@ -49,4 +90,24 @@ sources:
     publisher: Binance
     kind: feed
     published: 2024-01-18
+    retrieved: 2026-11-18
+  gamesbeat:
+    url: https://gamesbeat.com/ai-arena-lets-you-train-ai-characters-and-test-them-in-a-fighting-game/
+    title: https://gamesbeat.com/ai-arena-lets-you-train-ai-characters-and-test-them-in-a-fighting-game/
+    publisher: GamesBeat
+    kind: press
+    retrieved: 2026-11-18
+  yahoo-news-2021-10:
+    url: https://malaysia.news.yahoo.com/paradigm-leads-5m-seed-round-160000711.html
+    title: https://malaysia.news.yahoo.com/paradigm-leads-5m-seed-round-160000711.html
+    publisher: Yahoo News
+    kind: press
+    published: 2021-10
+    retrieved: 2026-11-18
+  gamesbeat-2024-01:
+    url: https://gamesbeat.com/arenax-labs-raises-6m-to-develop-ai-powered-games/
+    title: https://gamesbeat.com/arenax-labs-raises-6m-to-develop-ai-powered-games/
+    publisher: GamesBeat
+    kind: press
+    published: 2024-01
     retrieved: 2026-11-18

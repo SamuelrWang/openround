@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: aww-inc
 name: Aww Inc.
 one_liner: Japan's first virtual human company and creative studio producing virtual human content
@@ -13,6 +13,7 @@ tags:
   - japan
 founded: 2019
 hq: Tokyo
+stage: Seed
 logo:
   file: logos/startups/aww-inc.png
   source_url: https://www.google.com/s2/favicons?domain=aww.tokyo&sz=128
@@ -31,7 +32,12 @@ found_via:
 review:
   - "note: Company page lists capital of JPY 490,000,000 but no investors or rounds. (https://aww.tokyo/company/)"
   - "note: Company page lists directors (取締役) but no one labelled founder or CEO. (https://aww.tokyo/company/)"
-  - "not promoted: no sourced round"
+  - "note: Databases disagree on totals ($1M CB Insights, $7.5M VCBacked, $6.94M Caplight); none used. (https://www.cbinsights.com/company/aww/financials)"
+  - "note: Crunchbase lists Kishimoto as Director & CEO and Moriya as Founder; CEO title conflicts. (https://www.crunchbase.com/organization/aww-eb55)"
+  - |-
+    alt: description = Aww Inc. is a Tokyo-based company that creates and manages virtual humans, working at the intersection of AI and 3DCG. It is Japan's first virtual human company and produces the virtual model Imma.
+
+    The company was founded in 2019 and lists capital of JPY 490,000,000 on its company page. (https://www.wipo.int/web/wipo-magazine/articles/digital-influencers-herald-a-new-era-of-branding-42382)
 field_sources:
   founded: aww-inc
   description: aww-inc
@@ -44,6 +50,36 @@ people:
     founder: false
     source: aww-inc
     confidence: high
+  - person: koichi-kishimoto
+    role: Co-founder
+    founder: true
+    source: wipo-magazine
+    confidence: medium
+  - person: takayuki-moriya
+    role: Representative director and president
+    founder: true
+    source: cg-world
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2024-06
+    amount_usd_m: 6
+    leads:
+      - kindred-ventures
+    investors:
+      - kanosei-ventures
+      - dawn-capital
+      - coral-capital
+    source: preqin-2024-06
+    confidence: medium
+  - round: Seed
+    date: 2020-09-03
+    amount_usd_m: 1
+    leads: []
+    investors:
+      - coral-capital
+    source: bloomberg-2020-09
+    confidence: medium
 sources:
   aww-tokyo:
     url: https://aww.tokyo/
@@ -56,4 +92,30 @@ sources:
     title: Aww Inc. company overview
     publisher: Aww Inc.
     kind: company
+    retrieved: 2026-11-18
+  bloomberg-2020-09:
+    url: https://www.bloomberg.com/news/articles/2020-09-03/virtual-star-of-porsche-ads-gets-real-venture-backing
+    title: https://www.bloomberg.com/news/articles/2020-09-03/virtual-star-of-porsche-ads-gets-real-venture-backing
+    publisher: Bloomberg
+    kind: press
+    published: 2020-09-03
+    retrieved: 2026-11-18
+  preqin-2024-06:
+    url: https://www.preqin.com/data/profile/asset/aww-inc-/389873
+    title: https://www.preqin.com/data/profile/asset/aww-inc-/389873
+    publisher: Preqin
+    kind: database
+    published: 2024-06
+    retrieved: 2026-11-18
+  wipo-magazine:
+    url: https://www.wipo.int/web/wipo-magazine/articles/digital-influencers-herald-a-new-era-of-branding-42382
+    title: https://www.wipo.int/web/wipo-magazine/articles/digital-influencers-herald-a-new-era-of-branding-42382
+    publisher: WIPO Magazine
+    kind: press
+    retrieved: 2026-11-18
+  cg-world:
+    url: https://cgworld.jp/special-feature/202502-NVIDIA-Aww.html
+    title: https://cgworld.jp/special-feature/202502-NVIDIA-Aww.html
+    publisher: CG World
+    kind: press
     retrieved: 2026-11-18

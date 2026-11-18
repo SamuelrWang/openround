@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: bonfire-studios
 name: Bonfire Studios
 one_liner: Game studio crafting games that weave pulse-pounding thrill with belonging
@@ -12,6 +12,7 @@ tags:
   - game-studio
 founded: 2016
 hq: Irvine, California
+stage: Series B
 logo:
   file: logos/startups/bonfire-studios.svg
   source_url: https://bonfirestudios.com/favicon-light.svg
@@ -31,7 +32,11 @@ found_via:
 review:
   - "note: No funding found. WSJ 2016 headline 'World of Warcraft Designer's New Startup Raises $25M' (Rob Pardo, Irvine) appears in feed but company name not confirmed in text; not used. (https://news.google.com/rss/search?q=Bonfire+Studios+Irvine+raises+a16z)"
   - "note: Wikipedia infobox says 2015; article body says 2016. GamesBeat Sep 2016 reported studio creation. (https://en.wikipedia.org/wiki/Bonfire_Studios)"
-  - "not promoted: no sourced round"
+  - "note: Wikipedia infobox says founded 2015, text says 2016. Series B amount not found; Wikipedia text states another $25M, possibly conflating with the first round. (https://en.wikipedia.org/wiki/Bonfire_Studios)"
+  - |-
+    alt: description = Bonfire Studios is an Irvine, California game studio founded by Rob Pardo, former chief creative officer at Blizzard. It builds games around cooperative play and belonging.
+
+    The studio was founded in 2016 and raised $25M from Andreessen Horowitz and Riot Games. (https://en.wikipedia.org/wiki/Rob_Pardo)
 field_sources:
   description: wikipedia
   founded: wikipedia
@@ -45,6 +50,25 @@ people:
     founder: true
     source: wikipedia
     confidence: medium
+rounds:
+  - round: Series B
+    date: 2025-01
+    leads:
+      - andreessen-horowitz
+    investors:
+      - founders-fund
+      - altos-ventures
+    source: wikipedia
+    confidence: medium
+  - round: Other
+    date: "2016"
+    amount_usd_m: 25
+    leads:
+      - andreessen-horowitz
+    investors:
+      - riot-games
+    source: built-in-la-2016
+    confidence: medium
 sources:
   bonfirestudios-com:
     url: https://bonfirestudios.com/
@@ -57,4 +81,11 @@ sources:
     title: https://en.wikipedia.org/wiki/Bonfire_Studios
     publisher: Wikipedia
     kind: database
+    retrieved: 2026-11-18
+  built-in-la-2016:
+    url: https://www.builtinla.com/articles/bonfire-studios-launches
+    title: https://www.builtinla.com/articles/bonfire-studios-launches
+    publisher: Built In LA
+    kind: press
+    published: "2016"
     retrieved: 2026-11-18

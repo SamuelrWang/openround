@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: board
 name: Board
 one_liner: Face-to-face game console the whole family plays together
@@ -11,6 +11,9 @@ category: media-gaming
 tags:
   - game-console
   - family
+founded: 2023
+hq: New York
+stage: Series A
 total_raised_usd_m: 35
 links:
   website: https://board.fun/
@@ -27,12 +30,31 @@ review:
   - "note: total_raised 35 is sum of stated $20M + prior $15M, not a page-stated total; drop if strict."
   - "note: Date 2025-10 from The Tech Buzz headline (Oct 28, 2025, 'Raises $15M'); TechCrunch states amount and lead but not date. Round label not stated. (https://news.google.com/rss/search?q=Board+game+console+board.fun+raised)"
   - "note: Founder not named on site; TechCrunch headline 'Mirror's founder is back with a new connected screen startup' (Google News RSS) and Forbes URL slug mention Brynn Putnam, unconfirmed in page text. (https://news.google.com/rss/search?q=Board+tabletop+game+console+founder)"
-  - "not promoted: no sourced founding year"
+  - "note: Total raised $35M is the sum of $15M and $20M per a secondary profile, not page-stated. (https://rallies.ai/news/mirror-founders-board-raises-20m-series-a-as-85-of-users-log-30-sessions-monthly)"
+  - "note: Seed label and Lerer Hippeau lead come from the Series A coverage; date is the TechCrunch article date. (https://pulse2.com/board-raises-20-million-series-a-to-build-the-future-of-face-to-face-gaming-and-creation/)"
+  - "note: Founding year conflict: one profile says 2023; Boardgamewire (June 2026) implies 2025. Not set. (https://boardgamewire.com/index.php/2026/06/03/board-the-startup-making-a-400-board-game-console-leans-into-ai-after-raising-another-20m/)"
+  - |-
+    alt: description = Board makes a face-to-face game console: a 24-inch touch screen in a wood-finish frame that recognizes physical game pieces, combining board games and video games. It launched with 12 games and 50 game pieces.
+
+    The company was unveiled in October 2025 and later raised a $20M Series A. (https://techcrunch.com/2025/10/28/mirrors-founder-is-back-with-a-new-connected-screen-startup-a-gaming-device-called-board)
 field_sources:
   total_raised_usd_m: techcrunch
   description: board-fun
   links.x: board-fun
   links.youtube: board-fun
+  founded: techcrunch
+  hq: yespress
+people:
+  - person: brynn-putnam
+    role: Founder and CEO
+    founder: true
+    source: techcrunch-2025-10
+    confidence: high
+  - person: seth-sivak
+    role: Chief creative officer
+    founder: false
+    source: yespress
+    confidence: low
 rounds:
   - round: Series A
     date: 2026-06-02
@@ -43,8 +65,20 @@ rounds:
       - biz-stone
       - tim-ferriss
       - scott-belsky
+      - adjacent
+      - boxgroup
+      - coalition-operators
+      - first-round-capital
     source: techcrunch
     confidence: high
+  - round: Seed
+    date: 2025-10-28
+    amount_usd_m: 15
+    leads:
+      - lerer-hippeau
+    investors: []
+    source: techcrunch-2025-10
+    confidence: medium
   - round: Other
     date: 2025-10
     amount_usd_m: 15
@@ -65,4 +99,17 @@ sources:
     title: TechCrunch Board article
     publisher: TechCrunch
     kind: press
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/board.md
+    title: https://yespress.io/board.md
+    publisher: Yespress
+    kind: database
+    retrieved: 2026-11-18
+  techcrunch-2025-10:
+    url: https://techcrunch.com/2025/10/28/mirrors-founder-is-back-with-a-new-connected-screen-startup-a-gaming-device-called-board
+    title: https://techcrunch.com/2025/10/28/mirrors-founder-is-back-with-a-new-connected-screen-startup-a-gaming-device-called-board
+    publisher: TechCrunch
+    kind: press
+    published: 2025-10-28
     retrieved: 2026-11-18

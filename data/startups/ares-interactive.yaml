@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: ares-interactive
 name: Ares Interactive
 one_liner: Mobile game developer and publisher building player-first games with live operations
@@ -13,6 +13,7 @@ tags:
   - publishing
 founded: 2024
 hq: San Francisco
+stage: Series A
 logo:
   file: logos/startups/ares-interactive.png
   source_url: https://aresinteractive.com/wp-content/uploads/2026/02/cropped-Ares-Favicon-1-192x192.jpg
@@ -32,7 +33,10 @@ found_via:
 review:
   - "note: Company about page also states a $70M Series A; investors not named on pages seen. (https://aresinteractive.com/about/)"
   - "note: Founders not named on homepage; HQ not stated, San Francisco is one of two studios. (https://aresinteractive.com/)"
-  - "not promoted: no inclusion signal"
+  - |-
+    alt: description = Ares Interactive is a next-generation game developer and publisher focused on cross-platform free-to-play games, with studios in San Francisco (7th Inning) and Berlin (Swift Games). Its flagship game is Heroes vs Hordes.
+
+    The company was founded in 2024 and raised a $70M Series A led by General Catalyst, announced in February 2026. (https://pulse2.com/ares-interactive-70-million-series-a/)
 field_sources:
   founded: aresinteractive-com
   description: aresinteractive-com
@@ -40,12 +44,25 @@ field_sources:
   links.careers: aresinteractive-com
   links.x: aresinteractive-com
   links.linkedin: aresinteractive-com
+people:
+  - person: niccolo-de-masi
+    role: Founder and executive chairman
+    founder: true
+    source: pulse-2-0
+    confidence: high
+  - person: mike-delaet
+    role: President & Chief Executive Officer
+    founder: false
+    source: ares-interactive
+    confidence: high
 rounds:
   - round: Series A
     date: 2026-02-03
     amount_usd_m: 70
     leads: []
-    investors: []
+    investors:
+      - general-catalyst
+      - niccolo-de-masi
     source: pr-newswire-2026-02
     confidence: medium
 sources:
@@ -61,4 +78,16 @@ sources:
     publisher: PR Newswire
     kind: feed
     published: 2026-02-03
+    retrieved: 2026-11-18
+  pulse-2-0:
+    url: https://pulse2.com/ares-interactive-70-million-series-a/
+    title: https://pulse2.com/ares-interactive-70-million-series-a/
+    publisher: Pulse 2.0
+    kind: press
+    retrieved: 2026-11-18
+  ares-interactive:
+    url: https://aresinteractive.com/about/
+    title: https://aresinteractive.com/about/
+    publisher: Ares Interactive
+    kind: company
     retrieved: 2026-11-18
