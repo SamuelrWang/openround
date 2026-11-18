@@ -16,6 +16,7 @@ import { join } from "node:path";
 import { isMap, isSeq, parseDocument, type Document, YAMLMap, YAMLSeq } from "yaml";
 import { InvestorFile } from "../src/data/files";
 import { get, host, insertKey, normName, plain, replaceBatchFounded, same, slug, sourceKey, type Prov } from "./lib/doc";
+import { altLine, beats, pickBest, provOf, type PickCtx } from "./lib/pick";
 import { promoteDoc, recheckTracked } from "./lib/promote";
 import { StagingFile, type StagingDoc } from "../src/data/staging";
 import { loadStore } from "../src/data/store";
@@ -158,14 +159,34 @@ const PERSON_ORDER = ["id", "name", "headline", "location", "links", "source", "
 const LINK_FIELDS = new Set(["website", "careers", "x", "linkedin", "github", "youtube"]);
 const REQUIRED_NEW = ["website", "one_liner", "description", "category", "stage"];
 
+/** Appends lines to a startup's review list (no duplicates). */
+function addReview(d: Document, root: YAMLMap, lines: Iterable<string>) {
+  const list = [...lines];
+  if (!list.length) return;
+  let review = get(root, "review") as YAMLSeq | undefined;
+  if (!isSeq(review)) {
+    insertKey(d, root, "review", []);
+    review = get(root, "review") as YAMLSeq;
+    review.flow = false;
+  }
+  const have = new Set(review.items.map((it) => String(plain(it))));
+  for (const t of list) if (!have.has(t)) review.items.push(d.createNode(t));
+}
+const investorHosts = new Set(store.investors.map((i) => (i.links.website ? host(i.links.website) : "")).filter(Boolean));
+
 /* 4. Startups */
 for (const [id, e] of staged) {
   const path = dataPath("startups", `${id}.yaml`);
   const agreed = new Map<string, FieldFact>();
+  // Samuel ruling 2026-11-18: sources disagree → pick the best-sourced value, losers to review as alt: lines.
+  const alts: string[] = [];
+  const existingSite = store.startups.find((x) => x.id === id)?.links.website;
+  const ctx: PickCtx = { website: existingSite ?? (e.fields.get("website")?.[0]?.value as string | undefined), investorHosts };
   for (const [k, list] of e.fields) {
     const distinct = list.filter((f, i) => list.findIndex((g) => sameValue(g.value, f.value, k === "website")) === i);
-    if (distinct.length > 1) conflicts.push(`- **${id}.${k}**: sources disagree: ${distinct.map(show).join(" vs ")}`);
-    else agreed.set(k, list.sort((a, b) => (a.confidence === "high" ? -1 : 1) - (b.confidence === "high" ? -1 : 1))[0]);
+    const best = pickBest(list, ctx);
+    agreed.set(k, best);
+    if (distinct.length > 1) for (const f of distinct) if (!sameValue(f.value, best.value, k === "website")) alts.push(altLine(k, f.value, f.source_url));
   }
 
   let d = doc(path);
@@ -214,7 +235,16 @@ for (const [id, e] of staged) {
       continue;
     }
     if (existing !== undefined) {
-      if (!sameValue(existing, f.value, k === "website")) conflicts.push(`- **${id}.${inLinks ? "links." : ""}${k}**: file has ${JSON.stringify(existing)}, run found ${show(f)}`);
+      if (sameValue(existing, f.value, k === "website")) continue;
+      const field = inLinks ? `links.${k}` : k;
+      const fsKey = plain((get(root, "field_sources") as YAMLMap | undefined)?.get?.(field)) as string | undefined;
+      const cur = provOf(plain(get(root, "sources")) as Record<string, { url: string; kind?: string; publisher?: string }>, fsKey);
+      if (cur && beats(f, cur, ctx)) {
+        target.set(k, f.value);
+        fieldSources().set(field, sourceKey(d, f));
+        alts.push(altLine(field, existing, cur.source_url));
+        inserted.fields++;
+      } else alts.push(altLine(field, f.value, f.source_url));
       continue;
     }
     if (inLinks) target.set(k, f.value);
@@ -241,6 +271,7 @@ for (const [id, e] of staged) {
     }
   };
   e.s.forEach(walk);
+  alts.forEach((a) => noteTexts.add(a));
   if (noteTexts.size) {
     let review = get(root, "review") as YAMLSeq | undefined;
     if (!isSeq(review)) {
@@ -268,8 +299,22 @@ for (const [id, e] of staged) {
       }) as YAMLMap | undefined;
       if (match) {
         const v = plain(match) as { amount_usd_m?: number; valuation_usd_m?: number; leads?: string[]; investors?: string[] };
-        if (r.amount_usd_m !== undefined && v.amount_usd_m !== undefined && v.amount_usd_m !== r.amount_usd_m) conflicts.push(`- **${id} ${r.round} ${r.date} amount**: file has ${v.amount_usd_m}, run found ${r.amount_usd_m} (${r.source_url})`);
-        if (r.valuation_usd_m !== undefined && v.valuation_usd_m !== undefined && v.valuation_usd_m !== r.valuation_usd_m) conflicts.push(`- **${id} ${r.round} ${r.date} valuation**: file has ${v.valuation_usd_m}, run found ${r.valuation_usd_m} (${r.source_url})`);
+        // Amount / valuation disagree: the better-sourced value wins (the round then cites that source).
+        const roundAlts: string[] = [];
+        const cur = provOf(plain(get(root, "sources")) as Record<string, { url: string; kind?: string; publisher?: string }>, (v as { source?: string }).source, (v as { confidence?: "high" | "medium" | "low" }).confidence);
+        for (const [key, label] of [["amount_usd_m", "amount"], ["valuation_usd_m", "valuation"]] as const) {
+          const theirs = r[key];
+          const ours = v[key];
+          if (theirs === undefined || ours === undefined || theirs === ours) continue;
+          if (cur && beats(r, cur, ctx)) {
+            match.set(key, theirs);
+            match.set("source", sourceKey(d, r));
+            match.set("confidence", r.confidence);
+            roundAlts.push(altLine(`${r.round} ${r.date} ${label}`, ours, cur.source_url));
+            inserted.fields++;
+          } else roundAlts.push(altLine(`${r.round} ${r.date} ${label}`, theirs, r.source_url));
+        }
+        addReview(d, root, roundAlts);
         const have = new Set([...(v.leads ?? []), ...(v.investors ?? [])]);
         const add = [...leads, ...others].filter((x) => !have.has(x));
         if (add.length) {

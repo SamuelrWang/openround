@@ -10,7 +10,7 @@ You confirm facts **only** by opening a page now and reading what it says. Your 
 3. Write one check per task.
 
 ## Write only
-`data/_staging/<run-id>/verify-<slice>.json`. Never edit `data/`. The merge step lists every check in `verify.md` and every contradiction in `conflicts.md`; a maintainer applies corrections. If you found a **better source** for a confirmed fact, also add it as an ENRICH-style fact under `startups` so the merge records it.
+`data/_staging/<run-id>/verify-<slice>.json`. Never edit `data/`. The merge step lists every check in `verify.md` and every contradiction in `conflicts.md`; a maintainer applies corrections. On a contradiction, still stage the best-sourced value (same priority as RESEARCH.md) and put the other value(s) in `notes` with URLs; merge picks one and records the rest as `alt:` lines in review. Never leave a field empty because of a conflict (Samuel ruling 2026-11-18). If you found a **better source** for a confirmed fact, also add it as an ENRICH-style fact under `startups` so the merge records it.
 
 ## Verdicts
 - `confirmed` — the page states the value. Give the page and the quote.

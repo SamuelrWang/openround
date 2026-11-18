@@ -7,7 +7,7 @@ How every fact in `data/` is found, checked and kept fresh. The YAML files are t
 1. **Every fact has a source and a date.** Facts in `data/startups/*.yaml` and `data/investors/*.yaml` (profile, people, rounds and their investors, programs, headcount) carry `source:` → a key in the same file's `sources:` map with `url`, `kind` and `retrieved`. Roles, news, press and leads carry their own `url` and date.
 2. **Primary before secondary.** The company's own announcement beats a regulator filing, which beats the press, which beats a database. Use the highest-priority source that states the fact.
 3. **Confidence is explicit.** `high`: stated by the company or a filing. `medium`: one reputable outlet or database, or a figure derived from sourced numbers (say so in the row's source). `low`: placeholder awaiting research (for example a YC import's stage).
-4. **Disagreements are recorded, not averaged.** If sources conflict (e.g. $80M vs $87M), use the higher-priority source and mention the other in the pull request.
+4. **Disagreements: pick one, record the rest** (Samuel ruling 2026-11-18). If sources conflict (e.g. $80M vs $87M), keep the higher-priority source's value (tie → higher confidence → the value already in the file); the others go to the startup's `review` as `alt:` lines with their URL. Never leave a field empty because of a conflict.
 5. **No scraping of LinkedIn, X, Instagram or other logged-in sites.** Their terms forbid it. Read them by hand and type what you see, citing the page with `kind = manual`.
 6. **Polite collectors.** Public, documented endpoints only; one generic user agent; at least 1.2 s between requests per host; back off on 429/5xx.
 
@@ -52,7 +52,7 @@ Every fact comes from a page opened online, with its URL and retrieved date; mod
 | 3. Scripts | collectors, structured sources only | — | roles (ATS APIs), news (RSS), logos, Form D leads, YC programs |
 | 4. Verify | LLM agents re-opening sources | `docs/agents/verify.md` | confirmed / contradicted / not-stated / unreachable per fact |
 
-- `npm run data:merge -- <run-id>`: validates staging, dedupes investors (domain, then name) and people (LinkedIn, then name), inserts only missing facts into YAML without reformatting, never overwrites a differing value — disagreements go to `data/_staging/<run-id>/conflicts.md`. Single writer, so parallel agents never race.
+- `npm run data:merge -- <run-id>`: validates staging, dedupes investors (domain, then name) and people (LinkedIn, then name), inserts only missing facts into YAML without reformatting, replaces a differing value only when the run's source is strictly better (`scripts/lib/pick.ts`); the losing value goes to review as an `alt:` line. Single writer, so parallel agents never race.
 - `npm run data:recall`: share of `data/canaries.yaml` (Samuel's must-find list) that is tracked or appears in discovery output (`data/_staging/discovery/*.json`), matched by name or domain. `data:merge` prints it too, and turns discovery lists into `enrich-queue.json`, keeping every entry (those with `site_check: failed` are flagged `needs_site_check`, never dropped).
 - `npm run data:audit`: worklist of facts that rest on databases, Wikipedia, snippets, unconfirmed websites or unsourced candidate decisions, for Verify agents.
 - `npm run data:check -- --strict`: also fails on unsourced gaps (no founding year, candidate decisions without a page, low-confidence profiles, wording like "inferred"). It becomes the default after the cleanup pass.

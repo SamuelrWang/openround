@@ -57,7 +57,7 @@ Order: DISCOVER → CLEAN → MERGE → ENRICH → VERIFY. Scripts for structure
    - Wikidata SPARQL by script, match on official website (P856): stock exchange → public, inception <2016 → pre_2016, dissolved → defunct. Name-only match = flag, never drop.
    - Website lookup agent for missing/bad sites. No proof = held, not on site.
    - Audit trail: `data/_staging/cleanup/dropped.json` (every drop + evidence), `held.json`.
-3. MERGE: `npm run data:merge` = single writer. Agents never write YAML in parallel. Insert only, never reformat, conflicts → `conflicts.md`, never pick silently. Slugs = name-based, suffix only on collision, old slugs → `data/redirects.yaml`.
+3. MERGE: `npm run data:merge` = single writer. Agents never write YAML in parallel. Insert only, never reformat. conflict → pick best source, alt in review (Samuel ruling). Slugs = name-based, suffix only on collision, old slugs → `data/redirects.yaml`.
 4. ENRICH (Sonnet, batches ~15 companies, split by JOB): funding+investors agent; people+socials+founded+HQ+website agent. Promote discovered → tracked when inclusion rules pass. Briefs: `docs/agents/`.
 5. SCRIPTS (no LLM): roles (Greenhouse/Lever/Ashby/Rippling, auto-detect board, prove right company), news (RSS, on-topic guard), logos, Form D, YC.
 6. VERIFY (Sonnet): `npm run data:audit` worklist → reopen each source, confirm fact. Unconfirmable → remove.

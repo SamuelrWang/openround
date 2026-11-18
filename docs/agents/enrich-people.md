@@ -34,6 +34,7 @@ ls data/people/ | grep <surname>      # existing person files
 LinkedIn and X: never scrape; only copy profile URLs linked from the pages above.
 
 ## Notes
+- **Conflicts: never leave a field empty because sources disagree** (Samuel ruling 2026-11-18). Record the best-sourced value (company page > lead investor or acquirer > SEC > top-tier press > other press > database; tie → higher confidence) and put each alternative in `notes` with its URL. A snippet with a URL is fine at `confidence: medium`; nothing from memory.
 - **Verify notes go in `notes`, never in `description`, `one_liner` or `quote`.** Doubts, contradictions, ownership or status questions: `"notes": [{ "text": "...", "source_url": "..." }]` on the startup or on the fact. Merge puts them in the startup's `review` list; they never show on the site.
 
 ## Output
