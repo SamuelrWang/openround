@@ -1,18 +1,28 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: tapi
 name: Tapi
 one_liner: Payments network for bill collection, service payments, top-ups and gift cards across Lat…
+description: |-
+  Tapi is a payments network that operates bill payments, cash in and cash out, mobile top-ups and digital gift cards across Latin America, serving companies as a technology partner.
+
+  The company says it was born in 2022. In February 2026 it was reported to have raised a US$27 million Series B backed by Kaszek and Endeavor, and in June 2025 it acquired Mastercard's Arcus cash and payments network operations in Mexico.
 category: fintech
 tags:
   - payments
   - latam
+founded: 2022
+stage: Series B
 logo:
   file: logos/startups/tapi.png
   source_url: https://tapi.la/wp-content/uploads/2024/07/cropped-tapi-Logo-databot-512x512-1-192x192.png
   retrieved: 2026-11-18
 links:
   website: https://tapi.la/
+  careers: https://taparg.notion.site/Trabaj-en-tapi-befd15c380e04c428581e3cdaa25aec9
+  x: https://twitter.com/Tapi_Latam
+  linkedin: https://www.linkedin.com/company/tapi-latam/
+  youtube: https://www.youtube.com/@tapi_latam
 last_verified: 2026-11-17
 source: tapi-la
 confidence: high
@@ -22,13 +32,51 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_truncated
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Lead not stated in the feed. (https://news.google.com/rss/search?q=Tapi+payments+latam+raises)"
+  - "note: Headlines call Tapi an Argentine fintech; HQ city not stated on its site. (https://news.google.com/rss/search?q=Tapi+Latam+payments+Mindlin+raised)"
+field_sources:
+  founded: tapi-la
+  description: tapi-la
+  links.careers: tapi-la
+  links.x: tapi-la
+  links.linkedin: tapi-la
+  links.youtube: tapi-la
+people:
+  - person: toma-s-mindlin
+    role: CEO and Co-founder
+    founder: true
+    source: tapi-la
+    confidence: medium
+rounds:
+  - round: Series B
+    date: 2026-02-04
+    amount_usd_m: 27
+    leads:
+      - kaszek
+    investors:
+      - endeavor
+    source: latamlist-2026-02
+    confidence: medium
+  - round: Series A
+    date: 2024-07-12
+    amount_usd_m: 22
+    leads: []
+    investors:
+      - kaszek
+      - andreessen-horowitz
+    source: latamlist-2026-02
+    confidence: medium
 sources:
   tapi-la:
     url: https://tapi.la/
     title: Tapi — one-liner source
     publisher: tapi.la
     kind: company
+    retrieved: 2026-11-18
+  latamlist-2026-02:
+    url: https://news.google.com/rss/search?q=Tapi+payments+latam+raises
+    title: tapi raises $27M Series B led by Kaszek
+    publisher: LatamList
+    kind: press
+    published: 2026-02-04
     retrieved: 2026-11-18
