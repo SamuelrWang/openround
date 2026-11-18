@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: tensixty-bio
 name: TenSixty Bio
 one_liner: Oncology therapeutics built on epitope-level targeting
@@ -11,7 +11,9 @@ category: biotech
 tags:
   - oncology
   - epitope
+founded: 2021
 hq: Cambridge, MA
+stage: Seed
 links:
   website: https://www.tensixty.bio/
 last_verified: 2026-11-17
@@ -24,11 +26,12 @@ found_via:
 review:
   - "note: No round amounts found. Company site lists supporters Wing Venture Capital, General Catalyst, HBM Genomics, Civilization Ventures, YK Bioventures; HQ Cambridge MA. (https://www.tensixty.bio/)"
   - "note: Team page labels the three as 'Founding team'; founded year not stated. (https://www.tensixty.bio/company.html)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Caplight is the only source naming Venture Highway as lead; other profiles name no lead. Not to be confused with TenSixteen Bio (Foresite/GV $40M Series A). (https://www.caplight.com/company/tensixty)"
+  - "note: Founded 2021 per CB Insights snippet only; Caplight shows seed Aug 2022 ($7.2M). (https://www.caplight.com/company/tensixty)"
 field_sources:
   description: tensixty-bio
   hq: tensixty-bio
+  founded: caplight
 people:
   - person: daniel-montoro
     role: Chief Executive Officer; founding team
@@ -45,6 +48,19 @@ people:
     founder: true
     source: tensixty-bio-2
     confidence: high
+rounds:
+  - round: Seed
+    date: 2022-08-24
+    amount_usd_m: 7.2
+    leads:
+      - venture-highway
+    investors:
+      - the-engine
+      - general-catalyst
+      - wing-venture-capital
+      - civilization-ventures
+    source: caplight
+    confidence: medium
 sources:
   tensixty-bio:
     url: https://www.tensixty.bio/
@@ -57,4 +73,10 @@ sources:
     title: https://www.tensixty.bio/company.html
     publisher: TenSixty Bio
     kind: company
+    retrieved: 2026-11-18
+  caplight:
+    url: https://www.caplight.com/company/tensixty
+    title: TenSixty - Caplight
+    publisher: Caplight
+    kind: database
     retrieved: 2026-11-18
