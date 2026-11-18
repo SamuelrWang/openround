@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: codat
 name: Codat
 one_liner: Turns client financial data into insights for commercial banking teams
@@ -11,6 +11,9 @@ category: fintech
 tags:
   - banking
   - data
+founded: 2017
+hq: London
+stage: Series C
 logo:
   file: logos/startups/codat.png
   source_url: https://codat.io/wp-content/uploads/2026/04/codat-favicon-300x300.png
@@ -30,17 +33,29 @@ review:
   - "note: Bloomberg Jun 2022: $825M valuation, pre/post not stated. FinTech Futures dated Mar 26 2025 headline 'Codat raises $100m from JP Morgan in Series C' may be feed-date artefact; treated as same round. (https://news.google.com/rss/search?q=Codat+raises+Series)"
   - "note: Founded year not found (Wikipedia and about pages 404). (https://news.google.com/rss/search?q=Codat+raises+Series)"
   - "note: Founded year and HQ not found. (https://codat.io)"
-  - "not promoted: no sourced founding year"
+  - "note: Founders per search: Alex Cardona, David Hoare, Peter Lord. Total over $160M raised. (https://www.pymnts.com/?p=1323121)"
 field_sources:
   description: codat
   links.linkedin: codat
   links.youtube: codat
+  founded: silicon-canals
+  hq: built-in-london
 people:
   - person: peter-lord
     role: CEO & Co-Founder
     founder: true
     source: fintech-leaders-via-google-news
     confidence: medium
+  - person: alex-cardona
+    role: COO and Co-founder
+    founder: true
+    source: index-ventures
+    confidence: high
+  - person: david-hoare
+    role: CTO and Co-founder
+    founder: true
+    source: index-ventures
+    confidence: high
 rounds:
   - round: Series C
     date: 2022-06-08
@@ -50,7 +65,16 @@ rounds:
       - jp-morgan
       - shopify
       - plaid-2
+      - j-p-morgan-growth-equity-partners
     source: pr-newswire-2022-06
+    confidence: medium
+  - round: Series B
+    date: "2021"
+    amount_usd_m: 40
+    leads:
+      - tiger-global-2
+    investors: []
+    source: fintech-futures-2021
     confidence: medium
 sources:
   codat-io:
@@ -76,5 +100,30 @@ sources:
     url: https://news.google.com/rss/search?q=Codat+founded+co-founder
     title: https://news.google.com/rss/search?q=Codat+founded+co-founder
     publisher: Fintech Leaders (via Google News)
+    kind: press
+    retrieved: 2026-11-18
+  silicon-canals:
+    url: https://siliconcanals.com/?p=76769
+    title: https://siliconcanals.com/?p=76769
+    publisher: Silicon Canals
+    kind: press
+    retrieved: 2026-11-18
+  built-in-london:
+    url: https://builtinlondon.uk/company/codat
+    title: https://builtinlondon.uk/company/codat
+    publisher: Built In London
+    kind: database
+    retrieved: 2026-11-18
+  fintech-futures-2021:
+    url: https://www.fintechfutures.com/investment-management/codat-raises-100m-from-jp-morgan-in-series-c-round
+    title: https://www.fintechfutures.com/investment-management/codat-raises-100m-from-jp-morgan-in-series-c-round
+    publisher: FinTech Futures
+    kind: press
+    published: "2021"
+    retrieved: 2026-11-18
+  index-ventures:
+    url: https://www.indexventures.com/perspectives/codat-raises-10m-build-business-data-superhighway-between-businesses-and-financial-providers/
+    title: https://www.indexventures.com/perspectives/codat-raises-10m-build-business-data-superhighway-between-businesses-and-financial-providers/
+    publisher: Index Ventures
     kind: press
     retrieved: 2026-11-18

@@ -1,12 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: clutch
 name: Clutch
 one_liner: AI-powered digital lending, account opening and member engagement for credit unions
+description: |-
+  Clutch (withclutch.com) builds a unified origination platform for credit unions, spanning loans, deposits, business accounts and member engagement, with AI-driven account opening and fraud detection.
+
+  Its about page says more than 150 credit unions rely on it, the team has over 200 employees, and it is backed by investors including TruStage and the Curql Collective. A $65M Series B was announced in January 2025.
 category: fintech
 tags:
   - credit-unions
   - lending
+founded: 2020
+hq: San Francisco
+stage: Series B
 logo:
   file: logos/startups/clutch.png
   source_url: https://withclutch.com/wp-content/uploads/2026/02/Favicon-300x300.webp
@@ -24,15 +31,34 @@ review:
   - "note: Founders per company page: Nicky Hinrichsen, Chris Coleman. Founded year not found. (https://withclutch.com/about)"
   - "note: Could not identify the credit-union lending company's website or founders. clutch.com is a different company (loyalty marketing platform); nothing taken from it. (https://www.clutch.com)"
   - "note: Press confirms credit-union AI company Clutch raised $65M Series B Jan 2025 (PR Newswire via Google News). (https://news.google.com/rss/search?q=Clutch+credit+union+AI+lending+account+opening+founder)"
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Series A $41M Apr 2021 per search summary; date disputed, not added. (https://multiples.vc/private-comps/clutch-us)"
+  - "note: HQ differs: Half Moon Bay (CB Insights) vs San Francisco. (https://www.cbinsights.com/company/withclutch)"
+  - "note: CB Insights lists HQ Half Moon Bay, CA; Built In Chicago lists Washington. San Francisco from YesPress used. (https://www.cbinsights.com/company/withclutch)"
+field_sources:
+  founded: yespress-io
+  description: clutch
+  hq: yespress-io
+people:
+  - person: nicky-hinrichsen
+    role: CEO and Co-founder
+    founder: true
+    source: clutch
+    confidence: high
+  - person: chris-coleman
+    role: CPO and Co-founder
+    founder: true
+    source: yespress
+    confidence: medium
 rounds:
   - round: Series B
     date: 2025-01-23
     amount_usd_m: 65
     leads: []
-    investors: []
+    investors:
+      - alkeon-capital-management
+      - andreessen-horowitz
+      - trustage-ventures
+      - peterson-partners
     source: pr-newswire-2025-01
     confidence: medium
 sources:
@@ -48,4 +74,22 @@ sources:
     publisher: PR Newswire
     kind: press
     published: 2025-01-23
+    retrieved: 2026-11-18
+  yespress-io:
+    url: https://yespress.io/clutch.md
+    title: https://yespress.io/clutch.md
+    publisher: yespress.io
+    kind: database
+    retrieved: 2026-11-18
+  clutch:
+    url: https://withclutch.com/company/about-us/
+    title: https://withclutch.com/company/about-us/
+    publisher: Clutch
+    kind: company
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/christopher-coleman
+    title: https://yespress.io/christopher-coleman
+    publisher: YesPress
+    kind: database
     retrieved: 2026-11-18

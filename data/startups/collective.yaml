@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: collective
 name: Collective
 one_liner: Accounting, payroll and tax back office for self-employed people
@@ -11,6 +11,9 @@ category: fintech
 tags:
   - accounting
   - self-employed
+founded: 2020
+hq: San Francisco
+stage: Series B
 logo:
   file: logos/startups/collective.png
   source_url: https://www.collective.com/images/icon.png
@@ -31,14 +34,29 @@ review:
   - "note: Founding year not found on any opened page (collective.com home/about, Pulse 2.0, news feed). Founder: Hooman Radfar (co-founder and CEO). Legal entity Collective Hub, Inc. (https://pulse2.com/collective-raises-100-million-to-build-ai-financial-os-for-solo-businesses/)"
   - "note: GetLatka estimates ~$102M raised (estimate, not used). (https://news.google.com/rss/search?q=Collective.com+raises+funding+self-employed)"
   - "note: Founding year and HQ not stated on collective.com or the Pulse 2.0 article; left empty. (https://pulse2.com/collective-raises-100-million-to-build-ai-financial-os-for-solo-businesses/)"
-  - "not promoted: no sourced founding year"
+  - "note: $60M is a growth facility (debt) from General Catalyst Customer Value Fund, classed Other. (https://www.fintechfutures.com/venture-capital-funding/collective-scores-100m-in-equity-and-debt)"
+  - "note: Earlier: $8.65M seed Sep 2020, $20M Series A May 2021, $50M Jul 2023 per search summary. (https://finsmes.com/2023/07/collective-raises-50m-in-funding.html)"
+  - "note: Founders per search: Ugur Kaner, Bugra Akcay, Hooman Radfar. (https://aiweekly.co/alerts/collective-lands-100m-to-run-solo-business-finance-with-ai)"
+  - "note: Clay lists a different founder set (adds Morgan McKendry); treated as unreliable. (https://clay.com/dossier/collective-funding)"
 field_sources:
   description: pulse-2-0
+  founded: traded
+  hq: fintech-futures
 people:
   - person: hooman-radfar
     role: Co-Founder and CEO
     founder: true
     source: pulse-2-0
+    confidence: medium
+  - person: ugur-kaner
+    role: Co-founder
+    founder: true
+    source: startup-researcher
+    confidence: medium
+  - person: bugra-akcay
+    role: Co-founder
+    founder: true
+    source: startup-researcher
     confidence: medium
 rounds:
   - round: Series B
@@ -62,6 +80,14 @@ rounds:
       - general-catalyst-customer-value-fund
     source: pulse-2-0
     confidence: high
+  - round: Other
+    date: 2026-10-29
+    amount_usd_m: 60
+    leads:
+      - general-catalyst
+    investors: []
+    source: fintech-futures-2026-10
+    confidence: medium
   - round: Other
     date: 2023-07-11
     amount_usd_m: 50
@@ -100,4 +126,29 @@ sources:
     publisher: TechCrunch
     kind: feed
     published: 2023-07-11
+    retrieved: 2026-11-18
+  traded:
+    url: https://traded.co/vc/deal/collective-secures-100-million-in-series-b-funding-co-led-by-general-catalyst-and-qed-investors/
+    title: https://traded.co/vc/deal/collective-secures-100-million-in-series-b-funding-co-led-by-general-catalyst-and-qed-investors/
+    publisher: Traded
+    kind: press
+    retrieved: 2026-11-18
+  fintech-futures:
+    url: https://www.fintechfutures.com/venture-capital-funding/collective-scores-100m-in-financing
+    title: https://www.fintechfutures.com/venture-capital-funding/collective-scores-100m-in-financing
+    publisher: FinTech Futures
+    kind: press
+    retrieved: 2026-11-18
+  fintech-futures-2026-10:
+    url: https://www.fintechfutures.com/venture-capital-funding/collective-scores-100m-in-equity-and-debt
+    title: https://www.fintechfutures.com/venture-capital-funding/collective-scores-100m-in-equity-and-debt
+    publisher: FinTech Futures
+    kind: press
+    published: 2026-10-29
+    retrieved: 2026-11-18
+  startup-researcher:
+    url: https://www.startupresearcher.com/news/collective-secures-usd100-million-to-expand-ai-financial-services
+    title: https://www.startupresearcher.com/news/collective-secures-usd100-million-to-expand-ai-financial-services
+    publisher: Startup Researcher
+    kind: press
     retrieved: 2026-11-18

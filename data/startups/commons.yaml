@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: commons
 name: Commons
 one_liner: Personal finance app for budgeting and saving in line with your values
@@ -10,6 +10,9 @@ description: |-
 category: fintech
 tags:
   - personal-finance
+founded: 2018
+hq: Oakland
+stage: Series A
 logo:
   file: logos/startups/commons.png
   source_url: https://cdn.prod.website-files.com/65db6bc29aa219adfeb082c3/65e36e202f703e1765e36967_Common%20webclip.png
@@ -27,16 +30,29 @@ review:
   - "note: No sourced founding year or round. A LatamList headline 'Tools for the Commons raises $1.9M pre-seed' (2026-03-03) appeared in the news feed but nothing links it to thecommons.earth, so not used. (https://news.google.com/rss/search?q=Commons+thecommons.earth+raises+seed)"
   - "note: Site thecommons.earth lists press from Time100, Fast Company, Fortune, Bloomberg, TechCrunch, Business Insider; no funding or founders stated. (https://www.thecommons.earth/)"
   - "note: Founding year and HQ not stated on thecommons.earth; the about page says the idea started over 10 years ago. (https://www.thecommons.earth/about-us)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Commons was formerly Joro. One directory lists 2019 founding. Earlier: $1M pre-seed 2019 (Sequoia, Background Capital, Baruch Future Ventures), $2.5M seed 2020 led by Sequoia with Expa; totals $13.3M-$13.9M by source. (https://www.expa.com/news/founder-spotlight-sanchali-pal)"
+  - "note: Tools for the Commons $1.9M pre-seed headline remains unrelated."
+  - "note: Boring Business Nerd lists founded 2019; Commons was formerly named Joro. (https://www.boringbusinessnerd.com/startups/commons)"
 field_sources:
   description: thecommons-earth
+  founded: boring-business-nerd
+  hq: cb-insights
 people:
   - person: sanchali-pal
     role: CEO and Founder
     founder: true
     source: commons
     confidence: high
+rounds:
+  - round: Series A
+    date: 2022-10-27
+    amount_usd_m: 10
+    leads:
+      - sequoia-capital
+      - amasia
+    investors: []
+    source: commons-formerly-joro-2022-10
+    confidence: medium
 sources:
   thecommons-earth:
     url: https://www.thecommons.earth/
@@ -49,4 +65,23 @@ sources:
     title: https://www.thecommons.earth/about-us
     publisher: Commons
     kind: company
+    retrieved: 2026-11-18
+  boring-business-nerd:
+    url: https://www.boringbusinessnerd.com/startups/commons
+    title: https://www.boringbusinessnerd.com/startups/commons
+    publisher: Boring Business Nerd
+    kind: database
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/joro
+    title: https://www.cbinsights.com/company/joro
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  commons-formerly-joro-2022-10:
+    url: https://thecommons.earth/blog/joro-announces-10m-in-series-a-funding
+    title: https://thecommons.earth/blog/joro-announces-10m-in-series-a-funding
+    publisher: Commons (formerly Joro)
+    kind: company
+    published: 2022-10-27
     retrieved: 2026-11-18

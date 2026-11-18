@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: capitolis
 name: Capitolis
 one_liner: Capital efficiency software helping banks improve return on equity
@@ -11,6 +11,9 @@ category: fintech
 tags:
   - capital-efficiency
   - banks
+founded: 2017
+hq: New York
+stage: Series D+
 links:
   website: https://capitolis.com/
 last_verified: 2026-11-17
@@ -29,9 +32,14 @@ review:
   - "note: Valuation not disclosed. (https://news.google.com/rss/search?q=Capitolis+raises+funding)"
   - "note: $1.9B valuation per headline; pre/post not stated. Reuters says about $2B. (https://news.google.com/rss/search?q=Capitolis+raises+funding)"
   - "note: Founded year and HQ not stated on company pages; left out. (https://capitolis.com/company/leadership/)"
-  - "not promoted: no sourced founding year"
+  - "note: Globes dates founding to 2016; most sources say 2017. (https://en.globes.co.il/en/article-israeli-fintech-co-capitolis-raises-90m-1001365745)"
+  - "note: Series D $110M Mar 2022 at $1.6B valuation per search summary; pre/post not stated, no source page opened. (https://en.globes.co.il/en/article-fintech-co-capitolis-raises-40m-1001307995)"
+  - "note: multiples.vc lists $120M Series E Oct 2026; uncorroborated. (https://multiples.vc/private-comps/capitolis)"
+  - "note: CB Insights lists founded 2016; TheOrg claims 2013 (outlier). Most sources say January 2017. (https://www.cbinsights.com/company/capitolis)"
 field_sources:
   description: capitolis
+  founded: seedtable
+  hq: mergerlinks
 people:
   - person: gil-mandelzis
     role: CEO & Founder
@@ -43,6 +51,11 @@ people:
     founder: true
     source: capitolis-2
     confidence: high
+  - person: igor-teleshevsky
+    role: Co-founder
+    founder: true
+    source: cb-insights
+    confidence: medium
 rounds:
   - round: Series E
     date: 2026-10
@@ -94,6 +107,31 @@ rounds:
     investors: []
     source: calcalistech-com-2020-09
     confidence: medium
+  - round: Series B
+    date: 2019-11
+    amount_usd_m: 40
+    leads:
+      - spark-capital
+      - svb-capital
+    investors: []
+    source: index-ventures-2019-11
+    confidence: medium
+  - round: Series A
+    date: 2018-03
+    amount_usd_m: 20
+    leads:
+      - index-ventures
+    investors: []
+    source: business-wire-2018-03
+    confidence: medium
+  - round: Seed
+    date: "2017"
+    amount_usd_m: 9
+    leads:
+      - sequoia-capital
+    investors: []
+    source: index-ventures-2017
+    confidence: medium
 sources:
   capitolis-com:
     url: https://capitolis.com/
@@ -119,4 +157,43 @@ sources:
     title: https://capitolis.com/company/
     publisher: Capitolis
     kind: company
+    retrieved: 2026-11-18
+  seedtable:
+    url: https://seedtable.com/startups/Capitolis-YXZ98WG
+    title: https://seedtable.com/startups/Capitolis-YXZ98WG
+    publisher: Seedtable
+    kind: database
+    retrieved: 2026-11-18
+  mergerlinks:
+    url: https://app.mergerlinks.com/companies/capitolis
+    title: https://app.mergerlinks.com/companies/capitolis
+    publisher: MergerLinks
+    kind: database
+    retrieved: 2026-11-18
+  index-ventures-2017:
+    url: https://www.indexventures.com/perspectives/capitolis-secures-29-million-financing-from-index-ventures-and-sequoia-capital/
+    title: https://www.indexventures.com/perspectives/capitolis-secures-29-million-financing-from-index-ventures-and-sequoia-capital/
+    publisher: Index Ventures
+    kind: company
+    published: "2017"
+    retrieved: 2026-11-18
+  business-wire-2018-03:
+    url: https://businesswire.com/news/home/20180305006115/en/Capitolis-Secures-29-million-Financing-Index-Ventures
+    title: https://businesswire.com/news/home/20180305006115/en/Capitolis-Secures-29-million-Financing-Index-Ventures
+    publisher: Business Wire
+    kind: press
+    published: 2018-03
+    retrieved: 2026-11-18
+  index-ventures-2019-11:
+    url: https://indexventures.com/perspectives/fintech-startup-capitolis-secures-40-million-financing
+    title: https://indexventures.com/perspectives/fintech-startup-capitolis-secures-40-million-financing
+    publisher: Index Ventures
+    kind: company
+    published: 2019-11
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/investor/capitolis
+    title: https://www.cbinsights.com/investor/capitolis
+    publisher: CB Insights
+    kind: database
     retrieved: 2026-11-18

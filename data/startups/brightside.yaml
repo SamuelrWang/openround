@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: brightside
 name: Brightside
 one_liner: Employer-distributed financial wellbeing support for employees' money needs
@@ -11,6 +11,9 @@ category: fintech
 tags:
   - financial-wellness
   - employee-benefits
+founded: 2017
+hq: San Francisco
+stage: Series B
 links:
   website: https://www.gobrightside.com/
   x: https://twitter.com/go_brightside
@@ -25,12 +28,16 @@ found_via:
 review:
   - wikidata_name_match
   - "note: Founding year not found. Board includes affiliates of a16z, Comcast, Trinity, Obvious Ventures. (https://www.gobrightside.com/about)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Earlier $4M raise reported without a date; not added. (https://venturebeat.com/technology/brightside-raises-4-million-to-improve-employees-financial-health)"
+  - "note: Total raised differs: ~$72.2M (CB Insights) vs $75M (Ron Levin). (https://ronlevin.substack.com/p/brightside)"
+  - "note: HQ differs: Chandler AZ (CB Insights) vs San Francisco (press releases). (https://www.cbinsights.com/company/brightside-benefit)"
+  - "note: Patsnap lists United States, California HQ and founded 2017; the Climate Pledge profile lists only United States. Founders already on file. (https://www.theclimatepledge.com/us/en/Signatories/brightside-benefit)"
 field_sources:
   description: brightside
   links.x: brightside
   links.linkedin: brightside
+  founded: cb-insights
+  hq: press-release-chandler-az-news-center
 people:
   - person: tom-spann
     role: CEO & Co-founder
@@ -57,8 +64,19 @@ rounds:
     date: 2022-11
     amount_usd_m: 33
     leads: []
-    investors: []
+    investors:
+      - obvious-ventures
     source: city-of-chandler-2022-11
+    confidence: medium
+  - round: Series A
+    date: 2020-06
+    amount_usd_m: 35.1
+    leads:
+      - andreessen-horowitz
+    investors:
+      - comcast-ventures
+      - trinity-ventures
+    source: venture-capital-access-online-2020-06
     confidence: medium
 sources:
   gobrightside-com:
@@ -79,4 +97,23 @@ sources:
     publisher: City of Chandler
     kind: press
     published: 2022-11
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/brightside-benefit
+    title: https://www.cbinsights.com/company/brightside-benefit
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  press-release-chandler-az-news-center:
+    url: https://www.chandleraz.gov/news-center/brightside-accelerates-plans-help-employers-provide-financial-care-employees-33m-series
+    title: https://www.chandleraz.gov/news-center/brightside-accelerates-plans-help-employers-provide-financial-care-employees-33m-series
+    publisher: Press release (Chandler AZ news center)
+    kind: press
+    retrieved: 2026-11-18
+  venture-capital-access-online-2020-06:
+    url: https://www.vcaonline.com/news/2020061603/brightside-raises-35-1m-in-series-a-financing-to-fuel-growth/
+    title: https://www.vcaonline.com/news/2020061603/brightside-raises-35-1m-in-series-a-financing-to-fuel-growth/
+    publisher: Venture Capital Access Online
+    kind: press
+    published: 2020-06
     retrieved: 2026-11-18

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: catena-labs
 name: Catena Labs
 one_liner: Banking and governance platform for AI agents handling payments and treasury
@@ -11,6 +11,9 @@ category: fintech
 tags:
   - ai-agents
   - banking
+founded: 2025
+hq: Boston
+stage: Series A
 logo:
   file: logos/startups/catena-labs.png
   source_url: https://catena.com/android-chrome-512x512.png
@@ -32,11 +35,16 @@ found_via:
 review:
   - "note: Founded year not stated on any page seen (catena.com about page lacks it). Founders per company page: Sean Neville (CEO), Matt Venables (CTO). Emerged from stealth May 2025. (https://catena.com/about)"
   - "note: Founded year and HQ not stated on company pages; not recorded. (https://catena.com/about)"
-  - "not promoted: no sourced founding year"
+  - "note: Founding year conflict: 2025 (emerged from stealth May 2025, chosen) vs 2021/2022 (earlier studio of founders) per search summary. (https://yespress.io/catena.md)"
+  - "note: Total funding $48M per The Block. (https://www.theblock.co/amp/post/402029/catena-labs-lands-30-million-series-a-files-for-national-trust-bank-charter-to-underpin-agentic-finance)"
+  - "note: Another source says Neville and Venables founded Catena Labs in 2021; 2022 used (three founders named). (https://cointelegraph.com/news/catena-labs-raises-18m-ai-native-financial-institution)"
+  - "alt: founded = 2022 (https://blockeden.xyz/blog/2025/10/28/catena-labs-building-the-first-ai-native-financial-institution/)"
 field_sources:
   description: catena-com
   links.x: catena-com
   links.linkedin: catena-com
+  founded: fortune-2025-05-2
+  hq: fintech-futures
 people:
   - person: sean-neville
     role: CEO
@@ -48,19 +56,27 @@ people:
     founder: true
     source: catena-labs
     confidence: high
+  - person: brice-stacey
+    role: Co-founder
+    founder: true
+    source: blockeden
+    confidence: medium
 rounds:
   - round: Series A
     date: 2026-05-20
     amount_usd_m: 30
     leads: []
-    investors: []
+    investors:
+      - acrew-capital
+      - a16z-crypto
     source: fortune-2025-05
     confidence: medium
   - round: Seed
     date: 2025-05-20
     amount_usd_m: 18
     leads: []
-    investors: []
+    investors:
+      - a16z-crypto
     source: fortune-2025-05
     confidence: medium
 sources:
@@ -82,4 +98,23 @@ sources:
     title: https://catena.com/about
     publisher: Catena Labs
     kind: company
+    retrieved: 2026-11-18
+  fortune-2025-05-2:
+    url: https://fortune.com/crypto/2025/05/20/sean-neville-catena-labs-18-million-a16z-breyer-circle-coinbase-tom-brady/
+    title: https://fortune.com/crypto/2025/05/20/sean-neville-catena-labs-18-million-a16z-breyer-circle-coinbase-tom-brady/
+    publisher: Fortune
+    kind: press
+    published: 2025-05-20
+    retrieved: 2026-11-18
+  fintech-futures:
+    url: https://www.fintechfutures.com/press-releases/circle-co-founder-sean-neville-takes-catena-labs-out-of-stealth-with-plans-to-build-the-first-ai-native-financial-institution
+    title: https://www.fintechfutures.com/press-releases/circle-co-founder-sean-neville-takes-catena-labs-out-of-stealth-with-plans-to-build-the-first-ai-native-financial-institution
+    publisher: FinTech Futures
+    kind: press
+    retrieved: 2026-11-18
+  blockeden:
+    url: https://blockeden.xyz/blog/2025/10/28/catena-labs-building-the-first-ai-native-financial-institution/
+    title: https://blockeden.xyz/blog/2025/10/28/catena-labs-building-the-first-ai-native-financial-institution/
+    publisher: BlockEden
+    kind: press
     retrieved: 2026-11-18

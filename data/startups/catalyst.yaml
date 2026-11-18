@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: catalyst
 name: Catalyst
 one_liner: Turns your beliefs into researched trading strategies that monitor events and execute
@@ -11,6 +11,8 @@ category: fintech
 tags:
   - trading
   - ai
+founded: 2025
+stage: Seed
 logo:
   file: logos/startups/catalyst.svg
   source_url: https://catalyst.app/favicon/favicon.svg?v=3
@@ -29,17 +31,36 @@ review:
   - "note: Founding year, founders, HQ not on company site. (https://catalyst.app/)"
   - "note: FinSMEs headline calls it Series A; Fortune, Dealroom, Pulse 2.0 say seed. (https://news.google.com/rss/search?q=Catalyst+catalyst.app+trading+raises)"
   - "note: Google News headlines (Fortune, Sequoia, Dealroom) report a $30M seed led by Sequoia; founders, founded year and HQ not retrieved this session. (https://news.google.com/rss/search?q=catalyst.app+trading+founder+raised)"
-  - "not promoted: no sourced founding year"
+  - "note: Founders per search summary: Justin Zheng and Dylan Iskandar. One aggregator calls the round Series A; seed reporting preferred. (https://dealroom.co/news/161249-catalyst-raises-30m-seed-to-put-ai-trading-agents-in-retail-investors-ha/)"
+  - "note: Crowdfund Insider calls the $30M round a Series A; most outlets say seed. HQ not found. (https://www.crowdfundinsider.com/?p=317222)"
 field_sources:
   description: catalyst-app
   links.x: catalyst-app
+  founded: pulse-2-0
+people:
+  - person: justin-zheng
+    role: Co-founder
+    founder: true
+    source: ai-weekly
+    confidence: medium
+  - person: dylan-iskandar
+    role: Co-founder
+    founder: true
+    source: ai-weekly
+    confidence: medium
 rounds:
   - round: Seed
     date: 2026-10
     amount_usd_m: 30
     leads:
       - sequoia-capital
-    investors: []
+    investors:
+      - jump-trading
+      - peak-xv
+      - lux-capital
+      - anti-fund
+      - coinbase-2
+      - premji-invest
     source: fortune-2026-10
     confidence: medium
 sources:
@@ -55,4 +76,16 @@ sources:
     publisher: Fortune
     kind: press
     published: 2026-10
+    retrieved: 2026-11-18
+  pulse-2-0:
+    url: https://pulse2.com/catalyst-raises-seed-round-led-by-sequoia-capital-to-build-ai-powered-investing-platform/
+    title: https://pulse2.com/catalyst-raises-seed-round-led-by-sequoia-capital-to-build-ai-powered-investing-platform/
+    publisher: Pulse 2.0
+    kind: press
+    retrieved: 2026-11-18
+  ai-weekly:
+    url: https://aiweekly.co/alerts/sequoia-leads-30m-seed-for-catalysts-retail-trading-agents
+    title: https://aiweekly.co/alerts/sequoia-leads-30m-seed-for-catalysts-retail-trading-agents
+    publisher: AI Weekly
+    kind: press
     retrieved: 2026-11-18

@@ -1,11 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: coalition
 name: Coalition
 one_liner: Cyber insurance bundled with AI coverage and proactive security services
+description: |-
+  Coalition sells cyber and technology insurance paired with security tools such as Wirespeed, Coalition Control and incident response, under what it calls Active Insurance, coverage designed to prevent digital risk before it strikes. It also offers cyber and AI coverage for enterprises and SMEs.
+
+  Its site says it recovered $158M in stolen funds for policyholders and is trusted by thousands of organizations across the US, UK, Europe and Canada.
 category: fintech
 tags:
   - cyber-insurance
+founded: 2017
+hq: San Francisco
+stage: Undisclosed
 links:
   website: https://www.coalitioninc.com/
   linkedin: https://www.linkedin.com/company/coalitioninc/
@@ -22,10 +29,14 @@ found_via:
 review:
   - "note: Valuations with no pre/post stated: $890M (May 2020), $1.75B (Mar 2021), $5B (Jul 2022); kept off rounds. Founder Joshua Motta (CEO). Founded year not found. (https://www.coalitioninc.com/about)"
   - "note: Founded year and HQ not stated on company pages. (https://www.coalitioninc.com/about)"
-  - needs description
-  - "not promoted: no sourced founding year"
+  - "note: Round valuation $5B: basis not read; field not set strictly. Total equity raised over $755M per Coalition release via Insurance Journal vs over $775M per SiliconANGLE. (https://siliconangle.com/2022/07/08/cyber-insurance-startup-coalition-valued-5b-latest-250m-funding-round/)"
+  - "note: Series E $205M Sep 2021 at $3.5B. (https://www.darkreading.com/cyberattacks-data-breaches/coalition-closes-250-million-in-series-f-funding-valuing-the-cyber-insurance-provider-at-5-billion)"
+  - "note: One source adds Maha Virudhagiri as co-founder; not confirmed elsewhere, left as non-founder. (https://www.cbinsights.com/company/coalition/people)"
 field_sources:
   links.linkedin: coalition
+  founded: insurance-journal-2022-07
+  description: coalition
+  hq: insurance-business
 people:
   - person: joshua-motta
     role: CEO & Co-Founder
@@ -37,6 +48,11 @@ people:
     founder: false
     source: coalition
     confidence: high
+  - person: john-hering
+    role: Co-founder
+    founder: true
+    source: coalition-blog
+    confidence: medium
 rounds:
   - round: Other
     date: 2025-03-03
@@ -51,7 +67,9 @@ rounds:
     amount_usd_m: 250
     leads:
       - allianz-x
-    investors: []
+    investors:
+      - valor-equity-partners
+      - kinetic-partners
     source: crunchbase-news-2020-05
     confidence: medium
   - round: Other
@@ -94,4 +112,23 @@ sources:
     publisher: Crunchbase News
     kind: press
     published: 2020-05-20
+    retrieved: 2026-11-18
+  insurance-journal-2022-07:
+    url: https://amp.insurancejournal.com/news/national/2022/07/08/675125.htm
+    title: https://amp.insurancejournal.com/news/national/2022/07/08/675125.htm
+    publisher: Insurance Journal
+    kind: press
+    published: 2022-07-08
+    retrieved: 2026-11-18
+  insurance-business:
+    url: https://www.insurancebusinessmag.com/us/companies/coalition/587387/
+    title: https://www.insurancebusinessmag.com/us/companies/coalition/587387/
+    publisher: Insurance Business
+    kind: press
+    retrieved: 2026-11-18
+  coalition-blog:
+    url: https://blog.thecoalition.com/why-we-founded-coalition/
+    title: https://blog.thecoalition.com/why-we-founded-coalition/
+    publisher: Coalition blog
+    kind: company
     retrieved: 2026-11-18

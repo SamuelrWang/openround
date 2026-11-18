@@ -1,12 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: coast
 name: Coast
 one_liner: Fuel cards, corporate cards and expense management for vehicle fleets
+description: |-
+  Coast offers fuel cards and fleet payments for US companies, with controls such as limiting purchases to fuel and tracking spend per vehicle, and a mobile app for collecting transaction data.
+
+  Its Series B post says thousands of businesses use Coast, announced a $40M Series B led by ICONIQ Growth with Synchrony as a strategic investor, and notes new partnerships with BuildOps, Sheetz and 7-Eleven.
 category: fintech
 tags:
   - fleet
   - expenses
+founded: 2020
+hq: New York
+stage: Undisclosed
 logo:
   file: logos/startups/coast.png
   source_url: https://coastpay.com/apple-icon.png?4f201814976c45ad
@@ -25,8 +32,19 @@ review:
   - wikidata_name_match
   - "note: Headline says a separate $25M raise ~Mar 2024 (4 months before Jul 2024); no dated source seen, not added. Review flag 'wikidata_name_match/has_parent' unverified; legal entity K-Dimensional Holdings Inc. Founded year not found. (https://coastpay.com/about)"
   - "note: coast.co is a parked domain; website not confirmed. No founder names found in Google News headlines (TechCrunch Jul 2024 $40M Series B). (https://news.google.com/rss/search?q=Coast+fuel+card+fleet+startup+founder)"
-  - needs description
-  - "not promoted: no sourced founding year"
+  - "note: Existing file lists a 2026-10-22 $35M round led by Thomvest sourced to a 2022 article; Thomvest was a new investor in the Jul 2024 Series B, so that round looks misdated. (https://techcrunch.com/2024/07/18/fintech-startup-coast-lands-40m-just-4-months-after-its-last-25m-raise)"
+  - "note: Founder Daniel Simon (CEO); founded year not found. Prior March 2024 raise; total reported $92M. (https://www.freightwaves.com/news/coast-closes-series-b-gets-funds-from-synchrony-for-fintech-platform)"
+  - "note: One profile lists Andrew Woolf as co-founder; single source, not added. (https://yespress.io/coast.md)"
+field_sources:
+  description: coast
+  founded: vcbacked
+  hq: coast
+people:
+  - person: daniel-simon
+    role: Founder and CEO
+    founder: true
+    source: coast
+    confidence: high
 rounds:
   - round: Other
     date: 2026-10-22
@@ -40,7 +58,14 @@ rounds:
     date: 2024-07-18
     amount_usd_m: 40
     leads: []
-    investors: []
+    investors:
+      - iconiq-growth
+      - thomvest
+      - accel
+      - insight-partners
+      - vesey-ventures
+      - avid-ventures
+      - synchrony
     source: techcrunch-2022-02
     confidence: medium
   - round: Other
@@ -63,4 +88,16 @@ sources:
     publisher: TechCrunch
     kind: press
     published: 2022-02-17
+    retrieved: 2026-11-18
+  coast:
+    url: https://coastpay.com/blog/coast-series-b-funding-news
+    title: https://coastpay.com/blog/coast-series-b-funding-news
+    publisher: Coast
+    kind: company
+    retrieved: 2026-11-18
+  vcbacked:
+    url: https://www.vcbacked.co/company/coast-new-york
+    title: https://www.vcbacked.co/company/coast-new-york
+    publisher: VCBacked
+    kind: database
     retrieved: 2026-11-18
