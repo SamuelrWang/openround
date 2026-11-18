@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: vital-bio
 name: Vital Bio
 legal_name: Vital Biosciences Inc.
@@ -7,11 +7,13 @@ one_liner: Diagnostics designed for proactive and accessible care
 description: |-
   Vital Bio (legal name Vital Biosciences Inc.) makes the VitalOne, a lab-testing device designed to deliver comprehensive lab results in minutes from a small blood sample. It combines robotics, biochemistry, computer vision and microfluidics, and is not yet available for purchase.
 
-  BetaKit reports the Toronto-based company had raised $48 million to date, with backers including Sam Altman, Marc Benioff, Lachy Groom, Northpond Ventures, Labcorp and Inovia Capital.
+  BetaKit reports the Toronto-based company had raised $48 million to date.
 category: healthcare
 tags:
   - diagnostics
+founded: 2019
 hq: Toronto, Canada
+stage: Undisclosed
 logo:
   file: logos/startups/vital-bio.png
   source_url: https://vitalbio.com/assets/favicon/android-chrome-256x256.png
@@ -34,17 +36,24 @@ review:
   - "note: Round type and round amount not stated; Bloomberg headline says investors bet $48 Million (2023-07-24), BetaKit says $48M to date. Amount left off round. (https://www.bloomberg.com/news/articles/2023-07-24/sam-altman-valley-vcs-bet-48-million-on-blood-testing-startup)"
   - "note: Founded year not stated on company site or BetaKit. A Velocity incubator release in search results says Vital raised US$48 million since inception at Velocity in 2019; not opened, so not recorded. (https://www.velocityincubator.com/news/new-diagnostic-device-provides-20-minute-blood-test-results)"
   - "note: Founders Vasu Nadella (CEO) and Mounir Koussa (VP R&D) come from search snippets of inovia.vc and thisweekinstartups.com; pages not opened. (https://www.inovia.vc/?p=750)"
-  - "not promoted: no sourced founding year"
   - "note: No new sources found this pass; existing BetaKit-based $48M total retained. (https://news.google.com/rss/search?q=Vital+Bio+raised)"
   - "note: Founded year not stated on a page seen; Velocity incubator release says Vital Bio raised US$48M since inception at Velocity in 2019 (program join, not founding). (https://www.velocityincubator.com/news/new-diagnostic-device-provides-20-minute-blood-test-results)"
+  - "note: Dealroom lists 2018 in one place and 2019 in another; most sources 2019. Dealroom also claims Sept 2024 Series B bringing total over $62M, unconfirmed. (https://dealroom.co/companies/vital-bio/)"
+  - "note: Total $48M to date per BetaKit/Axios. (https://www.axios.com/pro/health-tech-deals/2023/07/25/vital-biosciences-raises-48m-blood-testing-theranos-shadow)"
+  - "note: Dealroom also lists Dr. Emily Chen as co-founder; Waterloo caption names only four, so she is omitted. (https://dealroom.co/companies/vital-bio/)"
+  - |-
+    alt: description = Vital Bio (legal name Vital Biosciences Inc.) makes the VitalOne, a lab-testing device designed to deliver comprehensive lab results in minutes from a small blood sample. It combines robotics, biochemistry, computer vision and microfluidics, and is not yet available for purchase.
+
+    BetaKit reports the Toronto-based company had raised $48 million to date, with backers including Sam Altman, Marc Benioff, Lachy Groom, Northpond Ventures, Labcorp and Inovia Capital. (https://betakit.com/vital-biosciences-reveals-desktop-blood-testing-device-with-funding-from-openai-salesforce-ceos/)
 field_sources:
   total_raised_usd_m: betakit-2023-07
   legal_name: vitalbio-com
-  description: betakit-2023-07
+  description: vitalbio-com
   hq: betakit-2023-07
   links.careers: vitalbio-com
   links.linkedin: vitalbio-com
   links.youtube: vitalbio-com
+  founded: osler
 people:
   - person: vasu-nadella
     role: Co-founder and CEO
@@ -56,6 +65,16 @@ people:
     founder: true
     source: velocity-incubator
     confidence: high
+  - person: farnoud-kazemzadeh
+    role: Co-founder, VP Engineering
+    founder: true
+    source: university-of-waterloo
+    confidence: medium
+  - person: iman-khodadad
+    role: Co-founder
+    founder: true
+    source: university-of-waterloo
+    confidence: medium
 rounds:
   - round: Other
     date: 2023-07-26
@@ -69,6 +88,15 @@ rounds:
       - inovia-capital
       - route-66-ventures
     source: betakit-2023-07
+    confidence: medium
+  - round: Series A
+    date: 2023-07
+    amount_usd_m: 18
+    leads:
+      - lachy-groom-2
+      - northpond-ventures
+    investors: []
+    source: startupintros
     confidence: medium
 sources:
   vitalbio-com:
@@ -88,5 +116,23 @@ sources:
     url: https://www.velocityincubator.com/news/new-diagnostic-device-provides-20-minute-blood-test-results
     title: https://www.velocityincubator.com/news/new-diagnostic-device-provides-20-minute-blood-test-results
     publisher: Velocity Incubator
+    kind: press
+    retrieved: 2026-11-18
+  osler:
+    url: https://develop.osler.com/?p=15449
+    title: https://develop.osler.com/?p=15449
+    publisher: Osler
+    kind: press
+    retrieved: 2026-11-18
+  startupintros:
+    url: https://startupintros.com/news/vital-bio-series-a-2023-07
+    title: https://startupintros.com/news/vital-bio-series-a-2023-07
+    publisher: Startupintros
+    kind: database
+    retrieved: 2026-11-18
+  university-of-waterloo:
+    url: https://uwaterloo.ca/news/new-diagnostic-device-provides-20-minute-blood-test-results
+    title: https://uwaterloo.ca/news/new-diagnostic-device-provides-20-minute-blood-test-results
+    publisher: University of Waterloo
     kind: press
     retrieved: 2026-11-18

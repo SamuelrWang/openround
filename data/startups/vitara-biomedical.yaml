@@ -1,18 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: vitara-biomedical
 name: Vitara Biomedical
 one_liner: Neonatal medical technology for extremely premature newborns
 description: |-
   Vitara Biomedical is a medical technology company developing EXTEND, a neonatal support technology that surrounds extremely premature newborns in a fluid-filled environment for up to 28 days to delay air exposure while lungs and organs develop. It is built on research from the Children's Hospital of Philadelphia.
 
-  The company does not currently sell devices; its technology is an investigational device not cleared by the FDA or any other regulator.
+  It raised a $50 million Series B in November 2024 led by Sands Capital.
 category: healthcare
 tags:
   - neonatal
   - medical-devices
 founded: 2019
 hq: Philadelphia, PA
+stage: Undisclosed
 logo:
   file: logos/startups/vitara-biomedical.png
   source_url: https://static.wixstatic.com/media/779300_1879f8e79cda4bd9ba5842815cabdc0a%7Emv2.png/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_0.66_1.00_0.01/779300_1879f8e79cda4bd9ba5842815cabdc0a%7Emv2.png
@@ -30,9 +31,14 @@ found_via:
 review:
   - "note: Philadelphia company per The Inquirer; CEO Kim Rodriguez (Nov 2024). Investors and founding year not found. (https://news.google.com/rss/search?q=Vitara+Biomedical+raises)"
   - "note: No page calls anyone a founder; co-inventors listed with founder false. (https://www.vitara.com/about)"
-  - "not promoted: no inclusion signal"
+  - "note: Aggregator totals disagree ($165M Multiples, $125M, $75M, $35M); Nov 2024 round labelled Series C/other in aggregators. (https://multiples.vc/private-comps/vitara-biomedical)"
+  - "note: Founded 2019 and Philadelphia HQ already recorded. McGlone listed as founder/CEO only by Employbl; Rodriguez appointed CEO Nov 2024; unverified. (https://www.employbl.com/companies/vitara-biomedical)"
+  - |-
+    alt: description = Vitara Biomedical is a medical technology company developing EXTEND, a neonatal support technology that surrounds extremely premature newborns in a fluid-filled environment for up to 28 days to delay air exposure while lungs and organs develop. It is built on research from the Children's Hospital of Philadelphia.
+
+    The company does not currently sell devices; its technology is an investigational device not cleared by the FDA or any other regulator. (https://www.vitara.com/about)
 field_sources:
-  description: vitara-biomedical
+  description: vitara-com
   founded: vitara-biomedical
   hq: vitara-biomedical
   links.linkedin: vitara-com
@@ -52,12 +58,22 @@ people:
     founder: false
     source: vitara-biomedical
     confidence: high
+  - person: jim-mcglone
+    role: Founder (per job-board profile)
+    founder: true
+    source: employbl
+    confidence: low
 rounds:
   - round: Other
     date: 2024-11-19
     amount_usd_m: 50
     leads: []
-    investors: []
+    investors:
+      - sands-capital
+      - gv
+      - first-spark-ventures
+      - flerie
+      - khosla-ventures
     source: the-business-journals-2022-08
     confidence: medium
   - round: Other
@@ -86,4 +102,10 @@ sources:
     publisher: The Business Journals
     kind: press
     published: 2022-08-09
+    retrieved: 2026-11-18
+  employbl:
+    url: https://www.employbl.com/companies/vitara-biomedical
+    title: https://www.employbl.com/companies/vitara-biomedical
+    publisher: Employbl
+    kind: database
     retrieved: 2026-11-18

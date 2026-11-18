@@ -1,16 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: welltheory
 name: WellTheory
 one_liner: Membership program supporting autoimmune lifestyle care
 description: |-
   WellTheory provides evidence-based nutrition and lifestyle coaching for people with autoimmune conditions. Care is delivered by registered dietitians.
 
-  Its site names Ellen Rudolph as founder.
+  It raised $14 million in October 2025, per Newsweek.
 category: healthcare
 tags:
   - autoimmune
   - membership
+founded: 2022
+stage: Undisclosed
 logo:
   file: logos/startups/welltheory.png
   source_url: https://cdn.prod.website-files.com/606b0c58344d153f2b31bfef/61508ed1c480f047cd928452_home.png
@@ -30,10 +32,18 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: Founded year and HQ not stated on site; /about returned 404. (https://www.welltheory.com/)"
-  - "not promoted: no sourced founding year"
+  - "note: Seed ~$7.2M led by Accel (date not seen). One source names a 'Claire Rudolph' as co-founder; unconfirmed. (https://pulse2.com/welltheory-ellen-rudolph-profile/)"
+  - "note: Founded year conflicts: CB Insights and Prospeo say 2021; Ellen Rudolph's speaker bio says launched 2022; YesPress says 2020 (used, low confidence). (https://www.cbinsights.com/company/welltheory)"
+  - "note: HQ conflicts: CB Insights Atherton CA; another profile San Francisco; a job site Austin TX; omitted. (https://www.cbinsights.com/company/welltheory)"
+  - "alt: founded = 2020 (https://yespress.io/welltheory.md)"
+  - |-
+    alt: description = WellTheory provides evidence-based nutrition and lifestyle coaching for people with autoimmune conditions. Care is delivered by registered dietitians.
+
+    Its site names Ellen Rudolph as founder. (https://www.welltheory.com/)
 field_sources:
   total_raised_usd_m: newsweek-2025-10
   description: welltheory-com
+  founded: pulse-2-0
 people:
   - person: ellen-rudolph
     role: Founder
@@ -51,11 +61,27 @@ rounds:
       - 7wireventures
     source: newsweek-2025-10
     confidence: medium
+  - round: Series A
+    date: 2025-10-14
+    amount_usd_m: 14
+    leads:
+      - general-catalyst
+    investors:
+      - 7wireventures
+      - accel
+    source: business-wire
+    confidence: high
   - round: Other
     date: 2025-05-22
     amount_usd_m: 5
     leads: []
-    investors: []
+    investors:
+      - samsung-ventures
+      - opal-ventures
+      - up2-fund
+      - accel
+      - ovo-fund
+      - boxgroup
     source: newsweek-2025-10
     confidence: medium
 sources:
@@ -71,4 +97,16 @@ sources:
     publisher: Newsweek
     kind: press
     published: 2025-10-14
+    retrieved: 2026-11-18
+  pulse-2-0:
+    url: https://pulse2.com/welltheory-ellen-rudolph-profile/
+    title: https://pulse2.com/welltheory-ellen-rudolph-profile/
+    publisher: Pulse 2.0
+    kind: press
+    retrieved: 2026-11-18
+  business-wire:
+    url: https://www.businesswire.com/news/home/20251014695952/en
+    title: https://www.businesswire.com/news/home/20251014695952/en
+    publisher: Business Wire
+    kind: company
     retrieved: 2026-11-18

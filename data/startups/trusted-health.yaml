@@ -1,17 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: trusted-health
 name: Trusted Health
 one_liner: Marketplace matching nurses and allied professionals with travel and contract jobs
 description: |-
   Trusted Health runs a platform connecting nurses and allied clinicians to travel and contract jobs, and Trusted Works, a staffing and scheduling product for health systems.
 
-  In July 2024 Staffing Industry Analysts reported it secured $149 million in new investments, and in August 2026 reported it acquired scheduling platform ShiftOS.
+  In July 2024 Staffing Industry Analysts reported it secured $149 million in new investments, and in 2026 reported it acquired scheduling platform ShiftOS.
 category: healthcare
 tags:
   - staffing
   - nursing
+founded: 2017
 hq: San Francisco, CA
+stage: Series C
 logo:
   file: logos/startups/trusted-health.svg
   source_url: https://www.trustedhealth.com/favicon.svg
@@ -30,25 +32,54 @@ found_via:
 review:
   - "note: Company site lists 17 backers incl. Craft Ventures, Felicis, StepStone, Founder Collective, Town Hall Ventures, Valor Equity Partners; no rounds or founded year stated. (https://www.trustedhealth.com/about)"
   - "note: Founded year not found. (https://www.trustedhealth.com/about)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Founders disagree: Preqin lists Lennie Sliwinski (CEO), Matt Pierce, Michael Peters; Pulse2 says Matt Pierce CEO and Sliwinski president. Series C lead: Greenspring (most sources) vs StepStone (Preqin). (https://pulse2.com/trusted-health-raises-20-million/?noamp=mobile)"
+  - "note: Unannounced $55M Series B led by Craft Ventures and Felicis; total reported ~$175M. (https://www.mobihealthnews.com/news/trusted-health-announces-149m-funding-nurse-work-platform-and-other-digital-health-fundings)"
+  - "note: $149M announced = $94M Series C plus $55M earlier Series B per search summary of MobiHealthNews. (https://www.mobihealthnews.com/news/trusted-health-announces-149m-funding-nurse-work-platform-and-other-digital-health-fundings)"
+  - "note: One source gives founded 2002 (growthtalent.org), judged a data error; most sources say 2017. (https://www.growthtalent.org/companies/trusted-healthcare-clinic)"
+  - "note: Co-founder lineup differs by source: Pulse2 (2019) names Matt Pierce CEO and Lennie Sliwinski president; current press names Sliwinski as founder and CEO. (https://pulse2.com/trusted-health-raises-20-million/)"
+  - |-
+    alt: description = Trusted Health runs a platform connecting nurses and allied clinicians to travel and contract jobs, and Trusted Works, a staffing and scheduling product for health systems.
+
+    In July 2024 Staffing Industry Analysts reported it secured $149 million in new investments, and in August 2026 reported it acquired scheduling platform ShiftOS. (https://www.trustedhealth.com/)
 field_sources:
   description: trustedhealth-com
   hq: trustedhealth-com
   links.x: trustedhealth-com
   links.youtube: trustedhealth-com
+  founded: staffing-industry-analysts
 people:
   - person: lennie-sliwinski
     role: Founder & CEO
     founder: true
     source: trusted-health
     confidence: high
+  - person: matt-pierce
+    role: Co-founder
+    founder: true
+    source: pulse-2-0
+    confidence: medium
+  - person: sarah-gray
+    role: Co-founder
+    founder: true
+    source: smart-branding
+    confidence: low
 rounds:
+  - round: Series C
+    date: 2024-07
+    amount_usd_m: 94
+    leads:
+      - greenspring-associates
+    investors: []
+    source: fierce-healthcare
+    confidence: medium
   - round: Series A
     date: 2019-05-06
     amount_usd_m: 20
     leads: []
-    investors: []
+    investors:
+      - craft-ventures
+      - felicis-ventures
+      - founder-collective
     source: pr-newswire-2019-05
     confidence: medium
 sources:
@@ -70,4 +101,28 @@ sources:
     title: https://www.trustedhealth.com/leadership
     publisher: Trusted Health
     kind: company
+    retrieved: 2026-11-18
+  staffing-industry-analysts:
+    url: https://www.staffingindustry.com/news/global-daily-news/trusted-health-acquires-healthcare-scheduling-platform-shiftos
+    title: https://www.staffingindustry.com/news/global-daily-news/trusted-health-acquires-healthcare-scheduling-platform-shiftos
+    publisher: Staffing Industry Analysts
+    kind: press
+    retrieved: 2026-11-18
+  fierce-healthcare:
+    url: https://www.fiercehealthcare.com/tech/nursing-startup-nabs-149m-for-healthcare-staffing-platform
+    title: Nursing startup nabs $149M for healthcare staffing platform
+    publisher: Fierce Healthcare
+    kind: press
+    retrieved: 2026-11-18
+  pulse-2-0:
+    url: https://pulse2.com/trusted-health-raises-20-million/
+    title: https://pulse2.com/trusted-health-raises-20-million/
+    publisher: Pulse 2.0
+    kind: press
+    retrieved: 2026-11-18
+  smart-branding:
+    url: https://smartbranding.com/?p=7916
+    title: https://smartbranding.com/?p=7916
+    publisher: Smart Branding
+    kind: database
     retrieved: 2026-11-18

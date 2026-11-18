@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: waymark
 name: Waymark
 one_liner: Community-based care teams for Medicaid members, including health workers and therapists
@@ -11,6 +11,9 @@ category: healthcare
 tags:
   - medicaid
   - community-care
+founded: 2021
+hq: San Francisco, CA
+stage: Undisclosed
 logo:
   file: logos/startups/waymark.png
   source_url: https://cdn.prod.website-files.com/64a3c873c4968010f637b2dc/64c2f1947a6615fd5c783979_Waymark-Webclip.png
@@ -34,14 +37,16 @@ found_via:
 review:
   - "note: Forbes 2022 headline does not name Waymark; matched by topic only (Medicaid community health workers). No founded year found. (https://news.google.com/rss/search?q=Waymark+care+raised+Series)"
   - "note: Founded year and HQ not stated on the about page; not found elsewhere this session. (https://www.waymarkcare.com/about)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Total funding USD 107M per Crunchbase-based SP Edge, unverified. (https://sp-edge.com/companies/3241408)"
+  - "note: CB Insights notes the company was formerly Station Health. (https://www.cbinsights.com/company/waymark-1)"
 field_sources:
   description: waymark
   links.careers: waymark
   links.x: waymark
   links.linkedin: waymark
   links.youtube: waymark
+  founded: vator
+  hq: cb-insights
 people:
   - person: rajaie-batniji
     role: Co-Founder and CEO
@@ -53,12 +58,18 @@ people:
     founder: true
     source: waymark
     confidence: high
+  - person: afia-asamoah
+    role: Co-founder, Head of Legal and People
+    founder: true
+    source: pear-healthcare-playbook
+    confidence: medium
 rounds:
   - round: Other
     date: 2023-10-18
     amount_usd_m: 42
     leads: []
-    investors: []
+    investors:
+      - cvs-health
     source: yahoo-finance-2023-10
     confidence: medium
   - round: Other
@@ -68,6 +79,16 @@ rounds:
     investors: []
     source: yahoo-finance-2023-10
     confidence: medium
+  - round: Series A
+    date: 2022-01-04
+    amount_usd_m: 45
+    leads:
+      - andreessen-horowitz
+      - new-enterprise-associates
+    investors:
+      - lux-capital
+    source: andreessen-horowitz
+    confidence: high
 sources:
   waymarkcare-com:
     url: https://www.waymarkcare.com/
@@ -87,4 +108,28 @@ sources:
     publisher: Yahoo Finance
     kind: press
     published: 2023-10-18
+    retrieved: 2026-11-18
+  vator:
+    url: https://vator.tv/?p=41898
+    title: https://vator.tv/?p=41898
+    publisher: Vator
+    kind: press
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/waymark-1
+    title: https://www.cbinsights.com/company/waymark-1
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  andreessen-horowitz:
+    url: https://a16z.com/2022/01/04/investing-in-waymark/
+    title: https://a16z.com/2022/01/04/investing-in-waymark/
+    publisher: Andreessen Horowitz
+    kind: company
+    retrieved: 2026-11-18
+  pear-healthcare-playbook:
+    url: https://pearhealthcareplaybook.substack.com/p/lessons-from-afia-asamoah-and-dr
+    title: https://pearhealthcareplaybook.substack.com/p/lessons-from-afia-asamoah-and-dr
+    publisher: Pear Healthcare Playbook
+    kind: press
     retrieved: 2026-11-18
