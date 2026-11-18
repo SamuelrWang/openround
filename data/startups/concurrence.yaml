@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: concurrence
 name: Concurrence
 one_liner: Clinical AI agents for patient engagement and care between visits
@@ -11,6 +11,9 @@ category: healthcare
 tags:
   - clinical-agents
   - patient-engagement
+founded: 2023
+hq: New York, NY
+stage: Series A
 logo:
   file: logos/startups/concurrence.svg
   source_url: https://www.concurrence.com/icon-dark.svg
@@ -34,19 +37,51 @@ found_via:
 review:
   - "note: Company about page: 'raised $24M' from Madrona, Optum Ventures, Touring Capital, General Catalyst, GSV Ventures, SV Angel, Comma Capital, Coho Deeptech; founders Ali Khokhar (CEO) and John Xing (CTO). No round breakdown or founding year found. (https://www.concurrence.com/about)"
   - "note: No founder, founding year or HQ found on site or in news feed. (https://www.concurrence.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Total raised: coverage says $17M; company about page says $24M (yaml). Seed co-lead per Amigo blog. (https://amigo.ai/blog/amigo-series-a)"
+  - "note: Company formerly called Amigo. Job postings list NYC or SF. 2024 and NY HQ from Built In listing only. (https://www.builtinseattle.com/company/amigo)"
+  - "alt: founded = 2024 (https://www.builtinseattle.com/company/amigo)"
 field_sources:
   total_raised_usd_m: concurrence
   description: concurrence-com
   links.x: concurrence-com
   links.linkedin: concurrence-com
   links.github: concurrence-com
+  founded: yespress-io
+  hq: built-in-seattle
 people:
   - person: satwik-seshasai
     role: President
     founder: false
     source: google-news-pr-newswire-headline
+    confidence: medium
+  - person: ali-khokhar
+    role: Co-founder & CEO
+    founder: true
+    source: madrona
+    confidence: medium
+  - person: john-xing
+    role: CTO
+    founder: true
+    source: concurrence
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2026-03-10
+    amount_usd_m: 11
+    leads:
+      - madrona
+    investors:
+      - optum-ventures
+    source: business-wire
+    confidence: high
+  - round: Seed
+    date: 2024-11
+    amount_usd_m: 6.3
+    leads:
+      - general-catalyst
+      - gsv-ventures
+    investors: []
+    source: vcbacked
     confidence: medium
 sources:
   concurrence-com:
@@ -65,5 +100,35 @@ sources:
     url: https://news.google.com/rss/search?q=Concurrence+Amigo+clinical+AI+founder
     title: https://news.google.com/rss/search?q=Concurrence+Amigo+clinical+AI+founder
     publisher: Google News (PR Newswire headline)
+    kind: press
+    retrieved: 2026-11-18
+  yespress-io:
+    url: https://yespress.io/amigo.md
+    title: https://yespress.io/amigo.md
+    publisher: yespress.io
+    kind: press
+    retrieved: 2026-11-18
+  built-in-seattle:
+    url: https://www.builtinseattle.com/company/amigo
+    title: https://www.builtinseattle.com/company/amigo
+    publisher: Built In Seattle
+    kind: database
+    retrieved: 2026-11-18
+  business-wire:
+    url: https://www.businesswire.com/news/home/20260310898882/en/Amigo-AI-Raises-$11M-Series-A-to-Train-Clinical-AI-Agents-Like-Doctors
+    title: Amigo AI Raises $11M Series A to Train Clinical AI Agents Like Doctors
+    publisher: Business Wire
+    kind: company
+    retrieved: 2026-11-18
+  vcbacked:
+    url: https://www.vcbacked.co/company/amigo-ai
+    title: Amigo AI funding (VCBacked)
+    publisher: VCBacked
+    kind: database
+    retrieved: 2026-11-18
+  madrona:
+    url: https://www.madrona.com/training-clinical-agents-like-doctors-why-we-invested-in-amigo/
+    title: https://www.madrona.com/training-clinical-agents-like-doctors-why-we-invested-in-amigo/
+    publisher: Madrona
     kind: press
     retrieved: 2026-11-18

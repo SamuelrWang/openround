@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: casana
 name: Casana
 one_liner: Smart toilet seat tracking heart rate, blood oxygen and blood pressure trends
@@ -11,7 +11,9 @@ category: healthcare
 tags:
   - smart-toilet
   - remote-monitoring
+founded: 2018
 hq: Rochester, NY
+stage: Undisclosed
 logo:
   file: logos/startups/casana.png
   source_url: https://casanacare.com/favicon.png
@@ -30,12 +32,14 @@ found_via:
 review:
   - "note: Founded only stated as 'over 10 years ago' (RIT PhD research); no year given, left empty. (https://casanacare.com/about)"
   - "note: Founding year not stated; about page says founded 'over 10 years ago'. RIT alumni-marketing article 2021 and $30M raise Jan 2022 (Fierce Biotech) via Google News RSS. (https://casanacare.com/about)"
-  - "not promoted: no sourced founding year"
+  - "note: Series B $30M Jan 2022 led by Morningside (already recorded). (https://www.fiercebiotech.com/medtech/casana-lands-30m-to-take-its-heart-scanning-smart-toilet-seat-to-fda)"
+  - "note: Company about page says founded 'over 10 years ago' (https://casanacare.com/about); 2018 from yespress snippet, formerly Heart Health Intelligence Inc. (https://casanacare.com/about)"
 field_sources:
   total_raised_usd_m: casana
   description: casana
   hq: casanacare-com
   links.linkedin: casanacare-com
+  founded: biospace
 people:
   - person: nick-conn
     role: Founder
@@ -57,6 +61,11 @@ people:
     founder: false
     source: casana
     confidence: high
+  - person: nicholas-conn
+    role: Founder
+    founder: true
+    source: yespress
+    confidence: medium
 rounds:
   - round: Other
     date: 2022-01-21
@@ -64,6 +73,16 @@ rounds:
     leads: []
     investors: []
     source: axios-2022-01
+    confidence: medium
+  - round: Series A
+    date: 2021-02
+    amount_usd_m: 14
+    leads:
+      - general-catalyst
+      - outsiders-fund
+    investors:
+      - bemis-manufacturing-company
+    source: biospace
     confidence: medium
 sources:
   casanacare-com:
@@ -84,4 +103,16 @@ sources:
     publisher: Axios
     kind: press
     published: 2022-01-21
+    retrieved: 2026-11-18
+  biospace:
+    url: https://www.biospace.com/casana-raises-14-million-in-series-a-funding-led-by-general-catalyst-for-in-home-heart-health-monitoring-device
+    title: https://www.biospace.com/casana-raises-14-million-in-series-a-funding-led-by-general-catalyst-for-in-home-heart-health-monitoring-device
+    publisher: BioSpace
+    kind: press
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/casana.md
+    title: https://yespress.io/casana.md
+    publisher: YesPress
+    kind: database
     retrieved: 2026-11-18

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: cartwheel-care
 name: Cartwheel Care
 one_liner: Mental health care delivered to K-12 school districts by licensed clinicians
@@ -11,7 +11,9 @@ category: healthcare
 tags:
   - mental-health
   - schools
+founded: 2022
 hq: Cambridge, MA
+stage: Series B
 logo:
   file: logos/startups/cartwheel-care.png
   source_url: https://cdn.prod.website-files.com/652d3415e3dc44a9873b9dd5/655c7bbccb1856fd6290cb49_Cartwheel_logo_big.png
@@ -33,11 +35,29 @@ review:
   - "note: Pulse 2.0 (Feb 6 2026) says Cartwheel closed Series B; PR Newswire Feb 3 2026 announces major new investment. May be an extension of the 2025 round; labelled the Aug 2025 $35M as Series B. (https://news.google.com/rss/search?q=Cartwheel+school+mental+health+raises)"
   - "note: Founding year not found; company site gives Cambridge, MA address. (https://www.cartwheel.org/)"
   - "note: No founders or year found; about page 404. (https://www.cartwheel.org/)"
-  - "not promoted: no sourced founding year"
+  - "note: Series B date conflict: PitchBook lists 2026-02-03 and Pulse 2.0 dated 2026-02-06; yaml has 2025-08-19 (Behavioral Health Business). Series B led by A-Street. (https://pulse2.com/cartwheel-k-12-school-telehealth-mental-health-provider-closes-series-b-after-300-growth)"
+  - "note: Founding year 2022 also given by PitchBook and CB Insights listings; founder status of Chen/Tartakovsky from yespress snippet only. (https://www.cbinsights.com/company/cartwheel-care)"
 field_sources:
   description: cartwheel-org
   hq: cartwheel-org
   links.careers: cartwheel-org
+  founded: cb-insights
+people:
+  - person: joe-english
+    role: CEO
+    founder: true
+    source: yespress
+    confidence: medium
+  - person: daniel-tartakovsky
+    role: COO
+    founder: true
+    source: yespress-2
+    confidence: medium
+  - person: juliana-chen
+    role: Chief Medical Officer
+    founder: true
+    source: yespress-2
+    confidence: medium
 rounds:
   - round: Series B
     date: 2025-08-19
@@ -65,5 +85,23 @@ sources:
     url: https://news.google.com/rss/search?q=Cartwheel+school+mental+health+raises
     title: Youth Mental Health Startup Cartwheel Care Raises $20M in Round Led by Menlo Ventures (Behavioral Health Business via Google News)
     publisher: Behavioral Health Business
+    kind: press
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/cartwheel-care
+    title: https://www.cbinsights.com/company/cartwheel-care
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/joe-english.md
+    title: https://yespress.io/joe-english.md
+    publisher: YesPress
+    kind: press
+    retrieved: 2026-11-18
+  yespress-2:
+    url: https://yespress.io/cartwheel.md
+    title: https://yespress.io/cartwheel.md
+    publisher: YesPress
     kind: press
     retrieved: 2026-11-18

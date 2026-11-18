@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: cityblock
 name: Cityblock
 one_liner: High-touch, high-trust, high-tech primary care for communities with complex needs
@@ -11,7 +11,9 @@ category: healthcare
 tags:
   - primary-care
   - complex-needs
+founded: 2017
 hq: New York, NY
+stage: Series D+
 links:
   website: https://www.cityblock.com/
   careers: https://www.cityblock.com/careers
@@ -33,11 +35,13 @@ review:
   - "note: Round labels for 2020-07 (Series B) and 2021-03 are inferred from headlines ('Series C extension' per FinSMEs); investors not named in feeds. (https://news.google.com/rss/search?q=Cityblock+Health+raised+funding)"
   - "note: Founder Dr. Toyin Ajayi per company about page; founded year not stated. (https://www.cityblock.com/about)"
   - "note: Founding year not stated on any opened page; none recorded. (https://www.cityblock.com/about)"
-  - "not promoted: no sourced founding year"
+  - "note: Series E $116M Aug 2026 led by General Catalyst alongside Homeward Health acquisition; salestools.io page claims $192M Series E Oct 2025, treated as unreliable. (https://medcitynews.com/2026/08/cityblock-to-acquire-homeward-health-secures-116m-series-e/)"
+  - "alt: hq = Brooklyn, NY (https://www.cnbc.com/id/107048055)"
 field_sources:
   description: cityblock-health
   hq: cityblock-health
   links.careers: cityblock-com
+  founded: parsers-vc
 people:
   - person: dr-toyin-ajayi
     role: CEO & Founder
@@ -54,6 +58,21 @@ people:
     founder: false
     source: cityblock-health
     confidence: high
+  - person: toyin-ajayi
+    role: Co-founder & CEO
+    founder: true
+    source: cnbc
+    confidence: medium
+  - person: iyah-romm
+    role: Co-founder
+    founder: true
+    source: cnbc
+    confidence: medium
+  - person: bay-gross
+    role: Co-founder
+    founder: true
+    source: cnbc
+    confidence: medium
 rounds:
   - round: Series E
     date: 2026-08-23
@@ -123,4 +142,16 @@ sources:
     publisher: Cityblock Health
     kind: company
     published: 2020-07-16
+    retrieved: 2026-11-18
+  parsers-vc:
+    url: https://parsers.vc/news/260826-healthcare-giant-emerges--cityblock-health/
+    title: https://parsers.vc/news/260826-healthcare-giant-emerges--cityblock-health/
+    publisher: parsers.vc
+    kind: press
+    retrieved: 2026-11-18
+  cnbc:
+    url: https://www.cnbc.com/id/107048055
+    title: https://www.cnbc.com/id/107048055
+    publisher: CNBC
+    kind: press
     retrieved: 2026-11-18
