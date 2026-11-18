@@ -1,14 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: tracked
+tier: discovered
 id: rose-rocket
 name: Rose Rocket
 one_liner: ERP software for trucking companies
+description: |-
+  Rose Rocket makes ERP and transportation management software for trucking companies, helping them handle shipping and processing online rather than by phone or email.
+
+  The company went through Y Combinator in Summer 2016.
 category: enterprise-software
 tags:
   - erp
   - trucking
-founded: 2016
-founded_basis: accelerator_batch
+founded: 2015
+hq: Toronto
 stage: Undisclosed
 logo:
   file: logos/startups/rose-rocket.png
@@ -25,9 +29,38 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_from_directory
-  - needs description
+  - "note: BetaKit reports C$31M for the same round. (https://news.google.com/rss/search?q=%22rose+rocket%22+raised)"
+  - "note: BetaKit reports C$50.2M for same round. (https://news.google.com/rss/search?q=%22rose+rocket%22+raised)"
+  - "note: YC page states founded 2015 (before the 2016 inclusion cutoff); the existing record used the S16 batch year 2016. (https://www.ycombinator.com/companies/rose-rocket)"
+  - "demoted from tracked: pre-2016 (founded 2015)"
+  - "not promoted: pre-2016 (founded 2015)"
 field_sources:
   founded: ycombinator-com
+  description: ycombinator-com
+  hq: ycombinator-com
+people:
+  - person: alexander-luksidadi
+    role: CTO
+    founder: true
+    source: ycombinator-com
+    confidence: medium
+rounds:
+  - round: Series B
+    date: 2023-06-20
+    amount_usd_m: 38
+    leads: []
+    investors: []
+    source: business-insider
+    confidence: medium
+  - round: Other
+    date: 2021-10-13
+    amount_usd_m: 25
+    leads:
+      - addition
+      - shine-capital
+    investors: []
+    source: business-insider
+    confidence: medium
 programs:
   - program: y-combinator
     batch: S16
@@ -45,4 +78,10 @@ sources:
     title: Rose Rocket — one-liner source
     publisher: ycombinator.com
     kind: database
+    retrieved: 2026-11-18
+  business-insider:
+    url: https://news.google.com/rss/search?q=%22rose+rocket%22+raised
+    title: How Rose Rocket Raised $25 Million From Addition and Shine Capital
+    publisher: Business Insider
+    kind: press
     retrieved: 2026-11-18
