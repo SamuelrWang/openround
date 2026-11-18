@@ -1,14 +1,22 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: dimo
 name: DIMO
 one_liner: Vehicle platform handling access, telemetry, identity and consent across 50+ brands
+description: |-
+  DIMO (Digital Infrastructure for Moving Objects) provides vehicle data infrastructure. A single permissioned API gives developers real-time telemetry, vehicle identity and owner consent across more than 50 car brands.
+
+  Its use cases include rentals, pay-per-use services and usage-based insurance. The company was co-founded in 2021.
 category: enterprise-software
 tags:
   - vehicle-data
   - telemetry
+founded: 2021
+stage: Series A
 links:
   website: https://dimo.org/
+  x: https://twitter.com/dimo_network
+  github: https://github.com/DIMO-Network
 last_verified: 2026-11-17
 source: dimo-org
 confidence: high
@@ -18,13 +26,44 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Headline does not name DIMO; matched as decentralized car data network. Founded 2021 inferred from about page text that CEO helped start the company in 2021. (https://dimo.org/about)"
+  - "note: HQ not stated on dimo.org. (https://dimo.org/about)"
+field_sources:
+  founded: dimo
+  description: dimo-org
+  links.x: dimo-org
+  links.github: dimo-org
+people:
+  - person: yevgeny-khessin
+    role: CEO and Co-Founder
+    founder: true
+    source: dimo
+    confidence: high
+rounds:
+  - round: Series A
+    date: 2024-01-16
+    amount_usd_m: 11.5
+    leads:
+      - coinfund
+    investors: []
+    source: the-block
+    confidence: medium
 sources:
   dimo-org:
     url: https://dimo.org/
     title: DIMO — one-liner source
     publisher: dimo.org
     kind: company
+    retrieved: 2026-11-18
+  dimo:
+    url: https://dimo.org/about
+    title: https://dimo.org/about
+    publisher: DIMO
+    kind: company
+    retrieved: 2026-11-18
+  the-block:
+    url: https://news.google.com/rss/search?q=DIMO+vehicle+raised
+    title: CoinFund leads $11.5 million Series A funding round for decentralized car data network developer
+    publisher: The Block
+    kind: press
     retrieved: 2026-11-18
