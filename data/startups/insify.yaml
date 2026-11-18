@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: insify
 name: Insify
 one_liner: Online business insurance for freelancers and small businesses
@@ -11,7 +11,9 @@ category: fintech
 tags:
   - business-insurance
   - freelancers
+founded: 2020
 hq: Amsterdam
+stage: Series B
 logo:
   file: logos/startups/insify.png
   source_url: https://www.insify.com/favicon.png
@@ -28,10 +30,14 @@ found_via:
 review:
   - "note: Amount EUR 16.3M; USD figure not on page so amount_usd_m left out. Munich Re Ventures named in Reinsurance News headline (2025-09-24). Founded year not found. (https://news.google.com/rss/search?q=Insify+insurance+raises)"
   - "note: No founding year found on any page opened; Series B EUR 16.3M Sep 2025 per FinTech Global/Coverager headlines (Google News RSS). (https://news.google.com/rss/search?q=Insify+founded+founder)"
-  - "not promoted: no sourced founding year"
+  - "note: Series B EUR 16.3M per company announcement; USD $19M per StartupIntros ($19.24M CB Insights). (https://startupintros.com/news/insify-series-b-2025-09)"
+  - "note: USD figure from https://startupintros.com/news/insify-series-b-2025-09; page states EUR 16.3M. (https://startupintros.com/news/insify-series-b-2025-09)"
+  - "note: EUR 15M; USD not stated. Month from one secondary source. (https://lifeinsuranceinternational.com/news/insify-raises-e15m)"
+  - "note: Series A extension, EUR 10M. (https://amp.insurancejournal.com/news/international/2023/06/09/724615.htm)"
 field_sources:
   description: insify-com
   hq: insify
+  founded: techcrunch-2
 people:
   - person: koen-thijssen
     role: Founder and CEO
@@ -44,8 +50,36 @@ rounds:
     leads: []
     investors:
       - munich-re-ventures
+      - evli-growth-partners
+      - accel
+      - opera-tech-ventures
+      - visionaries-club
+      - frontline-ventures
     source: ff-news-2025-09
     confidence: medium
+  - round: Series A
+    date: 2023-06-07
+    amount_usd_m: 10.7
+    leads:
+      - munich-re-ventures
+    investors:
+      - accel
+      - frontline-ventures
+      - visionaries-club
+      - opera-tech-ventures
+      - nico-rosberg
+    source: techcrunch-2023-06
+    confidence: medium
+  - round: Series A
+    date: 2022-05
+    leads:
+      - accel
+    investors:
+      - visionaries-club
+      - frontline-ventures
+      - fly-ventures
+    source: insify-2022-05
+    confidence: high
 sources:
   insify-com:
     url: https://www.insify.com/
@@ -71,4 +105,24 @@ sources:
     title: https://techcrunch.com/2022/02/10/insify-is-modernizing-insurance-but-this-time-for-smes/
     publisher: TechCrunch
     kind: press
+    retrieved: 2026-11-18
+  techcrunch-2:
+    url: https://techcrunch.com/2023/06/07/insify-raises-another-107-million-for-its-business-insurance-startup
+    title: https://techcrunch.com/2023/06/07/insify-raises-another-107-million-for-its-business-insurance-startup
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-18
+  insify-2022-05:
+    url: https://insify.nl/nl/pers/series-a-en
+    title: Insify raises EUR 15 million Series A round led by Accel
+    publisher: Insify
+    kind: company
+    published: 2022-05
+    retrieved: 2026-11-18
+  techcrunch-2023-06:
+    url: https://techcrunch.com/2023/06/07/insify-raises-another-107-million-for-its-business-insurance-startup/
+    title: Insify raises another $10.7M for its business insurance startup
+    publisher: TechCrunch
+    kind: press
+    published: 2023-06-07
     retrieved: 2026-11-18

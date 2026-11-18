@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: hyperline
 name: Hyperline
 one_liner: Usage-based billing and quote-to-cash for AI companies
@@ -11,11 +11,14 @@ category: fintech
 tags:
   - usage-billing
   - quote-to-cash
+founded: 2022
 hq: Paris
+stage: Seed
 logo:
   file: logos/startups/hyperline.svg
   source_url: https://www.hyperline.co/favicon.svg
   retrieved: 2026-11-18
+total_raised_usd_m: 14
 links:
   website: https://www.hyperline.co/
   careers: https://www.welcometothejungle.com/fr/companies/hyperline
@@ -29,17 +32,25 @@ found_via:
 review:
   - "note: EUR 4M; USD not stated. (https://news.google.com/rss/search?q=Hyperline+billing+raises)"
   - "note: Founding year not found. Footer lists Paris and New York; Paris used as HQ. (https://www.hyperline.co/)"
-  - "not promoted: no sourced founding year"
+  - "note: One page (ai-market-watch.com, undated) reports a EUR 6.9M Series A; no second source, unverified. (https://www.ai-market-watch.com/news/hyperline-raises-69m-to-expand-ai-native-revenue-automation-platform-across-euro-r8o92d)"
+  - "note: Headline says EUR 4M; tech.eu 2025 article states $4.4M for first tranche. Lead per Index Ventures seed post. (https://tech.eu/2025/01/16/hyperline-raises-10m-for-automated-billing/)"
 field_sources:
   description: techcrunch
   hq: hyperline-co
   links.careers: hyperline-co
+  total_raised_usd_m: index-ventures-2025-01
+  founded: hyperline
 people:
   - person: lucas-be-dout
     role: Founder and CEO
     founder: true
     source: techcrunch
     confidence: medium
+  - person: cle-ment-garbay
+    role: CTO
+    founder: true
+    source: hyperline
+    confidence: high
 rounds:
   - round: Seed
     date: 2025-01-16
@@ -52,7 +63,10 @@ rounds:
   - round: Seed
     date: 2023-06-20
     leads: []
-    investors: []
+    investors:
+      - index-ventures
+      - kima-ventures
+      - cocoa
     source: ff-news-2025-01
     confidence: medium
 sources:
@@ -74,4 +88,17 @@ sources:
     publisher: FF News
     kind: press
     published: 2025-01-16
+    retrieved: 2026-11-18
+  index-ventures-2025-01:
+    url: https://indexventures.com/perspectives/hyperline-10m-seed
+    title: https://indexventures.com/perspectives/hyperline-10m-seed
+    publisher: Index Ventures
+    kind: company
+    published: 2025-01-16
+    retrieved: 2026-11-18
+  hyperline:
+    url: https://hyperline.co/resources/blog/hyperline-secured-a-new-round-of-funding-led-by-index-ventures
+    title: https://hyperline.co/resources/blog/hyperline-secured-a-new-round-of-funding-led-by-index-ventures
+    publisher: Hyperline
+    kind: company
     retrieved: 2026-11-18

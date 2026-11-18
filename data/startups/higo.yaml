@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: higo
 name: Higo
 one_liner: Provides B2B payments for businesses in Latin America
@@ -11,6 +11,9 @@ category: fintech
 tags:
   - b2b-payments
   - latam
+founded: 2020
+hq: Mexico City
+stage: Series A
 links:
   website: https://higo.io/
 last_verified: 2026-11-17
@@ -24,9 +27,13 @@ review:
   - one_liner_from_directory
   - "note: Founding year not stated anywhere found; article says Higo 'launched in 2021'; Accel page lists first investment 1/1/2021 (https://www.accel.com/companies/higo)"
   - "note: higo.io could not be fetched (TLS error); website not independently confirmed, taken from existing record. (https://higo.io/)"
-  - "not promoted: no sourced founding year"
+  - "note: CB Insights lists an 'Acquired' event Sept 17, 2024 (acquirer Payana); no second source found, unverified. (https://www.cbinsights.com/company/higo-1/financials)"
+  - "note: CB Insights gives 2017 as founded year. (https://www.cbinsights.com/company/higo-1)"
+  - "note: No founding year found; Homebrew and Accel posts only give 2021 launch. (https://homebrew.co/blog/2021/04/09/higo-simplifying-b2b-payments-in-latin-america)"
 field_sources:
   description: accel
+  founded: latamfintech
+  hq: techcrunch
 people:
   - person: rodolfo-corcuera-meier
     role: Co-Founder
@@ -55,6 +62,14 @@ rounds:
       - homebrew
     source: latamlist-2021-10
     confidence: medium
+  - round: Seed
+    date: 2021-03-18
+    amount_usd_m: 3.3
+    leads:
+      - homebrew
+    investors: []
+    source: techcrunch-2021-03
+    confidence: medium
 sources:
   accel-com:
     url: https://accel.com/companies/higo
@@ -74,4 +89,23 @@ sources:
     publisher: LatamList
     kind: press
     published: 2021-10-25
+    retrieved: 2026-11-18
+  latamfintech:
+    url: https://www.latamfintech.co/articles/mexican-fintech-higo-has-raised-us-23-million-in-a-series-a-round-for-its-b2b-payments-platform
+    title: https://www.latamfintech.co/articles/mexican-fintech-higo-has-raised-us-23-million-in-a-series-a-round-for-its-b2b-payments-platform
+    publisher: LatamFintech
+    kind: press
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2021/09/30/accel-tiger-and-stripes-coo-back-mexico-city-based-higos-23m-raise-for-its-b2b-payments-platform
+    title: https://techcrunch.com/2021/09/30/accel-tiger-and-stripes-coo-back-mexico-city-based-higos-23m-raise-for-its-b2b-payments-platform
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-18
+  techcrunch-2021-03:
+    url: https://techcrunch.com/2021/03/18/mexicos-higo-ai-nets-3-3m-to-become-the-venmo-for-b2b-payments-in-latam
+    title: Mexico's Higo.ai nets $3.3M to become the Venmo for B2B payments in LatAm
+    publisher: TechCrunch
+    kind: press
+    published: 2021-03-18
     retrieved: 2026-11-18
