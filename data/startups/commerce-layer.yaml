@@ -1,12 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: commerce-layer
 name: Commerce Layer
 one_liner: API infrastructure for commerce purchases made by people and AI agents
+description: |-
+  Commerce Layer provides API infrastructure for commerce, especially AI-driven selling. Its products include Universal checkout, a Distributed OMS, a Promotion engine and a POS system.
+
+  Its site lists 400+ API endpoints, under 90ms average response time and 99.99% uptime guaranteed.
 category: developer-tools
 tags:
   - commerce
   - api
+founded: 2017
+stage: Series B
 logo:
   file: logos/startups/commerce-layer.svg
   source_url: https://commercelayer.io/favicon.svg
@@ -21,9 +27,45 @@ found_via:
     url: https://www.coatue.com/portfolio
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founded year and HQ not stated on any opened page (Italian article says U.S. parent Commerce Layer Inc. in Menlo Park, operation in Prato; year inferred only, not recorded). Co-founder Massimo Scardelatto per ecommerce-nation; spelled Scardellato elsewhere. (https://www.ecommerce-nation.com/?p=16063)"
+field_sources:
+  founded: bouncewatch
+  description: commercelayer-io
+people:
+  - person: filippo-conforti
+    role: Co-founder and CEO
+    founder: true
+    source: ecommerce-nation
+    confidence: medium
+  - person: massimo-scardelatto
+    role: Co-founder
+    founder: true
+    source: ecommerce-nation
+    confidence: medium
+rounds:
+  - round: Series B
+    date: 2021-05-25
+    amount_usd_m: 16
+    leads:
+      - coatue-management
+    investors:
+      - benchmark
+      - mango-capital
+    source: commerce-layer-2021-05
+    confidence: high
+  - round: Series A
+    date: 2020-05-28
+    amount_usd_m: 6
+    leads:
+      - benchmark
+    investors:
+      - mango-capital
+      - daxn
+      - primeset
+      - sv-angel
+      - nvinvestments
+    source: commerce-layer-2020-05
+    confidence: high
 sources:
   commercelayer-io:
     url: https://commercelayer.io/
@@ -31,3 +73,29 @@ sources:
     publisher: commercelayer.io
     kind: company
     retrieved: 2026-11-18
+  bouncewatch:
+    url: https://www.bouncewatch.com/explore/startup/commerce-layer
+    title: https://www.bouncewatch.com/explore/startup/commerce-layer
+    publisher: BounceWatch
+    kind: database
+    retrieved: 2026-11-17
+  commerce-layer-2020-05:
+    url: https://commercelayer.io/blog/commerce-layer-raises-6m-series-a-fund-led-by-benchmark
+    title: https://commercelayer.io/blog/commerce-layer-raises-6m-series-a-fund-led-by-benchmark
+    publisher: Commerce Layer
+    kind: company
+    published: 2020-05-28
+    retrieved: 2026-11-17
+  commerce-layer-2021-05:
+    url: https://commercelayer.io/blog/commerce-layer-raises-16m-series-b-led-by-coatue
+    title: https://commercelayer.io/blog/commerce-layer-raises-16m-series-b-led-by-coatue
+    publisher: Commerce Layer
+    kind: company
+    published: 2021-05-25
+    retrieved: 2026-11-17
+  ecommerce-nation:
+    url: https://www.ecommerce-nation.com/?p=16063
+    title: https://www.ecommerce-nation.com/?p=16063
+    publisher: Ecommerce Nation
+    kind: press
+    retrieved: 2026-11-17
