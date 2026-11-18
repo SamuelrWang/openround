@@ -3,16 +3,30 @@ tier: discovered
 id: deno
 name: Deno
 one_liner: JavaScript and TypeScript runtime with built-in npm support and security by default
+description: |-
+  Deno is a JavaScript and TypeScript runtime. The company's site describes it as a fast, open-source, fully Node-compatible runtime with TypeScript built in. Its other products include the Fresh web framework, the JSR package registry, Deno Deploy hosting and Deno Sandbox for running untrusted code in Linux VMs.
+
+  The site states more than 100k GitHub stars and more than 400k monthly active users, and shows customer logos including Slack, Netlify, GitHub, Supabase and Stripe. A banner on the site says Deno is joining Cloudflare, and an October 9, 2026 post says the entire Deno team is joining Cloudflare.
 category: developer-tools
 tags:
   - runtime
   - javascript
+founded: 2021
+status: acquired
+exit:
+  date: 2026-10-09
+  note: The Deno team is joining Cloudflare, and we're merging workerd and celld!
+  source: cloudflare-2026-10
+  confidence: medium
 logo:
   file: logos/startups/deno.svg
   source_url: https://deno.com/logo.svg?__frsh_c=2c7be834343e725c25fa21f2d98d4350fa3b3f96
   retrieved: 2026-11-18
 links:
   website: https://deno.com/
+  x: https://twitter.com/deno_land
+  github: https://github.com/denoland
+  youtube: https://www.youtube.com/c/deno_land
 last_verified: 2026-11-17
 source: deno-com
 confidence: high
@@ -22,9 +36,46 @@ found_via:
     retrieved: 2026-11-17
 review:
   - wikidata_ambiguous
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Cloudflare post is tagged Acquisitions but body says team is joining Cloudflare; no terms disclosed. Status acquired recorded from that post plus coverage; confirm. (https://blog.cloudflare.com/deno-joins-cloudflare/)"
+  - "note: Series A post gives no founding year or cumulative total. Search results disagree on founding year (2019 vs 2021); not recorded. (https://deno.com/blog/series-a)"
+  - "note: Search results give Deno company founding as 2019 on database-style profiles and 2021 on Sequoia; recorded the Sequoia page value only."
+  - "note: deno.com/blog/cloudflare says the team is joining Cloudflare, no deal terms and the word 'acquired' is not used; Deno Deploy shuts after six months and the Deno runtime development ends after one year of support. (https://deno.com/blog/cloudflare)"
+  - "not promoted: exited (acquired)"
+field_sources:
+  status: cloudflare-2026-10
+  description: deno-com
+  founded: sequoia-capital
+  links.x: deno-com
+  links.github: deno-com
+  links.youtube: deno-com
+people:
+  - person: ryan-dahl
+    role: Founder
+    founder: true
+    source: sequoia-capital
+    confidence: medium
+  - person: bert-belder
+    role: Founder
+    founder: true
+    source: sequoia-capital
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2022-06-21
+    amount_usd_m: 21
+    leads:
+      - sequoia-capital
+    investors:
+      - nat-friedman
+      - four-rivers-ventures
+      - insight-partners
+      - long-journey-ventures
+      - dylan-field
+      - automattic
+      - netlify
+      - shasta-ventures
+    source: deno-2022-06
+    confidence: high
 sources:
   deno-com:
     url: https://deno.com/
@@ -32,3 +83,23 @@ sources:
     publisher: deno.com
     kind: company
     retrieved: 2026-11-18
+  cloudflare-2026-10:
+    url: https://blog.cloudflare.com/deno-joins-cloudflare/
+    title: Deno is joining Cloudflare
+    publisher: Cloudflare
+    kind: company
+    published: 2026-10-09
+    retrieved: 2026-11-17
+  sequoia-capital:
+    url: https://sequoiacap.com/companies/deno
+    title: https://sequoiacap.com/companies/deno
+    publisher: Sequoia Capital
+    kind: database
+    retrieved: 2026-11-17
+  deno-2022-06:
+    url: https://deno.com/blog/series-a
+    title: Deno raises $21M
+    publisher: Deno
+    kind: company
+    published: 2022-06-21
+    retrieved: 2026-11-17
