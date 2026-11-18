@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: the-nudge
 name: The Nudge
 one_liner: Free text service sending videos from locals of their favorite things to do
@@ -11,7 +11,9 @@ category: social-platforms
 tags:
   - local
   - video
+founded: 2019
 hq: San Francisco
+stage: Series A
 logo:
   file: logos/startups/the-nudge.png
   source_url: https://www.google.com/s2/favicons?domain=www.nudgetext.com&sz=128
@@ -30,11 +32,17 @@ review:
   - "note: Founded year not stated on opened page."
   - "note: Crunchbase News (2020-08-18) reports a $2M seed from Lightspeed and NextView; founded year not stated there. (https://news.crunchbase.com/news/digital-planner-the-nudge-raises-2m-seed-round)"
   - "note: A search profile (page not opened) claims the service shut down in June 2026; unconfirmed, company site still live. Status needs check. (https://yespress.io/the-nudge)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Founded: most profile sites say 2019 (used); yespress says 2018, launched as SMS planner 2018. (https://yespress.io/the-nudge)"
+  - "note: Series A date: VCBacked says Sep 2022, startupintros Aug 2022. (https://www.vcbacked.co/company/the-nudge)"
+  - "note: Crunchbase News: $500K pre-seed from NextView the year before the Aug 2020 seed; total ~$13.4M per CB Insights. (https://news.crunchbase.com/news/digital-planner-the-nudge-raises-2m-seed-round)"
+  - "note: Unconfirmed claim of shutdown June 2026. (https://yespress.io/the-nudge)"
+  - "note: Founded year conflict: Builtin and CB Insights say 2019, yespress.io says 2018, FundedIQ says 2017. Used 2018. (https://www.cbinsights.com/company/the-nudge)"
+  - "note: Sibling co-founders John and Sarah Peterson per GeekWire (2019) caption and TechCrunch/Crunchbase coverage; roles from yespress.io. (https://yespress.io/the-nudge)"
+  - "alt: founded = 2018 (https://yespress.io/the-nudge)"
 field_sources:
   description: nudgetext-com
   hq: crunchbase-news
+  founded: cb-insights
 people:
   - person: john-peterson
     role: Co-founder
@@ -47,6 +55,17 @@ people:
     source: crunchbase-news
     confidence: medium
 rounds:
+  - round: Series A
+    date: 2022-08
+    amount_usd_m: 8
+    leads: []
+    investors:
+      - goodwater-capital
+      - nextview-ventures
+      - lightspeed-venture-partners
+      - everyday-economy-accelerator
+    source: startupintros-2022-08
+    confidence: medium
   - round: Seed
     date: 2020-08-18
     amount_usd_m: 2
@@ -68,4 +87,17 @@ sources:
     title: https://news.crunchbase.com/news/digital-planner-the-nudge-raises-2m-seed-round
     publisher: Crunchbase News
     kind: press
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/the-nudge
+    title: https://www.cbinsights.com/company/the-nudge
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  startupintros-2022-08:
+    url: https://startupintros.com/news/the-nudge-series-a-2022-08
+    title: Series A funding round for The Nudge raising $8M in August 2022
+    publisher: StartupIntros
+    kind: database
+    published: 2022-08-01
     retrieved: 2026-11-18

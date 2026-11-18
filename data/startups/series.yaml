@@ -1,11 +1,17 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: series
 name: Series
 one_liner: AI social network where your AI friend makes warm introductions
+description: |-
+  Series is an AI social network that runs through iMessage: users text a phone number to describe who they are and who they want to meet, and AI friends make double opt-in introductions.
+
+  Its two founders were Yale juniors when they reported a $3.1M pre-seed in April 2025; later coverage reports a $5.1M pre-seed.
 category: social-platforms
 tags:
   - ai-social-network
+founded: 2025
+stage: Pre-seed
 logo:
   file: logos/startups/series.png
   source_url: https://www.google.com/s2/favicons?domain=www.series.so&sz=128
@@ -20,13 +26,68 @@ found_via:
     url: https://pear.vc/companies/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founded: TechCrunch says 'early last year' (=2025); search summary of other outlets says early 2024. Used TechCrunch. (https://techcrunch.com/2026/04/24/two-college-kids-raise-a-5-1-million-pre-seed-to-build-an-ai-social-network-in-imessage/)"
+  - "note: 2025 $3.1M pre-seed date only year known (search snippet); some outlets say $3M; Parable lead per snippet, not opened. (https://hartfordbusiness.com/article/yale-students-raise-31m-in-14-days-for-ai-powered-social-platform/)"
+  - "note: Founded year and HQ not found on any page seen; founders were Yale students in April 2025. (https://yaledailynews.com/blog/2025/04/08/two-yale-juniors-raise-3-1m-to-redefine-social-networking)"
+  - "note: Founder names from search summary of Yale Daily News/other press; 2026 $5.1M pre-seed reported by Yahoo Finance (TechCrunch syndication), unclear if same round. (https://finance.yahoo.com/sectors/technology/articles/two-college-kids-raise-5-210559692.html)"
+field_sources:
+  founded: techcrunch-2026-04
+  description: yale-daily-news
+people:
+  - person: nathaneo-johnson
+    role: Co-founder
+    founder: true
+    source: yale-daily-news
+    confidence: medium
+  - person: sean-hargrow
+    role: Co-founder
+    founder: true
+    source: yale-daily-news
+    confidence: medium
+rounds:
+  - round: Pre-seed
+    date: 2026-04-24
+    amount_usd_m: 5.1
+    leads: []
+    investors:
+      - iqram-magdon-ismail
+      - pear
+      - steve-huffman
+      - edward-tian
+    source: techcrunch-2026-04
+    confidence: high
+  - round: Pre-seed
+    date: "2025"
+    amount_usd_m: 3.1
+    leads:
+      - parable
+    investors:
+      - steve-huffman
+    source: hartford-business-journal
+    confidence: medium
 sources:
   series-so:
     url: https://www.series.so/
     title: Series — one-liner source
     publisher: series.so
     kind: company
+    retrieved: 2026-11-18
+  techcrunch-2026-04:
+    url: https://techcrunch.com/2026/04/24/two-college-kids-raise-a-5-1-million-pre-seed-to-build-an-ai-social-network-in-imessage/
+    title: https://techcrunch.com/2026/04/24/two-college-kids-raise-a-5-1-million-pre-seed-to-build-an-ai-social-network-in-imessage/
+    publisher: TechCrunch
+    kind: press
+    published: 2026-04-24
+    retrieved: 2026-11-18
+  yale-daily-news:
+    url: https://yaledailynews.com/blog/2025/04/08/two-yale-juniors-raise-3-1m-to-redefine-social-networking
+    title: https://yaledailynews.com/blog/2025/04/08/two-yale-juniors-raise-3-1m-to-redefine-social-networking
+    publisher: Yale Daily News
+    kind: press
+    retrieved: 2026-11-18
+  hartford-business-journal:
+    url: https://hartfordbusiness.com/article/yale-students-raise-31m-in-14-days-for-ai-powered-social-platform/
+    title: Yale students raise $3.1M in 14 days for AI-powered social platform
+    publisher: Hartford Business Journal
+    kind: press
     retrieved: 2026-11-18
