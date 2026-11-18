@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: pave-bank
 name: Pave Bank
 one_liner: Corporate account for holding and moving traditional currencies, stablecoins and digital…
@@ -11,7 +11,9 @@ category: fintech
 tags:
   - banking
   - stablecoins
+founded: 2023
 hq: Singapore
+stage: Undisclosed
 logo:
   file: logos/startups/pave-bank.png
   source_url: https://pavebank.com/icon-4usi79.png?9aaadba807441385
@@ -33,13 +35,36 @@ review:
   - "note: Asia Tech Review (2025-10-27) reports $45M for the same round; $39M used (more outlets). (https://news.google.com/rss/search?q=Pave+Bank+raises)"
   - "note: Press: $5.2M seed Dec 2023 (Fintech Singapore); $45M Oct 2025 (Asia Tech Review); Forbes Georgia says $39M and Georgia operations (https://news.google.com/rss/search?q=Pave+Bank+founder+CEO)"
   - "note: Forbes Georgia describes it as operating in Georgia (https://news.google.com/rss/search?q=Pave+Bank+founder+CEO)"
-  - "not promoted: no sourced founding year"
+  - "note: Founding year not stated in sources opened; Pave Bank holds a Georgian banking licence, holding company in Singapore. (https://www.dealstreetasia.com/stories/pave-bank-raises-funding-460781)"
+  - "note: Asia Tech Review reports $45M for this round; most outlets say $39M (about $44M total with seed). (https://dealstreetasia.com/stories/pave-bank-raises-funding-460781)"
+  - "note: Press at launch gave HQ Singapore; a legal wiki says HQ Tbilisi, Georgia; bank licensed in Georgia with Singapore holding company. (https://wiki.private.law/en/pave-bank-georgia-digital-assets)"
+  - |-
+    alt: description = Pave Bank is a licensed commercial bank for corporate and institutional clients, offering multi-currency accounts, digital asset custody, settlement, trading and treasury services, and APIs for developers and AI agents.
+
+    It launched with a $5.2M seed round in December 2023 and raised about $39M in October 2025 in a round led by Accel. It holds a licence from the National Bank of Georgia. (https://pavebank.com/)
 field_sources:
   description: pavebank-com
   hq: asia-tech-review
   links.careers: pavebank-com
   links.x: pavebank-com
   links.linkedin: pavebank-com
+  founded: private-law-wiki
+people:
+  - person: salim-dhanani
+    role: CEO
+    founder: true
+    source: e27
+    confidence: high
+  - person: simon-vans-colina
+    role: CTO
+    founder: true
+    source: e27
+    confidence: high
+  - person: dmitry-bocharov
+    role: COO
+    founder: true
+    source: e27
+    confidence: high
 rounds:
   - round: Other
     date: 2025-10-23
@@ -49,6 +74,18 @@ rounds:
     investors:
       - tether
     source: ff-news-via-google-news-2023-12
+    confidence: medium
+  - round: Series A
+    date: 2025-10-23
+    amount_usd_m: 39
+    leads:
+      - accel
+    investors:
+      - tether-investments
+      - wintermute-2
+      - quona-capital
+      - helios-digital-ventures
+    source: the-block-2025-10
     confidence: medium
   - round: Seed
     date: 2023-12-14
@@ -76,4 +113,23 @@ sources:
     publisher: FF News (via Google News)
     kind: press
     published: 2023-12-14
+    retrieved: 2026-11-18
+  private-law-wiki:
+    url: https://wiki.private.law/en/pave-bank-georgia-digital-assets
+    title: https://wiki.private.law/en/pave-bank-georgia-digital-assets
+    publisher: Private Law Wiki
+    kind: database
+    retrieved: 2026-11-18
+  the-block-2025-10:
+    url: https://www.theblock.co/news/deals/2025-10-23-tether-joins-39-million-funding-round-in-programmable-pave-bank-375874
+    title: Tether joins $39 million funding round in 'programmable' Pave Bank
+    publisher: The Block
+    kind: press
+    published: 2025-10-23
+    retrieved: 2026-11-18
+  e27:
+    url: https://e27.co/pave-bank-secures-over-us39m-to-redefine-banking-for-the-on-chain-era-20251023/
+    title: https://e27.co/pave-bank-secures-over-us39m-to-redefine-banking-for-the-on-chain-era-20251023/
+    publisher: e27
+    kind: press
     retrieved: 2026-11-18

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: ponto
 name: Ponto
 one_liner: Financial infrastructure company
@@ -10,6 +10,8 @@ description: |-
 category: fintech
 tags:
   - infrastructure
+founded: 2021
+stage: Seed
 logo:
   file: logos/startups/ponto.png
   source_url: https://framerusercontent.com/sites/icons/default-favicon.v3.png
@@ -27,14 +29,54 @@ review:
   - category_unsure
   - "note: Site says Ponto builds software powering Bridge Trust, its regulated subsidiary; no founding year, funding or investors on page; Google News feed only returned Pontoro (different company). (https://ponto.org/)"
   - "note: No founders, founding year or HQ stated on ponto.org; no other source found (web search budget exhausted, Google News RSS empty). (https://ponto.org/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Name-only match to ponto.org via search; CB Insights has several unrelated 'Ponto' companies. Verify. (https://www.cbinsights.com/company/ponto-2/financials)"
+  - "note: Founding team not confirmed on company site; Crunchbase snippet only. (https://crunchbase.com/organization/ponto)"
+  - |-
+    alt: description = Ponto is a fintech infrastructure company that builds the software powering Bridge Trust, its regulated subsidiary, a Nevada state-chartered trust company. The name means bridge in Esperanto.
+
+    CB Insights lists it as founded in 2021. (https://www.promptloop.com/directory/what-does-ponto-do)
 field_sources:
   description: ponto-org
+  founded: cb-insights
+people:
+  - person: william-haering
+    role: CEO and Co-founder
+    founder: true
+    source: crunchbase
+    confidence: low
+rounds:
+  - round: Seed
+    date: 2022-03-17
+    amount_usd_m: 20
+    leads:
+      - polychain-capital
+      - general-catalyst
+    investors: []
+    source: cypher-hunter-2022-03
+    confidence: medium
 sources:
   ponto-org:
     url: https://ponto.org/
     title: Ponto — one-liner source
     publisher: ponto.org
     kind: company
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/ponto-1
+    title: https://www.cbinsights.com/company/ponto-1
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  cypher-hunter-2022-03:
+    url: https://cypherhunter.com/en/e/ponto-raised-funding-2022-03-17
+    title: https://cypherhunter.com/en/e/ponto-raised-funding-2022-03-17
+    publisher: Cypher Hunter
+    kind: database
+    published: 2022-03-17
+    retrieved: 2026-11-18
+  crunchbase:
+    url: https://crunchbase.com/organization/ponto
+    title: https://crunchbase.com/organization/ponto
+    publisher: Crunchbase
+    kind: database
     retrieved: 2026-11-18

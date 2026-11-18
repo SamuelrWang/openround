@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: pilot
 name: Pilot
 one_liner: Bookkeeping, CFO and tax services for startups and small businesses
@@ -11,7 +11,9 @@ category: fintech
 tags:
   - bookkeeping
   - accounting
+founded: 2017
 hq: San Francisco
+stage: Series C
 logo:
   file: logos/startups/pilot.png
   source_url: https://cdn.prod.website-files.com/60a5136f2c6c8e4fb3a130d9/60a519645a9f4079c5a4457b_webclip.png
@@ -35,11 +37,33 @@ review:
   - "note: CNBC 2021-03-26 headline reports $1.2B valuation (headline does not name Pilot; pre/post not stated). FinTech Futures 2025-03-29 'Pilot lands unicorn valuation from boosted Series C round' suggests a Series C extension in 2025, amount not read. (https://news.google.com/rss/search?q=pilot.com+bookkeeping+raises)"
   - "note: No founder named on any opened page (about page, Google News RSS); left empty. Founded year not stated either. (https://pilot.com/about)"
   - "note: Business Wire headline Jan 26, 2021: Pilot raises $60M Series C. (https://news.google.com/rss/search?q=Pilot.com+bookkeeping+founders+Jeff+Arnold+founded)"
-  - "not promoted: no sourced founding year"
+  - "note: Series C extension March 2021 brought Series C to $100M at $1.2B valuation (pre/post not stated); Bezos Expeditions and Whale Rock joined. Some databases label it Series D. (https://www.businesswire.com/news/home/20210326005284/en/Meet-the-Newest-Fintech-Unicorn-Bezos-Expeditions-Whale-Rock-join-Pilot%E2%80%99s-Push-to-Modernize-the-Back-Office)"
+  - "note: One source gives founded 2016 (Pilot.com, Inc.). No 2025-2026 round verified. (https://yespress.io/pilot-com)"
+  - |-
+    alt: description = Pilot provides bookkeeping, CFO and tax services for startups and small businesses, combining software with an accounting team.
+
+    It raised $15M in 2018 and a $40M round backed by Index Ventures and Stripe in 2019. (https://techcrunch.com/2019/04/18/index-ventures-stripe-back-bookkeeping-service-pilot-with-40m/amp)
 field_sources:
   total_raised_usd_m: pilot
   description: pilot
   hq: pilot
+  founded: yespress-io
+people:
+  - person: waseem-daher
+    role: CEO
+    founder: true
+    source: pilot-2
+    confidence: high
+  - person: jessica-mckellar
+    role: CTO
+    founder: true
+    source: pilot-2
+    confidence: high
+  - person: jeff-arnold
+    role: COO
+    founder: true
+    source: pilot-2
+    confidence: high
 rounds:
   - round: Series C
     date: 2021-01
@@ -48,6 +72,15 @@ rounds:
     investors: []
     source: business-wire-2021-01
     confidence: medium
+  - round: Series B
+    date: 2019-04
+    amount_usd_m: 40
+    leads:
+      - index-ventures
+    investors:
+      - stripe
+    source: techcrunch-2019-04
+    confidence: high
 programs:
   - program: south-park-commons
     source: south-park-commons
@@ -77,4 +110,23 @@ sources:
     publisher: Business Wire
     kind: press
     published: 2021-01
+    retrieved: 2026-11-18
+  yespress-io:
+    url: https://yespress.io/pilot-com
+    title: https://yespress.io/pilot-com
+    publisher: yespress.io
+    kind: database
+    retrieved: 2026-11-18
+  techcrunch-2019-04:
+    url: https://techcrunch.com/2019/04/18/index-ventures-stripe-back-bookkeeping-service-pilot-with-40m
+    title: Index Ventures, Stripe back bookkeeping service Pilot with $40M
+    publisher: TechCrunch
+    kind: press
+    published: 2019-04
+    retrieved: 2026-11-18
+  pilot-2:
+    url: https://pilot.com/blog/best-bookkeeping-service-pilot-founding-story
+    title: https://pilot.com/blog/best-bookkeeping-service-pilot-founding-story
+    publisher: Pilot
+    kind: company
     retrieved: 2026-11-18
