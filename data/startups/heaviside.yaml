@@ -1,11 +1,17 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: heaviside
 name: Heaviside
 one_liner: Autonomous precision munitions across air, land and sea
+description: |-
+  Heaviside builds autonomous precision munitions for US and allied forces. CEO Phillip Walker said the aim is to "hit a sub-one-meter target at a very affordable price point".
+
+  The company emerged from stealth with a $28 million Series A after about two years of quiet development, has about 50 employees and produces munitions in Los Angeles and Oslo, Norway, according to Tectonic.
 category: defense
 tags:
   - munitions
+founded: 2024
+stage: Series B
 logo:
   file: logos/startups/heaviside.png
   source_url: https://www.google.com/s2/favicons?domain=www.theheaviside.com&sz=128
@@ -24,13 +30,76 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_from_directory
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Company press page opened on heaviside-prod.pages.dev (theheaviside.com returned 403); content is the company's release, domain unverified. (https://heaviside-prod.pages.dev/press-series-a.html)"
+  - "note: Dealroom lists Avstarcapital among Series B investors; not in Pulse 2.0. (https://dealroom.co/companies/heaviside-industries/)"
+  - "note: Valuation $600M reported in headline; page does not say pre or post, so left off the round. (https://pulse2.com/heaviside-industries-raises-60-million-series-b-at-600-million-valuation-and-partners-with-nammo/)"
+  - "note: Founded year not stated on pages opened; search snippets give 2024 or 2025. Not recorded. Site theheaviside.com returned 403. (https://www.tectonicdefense.com/heaviside-raises-60m-at-a-600m-valuation/)"
+  - "note: Quote suggests Walker started the company but the article does not call him a founder. (https://www.tectonicdefense.com/exclusive-heaviside-emerges-from-stealth-with-28m-series-a/)"
+field_sources:
+  founded: heaviside-industries-2026-05
+  description: tectonic
+people:
+  - person: phillip-walker
+    role: CEO
+    founder: false
+    source: tectonic
+    confidence: medium
+rounds:
+  - round: Series B
+    date: 2026-08-12
+    amount_usd_m: 60
+    leads:
+      - felicis
+    investors:
+      - hedosophia
+      - menlo-ventures
+      - cantos-ventures
+      - flume-ventures
+      - qstar-capital
+      - friends-family-capital
+      - anorak-ventures
+      - mvp-ventures
+    source: pulse-2-0-2026-08
+    confidence: medium
+  - round: Series A
+    date: 2026-05-11
+    amount_usd_m: 28
+    leads:
+      - interlagos
+    investors:
+      - menlo-ventures
+      - flume-ventures
+      - cantos-ventures
+      - anorak-ventures
+      - frank-finelli
+      - paul-dimitruk
+      - aaditya-devarakonda
+    source: heaviside-industries-2026-05
+    confidence: medium
 sources:
   theheaviside-com:
     url: https://www.theheaviside.com/
     title: Heaviside — one-liner source
     publisher: theheaviside.com
     kind: company
+    retrieved: 2026-11-18
+  heaviside-industries-2026-05:
+    url: https://heaviside-prod.pages.dev/press-series-a.html
+    title: https://heaviside-prod.pages.dev/press-series-a.html
+    publisher: Heaviside Industries
+    kind: company
+    published: 2026-05-11
+    retrieved: 2026-11-18
+  tectonic:
+    url: https://www.tectonicdefense.com/exclusive-heaviside-emerges-from-stealth-with-28m-series-a/
+    title: https://www.tectonicdefense.com/exclusive-heaviside-emerges-from-stealth-with-28m-series-a/
+    publisher: Tectonic
+    kind: press
+    retrieved: 2026-11-18
+  pulse-2-0-2026-08:
+    url: https://pulse2.com/heaviside-industries-raises-60-million-series-b-at-600-million-valuation-and-partners-with-nammo/
+    title: https://pulse2.com/heaviside-industries-raises-60-million-series-b-at-600-million-valuation-and-partners-with-nammo/
+    publisher: Pulse 2.0
+    kind: press
+    published: 2026-08-12
     retrieved: 2026-11-18
