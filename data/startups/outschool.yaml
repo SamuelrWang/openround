@@ -1,14 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: tracked
+tier: discovered
 id: outschool
 name: Outschool
 one_liner: Live online classes for kids ages 3 to 18 across thousands of subjects
+description: |-
+  Outschool is a live online learning platform for kids ages 3 to 18. Y Combinator describes it as 'A live online learning platform that empowers kids ages 3–18.'
+
+  It went through Y Combinator in Winter 2016, and its site advertises live online classes for kids across more than 140,000 subjects.
 category: education
 tags:
   - k12
   - live-classes
-founded: 2016
-founded_basis: accelerator_batch
+founded: 2015
+hq: San Francisco
 stage: Undisclosed
 logo:
   file: logos/startups/outschool.svg
@@ -27,9 +31,57 @@ found_via:
     url: https://www.cbinsights.com/research-unicorn-companies
     retrieved: 2026-11-17
 review:
-  - needs description
+  - "note: Existing record has founded 2016 from YC batch W16; YC company page itself states Founded: 2015 (direct source overrides batch year). (https://www.ycombinator.com/companies/outschool)"
+  - "note: Valued at $3 billion per Education Week (basis not stated). Clay and Multiples (aggregators) say BOND co-led with Tiger Global. (https://www.clay.com/dossier/outschool-funding)"
+  - "note: Company's own Series D post redirected to webflow.outschool.com and 404; not read. (https://outschool.com/blog/outschool-secures-110m-in-series-d-round/)"
+  - "note: Existing record has founded 2016 from the YC batch year; YC page and Wikipedia both say 2015. (https://en.wikipedia.org/wiki/Outschool)"
+  - "demoted from tracked: pre-2016 (founded 2015)"
+  - "not promoted: pre-2016 (founded 2015)"
 field_sources:
   founded: y-combinator
+  description: y-combinator
+  hq: wikipedia
+people:
+  - person: nicholas-grandy
+    role: Founder
+    founder: true
+    source: y-combinator
+    confidence: medium
+  - person: amir-nathoo
+    role: Co-founder
+    founder: true
+    source: wikipedia
+    confidence: medium
+  - person: mikhail-seregine
+    role: Co-founder
+    founder: true
+    source: wikipedia
+    confidence: medium
+rounds:
+  - round: Series D
+    date: 2021-10-20
+    amount_usd_m: 110
+    leads:
+      - tiger-global
+    investors:
+      - bond
+      - lightspeed-venture-partners
+      - union-square-ventures
+    source: education-week-2021-10
+    confidence: medium
+  - round: Series B
+    date: 2020-09-18
+    amount_usd_m: 45
+    leads:
+      - lightspeed-venture-partners
+    investors:
+      - reach-capital
+      - union-square-ventures
+      - sv-angel
+      - fundersclub
+      - y-combinator
+    source: techcrunch-2020-09
+    confidence: high
 programs:
   - program: y-combinator
     batch: W16
@@ -48,4 +100,24 @@ sources:
     title: Y Combinator company directory (batch Winter 2016)
     publisher: Y Combinator
     kind: database
+    retrieved: 2026-11-18
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/Outschool
+    title: https://en.wikipedia.org/wiki/Outschool
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-18
+  techcrunch-2020-09:
+    url: https://techcrunch.com/2020/09/18/outschool-newly-profitable-raises-a-45m-series-b-for-virtual-small-group-classes/
+    title: Outschool raises a $45M Series B
+    publisher: TechCrunch
+    kind: press
+    published: 2020-09-18
+    retrieved: 2026-11-18
+  education-week-2021-10:
+    url: https://marketbrief.edweek.org/marketplace-k-12/k-12-dealmaking-outschool-raises-110-million-amplify-acquires-mathematics-company/
+    title: "K-12 Dealmaking: Outschool Raises $110M"
+    publisher: Education Week
+    kind: press
+    published: 2021-10-20
     retrieved: 2026-11-18
