@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: neutral
 name: Neutral
 one_liner: Carbon-neutral packaged food company
@@ -11,6 +11,9 @@ category: industrial-manufacturing
 tags:
   - food
   - dairy
+founded: 2019
+hq: Portland, OR
+stage: Series A
 logo:
   file: logos/startups/neutral.png
   source_url: https://www.google.com/s2/favicons?domain=www.eatneutral.com&sz=128
@@ -31,16 +34,45 @@ review:
   - wikidata_name_match_would_drop_pre_2016
   - "note: Neutral Foods reportedly merged with Zeal Creamery (PRWeb, 2024-06-11); no funding stated. (https://news.google.com/rss/search?q=Neutral+eatneutral+carbon+neutral+food+raises)"
   - "note: No page opened calls anyone a founder, so founder=false. Founded year and HQ not stated; Business Journals headline (Jun 2024) calls it a Portland milk startup. (https://news.google.com/rss/search?q=Neutral+milk+Marcus+Lovell-Smith+founder)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Company is Neutral Foods (Portland, OR); one listing gives founded 2018, others 2019. (https://www.preqin.com/data/profile/asset/neutral-foods-inc-/451641)"
+  - "note: Search summary: one profile gives 2018 as founding year; Plitch later stepped down as CEO and Marcus Lovell Smith leads the company. (https://www.pdxmonthly.com/news-and-city-life/carbon-neutral-milk/)"
 field_sources:
   description: neutral
+  founded: pr-newswire
+  hq: food-business-news
 people:
   - person: marcus-lovell-smith
     role: CEO
     founder: false
     source: neutral-2
     confidence: high
+  - person: matt-plitch
+    role: Founder
+    founder: true
+    source: food-business-news
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2022-08-31
+    amount_usd_m: 12
+    leads:
+      - breakthrough-energy-ventures
+    investors:
+      - global-brain
+      - kirin-holdings-company-limited
+      - norinchukin-bank
+      - craig-shapiro
+    source: food-dive-2022-08
+    confidence: medium
+  - round: Seed
+    date: 2021-10-27
+    amount_usd_m: 4
+    leads:
+      - breakthrough-energy-ventures
+    investors:
+      - mark-cuban-companies
+    source: pr-newswire
+    confidence: medium
 sources:
   breakthroughenergy-org:
     url: https://www.breakthroughenergy.org/portfolio
@@ -59,4 +91,23 @@ sources:
     title: https://www.eatneutral.com/our-people
     publisher: Neutral
     kind: company
+    retrieved: 2026-11-18
+  pr-newswire:
+    url: https://prnewswire.com/news-releases/neutral-foods-first-us-carbon-neutral-food-company-announces-4m-seed-financing-301404259.html
+    title: https://prnewswire.com/news-releases/neutral-foods-first-us-carbon-neutral-food-company-announces-4m-seed-financing-301404259.html
+    publisher: PR Newswire
+    kind: company
+    retrieved: 2026-11-18
+  food-business-news:
+    url: https://www.foodbusinessnews.net/articles/22117-startup-raises-12-million-to-scale-carbon-neutral-dairy
+    title: https://www.foodbusinessnews.net/articles/22117-startup-raises-12-million-to-scale-carbon-neutral-dairy
+    publisher: Food Business News
+    kind: press
+    retrieved: 2026-11-18
+  food-dive-2022-08:
+    url: https://www.fooddive.com/news/neutral-foods-12m-zero-carbon-sustainable-dairy/630903/
+    title: Neutral Foods raises $12M
+    publisher: Food Dive
+    kind: press
+    published: 2022-08-31
     retrieved: 2026-11-18

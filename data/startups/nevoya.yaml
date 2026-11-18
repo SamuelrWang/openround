@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: nevoya
 name: Nevoya
 one_liner: Freight carrier running zero-emissions fleet with AI-native orchestration
@@ -11,6 +11,9 @@ category: industrial-manufacturing
 tags:
   - freight
   - zero-emissions
+founded: 2023
+hq: San Francisco, CA
+stage: Seed
 logo:
   file: logos/startups/nevoya.png
   source_url: https://cdn.prod.website-files.com/6878c5b149093ee3b327485c/6878ca100c79e99c2579d4e4_webclip.png
@@ -28,9 +31,12 @@ review:
   - category_unsure
   - "note: Founded year not stated; TechCrunch says it came out of stealth in 2024. (https://techcrunch.com/2024/10/21/nevoya-wants-to-break-the-ev-truck-adoption-logjam/)"
   - "note: Founded year and HQ not stated on company pages."
-  - "not promoted: no sourced founding year"
+  - "note: parsers.vc lists founded 2017, treated as unreliable; CB Insights and Ground News say 2023. (https://parsers.vc/news/250725-nevoya-fuels-electric-freight-revolution)"
+  - "note: Search summary: a profile of Sami Khan says he launched the company in 2022; most sources say 2023. HQ per one directory San Francisco, another San Francisco and Los Angeles. (https://yespress.io/sami-khan.md)"
 field_sources:
   description: nevoya
+  founded: cb-insights
+  hq: yespress
 people:
   - person: sami-khan
     role: CEO
@@ -62,6 +68,16 @@ rounds:
       - neverlift
     source: techcrunch-2025-07
     confidence: high
+  - round: Seed
+    date: 2024-11
+    amount_usd_m: 3
+    leads: []
+    investors:
+      - third-sphere
+      - neverlift
+      - redblue-capital
+    source: seedtable
+    confidence: medium
 sources:
   nevoya-com:
     url: https://www.nevoya.com/
@@ -81,4 +97,22 @@ sources:
     publisher: TechCrunch
     kind: press
     published: 2025-07-22
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/nevoya
+    title: https://www.cbinsights.com/company/nevoya
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/nevoya
+    title: https://yespress.io/nevoya
+    publisher: Yespress
+    kind: database
+    retrieved: 2026-11-18
+  seedtable:
+    url: https://seedtable.com/companies/nevoya/funding-rounds/seed-2024-10
+    title: Nevoya seed 2024
+    publisher: Seedtable
+    kind: database
     retrieved: 2026-11-18
