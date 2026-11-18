@@ -8,6 +8,12 @@ category: crypto
 tags:
   - solana
   - trading-api
+status: acquired
+exit:
+  date: 2026-11-18
+  note: "Status: acquired"
+  source: fortune
+  confidence: medium
 logo:
   file: logos/startups/dflow.svg
   source_url: https://dflow.net/favicon/favicon.svg
@@ -24,17 +30,51 @@ found_via:
 review:
   - "note: Round name and investors not seen (headline only). (https://news.google.com/rss/articles/CBMitAFBVV95cUxNRnNaUm15R0EzQ05NaXBPS3FYQm43SUhxS1c2a2R5UlhERTRMbjhvWldpU0pQTjBPLUM1R3E3d2ExSDQtOFRyMXRTbTc0UUN1UVZzc1RBVFBITk02TWNSSlJKVUM5Yzl0dXJ2b2w0OEc0c0NIWWFIOFpwSUhYLVJqTWNVMkYzdm9yN0dqNkhnU1h2S0VfX3BiLVpmRjZTVk5nd1laZHlDSkVQb05RYWRReWJ4VDM?oc=5)"
   - "note: Only the page title was returned; no team, founded year or HQ found. (https://dflow.net/about)"
+  - "note: Fortune (2026-05-05) reports MoonPay acquired DFlow for $100M in stock per two sources; check independence. (https://www.fortune.com/2026/05/05/moonpay-acquires-solana-100m-all-stock/)"
+  - "note: Seed details come from search-result summary of coverage, month approximate; exact seed article not opened."
+  - "note: ZoomInfo lists Circle Ventures and Framework as leads. (https://zoominfo.com/financial/dflow-inc/565338234)"
+  - "note: MoonPay acquisition reported May 2026 (also Yahoo Finance, Cointelegraph); confirm closing. (https://finance.yahoo.com/markets/crypto/articles/moonpay-acquires-dflow-add-solana-194400032.html)"
+  - |-
+    alt: description = DFlow is a Solana trade-execution platform that routes orders across venues through a unified API using just-in-time routing.
+
+    It raised a $2 million seed in March 2022 co-led by Multicoin Capital and Framework Ventures and a $5.5 million round in 2023; Fortune reported MoonPay agreed to acquire it for about $100 million in stock in May 2026. (https://www.fortune.com/2026/05/05/moonpay-acquires-solana-100m-all-stock/)
+  - "not promoted: exited (acquired)"
   - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
 field_sources:
   description: dflow-net
+  status: fortune
+people:
+  - person: nitesh-nath
+    role: Founder & CEO
+    founder: true
+    source: blockworks
+    confidence: medium
 rounds:
   - round: Other
     date: 2023-04-25
     amount_usd_m: 5.5
     leads: []
-    investors: []
+    investors:
+      - framework-ventures
+      - coinbase-ventures
+      - circle-ventures
+      - cumberland
+      - wintermute-ventures
+      - spartan-group
+      - zeeprime
     source: coindesk-2023-04
+    confidence: medium
+  - round: Seed
+    date: 2022-03
+    amount_usd_m: 2
+    leads:
+      - multicoin-capital
+      - framework-ventures
+    investors:
+      - cumberland
+      - parataxis-capital
+      - petrock-capital
+    source: crowdfund-insider-2023-04
     confidence: medium
 sources:
   dflow-net:
@@ -49,4 +89,23 @@ sources:
     publisher: CoinDesk
     kind: press
     published: 2023-04-25
+    retrieved: 2026-11-18
+  fortune:
+    url: https://www.fortune.com/2026/05/05/moonpay-acquires-solana-100m-all-stock/
+    title: https://www.fortune.com/2026/05/05/moonpay-acquires-solana-100m-all-stock/
+    publisher: Fortune
+    kind: press
+    retrieved: 2026-11-18
+  crowdfund-insider-2023-04:
+    url: https://www.crowdfundinsider.com/2023/04/206240-framework-ventures-leads-5-5m-round-for-dflow-a-decentralized-payment-for-order-flow-protocol/
+    title: Framework Ventures Leads $5.5M Round for DFlow
+    publisher: Crowdfund Insider
+    kind: press
+    published: 2023-04-25
+    retrieved: 2026-11-18
+  blockworks:
+    url: https://blockworks.com/news/solana-swap-app-costly-sandwich-attacks
+    title: https://blockworks.com/news/solana-swap-app-costly-sandwich-attacks
+    publisher: Blockworks
+    kind: press
     retrieved: 2026-11-18

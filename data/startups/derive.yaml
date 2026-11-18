@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: derive
 name: Derive
 one_liner: Onchain crypto options and perpetual futures trading
@@ -12,6 +12,7 @@ tags:
   - options
   - derivatives
 founded: 2021
+stage: Undisclosed
 logo:
   file: logos/startups/derive.png
   source_url: https://framerusercontent.com/images/BxErhQ8UtciOgMZWxuyO1hrvE.png
@@ -28,7 +29,8 @@ found_via:
 review:
   - "note: No equity round found in Google News RSS; only token-sale/IEO coverage (CryptoRank, Feb 2025). (https://news.google.com/rss/search?q=Derive+Lyra+raised)"
   - "note: Page lists four founders; roles stated only for Forster and Romanowski, so Spain and Fitzgerald are recorded as co-founder without a stated title. (https://www.derive.xyz/about)"
-  - "not promoted: no sourced round"
+  - "note: One source gives $3.0M and a longer investor list (a16z, Kleiner Perkins etc.), unconfirmed. (https://cypherhunter.com/en/e/lyra-raised-funding-2021-07-26)"
+  - "note: HQ conflict: PitchBook lists Cayman Islands registered office; CB Insights Boulder CO likely different company. (https://pitchbook.com/profiles/company/470742-58)"
 field_sources:
   description: derive
   founded: derive
@@ -63,6 +65,30 @@ people:
     founder: false
     source: derive
     confidence: high
+rounds:
+  - round: Other
+    date: 2022-11
+    amount_usd_m: 3
+    leads: []
+    investors:
+      - framework-ventures
+      - gsr
+    source: derive-2022-11
+    confidence: medium
+  - round: Seed
+    date: 2021-07-26
+    amount_usd_m: 3.3
+    leads:
+      - framework-ventures
+      - parafi-capital
+    investors:
+      - apollo-capital
+      - defi-alliance
+      - divergence
+      - orthogonal
+      - robot-ventures
+    source: derive-2021-07
+    confidence: high
 sources:
   derive-xyz:
     url: https://www.derive.xyz/
@@ -75,4 +101,18 @@ sources:
     title: https://www.derive.xyz/about
     publisher: Derive
     kind: company
+    retrieved: 2026-11-18
+  derive-2021-07:
+    url: https://blog.derive.xyz/lyra-dao-raises-3-3m
+    title: Lyra DAO raises $3.3m
+    publisher: Derive
+    kind: company
+    published: 2021-07-26
+    retrieved: 2026-11-18
+  derive-2022-11:
+    url: https://insights.derive.xyz/lyra-raises-strategic-round/
+    title: Lyra raises strategic round
+    publisher: Derive
+    kind: company
+    published: 2022-11
     retrieved: 2026-11-18
