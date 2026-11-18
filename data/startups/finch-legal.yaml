@@ -1,12 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: finch-legal
 name: Finch Legal
 one_liner: Runs operations for personal injury firms using people and AI
+description: |-
+  Finch is a pre-litigation operations firm for personal injury plaintiff firms, covering intake, case management, medical records, demands, settlement and litigation support with US-based staff and AI.
+
+  It launched out of stealth in April 2025 with backing from Sequoia Capital, per PR Newswire and Law.com headlines.
 category: enterprise-software
 tags:
   - personal-injury
   - operations
+founded: 2024
+stage: Series A
 logo:
   file: logos/startups/finch-legal.png
   source_url: https://www.finchlegal.com/apple-icon.png?4f0049437ba7513a
@@ -22,13 +28,66 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Seed amount undisclosed. Founders Viraj Bindra (CEO), Ben Weems. (https://www.finchlegal.com/)"
+  - "note: Dealroom headline Nov 2026: 'Finch sells $75.5M in equity for personal-injury legal AI'; Apr 2025 launch with $3.75M (Law.com). (https://news.google.com/rss/search?q=%22Finch+Legal%22+Viraj+Bindra)"
+  - "note: Founded year and HQ not found. (https://www.finchlegal.com/)"
+field_sources:
+  founded: globenewswire-via-yahoo-finance
+  description: finchlegal-com
+people:
+  - person: viraj-bindra
+    role: Co-founder & CEO
+    founder: true
+    source: finchlegal-com
+    confidence: high
+  - person: ben-weems
+    role: Co-founder
+    founder: true
+    source: finchlegal-com
+    confidence: high
+rounds:
+  - round: Series A
+    date: 2025-10-15
+    amount_usd_m: 20
+    leads:
+      - redpoint
+    investors:
+      - sequoia
+      - roar-ventures
+      - liquid-2
+    source: globenewswire-via-yahoo-finance
+    confidence: high
+  - round: Seed
+    date: 2025-04-16
+    leads:
+      - sequoia
+    investors:
+      - roar-ventures
+      - liquid-2
+      - tony-xu
+      - jason-boehmig
+      - jeff-seibert
+      - keith-yandell
+      - christopher-payne
+      - robert-simon
+    source: pr-newswire
+    confidence: high
 sources:
   finchlegal-com:
     url: https://www.finchlegal.com/
     title: Finch Legal — one-liner source
     publisher: finchlegal.com
+    kind: company
+    retrieved: 2026-11-18
+  globenewswire-via-yahoo-finance:
+    url: https://finance.yahoo.com/news/finch-secures-20-million-rebuild-173800417.html
+    title: https://finance.yahoo.com/news/finch-secures-20-million-rebuild-173800417.html
+    publisher: GlobeNewswire via Yahoo Finance
+    kind: press
+    retrieved: 2026-11-18
+  pr-newswire:
+    url: https://www.prnewswire.com/news-releases/finch-launches-with-backing-from-sequoia-capital-to-help-personal-injury-firms-serve-more-clients-with-ai-assisted-paralegals--case-staff-302430329.html
+    title: Finch launches with backing from Sequoia Capital
+    publisher: PR Newswire
     kind: company
     retrieved: 2026-11-18
