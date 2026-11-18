@@ -1,14 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: tracked
+tier: discovered
 id: tpaga
 name: tpaga
 one_liner: Digital wallet to pay, transfer, save, buy insurance and receive payments
+description: |-
+  tpaga is a mobile wallet that lets consumers receive, store and send money from their phones, offering bank-like services in one app.
+
+  The company went through Y Combinator in Summer 2017 and lists a team of about 25.
 category: fintech
 tags:
   - digital-wallet
   - latam
-founded: 2017
-founded_basis: accelerator_batch
+founded: 2015
+hq: Bogota, Colombia
 stage: Undisclosed
 logo:
   file: logos/startups/tpaga.png
@@ -16,6 +20,9 @@ logo:
   retrieved: 2026-11-18
 links:
   website: https://tpaga.co/
+  x: https://twitter.com/tpagaco
+  linkedin: https://www.linkedin.com/company/tpaga/
+  github: https://github.com/Tpaga
 last_verified: 2026-11-17
 source: tpaga-co
 confidence: high
@@ -24,9 +31,38 @@ found_via:
     url: https://www.ycombinator.com/companies/tpaga
     retrieved: 2026-11-17
 review:
-  - needs description
+  - "note: Stake purchase; amount not stated. (https://news.google.com/rss/search?q=Tpaga+raises)"
+  - "note: Existing record has founded 2017 from batch year; YC page states 2015, used. (https://www.ycombinator.com/companies/tpaga)"
+  - "demoted from tracked: pre-2016 (founded 2015)"
+  - "not promoted: pre-2016 (founded 2015)"
 field_sources:
   founded: y-combinator
+  description: y-combinator
+  hq: y-combinator
+  links.x: y-combinator
+  links.linkedin: y-combinator
+  links.github: y-combinator
+people:
+  - person: andres-gutierrez
+    role: Founder & CEO
+    founder: true
+    source: y-combinator
+    confidence: medium
+rounds:
+  - round: Other
+    date: 2026-03-10
+    leads: []
+    investors:
+      - banco-serfinanza
+    source: latamlist-via-google-news-2022-03
+    confidence: medium
+  - round: Series A
+    date: 2022-03-02
+    amount_usd_m: 10
+    leads: []
+    investors: []
+    source: latamlist-via-google-news-2022-03
+    confidence: medium
 programs:
   - program: y-combinator
     batch: S17
@@ -50,4 +86,11 @@ sources:
     title: Y Combinator company directory (batch Summer 2017)
     publisher: Y Combinator
     kind: database
+    retrieved: 2026-11-18
+  latamlist-via-google-news-2022-03:
+    url: https://news.google.com/rss/search?q=Tpaga+raises
+    title: Colombian fintech Tpaga raises a $10M Series A
+    publisher: LatamList (via Google News)
+    kind: press
+    published: 2022-03-02
     retrieved: 2026-11-18
