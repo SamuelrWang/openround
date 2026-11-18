@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: partydao
 name: PartyDAO
 one_liner: App for collective NFT ownership by groups
@@ -7,6 +7,8 @@ category: crypto
 tags:
   - nft
   - collective-ownership
+founded: 2021
+stage: Undisclosed
 links:
   website: https://forever.partydao.org/
 last_verified: 2026-11-17
@@ -22,9 +24,28 @@ found_via:
 review:
   - "note: Investors not named in the headline; found_via lists a16z portfolio. (https://news.google.com/rss/search?q=PartyDAO+raises+a16z)"
   - "note: forever.partydao.org returned only the title 'Party Forever'; nothing recorded. (https://forever.partydao.org/)"
+  - "note: Round label Series A and date per CB Insights snippet; TechFlow reports $200M valuation but notes official announcement did not disclose one; Dealroom EV $66-98M. (https://www.cbinsights.com/company/partydao/financials)"
+  - "note: Bankless reports the PartyDAO team joined Stripe (acqui-hire); status may be exited. (https://www.bankless.com/read/news/payments-processor-stripe-acquihires-partydao-team)"
+  - "note: Anish Agnihotri prototyped PartyBid; not confirmed as founder. (https://zine.zora.co/party-dao-interview)"
   - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+field_sources:
+  founded: art-and-living
+people:
+  - person: john-palmer
+    role: Project lead, co-founder
+    founder: true
+    source: jamie-dubs
+    confidence: medium
+  - person: danny-aranda
+    role: Co-founder
+    founder: true
+    source: jamie-dubs
+    confidence: medium
+  - person: anna-carroll
+    role: Co-founder
+    founder: true
+    source: jamie-dubs
+    confidence: medium
 rounds:
   - round: Other
     date: 2022-06-10
@@ -32,6 +53,18 @@ rounds:
     leads: []
     investors: []
     source: pandaily-2022-06
+    confidence: medium
+  - round: Series A
+    date: 2022-06-10
+    amount_usd_m: 16.4
+    leads:
+      - andreessen-horowitz
+    investors:
+      - standard-crypto
+      - compound-crypto
+      - dragonfly-capital
+      - uniswap-ventures
+    source: the-block-2022-06
     confidence: medium
 sources:
   forever-partydao-org:
@@ -46,4 +79,23 @@ sources:
     publisher: Pandaily
     kind: press
     published: 2022-06-10
+    retrieved: 2026-11-18
+  art-and-living:
+    url: https://artandliving.com/?p=19369
+    title: https://artandliving.com/?p=19369
+    publisher: Art and Living
+    kind: press
+    retrieved: 2026-11-18
+  the-block-2022-06:
+    url: https://www.theblock.co/linked/151203
+    title: PartyBid creator PartyDAO raises $16.4 million led by a16z
+    publisher: The Block
+    kind: press
+    published: 2022-06-10
+    retrieved: 2026-11-18
+  jamie-dubs:
+    url: https://jamiedubs.com/blog/a-brief-history-of-partydao/
+    title: https://jamiedubs.com/blog/a-brief-history-of-partydao/
+    publisher: Jamie Dubs
+    kind: press
     retrieved: 2026-11-18

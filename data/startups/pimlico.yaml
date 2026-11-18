@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: pimlico
 name: Pimlico
 one_liner: Gas sponsorship engine with paymasters and ERC-4337 bundlers across 100+ EVM chains
@@ -11,7 +11,9 @@ category: crypto
 tags:
   - account-abstraction
   - gas
+founded: 2023
 hq: London
+stage: Undisclosed
 logo:
   file: logos/startups/pimlico.png
   source_url: https://www.pimlico.io/images/brand/webclip.png
@@ -33,12 +35,19 @@ found_via:
 review:
   - "note: pimlico.io lists backers (logos): Ethereum Foundation, a16z crypto, Safe, Consensys, 1confirmation; no amounts, no founding year. (https://www.pimlico.io/)"
   - "note: No founders or founding year on pimlico.io. (https://www.pimlico.io/)"
-  - "not promoted: no sourced founding year"
+  - "note: Founding year not stated on pages seen. Pre-seed date per Binance Square 2023-09-25 snippet; The Block says Sept 24. (https://www.binance.com/en/feed/post/2023-09-25-pimlico-raises-1-6-million-in-pre-seed-funding-round-led-by-1confirmation-1206337)"
 field_sources:
   description: pimlico-io
   hq: techcrunch-headline-via-google-news
   links.x: pimlico-io
   links.github: pimlico-io
+  founded: dealroom
+people:
+  - person: kristof-gazso
+    role: Founder and CEO
+    founder: true
+    source: a16z-crypto
+    confidence: medium
 rounds:
   - round: Other
     date: 2023-11-07
@@ -46,6 +55,24 @@ rounds:
     investors:
       - andreessen-horowitz
     source: techcrunch-2023-11
+    confidence: medium
+  - round: Seed
+    date: 2023-11-07
+    amount_usd_m: 4.2
+    leads:
+      - a16z-crypto
+    investors: []
+    source: the-block-2023-11
+    confidence: high
+  - round: Pre-seed
+    date: 2023-09-25
+    amount_usd_m: 1.6
+    leads:
+      - 1confirmation
+    investors:
+      - safe
+      - consensys-2
+    source: pimlico-2023-09
     confidence: medium
 sources:
   pimlico-io:
@@ -66,4 +93,30 @@ sources:
     publisher: TechCrunch
     kind: press
     published: 2023-11-07
+    retrieved: 2026-11-18
+  dealroom:
+    url: https://app.dealroom.co/companies/pimlico_1
+    title: https://app.dealroom.co/companies/pimlico_1
+    publisher: Dealroom
+    kind: database
+    retrieved: 2026-11-18
+  the-block-2023-11:
+    url: https://www.theblock.co/post/261983/a16z-crypto-leads-4-2-million-seed-investment-in-uk-web3-infrastructure-firm-pimlico
+    title: A16z crypto leads $4.2 million seed investment in UK web3 infrastructure firm Pimlico
+    publisher: The Block
+    kind: press
+    published: 2023-11-07
+    retrieved: 2026-11-18
+  pimlico-2023-09:
+    url: https://blog.pimlico.io/posts/pre-seed
+    title: Pimlico raises $1.6m Pre-Seed Round
+    publisher: Pimlico
+    kind: company
+    published: 2023-09-25
+    retrieved: 2026-11-18
+  a16z-crypto:
+    url: https://a16zcrypto.com/posts/article/investing-in-pimlico
+    title: https://a16zcrypto.com/posts/article/investing-in-pimlico
+    publisher: a16z crypto
+    kind: press
     retrieved: 2026-11-18

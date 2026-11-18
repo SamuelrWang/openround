@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: optimism
 name: Optimism
 one_liner: Ethereum Layer 2 infrastructure for launching scalable, customizable chains on the OP Sta…
@@ -11,6 +11,8 @@ category: crypto
 tags:
   - layer-2
   - op-stack
+founded: 2019
+stage: Series A
 logo:
   file: logos/startups/optimism.png
   source_url: https://cdn.sanity.io/images/y6ka751a/production/b5455d6825417cb9be16dfda5471a72360102118-64x64.png?w=180&amp;h=180&amp;fm=png&amp;fit=fill&amp;auto=format
@@ -35,18 +37,71 @@ review:
   - one_liner_truncated
   - "note: No round found from an opened page. CryptoRank headline 'Optimism (OP) Funding Rounds, Token Sale Review & Tokenomics Analysis' exists (2022-10-20) but page returned 403 and amounts not visible. optimism.io footer names 'Optimism Foundation'; OP Labs is the company entity. (https://news.google.com/rss/search?q=Optimism+OP+Labs+raises+funding)"
   - "note: No founders or founding year on optimism.io; Wikipedia page fetched was for Ethereum, not Optimism, nothing taken. (https://en.wikipedia.org/wiki/Optimism_(blockchain))"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Earlier $3.5M raise 'more than a year' before the Series A; Optimism grew out of Plasma Group (non-profit). No founding year stated. (https://www.theblock.co/post/96004/ethereum-optimism-scaling-a16z-funding)"
+  - "note: CoinDesk-syndicated piece says the investment closed in November; announcement date Feb 2021 used. (https://www.coindesk.com/business/2021/02/24/andreessen-horowitz-leads-25m-round-in-ethereum-scaling-solution/)"
+  - "note: Sources conflict on Jing Wang's current role (OP Labs CEO vs Optimism Foundation CEO/Executive Director); project began as Plasma Group. (https://yespress.io/jing-wang)"
+  - "note: Kevin Ho also listed as co-founder. (https://yespress.io/op-labs-pbc)"
 field_sources:
   description: optimism-io
   links.careers: optimism-io
   links.x: optimism-io
   links.linkedin: optimism-io
   links.github: optimism-io
+  founded: yespress
+people:
+  - person: karl-floersch
+    role: CEO and Co-Founder, OP Labs
+    founder: true
+    source: coindesk-consensus
+    confidence: medium
+  - person: jinglan-wang
+    role: Co-Founder
+    founder: true
+    source: yespress
+    confidence: medium
+  - person: ben-jones
+    role: Co-Founder
+    founder: true
+    source: yespress-2
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2021-02-24
+    amount_usd_m: 25
+    leads:
+      - andreessen-horowitz
+    investors: []
+    source: the-block-2021-02
+    confidence: high
 sources:
   optimism-io:
     url: https://optimism.io/
     title: Optimism — one-liner source
     publisher: optimism.io
     kind: company
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/jing-wang
+    title: https://yespress.io/jing-wang
+    publisher: YesPress
+    kind: database
+    retrieved: 2026-11-18
+  the-block-2021-02:
+    url: https://www.theblock.co/post/96004/ethereum-optimism-scaling-a16z-funding
+    title: Ethereum scaling startup Optimism raises $25 million Series A led by a16z
+    publisher: The Block
+    kind: press
+    published: 2021-02-24
+    retrieved: 2026-11-18
+  coindesk-consensus:
+    url: https://consensus2024.coindesk.com/agenda/speaker/-karl-floersch
+    title: https://consensus2024.coindesk.com/agenda/speaker/-karl-floersch
+    publisher: CoinDesk Consensus
+    kind: database
+    retrieved: 2026-11-18
+  yespress-2:
+    url: https://yespress.io/op-labs-pbc
+    title: https://yespress.io/op-labs-pbc
+    publisher: YesPress
+    kind: database
     retrieved: 2026-11-18

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: privy
 name: Privy
 one_liner: Wallet and stablecoin infrastructure for building programmable financial products
@@ -11,6 +11,9 @@ category: crypto
 tags:
   - wallets
   - stablecoins
+founded: 2021
+hq: New York
+stage: Undisclosed
 logo:
   file: logos/startups/privy.png
   source_url: https://framerusercontent.com/images/oPqxoNxeHrQ9qgbjTUGuANdXdQ.png
@@ -33,16 +36,36 @@ review:
   - "note: Sequoia post 'Privy and Stripe: Making the Future of Finance Frictionless', 11 Jun 2025 (Sequoia is an investor). (https://news.google.com/rss/search?q=Privy+wallet+Stripe+acquires)"
   - "note: STATUS: Stripe acquired Privy (Bloomberg 'Payment Company Stripe to Acquire Crypto Wallet Provider Privy', SiliconANGLE 'Stripe acquires crypto wallet infrastructure provider Privy', both Jun 11, 2025; headlines only). Likely exited/acquired; check inclusion rules. Site footer names Horkos, Inc. (https://news.google.com/rss/search?q=Privy+wallet+founders+Henri+Stern)"
   - "note: Founders and founding year not stated on privy.io or in the news feed; Henri Stern identified only as CEO. (https://www.privy.io/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Acquired by Stripe, announced 2025-06-11; status should be exited/acquired. (https://privy.io/blog/announcing-our-acquisition-by-stripe)"
+  - "note: Report says $15M led by Ribbit in March (2025), series not stated; total ~$40M and $230M last valuation per PitchBook, basis not stated. (https://siliconangle.com/2025/06/11/stripe-acquires-crypto-wallet-infrastructure-provider-privy/)"
+  - "note: Stripe announced acquisition of Privy June 2025. (https://privy.io/blog/announcing-our-acquisition-by-stripe)"
 field_sources:
   description: privy-io
   links.github: privy-io
+  founded: siliconangle-2025-06
+  hq: siliconangle-2025-06
 people:
   - person: henri-stern
     role: CEO
     founder: false
     source: google-news-crypto-briefing-headline
+    confidence: medium
+  - person: asta-li
+    role: Co-founder
+    founder: true
+    source: siliconangle-2025-06
+    confidence: medium
+rounds:
+  - round: Other
+    date: 2025-03
+    amount_usd_m: 15
+    leads:
+      - ribbit-capital
+    investors:
+      - sequoia-capital
+      - paradigm
+      - coinbase-ventures
+    source: siliconangle-2025-06
     confidence: medium
 sources:
   privy-io:
@@ -56,4 +79,11 @@ sources:
     title: https://news.google.com/rss/search?q=Privy+wallet+founders+Henri+Stern
     publisher: Google News (Crypto Briefing headline)
     kind: press
+    retrieved: 2026-11-18
+  siliconangle-2025-06:
+    url: https://siliconangle.com/2025/06/11/stripe-acquires-crypto-wallet-infrastructure-provider-privy/
+    title: https://siliconangle.com/2025/06/11/stripe-acquires-crypto-wallet-infrastructure-provider-privy/
+    publisher: SiliconANGLE
+    kind: press
+    published: 2025-06-11
     retrieved: 2026-11-18

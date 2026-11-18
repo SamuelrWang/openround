@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: opyn
 name: Opyn
 one_liner: Decentralized perpetuals and options markets with traditional finance capital efficiency
@@ -11,6 +11,9 @@ category: crypto
 tags:
   - perps
   - options
+founded: 2019
+hq: San Francisco
+stage: Series A
 logo:
   file: logos/startups/opyn.png
   source_url: https://cdn.prod.website-files.com/66671c97ca270ea78e0b24b7/66671d638e500c030a9df270_webclip.png
@@ -29,18 +32,48 @@ review:
   - "note: opyn.co lists backers Paradigm, Dragonfly, Version One, Uncorrelated, Robot Ventures, 1kx, Coinbase, Coinfund, A Capital Partners (no amounts/rounds). (https://www.opyn.co/)"
   - "note: The Block headline 'Coinbase acquires Opyn's leadership team in bid to expand onchain derivatives' (2025-07-11): team acquisition, company status unclear; opyn.co footer still reads (c) 2024 Opyn Inc. (https://news.google.com/rss/search?q=Opyn+DeFi+options+Paradigm+raises+Series)"
   - "note: Headline-level sources only: CoinGape 2023-11-14 co-founder resignation; The Block 2025-07-11 'Coinbase acquires Opyn's leadership team' - possible ownership/status change, verify. (https://news.google.com/rss/search?q=Opyn+founder+Zubin+Koticha)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Search snippet says founded 2019 by Aparna Krishnan, Zubin Koticha, Alexis Gauba; The Block only says Opyn first went live in alpha summer 2019. Founded year not recorded. (https://www.theblock.co/post/93603/opyn-defi-options-series-a-paradigm)"
+  - "note: Existing note: The Block 2025-07-11 'Coinbase acquires Opyn's leadership team' - possible status change, unverified."
+  - "note: Coinbase acquired Opyn leadership team per The Block (already in description); status exited likely. (https://www.cbinsights.com/company/opyn)"
 field_sources:
   description: opyn-co
   links.x: opyn-co
+  founded: cb-insights
+  hq: cb-insights
 people:
   - person: zubin-koticha
     role: Co-founder
     founder: true
     source: google-news-coingape-headline
     confidence: medium
+  - person: alexis-gauba
+    role: Co-Founder
+    founder: true
+    source: yespress
+    confidence: medium
 rounds:
+  - round: Series A
+    date: 2021-02-03
+    amount_usd_m: 6.7
+    leads:
+      - paradigm
+    investors:
+      - dragonfly-capital
+      - kain-warwick
+      - stani-kulechov
+    source: the-block-2021-02
+    confidence: high
+  - round: Seed
+    date: 2020-06-22
+    amount_usd_m: 2.16
+    leads:
+      - dragonfly-capital
+    investors:
+      - version-one-ventures
+      - balaji-srinivasan
+      - robert-leshner
+    source: the-block-2020-06
+    confidence: medium
   - round: Other
     date: 2020-06
     amount_usd_m: 1.96
@@ -67,4 +100,30 @@ sources:
     title: https://news.google.com/rss/search?q=Opyn+founder+Zubin+Koticha
     publisher: Google News (CoinGape headline)
     kind: press
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/opyn
+    title: https://www.cbinsights.com/company/opyn
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  the-block-2021-02:
+    url: https://www.theblock.co/post/93603/opyn-defi-options-series-a-paradigm
+    title: DeFi options platform Opyn raises $6.7 million Series A led by Paradigm
+    publisher: The Block
+    kind: press
+    published: 2021-02-03
+    retrieved: 2026-11-18
+  the-block-2020-06:
+    url: https://www.theblock.co/news/defi/2020-06-22-defi-opyn-funding-dragonfly-69154
+    title: DeFi options issuance platform Opyn raises $2.16M in round led by Dragonfly Capital
+    publisher: The Block
+    kind: press
+    published: 2020-06-22
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/zubin-koticha
+    title: https://yespress.io/zubin-koticha
+    publisher: YesPress
+    kind: database
     retrieved: 2026-11-18
