@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: zed
 name: Zed
 one_liner: Neobank card for Southeast Asia with a waitlist
@@ -11,7 +11,9 @@ category: fintech
 tags:
   - neobank
   - credit-card
+founded: 2020
 hq: Manila
+stage: Series A
 logo:
   file: logos/startups/zed.png
   source_url: https://www.zed.co/wp-content/uploads/2024/01/cropped-Favicon-192x192.png
@@ -32,17 +34,77 @@ review:
   - "note: Zed site banner states $16.5M Series A led by Accel, with Valar Ventures; no date on page so round not recorded. (https://www.zed.co/)"
   - "note: No founder names found: zed.co names none and Crunchbase News headline says only 'Founded By Husband And Wife Team'. Founded year not stated; footer shows 'Zed Financial PH, Inc. 2024 - 2026' (copyright only). (https://news.google.com/rss/search?q=Zed+Financial+Philippines+founder+Accel)"
   - "alt: hq = Manila, Philippines (https://www.zed.co/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founded conflict: PitchBook 2024, Simplify 2020, Crunchbase seed March 2021. Chose 2020. Founders per Fintech News PH: Danielle Cojuangco-Abraham, Steve Abraham. Total funding $22.5M per Tribune. (https://tribune.net.ph/2026/01/02/startup-credit-card-gets-165-m-funding)"
+  - "note: Date 2025-12-09 per PitchBook; press says December 2025. (https://pitchbook.com/profiles/company/595912-15)"
+  - "note: PitchBook dates seed 2024-03-20, conflicting. (https://pitchbook.com/profiles/company/595912-15)"
 field_sources:
   hq: zed-co
   description: zed-co
   links.careers: zed-co
   links.linkedin: zed-co
+  founded: simplify
+people:
+  - person: steve-abraham
+    role: Co-founder
+    founder: true
+    source: accel
+    confidence: high
+  - person: danielle-cojuangco-abraham
+    role: Co-founder
+    founder: true
+    source: accel
+    confidence: high
+rounds:
+  - round: Series A
+    date: 2025-12-09
+    amount_usd_m: 16.5
+    leads:
+      - accel
+    investors:
+      - valar-ventures
+      - immad-akhund
+      - dalton-caldwell
+    source: fintech-news-philippines-2025-12
+    confidence: high
+  - round: Seed
+    date: 2021-03
+    amount_usd_m: 6
+    leads:
+      - valar-ventures
+    investors:
+      - immad-akhund
+      - kunal-shah
+    source: crunchbase-news
+    confidence: medium
 sources:
   zed-co:
     url: https://www.zed.co/
     title: Zed — one-liner source
     publisher: zed.co
     kind: company
+    retrieved: 2026-11-18
+  simplify:
+    url: https://simplify.jobs/c/Zed
+    title: https://simplify.jobs/c/Zed
+    publisher: Simplify
+    kind: database
+    retrieved: 2026-11-18
+  fintech-news-philippines-2025-12:
+    url: https://fintechnews.ph/69374/funding/philippines-startup-zed-secures-us16-5m-series-a-funding-from-accel/
+    title: Philippines Startup Zed Secures US$16.5M Series A Funding from Accel
+    publisher: Fintech News Philippines
+    kind: press
+    published: 2025-12
+    retrieved: 2026-11-18
+  crunchbase-news:
+    url: https://news.crunchbase.com/fintech/zed-raise-asia-pacific-credit-products-abraham/
+    title: https://news.crunchbase.com/fintech/zed-raise-asia-pacific-credit-products-abraham/
+    publisher: Crunchbase News
+    kind: press
+    retrieved: 2026-11-18
+  accel:
+    url: https://accel.com/news/accel-leads-zeds-series-a-a-neobank-for-a-new-generation
+    title: https://accel.com/news/accel-leads-zeds-series-a-a-neobank-for-a-new-generation
+    publisher: Accel
+    kind: press
     retrieved: 2026-11-18

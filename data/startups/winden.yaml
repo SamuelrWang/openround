@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: winden
 name: Winden
 one_liner: Business credit card using AI to maximize cash back on every transaction
@@ -11,6 +11,8 @@ category: fintech
 tags:
   - business-credit-card
   - cash-back
+founded: 2021
+stage: Seed
 logo:
   file: logos/startups/winden.png
   source_url: https://cdn.prod.website-files.com/6627f9316a843acf6570e616/6628b271c34fcf44ab84d094_winden_webclip.png
@@ -28,17 +30,34 @@ found_via:
 review:
   - "note: Feed headline does not name Winden directly in the TechCrunch item; matched to citybiz 'Winden Raises $5.3M in Seed Funding'. No founded year found. (https://news.google.com/rss/search?q=Winden+business+credit+card+raises)"
   - "note: Investors not stated in headlines; round label Seed per citybiz headline Winden Raises $5.3M in Seed Funding (2022-04-14). (https://news.google.com/rss/search?q=Winden+business+credit+card+raises)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Founded August 2021 per TechCrunch; CB Insights also says 2021. Round date April 12 (TechCrunch) vs April 13 (CB Insights). (https://www.cbinsights.com/company/winden/financials)"
+  - "note: Round lead is Accel per TechCrunch; HQ not stated in pages opened (a search result suggested Los Angeles, not confirmed). (https://techcrunch.com/2022/04/12/a-neobank-for-digital-solopreneurs-just-raised-5-3m-led-by-accel)"
 field_sources:
   description: winden-co
   links.careers: winden-co
+  founded: techcrunch-2022-04
+people:
+  - person: daniel-sathyanesan
+    role: Founder and CEO
+    founder: true
+    source: techcrunch-2022-04
+    confidence: high
 rounds:
   - round: Seed
     date: 2022-04-12
     amount_usd_m: 5.3
     leads: []
-    investors: []
+    investors:
+      - accel
+      - ramp-ventures
+      - better-tomorrow-ventures
+      - lachy-groom
+      - sheel-mohnot
+      - alex-bouaziz
+      - karim-atiyeh
+      - harry-hurst
+      - ed-hallen
+      - tarek-mansour
     source: techcrunch-via-google-news-2022-04
     confidence: medium
 sources:
@@ -52,6 +71,13 @@ sources:
     url: https://news.google.com/rss/search?q=Winden+business+credit+card+raises
     title: A neobank for digital entrepreneurs, founded by a former Apple Card designer, just raised $5.3M
     publisher: TechCrunch (via Google News)
+    kind: press
+    published: 2022-04-12
+    retrieved: 2026-11-18
+  techcrunch-2022-04:
+    url: https://techcrunch.com/2022/04/12/a-neobank-for-digital-solopreneurs-just-raised-5-3m-led-by-accel
+    title: https://techcrunch.com/2022/04/12/a-neobank-for-digital-solopreneurs-just-raised-5-3m-led-by-accel
+    publisher: TechCrunch
     kind: press
     published: 2022-04-12
     retrieved: 2026-11-18

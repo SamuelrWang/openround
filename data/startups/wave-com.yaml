@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: wave-com
 name: Wave
 one_liner: Mobile money platform for consumers and businesses in Sub-Saharan Africa
@@ -11,11 +11,14 @@ category: fintech
 tags:
   - mobile-money
   - africa
+founded: 2018
 hq: Senegal
+stage: Undisclosed
 logo:
   file: logos/startups/wave-com.png
   source_url: https://www.wave.com/img/favicon.png
   retrieved: 2026-11-18
+valuation_usd_m: 1700
 links:
   website: https://www.wave.com/
 last_verified: 2026-11-17
@@ -30,10 +33,13 @@ review:
   - "note: Investors not named in feed. (https://news.google.com/rss/search?q=Wave+mobile+money+Africa+raises)"
   - "note: Also reported as EUR 117m (Financial Afrik, FinTech Global). (https://news.google.com/rss/search?q=Wave+mobile+money+Africa+raises)"
   - "note: Founding year not found in sources opened."
-  - "not promoted: no sourced founding year"
+  - "note: $1.7B valuation pre/post not stated, kept off the round. TechCrunch says Wave was piloted in Senegal in 2018; Finextra snippet used for founded 2018. Some outlets list Stripe and Ribbit as participants rather than co-leads. (https://techcrunch.com/2021/09/06/sequoia-heritage-stripe-and-others-invest-200m-in-african-fintech-wave-at-1-7b-valuation)"
+  - "note: YC page lists batch Winter 2012 (Sendwave); Wave launched in Senegal in 2018 per YC founded field. Other directories give 2017. (https://ycombinator.com/companies/wave)"
 field_sources:
   description: wave
   hq: technext24
+  founded: y-combinator
+  valuation_usd_m: techcrunch-2021-09
 people:
   - person: drew-durbin
     role: Co-founder and CEO
@@ -56,6 +62,19 @@ rounds:
     investors: []
     source: fintech-futures-2025-03
     confidence: medium
+  - round: Series A
+    date: 2021-09-06
+    amount_usd_m: 200
+    leads:
+      - sequoia-heritage
+      - founders-fund
+      - stripe
+      - ribbit-capital
+    investors:
+      - partech-africa
+      - sam-altman
+    source: techcrunch-2021-09
+    confidence: high
 sources:
   wave-com:
     url: https://www.wave.com/en/
@@ -81,4 +100,17 @@ sources:
     publisher: FinTech Futures
     kind: press
     published: 2025-03-30
+    retrieved: 2026-11-18
+  y-combinator:
+    url: https://ycombinator.com/companies/wave
+    title: https://ycombinator.com/companies/wave
+    publisher: Y Combinator
+    kind: database
+    retrieved: 2026-11-18
+  techcrunch-2021-09:
+    url: https://techcrunch.com/2021/09/06/sequoia-heritage-stripe-and-others-invest-200m-in-african-fintech-wave-at-1-7b-valuation
+    title: https://techcrunch.com/2021/09/06/sequoia-heritage-stripe-and-others-invest-200m-in-african-fintech-wave-at-1-7b-valuation
+    publisher: TechCrunch
+    kind: press
+    published: 2021-09-06
     retrieved: 2026-11-18

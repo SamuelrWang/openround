@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: withcoverage
 name: WithCoverage
 one_liner: Commercial insurance and claims experts paired with an AI risk management platform
@@ -11,6 +11,8 @@ category: fintech
 tags:
   - commercial-insurance
   - risk
+founded: 2023
+stage: Series B
 logo:
   file: logos/startups/withcoverage.png
   source_url: https://www.withcoverage.com/favicon-light.png
@@ -30,16 +32,32 @@ found_via:
 review:
   - "note: No founded year found; company site shows no about info. (https://www.withcoverage.com/)"
   - "note: Lead not stated in headlines. Sequoia published 'Partnering with WithCoverage' the same day (Sequoia is a found_via portfolio source). (https://news.google.com/rss/search?q=WithCoverage+raises)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Founding year not stated in any page opened. Participants 8VC and Crystal Venture Partners per a search summary of press coverage. (https://fintech.global/2026/01/14/withcoverage-raises-42m-to-disrupt-insurance-broking/)"
+  - "note: Founding year 2023 and CEO title from search snippets (YesPress, Pulse 2.0); Sequoia post states no year. (https://pulse2.com/withcoverage-42-million-series-b-closed-to-build-ai-powered-risk-management-team)"
 field_sources:
   description: withcoverage-com
+  founded: yespress
+people:
+  - person: jd-ross
+    role: Co-founder
+    founder: true
+    source: sequoia-capital
+    confidence: high
+  - person: max-brenner
+    role: Co-founder and CEO
+    founder: true
+    source: sequoia-capital
+    confidence: high
 rounds:
   - round: Series B
     date: 2026-01-13
     amount_usd_m: 42
     leads: []
-    investors: []
+    investors:
+      - sequoia-capital
+      - khosla-ventures
+      - 8vc
+      - crystal-venture-partners
     source: reinsurance-news-via-google-news-2026-01
     confidence: medium
 sources:
@@ -55,4 +73,16 @@ sources:
     publisher: Reinsurance News (via Google News)
     kind: press
     published: 2026-01-13
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/withcoverage
+    title: https://yespress.io/withcoverage
+    publisher: YesPress
+    kind: database
+    retrieved: 2026-11-18
+  sequoia-capital:
+    url: https://sequoiacap.com/article/partnering-with-withcoverage-insurance-as-it-should-be
+    title: https://sequoiacap.com/article/partnering-with-withcoverage-insurance-as-it-should-be
+    publisher: Sequoia Capital
+    kind: press
     retrieved: 2026-11-18

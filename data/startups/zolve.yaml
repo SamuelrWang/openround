@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: zolve
 name: Zolve
 one_liner: US bank account and credit card for international students and professionals
@@ -11,6 +11,9 @@ category: fintech
 tags:
   - neobank
   - cross-border
+founded: 2021
+hq: San Francisco
+stage: Series B
 logo:
   file: logos/startups/zolve.png
   source_url: https://www.google.com/s2/favicons?domain=zolve.com&sz=128
@@ -31,17 +34,40 @@ found_via:
 review:
   - "note: About page lists investor logos (Accel, Lightspeed, DST Global, Tiger Global, SoftBank, Alkeon, Founder Collective, Coatue); no rounds/amounts/dates. (https://zolve.com/about-us)"
   - "note: Founded year and HQ not found; first funding coverage is Feb 2021. (https://news.google.com/rss/search?q=Zolve+founder+Raghunandan+raises)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Valuation $800M per Reuters via Inc42 (pre/post unstated), Multiples.vc says $1B. Founded 2021 (Inc42) vs 2020 (Dealroom). 2023 $100M debt facility from Community Investment Management mentioned. (https://inc42.com/buzz/neobanking-startup-zolve-bags-251-mn-in-a-mix-of-equity-debt-report/)"
+  - "note: HQ sources conflict: Sacra says Bangalore, Yespress Houston, Bitscale New York; Inc42 (Feb 2021) says San Francisco, used here. (https://sacra.com/c/zolve)"
+  - "alt: founded = 2020 (https://inc42.com/buzz/taxiforsure-cofounders-next-startup-zolve-raises-15-mn)"
 field_sources:
   description: zolve-com
   links.careers: zolve-com
+  founded: inc42
+  hq: inc42-2
 people:
   - person: raghunandan-g
     role: Founder
     founder: true
     source: yourstory-via-google-news
     confidence: medium
+rounds:
+  - round: Series B
+    date: 2025-03-11
+    amount_usd_m: 51
+    leads:
+      - creaegis
+    investors:
+      - hsbc
+      - sbi-investment
+      - gmo-venturepartners
+      - dg-daiwa-ventures
+    source: fintech-global-2025-03
+    confidence: high
+  - round: Debt
+    date: 2025-03-11
+    amount_usd_m: 200
+    leads: []
+    investors: []
+    source: fintech-global-2025-03
+    confidence: high
 sources:
   zolve-com:
     url: https://zolve.com/
@@ -54,4 +80,23 @@ sources:
     title: https://news.google.com/rss/search?q=Zolve+founder+Raghunandan+raises
     publisher: YourStory (via Google News)
     kind: press
+    retrieved: 2026-11-18
+  inc42:
+    url: https://inc42.com/buzz/neobanking-startup-zolve-bags-251-mn-in-a-mix-of-equity-debt-report/
+    title: https://inc42.com/buzz/neobanking-startup-zolve-bags-251-mn-in-a-mix-of-equity-debt-report/
+    publisher: Inc42
+    kind: press
+    retrieved: 2026-11-18
+  inc42-2:
+    url: https://inc42.com/buzz/taxiforsure-cofounders-next-startup-zolve-raises-15-mn
+    title: https://inc42.com/buzz/taxiforsure-cofounders-next-startup-zolve-raises-15-mn
+    publisher: Inc42
+    kind: press
+    retrieved: 2026-11-18
+  fintech-global-2025-03:
+    url: https://fintech.global/2025/03/11/neobank-zolve-secures-51m-equity-and-200m-debt-to-expand-in-the-us-and-canada
+    title: Neobank Zolve secures $51m equity and $200m debt to expand in the US and Canada
+    publisher: FinTech Global
+    kind: press
+    published: 2025-03-11
     retrieved: 2026-11-18

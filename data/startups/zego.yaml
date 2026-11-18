@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: zego
 name: Zego
 one_liner: Car and business insurance with telematics that rewards safer driving
@@ -11,7 +11,9 @@ category: fintech
 tags:
   - insurance
   - telematics
+founded: 2016
 hq: London
+stage: Series C
 logo:
   file: logos/startups/zego.png
   source_url: https://www.google.com/s2/favicons?domain=www.zego.com&sz=128
@@ -31,20 +33,34 @@ found_via:
 review:
   - "note: Zego about page: Sompo joined a $28M round with Target Global, LocalGlobe, General Catalyst, Balderton, DST Global as investors; no date, so round not recorded. (https://www.zego.com/about-us/)"
   - "note: Founded year not found on any page opened (news headlines date back to 2017-2019 funding coverage). (https://news.google.com/rss/search?q=Zego+insurance+founder+Sten+Saar+founded)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: $1.1B valuation reported, pre/post unstated. Total funding conflicts (~$200M vs $272M Seedtable). (https://prod.actual.seedtable.com/startups/zego)"
 field_sources:
   description: zego
   hq: estonian-world-via-google-news
   links.careers: zego
   links.linkedin: zego
   links.youtube: zego
+  founded: zego-2
 people:
   - person: sten-saar
     role: CEO and co-founder
     founder: true
     source: estonian-world-via-google-news
     confidence: medium
+rounds:
+  - round: Series C
+    date: 2021-03-10
+    amount_usd_m: 150
+    leads:
+      - dst-global
+    investors:
+      - general-catalyst
+      - taavet-hinrikus
+      - target-global
+      - balderton-capital
+      - latitude
+    source: tech-eu-2021-03
+    confidence: high
 sources:
   zego-com:
     url: https://www.zego.com/
@@ -63,4 +79,17 @@ sources:
     title: https://news.google.com/rss/search?q=Zego+insurance+founder+Sten+Saar+founded
     publisher: Estonian World (via Google News)
     kind: press
+    retrieved: 2026-11-18
+  zego-2:
+    url: https://www.zego.com/blog/zego-ceo-sten-saar-looks-back-on-a-decade-of-startup-scaling
+    title: https://www.zego.com/blog/zego-ceo-sten-saar-looks-back-on-a-decade-of-startup-scaling
+    publisher: Zego
+    kind: company
+    retrieved: 2026-11-18
+  tech-eu-2021-03:
+    url: https://tech.eu/2021/03/10/london-based-insurtech-zego-raises-150-million-joins-the-unicorn-ranks-with-1-1-billion-valuation/
+    title: London-based insurtech Zego raises $150 million, joins the unicorn ranks with $1.1 billion valuation
+    publisher: Tech.eu
+    kind: press
+    published: 2021-03-10
     retrieved: 2026-11-18
