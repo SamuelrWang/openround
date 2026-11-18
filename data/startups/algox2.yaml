@@ -1,18 +1,28 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: algox2
 name: AlgoX2
 one_liner: Data streaming infrastructure for exchanges, trading platforms and prediction markets
+description: |-
+  AlgoX2 builds a data streaming platform it calls the Data Streaming Operating System, one fault-tolerant engine for ingestion, ordering, fan-out, transformation and durable storage. It supports Kafka, NATS, MQTT, Redis, Postgres, HTTP and WebSocket, with use cases in financial markets, trading and AI.
+
+  The team says it built the NYSE Pillar trading infrastructure. In September 2026 press reported a USD 10 million seed extension led by Bessemer Venture Partners and Fin Capital.
 category: fintech
 tags:
   - market-infrastructure
   - streaming
+founded: 2024
+hq: New York, NY
+stage: Seed
 logo:
   file: logos/startups/algox2.svg
   source_url: https://www.algox2.com/favicon.svg
   retrieved: 2026-11-18
 links:
   website: https://www.algox2.com/
+  careers: https://www.algox2.com/careers
+  linkedin: https://www.linkedin.com/company/algox2
+  youtube: https://www.youtube.com/@AlgoX2HQ
 last_verified: 2026-11-17
 source: algox2-com
 confidence: high
@@ -22,13 +32,64 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: No founding year found."
+  - "note: Page says company was founded by the team that built NYSE Pillar; leaders not explicitly labelled founders, so founder=false. (https://www.algox2.com/company)"
+field_sources:
+  description: algox2
+  founded: algox2-2
+  hq: algox2-2
+  links.careers: algox2-com
+  links.linkedin: algox2-com
+  links.youtube: algox2-com
+people:
+  - person: alexei-lebedev
+    role: CEO
+    founder: false
+    source: algox2
+    confidence: high
+  - person: vladimir-parizhsky
+    role: CTO
+    founder: false
+    source: algox2
+    confidence: high
+  - person: george-levin
+    role: CBO
+    founder: false
+    source: algox2
+    confidence: high
+rounds:
+  - round: Seed
+    date: 2026-09
+    amount_usd_m: 10
+    leads:
+      - bessemer-venture-partners
+      - fin-capital
+    investors: []
+    source: pulse-2-0-2026-09
+    confidence: medium
 sources:
   algox2-com:
     url: https://www.algox2.com/
     title: AlgoX2 — one-liner source
     publisher: algox2.com
     kind: company
+    retrieved: 2026-11-18
+  algox2:
+    url: https://www.algox2.com/company
+    title: https://www.algox2.com/company
+    publisher: AlgoX2
+    kind: company
+    retrieved: 2026-11-18
+  algox2-2:
+    url: https://www.algox2.com/careers
+    title: https://www.algox2.com/careers
+    publisher: AlgoX2
+    kind: company
+    retrieved: 2026-11-18
+  pulse-2-0-2026-09:
+    url: https://news.google.com/rss/search?q=AlgoX2+streaming+raises
+    title: AlgoX2 Raises $10 Million Seed Extension Led By Bessemer Venture Partners And Fin Capital
+    publisher: Pulse 2.0
+    kind: press
+    published: 2026-09
     retrieved: 2026-11-18
