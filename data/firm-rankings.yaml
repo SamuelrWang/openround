@@ -1,19 +1,16 @@
-# Which firm sources count as a curated ranking or best-of list (reputation tier 1, npm run data:firm-tiers).
-# A staged firm's found_via matches when its source name or URL contains any `match` text (case-insensitive).
-# Directories (OpenVC, Crunchbase lists, accelerator rosters) are NOT rankings: leave them out.
-- name: Forbes Midas List
-  match: [midas list, forbes.com/lists/midas, midas-list]
-- name: Midas Seed List
-  match: [midas seed]
-- name: Top seed funds lists
-  match: [top seed funds, best seed funds, top seed vc, seed 100, top seed investors]
-- name: GCV Powerlist
-  match: [gcv powerlist, globalcorporateventuring.com/powerlist, gcv-powerlist]
-- name: Sector top-investor lists
-  match: [top investors, most active investors, best vc firms, top vc firms, top venture capital firms, power list, powerlist]
-- name: Sifted / Atomico rankings
-  match: [sifted top, sifted's top]
-- name: CB Insights investor rankings
-  match: [cb insights top investors, cbinsights.com/research/report/top-venture-capital]
-- name: PitchBook league tables
-  match: [league table, most active vc]
+# Sources that count as a curated ranking (reputation tier 1, npm run data:firm-tiers).
+# STRICT: only editorial or curated lists of a few hundred firms at most. A staged firm's found_via matches when its
+# URL contains a `match` text (case-insensitive). SEO directories listing thousands of firms (NFX Signal, VC Sheet,
+# Shizune, Failory, Gilion, WaveUp, VCListNetwork, Qubit, Visible.vc lists) never count. Ambiguous = left out.
+- name: GCV Powerlist 2026
+  why: Global Corporate Venturing's annual editorial ranking of corporate venturing units
+  match: [globalventuring.com/intelligence/2026-gcv-powerlist]
+- name: GCV Powerlist 2025
+  why: Same editorial ranking, 2025 edition
+  match: [globalventuring.com/corporate/awards/gcv-powerlist-2025]
+- name: Wikipedia List of venture capital firms
+  why: Curated list (~200 firms) where each entry must meet Wikipedia notability
+  match: [en.wikipedia.org/wiki/list_of_venture_capital_firms]
+- name: Everything Startups Top 50 AI Investors 2026
+  why: Short editorial top-50 list
+  match: [everythingstartups.com/article/top-50-ai-investors]

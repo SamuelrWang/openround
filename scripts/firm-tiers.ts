@@ -28,8 +28,9 @@ type Via = { source: string; url: string; retrieved: string };
 type Staged = { name: string; website?: string | null; type?: string; hq?: string | null; portfolio_url?: string | null; found_via: Via | Via[] };
 type Firm = { name: string; website?: string; type: string; hq?: string; portfolio?: string; via: Via[] };
 
-const rankings = (parse(readFileSync(dataPath("firm-rankings.yaml"), "utf8")) as { name: string; match: string[] }[]) ?? [];
-const rankingOf = (v: Via) => rankings.find((r) => r.match.some((m) => `${v.source} ${v.url}`.toLowerCase().includes(m.toLowerCase())));
+const rankings = (parse(readFileSync(dataPath("firm-rankings.yaml"), "utf8")) as { name: string; why: string; match: string[] }[]) ?? [];
+// Strict: match on the source URL only, never the free-text source name.
+const rankingOf = (v: Via) => rankings.find((r) => r.match.some((m) => v.url.toLowerCase().includes(m.toLowerCase())));
 
 /* 1. Staged firms, deduped */
 const staged: Firm[] = [];
@@ -202,5 +203,6 @@ const swept = top.filter((t) => t.domain && sweptHosts.has(t.domain));
 const newTier = (t: 1 | 2) => top.filter((x) => x.tier === t && created.includes(x.id)).length;
 console.log(`${dry ? "[dry] " : ""}staged firms read ${read}, unique ${staged.length}: already known ${staged.length - created.length - archived.length}; new tier 1 ${newTier(1)}, new tier 2 ${newTier(2)}, new tier 3 archived ${archived.length} (data/archive/firms.json total ${merged.size})`);
 console.log(`tiers: 1 = ${count[1]}, 2 = ${count[2]}, 3 = ${count[3]}; investor files changed ${changed}`);
+console.log(`tier 1/2 with a website: ${top.filter((t) => t.domain).length}/${top.length}; new tier 1 ${newTier(1)} + known tier 1 ${count[1] - newTier(1)}, known tier 2 ${count[2] - newTier(2)}, known tier 3 ${count[3]}`);
 console.log(`tier 1/2 with portfolio_url: ${withPortfolio[1]}/${count[1]} and ${withPortfolio[2]}/${count[2]}`);
 console.log(`tier 1/2 already swept (${swept.length}): ${swept.map((s) => `${s.id} (t${s.tier})`).join(", ") || "none"}`);
