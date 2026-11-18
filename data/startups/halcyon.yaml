@@ -1,13 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: halcyon
 name: Halcyon
 one_liner: Anti-ransomware and cyber resilience platform for large enterprises
+description: |-
+  Halcyon is an anti-ransomware platform that uses machine learning trained on ransomware to detect and stop attacks before they execute, with an isolation and recovery layer. It runs alongside existing EDR, EPP or XDR tools.
+
+  The company was founded in response to the May 2021 Colonial Pipeline attack by Jon Miller and Ryan Smith, who earlier co-founded Boldend; Halcyon began as a project within Boldend and was spun off.
 category: cybersecurity
 tags:
   - ransomware
   - endpoint-recovery
 founded: 2021
+hq: San Diego
+stage: Series C
 logo:
   file: logos/startups/halcyon.png
   source_url: https://cdn.prod.website-files.com/6568a1bce0ae49e6bedec385/6568a1bce0ae49e6bedec41a_Group%20330%20(1).png
@@ -31,19 +37,40 @@ review:
   - "note: Halcyon site lists backers: SYN Ventures, Founders Fund, Dell Technologies Capital, Corner Ventures, Evolution Equity Partners. (https://www.halcyon.ai/company)"
   - "note: Series C headline cites $1B valuation (no pre/post stated). (https://news.google.com/rss/search?q=Halcyon+ransomware+raises+Series)"
   - "note: Founders, founded year, HQ not found; about pages returned 404. (https://www.halcyon.ai/)"
-  - needs description
-  - "not promoted: no inclusion signal"
+  - "note: Total raised reported as $190M; Series B (Dec 2023, $40M) reported led by Bain Capital Ventures (snippets). (https://news.crunchbase.com/cybersecurity/anti-ransomware-startup-halcyon-ai-unicorn/)"
+  - "note: Headline says $1 billion valuation; pre/post not stated. (https://www.securityweek.com/halcyon-raises-100-million-at-1-billion-valuation/)"
+  - "note: CB Insights and Clay place HQ in Austin; Bain article says San Diego- and Austin-based. Yespress lists Smith as Chief Engineer. (https://www.cbinsights.com/company/halcyon-1)"
 field_sources:
   founded: halcyon
   links.x: halcyon-ai
   links.linkedin: halcyon-ai
   links.youtube: halcyon-ai
+  description: bain-capital-ventures
+  hq: halcyon-2
+people:
+  - person: jon-miller
+    role: CEO, co-founder
+    founder: true
+    source: halcyon-2
+    confidence: high
+  - person: ryan-smith
+    role: CTO, co-founder
+    founder: true
+    source: halcyon-2
+    confidence: high
 rounds:
   - round: Series C
     date: 2024-11-25
     amount_usd_m: 100
     leads: []
-    investors: []
+    investors:
+      - evolution-equity-partners
+      - bain-capital-ventures
+      - syn-ventures
+      - harmony-group
+      - corner-capital-management
+      - dropbox-ventures
+      - servicenow-ventures-2
     source: finsmes-2023-04
     confidence: medium
   - round: Series B
@@ -79,4 +106,16 @@ sources:
     publisher: FinSMEs
     kind: feed
     published: 2023-04-20
+    retrieved: 2026-11-18
+  bain-capital-ventures:
+    url: https://baincapitalventures.com/insight/halcyon-is-ai-powered-cybersecurity-company-dedicated-to-stopping-ransomware/
+    title: https://baincapitalventures.com/insight/halcyon-is-ai-powered-cybersecurity-company-dedicated-to-stopping-ransomware/
+    publisher: Bain Capital Ventures
+    kind: press
+    retrieved: 2026-11-18
+  halcyon-2:
+    url: https://halcyon.ai/about
+    title: https://halcyon.ai/about
+    publisher: Halcyon
+    kind: company
     retrieved: 2026-11-18

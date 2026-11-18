@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: herodevs
 name: HeroDevs
 one_liner: Secured replacements and patches for end-of-life open source software
@@ -11,6 +11,9 @@ category: cybersecurity
 tags:
   - open-source
   - eol-software
+founded: 2018
+hq: Sandy, Utah
+stage: Series D+
 logo:
   file: logos/startups/herodevs.png
   source_url: https://cdn.prod.website-files.com/62865614b39c464b76d339aa/628cf81efbd7c44d6066720c_c3b6c1e0004e3c24ac41b2ddac734696%203.png
@@ -31,20 +34,36 @@ found_via:
 review:
   - "note: HeroDevs site lists Album VC and PSG as backers. (https://www.herodevs.com/about-us)"
   - "note: Founders, founded year, HQ not found; about-us page not retrievable. (https://www.herodevs.com/about)"
-  - "not promoted: no sourced founding year"
+  - "note: HQ listed as Sandy, Utah in a search result; press release dateline Salt Lake City. Founder Aaron Frost stepped back end 2025, Aaron Mitchell CEO from 2026-01-01. (https://www.herodevs.com/blog-posts/herodevs-names-aaron-mitchell-as-ceo-as-company-enters-its-next-chapter)"
+  - "note: Drupal.org lists Salt Lake City, UT. (https://new.drupal.org/herodevs)"
 field_sources:
   description: herodevs
   links.x: herodevs
   links.linkedin: herodevs
   links.github: herodevs
   links.youtube: herodevs
+  founded: the-new-stack
+  hq: built-in
+people:
+  - person: aaron-frost
+    role: Founder (former CEO)
+    founder: true
+    source: herodevs-2
+    confidence: high
+  - person: aaron-mitchell
+    role: CEO (from January 2026)
+    founder: false
+    source: herodevs-2
+    confidence: high
 rounds:
   - round: Growth
     date: 2025-07-24
     amount_usd_m: 125
     leads:
       - psg-equity-2
-    investors: []
+    investors:
+      - psg-equity
+      - album
     source: crunchbase-news-2025-07
     confidence: medium
 sources:
@@ -66,4 +85,22 @@ sources:
     publisher: Crunchbase News
     kind: press
     published: 2025-07-25
+    retrieved: 2026-11-18
+  the-new-stack:
+    url: https://thenewstack.io/herodevs-throws-net-6-users-a-post-deprecation-lifeline/?p=22770917
+    title: https://thenewstack.io/herodevs-throws-net-6-users-a-post-deprecation-lifeline/?p=22770917
+    publisher: The New Stack
+    kind: press
+    retrieved: 2026-11-18
+  built-in:
+    url: https://www.builtincolorado.com/company/herodevs-inc
+    title: https://www.builtincolorado.com/company/herodevs-inc
+    publisher: Built In
+    kind: database
+    retrieved: 2026-11-18
+  herodevs-2:
+    url: https://www.herodevs.com/blog-posts/herodevs-names-aaron-mitchell-as-ceo-as-company-enters-its-next-chapter
+    title: https://www.herodevs.com/blog-posts/herodevs-names-aaron-mitchell-as-ceo-as-company-enters-its-next-chapter
+    publisher: HeroDevs
+    kind: press
     retrieved: 2026-11-18
