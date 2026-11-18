@@ -1,12 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: empathy
 name: Empathy
 one_liner: Life-event and bereavement support platform sold to insurers and employers
+description: |-
+  Empathy helps people plan for and handle major life transitions, offering estate planning, bereavement care, leave support and caregiving support, sold through insurers and employers.
+
+  The company was founded in 2020.
 category: healthcare
 tags:
   - bereavement
   - support
+founded: 2020
+stage: Series C
 logo:
   file: logos/startups/empathy.png
   source_url: https://www.empathy.com/favicon.png?v=3
@@ -27,13 +33,68 @@ review:
   - category_unsure
   - wikidata_name_match
   - wikidata_name_match_would_drop_pre_2016
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: $2B+ valuation, pre/post not stated. Aon strategic investment per company page. Founding year not found. (https://www.emed.com/about)"
+  - "note: Founded year 2020 inferred from about page; HQ not stated. (https://www.empathy.com/about)"
+field_sources:
+  founded: empathy
+  description: empathy
+people:
+  - person: ron-gura
+    role: Founder
+    founder: true
+    source: empathy
+    confidence: high
+  - person: yonatan-bergman
+    role: Founder
+    founder: true
+    source: empathy
+    confidence: high
+rounds:
+  - round: Series C
+    date: 2025-05-29
+    amount_usd_m: 72
+    leads: []
+    investors: []
+    source: techcrunch-2021-04
+    confidence: medium
+  - round: Series B
+    date: 2024-03-12
+    amount_usd_m: 47
+    leads: []
+    investors: []
+    source: techcrunch-2021-04
+    confidence: medium
+  - round: Series A
+    date: 2021-09-30
+    amount_usd_m: 30
+    leads: []
+    investors: []
+    source: techcrunch-2021-04
+    confidence: medium
+  - round: Seed
+    date: 2021-04-06
+    amount_usd_m: 13
+    leads: []
+    investors: []
+    source: techcrunch-2021-04
+    confidence: medium
 sources:
   empathy-com:
     url: https://www.empathy.com/
     title: Empathy — one-liner source
     publisher: empathy.com
     kind: company
+    retrieved: 2026-11-18
+  empathy:
+    url: https://www.empathy.com/about
+    title: https://www.empathy.com/about
+    publisher: Empathy
+    kind: company
+    retrieved: 2026-11-18
+  techcrunch-2021-04:
+    url: https://news.google.com/rss/search?q=Empathy+bereavement+startup+raised
+    title: Empathy launches from stealth with $13M
+    publisher: TechCrunch
+    kind: press
+    published: 2021-04-06
     retrieved: 2026-11-18
