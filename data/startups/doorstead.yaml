@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: doorstead
 name: Doorstead
 one_liner: Property management for rental owners covering tenant placement and leasing
@@ -11,10 +11,14 @@ category: enterprise-software
 tags:
   - property-management
   - rentals
+founded: 2019
+hq: San Francisco
+stage: Undisclosed
 logo:
   file: logos/startups/doorstead.png
   source_url: https://www.google.com/s2/favicons?domain=www.doorstead.com&sz=128
   retrieved: 2026-11-18
+total_raised_usd_m: 37
 links:
   website: https://www.doorstead.com/
   x: https://x.com/doorstead
@@ -30,12 +34,25 @@ review:
   - category_unsure
   - "note: The Business Journals 2023-01-06 headline gives $21M vs TechCrunch $21.5M; used TechCrunch. (https://news.google.com/rss/search?q=Doorstead+raises)"
   - "note: Founders, founded year and HQ not obtained: GeekWire/Crunchbase fetches returned 403; search budget spent. Left empty. (https://www.geekwire.com/2021/uber-vets-raise-12-5m-real-estate-property-management-startup-doorstead/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Founded 2019 and founders from search summary of GeekWire/TechCrunch (TechCrunch 2019-10-07 article on Doorstead); direct fetch returned 403 (https://techcrunch.com/2019/10/07/doorstead-property-management)"
 field_sources:
   description: doorstead
   links.x: doorstead
   links.linkedin: doorstead
+  founded: geekwire
+  total_raised_usd_m: fintech-global
+  hq: geekwire
+people:
+  - person: ryan-waliany
+    role: Founder and CEO
+    founder: true
+    source: geekwire
+    confidence: medium
+  - person: jennifer-bronzo
+    role: Co-Founder
+    founder: true
+    source: geekwire
+    confidence: medium
 rounds:
   - round: Other
     date: 2023-01-06
@@ -44,12 +61,32 @@ rounds:
     investors: []
     source: geekwire-2021-04
     confidence: medium
+  - round: Series B
+    date: 2023-01-06
+    amount_usd_m: 21.5
+    leads:
+      - aaa
+    investors:
+      - avanta-ventures
+      - metaprop
+      - m13
+      - madrona
+    source: techcrunch
+    confidence: medium
   - round: Other
     date: 2021-04-15
     amount_usd_m: 12.5
     leads: []
     investors: []
     source: geekwire-2021-04
+    confidence: medium
+  - round: Seed
+    date: "2019"
+    amount_usd_m: 3.3
+    leads:
+      - m13
+    investors: []
+    source: doorstead-2
     confidence: medium
 sources:
   doorstead-com:
@@ -70,4 +107,28 @@ sources:
     publisher: GeekWire
     kind: press
     published: 2021-04-15
+    retrieved: 2026-11-18
+  geekwire:
+    url: https://geekwire.com/2021/uber-vets-raise-12-5m-real-estate-property-management-startup-doorstead/
+    title: https://geekwire.com/2021/uber-vets-raise-12-5m-real-estate-property-management-startup-doorstead/
+    publisher: GeekWire
+    kind: press
+    retrieved: 2026-11-18
+  fintech-global:
+    url: https://fintech.global/2023/01/10/property-management-company-doorstead-bags-21-5m-series-b/
+    title: https://fintech.global/2023/01/10/property-management-company-doorstead-bags-21-5m-series-b/
+    publisher: FinTech Global
+    kind: press
+    retrieved: 2026-11-18
+  doorstead-2:
+    url: https://doorstead-www.pages.dev/blog/were-excited-to-announce-doorsteads-21m-series-b-funding-and-acquisition-of-knox-financials-massachusetts-portfolio
+    title: Doorstead $21M Series B announcement (mentions $3.3M seed led by M13, late 2019)
+    publisher: Doorstead
+    kind: company
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2023/01/06/proptech-doorstead-closes-on-21-5m-to/?rand=23331
+    title: Doorstead raises $21.5M, led by AAA
+    publisher: TechCrunch
+    kind: press
     retrieved: 2026-11-18

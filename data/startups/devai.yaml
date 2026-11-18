@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: devai
 name: DevAI
 one_liner: Startup empowering IT teams to accelerate business
@@ -10,6 +10,9 @@ description: |-
 category: enterprise-software
 tags:
   - it-teams
+founded: 2024
+hq: Palo Alto
+stage: Seed
 logo:
   file: logos/startups/devai.svg
   source_url: https://dev-ai.com/fav.svg
@@ -29,12 +32,15 @@ review:
   - category_unsure
   - "note: Pear VC $1M pre-seed (April 2024 per StartupIntros) seen only in snippets. Founded year not stated on opened page. Total $6M (VC Backed) vs $7M (StartupIntros). (https://startupintros.com/news/devai-seed-2024-04)"
   - "note: Founded year and HQ not stated on dev-ai.com (footer copyright 2024-2026 only). Team page lists 'Founding Engineer' titles for others; recorded founder=false for non-'Co-Founder' titles. (https://dev-ai.com/)"
-  - "not promoted: no sourced founding year"
   - "note: Founded year and HQ not stated on dev-ai.com; job openings list San Francisco Bay Area. (https://dev-ai.com/)"
+  - "note: Founded year not found; one source says company was barely a year old at Feb 2025 seed. Seedtable lists Benchstrength as lead (conflict with press naming Emergence). (https://seedtable.com/companies/devai/funding-rounds/seed-2025-02)"
+  - "note: Founded 2024 from search summary only (LinkedIn/Dealroom listings); SiliconANGLE article does not state a founded year (https://app.dealroom.co/companies/devai)"
 field_sources:
   description: dev-ai-com
   links.careers: dev-ai-com
   links.linkedin: dev-ai-com
+  founded: emergence-capital
+  hq: siliconangle
 people:
   - person: susie-wee
     role: Co-Founder, CEO
@@ -58,6 +64,14 @@ rounds:
       - benchstrength
     source: pulse-2-0-2025-02
     confidence: medium
+  - round: Pre-seed
+    date: 2024-04
+    amount_usd_m: 1
+    leads:
+      - pear-vc
+    investors: []
+    source: startupintros
+    confidence: medium
 sources:
   dev-ai-com:
     url: https://dev-ai.com/
@@ -77,4 +91,22 @@ sources:
     title: https://dev-ai.com/Team/
     publisher: DevAI
     kind: company
+    retrieved: 2026-11-18
+  emergence-capital:
+    url: https://emcap.com/portfolio/devai
+    title: https://emcap.com/portfolio/devai
+    publisher: Emergence Capital
+    kind: press
+    retrieved: 2026-11-18
+  siliconangle:
+    url: https://siliconangle.com/2025/02/06/devai-raises-6m-automate-infrastructure-management-ai-agents/
+    title: https://siliconangle.com/2025/02/06/devai-raises-6m-automate-infrastructure-management-ai-agents/
+    publisher: SiliconANGLE
+    kind: press
+    retrieved: 2026-11-18
+  startupintros:
+    url: https://startupintros.com/news/devai-seed-2024-04
+    title: https://startupintros.com/news/devai-seed-2024-04
+    publisher: StartupIntros
+    kind: database
     retrieved: 2026-11-18

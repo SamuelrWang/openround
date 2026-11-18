@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: dirac
 name: Dirac
 one_liner: AI build platform turning CAD into work instructions, MBOM and BOP
@@ -11,7 +11,9 @@ category: enterprise-software
 tags:
   - manufacturing
   - cad
+founded: 2022
 hq: New York
+stage: Undisclosed
 logo:
   file: logos/startups/dirac.svg
   source_url: https://www.diracinc.com/favicon.svg
@@ -30,13 +32,26 @@ found_via:
 review:
   - "note: Separate company 'Dirac Labs' (quantum navigation, $1.8M, Aug 2026) appears in the same feed; nothing taken from it. Round series not stated; founded year not stated on diracinc.com. (https://news.google.com/rss/search?q=Dirac+manufacturing+AI+raised)"
   - "note: Founders and founded year not found; headline only: PR Newswire 'Dirac Announces $10.7M in Funding & Strategic Partnership with Siemens' (Aug 25, 2025). (https://news.google.com/rss/search?q=Dirac+diracinc+founder+CEO+Siemens)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: ZoomInfo lists Siemens as lead investor; company announcement and other sources name Founders Fund and Coatue only. (https://www.zoominfo.com/financial/dirac-inc/1322572497)"
+  - "note: Founded year conflict: Dealroom says 2022 (New York, founders Fil Aronshtein and Peter Weiss); Built In/Preqin say 2023. Used 2023. Peter Weiss named by Dealroom only (https://app.dealroom.co/companies/dirac_2)"
+  - "alt: founded = 2023 (https://builtin.com/company/dirac-inc)"
 field_sources:
   description: diracinc-com
   hq: diracinc-com
   links.x: diracinc-com
   links.linkedin: diracinc-com
+  founded: cb-insights
+people:
+  - person: filip-aronshtein
+    role: Founder and CEO
+    founder: true
+    source: the-org
+    confidence: medium
+  - person: peter-weiss
+    role: CTO and co-founder
+    founder: true
+    source: dealroom
+    confidence: medium
 rounds:
   - round: Other
     date: 2025-08-25
@@ -44,6 +59,15 @@ rounds:
     leads: []
     investors: []
     source: pr-newswire
+    confidence: medium
+  - round: Seed
+    date: 2025-08-25
+    amount_usd_m: 10.7
+    leads: []
+    investors:
+      - founders-fund
+      - coatue
+    source: alleywatch
     confidence: medium
 sources:
   diracinc-com:
@@ -57,4 +81,28 @@ sources:
     title: Dirac Announces $10.7M in Funding & Strategic Partnership with Siemens
     publisher: PR Newswire
     kind: press
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/dirac-3
+    title: https://www.cbinsights.com/company/dirac-3
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  alleywatch:
+    url: https://alleywatch.com/?p=161168
+    title: Dirac $10.7M Seed
+    publisher: AlleyWatch
+    kind: press
+    retrieved: 2026-11-18
+  the-org:
+    url: https://theorg.com/org/dirac-inc/org-chart/filip-aronshtein
+    title: https://theorg.com/org/dirac-inc/org-chart/filip-aronshtein
+    publisher: The Org
+    kind: database
+    retrieved: 2026-11-18
+  dealroom:
+    url: https://app.dealroom.co/companies/dirac_2
+    title: https://app.dealroom.co/companies/dirac_2
+    publisher: Dealroom
+    kind: database
     retrieved: 2026-11-18

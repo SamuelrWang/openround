@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: donut
 name: Donut
 one_liner: Employee experience platform automating people programs inside Slack
@@ -11,6 +11,8 @@ category: enterprise-software
 tags:
   - slack
   - employee-experience
+founded: 2016
+stage: Undisclosed
 logo:
   file: logos/startups/donut.png
   source_url: https://www.donut.com/wp-content/uploads/2021/12/cropped-donut-favicon-192x192.png
@@ -29,12 +31,13 @@ found_via:
 review:
   - "note: Only a GetLatka headline snippet says $12M raised; no round details found. donut.com/about names cofounders Dan Manian and Jeff Manian; founded year not stated. (https://www.donut.com/about/)"
   - "note: Founded year and HQ not stated on pages opened; left empty. (https://www.donut.com/about/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: $12M described as total funding to date (Oct 2020), not a single round; CB Insights total $13.06M, PitchBook $13.8M. (https://globalventuring.com/donut-rings-up-12m)"
+  - "note: Founded year not stated; Slack developer blog says the app launched in 2016 (https://slack.com/blog/developers/donut-built-slack-first-business)"
 field_sources:
   total_raised_usd_m: getlatka
   description: donut
   links.linkedin: donut
+  founded: cb-insights
 people:
   - person: dan-manian
     role: CEO
@@ -46,6 +49,22 @@ people:
     founder: true
     source: donut
     confidence: high
+  - person: sarah-arnold
+    role: Co-Founder
+    founder: true
+    source: salesforce-ventures
+    confidence: medium
+rounds:
+  - round: Other
+    date: 2020-10-30
+    leads:
+      - accel
+    investors:
+      - bloomberg-beta
+      - firstmark-capital
+      - slack-fund
+    source: global-venturing
+    confidence: medium
 sources:
   donut-com:
     url: https://www.donut.com/
@@ -64,4 +83,22 @@ sources:
     title: https://www.donut.com/about/
     publisher: Donut
     kind: company
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/donut
+    title: https://www.cbinsights.com/company/donut
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  global-venturing:
+    url: https://globalventuring.com/donut-rings-up-12m
+    title: Donut rings up $12m
+    publisher: Global Venturing
+    kind: press
+    retrieved: 2026-11-18
+  salesforce-ventures:
+    url: https://salesforceventures.com/?p=4792
+    title: https://salesforceventures.com/?p=4792
+    publisher: Salesforce Ventures
+    kind: press
     retrieved: 2026-11-18
