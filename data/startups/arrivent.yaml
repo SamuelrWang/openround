@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: arrivent
 name: ArriVent
 one_liner: Biopharmaceutical company developing new drug candidates for clinical use
@@ -11,6 +11,9 @@ category: biotech
 tags:
   - oncology
   - clinical-stage
+founded: 2021
+hq: Newtown Square, Pennsylvania
+stage: Undisclosed
 logo:
   file: logos/startups/arrivent.png
   source_url: https://arrivent.com/wp-content/uploads/2024/08/cropped-favicon-192x192.png
@@ -29,10 +32,15 @@ review:
   - one_liner_from_directory
   - "note: ArriVent went public via IPO in early 2024 (listed company); inclusion rules need private. Founding year not found. (https://endpts.com/?p=401185)"
   - "note: Company site has an investor relations subdomain with stock information and quarterly results, indicating ArriVent is publicly listed; inclusion rule (private) likely fails. Verify listing. (https://arrivent.com/)"
-  - "not promoted: no sourced founding year"
+  - "note: STATUS: PUBLIC (Nasdaq AVBP since January 2024) - fails 'private' inclusion rule. (https://www.biospace.com/arrivent-s-175m-upsized-ipo-builds-momentum-on-heels-of-cg-oncology-offering)"
+  - "note: Nasdaq Private Market lists founded 2016; Renaissance Capital and others say 2021. (https://www.nasdaqprivatemarket.com/company/arrivent-biopharma/)"
+  - "note: IPO, not a venture round: priced $18/share, Nasdaq Global Market, ticker AVBP, trading from 2024-01-26. Investors listed are underwriters. (https://www.biospace.com/arrivent-s-175m-upsized-ipo-builds-momentum-on-heels-of-cg-oncology-offering)"
+  - "note: Search summary: HQ 18 Campus Boulevard, Newtown Square PA per 10-Q for quarter ended 2025-03-31; founded 2021 (Yao and Lutzker, April 14 2021) per profiles. Publicly listed since IPO 2024-01-26 (Nasdaq AVBP), so fails the private criterion. (https://stockanalysis.com/stocks/avbp/company)"
 field_sources:
   description: arrivent-com
   links.careers: arrivent-com
+  founded: renaissance-capital
+  hq: stockanalysis
 people:
   - person: zhengbin-bing-yao
     role: Chief Executive Officer and co-founder
@@ -50,6 +58,16 @@ people:
     source: arrivent-biopharma
     confidence: high
 rounds:
+  - round: Other
+    date: 2024-01-25
+    amount_usd_m: 175
+    leads: []
+    investors:
+      - goldman-sachs
+      - jefferies
+      - citigroup
+    source: biospace-2024-01
+    confidence: high
   - round: Series B
     date: 2023-03-27
     amount_usd_m: 155
@@ -78,4 +96,23 @@ sources:
     title: https://arrivent.com/about/executive-team/
     publisher: ArriVent BioPharma
     kind: company
+    retrieved: 2026-11-18
+  renaissance-capital:
+    url: https://www.renaissancecapital.com/Profile/AVBP/ArriVent-Biopharma/IPO
+    title: ArriVent Biopharma IPO
+    publisher: Renaissance Capital
+    kind: database
+    retrieved: 2026-11-18
+  stockanalysis:
+    url: https://stockanalysis.com/stocks/avbp/company
+    title: https://stockanalysis.com/stocks/avbp/company
+    publisher: StockAnalysis
+    kind: database
+    retrieved: 2026-11-18
+  biospace-2024-01:
+    url: https://www.biospace.com/arrivent-s-175m-upsized-ipo-builds-momentum-on-heels-of-cg-oncology-offering
+    title: ArriVent's $175M Upsized IPO
+    publisher: BioSpace
+    kind: press
+    published: 2024-01-26
     retrieved: 2026-11-18

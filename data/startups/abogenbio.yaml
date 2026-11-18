@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: abogenbio
 name: AbogenBio
 one_liner: mRNA drug developer with nanodelivery platform for infectious disease and cancer immunoth…
@@ -13,6 +13,7 @@ tags:
   - china
 founded: 2019
 hq: Suzhou, China
+stage: Series C
 links:
   website: https://www.abogenbio.com/
 last_verified: 2026-11-17
@@ -26,7 +27,9 @@ review:
   - one_liner_truncated
   - "note: No funding round found via news feed search this pass. (https://news.google.com/rss/search?q=abogenbio)"
   - "note: HQ Suzhou inferred from the registered entity name in the footer, not stated outright. (https://www.abogenbio.com/)"
-  - "not promoted: no sourced round"
+  - "note: Multiples.vc lists Series C as $720M; news reports say 'more than $700 million'. Dealroom total $1.13B vs another profile $1.77B. (https://multiples.vc/private-comps/abogen-biosciences)"
+  - "note: Caplight lists a grant dated 2026-02-04, amount not stated. (https://www.caplight.com/company/abogenbio)"
+  - "note: Series C-plus up to $300M co-led by SoftBank Vision Fund per Global Venturing snippet; date not opened (late 2021 per search summary). Earlier Series A $26M (Nov 2020) and Series B per other snippets not opened. (https://globalventuring.com/corporate/abogen-accesses-300m/)"
 field_sources:
   founded: abogenbio-com
   description: abogenbio
@@ -47,6 +50,29 @@ people:
     founder: false
     source: abogenbio
     confidence: high
+rounds:
+  - round: Series C
+    date: 2021-08-20
+    amount_usd_m: 700
+    leads:
+      - lilly-asia-ventures
+      - temasek
+    investors:
+      - invesco-developing-markets-fund
+      - loyal-valley-capital
+      - gl-ventures
+      - yunfeng-capital
+      - boyu-capital
+    source: yicai-global-2021-08
+    confidence: medium
+  - round: Series C
+    date: "2021"
+    amount_usd_m: 300
+    leads:
+      - softbank-vision-fund
+    investors: []
+    source: global-venturing
+    confidence: medium
 sources:
   abogenbio-com:
     url: https://www.abogenbio.com/
@@ -59,4 +85,17 @@ sources:
     title: https://www.abogenbio.com/about/
     publisher: AbogenBio
     kind: company
+    retrieved: 2026-11-18
+  yicai-global-2021-08:
+    url: https://www.yicaiglobal.com/news/china-first-mrna-covid-19-vaccine-developer-abogen-bags-usd700-million-in-industry-highest-pre-ipo-fundraiser
+    title: China's First mRNA Covid-19 Vaccine Developer Abogen Raises Over USD700 Million
+    publisher: Yicai Global
+    kind: press
+    published: 2021-08-20
+    retrieved: 2026-11-18
+  global-venturing:
+    url: https://globalventuring.com/corporate/abogen-accesses-300m/
+    title: Abogen accesses $300m
+    publisher: Global Venturing
+    kind: press
     retrieved: 2026-11-18

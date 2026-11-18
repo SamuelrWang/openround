@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: auron-therapeutics
 name: Auron Therapeutics
 one_liner: Next-generation cancer therapies targeting cell state
@@ -11,7 +11,9 @@ category: biotech
 tags:
   - oncology
   - cell-state
+founded: 2018
 hq: Newton, MA
+stage: Series B
 logo:
   file: logos/startups/auron-therapeutics.png
   source_url: https://cdn.prod.website-files.com/6579cf2f2d3dd212fc9ef9d8/6579d597fa73cf3eb5c75056_auron-webclip.jpg
@@ -31,11 +33,15 @@ review:
   - "note: Founded year not found. Company site: Newton, MA. (https://www.aurontx.com/)"
   - "note: Lead and participants per BioCentury search snippet, not on the BioSpace page. (https://biocentury.com/article/644470/july-20-quick-takes-multiomics-driven-cancer-newco-auron-raises-48m-series-a)"
   - "note: Founding year not stated; HQ inferred from news dateline only. (https://www.aurontx.com/about)"
-  - "not promoted: no sourced founding year"
+  - "note: Total funding estimates differ: CB Insights $88.41M, Caplight $87.75M, Craft $76.2M. (https://www.cbinsights.com/company/auron-therapeutics)"
+  - "note: Seed $13M 'last year' relative to July 2022 per BioCentury snippet; investors not opened. (https://www.biocentury.com/article/644470/july-20-quick-takes-multiomics-driven-cancer-newco-auron-raises-48m-series-a)"
+  - "note: Caplight dates Series B Feb 4 2025; CB Insights puts the raise at $27M. Investors not known. (https://www.cbinsights.com/company/auron-therapeutics)"
+  - "note: StartupIntros also says 2018 and Newton MA; MarketScreener says Wellesley MA. Newton kept. (https://startupintros.com/orgs/auron-therapeutics)"
 field_sources:
   description: aurontx-com
   hq: aurontx-com
   links.linkedin: aurontx-com
+  founded: pitchbook
 people:
   - person: kate-yen
     role: Founder & CEO
@@ -68,6 +74,13 @@ people:
     source: auron-therapeutics
     confidence: high
 rounds:
+  - round: Series B
+    date: 2025-02
+    amount_usd_m: 27
+    leads: []
+    investors: []
+    source: caplight
+    confidence: medium
   - round: Series A
     date: 2022-07-20
     amount_usd_m: 48
@@ -76,7 +89,19 @@ rounds:
     investors:
       - mubadala-capital
       - apollo-health-ventures
+      - dcvc-bio
+      - arkin-bio-ventures
+      - polaris-partners
+      - qiming-venture-partners-usa
+      - eli-lilly-and-company
     source: biospace-2022-07
+    confidence: medium
+  - round: Seed
+    date: "2021"
+    amount_usd_m: 13
+    leads: []
+    investors: []
+    source: biocentury
     confidence: medium
 sources:
   aurontx-com:
@@ -97,4 +122,22 @@ sources:
     title: https://www.aurontx.com/about
     publisher: Auron Therapeutics
     kind: company
+    retrieved: 2026-11-18
+  pitchbook:
+    url: https://pitchbook.com/profiles/company/455164-66
+    title: Auron Therapeutics Overview
+    publisher: PitchBook
+    kind: database
+    retrieved: 2026-11-18
+  biocentury:
+    url: https://www.biocentury.com/article/644470/july-20-quick-takes-multiomics-driven-cancer-newco-auron-raises-48m-series-a
+    title: "July 20 Quick Takes: Auron raises $48M Series A"
+    publisher: BioCentury
+    kind: press
+    retrieved: 2026-11-18
+  caplight:
+    url: https://www.caplight.com/company/auron-therapeutics
+    title: Auron Therapeutics
+    publisher: Caplight
+    kind: database
     retrieved: 2026-11-18

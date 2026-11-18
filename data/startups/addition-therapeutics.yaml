@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: addition-therapeutics
 name: Addition Therapeutics
 one_liner: Genomic medicines company with all-RNA non-viral delivery platform
@@ -11,7 +11,9 @@ category: biotech
 tags:
   - rna
   - gene-editing
+founded: 2021
 hq: South San Francisco
+stage: Undisclosed
 logo:
   file: logos/startups/addition-therapeutics.png
   source_url: https://additiontx.com/wp-content/themes/additiontx/assets/img/favicon/apple-touch-icon.png
@@ -30,13 +32,16 @@ found_via:
 review:
   - "note: Article gives $100M raised to date, not a round size or series; no lead named. Spin-out of Kathleen Collins lab at UC Berkeley. Founded year not stated. (https://pulse2.com/addition-therapeutics-100-million-funding/)"
   - "note: No founders named in sources opened; founded year not found. Spin-out of Kathleen Collins' lab, UC Berkeley. (https://pulse2.com/addition-therapeutics-100-million-funding/)"
-  - "not promoted: no sourced founding year"
+  - "note: $100M is total to date, not one round; series not stated. Fundz lists a separate $28M venture round Dec 2025, unconfirmed. (https://app.fundz.net/companies/addition-therapeutics)"
+  - "note: HQ South San Francisco per press release. (https://www.biospace.com/press-releases/addition-therapeutics-announces-100-million-in-funding-and-significant-progress-advancing-mission-to-fulfill-promise-of-genomic-medicine-for-chronic-and-rare-diseases)"
+  - "note: Only Collins named as founder; patent inventor list on same page is not a founder list. (https://ipira.berkeley.edu/node/941)"
 field_sources:
   links.website: additiontx-com
   total_raised_usd_m: pulse-2-0-2025-12
   description: additiontx-com
   hq: pulse-2-0-2025-12
   links.linkedin: additiontx-com
+  founded: uc-berkeley-ipira
 people:
   - person: ron-park
     role: CEO
@@ -47,6 +52,11 @@ people:
     role: CSO
     founder: false
     source: pulse-2-0-2025-12
+    confidence: medium
+  - person: kathleen-collins
+    role: Founder; board member
+    founder: true
+    source: uc-berkeley-ipira
     confidence: medium
 rounds:
   - round: Other
@@ -74,4 +84,10 @@ sources:
     publisher: Pulse 2.0
     kind: press
     published: 2025-12-26
+    retrieved: 2026-11-18
+  uc-berkeley-ipira:
+    url: https://ipira.berkeley.edu/node/941
+    title: Addition Therapeutics
+    publisher: UC Berkeley IPIRA
+    kind: database
     retrieved: 2026-11-18
