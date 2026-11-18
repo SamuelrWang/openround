@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: the-mom-project
 name: The Mom Project
 one_liner: Digital platform helping women stay active in the workforce
@@ -11,6 +11,9 @@ category: enterprise-software
 tags:
   - talent
   - workforce
+founded: 2016
+hq: Chicago
+stage: Series C
 logo:
   file: logos/startups/the-mom-project.svg
   source_url: https://themomproject.com/icon.svg?icon.1dmb8jxjwdyha.svg
@@ -29,25 +32,55 @@ found_via:
 review:
   - 'note: GetLatka headline cites $35.6M raised (2021); lower-quality database, alternative to $80M round figure. (https://news.google.com/rss/search?q="The+Mom+Project"+raised)'
   - "note: No founder named on company pages; founder and founded year unsourced this pass. (https://themomproject.com/about)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Series C lead Leeds Illuminate per High Alpha snippet; other coverage does not name it. (https://www.highalpha.com/news/the-mom-project-secures-80m-in-series-c-funding)"
+  - "note: Founder Allison Robinson per search snippet. (https://hackernoon.com/how-my-wife-and-i-raised-dollar11-million-for-the-mom-project-azao30vd)"
+  - "note: CB Insights says founded 2015; MarketScreener says 2017; HackerNoon/TechCrunch point to 2016. (https://www.cbinsights.com/company/mom-project)"
+  - "note: One undated profile says Robinson stepped down as CEO; not confirmed. (https://ronlevin.substack.com/p/the-mom-project)"
 field_sources:
   description: themomproject-com
   links.x: the-mom-project
   links.linkedin: the-mom-project
+  founded: pulse-2-0
+  hq: cb-insights
 people:
   - person: tricia-house
     role: President & COO
     founder: false
     source: the-mom-project
     confidence: high
+  - person: allison-robinson
+    role: Founder and CEO
+    founder: true
+    source: techcrunch
+    confidence: medium
+  - person: gregory-robinson
+    role: Co-Founder
+    founder: true
+    source: marketscreener
+    confidence: medium
 rounds:
+  - round: Series C
+    date: 2021-10-11
+    amount_usd_m: 80
+    leads:
+      - leeds-illuminate
+    investors: []
+    source: cooley
+    confidence: medium
   - round: Other
     date: 2021-10-06
     amount_usd_m: 80
     leads: []
     investors: []
     source: built-in-chicago
+    confidence: medium
+  - round: Series B
+    date: 2020-07-02
+    amount_usd_m: 25
+    leads:
+      - 7gc
+    investors: []
+    source: pr-newswire
     confidence: medium
   - round: Other
     date: 2018-12-20
@@ -73,4 +106,40 @@ sources:
     title: The Mom Project Raises $80M to Keep Women in the Workforce
     publisher: Built In Chicago
     kind: press
+    retrieved: 2026-11-18
+  pulse-2-0:
+    url: https://pulse2.com/career-destination-for-moms-the-mom-project-raises-25-million/
+    title: https://pulse2.com/career-destination-for-moms-the-mom-project-raises-25-million/
+    publisher: Pulse 2.0
+    kind: press
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/mom-project
+    title: https://www.cbinsights.com/company/mom-project
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  pr-newswire:
+    url: https://prnewswire.com/news-releases/the-mom-project-secures-25m-in-series-b-funding-301086451.html
+    title: The Mom Project Secures $25M in Series B Funding
+    publisher: PR Newswire
+    kind: company
+    retrieved: 2026-11-18
+  cooley:
+    url: https://www.cooley.com/news/coverage/2021/2021-10-11-the-mom-project-raises-80-million-series-c
+    title: The Mom Project Raises $80 Million Series C
+    publisher: Cooley
+    kind: press
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2018/12/17/the-mom-project-a-job-site-for-moms-returning-to-work-nabs-8m-from-initialized-and-more
+    title: https://techcrunch.com/2018/12/17/the-mom-project-a-job-site-for-moms-returning-to-work-nabs-8m-from-initialized-and-more
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-18
+  marketscreener:
+    url: https://at.marketscreener.com/insider/GREGORY-ROBINSON-A2ML0E/
+    title: https://at.marketscreener.com/insider/GREGORY-ROBINSON-A2ML0E/
+    publisher: MarketScreener
+    kind: database
     retrieved: 2026-11-18

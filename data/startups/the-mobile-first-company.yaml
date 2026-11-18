@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: the-mobile-first-company
 name: The Mobile First Company
 one_liner: Simple mobile apps replacing expensive business software
@@ -11,6 +11,9 @@ category: enterprise-software
 tags:
   - mobile-apps
   - smb
+founded: 2023
+hq: Miami
+stage: Seed
 logo:
   file: logos/startups/the-mobile-first-company.png
   source_url: https://framerusercontent.com/images/mGq7LD4ZKstVXjnBuq9wre67Xw.png
@@ -30,10 +33,14 @@ review:
   - 'note: €3.5M pre-seed per EU-Startups; no USD figure given, amount left off. (https://news.google.com/rss/search?q="Mobile+First+Company"+raises+Lightspeed)'
   - "note: Homepage headline says it raised $12M; no round details or investors on the page. (https://www.themobilefirstcompany.com/)"
   - "note: HQ not stated; offices/hiring in Paris, Buenos Aires, Miami. (https://www.themobilefirstcompany.com/team)"
-  - "not promoted: no sourced founding year"
+  - "note: Snippet: founded 2023 by Jeremy Goillot (CEO), Franco Pinto CTO; source page not opened. Company site cites EUR 12M; Refresh Miami says HQ moved to Miami, others list Paris. (https://refreshmiami.com/news/the-mobile-first-company-relocates-us-hq-to-miami-raises-12m-to-fund-its-ai-suite-for-small-teams/)"
+  - "note: Founded 2023 inferred from TechCrunch (March 2024) saying incorporated in December; Dealroom lists Paris as HQ, site lists Miami, Paris, Buenos Aires. (https://dealroom.co/companies/the-mobile-first-company/)"
+  - "note: Another source names Franco Pinto as CTO instead of Ignacio Siel Brunet; TechCrunch preferred. (https://refreshmiami.com/?p=226747)"
 field_sources:
   description: the-mobile-first-company
   links.linkedin: the-mobile-first-company
+  founded: techcrunch
+  hq: cb-insights
 people:
   - person: je-re-my-goillot
     role: CEO & Founder
@@ -45,7 +52,21 @@ people:
     founder: false
     source: the-mobile-first-company
     confidence: high
+  - person: ignacio-siel-brunet
+    role: CTO and Co-Founder
+    founder: true
+    source: techcrunch
+    confidence: high
 rounds:
+  - round: Seed
+    date: 2025-10-31
+    amount_usd_m: 12
+    leads:
+      - base10-partners
+      - lightspeed-venture-partners
+    investors: []
+    source: justai-news
+    confidence: medium
   - round: Other
     date: 2025-10-30
     amount_usd_m: 12
@@ -80,5 +101,23 @@ sources:
     url: https://news.google.com/rss/search?q="Mobile+First+Company"+raises+Lightspeed
     title: The Mobile-First Company raises €3.5M to pioneer a new approach in Business Tooling
     publisher: Lightspeed Venture Partners
+    kind: press
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2024/03/28/a-team-of-startup-veterans-is-building-a-suite-of-mobile-apps-for-businesses-that-work-like-consumer-apps/amp
+    title: https://techcrunch.com/2024/03/28/a-team-of-startup-veterans-is-building-a-suite-of-mobile-apps-for-businesses-that-work-like-consumer-apps/amp
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/the-mobile-first-company
+    title: https://www.cbinsights.com/company/the-mobile-first-company
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  justai-news:
+    url: https://justainews.com/?p=7027
+    title: The Mobile-First Company raises $12M seed round led by Base10, Lightspeed
+    publisher: Justai News
     kind: press
     retrieved: 2026-11-18
