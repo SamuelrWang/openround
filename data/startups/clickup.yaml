@@ -1,18 +1,30 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: clickup
 name: ClickUp
 one_liner: Work app combining tasks, docs, goals and chat
+description: |-
+  ClickUp is a work platform combining tasks, chat, documents, spreadsheets, whiteboards, dashboards and automations, with an AI layer called Brain that includes Super Agents.
+
+  The company's about page lists a timeline from 2017 to 2025 and Super Agents launching in December 2025. Wikipedia reports a $400 million Series C in October 2021.
 category: enterprise-software
 tags:
   - productivity
   - project-management
+founded: 2017
+hq: San Diego
+stage: Series C
 logo:
   file: logos/startups/clickup.png
   source_url: https://clickup.com/favicons/apple-touch-icon.png
   retrieved: 2026-11-18
+valuation_usd_m: 4000
+total_raised_usd_m: 535
 links:
   website: https://clickup.com/
+  careers: https://clickup.com/careers
+  x: https://x.com/clickup
+  linkedin: https://www.linkedin.com/company/12949663
 last_verified: 2026-11-17
 source: clickup-com
 confidence: high
@@ -27,13 +39,93 @@ found_via:
     url: https://lsvp.com/companies/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: No priced round after Oct 2021 found; secondary estimates ($2.0B Caplight/TrueUp June 2026) are not company rounds. (https://www.trueup.io/co/clickup)"
+  - "note: Valuation of $1B is per a Bloomberg report cited by TechCrunch."
+  - "note: Series A described in the Series B article as the earlier $35 million round led by Craft Ventures in June."
+  - "note: Wikipedia carries tags about promotional tone and need for independent sources. (https://en.wikipedia.org/wiki/ClickUp)"
+field_sources:
+  founded: clickup-2021-10
+  valuation_usd_m: clickup-2021-10
+  total_raised_usd_m: clickup-2021-10
+  description: clickup
+  hq: clickup
+  links.careers: clickup
+  links.x: clickup
+  links.linkedin: clickup
+people:
+  - person: zeb-evans
+    role: CEO
+    founder: true
+    source: wikipedia
+    confidence: medium
+  - person: alex-yurkowski
+    role: CTO
+    founder: true
+    source: wikipedia
+    confidence: medium
+rounds:
+  - round: Series C
+    date: 2021-10-27
+    amount_usd_m: 400
+    valuation_usd_m: 4000
+    valuation_basis: post
+    leads:
+      - andreessen-horowitz
+      - tiger-global
+    investors:
+      - lightspeed-venture-partners
+      - meritech-capital-partners
+    source: clickup-2021-10
+    confidence: high
+  - round: Series B
+    date: 2020-12-15
+    amount_usd_m: 100
+    valuation_usd_m: 1000
+    valuation_basis: post
+    leads:
+      - georgian
+    investors:
+      - craft-ventures
+    source: techcrunch-2020-12
+    confidence: medium
+  - round: Series A
+    date: 2020-06
+    amount_usd_m: 35
+    leads:
+      - craft-ventures
+    investors: []
+    source: techcrunch-2020-12
+    confidence: medium
 sources:
   clickup-com:
     url: https://clickup.com/
     title: ClickUp — one-liner source
     publisher: clickup.com
     kind: company
+    retrieved: 2026-11-18
+  clickup-2021-10:
+    url: https://clickup.com/blog/clickup-raises-400m-in-series-c-funding/
+    title: https://clickup.com/blog/clickup-raises-400m-in-series-c-funding/
+    publisher: ClickUp
+    kind: company
+    published: 2021-10-27
+    retrieved: 2026-11-18
+  clickup:
+    url: https://clickup.com/about
+    title: https://clickup.com/about
+    publisher: ClickUp
+    kind: company
+    retrieved: 2026-11-18
+  techcrunch-2020-12:
+    url: https://techcrunch.com/?p=2087590
+    title: https://techcrunch.com/?p=2087590
+    publisher: TechCrunch
+    kind: press
+    published: 2020-12-15
+    retrieved: 2026-11-18
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/ClickUp
+    title: https://en.wikipedia.org/wiki/ClickUp
+    publisher: Wikipedia
+    kind: database
     retrieved: 2026-11-18
