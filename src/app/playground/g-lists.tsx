@@ -14,7 +14,7 @@ const PEOPLE: Contributor[] = [
   ["ana-r", 34, 6, 0, "2026-11-02"],
   ["jules", 20, 4, 1, "2026-10-21"],
   ["priya-s", 11, 2, 0, "2026-09-30"],
-].map(([name, score, contributions, startupsAdded, lastActive]) => ({ key: name as string, name: name as string, score: score as number, contributions: contributions as number, startupsAdded: startupsAdded as number, lastActive: lastActive as string }));
+].map(([name, score, contributions, startupsAdded, lastActive]) => ({ key: name as string, name: name as string, profile: name === "mira-k" ? "/u/mira-k" : undefined, score: score as number, contributions: contributions as number, startupsAdded: startupsAdded as number, lastActive: lastActive as string }));
 const BOARDS = { all: PEOPLE, month: PEOPLE.slice(0, 5), week: PEOPLE.slice(1, 3) };
 const FORMULA = "5 per merged PR · 10 per startup added · 3 per person or investor added · 1 per file fixed (max 20 per PR)";
 
@@ -62,7 +62,7 @@ export function Lists() {
         </Specimen>
       </Grid>
       <Grid min="lg">
-        <Specimen name="ContributorBoard · podium + ranked rows">
+        <Specimen name="ContributorBoard · podium + ranked rows · profile links">
           <Card flush>
             <ContributorBoard boards={BOARDS} formula={FORMULA} sub="Merged PRs · hourly" />
           </Card>

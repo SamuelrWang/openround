@@ -7,9 +7,9 @@ import { Suspense } from "react";
 import { CategoryExplorer, PortfolioTable, StartupTable } from "@/design/tracker-table";
 import { REGIONS, regionOf } from "@/data/regions";
 import { ArticleList, CategoryCard, day, EntityList, ExperienceList, FundingTimeline, HeadcountView, InvestorLegend, money, month, SourceList } from "@/design/ui-blocks";
-import { RoleTracker } from "@/design/role-tracker";
+import { RoleItem, RoleTracker } from "@/design/role-tracker";
 import { DotBurst } from "@/design/ui-data";
-import { Card, CardHead, ChipLinks, Crumbs, ExternalLinks, Facts, Hero, PageHead } from "@/design/ui-page";
+import { Card, CardHead, ChipLinks, Crumbs, ExternalLinks, Facts, Hero, List, PageHead } from "@/design/ui-page";
 import { Button, EmptyState, FirmTier, Grid, Logo, Pill, Prose, Row, Stack, Text, TierBadge } from "@/design/ui";
 import { Group, Specimen } from "./specimen";
 
@@ -152,6 +152,14 @@ export async function Tracker() {
             </Card>
           </Specimen>
         )}
+        <Specimen name="RoleItem · company · saved roles across companies">
+          <Card>
+            <CardHead title="Roles" sub="Saved" />
+            <List>
+              {[s, wide].flatMap((c) => (c ? c.roles.slice(0, 2).map((r) => <RoleItem key={r.url} title={r.title} team={r.team.replace(/ Department$/, "")} location={r.location} remote={r.remote} url={r.url} seen={month(r.firstSeen)} company={{ name: c.name, hue: c.hue, logo: c.logo }} />) : []))}
+            </List>
+          </Card>
+        </Specimen>
         <Specimen name="ArticleList · news and media">
           <Card>
             <CardHead title="News" />

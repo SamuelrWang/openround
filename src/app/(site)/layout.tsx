@@ -12,6 +12,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
           { label: "Investors", href: "/investors" },
           { label: "Data", href: "/data" },
           { label: "Contribute", href: "/contribute" },
+          { label: "Profile", href: "/profile" },
         ]}
         search={<SearchBox placeholder="Search startups, investors, people" />}
       />

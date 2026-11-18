@@ -21,6 +21,11 @@ export function Controls() {
             <Button size="sm" icon={SlidersHorizontal}>Columns</Button>
             <Button variant="primary" size="lg">View all 1,325</Button>
           </Row>
+          <Row wrap gap={2}>
+            <Button variant="primary" icon={Plus} disabled="Needs sign-in">Edit profile</Button>
+            <Button size="sm" disabled="Sign-in not built yet">Continue with Google</Button>
+            <Text size="micro" tone="muted">disabled · reason on hover</Text>
+          </Row>
         </Specimen>
         <Specimen name="IconButton">
           <Row wrap gap={2}>

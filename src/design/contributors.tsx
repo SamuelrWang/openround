@@ -5,6 +5,7 @@
  * the rest as ranked rows. Rows come from src/data/contributors.ts; this file only draws them.
  */
 import { Info, Trophy } from "lucide-react";
+import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { Segmented } from "./interactive";
 import s from "./surfaces.module.css";
@@ -17,6 +18,8 @@ export interface Contributor {
   name: string;
   avatar?: string;
   url?: string;
+  /** Their Atlas profile (/u/<handle>). Wins over `url`, which is the external GitHub page. */
+  profile?: string;
   score: number;
   contributions: number;
   startupsAdded: number;
@@ -54,8 +57,15 @@ function Podium({ top, unit }: { top: Contributor[]; unit: string }) {
           </>
         );
         const className = cx(s.podiumCard, i === 0 && s.podiumFirst);
+        const label = `${c.name}, rank ${i + 1}, ${c.score} points`;
+        if (c.profile)
+          return (
+            <Link key={c.key} href={c.profile} className={className} aria-label={label}>
+              {body}
+            </Link>
+          );
         return c.url ? (
-          <a key={c.key} href={c.url} target="_blank" rel="noreferrer" className={className} aria-label={`${c.name}, rank ${i + 1}, ${c.score} points`}>
+          <a key={c.key} href={c.url} target="_blank" rel="noreferrer" className={className} aria-label={label}>
             {body}
           </a>
         ) : (
@@ -96,7 +106,7 @@ export function ContributorBoard({ boards, formula, sub, unit = "PR", empty, max
             <List>
               {rows.slice(3).map((c, i) => (
                 <ListRow key={c.key} rank={i + 4} end={<ValueCol value={c.score.toLocaleString("en-US")} sub={<Text size="micro" tone="muted">{plural(c.contributions, unit)}</Text>} />}>
-                  <Identity name={c.name} face logo={c.avatar} hue="well" href={c.url} sub={`Active ${day(c.lastActive.slice(0, 10))}`} />
+                  <Identity name={c.name} face logo={c.avatar} hue="well" href={c.profile ?? c.url} sub={`Active ${day(c.lastActive.slice(0, 10))}`} />
                 </ListRow>
               ))}
             </List>

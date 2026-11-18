@@ -1,7 +1,8 @@
 import { Flag, GitPullRequest, Pencil, Plus, UserX } from "lucide-react";
 import type { Metadata } from "next";
 import { fileUrl, issueUrl, REPO_BRANCH, REPO_URL, SITE_NAME } from "@/config";
-import { SCORE_FORMULA } from "@/data/contributors";
+import { SCORE_FORMULA, type Boards, type ContributorRow } from "@/data/contributors";
+import { profileHref } from "../_profile/mock-profile";
 import { getLeaderboard } from "@/data/contributors-source";
 import { ContributorBoard } from "@/design/contributors";
 import { Card, CardHead, ExternalLinks, Facts, PageHead, SectionHead, Steps } from "@/design/ui-page";
@@ -17,6 +18,10 @@ const WAYS = [
 ] as const;
 
 const SOURCE_SUB = { github: "Merged PRs · updated hourly", git: "Data commits · until the repo is public", none: undefined, demo: "Preview · fictional, dev only" } as const;
+
+/** Rows link to the contributor's Atlas profile when one exists (MOCK profiles for now). */
+const withProfiles = (b: Boards): Boards => ({ all: b.all.map(link), month: b.month.map(link), week: b.week.map(link) });
+const link = (r: ContributorRow) => ({ ...r, profile: profileHref(r.login) });
 
 const pills = (items: string[]) => (
   <Row gap={1} wrap>
@@ -44,7 +49,7 @@ export default async function ContributePage() {
       <Split>
         <Card flush>
           <ContributorBoard
-            boards={board.boards}
+            boards={withProfiles(board.boards)}
             formula={SCORE_FORMULA}
             sub={SOURCE_SUB[board.source]}
             unit={board.source === "git" ? "commit" : "PR"}

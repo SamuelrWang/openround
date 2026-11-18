@@ -111,6 +111,12 @@
 .btnGhost:hover { background: var(--well); color: var(--text); }
 .btnOnInk { background: var(--on-ink-line); color: var(--on-ink); }
 .btnOnInk:hover { background: rgba(249, 249, 247, 0.24); }
+/* Disabled: greyed, no hover change, reason in a tooltip (Button `disabled`) */
+.btn:disabled, .btn:disabled:hover { opacity: 0.42; cursor: not-allowed; }
+.btn:disabled:hover { background: var(--well-strong); }
+.btnPrimary:disabled:hover { background: var(--primary); }
+.btnAccent:disabled:hover { background: var(--accent); }
+.btnGhost:disabled:hover { background: transparent; color: var(--text-2); }
 .btnSquare { width: var(--h-md); padding: 0; }
 .btnSm.btnSquare { width: var(--h-sm); }
 .btnLg.btnSquare { width: var(--h-lg); }

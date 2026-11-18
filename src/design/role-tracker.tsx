@@ -7,7 +7,7 @@ import b from "./base.module.css";
 import s from "./surfaces.module.css";
 import { FilterField, PagedList, ToggleChips } from "./interactive";
 import { ShareBars } from "./ui-data";
-import { Button, cx, EmptyState, Pill, Text } from "./ui";
+import { Button, cx, EmptyState, Logo, Pill, Text, type Hue } from "./ui";
 
 export interface RoleRow {
   title: string;
@@ -20,6 +20,29 @@ export interface RoleRow {
   category: string;
   /** Normalized places: "Remote", cities, or a country. */
   locations: string[];
+}
+
+/**
+ * One role as a row: title, team and place, Remote pill, when it was seen; opens the posting.
+ * `company` leads the row with the company mark and name (lists that mix companies, like saved roles).
+ */
+export function RoleItem({ title, team, location, remote, url, seen, company }: Pick<RoleRow, "title" | "team" | "location" | "remote" | "url" | "seen"> & { company?: { name: string; hue: Hue; logo?: string | null } }) {
+  return (
+    <a href={url} target="_blank" rel="noreferrer" className={cx(s.listRow, s.listRowTight)}>
+      {company && <Logo name={company.name} hue={company.hue} src={company.logo} size="sm" />}
+      <div className={b.grow}>
+        <div className={b.stack}>
+          <Text weight="medium" truncate>{title}</Text>
+          <Text size="small" tone="muted" truncate>{[company?.name, team, location].filter(Boolean).join(" · ")}</Text>
+        </div>
+      </div>
+      <div className={s.end}>
+        {remote && <Pill tone="info">Remote</Pill>}
+        <Text size="micro" tone="faint">{seen}</Text>
+        <ArrowUpRight className={cx(b.iconSm, b.toneText2)} />
+      </div>
+    </a>
+  );
 }
 
 const FIXED = 8;
@@ -76,19 +99,7 @@ export function RoleTracker({ roles, teams, pageSize = 6 }: { roles: RoleRow[]; 
           label="roles"
           pageSize={pageSize}
           rows={shown.map((r) => (
-            <a key={r.url} href={r.url} target="_blank" rel="noreferrer" className={cx(s.listRow, s.listRowTight)}>
-              <div className={b.grow}>
-                <div className={b.stack}>
-                  <Text weight="medium" truncate>{r.title}</Text>
-                  <Text size="small" tone="muted" truncate>{[r.team, r.location].filter(Boolean).join(" · ")}</Text>
-                </div>
-              </div>
-              <div className={s.end}>
-                {r.remote && <Pill tone="info">Remote</Pill>}
-                <Text size="micro" tone="faint">{r.seen}</Text>
-                <ArrowUpRight className={cx(b.iconSm, b.toneText2)} />
-              </div>
-            </a>
+            <RoleItem key={r.url} {...r} />
           ))}
         />
       ) : (

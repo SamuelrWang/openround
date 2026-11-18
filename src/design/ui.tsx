@@ -58,8 +58,11 @@ export function Divider({ onInk, vertical }: { onInk?: boolean; vertical?: boole
 type ButtonVariant = "primary" | "accent" | "secondary" | "ghost" | "onInk";
 const BTN: Record<ButtonVariant, string | undefined> = { primary: b.btnPrimary, accent: b.btnAccent, secondary: undefined, ghost: b.btnGhost, onInk: b.btnOnInk };
 
-/** A pill button. `href` makes it a link; external URLs open in a new tab; `download` links straight to a file. */
-export function Button({ variant = "secondary", size = "md", icon: Icon, iconEnd: IconEnd, href, download, onClick, children }: { variant?: ButtonVariant; size?: "sm" | "md" | "lg"; icon?: LucideIcon; iconEnd?: LucideIcon; href?: string; download?: boolean; onClick?: () => void; children: ReactNode }) {
+/**
+ * A pill button. `href` makes it a link; external URLs open in a new tab; `download` links straight to a file.
+ * `disabled` takes the reason ("Needs sign-in"): the button greys out, ignores clicks and says why on hover.
+ */
+export function Button({ variant = "secondary", size = "md", icon: Icon, iconEnd: IconEnd, href, download, onClick, disabled, children }: { variant?: ButtonVariant; size?: "sm" | "md" | "lg"; icon?: LucideIcon; iconEnd?: LucideIcon; href?: string; download?: boolean; onClick?: () => void; disabled?: string; children: ReactNode }) {
   const className = cx(b.btn, BTN[variant], size === "sm" && b.btnSm, size === "lg" && b.btnLg);
   const body = (
     <>
@@ -68,6 +71,14 @@ export function Button({ variant = "secondary", size = "md", icon: Icon, iconEnd
       {IconEnd && <IconEnd className={size === "sm" ? b.iconSm : b.icon} />}
     </>
   );
+  if (disabled)
+    return (
+      <Tooltip label={disabled} below>
+        <button type="button" className={className} disabled>
+          {body}
+        </button>
+      </Tooltip>
+    );
   if (href && download)
     return (
       <a href={href} className={className} download>
