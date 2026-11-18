@@ -1,12 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: particle
 name: Particle
 one_liner: Personalized news app that summarizes stories for readers
+description: |-
+  Particle is a news app that describes itself as "news, personalized and summarized for you". It was co-founded by former Twitter staff Sara Beykpour (CEO) and Marcel Molina (CTO).
+
+  The app launched publicly in November 2024 after about a year in beta, and a web reader followed in May 2025. Lightspeed led a $10.9 million Series A announced in June 2024.
 category: media-gaming
 tags:
   - news
   - personalization
+founded: 2023
+stage: Series A
 logo:
   file: logos/startups/particle.png
   source_url: https://storage.googleapis.com/uploads.mongoosehq.com/icons/android-chrome-512x512.png
@@ -21,13 +27,64 @@ found_via:
     url: https://lsvp.com/companies/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founded year not found on opened pages (co-founders Sara Beykpour, Marcel Molina). (https://techcrunch.com/2024/06/11/ai-news-reader-particle-adds-publishing-partners-and-10-9m-in-new-funding)"
+  - "note: TechCrunch Feb 2024 headline dates the $4.4M announcement 2024-02-29; April 2023 per the June 2024 article. (https://news.google.com/rss/search?q=Particle+news+app+raises+funding)"
+  - "note: About page lists a San Rafael, CA mailing address, copyright Mina Labs, Inc.; HQ not recorded because it may be a mailing address. (https://particle.news/about)"
+  - "note: Founded year 2023 comes from a search-result summary of press coverage; company about page does not state a year. (https://particle.news/about)"
+field_sources:
+  description: particle
+  founded: techcrunch
+people:
+  - person: sara-beykpour
+    role: Co-founder and CEO
+    founder: true
+    source: particle
+    confidence: high
+  - person: marcel-molina
+    role: Co-founder and CTO
+    founder: true
+    source: particle
+    confidence: high
+rounds:
+  - round: Series A
+    date: 2024-06-11
+    amount_usd_m: 10.9
+    leads:
+      - lightspeed-venture-partners
+    investors:
+      - axel-springer
+    source: techcrunch-2024-06
+    confidence: high
+  - round: Seed
+    date: 2023-04
+    amount_usd_m: 4.4
+    leads: []
+    investors: []
+    source: techcrunch-2024-06
+    confidence: high
 sources:
   particle-news:
     url: https://particle.news/
     title: Particle — one-liner source
     publisher: particle.news
     kind: company
+    retrieved: 2026-11-18
+  particle:
+    url: https://particle.news/about
+    title: https://particle.news/about
+    publisher: Particle
+    kind: company
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2024/11/12/particle-launches-an-ai-news-app-to-help-publishers-instead-of-just-stealing-their-work
+    title: https://techcrunch.com/2024/11/12/particle-launches-an-ai-news-app-to-help-publishers-instead-of-just-stealing-their-work
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-18
+  techcrunch-2024-06:
+    url: https://techcrunch.com/2024/06/11/ai-news-reader-particle-adds-publishing-partners-and-10-9m-in-new-funding
+    title: AI news reader Particle adds publishing partners and $10.9M in new funding
+    publisher: TechCrunch
+    kind: press
+    published: 2024-06-11
     retrieved: 2026-11-18
