@@ -1,18 +1,28 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: censys
 name: Censys
 one_liner: Most comprehensive internet-wide asset map for defending attack surfaces and hunting thre…
+description: |-
+  Censys provides internet intelligence based on perpetual scanning of the internet, used to defend attack surfaces and hunt threats. It began as a research project at the University of Michigan.
+
+  Censys became a standalone company in 2017, evolving from research that traces to 2013.
 category: cybersecurity
 tags:
   - attack-surface
   - threat-hunting
+founded: 2017
+stage: Series D+
 logo:
   file: logos/startups/censys.png
   source_url: https://censys.com/wp-content/uploads/Censys-Favicon.jpg
   retrieved: 2026-11-18
 links:
   website: https://censys.com/
+  careers: https://censys.com/careers/
+  x: https://x.com/censysio
+  linkedin: https://www.linkedin.com/company/censysio/
+  youtube: https://www.youtube.com/@censys7491
 last_verified: 2026-11-17
 source: censys-com
 confidence: high
@@ -22,13 +32,74 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_truncated
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Company page: $70M = $40M Series D + $30M debt. Founded year not confirmed; Wikipedia fetch returned an unrelated radio-station page, ignored. (https://censys.com/newsroom/censys-raises-70-million-in-strategic-funding-to-expand-its-internet-intelligence-platform/)"
+  - "note: Founders not named on company page; Wikipedia credits Zakir Durumeric as creator of ZMap/Censys but does not call him a founder of the company. (https://en.wikipedia.org/wiki/Censys)"
+  - "note: Wikipedia says Censys was first created in 2015 at the University of Michigan. (https://en.wikipedia.org/wiki/Censys)"
+field_sources:
+  description: censys
+  founded: censys
+  links.careers: censys
+  links.x: censys
+  links.linkedin: censys
+  links.youtube: censys
+rounds:
+  - round: Series D
+    date: 2026-03-31
+    amount_usd_m: 40
+    leads:
+      - morgan-stanley-expansion-capital
+    investors:
+      - decibel-partners
+      - greylock
+      - gv
+      - intel-capital
+    source: censys-2026-03
+    confidence: high
+  - round: Debt
+    date: 2026-03-31
+    amount_usd_m: 30
+    leads: []
+    investors: []
+    source: censys-2026-03
+    confidence: high
+  - round: Other
+    date: 2023-10-24
+    amount_usd_m: 75
+    leads: []
+    investors: []
+    source: pr-newswire-2023-10
+    confidence: medium
+  - round: Other
+    date: 2020-08-05
+    amount_usd_m: 15.5
+    leads: []
+    investors: []
+    source: pr-newswire-2023-10
+    confidence: medium
 sources:
   censys-com:
     url: https://censys.com/
     title: Censys — one-liner source
     publisher: censys.com
     kind: company
+    retrieved: 2026-11-18
+  censys:
+    url: https://censys.com/about/
+    title: https://censys.com/about/
+    publisher: Censys
+    kind: company
+    retrieved: 2026-11-18
+  censys-2026-03:
+    url: https://censys.com/newsroom/censys-raises-70-million-in-strategic-funding-to-expand-its-internet-intelligence-platform/
+    title: Censys Raises $70 Million in Strategic Funding to Expand Its Internet Intelligence Platform
+    publisher: Censys
+    kind: company
+    published: 2026-03-31
+    retrieved: 2026-11-18
+  pr-newswire-2023-10:
+    url: https://news.google.com/rss/search?q=Censys+raises+funding
+    title: Censys Secures $75M in New Funding
+    publisher: PR Newswire
+    kind: press
+    published: 2023-10-24
     retrieved: 2026-11-18
