@@ -1,18 +1,27 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: nobl9
 name: Nobl9
 one_liner: Service level management software for defining, monitoring and managing SLOs
+description: |-
+  Nobl9 is a reliability platform for managing Service Level Objectives, error budgets and alerting, layered over existing monitoring tools. Features include Composite SLOs, SLO Backtesting, Error Budget Alerting and SLOs as Code, with integrations for Azure Monitor, Datadog, New Relic, PagerDuty and Splunk.
+
+  The site lists a SOC 2 Type 2 badge, a Gartner Cool Vendor 2023 recognition, a CRN 2024 Tech Innovator Award finalist listing and availability on the Cisco Networking App Marketplace. It names ServiceNow, OutSystems, Ticketmaster and Cisco as customers.
 category: developer-tools
 tags:
   - slo
   - reliability
+founded: 2019
+stage: Undisclosed
 logo:
   file: logos/startups/nobl9.png
   source_url: https://www.google.com/s2/favicons?domain=www.nobl9.com&sz=128
   retrieved: 2026-11-18
 links:
   website: https://www.nobl9.com/
+  careers: https://www.nobl9.com/careers
+  linkedin: https://www.linkedin.com/company/nobl9inc/
+  youtube: https://www.youtube.com/channel/UC6l4dpBAGf3RUZo1Y8cgTpg
 last_verified: 2026-11-17
 source: nobl9-com
 confidence: high
@@ -21,9 +30,48 @@ found_via:
     url: https://www.crv.com/companies
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: TechCrunch Feb 2021 says Series A was $7.5M; no date/investors on the page, so not recorded as a round. (https://techcrunch.com/?p=2110873)"
+  - "note: SiliconANGLE (search result, not opened) labels the 2023 round Series C with ServiceNow and Cisco leading; Built In names no lead. Totals vary $36.8M-$59.8M across aggregators; not recorded."
+  - "note: TechCrunch dates it 2021-02-10. (https://techcrunch.com/?p=2110873)"
+  - "note: Series label and lead not stated in article."
+  - "note: Snippet-only: Business Wire page returned 403 when opened; year taken from search result text. (https://www.businesswire.com/news/home/20211012006229/en)"
+field_sources:
+  founded: built-in
+  description: nobl9-com
+  links.careers: nobl9-com
+  links.linkedin: nobl9-com
+  links.youtube: nobl9-com
+people:
+  - person: marcin-kurc
+    role: CEO
+    founder: true
+    source: mission-org
+    confidence: medium
+rounds:
+  - round: Other
+    date: 2023-01-31
+    amount_usd_m: 15.8
+    leads: []
+    investors:
+      - servicenow-ventures
+      - cisco-investments
+      - battery-ventures
+      - crv
+    source: built-in-2023-01
+    confidence: medium
+  - round: Series B
+    date: 2021-02-09
+    amount_usd_m: 21
+    leads:
+      - battery-ventures
+      - crv
+    investors:
+      - bonfire-ventures
+      - resolute-ventures
+      - harmony-partners
+      - sorenson-ventures
+    source: nobl9-2021-02
+    confidence: high
 sources:
   nobl9-com:
     url: https://www.nobl9.com/
@@ -31,3 +79,29 @@ sources:
     publisher: nobl9.com
     kind: company
     retrieved: 2026-11-18
+  built-in:
+    url: https://builtin.com/company/nobl9
+    title: https://builtin.com/company/nobl9
+    publisher: Built In
+    kind: database
+    retrieved: 2026-11-17
+  nobl9-2021-02:
+    url: https://nobl9.com/resources/series-b-announcement
+    title: Nobl9 Series B announcement
+    publisher: Nobl9
+    kind: company
+    published: 2021-02-09
+    retrieved: 2026-11-17
+  built-in-2023-01:
+    url: https://builtin.com/articles/nobl9-raises-15m-service-level-observability
+    title: Nobl9 Raises $15.8M
+    publisher: Built In
+    kind: press
+    published: 2023-01-31
+    retrieved: 2026-11-17
+  mission-org:
+    url: https://mission.org/it-visionaries/dont-move-slow-on-slos-with-marcin-kurc-co-founder-and-ceo-nobl9/
+    title: https://mission.org/it-visionaries/dont-move-slow-on-slos-with-marcin-kurc-co-founder-and-ceo-nobl9/
+    publisher: Mission.org
+    kind: press
+    retrieved: 2026-11-17

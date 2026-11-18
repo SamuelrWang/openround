@@ -1,15 +1,26 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: netdata
 name: Netdata
 one_liner: Per-second observability with metrics, logs, traces and an AI SRE
+description: |-
+  Netdata makes an observability platform covering per-second metrics, logs and traces, with anomaly detection and an AI SRE for root-cause analysis. Its open-source Netdata Agent is licensed GPL v3 or later, and products include Parents, Cloud SaaS and Cloud On-Premises.
+
+  The site states it was founded in 2016 and reports over 80,000 GitHub stars, 688M+ Docker pulls and SOC 2 Type 2 certification. Logos shown include Tencent, NVIDIA, Siemens and Shopify.
 category: developer-tools
 tags:
   - observability
   - monitoring
 founded: 2016
+hq: San Francisco
+stage: Series A
 links:
   website: https://www.netdata.cloud/
+  careers: https://www.netdata.cloud/join-us/
+  x: https://twitter.com/netdatahq
+  linkedin: https://www.linkedin.com/company/netdata-cloud/
+  github: https://github.com/netdata/netdata
+  youtube: https://www.youtube.com/channel/UC61IDHAysha3o3QI-LTno7A
 last_verified: 2026-11-17
 source: netdata-cloud
 confidence: high
@@ -18,10 +29,54 @@ found_via:
     url: https://www.bvp.com/portfolio
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced round"
+  - "note: Existing founded 2016 (company site). TechCrunch 2019 says founder began writing the tool around 2014; Wikipedia says project started 2016 with first release March 2016. Left unchanged. (https://en.wikipedia.org/wiki/Netdata)"
+  - "note: Series A total of $31M is Series A only, not total raised; aggregators give $34.7M-$34.9M total (unopened). total_raised not recorded."
+  - "note: Seed mentioned only in the Series A article as led by Marathon earlier that year; no exact date."
+  - "note: Wikipedia names the lead as Bain Capital Ventures. (https://en.wikipedia.org/wiki/Netdata)"
+  - "note: Extension of the Series A."
 field_sources:
   founded: netdata-cloud
+  description: netdata-cloud
+  hq: innovation-nation
+  links.careers: netdata-cloud
+  links.x: netdata-cloud
+  links.linkedin: netdata-cloud
+  links.github: netdata-cloud
+  links.youtube: netdata-cloud
+people:
+  - person: costa-tsaousis
+    role: CEO
+    founder: true
+    source: innovation-nation
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2020-09-28
+    amount_usd_m: 14.2
+    leads:
+      - bessemer-venture-partners
+    investors:
+      - bain-capital-ventures
+      - uncorrelated-ventures
+    source: apmdigest-2020-09
+    confidence: high
+  - round: Series A
+    date: 2019-09-25
+    amount_usd_m: 17
+    leads:
+      - bain-capital
+    investors:
+      - marathon-ventures
+    source: techcrunch-2019-09
+    confidence: high
+  - round: Seed
+    date: "2019"
+    amount_usd_m: 3.7
+    leads:
+      - marathon-ventures
+    investors: []
+    source: techcrunch-2019-09
+    confidence: medium
 sources:
   netdata-cloud:
     url: https://www.netdata.cloud/
@@ -29,3 +84,23 @@ sources:
     publisher: netdata.cloud
     kind: company
     retrieved: 2026-11-18
+  innovation-nation:
+    url: https://innovationnation.gr/people-stories/costa-tsaousis/
+    title: https://innovationnation.gr/people-stories/costa-tsaousis/
+    publisher: Innovation Nation
+    kind: press
+    retrieved: 2026-11-17
+  techcrunch-2019-09:
+    url: https://techcrunch.com/2019/09/25/netdata-a-monitoring-startup-with-50-year-old-founder-announces-17m-series-a
+    title: Netdata monitoring startup announces $17M Series A
+    publisher: TechCrunch
+    kind: press
+    published: 2019-09-25
+    retrieved: 2026-11-17
+  apmdigest-2020-09:
+    url: https://apmdigest.com/node/11162
+    title: Netdata Raises $14.2M in Series A Funding
+    publisher: APMdigest
+    kind: press
+    published: 2020-09-28
+    retrieved: 2026-11-17
