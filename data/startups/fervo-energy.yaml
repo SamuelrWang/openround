@@ -1,11 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: fervo-energy
 name: Fervo Energy
 one_liner: Enhanced geothermal power plants delivering round-the-clock carbon-free electricity
+description: |-
+  Fervo Energy is a geothermal company that generates electricity through enhanced geothermal systems (EGS), using horizontal wells.
+
+  It completed its Project Red pilot plant in Nevada in July 2023, broke ground on Cape Station in Utah in September 2023 and agreed in April 2025 to sell 31 MW to Shell Energy North America.
 category: energy-climate
 tags:
   - geothermal
+founded: 2017
+hq: Houston, Texas
+stage: Series D+
 logo:
   file: logos/startups/fervo-energy.png
   source_url: https://www.google.com/s2/favicons?domain=fervoenergy.com&sz=128
@@ -22,13 +29,54 @@ found_via:
 review:
   - one_liner_from_directory
   - wikidata_name_match
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Public company: upsized US IPO priced at $27/share, about $1.9B raised, ~$7.7B valuation (ESG Today, 2026-05-13). Wikipedia still calls it private. Status should be public. (https://www.esgtoday.com/geothermal-developer-fervo-energy-raises-1-9-billion-in-upsized-ipo/)"
+  - "note: Series E date: Wikipedia says November 2025; Crunchbase News roundup dated 2025-12-12 (press release link suggests 2025-12-10). Used December 2025. (https://news.crunchbase.com/venture/biggest-funding-rounds-security-energy-ai-saviynt/)"
+  - "note: Other investors (Breakthrough Energy, Centaurus Capital, Congruent Ventures) from Wikipedia; Google from WSJ headline in Google News feed (2025-12-10). (https://en.wikipedia.org/wiki/Fervo_Energy)"
+field_sources:
+  founded: wikipedia
+  description: wikipedia
+  hq: wikipedia
+people:
+  - person: tim-latimer
+    role: CEO
+    founder: true
+    source: wikipedia
+    confidence: medium
+  - person: jack-norbeck
+    role: CTO
+    founder: true
+    source: wikipedia
+    confidence: medium
+rounds:
+  - round: Series E
+    date: 2025-12
+    amount_usd_m: 462
+    leads:
+      - b-capital
+    investors:
+      - breakthrough-energy
+      - centaurus-capital
+      - congruent-ventures
+      - google
+    source: crunchbase-news-2025-12
+    confidence: high
 sources:
   fervoenergy-com:
     url: https://fervoenergy.com/
     title: Fervo Energy — one-liner source
     publisher: fervoenergy.com
     kind: company
+    retrieved: 2026-11-18
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/Fervo_Energy
+    title: https://en.wikipedia.org/wiki/Fervo_Energy
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-18
+  crunchbase-news-2025-12:
+    url: https://news.crunchbase.com/venture/biggest-funding-rounds-security-energy-ai-saviynt/
+    title: The Week's 10 Biggest Funding Rounds
+    publisher: Crunchbase News
+    kind: press
+    published: 2025-12-12
     retrieved: 2026-11-18
