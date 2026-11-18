@@ -10,6 +10,7 @@ description: |-
 category: defense
 tags:
   - warfighter
+hq: Bluffdale, UT
 logo:
   file: logos/startups/vector.png
   source_url: https://cdn.prod.website-files.com/66c700a4ca8c5d88873238d2/66c747ef11f1ea9d520b63b8_Social%20Share%20128x128.png
@@ -29,15 +30,54 @@ review:
   - "note: Company site lists investors Harpoon, Pelion, Point72, Lightspeed, Dauntless Ventures, GSBackers, Alumni Ventures, Kickstart, Shield Capital, R7 Capital Ventures, Run Ventures, Cambria Group, Stony Lonesome Group; no round attribution. (https://www.tfvector.com/)"
   - "note: No founders, founded year or HQ on company site; about/team pages return 404. (https://www.tfvector.com/)"
   - "not promoted: no sourced founding year"
+  - "note: Press release says syndicate 'led by' a long list; Pelion alone named lead by Techbuzz; others listed as investors. Founding year not stated on any page opened (only 'just over a year since founding'; a search summary said 2024) so left out. (https://www.techbuzznews.com/vector-secures-61-m-series-a/)"
+  - "note: Founded year not stated; press release says $61M raised 'in just over a year since founding' (implies ~2024). Left empty. Release is datelined Salt Lake City; TechBuzz datelines Bluffdale, Utah. (https://www.utahbusiness.com/press-releases/2025/09/08/vector-closing-series-a-financing-round-61-million-14-month-push/)"
+  - "note: Search snippet reports an Aug 2025 Utah lawsuit accusing Vector and co-founder/CTO George Matus of trade-secret theft; Matus role comes from that snippet only. (https://www.utahbusiness.com/press-releases/2025/09/08/vector-closing-series-a-financing-round-61-million-14-month-push/)"
+  - |-
+    alt: description = Vector is a Utah defense company that builds drones, including the Hammer, for the U.S. military and says it supplies operationally relevant technology to warfighters.
+
+    It closed a $61 million Series A in September 2025, about a year after founding, and in March 2026 secured a $20 million loan from J.P. Morgan. (https://www.utahbusiness.com/press-releases/2025/09/08/vector-closing-series-a-financing-round-61-million-14-month-push/)
 field_sources:
   description: tfvector-com
   links.linkedin: tfvector-com
+  hq: techbuzz-news
+people:
+  - person: andy-yakulis
+    role: CEO and co-founder
+    founder: true
+    source: utah-business-press-release
+    confidence: high
+  - person: george-matus
+    role: CTO and co-founder
+    founder: true
+    source: axios
+    confidence: medium
 rounds:
+  - round: Debt
+    date: 2026-03-03
+    amount_usd_m: 20
+    leads: []
+    investors:
+      - jp-morgan
+    source: utah-business-2026-03
+    confidence: medium
   - round: Series A
     date: 2025-09-03
     amount_usd_m: 61
     leads: []
-    investors: []
+    investors:
+      - pelion-venture-partners
+      - harpoon-ventures
+      - point72-ventures
+      - lightspeed-venture-partners
+      - run-ventures
+      - dauntless-ventures
+      - gsb-backers
+      - alumni-ventures
+      - kickstart-fund
+      - shield-capital
+      - r7-capital-ventures
+      - cambria-group
     source: axios-2025-09
     confidence: medium
 sources:
@@ -53,4 +93,29 @@ sources:
     publisher: Axios
     kind: press
     published: 2025-09-03
+    retrieved: 2026-11-18
+  techbuzz-news:
+    url: https://www.techbuzznews.com/vector-secures-61-m-series-a/
+    title: https://www.techbuzznews.com/vector-secures-61-m-series-a/
+    publisher: TechBuzz News
+    kind: press
+    retrieved: 2026-11-18
+  utah-business-2026-03:
+    url: https://www.utahbusiness.com/press-releases/2026/03/03/vector-secures-20-million-loan-expand-domestic-drone-production-scales-hammer-platform/
+    title: Vector secures $20 million loan to expand domestic drone production
+    publisher: Utah Business
+    kind: press
+    published: 2026-03-03
+    retrieved: 2026-11-18
+  utah-business-press-release:
+    url: https://www.utahbusiness.com/press-releases/2025/09/08/vector-closing-series-a-financing-round-61-million-14-month-push/
+    title: https://www.utahbusiness.com/press-releases/2025/09/08/vector-closing-series-a-financing-round-61-million-14-month-push/
+    publisher: Utah Business (press release)
+    kind: press
+    retrieved: 2026-11-18
+  axios:
+    url: https://www.axios.com/2025/09/03/vector-defense-drones-utah-investments
+    title: https://www.axios.com/2025/09/03/vector-defense-drones-utah-investments
+    publisher: Axios
+    kind: press
     retrieved: 2026-11-18
