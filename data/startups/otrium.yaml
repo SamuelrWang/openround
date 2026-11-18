@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: otrium
 name: Otrium
 one_liner: Online outlet selling discounted designer fashion from well-known brands
@@ -11,6 +11,9 @@ category: commerce-marketplaces
 tags:
   - fashion
   - outlet
+founded: 2016
+hq: Amsterdam
+stage: Undisclosed
 logo:
   file: logos/startups/otrium.svg
   source_url: https://www.otrium.com/static/favicon.svg
@@ -31,10 +34,15 @@ review:
   - "note: Same round reported by Ecommerce News Europe as EUR24 million on 2020-05-27. Investors not stated in headline. (https://news.google.com/rss/search?q=Otrium+raises)"
   - "note: Also Green Queen Media 2021-04-09: 'Otrium Bags US$120M'. Series and investors not stated in headline. (https://news.google.com/rss/search?q=Otrium+raises)"
   - "note: Founded year not stated; careers page footer reads '2016-2026 Otrium' (copyright range, inference only, not recorded). HQ not stated. (https://www.otrium.com/careers)"
-  - "not promoted: no sourced founding year"
+  - "note: Seedtable lists 2017 (conflict). (https://www.seedtable.com/startups/otrium)"
+  - "note: EUR 7M; USD figure not given on page, so amount omitted. (https://tech.eu/2020/05/27/otrium-series-b/)"
+  - "note: USD 26M per TechCrunch/Yahoo (same EUR 24M). (https://au.news.yahoo.com/otrium-raises-26-million-sell-170106298.html)"
+  - "note: MarketScreener and Dealroom give 2015 as founding year; Otrium site footer shows 2016-2026. (https://app.dealroom.co/companies/otrium_b_v_)"
 field_sources:
   description: otrium
   links.careers: otrium
+  founded: index-ventures
+  hq: otrium-2
 people:
   - person: max-klijnstra
     role: Chief Sustainability & Growth Officer
@@ -46,6 +54,11 @@ people:
     founder: false
     source: newswire
     confidence: medium
+  - person: milan-daniels
+    role: Co-founder
+    founder: true
+    source: index-ventures
+    confidence: medium
 rounds:
   - round: Other
     date: 2021-03-31
@@ -54,12 +67,39 @@ rounds:
     investors: []
     source: forbes-2020-06
     confidence: medium
+  - round: Series C
+    date: 2021-03-31
+    amount_usd_m: 120
+    leads:
+      - bond
+      - index-ventures
+    investors:
+      - eight-roads-ventures
+    source: tech-eu-2021-03
+    confidence: medium
   - round: Other
     date: 2020-06-09
     amount_usd_m: 26
     leads: []
     investors: []
     source: forbes-2020-06
+    confidence: medium
+  - round: Series B
+    date: 2020-05-27
+    amount_usd_m: 26
+    leads:
+      - eight-roads-ventures
+    investors:
+      - index-ventures
+      - hans-veldhuizen
+    source: tech-eu-2020-05
+    confidence: high
+  - round: Series A
+    date: 2019-05-02
+    leads:
+      - index-ventures
+    investors: []
+    source: fashionunited-2019-05
     confidence: medium
 sources:
   otrium-com:
@@ -86,4 +126,37 @@ sources:
     title: https://news.google.com/rss/search?q=otrium+founders+founded
     publisher: Newswire
     kind: press
+    retrieved: 2026-11-18
+  index-ventures:
+    url: https://www.indexventures.com/news-room/news/otrium-raises-eu7m-to-build-worlds-leading-online-fashion-outlet-and-signs-up-100
+    title: https://www.indexventures.com/news-room/news/otrium-raises-eu7m-to-build-worlds-leading-online-fashion-outlet-and-signs-up-100
+    publisher: Index Ventures
+    kind: press
+    retrieved: 2026-11-18
+  otrium-2:
+    url: https://www.otrium.com/blog/meet-the-dutch-entrepreneurs-who-just-raised-usd26-million-to-sell-end-of
+    title: https://www.otrium.com/blog/meet-the-dutch-entrepreneurs-who-just-raised-usd26-million-to-sell-end-of
+    publisher: Otrium
+    kind: company
+    retrieved: 2026-11-18
+  fashionunited-2019-05:
+    url: https://fashionunited.uk/news/business/dutch-online-outlet-otrium-receives-7-million-eur-from-index-ventures/2019050242976
+    title: Dutch online outlet Otrium receives 7 million EUR from Index Ventures
+    publisher: FashionUnited
+    kind: press
+    published: 2019-05-02
+    retrieved: 2026-11-18
+  tech-eu-2020-05:
+    url: https://tech.eu/2020/05/27/otrium-series-b/
+    title: Amsterdam's Otrium snags EUR 24 million to expand fashion marketplace that sells excess inventory
+    publisher: Tech.eu
+    kind: press
+    published: 2020-05-27
+    retrieved: 2026-11-18
+  tech-eu-2021-03:
+    url: https://tech.eu/2021/03/31/amsterdam-based-unsold-fashion-marketplace-otrium-raises-120-million-in-series-c-funding-eyes-us-market-entry
+    title: Otrium raises $120 million in series C funding, eyes US market entry
+    publisher: Tech.eu
+    kind: press
+    published: 2021-03-31
     retrieved: 2026-11-18

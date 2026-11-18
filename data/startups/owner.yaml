@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: owner
 name: Owner
 one_liner: AI platform helping independent restaurants win and retain customers
@@ -11,6 +11,9 @@ category: commerce-marketplaces
 tags:
   - restaurants
   - ai
+founded: 2020
+hq: Palo Alto, California
+stage: Series D+
 logo:
   file: logos/startups/owner.png
   source_url: https://cdn.prod.website-files.com/69b9330c8b70142e4e5f7d3c/69cfb253b5487b0fe93409bb_webclip.png
@@ -35,10 +38,26 @@ review:
   - "note: Valuation $1B stated without pre/post (Bloomberg headline 2025-05-13 'Hits $1 Billion Valuation'); not placed on round. (https://news.google.com/rss/search?q=Owner.com+restaurants+raises)"
   - "note: Series D and $2.3B valuation (no pre/post) per Dealroom headline 2026-08-28; valuation not placed on round. (https://news.google.com/rss/search?q=Owner.com+restaurants+raises)"
   - "note: Founders, founded year and HQ not found: feed headlines mention an unnamed 21-year-old cofounder and a high-school-dropout CEO only. (https://news.google.com/rss/search?q=owner.com+restaurants+co-founder+Adam+Guild+raised)"
-  - "not promoted: no sourced founding year"
+  - "note: Snippet says 'Owner launched in 2020'; may be launch rather than incorporation (Business Insider 2021 headline: 21-year-old founder). (https://sacra.com/c/owner/)"
+  - "note: Pre/post basis not confirmed. (https://pulse2.com/owner-raises-240-million-at-2-3-billion-valuation-as-arr-tops-100-million/)"
+  - "note: $2.3B valuation reported; pre/post not stated, so left off the round. Prior Series C May 2025 at $1B per Sacra. (https://sacra.com/c/owner)"
+  - "note: Founded year conflicts: 2018 (as Placepull/ProfitBoss), 2021 (geo.sig.ai); some sources give San Francisco HQ. (https://sacra.com/c/owner)"
 field_sources:
   valuation_usd_m: dealroom-2026-08
   description: restaurant-business
+  founded: pulse-2-0
+  hq: wikipedia
+people:
+  - person: adam-guild
+    role: CEO and Co-founder
+    founder: true
+    source: wikipedia
+    confidence: medium
+  - person: dean-bloembergen
+    role: CTO and Co-founder
+    founder: true
+    source: contrary-research
+    confidence: medium
 rounds:
   - round: Series D
     date: 2026-08-28
@@ -47,6 +66,18 @@ rounds:
       - goldman-sachs-alternatives
     investors: []
     source: dealroom-2026-08
+    confidence: medium
+  - round: Other
+    date: 2026-08-28
+    amount_usd_m: 240
+    leads:
+      - growth-equity-at-goldman-sachs-alternatives
+    investors:
+      - meritech-capital
+      - redpoint
+      - headline
+      - jack-altman
+    source: goldman-sachs-asset-management-2026-08
     confidence: medium
   - round: Series C
     date: 2025-05-13
@@ -88,4 +119,29 @@ sources:
     title: https://news.google.com/rss/search?q=owner.com+restaurants+co-founder+Adam+Guild+raised
     publisher: Restaurant Business
     kind: press
+    retrieved: 2026-11-18
+  pulse-2-0:
+    url: https://pulse2.com/owner-raises-240-million-at-2-3-billion-valuation-as-arr-tops-100-million/
+    title: https://pulse2.com/owner-raises-240-million-at-2-3-billion-valuation-as-arr-tops-100-million/
+    publisher: Pulse 2.0
+    kind: press
+    retrieved: 2026-11-18
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/Owner.com
+    title: https://en.wikipedia.org/wiki/Owner.com
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-18
+  goldman-sachs-asset-management-2026-08:
+    url: https://am.gs.com/en-au/advisors/news/press-release/2026/owner-raises-240m-gs-alts
+    title: Owner raises $240M led by Growth Equity at Goldman Sachs Alternatives
+    publisher: Goldman Sachs Asset Management
+    kind: press
+    published: 2026-08-28
+    retrieved: 2026-11-18
+  contrary-research:
+    url: https://research.contrary.com/company/owner
+    title: https://research.contrary.com/company/owner
+    publisher: Contrary Research
+    kind: database
     retrieved: 2026-11-18

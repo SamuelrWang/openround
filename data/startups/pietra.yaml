@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: pietra
 name: Pietra
 one_liner: Private AI platform unifying marketing, sourcing and operations data for fast-growing bra…
@@ -11,6 +11,8 @@ category: commerce-marketplaces
 tags:
   - ai-platform
   - brands
+founded: 2019
+stage: Undisclosed
 logo:
   file: logos/startups/pietra.png
   source_url: https://static.pietrastudio.com/public/file_uploads/ea654fc8f679ea800871e264a602e86a.png
@@ -34,12 +36,25 @@ review:
   - one_liner_truncated
   - "note: Series and investors not in headline. (https://news.google.com/rss/search?q=Pietra+ecommerce+raises)"
   - "note: Founders, founded year, HQ not stated on site; news search returned nothing. (http://www.pietrastudio.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: CEO Ronak Trivedi. Possible follow-on ~$16M led by M13 (parsers.vc, date unconfirmed May 2023). Founded 2019 per search snippet only; not recorded. (https://c.parsers.vc/startup/pietrastudio.com/)"
+  - "note: Valuation $75M reported by other outlets, not stated on TechCrunch; basis unknown. (https://www.alleywatch.com/2021/06/pietra-shopify-for-creators-business-building-e-commerce-platform-ronak-trivedi/)"
+  - "note: Founded 2020 and Planegg, Germany per CB Insights (likely a different or misattributed profile); Bouncewatch 2019 chosen; US base per other sources. (https://www.cbinsights.com/company/pietra)"
 field_sources:
   description: pietrastudio-com
   links.x: pietrastudio-com
   links.linkedin: pietrastudio-com
+  founded: bouncewatch
+people:
+  - person: ronak-trivedi
+    role: CEO and Co-founder
+    founder: true
+    source: cb-insights
+    confidence: medium
+  - person: jaden-levitt
+    role: Co-founder
+    founder: true
+    source: marketscreener
+    confidence: medium
 rounds:
   - round: Other
     date: 2021-06-30
@@ -47,6 +62,24 @@ rounds:
     leads: []
     investors: []
     source: alleywatch-2021-06
+    confidence: medium
+  - round: Series A
+    date: 2021-06-30
+    amount_usd_m: 15
+    leads:
+      - founders-fund
+    investors:
+      - andreessen-horowitz
+      - tq-ventures
+      - abstract-ventures
+    source: techcrunch-2021-06
+    confidence: high
+  - round: Seed
+    date: "2019"
+    leads: []
+    investors:
+      - andreessen-horowitz
+    source: techcrunch-2021-06
     confidence: medium
 sources:
   pietrastudio-com:
@@ -61,4 +94,29 @@ sources:
     publisher: AlleyWatch
     kind: press
     published: 2021-06-30
+    retrieved: 2026-11-18
+  bouncewatch:
+    url: https://bouncewatch.com/company/pietra
+    title: https://bouncewatch.com/company/pietra
+    publisher: Bouncewatch
+    kind: database
+    retrieved: 2026-11-18
+  techcrunch-2021-06:
+    url: https://techcrunch.com/2021/06/30/pietra-raises-15m-from-founders-fund-to-help-creators-launch-their-own-product-lines
+    title: Pietra raises $15M from Founders Fund to help creators launch their own product lines
+    publisher: TechCrunch
+    kind: press
+    published: 2021-06-30
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/pietra/people
+    title: https://www.cbinsights.com/company/pietra/people
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  marketscreener:
+    url: https://ca.marketscreener.com/insider/JADEN-LEVITT-A2W6EF
+    title: https://ca.marketscreener.com/insider/JADEN-LEVITT-A2W6EF
+    publisher: MarketScreener
+    kind: database
     retrieved: 2026-11-18

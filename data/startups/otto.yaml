@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: otto
 name: Otto
 one_liner: AI travel assistant that books flights, hotels and cars for business travelers
@@ -11,6 +11,9 @@ category: commerce-marketplaces
 tags:
   - travel
   - ai-agent
+founded: 2024
+hq: Seattle, Washington
+stage: Seed
 logo:
   file: logos/startups/otto.png
   source_url: https://cdn.prod.website-files.com/66a3f21f29ff63a621916d75/66bcf4671ec10457842ccf90_favicon-256.png
@@ -28,17 +31,32 @@ found_via:
 review:
   - "note: FinTech Global headline (2024-09-02): 'AI travel assistant startup Otto secures $6m seed round led by Madrona Ventures'. TechCrunch 2024-08-22: 'Former Expedia exec's startup uses AI to help smaller companies book travel'. Same company by name and topic. (https://news.google.com/rss/search?q=%22Otto%22+AI+travel+agent+raises+Madrona)"
   - "note: Founders not named on the site. GeekWire and TechCrunch headlines say it is led by a former Expedia exec (unnamed); PhocusWire headline 'Steve Singh's latest business travel startup lands $6M for AI agent' ties Steve Singh to it, but no page opened calls him a founder, so not recorded. (https://news.google.com/rss/search?q=Otto+AI+travel+assistant+founder+Expedia+raised)"
-  - "not promoted: no sourced founding year"
+  - "note: Founded year not stated; TechCrunch says Otto emerged from stealth 2024-08-22; GeekWire says it is a Madrona Venture Labs spinout. Founder/CEO Michael Gulmann; Steve Singh is executive chairman (not founder). (https://www.geekwire.com/2024/expedia-vet-leads-stealthy-madrona-venture-labs-spinout-building-an-ai-agent-for-business-travelers/)"
+  - "note: Otto was incubated at Madrona Venture Labs and spun out in 2024. (https://madrona.com/meet-otto-the-ai-travel-agent)"
 field_sources:
   description: ottotheagent-com
   links.linkedin: ottotheagent-com
+  founded: cb-insights
+  hq: geekwire
+people:
+  - person: michael-gulmann
+    role: CEO and Founder
+    founder: true
+    source: business-wire
+    confidence: medium
+  - person: steve-singh
+    role: Executive Chairman
+    founder: false
+    source: geekwire
+    confidence: medium
 rounds:
   - round: Seed
     date: 2024-08-22
     amount_usd_m: 6
     leads:
       - madrona
-    investors: []
+    investors:
+      - direct-travel
     source: business-wire-2024-08
     confidence: medium
 sources:
@@ -54,4 +72,22 @@ sources:
     publisher: Business Wire
     kind: press
     published: 2024-08-22
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/compare/otto-14-vs-traivel
+    title: https://www.cbinsights.com/compare/otto-14-vs-traivel
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  geekwire:
+    url: https://www.geekwire.com/2024/expedia-vet-leads-stealthy-madrona-venture-labs-spinout-building-an-ai-agent-for-business-travelers/
+    title: https://www.geekwire.com/2024/expedia-vet-leads-stealthy-madrona-venture-labs-spinout-building-an-ai-agent-for-business-travelers/
+    publisher: GeekWire
+    kind: press
+    retrieved: 2026-11-18
+  business-wire:
+    url: https://www.businesswire.com/news/home/20240822804465/en
+    title: https://www.businesswire.com/news/home/20240822804465/en
+    publisher: Business Wire
+    kind: press
     retrieved: 2026-11-18

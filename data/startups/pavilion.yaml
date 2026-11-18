@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: pavilion
 name: Pavilion
 one_liner: Find vendors, get quotes and buy what you need
@@ -7,6 +7,8 @@ category: commerce-marketplaces
 tags:
   - vendors
   - quotes
+founded: 2018
+stage: Series A
 logo:
   file: logos/startups/pavilion.png
   source_url: https://www.google.com/s2/favicons?domain=www.withpavilion.com&sz=128
@@ -23,15 +25,52 @@ found_via:
 review:
   - category_unsure
   - one_liner_from_directory
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
   - "note: No funding article found for withpavilion.com; feed results were unrelated companies named Pavilion. No round recorded. (https://news.google.com/rss/search?q=Pavilion+withpavilion+raises)"
   - "note: withpavilion.com returned 403 and news search returned nothing relevant; nothing recorded. (https://www.withpavilion.com/)"
+  - "note: Undated: seed $2.4M led by Neo, pre-seed $1.5M led by Leadout. CoProcure rebrand; founder/CEO Mariel Reed. A different Pavilion ($25M seed, Elephant Partners) excluded. Founded not found. (https://forerunnerventures.com/investments/pavilion)"
+  - "note: Formerly CoProcure; rebranded Pavilion in 2023. One source says CoProcure launched 2019. Series A $22M led by Forerunner. (https://forerunnerventures.com/perspectives/shepherding-the-usd2t-government-procurement-market-into-the-e-commerce-era)"
+  - needs description
+field_sources:
+  founded: yespress
+people:
+  - person: mariel-reed
+    role: Founder and CEO
+    founder: true
+    source: pavilion-2
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2022-03
+    amount_usd_m: 22
+    leads:
+      - forerunner
+    investors:
+      - leadout-capital
+      - neo
+    source: pavilion
+    confidence: high
 sources:
   withpavilion-com:
     url: https://www.withpavilion.com/
     title: Pavilion — one-liner source
     publisher: withpavilion.com
+    kind: company
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/pavilion
+    title: https://yespress.io/pavilion
+    publisher: YesPress
+    kind: database
+    retrieved: 2026-11-18
+  pavilion:
+    url: https://www.withpavilion.com/blog/announcing-coprocures-22m-series-a
+    title: Announcing Pavilion's $22M Series A
+    publisher: Pavilion
+    kind: company
+    retrieved: 2026-11-18
+  pavilion-2:
+    url: https://www.withpavilion.com/about/resources/coprocure-is-now-pavilion
+    title: https://www.withpavilion.com/about/resources/coprocure-is-now-pavilion
+    publisher: Pavilion
     kind: company
     retrieved: 2026-11-18

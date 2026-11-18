@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: ownwell
 name: Ownwell
 one_liner: Property tax appeals and exemptions helping real estate owners save money
@@ -11,7 +11,9 @@ category: commerce-marketplaces
 tags:
   - property-tax
   - real-estate
+founded: 2020
 hq: Austin
+stage: Series B
 logo:
   file: logos/startups/ownwell.png
   source_url: https://www.ownwell.com/android-chrome-512x512.png
@@ -31,11 +33,36 @@ review:
   - "note: Conflict: Crunchbase News headline 2026-02-19 says $30M ('Exclusive: Ownwell Lands $30M'); PR Newswire, HousingWire, Inman say $50M. Used company-issued PR Newswire $50M; series and investors not in headlines. (https://news.google.com/rss/search?q=Ownwell+property+tax+raises)"
   - "note: Feb 2026 raise: most outlets say $50M, Crunchbase News says $30M. (https://news.google.com/rss/search?q=ownwell+property+tax+founders+raised)"
   - "note: Founders and founded year not found; ownwell.com not fetchable."
-  - "not promoted: no sourced founding year"
+  - "note: Total: Inman about $74M incl. debt; another outlet says $54M equity total since 2020. (https://news.inman.com/2026/02/25/ownwell-raises-50m-to-grow-its-property-tax-appeal-fintech/)"
+  - "note: Snippet: started in 2020, customer launch 2021. (https://cryptorank.io/news/feed/782b6-ownwell-raise-lower-homeowner-property-tax)"
+  - "note: Search snippet: $50M = $30M equity (led by Alpha Edison and Mercato Partners) + $20M debt from Western Alliance Bank. Crunchbase News reported $30M (equity only). Series B label from TAMradar database. (https://www.tamradar.com/funding-rounds/ownwell-series-b-50m)"
+  - "note: Previously named realAppeal in Santa Monica; moved HQ to Austin January 2022. (https://builtinaustin.com/articles/property-appraisal-ownwell-relocates-hq-austin)"
 field_sources:
   description: business-wire
   hq: business-wire
+  founded: cryptorank
+people:
+  - person: colton-pace
+    role: CEO and Co-founder
+    founder: true
+    source: yespress
+    confidence: medium
+  - person: joseph-noor
+    role: CTO and Co-founder
+    founder: true
+    source: yespress-2
+    confidence: medium
 rounds:
+  - round: Series B
+    date: 2026-02-23
+    amount_usd_m: 50
+    leads:
+      - alpha-edison
+      - mercato-partners
+    investors:
+      - western-alliance-bank
+    source: inman-2026-02
+    confidence: medium
   - round: Other
     date: 2026-02-19
     amount_usd_m: 50
@@ -69,4 +96,29 @@ sources:
     publisher: Business Insider
     kind: press
     published: 2022-05-10
+    retrieved: 2026-11-18
+  cryptorank:
+    url: https://cryptorank.io/news/feed/782b6-ownwell-raise-lower-homeowner-property-tax
+    title: https://cryptorank.io/news/feed/782b6-ownwell-raise-lower-homeowner-property-tax
+    publisher: Cryptorank
+    kind: press
+    retrieved: 2026-11-18
+  inman-2026-02:
+    url: https://news.inman.com/2026/02/25/ownwell-raises-50m-to-grow-its-property-tax-appeal-fintech/
+    title: Ownwell Raises $50 Million To Grow Its Property Tax Appeal Fintech
+    publisher: Inman
+    kind: press
+    published: 2026-02-25
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/colton-pace
+    title: https://yespress.io/colton-pace
+    publisher: YesPress
+    kind: database
+    retrieved: 2026-11-18
+  yespress-2:
+    url: https://yespress.io/ownwell
+    title: https://yespress.io/ownwell
+    publisher: YesPress
+    kind: database
     retrieved: 2026-11-18
