@@ -1,18 +1,27 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: the-boring-company
 name: The Boring Company
 one_liner: Safe, fast-to-dig, low-cost transportation, utility and freight tunnels
+description: |-
+  The Boring Company designs and manufactures a tunnel boring machine called Prufrock, and builds and operates Loop, a tunnel-based transportation system. It creates transportation, utility and freight tunnels, with a listed project in Las Vegas.
+
+  The company was founded in 2017 as a SpaceX subsidiary and spun off as a separate corporation in 2018, according to Wikipedia. Its headquarters moved to Bastrop, Texas by April 2023.
 category: industrial-manufacturing
 tags:
   - tunneling
   - infrastructure
+founded: 2017
+hq: Bastrop, Texas
+stage: Series D+
 logo:
   file: logos/startups/the-boring-company.png
   source_url: http://www.boringcompany.com/assets/688561974933c2b4d50147ae_webclip.png
   retrieved: 2026-11-18
 links:
   website: http://www.boringcompany.com/
+  careers: https://www.boringcompany.com/careers
+  x: https://x.com/boringcompany
 last_verified: 2026-11-17
 source: boringcompany-com
 confidence: high
@@ -34,13 +43,99 @@ found_via:
     retrieved: 2026-11-17
 review:
   - has_parent
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Company Series D page dated 2026-09-09 lists the same investors; TNW dated 2026-09-10. (https://www.boringcompany.com/series-d)"
+  - "note: Wikipedia: initial funding of $113M in 2018 mostly from Musk plus merchandise, $120M stock sold July 2019; no investor/lead detail, not recorded as rounds. (https://en.wikipedia.org/wiki/The_Boring_Company)"
+  - "note: Wikipedia gives 2017-01-11 (registration as 'TBC - The Boring Company'); search snippets mention 2016-12-17 as the day Musk announced it. Not opened on a primary page. (https://en.wikipedia.org/wiki/The_Boring_Company)"
+  - "note: Valuation $5.7B per TechCrunch (Wikipedia: ~$5.675B); page does not say pre or post money, so left off the round. (https://techcrunch.com/2022/04/20/elon-musks-boring-company-raises-675m-to-scale-loop-projects/)"
+  - "note: Valuation $23B; pre/post not stated (company page https://www.boringcompany.com/series-d says 'now values' it at $23B, announced 2026-09-09). Straits Times headline reports $29B (not opened). (https://www.boringcompany.com/series-d)"
+  - "note: Existing review flag has_parent: Wikipedia says founded as a SpaceX subsidiary, owner Elon Musk; independence unverified. (https://en.wikipedia.org/wiki/The_Boring_Company)"
+  - "note: Founding and spin-off history from Wikipedia only. (https://en.wikipedia.org/wiki/The_Boring_Company)"
+  - "note: Wikipedia: founded January 11, 2017 as a subsidiary of SpaceX; spun off 2018. Company site states no founding year. (https://en.wikipedia.org/wiki/The_Boring_Company)"
+field_sources:
+  founded: wikipedia-2026
+  description: the-boring-company
+  hq: wikipedia-2026
+  links.careers: the-boring-company-2
+  links.x: the-boring-company
+people:
+  - person: elon-musk
+    role: Founder
+    founder: true
+    source: wikipedia-2026
+    confidence: medium
+  - person: steve-davis
+    role: CEO and president
+    founder: false
+    source: wikipedia-2026
+    confidence: medium
+rounds:
+  - round: Series D
+    date: 2026-09-10
+    amount_usd_m: 3000
+    leads:
+      - united-arab-emirates-and-affiliated-investment-entities
+    investors:
+      - human-capital
+      - vy-capital
+      - valor-equity-partners
+      - sequoia-capital
+      - andreessen-horowitz
+      - temasek
+      - shamal-holding
+      - baron-capital
+    source: the-next-web-2026-09
+    confidence: high
+  - round: Series C
+    date: 2022-04-20
+    amount_usd_m: 675
+    leads:
+      - vy-capital
+      - sequoia
+    investors:
+      - valor-equity-partners
+      - founders-fund
+      - 8vc
+      - craft-ventures
+      - dfj-growth
+    source: techcrunch-2022-04
+    confidence: high
 sources:
   boringcompany-com:
     url: http://www.boringcompany.com/
     title: The Boring Company — one-liner source
     publisher: boringcompany.com
     kind: company
+    retrieved: 2026-11-18
+  wikipedia-2026:
+    url: https://en.wikipedia.org/wiki/The_Boring_Company
+    title: The Boring Company
+    publisher: Wikipedia
+    kind: database
+    published: "2026"
+    retrieved: 2026-11-18
+  the-boring-company:
+    url: https://www.boringcompany.com/
+    title: https://www.boringcompany.com/
+    publisher: The Boring Company
+    kind: company
+    retrieved: 2026-11-18
+  the-boring-company-2:
+    url: https://www.boringcompany.com/careers
+    title: https://www.boringcompany.com/careers
+    publisher: The Boring Company
+    kind: company
+    retrieved: 2026-11-18
+  techcrunch-2022-04:
+    url: https://techcrunch.com/2022/04/20/elon-musks-boring-company-raises-675m-to-scale-loop-projects/
+    title: Elon Musk's Boring Company raises $675M to scale Loop projects
+    publisher: TechCrunch
+    kind: press
+    published: 2022-04-20
+    retrieved: 2026-11-18
+  the-next-web-2026-09:
+    url: https://thenextweb.com/news/boring-company-3bn-raise-23bn-valuation-uae-term-sheet
+    title: The Boring Company raises $3bn at a $23bn valuation, led by the UAE
+    publisher: The Next Web
+    kind: press
+    published: 2026-09-10
     retrieved: 2026-11-18
