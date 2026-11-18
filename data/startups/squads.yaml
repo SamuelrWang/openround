@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: squads
 name: Squads
 one_liner: Products and APIs on stablecoin rails including smart accounts and multisig
@@ -11,6 +11,8 @@ category: crypto
 tags:
   - multisig
   - stablecoins
+founded: 2021
+stage: Undisclosed
 logo:
   file: logos/startups/squads.png
   source_url: https://framerusercontent.com/images/pBwgF4du4byUGDzFtqxnLoQwZqU.png
@@ -28,11 +30,13 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: No founders, founding year or HQ on squads.xyz. (https://squads.xyz/)"
-  - "not promoted: no sourced founding year"
+  - "note: Existing YAML round dated 2026-04-29 ($18M, Solana Ventures) is unverified this session; the $5.7M round date is not stated in the snippet (month approximated from article id; verify). 'since launch in 2021' wording is the basis for founded 2021. (https://squads.so/blog/squads-labs-raises-strategic-round)"
+  - "note: Total funding $22.5M after Series A per search summary. (https://solanafloor.com/news/squads-labs-raises-10-million-in-series-a-launches-solanas-first-smart-wallet)"
 field_sources:
   description: squads-xyz
   links.careers: squads-xyz
   links.github: squads-xyz
+  founded: squads
 rounds:
   - round: Other
     date: 2026-04-29
@@ -49,6 +53,27 @@ rounds:
     investors: []
     source: the-block-2024-06
     confidence: medium
+  - round: Series A
+    date: 2024-06-10
+    amount_usd_m: 10
+    leads:
+      - electric-capital
+    investors:
+      - coinbase-ventures
+      - placeholder-vc
+      - rockawayx
+      - l1-digital
+    source: the-block-2024-06-2
+    confidence: medium
+  - round: Other
+    date: 2022-12
+    amount_usd_m: 5.7
+    leads:
+      - placeholder-vc
+    investors:
+      - multicoin-capital
+    source: the-block-2022-12
+    confidence: medium
 sources:
   squads-xyz:
     url: https://squads.xyz/
@@ -62,4 +87,24 @@ sources:
     publisher: The Block
     kind: press
     published: 2024-06-10
+    retrieved: 2026-11-18
+  squads:
+    url: https://squads.so/blog/squads-labs-raises-strategic-round
+    title: https://squads.so/blog/squads-labs-raises-strategic-round
+    publisher: Squads
+    kind: company
+    retrieved: 2026-11-18
+  the-block-2024-06-2:
+    url: https://www.theblock.co/news/deals/2024-06-10-solana-multisig-protocol-squads-funding-fuse-299287
+    title: Solana-based multisig protocol Squads raises $10 million, launches retail wallet app Fuse
+    publisher: The Block
+    kind: press
+    published: 2024-06-10
+    retrieved: 2026-11-18
+  the-block-2022-12:
+    url: https://www.theblock.co/amp/post/257727/solana-based-multisig-protocol-squads-raises-5-7-million-from-multicoin-placeholder-and-others
+    title: Solana-based multisig protocol Squads raises $5.7 million from Multicoin, Placeholder and others
+    publisher: The Block
+    kind: press
+    published: 2022-12
     retrieved: 2026-11-18

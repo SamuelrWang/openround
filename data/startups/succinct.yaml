@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: succinct
 name: Succinct
 one_liner: Cryptographic infrastructure to prove computation at scale including SP1 and Succinct Net…
@@ -8,6 +8,9 @@ category: crypto
 tags:
   - zero-knowledge
   - proving
+founded: 2022
+hq: San Francisco, CA
+stage: Undisclosed
 logo:
   file: logos/startups/succinct.svg
   source_url: https://www.succinct.xyz/icon.svg?icon.025e8kzrfk0v6.svg
@@ -29,13 +32,28 @@ review:
   - one_liner_truncated
   - "note: Axios headline says Succinct raises $43 million (2024-03-21), conflicting with The Block's $55M; Binance/CryptoRank snippets call $55M a Series A. (https://news.google.com/rss/search?q=Succinct+Labs+raised)"
   - "note: No founders, founding year or HQ on succinct.xyz; Wikipedia page 404. (https://www.succinct.xyz/)"
-  - "not promoted: no sourced founding year"
+  - "note: Axios reports $43M on top of earlier $12M from Paradigm (seed+Series A = $55M); company says $55M. (https://www.axios.com/2024/03/21/succinct-raises-43-million-cryptography-zero-knowledge-proof-zk)"
+  - "note: Founded 2022 inferred from CB Insights first funding date 12/2022 only; weak. (https://www.cbinsights.com/company/succinct-1/financials)"
+  - "note: Axios reports $43M raise vs The Block $55M (existing note). (https://www.axios.com/2024/03/21/succinct-raises-43-million-cryptography-zero-knowledge-proof-zk)"
 field_sources:
   description: succinct-xyz
   links.careers: succinct-xyz
   links.x: succinct-xyz
   links.linkedin: succinct-xyz
   links.github: succinct-xyz
+  founded: cb-insights
+  hq: the-block
+people:
+  - person: uma-roy
+    role: CEO and co-founder
+    founder: true
+    source: the-block
+    confidence: medium
+  - person: john-guibas
+    role: Co-founder
+    founder: true
+    source: yespress
+    confidence: medium
 rounds:
   - round: Other
     date: 2024-03-21
@@ -45,6 +63,18 @@ rounds:
     investors: []
     source: the-block-2024-03
     confidence: medium
+  - round: Series A
+    date: 2024-03-21
+    amount_usd_m: 55
+    leads:
+      - paradigm
+    investors:
+      - robot-ventures
+      - bankless-ventures
+      - geometry
+      - zk-validator
+    source: succinct-2024-03
+    confidence: high
 sources:
   succinct-xyz:
     url: https://www.succinct.xyz/
@@ -58,4 +88,29 @@ sources:
     publisher: The Block
     kind: press
     published: 2024-03-21
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/succinct-1/financials
+    title: https://www.cbinsights.com/company/succinct-1/financials
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  the-block:
+    url: https://www.theblock.co/post/284002/
+    title: https://www.theblock.co/post/284002/
+    publisher: The Block
+    kind: press
+    retrieved: 2026-11-18
+  succinct-2024-03:
+    url: https://blog.succinct.xyz/series-a/
+    title: Succinct raises $55M led by Paradigm to make zero-knowledge proofs accessible to any developer
+    publisher: Succinct
+    kind: company
+    published: 2024-03-21
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/succinct
+    title: https://yespress.io/succinct
+    publisher: YesPress
+    kind: database
     retrieved: 2026-11-18

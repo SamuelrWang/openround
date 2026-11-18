@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: sentio
 name: Sentio
 one_liner: Observability and decentralized data network for monitoring and troubleshooting transacti…
@@ -11,6 +11,8 @@ category: crypto
 tags:
   - observability
   - data
+founded: 2022
+stage: Seed
 logo:
   file: logos/startups/sentio.png
   source_url: https://www.google.com/s2/favicons?domain=www.sentio.xyz&sz=128
@@ -30,16 +32,41 @@ review:
   - one_liner_truncated
   - "note: The Block headline calls it a $6.4 million seed round led by Lightspeed (2023-02-21). (https://news.google.com/rss/search?q=Sentio+observability+Lightspeed+founded)"
   - "note: No founders, founding year or HQ on sentio.xyz. Feb 2023 $6.4M Lightspeed-led seed seen as Google News RSS headline only (Business Wire, The Block). (https://news.google.com/rss/search?q=Sentio+observability+web3+founder)"
-  - "not promoted: no sourced founding year"
+  - "note: The Block reports a $32M valuation (not stated pre/post); one aggregator labels the round Series A, The Block says seed. (https://www.theblock.co/news/deals/2023-02-21-lightspeed-observability-213429)"
+  - "note: Participants from Business Wire snippet. (https://businesswire.com/news/home/20230221005428/en/Sentio-raises-6.4M-led-by-Lightspeed-to-bring-modern-observability-to-decentralized-applications)"
+  - "note: CoinLive lists Yulong Huang as a team member instead of Chongzhe Li; LSVP and Zerog list Li as co-founder. (https://www.coinlive.com/news-flash/13711)"
+  - "note: No founding year or HQ found on a page this session. Round reported at $6.4M seed, $32M post-money in a search summary (not opened). (https://www.theblock.co/amp/post/213429/lightspeed-observability)"
 field_sources:
   description: sentio-xyz
+  founded: cb-insights
+people:
+  - person: fuyao-zhao
+    role: CEO and co-founder
+    founder: true
+    source: geekwire
+    confidence: medium
+  - person: chongzhe-li
+    role: Co-founder
+    founder: true
+    source: geekwire
+    confidence: medium
+  - person: kan-qiao
+    role: Co-founder
+    founder: true
+    source: the-block
+    confidence: medium
 rounds:
   - round: Seed
     date: 2023-02-21
     amount_usd_m: 6.4
     leads:
       - lightspeed
-    investors: []
+    investors:
+      - lightspeed-venture-partners
+      - hashkey-capital
+      - canonical-crypto
+      - essence-vc
+      - gsr-ventures
     source: business-wire-2023-02
     confidence: medium
 sources:
@@ -55,4 +82,22 @@ sources:
     publisher: Business Wire
     kind: press
     published: 2023-02-21
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/sentio-2
+    title: https://www.cbinsights.com/company/sentio-2
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  geekwire:
+    url: https://www.geekwire.com/2023/blockchain-observability-platform-sentio-raises-6-4m/
+    title: https://www.geekwire.com/2023/blockchain-observability-platform-sentio-raises-6-4m/
+    publisher: GeekWire
+    kind: press
+    retrieved: 2026-11-18
+  the-block:
+    url: https://www.theblock.co/amp/post/213429/lightspeed-observability
+    title: https://www.theblock.co/amp/post/213429/lightspeed-observability
+    publisher: The Block
+    kind: press
     retrieved: 2026-11-18

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: sommelier-finance
 name: Sommelier Finance
 one_liner: Rules-based vault strategies across multiple chains
@@ -11,7 +11,9 @@ category: crypto
 tags:
   - defi
   - vaults
+founded: 2020
 hq: Tallinn, Estonia
+stage: Undisclosed
 logo:
   file: logos/startups/sommelier-finance.png
   source_url: https://somm.finance/favicon.png
@@ -29,12 +31,35 @@ found_via:
 review:
   - "note: Headline only; unclear whether 'Sommelier' here is Sommelier Finance (crypto outlet, so plausible). Investors not seen; verify. (https://news.google.com/rss/search?q=Sommelier+Protocol+raises+23M)"
   - "note: No founders or founding year on somm.finance. HQ is the registered entity address in footer. (https://somm.finance/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: The $23M round is Oct 2021, not 2026-03 as the existing YAML round says; existing 2026-03-18 round dated from a Google News feed is likely wrong. (https://blockworks.co/news/munichs-staking-facilities-starts-25m-venture-arm-sommelier-raises-23m)"
+  - "note: Seed $3.5M March 2020 per search summary. (https://www.theblock.co/post/121495/sommelier-finance-defi-zaki-manian-series-a-funding)"
+  - "note: Other sources say co-founded 2021; March 2021 press release says 2020. Crunchbase also lists Justin Kilpatrick as co-founder. (https://crunchbase.com/organization/sommelier)"
 field_sources:
   description: somm-finance
   hq: somm-finance
   links.x: somm-finance
+  founded: the-block-search-summary
+people:
+  - person: zaki-manian
+    role: Co-founder
+    founder: true
+    source: sommelier
+    confidence: medium
+  - person: kristi-po-ldsam
+    role: Co-founder
+    founder: true
+    source: sommelier
+    confidence: medium
+  - person: jack-zampolin
+    role: Co-founder
+    founder: true
+    source: sommelier
+    confidence: medium
+  - person: kevin-kennis
+    role: Co-founder
+    founder: true
+    source: sommelier
+    confidence: medium
 rounds:
   - round: Other
     date: 2026-03-18
@@ -42,6 +67,21 @@ rounds:
     leads: []
     investors: []
     source: blockworks-2026-03
+    confidence: medium
+  - round: Series A
+    date: 2021-10-20
+    amount_usd_m: 23
+    leads:
+      - polychain-capital
+    investors:
+      - alameda-ventures
+      - zola-ventures
+      - byzantine-ventures
+      - tendermint-ventures
+      - secure-ventures
+      - d1-ventures
+      - ferngrove-ventures
+    source: the-block-search-summary
     confidence: medium
 sources:
   somm-finance:
@@ -56,4 +96,16 @@ sources:
     publisher: Blockworks
     kind: press
     published: 2026-03-18
+    retrieved: 2026-11-18
+  the-block-search-summary:
+    url: https://www.theblock.co/post/121495/sommelier-finance-defi-zaki-manian-series-a-funding
+    title: https://www.theblock.co/post/121495/sommelier-finance-defi-zaki-manian-series-a-funding
+    publisher: The Block (search summary)
+    kind: press
+    retrieved: 2026-11-18
+  sommelier:
+    url: https://somm.finance/company
+    title: https://somm.finance/company
+    publisher: Sommelier
+    kind: company
     retrieved: 2026-11-18

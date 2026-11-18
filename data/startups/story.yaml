@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: story
 name: Story
 one_liner: Open protocol where human data is sourced, proven and processed to train AI models
@@ -8,6 +8,8 @@ description: |-
 
   The site says Story is rebranding: $IP becomes $DATA and Story Network becomes DATA Network.
 category: crypto
+founded: 2022
+stage: Series C
 logo:
   file: logos/startups/story.png
   source_url: https://www.datafdn.org/apple-icon.png?apple-icon.1qpcr0w_dxyye.png
@@ -29,13 +31,27 @@ review:
   - status_note_unverified
   - "note: Series A label on 2023 round is my reading of Variety headline ('$54 Million+'); series not stated in headline. CoinDesk 2026-06-25 reports the a16z-backed firm rebranded and shifted to AI data. (https://news.google.com/rss/search?q=Story+Protocol+Series+C)"
   - "note: Site shows rebrand to Data Foundation; no founders, founding year or HQ on page. (https://www.datafdn.org/)"
-  - "not promoted: no sourced founding year"
+  - "note: $2.25B valuation reported by Benzinga/Cointelegraph, basis (pre/post) not stated; not set on the round. (https://benzinga.com/content/40495784/a16z-backs-pip-labs-with-80m-investment-valuing-at-2-25b)"
+  - "note: Earlier round: The Block says a16z led a $54M round (Sept 2023); Unchained says $29M seed + $25M Series A. Total ~$140M. Existing YAML Series C 2026-06-25 $140M likely misreads total as a round; not verified. (https://unchainedcrypto.com/ip-blockchain-story-raises-80-million-in-third-round-led-by-a16z/)"
+  - "note: Developer is PIP Labs, founded June 2022 per Dealroom/Fortune snippets. Some sources list Jason Levy as a third co-founder; not recorded. (https://dealroom.co/companies/pip-labs/)"
 field_sources:
   links.website: datafdn-org
   description: datafdn-org
   links.careers: datafdn-org
   links.x: datafdn-org
   links.github: datafdn-org
+  founded: fortune
+people:
+  - person: s-y-lee
+    role: CEO and co-founder
+    founder: true
+    source: the-korea-times
+    confidence: medium
+  - person: jason-zhao
+    role: Co-founder (stepped down Aug 2025, now advisor)
+    founder: true
+    source: crypto-news
+    confidence: medium
 rounds:
   - round: Series C
     date: 2026-06-25
@@ -50,7 +66,8 @@ rounds:
     amount_usd_m: 80
     leads:
       - a16z-crypto
-    investors: []
+    investors:
+      - polychain-capital
     source: variety-2023-09
     confidence: medium
   - round: Other
@@ -81,4 +98,22 @@ sources:
     publisher: Dealroom
     kind: press
     published: 2026-06-25
+    retrieved: 2026-11-18
+  fortune:
+    url: https://dc.fortune.com/crypto/2024/08/21/story-pip-labs-ai-copyright-blockchain-funding-andreessen-horowitz/
+    title: https://dc.fortune.com/crypto/2024/08/21/story-pip-labs-ai-copyright-blockchain-funding-andreessen-horowitz/
+    publisher: Fortune
+    kind: press
+    retrieved: 2026-11-18
+  the-korea-times:
+    url: https://www.koreatimes.co.kr/economy/cryptocurrency/20240822/blockchain-startup-story-protocol-protects-creators-from-ai-scraping
+    title: https://www.koreatimes.co.kr/economy/cryptocurrency/20240822/blockchain-startup-story-protocol-protects-creators-from-ai-scraping
+    publisher: The Korea Times
+    kind: press
+    retrieved: 2026-11-18
+  crypto-news:
+    url: https://crypto.news/story-protocol-ip-co-founder-leaves-project-promises-to-remain-on-as-strategic-advisor/
+    title: https://crypto.news/story-protocol-ip-co-founder-leaves-project-promises-to-remain-on-as-strategic-advisor/
+    publisher: crypto.news
+    kind: press
     retrieved: 2026-11-18
