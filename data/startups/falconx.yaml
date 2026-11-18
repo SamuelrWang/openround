@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: falconx
 name: FalconX
 one_liner: Institutional digital asset prime broker with liquidity and financing
@@ -11,6 +11,9 @@ category: crypto
 tags:
   - prime-brokerage
   - institutional
+founded: 2018
+hq: San Mateo
+stage: Undisclosed
 logo:
   file: logos/startups/falconx.png
   source_url: https://cdn.prod.website-files.com/67cf8df6829ec3cb958afd57/67eedf5b976599a717f29c7c_falconx_webclip_250px.png
@@ -31,18 +34,25 @@ review:
   - "note: CoinDesk 2026-05-28 headline: FalconX confidentially filed for IPO with SEC (status note, not confirmed public). (https://news.google.com/rss/search?q=FalconX+funding+Series)"
   - "note: Blockworks headline dated 2026-03-14 'FalconX Valuation Doubles to $8B'; Reuters dated 2022-06-22; feed dates may be unreliable. Company site says '7+ years' of operation, founder Raghu Yarlagadda; no founding year stated. (https://www.falconx.io/about)"
   - "note: About page says experience 'over the past 7+ years' (not an exact founding year); HQ not found. (https://www.falconx.io/about-us)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Valuation basis pre/post not stated in snippets; recorded as post, verify. Founded 2018 per search summary, no page cited. Unconfirmed snippets: acquisition of 21shares (Nov 2025), bloXroute (Jul 2026). Total raised $430M vs $524M by source. (https://blockworks.com/news/falconx-valuation-doubles-to-8b-despite-crypto-market-turmoil)"
+  - "note: Craft.co lists HQ as Ta' Xbiex, Malta (legal entity FalconX Limited). (https://craft.co/falconx)"
 field_sources:
   description: falconx
   links.x: falconx-io
   links.linkedin: falconx-io
+  founded: yourstory
+  hq: falconx
 people:
   - person: raghu-yarlagadda
     role: CEO
     founder: true
     source: falconx
     confidence: high
+  - person: prabhakar-reddy
+    role: Co-founder
+    founder: true
+    source: mergerlinks
+    confidence: medium
 rounds:
   - round: Other
     date: 2022-06-22
@@ -50,12 +60,32 @@ rounds:
     investors: []
     source: brave-new-coin-2020-05
     confidence: medium
+  - round: Series D
+    date: 2022-06-22
+    amount_usd_m: 150
+    valuation_usd_m: 8000
+    valuation_basis: post
+    leads:
+      - gic
+      - b-capital-group
+    investors: []
+    source: the-block-2022-06
+    confidence: medium
   - round: Other
     date: 2021-08-13
     amount_usd_m: 210
     leads: []
     investors: []
     source: brave-new-coin-2020-05
+    confidence: medium
+  - round: Series C
+    date: 2021-08-13
+    amount_usd_m: 210
+    valuation_usd_m: 3750
+    valuation_basis: post
+    leads: []
+    investors: []
+    source: business-wire-2021-08
     confidence: medium
   - round: Other
     date: 2020-05-15
@@ -83,4 +113,30 @@ sources:
     publisher: Brave New Coin
     kind: press
     published: 2020-05-15
+    retrieved: 2026-11-18
+  yourstory:
+    url: https://yourstory.com/companies/falconx
+    title: https://yourstory.com/companies/falconx
+    publisher: YourStory
+    kind: database
+    retrieved: 2026-11-18
+  the-block-2022-06:
+    url: https://www.theblock.co/amp/post/153249/falconx-more-than-doubles-its-valuation-to-8-billion-in-150-million-round
+    title: FalconX more than doubles its valuation to $8 billion in $150 million round
+    publisher: The Block
+    kind: press
+    published: 2022-06-22
+    retrieved: 2026-11-18
+  business-wire-2021-08:
+    url: https://www.sttinfo.fi/tiedote/69915672/falconx-raises-210m-following-30x-yoy-revenue-growth-now-valued-at-375-billion?publisherId=58763726
+    title: FalconX raises $210M following 30x YoY revenue growth, now valued at $3.75 billion
+    publisher: Business Wire
+    kind: company
+    published: 2021-08-13
+    retrieved: 2026-11-18
+  mergerlinks:
+    url: https://app.mergerlinks.com/companies/falconx/team
+    title: https://app.mergerlinks.com/companies/falconx/team
+    publisher: MergerLinks
+    kind: database
     retrieved: 2026-11-18

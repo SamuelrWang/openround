@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: euler
 name: Euler
 one_liner: Modular lending infrastructure to lend, borrow and launch lending markets
@@ -11,6 +11,8 @@ category: crypto
 tags:
   - lending
   - defi
+founded: 2020
+stage: Undisclosed
 logo:
   file: logos/startups/euler.svg
   source_url: https://www.euler.finance/icon.svg?icon.0jp1vdi7sbzbr.svg
@@ -30,12 +32,48 @@ review:
   - "note: No funding round with amount found. Site lists backers: Haun Ventures, Paradigm, Variant, Wintermute Ventures, Lemniscap, Coinbase Ventures, Jane Street, LaunchHub Ventures. (https://www.euler.finance/)"
   - "note: Euler Motors Series E (Business Standard) is a different company; nothing taken. (https://news.google.com/rss/search?q=Euler+Finance+Labs+raised)"
   - "note: No founders, founding year or HQ found on euler.finance pages opened. (https://www.euler.finance/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founded around 2020 per a profile in search results (URL not identified); founders Michael Bentley, Doug Hoyte, Jack Prior. (https://www.theblock.co/post/115502/security)"
+  - "note: DAO treasury diversification round; $375M valuation per search summary, basis not stated. (https://blockworks.co/defi-protocol-euler-gets-32m-from-coinbase-ftx-to-diversify-dao)"
+  - "note: Bentley stepped down as CEO in early 2026; Jonathan Han succeeded him. (https://thedefiant.io/news/people/euler-ceo-michael-bentley-steps-down)"
 field_sources:
   description: euler
   links.x: euler-finance
   links.github: euler-finance
+  founded: dealroom
+people:
+  - person: michael-bentley
+    role: Co-founder, former CEO
+    founder: true
+    source: dealroom
+    confidence: medium
+  - person: jack-prior
+    role: Co-founder
+    founder: true
+    source: dealroom
+    confidence: medium
+  - person: doug-hoyte
+    role: Co-founder
+    founder: true
+    source: dealroom
+    confidence: medium
+rounds:
+  - round: Other
+    date: 2022-06-07
+    amount_usd_m: 32
+    leads:
+      - haun-ventures
+    investors: []
+    source: coindesk-2022-06
+    confidence: medium
+  - round: Series A
+    date: 2021-08-25
+    amount_usd_m: 8
+    leads:
+      - paradigm
+    investors:
+      - lemniscap
+    source: business-wire-2021-08
+    confidence: high
 sources:
   euler-finance:
     url: https://www.euler.finance/
@@ -48,4 +86,24 @@ sources:
     title: https://www.euler.finance/blog
     publisher: Euler
     kind: company
+    retrieved: 2026-11-18
+  dealroom:
+    url: https://app.dealroom.co/companies/euler_1_1
+    title: https://app.dealroom.co/companies/euler_1_1
+    publisher: Dealroom
+    kind: database
+    retrieved: 2026-11-18
+  business-wire-2021-08:
+    url: https://www.businesswire.com/news/20210825005642/en
+    title: DeFi Lending Protocol Euler Closes $8M Series A Round Led By Paradigm
+    publisher: Business Wire
+    kind: company
+    published: 2021-08-25
+    retrieved: 2026-11-18
+  coindesk-2022-06:
+    url: https://coindesk.com/business/2022/06/07/katie-hauns-new-fund-leads-32m-round-in-lending-protocol-euler/
+    title: Katie Haun's New Fund Leads $32M Round in Lending Protocol Euler
+    publisher: CoinDesk
+    kind: press
+    published: 2022-06-07
     retrieved: 2026-11-18

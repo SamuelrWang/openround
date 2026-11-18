@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: ethena
 name: Ethena
 one_liner: Synthetic dollar protocol on Ethereum
@@ -11,6 +11,8 @@ category: crypto
 tags:
   - stablecoin
   - defi
+founded: 2023
+stage: Undisclosed
 logo:
   file: logos/startups/ethena.svg
   source_url: https://ethena.fi/shared/ethena.svg
@@ -32,11 +34,19 @@ review:
   - "note: Earlier round reported 2024-02-16 at $300M valuation (basis and amount not stated): 'USDe developer Ethena raises new funding round at $300 million valuation'. (https://news.google.com/rss/search?q=Ethena+Labs+raised)"
   - "note: Separate Ethena treasury company raised $360M (The Defiant 2025-07-21); a different entity, not recorded. (https://news.google.com/rss/search?q=Ethena+Labs+raised)"
   - "note: No founders, founding year or HQ found on ethena.fi. FalconX Ethena facility headline seen on FalconX site. (https://www.falconx.io/about-us)"
-  - "not promoted: no sourced founding year"
+  - "note: Feb 2025 $100M was a private ENA token sale by the Ethena Foundation, not an Ethena Labs equity round. (https://www.theblock.co/news/deals/2025-02-24-ethena-100-million-usd-private-ena-token-sale-new-chain-institutional-product-342955)"
+  - "note: Headline states $300M valuation, pre/post not stated. The Block later removed some investor names at Ethena Labs request. (https://www.theblock.co/news/deals/2024-02-16-ethena-usde-stablecoin-funding-valuation-paypal-brevan-howard-others-277565)"
 field_sources:
   description: ethena
   links.careers: ethena
   links.x: ethena
+  founded: coinshares
+people:
+  - person: guy-young
+    role: Founder and CEO
+    founder: true
+    source: coinshares
+    confidence: medium
 rounds:
   - round: Other
     date: 2025-02-24
@@ -46,6 +56,24 @@ rounds:
       - franklin-templeton
       - dragonfly-capital
     source: the-block-2025-02
+    confidence: medium
+  - round: Other
+    date: 2024-02-16
+    amount_usd_m: 14
+    leads:
+      - dragonfly-2
+      - maelstrom
+    investors: []
+    source: the-block-2024-02
+    confidence: medium
+  - round: Seed
+    date: 2023-07-17
+    amount_usd_m: 6
+    leads:
+      - dragonfly-2
+    investors:
+      - maelstrom
+    source: coindesk-2023-07
     confidence: medium
 sources:
   multicoin-capital:
@@ -66,4 +94,24 @@ sources:
     publisher: The Block
     kind: press
     published: 2025-02-24
+    retrieved: 2026-11-18
+  coinshares:
+    url: https://etp.coinshares.com/insights/the-node/interview-guy-young-ethena-labs/
+    title: https://etp.coinshares.com/insights/the-node/interview-guy-young-ethena-labs/
+    publisher: CoinShares
+    kind: press
+    retrieved: 2026-11-18
+  coindesk-2023-07:
+    url: https://www.coindesk.com/business/2023/07/17/dragonfly-arthur-hayes-back-6m-round-for-new-stablecoin-ethena
+    title: Dragonfly, Arthur Hayes Back $6M Round for New Stablecoin, Ethena
+    publisher: CoinDesk
+    kind: press
+    published: 2023-07-17
+    retrieved: 2026-11-18
+  the-block-2024-02:
+    url: https://www.theblock.co/news/deals/2024-02-16-ethena-usde-stablecoin-funding-valuation-paypal-brevan-howard-others-277565
+    title: USDe developer Ethena raises new funding round at $300 million valuation
+    publisher: The Block
+    kind: press
+    published: 2024-02-16
     retrieved: 2026-11-18
