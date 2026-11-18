@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: faraway
 name: Faraway
 one_liner: Game studio building open-economy games with player-driven economies
@@ -11,10 +11,14 @@ category: media-gaming
 tags:
   - open-economy
   - studio
+founded: 2021
+hq: Miami
+stage: Series A
 logo:
   file: logos/startups/faraway.png
   source_url: https://www.google.com/s2/favicons?domain=faraway.com&sz=128
   retrieved: 2026-11-18
+total_raised_usd_m: 30
 links:
   website: https://faraway.com/
   x: https://twitter.com/farawaygg
@@ -31,15 +35,74 @@ found_via:
 review:
   - "note: Site logo strip lists backers Lightspeed, a16z, Sequoia, Pantera, Solana, Jump Capital, Mantis, Night Ventures; no round amounts. Google News RSS headline 'Faraway scores $21M Series A to build next wave blockchain-based multiplayer games' (Refresh Miami, 2021-11-05) seen, article not opened. (https://faraway.com/)"
   - "note: Series A ($21M, Nov 2021) and FCHAIN (Oct 2024) facts come from Google News headlines (Refresh Miami, avalanche.com); site names no founders, founded year or HQ. (https://news.google.com/rss/search?q=Faraway+gaming+ecosystem+founder)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founders Alex Paley and Dennis Zdonov per search snippet; $8M seed led by Lightspeed earlier in 2021. (https://refreshmiami.com/news/faraway-scores-21m-series-a-funding-to-build-blockchain-based-games/)"
 field_sources:
   description: faraway-com
   links.x: faraway-com
+  founded: the-block
+  total_raised_usd_m: venture-capital-access-online-2021-11
+  hq: refresh-miami
+people:
+  - person: alex-paley
+    role: CEO and co-founder
+    founder: true
+    source: refresh-miami
+    confidence: medium
+  - person: dennis-zdonov
+    role: Co-founder
+    founder: true
+    source: refresh-miami
+    confidence: medium
+  - person: duc-nguyen
+    role: CTO
+    founder: false
+    source: refresh-miami
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2021-11-04
+    amount_usd_m: 21
+    leads:
+      - lightspeed
+      - ftx
+    investors:
+      - andreessen-horowitz
+      - sequoia-capital
+      - pantera-capital
+      - jump-capital
+    source: the-block
+    confidence: medium
+  - round: Seed
+    date: "2021"
+    amount_usd_m: 8
+    leads:
+      - lightspeed
+    investors: []
+    source: venture-capital-access-online-2021-11
+    confidence: medium
 sources:
   faraway-com:
     url: https://faraway.com/
     title: Faraway — one-liner source
     publisher: faraway.com
     kind: company
+    retrieved: 2026-11-18
+  the-block:
+    url: https://www.theblock.co/news/deals/2021-11-05-faraway-funding-browser-based-blockchain-games-solana-123391
+    title: https://www.theblock.co/news/deals/2021-11-05-faraway-funding-browser-based-blockchain-games-solana-123391
+    publisher: The Block
+    kind: press
+    retrieved: 2026-11-18
+  venture-capital-access-online-2021-11:
+    url: https://www.vcaonline.com/news/2021110410/faraway-raises-21-million-in-series-a-round-led-by-lightspeed-venture-partners-and-ftx-bringing-total-funding-to-30-million-with-first-live-multiplayer-game-to-launch-on-the-solana-blockchain-platform/
+    title: https://www.vcaonline.com/news/2021110410/faraway-raises-21-million-in-series-a-round-led-by-lightspeed-venture-partners-and-ftx-bringing-total-funding-to-30-million-with-first-live-multiplayer-game-to-launch-on-the-solana-blockchain-platform/
+    publisher: Venture Capital Access Online
+    kind: press
+    published: 2021-11-04
+    retrieved: 2026-11-18
+  refresh-miami:
+    url: https://refreshmiami.com/news/faraway-scores-21m-series-a-funding-to-build-blockchain-based-games/
+    title: https://refreshmiami.com/news/faraway-scores-21m-series-a-funding-to-build-blockchain-based-games/
+    publisher: Refresh Miami
+    kind: press
     retrieved: 2026-11-18
