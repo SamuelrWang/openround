@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: peregrine
 name: Peregrine
 one_liner: Data integration platform surfacing connections for public safety teams
@@ -11,6 +11,9 @@ category: enterprise-software
 tags:
   - public-safety
   - data-integration
+founded: 2018
+hq: San Francisco
+stage: Series D+
 logo:
   file: logos/startups/peregrine.svg
   source_url: https://cdn.sanity.io/images/lxp62dma/production/bf26c8f88aa001accccadff3040e0e55d2005ae0-128x128.svg
@@ -42,13 +45,41 @@ review:
   - "note: Fortune June 2026 article (snippet) exists; not opened, newer round not checked. (https://fortune.com/2026/06/22/exclusive-peregrine-nick-noone-ai-public-safety-palantir-2026-world-cup-just-sequoia-capital/)"
   - "note: Valuation basis not stated."
   - "note: No founders, founded year or HQ found: company site has no about/team page and web search budget was exhausted."
-  - "not promoted: no sourced founding year"
+  - "note: Series D valuation $6.8B (pre/post unstated); existing record has Series C $2.5B post. (https://www.peregrine.io/resources/peregrine-technologies-raises-250-million-series-d-at-68-billion-valuation)"
+  - "note: $6.8B valuation; pre/post not stated, so kept off the round."
+  - "note: Source is a declined Wikipedia draft; also valuation $6.8B Series D June 2026 per PR Newswire headline (Google News), unopened. Company site says $250M Series D. (https://en.wikipedia.org/wiki/Draft:Peregrine_Technologies)"
 field_sources:
   valuation_usd_m: peregrine-2025-03
   description: peregrine-io
   links.linkedin: peregrine-io
   links.youtube: peregrine-io
+  founded: peregrine
+  hq: wikipedia-draft
+people:
+  - person: nick-noone
+    role: CEO
+    founder: true
+    source: wikipedia-draft
+    confidence: medium
+  - person: ben-rudolph
+    role: CTO
+    founder: true
+    source: wikipedia-draft
+    confidence: medium
 rounds:
+  - round: Series D
+    date: 2026-06-22
+    amount_usd_m: 250
+    leads:
+      - fifth-down-capital
+      - sequoia-capital
+    investors:
+      - og-venture-partners
+      - goldcrest-capital
+      - xyz-ventures
+      - godfrey-capital
+    source: peregrine
+    confidence: high
   - round: Series C
     date: 2025-03-04
     amount_usd_m: 190
@@ -64,6 +95,18 @@ rounds:
       - godfrey-capital
     source: peregrine-2025-03
     confidence: high
+  - round: Series B
+    date: 2024-05-01
+    amount_usd_m: 30
+    leads:
+      - friends-family-capital
+      - fifth-down-capital
+    investors:
+      - goldcrest-capital
+      - craft-ventures
+      - godfrey-capital
+    source: peregrine-2024-05
+    confidence: high
 sources:
   peregrine-io:
     url: https://peregrine.io/
@@ -77,4 +120,23 @@ sources:
     publisher: Peregrine
     kind: company
     published: 2025-03-04
+    retrieved: 2026-11-18
+  peregrine:
+    url: https://www.peregrine.io/resources/peregrine-technologies-raises-250-million-series-d-at-68-billion-valuation
+    title: Peregrine raises $250 million Series D
+    publisher: Peregrine
+    kind: company
+    retrieved: 2026-11-18
+  wikipedia-draft:
+    url: https://en.wikipedia.org/wiki/Draft:Peregrine_Technologies
+    title: https://en.wikipedia.org/wiki/Draft:Peregrine_Technologies
+    publisher: Wikipedia (draft)
+    kind: database
+    retrieved: 2026-11-18
+  peregrine-2024-05:
+    url: https://www.peregrine.io/resources/peregrine-announces-30m-series-b-to-accelerate-growth-with-government-public-safety-agencies
+    title: Peregrine announces $30M Series B
+    publisher: Peregrine
+    kind: company
+    published: 2024-05-01
     retrieved: 2026-11-18
