@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: tul
 name: TUL
 one_liner: Construction and hardware marketplace for materials and tools across Latin America
@@ -8,6 +8,9 @@ category: commerce-marketplaces
 tags:
   - construction
   - hardware
+founded: 2020
+hq: Bogotá
+stage: Undisclosed
 logo:
   file: logos/startups/tul.png
   source_url: https://tul.com.co/assets/favicon/apple-touch-icon.webp
@@ -29,11 +32,31 @@ found_via:
 review:
   - "note: Valuation, no pre/post stated; amount and investors not in headline. (https://news.google.com/rss/search?q=TUL+Colombia+construction+raised)"
   - "note: No founders, founding year or HQ found on opened pages. (https://tul.com.co/)"
-  - "not promoted: no sourced founding year"
+  - "note: Source states Tul launched in Colombia March 2020 (https://latamlist.com/tul-raises-181m-series-b-for-construction-supplies-network/)"
+  - "note: Valuation ~$800M per Bloomberg, unattributed; basis not stated (https://www.bloomberglinea.com/2022/01/11/colombian-e-commerce-startup-tul-nabs-800-million-valuation/)"
+  - "note: Craft lists a different founder (Emilio Pizano). (https://craft.co/tul)"
 field_sources:
   description: tul-com-co
   links.careers: tul-com-co
   links.linkedin: tul-com-co
+  founded: latamlist
+  hq: bloomberg-linea
+people:
+  - person: enrique-villamari-n
+    role: Co-founder and CEO
+    founder: true
+    source: latamlist-2
+    confidence: medium
+  - person: juan-carlos-narva-ez
+    role: Co-founder
+    founder: true
+    source: latamlist-2
+    confidence: medium
+  - person: nicola-s-villegas
+    role: Co-founder
+    founder: true
+    source: latamlist-2
+    confidence: medium
 rounds:
   - round: Debt
     date: 2022-11-17
@@ -42,6 +65,17 @@ rounds:
     investors:
       - bancolombia
     source: bloomberg-2022-01
+    confidence: medium
+  - round: Series B
+    date: 2022-01-11
+    amount_usd_m: 181
+    leads:
+      - 8vc
+    investors:
+      - avenir
+      - coatue
+      - tiger-global-2
+    source: business-wire-2022-01
     confidence: medium
   - round: Other
     date: 2022-01-10
@@ -64,4 +98,29 @@ sources:
     publisher: Bloomberg
     kind: press
     published: 2022-01-10
+    retrieved: 2026-11-18
+  latamlist:
+    url: https://latamlist.com/tul-raises-181m-series-b-for-construction-supplies-network/
+    title: https://latamlist.com/tul-raises-181m-series-b-for-construction-supplies-network/
+    publisher: LatamList
+    kind: press
+    retrieved: 2026-11-18
+  bloomberg-linea:
+    url: https://www.bloomberglinea.com/2022/01/11/colombian-e-commerce-startup-tul-nabs-800-million-valuation/
+    title: https://www.bloomberglinea.com/2022/01/11/colombian-e-commerce-startup-tul-nabs-800-million-valuation/
+    publisher: Bloomberg Linea
+    kind: press
+    retrieved: 2026-11-18
+  business-wire-2022-01:
+    url: https://www.businesswire.com/news/home/20220111005783/en/Tul-Announces-%24181-Million-Series-B-for-Further-Expansion-into-Latin-America-Supporting-the-600000-Local-Hardware-Stores-That-Serve-as-the-Backbone-of-Their-Communities-and-a-Source-of-Development
+    title: https://www.businesswire.com/news/home/20220111005783/en/Tul-Announces-%24181-Million-Series-B-for-Further-Expansion-into-Latin-America-Supporting-the-600000-Local-Hardware-Stores-That-Serve-as-the-Backbone-of-Their-Communities-and-a-Source-of-Development
+    publisher: Business Wire
+    kind: press
+    published: 2022-01-11
+    retrieved: 2026-11-18
+  latamlist-2:
+    url: https://latamlist.com/tul-evolves-into-a-marketplace-to-dignify-homes-in-latam/
+    title: https://latamlist.com/tul-evolves-into-a-marketplace-to-dignify-homes-in-latam/
+    publisher: LatamList
+    kind: press
     retrieved: 2026-11-18

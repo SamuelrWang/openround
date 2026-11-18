@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: trendsi
 name: Trendsi
 one_liner: Wholesale clothing supplier and dropshipping for fashion retailers
@@ -8,6 +8,9 @@ category: commerce-marketplaces
 tags:
   - wholesale
   - apparel
+founded: 2020
+hq: City of Industry, CA
+stage: Series A
 logo:
   file: logos/startups/trendsi.png
   source_url: https://www.google.com/s2/favicons?domain=www.trendsi.com&sz=128
@@ -24,14 +27,65 @@ found_via:
 review:
   - "note: No funding round, founding year found: Google News RSS returned no Trendsi funding items; trendsi.com/about-us 404; Crunchbase 403. (https://news.google.com/rss/search?q=Trendsi+raised)"
   - "note: No founder, founding year or HQ found on trendsi.com; /about-us returned 404. Search budget exhausted. (https://www.trendsi.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Valuation ~$134.5M post reported in search summary, basis not confirmed on page; total raised $30M per company blog (https://www.trendsi.com/blog/?p=2693)"
+  - "note: Yespress and LeadIQ place HQ in San Francisco; CB Insights and Trendsi FAQ give City of Industry, CA. CEO conflict: Yespress names Sherwin Xia, LSVP/CB Insights name Ella Zhang. (https://yespress.io/trendsi)"
+  - |-
+    alt: description = Trendsi is a fashion supplier platform offering fashion dropshipping, open-pack wholesale and made-to-order services to retailers.
+
+    Its all-in-one fashion dropshipping service launched in 2025, and Lightspeed Venture Partners lists it in its portfolio. (https://business.mammothtimes.com/mammothtimes/article/pressadvantage-2025-8-22-trendsi-revolutionizes-e-commerce-with-launch-of-new-all-in-one-fashion-dropshipping-service)
 field_sources:
   description: trendsi-com
+  founded: lightspeed-venture-partners
+  hq: cb-insights
+people:
+  - person: ella-zhang
+    role: CEO & Co-Founder
+    founder: true
+    source: lightspeed-venture-partners
+    confidence: medium
+  - person: sherwin-xia
+    role: Co-Founder and CEO
+    founder: true
+    source: yespress
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2022-10-10
+    amount_usd_m: 25
+    leads:
+      - lightspeed-venture-partners
+    investors: []
+    source: techcrunch-2022-10
+    confidence: medium
 sources:
   trendsi-com:
     url: https://www.trendsi.com/
     title: Trendsi — one-liner source
     publisher: trendsi.com
     kind: company
+    retrieved: 2026-11-18
+  lightspeed-venture-partners:
+    url: https://lsvp.com/company/trendsi
+    title: https://lsvp.com/company/trendsi
+    publisher: Lightspeed Venture Partners
+    kind: database
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/trendsi
+    title: https://www.cbinsights.com/company/trendsi
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  techcrunch-2022-10:
+    url: https://techcrunch.com/2022/10/10/trendsi-secures-25m-to-help-sellers-and-manufacturers-predict-demand/
+    title: Trendsi secures $25M to help sellers and manufacturers predict demand
+    publisher: TechCrunch
+    kind: press
+    published: 2022-10-10
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/sherwin-xia
+    title: https://yespress.io/sherwin-xia
+    publisher: Yespress
+    kind: database
     retrieved: 2026-11-18
