@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: nilus
 name: Nilus
 one_liner: AI agents running treasury, AR, AP and accounting for CFOs and finance teams
@@ -11,6 +11,9 @@ category: fintech
 tags:
   - treasury
   - ai-agents
+founded: 2022
+hq: New York
+stage: Undisclosed
 logo:
   file: logos/startups/nilus.png
   source_url: https://www.nilus.com/apple-touch-icon.png
@@ -34,12 +37,16 @@ review:
   - "note: Founded year not stated on company about page. Co-founders Daniel Kalish (CEO) and Danielle Shaul (CTO). (https://www.nilus.com/about)"
   - "note: Round name not stated in headline. Investors taken from https://www.nilus.com/about (names listed as investors, not tied to this round). (https://news.google.com/rss/search?q=Nilus+treasury+raised)"
   - "note: Founding year and HQ not stated; founders are based in New York and Tel-Aviv respectively. (https://www.nilus.com/about)"
-  - "not promoted: no sourced founding year"
+  - "note: Founding date inconsistent across sources: one lists March 2022, another 2021. Used 2022. HQ reported as both NYC and Tel Aviv. Total funding about $18.6M per search snippet. (https://fintech.global/?p=187977)"
+  - "note: Founded 2021 from search snippet; altss.com profile says dual HQ New York and Tel Aviv. Company about page lists Kalish in New York, Shaul in Tel Aviv. (https://altss.com/profile/nilus)"
+  - "alt: founded = 2021 (https://www.linkedin.com/company/nilus-finance)"
 field_sources:
   description: nilus-com
   links.careers: nilus-com
   links.x: nilus-com
   links.linkedin: nilus-com
+  founded: fintech-global
+  hq: nilus
 people:
   - person: daniel-kalish
     role: Co-founder & CEO
@@ -60,7 +67,16 @@ rounds:
       - bessemer-venture-partners
       - felicis
       - truist-ventures
+      - vesey-ventures
     source: axios-2025-01
+    confidence: medium
+  - round: Seed
+    date: 2022-12-14
+    amount_usd_m: 8.5
+    leads:
+      - bessemer-venture-partners
+    investors: []
+    source: techcrunch-2022-12
     confidence: medium
 sources:
   nilus-com:
@@ -81,4 +97,17 @@ sources:
     title: https://www.nilus.com/about
     publisher: Nilus
     kind: company
+    retrieved: 2026-11-18
+  fintech-global:
+    url: https://fintech.global/?p=187977
+    title: https://fintech.global/?p=187977
+    publisher: fintech.global
+    kind: press
+    retrieved: 2026-11-18
+  techcrunch-2022-12:
+    url: https://techcrunch.com/2022/12/14/fintech-nilus-lands-8-5m-led-by-bessemer/
+    title: Fintech Nilus lands $8.5M led by Bessemer
+    publisher: TechCrunch
+    kind: press
+    published: 2022-12-14
     retrieved: 2026-11-18

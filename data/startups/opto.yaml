@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: opto
 name: Opto
 one_liner: End-to-end platform for wealth managers to build and manage private markets programs
@@ -11,6 +11,8 @@ category: fintech
 tags:
   - private-markets
   - wealth-management
+founded: 2020
+stage: Series A
 logo:
   file: logos/startups/opto.png
   source_url: https://www.optoinvest.com/hubfs/favicons/v2/android-chrome-256x256.png
@@ -29,18 +31,33 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: Opto emerged from stealth Sept 2022 (RIABiz); true founded year not found. Bloomberg headline mentions an ex-CPPIB boss leading Opto, unnamed in the feed. (https://news.google.com/rss/search?q=Opto+Investments+private+markets+wealth+founder+raises)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Bloomberg reports $475M valuation, not officially confirmed; pre/post not stated. (https://www.bnnbloomberg.ca/ex-cppib-boss-s-opto-valued-at-us-475m-in-tiger-led-round-1.1820926)"
+  - "note: VCBacked lists an April 2024 $19M undisclosed-type round conflicting with other sources; not used. (https://www.vcbacked.co/company/opto-investments)"
 field_sources:
   description: google-news-bloomberg-business-wire-headlines
   links.careers: optoinvest-com
   links.x: optoinvest-com
   links.linkedin: optoinvest-com
+  founded: caplight
 people:
   - person: joe-lonsdale
     role: Founder
     founder: true
     source: google-news-bloomberg-business-wire-headlines
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2022-09-20
+    amount_usd_m: 145
+    leads:
+      - tiger-global-2
+    investors:
+      - 8vc
+      - msd-capital
+      - clocktower-ventures
+      - fin-vc
+      - hof-capital
+    source: business-wire-2022-09
     confidence: medium
 sources:
   optoinvest-com:
@@ -54,4 +71,17 @@ sources:
     title: https://news.google.com/rss/search?q=Opto+Investments+private+markets+wealth+founder+raises
     publisher: Google News (Bloomberg, Business Wire headlines)
     kind: press
+    retrieved: 2026-11-18
+  caplight:
+    url: https://www.caplight.com/company/opto-investments
+    title: https://www.caplight.com/company/opto-investments
+    publisher: Caplight
+    kind: database
+    retrieved: 2026-11-18
+  business-wire-2022-09:
+    url: https://businesswire.com/news/home/20220920005552/en/Opto-Investments-Emerges-from-Stealth-with-145M-in-Series-A-Funding-to-Unlock-Access-to-Private-Markets-for-Investment-Advisors-and-their-Clients
+    title: Opto Investments Emerges from Stealth with $145M in Series A Funding
+    publisher: Business Wire
+    kind: company
+    published: 2022-09-20
     retrieved: 2026-11-18
