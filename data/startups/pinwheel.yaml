@@ -1,18 +1,27 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: pinwheel
 name: Pinwheel
 one_liner: Direct deposit and bill switching API powering deposit primacy for banks and credit unions
+description: |-
+  Pinwheel provides a direct deposit and bill switching API for banks, credit unions and fintechs. The site says it integrates with 1,800+ payroll platforms and is SOC 2 Type 2 and ISO 27001 certified.
+
+  The about page timeline says Pinwheel raised a $20M Series A in 2021 and a $50M Series B in 2022, and launched a credential-less deposit switch in 2023.
 category: developer-tools
 tags:
   - direct-deposit
   - api
+founded: 2018
+stage: Series B
 logo:
   file: logos/startups/pinwheel.svg
   source_url: https://cdn.prod.website-files.com/632be9850bc65a6eacc40d2f/632bebd8c77a97b6cb051bc0_fav_icon_256.svg
   retrieved: 2026-11-18
 links:
   website: https://www.pinwheelapi.com/
+  careers: https://www.pinwheelapi.com/about/careers
+  x: https://twitter.com/PinwheelAPI
+  linkedin: https://www.linkedin.com/company/pinwheelhq/
 last_verified: 2026-11-17
 source: pinwheelapi-com
 confidence: high
@@ -24,9 +33,56 @@ found_via:
     url: https://www.firstround.com/companies
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Series A year 2021 is inferred from 'six months after' a Jan 2022 round; page gives no date. (https://techcrunch.com/2022/01/18/pinwheel-raises-50m-series-b-at-500m-valuation-for-its-income-verification-apis/)"
+  - "note: Site footer also links linkedin.com/company/meriwest; the pinwheelhq link was recorded. (https://www.pinwheelapi.com/)"
+field_sources:
+  founded: pinwheel
+  description: pinwheel
+  links.careers: pinwheelapi-com
+  links.x: pinwheelapi-com
+  links.linkedin: pinwheelapi-com
+people:
+  - person: anish-basu
+    role: Co-founder
+    founder: true
+    source: pinwheel
+    confidence: high
+  - person: curtis-lee
+    role: Co-founder
+    founder: true
+    source: pinwheel
+    confidence: high
+  - person: kurt-lin
+    role: Co-founder
+    founder: true
+    source: pinwheel
+    confidence: high
+rounds:
+  - round: Series B
+    date: 2022-01-18
+    amount_usd_m: 50
+    valuation_usd_m: 500
+    valuation_basis: post
+    leads:
+      - ggv-capital
+    investors:
+      - amex-ventures
+      - indeed
+      - kraken-ventures
+      - franklin-templeton
+      - coatue
+      - first-round-capital
+      - upfront-ventures
+      - tq-ventures
+    source: techcrunch-2022-01
+    confidence: high
+  - round: Series A
+    date: "2021"
+    amount_usd_m: 20
+    leads: []
+    investors: []
+    source: techcrunch-2022-01
+    confidence: high
 sources:
   pinwheelapi-com:
     url: https://www.pinwheelapi.com/
@@ -34,3 +90,16 @@ sources:
     publisher: pinwheelapi.com
     kind: company
     retrieved: 2026-11-18
+  pinwheel:
+    url: https://www.pinwheelapi.com/about
+    title: https://www.pinwheelapi.com/about
+    publisher: Pinwheel
+    kind: company
+    retrieved: 2026-11-17
+  techcrunch-2022-01:
+    url: https://techcrunch.com/2022/01/18/pinwheel-raises-50m-series-b-at-500m-valuation-for-its-income-verification-apis/
+    title: https://techcrunch.com/2022/01/18/pinwheel-raises-50m-series-b-at-500m-valuation-for-its-income-verification-apis/
+    publisher: TechCrunch
+    kind: press
+    published: 2022-01-18
+    retrieved: 2026-11-17
