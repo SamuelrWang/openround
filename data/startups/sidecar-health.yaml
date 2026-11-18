@@ -1,11 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: sidecar-health
 name: Sidecar Health
 one_liner: Health insurance with upfront costs and the freedom to choose your provider
+description: |-
+  Sidecar Health is a health insurer that sells ACA-compliant major medical plans to large employers, both fully insured and administrative-services-only for self-funded employers. Members see prices upfront, can use any provider, and keep half of any savings when they spend less than the plan's typical local cost.
+
+  The company was founded in 2018 by Patrick Quigley and Veronica Osetinsky. It established its own Ohio-based insurance carrier in 2021 and covers members in 46 states.
 category: healthcare
 tags:
   - health-insurance
+founded: 2018
+hq: El Segundo, California
+stage: Undisclosed
 logo:
   file: logos/startups/sidecar-health.png
   source_url: https://cdn.prod.website-files.com/69a72899c530ee80f1a92f02/6ad91dfde1bfe9f024207165_Sidecar%20Health%20WebClip.png
@@ -21,13 +28,77 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Wikipedia (El Segundo, CA) says the Jan 2021 Series C valued the company at about $1B (no pre/post stated); 2020 round per Wikipedia included Comcast Ventures. Sidecar's own about page does not state a founding year. (https://en.wikipedia.org/wiki/Sidecar_Health)"
+field_sources:
+  founded: sidecar-health
+  description: sidecar-health
+  hq: wikipedia
+people:
+  - person: patrick-quigley
+    role: Co-founder
+    founder: true
+    source: sidecar-health
+    confidence: high
+  - person: veronica-osetinsky
+    role: Co-founder
+    founder: true
+    source: sidecar-health
+    confidence: high
+rounds:
+  - round: Other
+    date: 2026-03
+    amount_usd_m: 20
+    leads: []
+    investors:
+      - cathay-capital
+    source: mobihealthnews
+    confidence: medium
+  - round: Series D
+    date: 2024-06
+    amount_usd_m: 165
+    leads:
+      - koch-disruptive-technologies
+    investors: []
+    source: mobihealthnews
+    confidence: high
+  - round: Series C
+    date: 2021-01
+    amount_usd_m: 125
+    leads:
+      - drive-capital
+    investors: []
+    source: mobihealthnews
+    confidence: medium
+  - round: Other
+    date: 2020-07
+    amount_usd_m: 20
+    leads: []
+    investors:
+      - comcast-ventures
+    source: mobihealthnews
+    confidence: medium
 sources:
   sidecarhealth-com:
     url: https://www.sidecarhealth.com/
     title: Sidecar Health — one-liner source
     publisher: sidecarhealth.com
     kind: company
+    retrieved: 2026-11-18
+  sidecar-health:
+    url: https://www.sidecarhealth.com/about-us
+    title: https://www.sidecarhealth.com/about-us
+    publisher: Sidecar Health
+    kind: company
+    retrieved: 2026-11-18
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/Sidecar_Health
+    title: https://en.wikipedia.org/wiki/Sidecar_Health
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-18
+  mobihealthnews:
+    url: https://news.google.com/rss/search?q=Sidecar+Health+raised
+    title: Insurance startup Sidecar Health closes $20M for point-of-service payments
+    publisher: MobiHealthNews
+    kind: press
     retrieved: 2026-11-18
