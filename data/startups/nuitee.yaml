@@ -1,12 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: nuitee
 name: Nuitee
 one_liner: Infrastructure APIs tailored for the travel sector
+description: |-
+  Nuitee is a global infrastructure provider for the travel and hotel industry. It simplifies a web of suppliers and hotels into a single API that gives businesses access to travel and hotel inventory.
+
+  Accel announced its Series A investment in Nuitee. The article says the company originated from Morocco and Spain.
 category: developer-tools
 tags:
   - travel
   - apis
+founded: 2017
+stage: Series A
 logo:
   file: logos/startups/nuitee.png
   source_url: https://www.google.com/s2/favicons?domain=www.nuitee.com&sz=128
@@ -22,9 +28,33 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_from_directory
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founded year conflict: Fortune says since 2017; LeadIQ (snippet) says 2016. Both >=2016. (https://fortune.com/2024/12/18/founder-of-travel-tech-startup-nuitee-raised-48-million-for-its-next-phase-thats-when-we-start-pissing-people-off/)"
+  - "note: Fortune lists investors and advisors together without roles; Accel post (snippet) names Airwallex CEO Jack Zhang and P1 Ventures, not opened. (https://accel.com/news/our-series-a-investment-in-nuitee-api-infrastructure-for-global-travel)"
+  - "note: nuitee.com returned HTTP 429, homepage not read; no website, social or careers facts taken from it. (https://www.nuitee.com/)"
+  - "note: Accel company page (accel.com/companies/nuitee) lists founder Mohamed Benmansour; Accel article names him Med Benmansour, same person assumed. (https://accel.com/companies/nuitee)"
+  - "note: Founded year not stated on any opened page. Accel article says building a profitable business for the past seven years. (https://accel.com/news/our-series-a-investment-in-nuitee-api-infrastructure-for-global-travel)"
+field_sources:
+  founded: fortune-2024-12
+  description: accel
+people:
+  - person: med-benmansour
+    role: CEO
+    founder: true
+    source: accel
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2024-12-18
+    amount_usd_m: 48
+    leads:
+      - accel
+    investors:
+      - robert-mylod-jr
+      - sam-shank
+      - jeanne-dewitt
+      - bobby-morrison
+    source: fortune-2024-12
+    confidence: medium
 sources:
   accel-com:
     url: https://accel.com/companies/nuitee
@@ -32,3 +62,16 @@ sources:
     publisher: accel.com
     kind: database
     retrieved: 2026-11-18
+  fortune-2024-12:
+    url: https://fortune.com/2024/12/18/founder-of-travel-tech-startup-nuitee-raised-48-million-for-its-next-phase-thats-when-we-start-pissing-people-off/
+    title: Founder of travel tech startup Nuitee raised $48 million
+    publisher: Fortune
+    kind: press
+    published: 2024-12-18
+    retrieved: 2026-11-17
+  accel:
+    url: https://accel.com/news/our-series-a-investment-in-nuitee-api-infrastructure-for-global-travel
+    title: https://accel.com/news/our-series-a-investment-in-nuitee-api-infrastructure-for-global-travel
+    publisher: Accel
+    kind: press
+    retrieved: 2026-11-17
