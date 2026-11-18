@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: vulcan-elements
 name: Vulcan Elements
 one_liner: Rare earth magnets manufactured for resilience
@@ -11,6 +11,8 @@ category: industrial-manufacturing
 tags:
   - rare-earth
   - magnets
+founded: 2023
+stage: Undisclosed
 logo:
   file: logos/startups/vulcan-elements.svg
   source_url: https://vulcanelements.com/icon.svg?icon.1_b0dknnhpd24.svg
@@ -31,12 +33,16 @@ review:
   - "note: $250M valuation read from company page summary; pre/post basis not confirmed by the page text I saw, recorded as post. (https://vulcanelements.com/vulcans-series-a/)"
   - "note: Later reports: WSJ 2026-01-19 headline 'Rare-Earth Magnet Maker Raises $215 Million'; Axios 2026-03-17 'Vulcan Elements raising $550M'; Nov 2025 $1.4B US government partnership and $700M OSC conditional loan. Details not opened. (https://news.google.com/rss/search?q=Vulcan+Elements+raises+magnets)"
   - "note: Founded year and HQ not stated on company pages. Other co-founders not confirmed. (https://vulcanelements.com/company/about)"
-  - "not promoted: no sourced founding year"
+  - "note: Same article: roughly $550M private capital also part of the >$1B package, investors unnamed. Bloomberg calls the $620M a conditional loan. (https://www.bloomberg.com/news/articles/2025-11-21/pentagon-lends-700-million-to-vulcan-reelement-for-magnets)"
+  - "note: Axios Pro (2026-03-17): Vulcan raising $550M at $2B valuation per two sources; not a confirmed close. (https://www.axios.com/pro/climate-deals/2026/03/17/vulcan-elements-washington-harbour-rare-earth-magnet)"
+  - "note: Aggregator total conflict: CB Insights $1.29B vs Signalbase $900M. (https://www.cbinsights.com/company/vulcan-elements/financials)"
+  - "note: Poets&Quants mentions an unnamed professor co-founder alongside Maslin; a search summary said Kulik co-founded. HQ conflict: CB Insights lists Cambridge, MA; most sources place operations in Research Triangle, NC. Not recorded. (https://poetsandquants.com/2025/03/03/2024-most-disruptive-mba-startups-vulcan-elements-harvard-business-school/)"
 field_sources:
   description: vulcanelements-com
   links.careers: vulcanelements-com
   links.x: vulcanelements-com
   links.linkedin: vulcanelements-com
+  founded: triangle-business-journal-2025-11
 people:
   - person: john-maslin
     role: Chief Executive Officer
@@ -59,6 +65,22 @@ people:
     source: vulcan-elements
     confidence: high
 rounds:
+  - round: Other
+    date: 2025-11
+    amount_usd_m: 50
+    leads: []
+    investors:
+      - u-s-department-of-commerce
+    source: triangle-business-journal-2025-11
+    confidence: medium
+  - round: Debt
+    date: 2025-11
+    amount_usd_m: 620
+    leads: []
+    investors:
+      - department-of-defense-office-of-strategic-capital
+    source: triangle-business-journal-2025-11
+    confidence: medium
   - round: Series A
     date: 2025-08-13
     amount_usd_m: 65
@@ -89,4 +111,11 @@ sources:
     title: https://vulcanelements.com/company/about
     publisher: Vulcan Elements
     kind: company
+    retrieved: 2026-11-18
+  triangle-business-journal-2025-11:
+    url: https://nsjonline.com/article/2025/11/triangle-startup-lands-more-than-1b-to-challenge-chinas-grip-on-rare-earth-magnets/
+    title: https://nsjonline.com/article/2025/11/triangle-startup-lands-more-than-1b-to-challenge-chinas-grip-on-rare-earth-magnets/
+    publisher: Triangle Business Journal
+    kind: press
+    published: 2025-11
     retrieved: 2026-11-18
