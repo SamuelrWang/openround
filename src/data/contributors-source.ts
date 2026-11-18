@@ -11,12 +11,13 @@
 import { execFileSync } from "node:child_process";
 import { cacheLife } from "next/cache";
 import { REPO_BRANCH, REPO_URL } from "../config";
+import { demoContributions } from "./contributors-demo";
 import { boards, type Author, type Boards, type Contribution, type FileChange } from "./contributors";
 
 const MAX_PR_PAGES = 10; // 1,000 most recently updated closed PRs
 const MAX_FILE_PAGES = 3; // 300 files per PR; scoring caps far below that
 
-export type BoardSource = "github" | "git" | "none";
+export type BoardSource = "github" | "git" | "none" | "demo";
 export interface Leaderboard {
   source: BoardSource;
   /** ISO time the board was computed. */
@@ -143,9 +144,13 @@ export async function getLeaderboard(): Promise<Leaderboard> {
       console.warn(`[leaderboard] GitHub API failed, using git log: ${(e as Error).message}`);
     }
   }
+  let board: Leaderboard;
   try {
-    return { source: "git", updated: now.toISOString(), boards: boards(fromGit(), now) };
+    board = { source: "git", updated: now.toISOString(), boards: boards(fromGit(), now) };
   } catch {
-    return { source: "none", updated: now.toISOString(), boards: { all: [], month: [], week: [] } };
+    board = { source: "none", updated: now.toISOString(), boards: { all: [], month: [], week: [] } };
   }
+  // Dev preview only: fictional contributors while the real board is empty. Never in a build.
+  if (process.env.NODE_ENV === "development" && board.boards.all.length === 0) return { source: "demo", updated: now.toISOString(), boards: boards(demoContributions(now), now) };
+  return board;
 }

@@ -16,7 +16,7 @@ const WAYS = [
   { title: "Request removal", sub: "Your own people page", icon: UserX, href: issueUrl("removal.yml"), cta: "Request" },
 ] as const;
 
-const SOURCE_SUB = { github: "Merged PRs · updated hourly", git: "Data commits · until the repo is public", none: undefined } as const;
+const SOURCE_SUB = { github: "Merged PRs · updated hourly", git: "Data commits · until the repo is public", none: undefined, demo: "Preview · fictional, dev only" } as const;
 
 const pills = (items: string[]) => (
   <Row gap={1} wrap>
