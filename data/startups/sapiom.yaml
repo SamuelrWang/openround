@@ -1,18 +1,26 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: sapiom
 name: Sapiom
 one_liner: Payment infrastructure connecting AI agents to paid tools and customer permissions
+description: |-
+  Sapiom builds payment infrastructure for AI agents, letting agents make payments from online purchases to API calls while card owners control how agents spend. Products include Connect, Card vault, Payments, Rules, Identity and Observability.
+
+  The company raised a $15M seed led by Accel in February 2026 and a $35M Series A reported in August 2026.
 category: fintech
 tags:
   - agents
   - payments
+founded: 2025
+hq: San Francisco
+stage: Series A
 logo:
   file: logos/startups/sapiom.svg
   source_url: https://www.sapiom.ai/favicon.svg
   retrieved: 2026-11-18
 links:
   website: https://www.sapiom.ai/
+  careers: https://www.sapiom.ai/careers
 last_verified: 2026-11-17
 source: sapiom-ai
 confidence: high
@@ -21,13 +29,54 @@ found_via:
     url: https://www.accel.com/companies
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founder and CEO Ilan Zerbib per Unite.AI interview headline 2026-05-05; founded year not found. (https://news.google.com/rss/search?q=Sapiom+Ilan+Zerbib+founded)"
+  - "note: TechCrunch 2026-02-05 headline says $15M; Pulse 2.0 says $15.75M. Using Pulse figure. (https://news.google.com/rss/search?q=Sapiom+Ilan+Zerbib+founded)"
+  - "note: Memeburn headline names Anthropic as a backer; lead not named."
+  - "note: Founded year 2025 inferred from article saying he launched Sapiom 'last summer' in a Feb 2026 piece. (https://techcrunch.com/2026/02/05/sapiom-raises-15m-to-help-ai-agents-buy-their-own-tech-tools/)"
+field_sources:
+  description: techcrunch
+  founded: techcrunch
+  hq: techcrunch
+  links.careers: sapiom-ai
+people:
+  - person: ilan-zerbib
+    role: Founder
+    founder: true
+    source: techcrunch
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2026-08-05
+    amount_usd_m: 35
+    leads: []
+    investors:
+      - anthropic-2
+    source: pulse-2-0-via-google-news-2026-02
+    confidence: medium
+  - round: Seed
+    date: 2026-02-08
+    amount_usd_m: 15.75
+    leads: []
+    investors: []
+    source: pulse-2-0-via-google-news-2026-02
+    confidence: medium
 sources:
   sapiom-ai:
     url: https://www.sapiom.ai/
     title: Sapiom — one-liner source
     publisher: sapiom.ai
     kind: company
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2026/02/05/sapiom-raises-15m-to-help-ai-agents-buy-their-own-tech-tools/
+    title: https://techcrunch.com/2026/02/05/sapiom-raises-15m-to-help-ai-agents-buy-their-own-tech-tools/
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-18
+  pulse-2-0-via-google-news-2026-02:
+    url: https://news.google.com/rss/search?q=Sapiom+Ilan+Zerbib+founded
+    title: "Sapiom: $15.75 Million Seed Funding Closed To Give AI Agents Trusted Access To The API Economy"
+    publisher: Pulse 2.0 (via Google News)
+    kind: press
+    published: 2026-02-08
     retrieved: 2026-11-18

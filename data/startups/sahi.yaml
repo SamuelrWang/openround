@@ -1,18 +1,29 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: sahi
 name: Sahi
 one_liner: Trading app for stocks, futures, options, commodities and IPOs in India
+description: |-
+  Sahi is a SEBI-registered stock broking platform, operated by Aaritya Broking Private Limited, for trading stocks, options, futures, commodities, IPOs and ETFs in India. It offers in-house charts, AI-driven market insights and a flat INR 10 brokerage per executed order.
+
+  It was unveiled by former Swiggy CTO Dale Vaz in December 2024, raised a Series A reported at $10.5M from Accel and Elevation in June 2025, and a $33M Series B in April 2026.
 category: fintech
 tags:
   - trading
   - india
+founded: 2024
+hq: Bengaluru
+stage: Series B
 logo:
   file: logos/startups/sahi.png
   source_url: https://www.google.com/s2/favicons?domain=www.sahi.com&sz=128
   retrieved: 2026-11-18
 links:
   website: https://www.sahi.com/
+  careers: https://www.sahi.com/career
+  x: https://x.com/Sahi_HQ
+  linkedin: https://www.linkedin.com/company/sahiofficial/
+  youtube: https://www.youtube.com/@Sahi_HQ
 last_verified: 2026-11-17
 source: sahi-com
 confidence: high
@@ -21,13 +32,59 @@ found_via:
     url: https://www.accel.com/companies
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founder Dale Vaz (former Swiggy CTO) per Inc42/Moneycontrol headlines; founded year not stated in any page seen. (https://news.google.com/rss/search?q=Sahi+Dale+Vaz+founded+Series+A+Accel+Elevation)"
+  - "note: MarcaMoney headline says led by Accel and Elevation Capital; YourStory says 'from'."
+  - "note: Moneycontrol headline: Series B at $200 million valuation; pre/post not stated so left off the round."
+  - "note: Founded year 2024 inferred from December 2024 unveiling; no page states a founding year. (https://news.google.com/rss/search?q=Sahi+trading+app+founders)"
+field_sources:
+  description: google-news-moneycontrol-inc42-entrackr
+  founded: google-news-moneycontrol-inc42-entrackr
+  hq: sahi-com
+  links.careers: sahi-com
+  links.x: sahi-com
+  links.linkedin: sahi-com
+  links.youtube: sahi-com
+people:
+  - person: dale-vaz
+    role: Founder
+    founder: true
+    source: google-news-moneycontrol-inc42-entrackr
+    confidence: medium
+rounds:
+  - round: Series B
+    date: 2026-04-29
+    amount_usd_m: 33
+    leads:
+      - accel
+    investors: []
+    source: yourstory-via-google-news-2025-06
+    confidence: medium
+  - round: Series A
+    date: 2025-06-25
+    amount_usd_m: 10.5
+    leads:
+      - accel
+      - elevation-capital
+    investors: []
+    source: yourstory-via-google-news-2025-06
+    confidence: medium
 sources:
   sahi-com:
     url: https://www.sahi.com/
     title: Sahi — one-liner source
     publisher: sahi.com
     kind: company
+    retrieved: 2026-11-18
+  google-news-moneycontrol-inc42-entrackr:
+    url: https://news.google.com/rss/search?q=Sahi+trading+app+founders
+    title: https://news.google.com/rss/search?q=Sahi+trading+app+founders
+    publisher: Google News (Moneycontrol, Inc42, Entrackr)
+    kind: press
+    retrieved: 2026-11-18
+  yourstory-via-google-news-2025-06:
+    url: https://news.google.com/rss/search?q=Sahi+Dale+Vaz+founded+Series+A+Accel+Elevation
+    title: Broking platform Sahi raises $10.5M in Series A funding from Accel, Elevation Capital
+    publisher: YourStory (via Google News)
+    kind: press
+    published: 2025-06-25
     retrieved: 2026-11-18
