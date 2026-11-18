@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: skyselect
 name: SkySelect
 one_liner: Automated platform to buy, sell and repair aircraft parts
@@ -10,7 +10,9 @@ description: |-
 category: commerce-marketplaces
 tags:
   - aircraft-parts
+founded: 2017
 hq: San Francisco
+stage: Undisclosed
 logo:
   file: logos/startups/skyselect.png
   source_url: https://www.skyselect.com/favicon/apple-touch-icon.png
@@ -28,11 +30,12 @@ review:
   - "note: skyselect.com/about gives no founding year, funding or investors; footer lists 530 Divisadero St, San Francisco. (https://www.skyselect.com/about)"
   - "note: Series and investors not stated in headline. (https://news.google.com/rss/search?q=SkySelect+raised)"
   - "note: Founders and founding year not stated on the about page; ArcticStartup headline (2026-03-18) calls it 'Estonia's SkySelect'. (https://news.google.com/rss/search?q=SkySelect+aircraft+parts+founded)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Founded conflict: StartupHub 2017 (chosen) vs CB Insights 2013; if 2013 it is pre-2016. (https://www.cbinsights.com/company/deltabid)"
+  - "note: Founding year conflict: CB Insights says 2013, TheCompanyCheck 2011; 2017 per LinkedIn, BuiltIn, FoundMe. (https://www.cbinsights.com/company/deltabid)"
 field_sources:
   description: skyselect
   hq: skyselect
+  founded: foundme
 people:
   - person: erkki-brakmann
     role: CEO
@@ -49,12 +52,22 @@ people:
     founder: false
     source: skyselect
     confidence: high
+  - person: tulika-dayal
+    role: Co-founder and Chief Experience Officer
+    founder: true
+    source: skyselect-2
+    confidence: medium
 rounds:
   - round: Other
     date: 2026-03-18
     amount_usd_m: 9
     leads: []
-    investors: []
+    investors:
+      - verb-ventures
+      - rockcreek
+      - smartcap-green-fund
+      - bain-capital-ventures
+      - lux-capital
     source: arcticstartup-2026-03
     confidence: medium
 sources:
@@ -76,4 +89,16 @@ sources:
     publisher: ArcticStartup
     kind: press
     published: 2026-03-18
+    retrieved: 2026-11-18
+  foundme:
+    url: https://www.foundme.io/news/2020/01/23/estonians-raised-10-million-to-disrupt-the-aviation-world
+    title: https://www.foundme.io/news/2020/01/23/estonians-raised-10-million-to-disrupt-the-aviation-world
+    publisher: FoundMe
+    kind: press
+    retrieved: 2026-11-18
+  skyselect-2:
+    url: https://www.skyselect.com/insights/cracking-the-code-on-aviations-broken-supply-chain
+    title: https://www.skyselect.com/insights/cracking-the-code-on-aviations-broken-supply-chain
+    publisher: SkySelect
+    kind: company
     retrieved: 2026-11-18

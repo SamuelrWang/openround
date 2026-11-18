@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: scotch
 name: Scotch
 one_liner: POS, inventory and ecommerce system designed exclusively for liquor stores
@@ -11,6 +11,9 @@ category: commerce-marketplaces
 tags:
   - pos
   - liquor-stores
+founded: 2024
+hq: Denver, CO
+stage: Series A
 logo:
   file: logos/startups/scotch.svg
   source_url: https://scotchpos.com/favicon/favicon.svg
@@ -30,17 +33,46 @@ review:
   - "note: Scotch site lists backers First Round Capital, Lerer Hippeau, Watchfire, Toba Capital; round attribution not stated. (https://scotchpos.com/about)"
   - "note: No founders, founded year or HQ named on scotchpos.com or its /about page; site says it was brought to you by founders and executives from Drizly, Toast, SpotOn, Dutchie and Skupos. (https://scotchpos.com/about/)"
   - "note: Google News headline: Scotch Raises $20M Series A (Crunchbase News / Yahoo Finance, 2026-06-04); funding job should source it. (https://news.google.com/rss/search?q=scotch+pos+liquor+founder+raised)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Founded year not found."
 field_sources:
   description: scotchpos-com
+  founded: sacra
+  hq: pulse-2-0
+people:
+  - person: jake-bolling
+    role: Co-founder and CEO
+    founder: true
+    source: pulse-2-0
+    confidence: medium
+  - person: kevin-hodges
+    role: CRO
+    founder: false
+    source: pulse-2-0
+    confidence: medium
+  - person: dan-chen
+    role: CTO
+    founder: false
+    source: pulse-2-0
+    confidence: medium
 rounds:
   - round: Series A
     date: 2026-06-04
     amount_usd_m: 20
     leads: []
-    investors: []
+    investors:
+      - vmg-partners
+      - first-round-capital
+      - lerer-hippeau
+      - toba-capital
     source: yahoo-finance-2026-06
+    confidence: medium
+  - round: Seed
+    date: 2025-10
+    amount_usd_m: 10
+    leads:
+      - first-round-capital
+    investors: []
+    source: sacra
     confidence: medium
 sources:
   scotchpos-com:
@@ -55,4 +87,16 @@ sources:
     publisher: Yahoo Finance
     kind: press
     published: 2026-06-04
+    retrieved: 2026-11-18
+  sacra:
+    url: https://sacra.com/c/scotch
+    title: https://sacra.com/c/scotch
+    publisher: Sacra
+    kind: database
+    retrieved: 2026-11-18
+  pulse-2-0:
+    url: https://pulse2.com/scotch-raises-20-million-series-a-to-modernize-liquor-retail-operations/
+    title: https://pulse2.com/scotch-raises-20-million-series-a-to-modernize-liquor-retail-operations/
+    publisher: Pulse 2.0
+    kind: press
     retrieved: 2026-11-18

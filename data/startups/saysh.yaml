@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: saysh
 name: Saysh
 one_liner: Performance running shoes designed specifically for and by women
@@ -11,6 +11,9 @@ category: commerce-marketplaces
 tags:
   - running-shoes
   - women
+founded: 2020
+hq: Los Angeles
+stage: Undisclosed
 logo:
   file: logos/startups/saysh.png
   source_url: https://saysh.com/cdn/shop/files/SSlogosq.jpg?v=1714662308&width=180
@@ -28,17 +31,24 @@ found_via:
 review:
   - category_unsure
   - "note: Co-founder Wes (Allyson's brother) named by first name only; omitted. No founded year or HQ on company site. (https://saysh.com/pages/about-us)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Wikipedia says $3M seed raised before launch; no date stated, round not recorded. (https://en.wikipedia.org/wiki/Saysh)"
+  - "note: Founded year not stated; brand debuted June 2021; a 2021 article also names co-founder Darren Breedveld. (https://www.cnbc.com/2021/06/23/track-star-allyson-felix-launches-own-shoe-brand-after-nike-breakup.html)"
 field_sources:
   description: saysh
   links.x: saysh
+  founded: wikipedia
+  hq: cnbc
 people:
   - person: allyson-felix
     role: Founder
     founder: true
     source: saysh
     confidence: high
+  - person: wes-felix
+    role: Co-founder and CEO
+    founder: true
+    source: everand
+    confidence: medium
 rounds:
   - round: Other
     date: 2022-06-16
@@ -46,6 +56,17 @@ rounds:
     leads: []
     investors: []
     source: wwd-2022-06
+    confidence: medium
+  - round: Series A
+    date: 2022-06-16
+    amount_usd_m: 8
+    leads:
+      - iris
+      - athleta
+    investors:
+      - gap-inc
+      - redpoint
+    source: the-impression-2022-06
     confidence: medium
 sources:
   saysh-com:
@@ -66,4 +87,29 @@ sources:
     publisher: WWD
     kind: press
     published: 2022-06-16
+    retrieved: 2026-11-18
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/Saysh
+    title: https://en.wikipedia.org/wiki/Saysh
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-18
+  cnbc:
+    url: https://www.cnbc.com/2021/06/23/track-star-allyson-felix-launches-own-shoe-brand-after-nike-breakup.html
+    title: https://www.cnbc.com/2021/06/23/track-star-allyson-felix-launches-own-shoe-brand-after-nike-breakup.html
+    publisher: CNBC
+    kind: press
+    retrieved: 2026-11-18
+  the-impression-2022-06:
+    url: https://theimpression.com/?p=10726300
+    title: Saysh Closes $8 Million Series A Round Led by IRIS, Athleta
+    publisher: The Impression
+    kind: press
+    published: 2022-06-16
+    retrieved: 2026-11-18
+  everand:
+    url: https://www.everand.com/article/597863065/How-I-Set-An-Olympic-Record-Stood-Up-For-Moms-And-Launched-The-Kind-Of-Shoe-Company-I-d-Always-Wanted
+    title: https://www.everand.com/article/597863065/How-I-Set-An-Olympic-Record-Stood-Up-For-Moms-And-Launched-The-Kind-Of-Shoe-Company-I-d-Always-Wanted
+    publisher: Everand
+    kind: press
     retrieved: 2026-11-18

@@ -1,12 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: shopmy
 name: ShopMy
 one_liner: Platform connecting brands and influencers
+description: |-
+  ShopMy is a New York creator-commerce platform that connects brands with influencers and creators through affiliate links and storefronts.
+
+  Fortune reported in May 2026 that ShopMy is valued at $1.5 billion.
 category: commerce-marketplaces
 tags:
   - influencers
   - affiliate
+founded: 2020
+hq: New York, NY
+stage: Undisclosed
 logo:
   file: logos/startups/shopmy.png
   source_url: https://shopmy.us/logo512.png
@@ -25,14 +32,41 @@ review:
   - "note: Valuation $1.5B headline gives no pre/post; basis 'post' not stated by source. (https://news.google.com/rss/search?q=ShopMy+raises)"
   - "note: citybiz headline attributes ShopMy backers Inspired Capital and AlleyCorp (Jan 2025). (https://news.google.com/rss/search?q=ShopMy+raises)"
   - "note: shopmy.us pages returned no content to fetch; no founders, founded year or HQ confirmed. Left empty. (https://shopmy.us/)"
-  - needs description
-  - "not promoted: no sourced founding year"
+  - "note: Total funding figures conflict: $175M across 5 rounds vs $245M (databases). (https://multiples.vc/private-comps/shopmy)"
+  - "note: $1.5B valuation, pre/post not stated. (https://pulse2.com/shopmy-70-million-at-1-5-billion-valuation-raised-for-expanding-curated-commerce-infrastructure-for-premium-brands)"
+  - "note: An older article calls Tinsley CEO and co-founder; current sources list Rein as CEO. (https://yespress.io/harry-rein)"
+field_sources:
+  founded: pulse-2-0
+  description: fortune
+  hq: yespress
+people:
+  - person: harry-rein
+    role: Co-founder and CEO
+    founder: true
+    source: yespress-2
+    confidence: medium
+  - person: tiffany-lopinsky
+    role: Co-founder and President
+    founder: true
+    source: glossy
+    confidence: medium
+  - person: chris-tinsley
+    role: Co-founder and CTO
+    founder: true
+    source: yespress
+    confidence: medium
 rounds:
   - round: Other
     date: 2025-10-22
     amount_usd_m: 70
     leads: []
-    investors: []
+    investors:
+      - avenir
+      - bain-capital-ventures
+      - bessemer-venture-partners
+      - menlo-ventures
+      - sofia-richie
+      - gregg-renfrew
     source: wwd-2022-11
     confidence: medium
   - round: Other
@@ -71,4 +105,34 @@ sources:
     publisher: WWD
     kind: press
     published: 2022-11-01
+    retrieved: 2026-11-18
+  pulse-2-0:
+    url: https://pulse2.com/shopmy-70-million-at-1-5-billion-valuation-raised-for-expanding-curated-commerce-infrastructure-for-premium-brands
+    title: https://pulse2.com/shopmy-70-million-at-1-5-billion-valuation-raised-for-expanding-curated-commerce-infrastructure-for-premium-brands
+    publisher: Pulse 2.0
+    kind: press
+    retrieved: 2026-11-18
+  fortune:
+    url: https://fortune.com/2026/05/04/shopmy-unicorn-shopping-fashion-influencers-retail-tiffany-lopinsky/
+    title: https://fortune.com/2026/05/04/shopmy-unicorn-shopping-fashion-influencers-retail-tiffany-lopinsky/
+    publisher: Fortune
+    kind: press
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/shopmy.md
+    title: https://yespress.io/shopmy.md
+    publisher: Yespress
+    kind: press
+    retrieved: 2026-11-18
+  yespress-2:
+    url: https://yespress.io/harry-rein
+    title: https://yespress.io/harry-rein
+    publisher: Yespress
+    kind: press
+    retrieved: 2026-11-18
+  glossy:
+    url: https://www.glossy.co/fashion/tiffany-lopinsky-shopmy-glossy-50-2025/
+    title: https://www.glossy.co/fashion/tiffany-lopinsky-shopmy-glossy-50-2025/
+    publisher: Glossy
+    kind: press
     retrieved: 2026-11-18
