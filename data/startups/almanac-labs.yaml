@@ -1,12 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: almanac-labs
 name: Almanac Labs
 one_liner: Wiki and docs workspace consolidating team documentation into one source of truth
+description: |-
+  Almanac is a cloud platform for creating and sharing work documents, with approval and review workflows, read receipts, version control and integrations with Jira, GitHub and Slack.
+
+  It raised a $9M round in May 2020 per SiliconANGLE and is based in San Francisco.
 category: enterprise-software
 tags:
   - wiki
   - docs
+founded: 2019
+hq: San Francisco, California
+stage: Series A
 logo:
   file: logos/startups/almanac-labs.png
   source_url: https://cdn.prod.website-files.com/5f46d1d4db469a4b6dfa3924/63f7d6df71636a4d8c4781de_Webclip.jpg
@@ -21,13 +28,72 @@ found_via:
     url: https://www.generalcatalyst.com/portfolio
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Different company: Almanac Health (2026 round); nothing taken. (https://www.vcaonline.com/news/2026042305/almanac-health-raises-10-million-to-empower-clinicians-across-specialties-with-safe-research-validated-clinical-ai/)"
+  - "note: Databases total raised: CB Insights $43M, VCBacked $33.9M. (https://www.cbinsights.com/company/almanac/financials)"
+  - "note: Date is page's last-updated date; round announced Sept 2021."
+  - "note: Different company: YC S26 'Almanac' at usealmanac.com (Rohan Sharma et al); nothing taken from it (https://www.ycombinator.com/companies/almanac)"
+  - "note: Identity of get.almanac.io with almanac.io (Adam Nathan) inferred from shared domain; one directory lists Neil Weitzman as founder (https://www.builtinsf.com/articles/almanac-launches-startup-in-a-box-feature)"
+field_sources:
+  founded: crunchbase-news
+  description: get-almanac-io
+  hq: cb-insights-via-search-snippet
+people:
+  - person: adam-nathan
+    role: CEO and Co-founder
+    founder: true
+    source: theorg-via-search-snippet
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2021-09-27
+    amount_usd_m: 34
+    leads:
+      - tiger-global-2
+    investors:
+      - floodgate
+      - general-catalyst
+    source: the-saas-news-2021-09
+    confidence: high
+  - round: Seed
+    date: 2020-05-28
+    amount_usd_m: 9
+    leads:
+      - floodgate
+    investors:
+      - general-catalyst
+      - inspired
+      - abstract
+    source: crunchbase-news
+    confidence: high
 sources:
   get-almanac-io:
     url: https://get.almanac.io/
     title: Almanac Labs — one-liner source
     publisher: get.almanac.io
     kind: company
+    retrieved: 2026-11-18
+  crunchbase-news:
+    url: https://news.crunchbase.com/startups/stop-reinventing-the-wheel-almanac-creates-open-source-templates-library-with-9m-seed-round/
+    title: https://news.crunchbase.com/startups/stop-reinventing-the-wheel-almanac-creates-open-source-templates-library-with-9m-seed-round/
+    publisher: Crunchbase News
+    kind: press
+    retrieved: 2026-11-18
+  cb-insights-via-search-snippet:
+    url: https://www.cbinsights.com/company/almanac
+    title: https://www.cbinsights.com/company/almanac
+    publisher: CB Insights (via search snippet)
+    kind: database
+    retrieved: 2026-11-18
+  the-saas-news-2021-09:
+    url: https://www.thesaasnews.com/news/almanac-raises-34-million-in-series-a/
+    title: Almanac raises $34 million in Series A
+    publisher: The SaaS News
+    kind: press
+    published: 2021-09-27
+    retrieved: 2026-11-18
+  theorg-via-search-snippet:
+    url: https://theorg.com/iterate/executive-profile-adam-nathan-ceo-and-cofounder-of-almanac
+    title: https://theorg.com/iterate/executive-profile-adam-nathan-ceo-and-cofounder-of-almanac
+    publisher: TheOrg (via search snippet)
+    kind: database
     retrieved: 2026-11-18
