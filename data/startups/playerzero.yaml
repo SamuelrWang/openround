@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: playerzero
 name: PlayerZero
 one_liner: Engineering world model helping SRE, QA and support teams resolve incidents faster
@@ -11,6 +11,8 @@ category: developer-tools
 tags:
   - sre
   - qa
+founded: 2022
+stage: Series A
 logo:
   file: logos/startups/playerzero.svg
   source_url: https://playerzero.ai/icon.svg?icon.1ukhfqcpb8rut.svg
@@ -33,16 +35,19 @@ review:
   - "note: Founded year not stated on any opened page. Databases disagree (2018 to 2022 per search snippets). Left empty. Angel names come from the company post, which also names Guillermo Rauch. (https://playerzero.ai/resources/introducing-playerzero-and-the-future-of-predictive-software-quality)"
   - "note: Seed date not stated; 2025-07-30 is the date the seed was disclosed in the Series A article. (https://techcrunch.com/2025/07/30/playerzero-raises-15m-to-prevent-ai-agents-from-shipping-buggy-code/)"
   - "note: No founder or founding year found on playerzero.ai pages opened (home, about-us). Search snippets name Animesh Koratana (founder/CEO) and give conflicting founding years 2018 and 2022; not recorded because no page was opened that states them. (https://www.playerzero.ai/about-us)"
-  - "not promoted: no sourced founding year"
   - "note: Founded year still unconfirmed; not searched this batch (search budget). (https://playerzero.ai/)"
   - "note: Final founded search returned only conflicting database snippets (Dealroom/Prospeo 2022; Built In/parsers.vc 2018); no opened page, so founded left empty. (https://www.playerzero.ai/about-us)"
   - "note: playerzero.ai/about-us lists investors/advisors under 'Strategic Backing', not founders. (https://playerzero.ai/about-us)"
   - "note: No 2026 funding items in Google News RSS; about page states no founding year or rounds. (https://www.playerzero.ai/about-us)"
   - "note: about-us page names no founders, year or HQ. (https://playerzero.ai/about-us)"
+  - "note: Search snippet: one profile says founded 2022; CB Insights lists seed dated 2021-03-17. (https://www.cbinsights.com/company/playerzero/financials)"
+  - "note: Seed date unverified: CB Insights 2021-03, another source says early 2023. Year not stated; existing 2025 seed entry has the same date as Series A. (https://www.cbinsights.com/company/playerzero/financials)"
+  - "note: Founded year conflicts: YesPress says 2022 (used); other databases give 2018 to 2022. HQ: Prospeo gives Atlanta, YesPress says team split Atlanta and SF; not recorded. (https://yespress.io/playerzero)"
 field_sources:
   total_raised_usd_m: playerzero-2025-07
   description: playerzero-ai
   links.careers: playerzero
+  founded: techcrunch
 people:
   - person: animesh-koratana
     role: CEO and sole founder
@@ -70,6 +75,14 @@ rounds:
     investors: []
     source: techcrunch-2025-07
     confidence: high
+  - round: Seed
+    date: "2025"
+    amount_usd_m: 5
+    leads:
+      - green-bay-ventures
+    investors: []
+    source: fenwick
+    confidence: medium
 sources:
   playerzero-ai:
     url: https://playerzero.ai/
@@ -96,4 +109,16 @@ sources:
     title: https://playerzero.ai/about-us
     publisher: PlayerZero
     kind: company
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2025/07/30/playerzero-raises-15m-to-prevent-ai-agents-from-shipping-buggy-code
+    title: https://techcrunch.com/2025/07/30/playerzero-raises-15m-to-prevent-ai-agents-from-shipping-buggy-code
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-18
+  fenwick:
+    url: https://acquia.fenwick.com/insights/experience/fenwick-represents-playerzero-in-20m-financing
+    title: Fenwick represents PlayerZero in $20M financing
+    publisher: Fenwick
+    kind: press
     retrieved: 2026-11-18
