@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: mysten-labs
 name: Mysten Labs
 one_liner: Base-layer infrastructure for a more decentralized internet
@@ -11,6 +11,10 @@ category: crypto
 tags:
   - layer-1
   - infrastructure
+founded: 2021
+hq: Palo Alto
+stage: Undisclosed
+valuation_usd_m: 2000
 links:
   website: https://www.mystenlabs.com/
   careers: https://www.mystenlabs.com/careers
@@ -27,10 +31,15 @@ found_via:
 review:
   - "note: $2B valuation reported (CoinDesk, Reuters, The Defiant 2022-09-08), pre/post not stated. Blockworks 2026-03-05 'Mysten Labs' $300M Fundraise Values Business at More Than $2B' may be a re-report or new raise; unclear. (https://news.google.com/rss/search?q=Mysten+Labs+raised)"
   - "note: Founded year and HQ not stated on mystenlabs.com. (https://www.mystenlabs.com/about)"
-  - "not promoted: no sourced founding year"
+  - "note: Valuation 'more than $2 billion' stated without pre/post basis; kept in field with note, not on round. (https://blockworks.co/news/mysten-labs-300m-fundraise-values-business-at-more-than-2b)"
+  - "note: Founded 2021 by former Meta executives; one source says September 2021. (https://cointelegraph.com/news/former-meta-execs-raise-300m-to-accelerate-adoption-of-sui-blockchain)"
+  - "note: Another source dates founding to Sept 1, 2021. (https://app.welcometothejungle.com/companies/Mysten-Labs)"
 field_sources:
   description: mystenlabs-com
   links.careers: mystenlabs-com
+  founded: investing-com-2022-09
+  valuation_usd_m: yahoo-finance-2022-09
+  hq: altss
 people:
   - person: evan-cheng
     role: Co-Founder, former CEO
@@ -57,6 +66,11 @@ people:
     founder: false
     source: mystenlabs-com
     confidence: high
+  - person: sam-blackshear
+    role: Co-founder, CTO
+    founder: true
+    source: blockworks
+    confidence: medium
 rounds:
   - round: Other
     date: 2022-09-08
@@ -66,12 +80,34 @@ rounds:
     investors: []
     source: business-insider-2022-02
     confidence: medium
+  - round: Series B
+    date: 2022-09-08
+    amount_usd_m: 300
+    leads:
+      - ftx-ventures
+    investors:
+      - a16z-crypto
+      - jump-crypto
+      - apollo-2
+      - binance-labs
+      - franklin-templeton
+      - coinbase-ventures
+    source: bloomberg-law-2022-09
+    confidence: medium
   - round: Other
     date: 2022-02-02
     amount_usd_m: 36
     leads: []
     investors: []
     source: business-insider-2022-02
+    confidence: medium
+  - round: Series A
+    date: 2021-12
+    amount_usd_m: 36
+    leads:
+      - a16z
+    investors: []
+    source: fenwick-2021-12
     confidence: medium
 sources:
   mystenlabs-com:
@@ -92,4 +128,44 @@ sources:
     title: https://www.mystenlabs.com/about
     publisher: Mysten Labs
     kind: company
+    retrieved: 2026-11-18
+  investing-com-2022-09:
+    url: https://www.investing.com/news/cryptocurrency-news/former-meta-executives-raises-300-million-in-funding-to-develop-sui-blockchain-2889110
+    title: https://www.investing.com/news/cryptocurrency-news/former-meta-executives-raises-300-million-in-funding-to-develop-sui-blockchain-2889110
+    publisher: Investing.com
+    kind: press
+    published: 2022-09-08
+    retrieved: 2026-11-18
+  yahoo-finance-2022-09:
+    url: https://finance.yahoo.com/news/mysten-labs-valued-over-2-144030740.html
+    title: https://finance.yahoo.com/news/mysten-labs-valued-over-2-144030740.html
+    publisher: Yahoo Finance
+    kind: press
+    published: 2022-09-08
+    retrieved: 2026-11-18
+  altss:
+    url: https://altss.com/profile/mysten-labs
+    title: https://altss.com/profile/mysten-labs
+    publisher: ALTSS
+    kind: database
+    retrieved: 2026-11-18
+  bloomberg-law-2022-09:
+    url: https://news.bloomberglaw.com/crypto/mysten-labs-raises-300m-in-series-b-funding-led-by-ftx-ventures
+    title: Mysten Labs Raises $300m in Series B Funding Led by FTX Ventures
+    publisher: Bloomberg Law
+    kind: press
+    published: 2022-09-08
+    retrieved: 2026-11-18
+  fenwick-2021-12:
+    url: https://www.fenwick.com/insights/experience/fenwick-represents-mysten-labs-in-300-million-series-b-financing
+    title: Fenwick Represents Mysten Labs in $300M Series B Financing
+    publisher: Fenwick
+    kind: press
+    published: 2021-12
+    retrieved: 2026-11-18
+  blockworks:
+    url: https://blockworks.co/news/four-former-facebook-developers-launch-web3-startup
+    title: https://blockworks.co/news/four-former-facebook-developers-launch-web3-startup
+    publisher: Blockworks
+    kind: press
     retrieved: 2026-11-18

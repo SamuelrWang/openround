@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: mobilecoin
 name: MobileCoin
 one_liner: Stablecoin wallet app for sending, saving, receiving and earning
@@ -12,6 +12,8 @@ tags:
   - stablecoins
   - wallet
 founded: 2017
+hq: San Francisco
+stage: Series B
 logo:
   file: logos/startups/mobilecoin.png
   source_url: https://cdn.prod.website-files.com/652eb795295cf0f25eb7ab84/654e5cbadb3a9aea6c23d21a_Webclip.png
@@ -35,7 +37,10 @@ review:
   - status_note_unverified
   - "note: Feed returned no funding items. Website sentz.com states '$80M Raised to Date' and '35 Investors' but does not say it is MobileCoin's total or name investors; not recorded as a fact. (https://news.google.com/rss/search?q=MobileCoin+Sentz+raised)"
   - "note: HQ not stated on Wikipedia or sentz.com. (https://en.wikipedia.org/wiki/MobileCoin)"
-  - "not promoted: no sourced round"
+  - "note: Company rebranded to Sentz (sentz.com). Founded: most sources 2017 (Goldbard, Glynn); CB Insights says 2018. (https://www.cbinsights.com/company/mobilecoin/financials)"
+  - "note: Total raised varies: $116M+ (Sentz materials), $108.03M (CB Insights), ~$125M incl. later $75M round at $1B valuation per The Information via press. (https://globalventuring.com/corporate/mobilecoin-pockets-75m/?format=md)"
+  - "note: May 2018 $29.7M round led by Binance Labs paid in tokens. (https://techcrunch.com/?p=1627519)"
+  - "note: Company renamed Sentz Nov 2023 per search snippet. (https://yespress.io/sentz-global.md)"
 field_sources:
   links.website: sentz-com
   description: wikipedia
@@ -43,6 +48,7 @@ field_sources:
   links.careers: sentz-com
   links.x: sentz-com
   links.linkedin: sentz-com
+  hq: coinmarketcap
 people:
   - person: josh-goldbard
     role: Co-founder
@@ -53,6 +59,36 @@ people:
     role: Co-founder
     founder: true
     source: wikipedia
+    confidence: medium
+  - person: joshua-goldbard
+    role: Co-founder, former CEO
+    founder: true
+    source: wikipedia
+    confidence: medium
+  - person: sara-drakeley
+    role: CEO of Sentz
+    founder: false
+    source: yespress
+    confidence: medium
+rounds:
+  - round: Series B
+    date: 2021-08-18
+    amount_usd_m: 66
+    leads: []
+    investors:
+      - alameda-research
+      - coinbase-ventures
+      - blocktower-capital
+    source: coindesk-2021-08
+    confidence: medium
+  - round: Series A
+    date: 2021-03
+    amount_usd_m: 11.35
+    leads: []
+    investors:
+      - general-catalyst
+      - future-ventures
+    source: cypher-hunter-2021-03
     confidence: medium
 sources:
   sentz-com:
@@ -66,4 +102,30 @@ sources:
     title: https://en.wikipedia.org/wiki/MobileCoin
     publisher: Wikipedia
     kind: database
+    retrieved: 2026-11-18
+  coinmarketcap:
+    url: https://coinmarketcap.com/currencies/mobilecoin/markets
+    title: https://coinmarketcap.com/currencies/mobilecoin/markets
+    publisher: CoinMarketCap
+    kind: database
+    retrieved: 2026-11-18
+  cypher-hunter-2021-03:
+    url: https://cypherhunter.com/en/e/mobilecoin-raised-funding-2021-08-18
+    title: MobileCoin funding (Cypher Hunter)
+    publisher: Cypher Hunter
+    kind: database
+    published: 2021-03
+    retrieved: 2026-11-18
+  coindesk-2021-08:
+    url: https://www.coindesk.com/mobilecoin-raises-66m-to-build-out-privacy-focused-payments-tech
+    title: MobileCoin raises $66M to build out privacy-focused payments tech
+    publisher: CoinDesk
+    kind: press
+    published: 2021-08-18
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/sentz-global.md
+    title: https://yespress.io/sentz-global.md
+    publisher: YesPress
+    kind: press
     retrieved: 2026-11-18

@@ -1,12 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: oasis-labs
 name: Oasis Labs
 one_liner: Privacy-preserving blockchain platform for data applications
+description: |-
+  Oasis Labs is a Berkeley, California startup that set out to build a privacy-first cloud computing platform on blockchain, keeping privacy built into each layer of the stack.
+
+  It was founded in 2018 by UC Berkeley professor Dawn Song and raised $45 million from investors including Binance Labs, Polychain Capital, Pantera and Andreessen Horowitz.
 category: crypto
 tags:
   - privacy
   - blockchain
+founded: 2018
+hq: Berkeley
+stage: Undisclosed
 links:
   website: https://www.oasislabs.com/
 last_verified: 2026-11-17
@@ -27,8 +34,19 @@ review:
   - "note: PEI headline 'Blockchain cloud computing company Oasis Labs raises $45 mln' carries feed date 2026-10-24, likely an old article re-dated; not recorded. (https://news.google.com/rss/search?q=%22Oasis+Labs%22+raises+million+blockchain)"
   - "note: Headline does not name the company; matched to Oasis Labs by the search query only and the zero-knowledge/private-applications description. Verify. (https://news.google.com/rss/search?q=%22Oasis+Labs%22+raises+million+blockchain)"
   - "note: oasislabs.com returned only a title and oasis.net (Oasis Protocol) does not mention Oasis Labs, founders, founding year or HQ; nothing recorded. Oasis Protocol site: 'makes any application private and verifiable'. (https://oasis.net/)"
-  - needs description
-  - "not promoted: no sourced founding year"
+  - "note: CoinDesk says the round was led by a16z crypto (its first investment). (https://hotfix.coindesk.com/markets/2018/07/09/a16z-leads-45-million-raise-for-blockchain-startup-oasis-labs)"
+  - "note: Existing record has a $28M Apr 2021 round; not re-confirmed in this session. Jan 2022 Binance Labs contribution was to the Oasis Foundation $200M ecosystem fund, not Oasis Labs. (https://cointelegraph.com/news/binance-labs-backs-200m-oasis-ecosystem-fund)"
+  - "note: Founded 2018 per a search snippet; MIT TR article is dated 2018-07 and calls it Song's new startup. Oasis Protocol relation unclear. (https://www.coinbureau.com/review/oasis-review/)"
+field_sources:
+  founded: mit-technology-review
+  description: venturebeat
+  hq: venturebeat
+people:
+  - person: dawn-song
+    role: Founder
+    founder: true
+    source: mit-technology-review
+    confidence: medium
 rounds:
   - round: Other
     date: 2021-04-20
@@ -38,6 +56,22 @@ rounds:
     investors: []
     source: the-block-2021-04
     confidence: medium
+  - round: Other
+    date: 2018-07-09
+    amount_usd_m: 45
+    leads:
+      - a16z-crypto
+    investors:
+      - accel
+      - binance
+      - dcvc
+      - electric-capital
+      - foundation-capital
+      - metastable
+      - pantera
+      - polychain
+    source: pr-newswire-2018-07
+    confidence: high
 sources:
   dcvc-com:
     url: https://www.dcvc.com/companies/oasis-labs
@@ -51,4 +85,23 @@ sources:
     publisher: The Block
     kind: press
     published: 2021-04-20
+    retrieved: 2026-11-18
+  mit-technology-review:
+    url: https://www.technologyreview.com/2018/07/12/141496/meet-oasis-labs-the-blockchain-startup-silicon-valley-is-buzzing-about/
+    title: https://www.technologyreview.com/2018/07/12/141496/meet-oasis-labs-the-blockchain-startup-silicon-valley-is-buzzing-about/
+    publisher: MIT Technology Review
+    kind: press
+    retrieved: 2026-11-18
+  venturebeat:
+    url: https://venturebeat.com/business/oasis-labs-raises-45-million-for-privacy-first-cloud-on-blockchain/
+    title: https://venturebeat.com/business/oasis-labs-raises-45-million-for-privacy-first-cloud-on-blockchain/
+    publisher: VentureBeat
+    kind: press
+    retrieved: 2026-11-18
+  pr-newswire-2018-07:
+    url: https://prnewswire.com/news-releases/oasis-labs-raises-45-million-to-launch-privacy-first-cloud-computing-on-blockchain-687634991.html
+    title: Oasis Labs Raises $45 Million to Launch Privacy-first Cloud Computing on Blockchain
+    publisher: PR Newswire
+    kind: company
+    published: 2018-07-09
     retrieved: 2026-11-18
