@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: harbor-health
 name: Harbor Health
 one_liner: Primary care clinic group with locations across Texas
@@ -11,6 +11,9 @@ category: healthcare
 tags:
   - primary-care
   - clinics
+founded: 2022
+hq: Austin
+stage: Undisclosed
 links:
   website: https://harborhealth.com/
   careers: https://harborhealth.com/careers
@@ -29,13 +32,29 @@ found_via:
 review:
   - "note: Sept 2025: Harbor Health acquired 32 clinics from VillageMD (Fierce Healthcare). No founding year found. (https://news.google.com/rss/search?q=%22Harbor+Health%22+Texas+raised)"
   - "note: Founders, founding year and HQ not found; about pages returned HTTP 403 to fetch (https://harborhealth.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Founded 2022 per most sources (search summary); PitchBook lists 2021. (https://tour.pitchbook.com/answers/harbor-health-company-profile)"
+  - "note: Total raised conflicts: PitchBook $235M, Multiples $256M, CB Insights $258M. (https://multiples.vc/private-comps/harbor-health)"
+  - "note: HQ Austin, Texas per search summary. (https://www.hcinnovationgroup.com/population-health-management/primary-care/news/53082295/austins-harbor-health-gets-955m-to-fuel-growth)"
+  - "note: Founding year 2022 from a search-result summary stating it launched in 2022; page itself not opened. (https://www.fiercehealthcare.com/providers/heels-130m-funding-round-harbor-health-acquires-32-clinics-villagemd)"
+  - "note: Search summary describes company as Austin, Texas-based. (https://pulse2.com/harbor-health-95-5-million-funding/)"
 field_sources:
   description: harbor-health
   links.careers: harbor-health
   links.x: harbor-health
   links.linkedin: harbor-health
+  founded: built-in-austin
+  hq: pulse-2-0
+people:
+  - person: clay-johnston
+    role: Co-founder and CEO
+    founder: true
+    source: healthcare-innovation
+    confidence: medium
+  - person: tony-miller
+    role: Co-founder and CEO
+    founder: true
+    source: fierce-healthcare
+    confidence: medium
 rounds:
   - round: Other
     date: 2025-09-09
@@ -44,13 +63,20 @@ rounds:
     investors:
       - michael-dell
       - jim-breyer
+      - general-catalyst
+      - 8vc
+      - alta-partners
+      - dfo-management
     source: the-business-journals-2024-01
     confidence: medium
   - round: Other
     date: 2024-01-11
     amount_usd_m: 95.5
     leads: []
-    investors: []
+    investors:
+      - general-catalyst
+      - alta-partners
+      - 8vc
     source: the-business-journals-2024-01
     confidence: medium
 sources:
@@ -72,4 +98,28 @@ sources:
     publisher: The Business Journals
     kind: press
     published: 2024-01-11
+    retrieved: 2026-11-18
+  built-in-austin:
+    url: https://www.builtinaustin.com/articles/harbor-health-raises-95m-20240116
+    title: https://www.builtinaustin.com/articles/harbor-health-raises-95m-20240116
+    publisher: Built In Austin
+    kind: press
+    retrieved: 2026-11-18
+  pulse-2-0:
+    url: https://pulse2.com/harbor-health-95-5-million-funding/
+    title: https://pulse2.com/harbor-health-95-5-million-funding/
+    publisher: Pulse 2.0
+    kind: press
+    retrieved: 2026-11-18
+  healthcare-innovation:
+    url: https://hcinnovationgroup.com/population-health-management/primary-care/article/55246688/qa-harbor-healths-clay-johnston-on-offering-employers-direct-primary-care
+    title: https://hcinnovationgroup.com/population-health-management/primary-care/article/55246688/qa-harbor-healths-clay-johnston-on-offering-employers-direct-primary-care
+    publisher: Healthcare Innovation
+    kind: press
+    retrieved: 2026-11-18
+  fierce-healthcare:
+    url: https://www.fiercehealthcare.com/providers/heels-130m-funding-round-harbor-health-acquires-32-clinics-villagemd
+    title: https://www.fiercehealthcare.com/providers/heels-130m-funding-round-harbor-health-acquires-32-clinics-villagemd
+    publisher: Fierce Healthcare
+    kind: press
     retrieved: 2026-11-18

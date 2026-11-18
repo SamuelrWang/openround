@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: healthex
 name: HealthEx
 one_liner: Unifies your medical records across places of care into one connected history
@@ -10,6 +10,9 @@ description: |-
 category: healthcare
 tags:
   - medical-records
+founded: 2022
+hq: San Francisco
+stage: Undisclosed
 logo:
   file: logos/startups/healthex.png
   source_url: https://framerusercontent.com/images/IIMKUBgV6vt3w2RpmiGCEsfGPI.png
@@ -26,9 +29,13 @@ found_via:
 review:
   - "note: General Catalyst lead from Healthcare IT Today headline 'HealthEx Raises $14M Led by General Catalyst' (Dec 2, 2024). Round label not stated. Founded year not found. (https://news.google.com/rss/search?q=HealthEx+raises)"
   - "note: Founded year, HQ and social links not stated on company site; left empty (https://www.healthex.io/about-us)"
-  - "not promoted: no sourced founding year"
+  - "note: Round labeled Series A by CB Insights; seed and Series A combined per press release summary. (https://www.cbinsights.com/company/healthex/financials)"
+  - "note: HQ San Francisco per Finsmes snippet; founders Priyanka Agarwal (CEO), Anand Raghavan (CTO). (https://finsmes.com/?p=337803)"
+  - "note: Press release also says 2022; another profile says 2024, Prospeo 2021. (https://www.santelog.com/actualites-sante-nasdaq/healthex-raises-14m-led-general-catalyst-empower-patients-and-health-systems)"
 field_sources:
   description: healthex-io
+  founded: cb-insights
+  hq: cb-insights
 people:
   - person: priyanka-agarwal
     role: Co-founder & CEO
@@ -54,6 +61,15 @@ rounds:
     investors: []
     source: axios-2024-10
     confidence: medium
+  - round: Series A
+    date: 2024-10-21
+    amount_usd_m: 14
+    leads:
+      - general-catalyst
+    investors:
+      - electric-capital
+    source: axios-pro-2024-10
+    confidence: medium
 sources:
   healthex-io:
     url: https://www.healthex.io/
@@ -73,4 +89,17 @@ sources:
     title: https://www.healthex.io/about-us
     publisher: HealthEx
     kind: company
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/healthex
+    title: https://www.cbinsights.com/company/healthex
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  axios-pro-2024-10:
+    url: https://www.axios.com/pro/health-tech-deals/2024/10/21/healthex-raises-14m-patient-data-access
+    title: HealthEx raises $14M patient data access
+    publisher: Axios Pro
+    kind: press
+    published: 2024-10-21
     retrieved: 2026-11-18

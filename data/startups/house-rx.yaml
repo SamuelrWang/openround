@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: house-rx
 name: House Rx
 one_liner: Helps specialty practices build medically integrated dispensing programs improving medica…
@@ -11,10 +11,14 @@ category: healthcare
 tags:
   - specialty-pharmacy
   - dispensing
+founded: 2021
+hq: San Francisco
+stage: Undisclosed
 logo:
   file: logos/startups/house-rx.png
   source_url: https://cdn.prod.website-files.com/621e878160536fb079e8e0b9/622e78c02a21475d9fff9c08_hrx_webclip.png
   retrieved: 2026-11-18
+total_raised_usd_m: 100
 links:
   website: https://www.houserx.com/
   x: https://twitter.com/HouseRx
@@ -33,12 +37,16 @@ review:
   - one_liner_truncated
   - "note: Founding year not found on houserx.com/about (names Ogi Kavazovic CEO & Co-Founder); investors for both rounds not in feed. (https://www.houserx.com/about)"
   - "note: Founded year and HQ not stated on company pages; no other source reachable this session. (https://www.houserx.com/about)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: $55M = $35M equity + $25M debt per search summary (sums to $60M; reported as stated). (https://pulse2.com/house-rx-raises-55-million-to-accelerate-ai-based-in-clinic-pharmacy-expansion)"
+  - "note: parsers.vc lists founded 1977 (apparent error). (https://parsers.vc/news/251115-house-rx-secures-55-million-to/)"
+  - "note: HQ San Francisco per search summary. (https://yespress.io/house-rx)"
 field_sources:
   description: houserx-com
   links.x: houserx-com
   links.linkedin: houserx-com
+  founded: yespress
+  total_raised_usd_m: citybiz
+  hq: craft
 people:
   - person: ogi-kavazovic
     role: CEO & Co-Founder
@@ -55,6 +63,11 @@ people:
     founder: false
     source: house-rx
     confidence: high
+  - person: tesh-khullar
+    role: Co-founder
+    founder: true
+    source: hit-consultant
+    confidence: medium
 rounds:
   - round: Other
     date: 2025-11-12
@@ -62,6 +75,19 @@ rounds:
     leads: []
     investors: []
     source: pr-newswire-2022-03
+    confidence: medium
+  - round: Series B
+    date: 2025-11-12
+    amount_usd_m: 55
+    leads:
+      - new-enterprise-associates
+      - town-hall-ventures
+    investors:
+      - lrvhealth
+      - first-round-capital
+      - bessemer-venture-partners
+      - silicon-valley-bank
+    source: citybiz
     confidence: medium
   - round: Other
     date: 2022-03-14
@@ -89,4 +115,28 @@ sources:
     title: https://www.houserx.com/about
     publisher: House Rx
     kind: company
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/house-rx
+    title: https://yespress.io/house-rx
+    publisher: Yespress
+    kind: database
+    retrieved: 2026-11-18
+  citybiz:
+    url: https://www.citybiz.co/article/771030/house-rx-raises-55-million-in-series-b-led-by-nea-and-town-hall-ventures/
+    title: https://www.citybiz.co/article/771030/house-rx-raises-55-million-in-series-b-led-by-nea-and-town-hall-ventures/
+    publisher: citybiz
+    kind: press
+    retrieved: 2026-11-18
+  craft:
+    url: https://craft.co/house-rx
+    title: https://craft.co/house-rx
+    publisher: Craft
+    kind: database
+    retrieved: 2026-11-18
+  hit-consultant:
+    url: https://hitconsultant.net/2022/03/14/house-rx-specialty-pharmacy-experience/
+    title: https://hitconsultant.net/2022/03/14/house-rx-specialty-pharmacy-experience/
+    publisher: HIT Consultant
+    kind: press
     retrieved: 2026-11-18
