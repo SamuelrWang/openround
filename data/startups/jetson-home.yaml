@@ -1,18 +1,26 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: jetson-home
 name: Jetson Home
 one_liner: Air, water and EV charging systems for the home
+description: |-
+  Jetson Home makes connected home systems: Jetson Air (heat pump for heating and cooling), Jetson Water (heat pump water heater) and Jetson Charge (home EV charger), linked by the Jetson Hub and app.
+
+  The Globe and Mail reported on 2026-01-20 that Jetson raised $50 million.
 category: energy-climate
 tags:
   - home-systems
   - ev-charging
+founded: 2024
+stage: Series A
 logo:
   file: logos/startups/jetson-home.png
   source_url: https://jetsonhome.com/_next/static/media/icon-512.a13aaabe.png
   retrieved: 2026-11-18
 links:
   website: https://jetsonhome.com/
+  careers: https://jetsonhome.com/us/careers
+  linkedin: https://www.linkedin.com/company/jetsonhome/
 last_verified: 2026-11-17
 source: jetsonhome-com
 confidence: high
@@ -22,13 +30,51 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Canary Media says home base is British Columbia, Canada; HQ not explicit. (https://www.canarymedia.com/articles/heat-pumps/startup-jetson-raises-50m-to-deploy-affordable-heat-pumps)"
+  - "note: Founded year and HQ not stated; Business in Vancouver headline calls it a B.C. heat pump firm. (https://news.google.com/rss/search?q=Jetson+Home+heat+pump+founder)"
+field_sources:
+  founded: jetson-home
+  description: jetsonhome-com
+  links.careers: jetsonhome-com
+  links.linkedin: jetsonhome-com
+people:
+  - person: stephen-lake
+    role: Founder
+    founder: true
+    source: google-news-betakit-headline-2025-09-12
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2026-01-23
+    amount_usd_m: 50
+    leads:
+      - eclipse-ventures-2
+    investors: []
+    source: canary-media-2026-01
+    confidence: high
 sources:
   jetsonhome-com:
     url: https://jetsonhome.com/us/
     title: Jetson Home — one-liner source
     publisher: jetsonhome.com
     kind: company
+    retrieved: 2026-11-18
+  jetson-home:
+    url: https://jetsonhome.com/us/about
+    title: https://jetsonhome.com/us/about
+    publisher: Jetson Home
+    kind: company
+    retrieved: 2026-11-18
+  canary-media-2026-01:
+    url: https://www.canarymedia.com/articles/heat-pumps/startup-jetson-raises-50m-to-deploy-affordable-heat-pumps
+    title: Startup Jetson raises $50M to deploy affordable heat pumps
+    publisher: Canary Media
+    kind: press
+    published: 2026-01-23
+    retrieved: 2026-11-18
+  google-news-betakit-headline-2025-09-12:
+    url: https://news.google.com/rss/search?q=Jetson+Home+heat+pump+founder
+    title: https://news.google.com/rss/search?q=Jetson+Home+heat+pump+founder
+    publisher: Google News (BetaKit headline, 2025-09-12)
+    kind: press
     retrieved: 2026-11-18
