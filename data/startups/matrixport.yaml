@@ -1,12 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: matrixport
 name: Matrixport
 one_liner: Digital asset financial services group offering crypto trading and US stocks
+description: |-
+  Matrixport is a digital asset financial services group offering crypto trading, wealth management and related services. It was spun off from Bitmain in 2019 by Jihan Wu.
+
+  Fortune reported in August 2021 that Matrixport reached unicorn status.
 category: crypto
 tags:
   - exchange
   - financial-services
+founded: 2019
+hq: Singapore
+stage: Undisclosed
 logo:
   file: logos/startups/matrixport.png
   source_url: https://www.google.com/s2/favicons?domain=www.bit.com&sz=128
@@ -23,9 +30,24 @@ found_via:
 review:
   - "note: Valuation $1B stated in Blockworks headline with no pre/post basis. Forbes 2022-11-25 reported Matrixport mulling new funding at $1.5B valuation (no amount). Fortune 2021-08-02 reported unicorn status. Lead/investors not named. Founded year not stated. (https://news.google.com/rss/articles/CBMilwFBVV95cUxPR3VQMC1rbWJ0ZmR0c2Q0Ry1DOGh3RHRWLVBHckI0MVR1dUVoSXZVYWJjZ0tQOTVvRHUyeHVKQV9nS0FUX3RXQWs1TlpFZFItSUxkSndvbFkzV2h3OXNxYUc4YlFKc3A5U2dPUFJmMVBlM2Y0V3NIREVIY2lQbk01UUIwUThqd0swQkdCT2dBSzc2YzFVV09n?oc=5)"
   - "note: bit.com returned HTTP 403 and Wikipedia has no matching page; nothing confirmed this session. (https://www.bit.com/)"
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Decrypt reports total raised $129M; Forbes/fintech.global 2022-11 report Matrixport eyeing $100M raise at $1.5B (not confirmed closed). (https://fintech.global/2022/11/28/digital-asset-platform-matrixport-eyes-100m-raise/)"
+  - "note: Valuation is 'more than $1B pre-money' per decrypt. (https://decrypt.co/77434/matrixport-joins-growing-list-of-crypto-unicorns-after-100m-investment)"
+  - "note: Fortune 2021 reports Wu as chairman and Ge as CEO; may be out of date. (https://fortune.com/2021/08/02/matrixport-bitmain-wu-jihan-unicorn-funding-crypto/)"
+field_sources:
+  description: fortune
+  founded: marketscreener
+  hq: marketswiki
+people:
+  - person: jihan-wu
+    role: Co-founder and Chairman
+    founder: true
+    source: marketscreener
+    confidence: medium
+  - person: john-ge
+    role: Co-founder and CEO
+    founder: true
+    source: marketscreener
+    confidence: medium
 rounds:
   - round: Other
     date: 2026-03-08
@@ -33,6 +55,20 @@ rounds:
     leads: []
     investors: []
     source: blockworks-2026-03
+    confidence: medium
+  - round: Series C
+    date: 2021-08-02
+    amount_usd_m: 100
+    valuation_usd_m: 1000
+    valuation_basis: pre
+    leads:
+      - dst-global
+      - c-ventures
+      - k3-ventures
+    investors:
+      - idg-capital
+      - dragonfly-capital
+    source: the-block-2021-08
     confidence: medium
 sources:
   bit-com:
@@ -47,4 +83,29 @@ sources:
     publisher: Blockworks
     kind: press
     published: 2026-03-08
+    retrieved: 2026-11-18
+  fortune:
+    url: https://fortune.com/2021/08/02/matrixport-bitmain-wu-jihan-unicorn-funding-crypto/
+    title: https://fortune.com/2021/08/02/matrixport-bitmain-wu-jihan-unicorn-funding-crypto/
+    publisher: Fortune
+    kind: press
+    retrieved: 2026-11-18
+  marketscreener:
+    url: https://ca.marketscreener.com/insider/WU-JIHAN-A3K8RB/experience
+    title: https://ca.marketscreener.com/insider/WU-JIHAN-A3K8RB/experience
+    publisher: MarketScreener
+    kind: database
+    retrieved: 2026-11-18
+  marketswiki:
+    url: https://www.marketswiki.com/wiki/Matrixport
+    title: https://www.marketswiki.com/wiki/Matrixport
+    publisher: MarketsWiki
+    kind: database
+    retrieved: 2026-11-18
+  the-block-2021-08:
+    url: https://www.theblock.co/linked/113201
+    title: Matrixport closes $100 million fundraise at ~$1 billion pre-money valuation
+    publisher: The Block
+    kind: press
+    published: 2021-08-02
     retrieved: 2026-11-18

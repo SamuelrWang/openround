@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: manifold-xyz
 name: Manifold
 one_liner: Tools to create, sell and distribute digital goods on Ethereum
@@ -11,6 +11,8 @@ category: crypto
 tags:
   - nft
   - ethereum
+founded: 2021
+stage: Seed
 logo:
   file: logos/startups/manifold-xyz.svg
   source_url: https://manifold.xyz/assets/logo/favicon-black.svg
@@ -32,12 +34,40 @@ found_via:
 review:
   - "note: No funding or founding facts found; manifold.xyz footer shows only copyright 2026 Manifold Technologies Ltd. (https://manifold.xyz/)"
   - "note: No founders, founded year or HQ named on manifold.xyz or /about. (https://manifold.xyz/about)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Decrypt says round size undisclosed; $7.9M from Yahoo Finance and Seedtable aggregators (amount medium confidence). (https://seedtable.com/companies/manifold/funding-rounds/seed-2021-08)"
+  - "note: Unrelated AI-security company Manifold raised $8M seed 2026; nothing taken. (https://pulse2.com/manifold-8-million-raised-for-ai-detection-and-response-platform-securing-autonomous-agents)"
+  - "note: Third co-founder named Wil Lee (Dealroom) vs Wilkins Chung (Welcome to the Jungle); not recorded. (https://app.welcometothejungle.com/companies/Manifold-xyz)"
+  - "note: Welcome to the Jungle lists an $8M seed in August 2022. (https://app.welcometothejungle.com/companies/Manifold-xyz)"
+  - |-
+    alt: description = Manifold builds tools to create, sell and distribute digital goods on Ethereum. Manifold Studio is a set of no-code tools for building a web3 creative platform, built around Manifold Creator smart contracts.
+
+    Andreessen Horowitz and Initialized Capital backed it in 2021. Decrypt reported its tools are free to use and the service is profitable through partnerships. (https://decrypt.co/82612/manifold-nfts-studio-a16z?amp=1)
 field_sources:
   description: manifold
   links.x: manifold-xyz
   links.github: manifold-xyz
+  founded: ethereum-org
+people:
+  - person: richerd-chan
+    role: Co-founder
+    founder: true
+    source: nft-now
+    confidence: medium
+  - person: eric-diep
+    role: Co-founder
+    founder: true
+    source: dealroom
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2021-08
+    amount_usd_m: 7.9
+    leads: []
+    investors:
+      - andreessen-horowitz
+      - initialized-capital
+    source: decrypt-2021-08
+    confidence: medium
 sources:
   manifold-xyz:
     url: https://manifold.xyz/
@@ -50,4 +80,29 @@ sources:
     title: https://manifold.xyz/about
     publisher: Manifold
     kind: company
+    retrieved: 2026-11-18
+  ethereum-org:
+    url: https://ethereum.org/apps/manifold/
+    title: https://ethereum.org/apps/manifold/
+    publisher: ethereum.org
+    kind: database
+    retrieved: 2026-11-18
+  decrypt-2021-08:
+    url: https://decrypt.co/82612/manifold-nfts-studio-a16z
+    title: Manifold Announces Verified NFT Studio, Funding from a16z and Initialized
+    publisher: Decrypt
+    kind: press
+    published: 2021-08
+    retrieved: 2026-11-18
+  nft-now:
+    url: https://nftnow.com/features/nft100-spotlight-how-richerd-chan-and-manifold-empower-artists-beyond-open-editions/
+    title: https://nftnow.com/features/nft100-spotlight-how-richerd-chan-and-manifold-empower-artists-beyond-open-editions/
+    publisher: NFT Now
+    kind: press
+    retrieved: 2026-11-18
+  dealroom:
+    url: https://app.dealroom.co/companies/manifold_1_4
+    title: https://app.dealroom.co/companies/manifold_1_4
+    publisher: Dealroom
+    kind: database
     retrieved: 2026-11-18

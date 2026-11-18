@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: livepeer
 name: Livepeer
 one_liner: Open inference network to run AI video and image workloads
@@ -11,6 +11,9 @@ category: crypto
 tags:
   - inference
   - video
+founded: 2017
+hq: New York
+stage: Series B
 logo:
   file: logos/startups/livepeer.svg
   source_url: https://livepeer.org/icon.svg?a6d9e06020211ef0
@@ -29,16 +32,80 @@ found_via:
 review:
   - "note: No funding or founding facts found in Google News RSS (only price pages). (https://news.google.com/rss/search?q=Livepeer+raised+Series+A)"
   - "note: Site says 'Livepeer is built by independent teams, not by one company': a protocol/foundation, may not fit the startup definition. Founders, founded year, HQ not stated. (https://livepeer.org/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Second round is a Series B extension; no lead stated. Alan Howard is an individual investor (listed here as org by name only). Totals cited vary: ~$51M vs ~$48M. (https://startupintros.com/news/livepeer-series-b-extension-2022-01-05)"
+  - "note: Founding year: Livepeer docs timeline gives 2016-2017, other sources 2017. Protocol, not one company. (https://docs.livepeer.org/v2/home/about/evolution)"
+  - "note: Founder names/roles seen in search snippets (Craft, yespress.io); Livepeer founders fireside chat also names them. (https://forum.livepeer.org/t/fireside-chat-with-livepeer-founders-8-30-2017/82)"
+  - |-
+    alt: description = Livepeer is a decentralized video infrastructure network built on Ethereum that uses idle GPUs for video transcoding, now also positioned for AI video and image workloads.
+
+    CoinDesk reported that the project raised $8 million, and VentureBeat reported a $20 million raise. Livepeer's own site says it is built by independent teams rather than by one company. (https://www.coindesk.com/decentralized-video-platform-built-on-ethereum-raises-8-million)
 field_sources:
   description: livepeer-org
   links.x: livepeer-org
   links.github: livepeer-org
+  founded: craft
+  hq: craft
+people:
+  - person: doug-petkanics
+    role: Co-founder and CEO
+    founder: true
+    source: craft
+    confidence: medium
+  - person: eric-tang
+    role: Co-founder and CTO
+    founder: true
+    source: craft
+    confidence: medium
+rounds:
+  - round: Series B
+    date: 2022-01-05
+    amount_usd_m: 20
+    leads: []
+    investors:
+      - alan-howard-2
+      - tiger-global-2
+      - digital-currency-group
+      - northzone
+      - warburg-serres
+    source: blockworks-2022-01
+    confidence: medium
+  - round: Series B
+    date: 2021-07-29
+    amount_usd_m: 20
+    leads:
+      - digital-currency-group
+    investors:
+      - northzone
+      - coinbase-ventures
+      - coinfund
+      - animal-ventures
+      - 6th-man-ventures
+    source: the-block-2021-07
+    confidence: medium
 sources:
   livepeer-org:
     url: https://livepeer.org/
     title: Livepeer — one-liner source
     publisher: livepeer.org
     kind: company
+    retrieved: 2026-11-18
+  craft:
+    url: https://craft.co/livepeer
+    title: https://craft.co/livepeer
+    publisher: Craft
+    kind: database
+    retrieved: 2026-11-18
+  the-block-2021-07:
+    url: https://www.theblock.co/news/deals/2021-07-29-ethereum-video-streaming-platform-livepeer-20-million-series-b-112920
+    title: Ethereum-based video streaming platform Livepeer raises $20 million in Series B funding
+    publisher: The Block
+    kind: press
+    published: 2021-07-29
+    retrieved: 2026-11-18
+  blockworks-2022-01:
+    url: https://blockworks.co/news/billionaire-alan-howard-tiger-global-invest-in-20m-funding-round-for-livepeer
+    title: Billionaire Alan Howard, Tiger Global Invest in $20M Funding Round for Livepeer
+    publisher: Blockworks
+    kind: press
+    published: 2022-01-05
     retrieved: 2026-11-18

@@ -3,6 +3,10 @@ tier: discovered
 id: metadao
 name: MetaDAO
 one_liner: Markets for onchain decision-making
+description: |-
+  MetaDAO is a Solana-based project that uses futarchy, a governance model where prediction markets guide decisions. Its governance markets have been adopted by projects in the Solana ecosystem.
+
+  CoinDesk reported Paradigm invested in MetaDAO in August 2024, and that MetaDAO had raised $2.2 million in total.
 category: crypto
 tags:
   - governance
@@ -24,8 +28,23 @@ review:
   - one_liner_from_directory
   - "note: Paradigm invested $5.9M in META tokens (Ventureburn 2025-10-28) - token purchase, not equity; recorded as Other round at medium confidence. Yahoo Finance 2024-08-01: Paradigm invests in MetaDAO (amount not seen). Founded year not stated. (https://news.google.com/rss/articles/CBMib0FVX3lxTFBaZnF6YVJ1b0QyVVhsYjdJZXhuVDFzcVU2SEJQWVRGU0pMTWV4a1F6WWZpbXQ0OHEzemZvMnFObVJTYmxJd0JXTHVRU0lTRlhhRXg4Y0lYOTZCZktYLWxwbmkxb0duRFRVWWtsY2tmMA?oc=5)"
   - "note: metadao.fi returned HTTP 429; Google News shows Paradigm invested in MetaDAO (Yahoo Finance, Aug 2024). No founders confirmed. (https://news.google.com/rss/search?q=MetaDAO+founder+Proph3t)"
-  - needs description
+  - "note: Token purchase of META (~$2.23M total with ~30 angels); Wellfound lists total $2.5M; later Paradigm $5.9M OTC META purchase brings total to $9.9M per search snippet. (https://wellfound.com/company/metadao/funding)"
+  - "note: CoinDesk calls Nallok a chief futard, not founder; Bankless refers to founders Proph3t and Nallok. (https://www.coindesk.com/tech/2024/08/01/crypto-vc-paradigm-invests-in-metadao-as-prediction-markets-boom)"
+  - "note: Blockworks: coding began January 2023, launch November 2023; one source gives whitepaper Nov 2022. Founded year not recorded. (https://blockworks.com/news/metadao-is-making-markets-into-its-government)"
   - "not promoted: no sourced founding year"
+field_sources:
+  description: coindesk
+people:
+  - person: proph3t
+    role: Founder (pseudonymous)
+    founder: true
+    source: coindesk
+    confidence: high
+  - person: nallok
+    role: Co-founder
+    founder: true
+    source: bankless
+    confidence: medium
 rounds:
   - round: Other
     date: 2025-10-28
@@ -34,6 +53,14 @@ rounds:
     investors:
       - paradigm
     source: ventureburn-2025-10
+    confidence: medium
+  - round: Other
+    date: 2024-08-01
+    amount_usd_m: 2.23
+    leads:
+      - paradigm
+    investors: []
+    source: coindesk-2024-08
     confidence: medium
 sources:
   paradigm-xyz:
@@ -48,4 +75,23 @@ sources:
     publisher: Ventureburn
     kind: press
     published: 2025-10-28
+    retrieved: 2026-11-18
+  coindesk:
+    url: https://www.coindesk.com/tech/2024/08/01/crypto-vc-paradigm-invests-in-metadao-as-prediction-markets-boom
+    title: https://www.coindesk.com/tech/2024/08/01/crypto-vc-paradigm-invests-in-metadao-as-prediction-markets-boom
+    publisher: CoinDesk
+    kind: press
+    retrieved: 2026-11-18
+  coindesk-2024-08:
+    url: https://coindesk.com/tech/2024/08/01/crypto-vc-paradigm-invests-in-metadao-as-prediction-markets-boom
+    title: Crypto VC Paradigm Invests in MetaDAO as Prediction Markets Boom
+    publisher: CoinDesk
+    kind: press
+    published: 2024-08-01
+    retrieved: 2026-11-18
+  bankless:
+    url: https://www.bankless.com/read/the-beauty-of-futarchy
+    title: https://www.bankless.com/read/the-beauty-of-futarchy
+    publisher: Bankless
+    kind: press
     retrieved: 2026-11-18
