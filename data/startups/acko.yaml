@@ -1,12 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: acko
 name: Acko
 one_liner: Online insurance for cars, bikes, health, term life and travel
+description: |-
+  Acko is a privately owned Indian general insurer that operates entirely through digital channels, selling insurance for cars, bikes, health, term life and travel online.
+
+  It was founded in November 2016 and received its IRDAI licence in September 2017.
 category: fintech
 tags:
   - insurance
   - digital
+founded: 2016
+hq: Bengaluru, India
+stage: Series D+
 logo:
   file: logos/startups/acko.png
   source_url: https://acko-home-prod.ackoassets.com/static/web-manifest-icons/acko-logo-512x512.png
@@ -24,13 +31,53 @@ found_via:
     url: https://lsvp.com/companies/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Oct 2024 $120M secondary deal (Inc42) and Jan 2026 IPO plans reported in same feed. Not recorded as rounds. (https://news.google.com/rss/search?q=Acko+raises+funding)"
+  - "note: Economic Times headline says valuation $1.1B; basis not stated. (https://news.google.com/rss/search?q=Acko+raises+funding)"
+  - "alt: hq = Bengaluru (https://en.wikipedia.org/wiki/Acko_General_Insurance)"
+field_sources:
+  founded: wikipedia
+  hq: wikipedia
+  description: wikipedia
+people:
+  - person: varun-dua
+    role: Founder and CEO
+    founder: true
+    source: wikipedia
+    confidence: medium
+rounds:
+  - round: Series D
+    date: 2021-10-28
+    amount_usd_m: 255
+    leads:
+      - general-atlantic
+      - multiples-alternate-asset-management
+    investors: []
+    source: general-atlantic-2021-10
+    confidence: medium
+  - round: Seed
+    date: 2017-05-23
+    amount_usd_m: 30
+    leads: []
+    investors: []
+    source: general-atlantic-2021-10
+    confidence: medium
 sources:
   acko-com:
     url: https://www.acko.com/
     title: Acko — one-liner source
     publisher: acko.com
     kind: company
+    retrieved: 2026-11-18
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/Acko_General_Insurance
+    title: https://en.wikipedia.org/wiki/Acko_General_Insurance
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-18
+  general-atlantic-2021-10:
+    url: https://news.google.com/rss/search?q=Acko+raises+funding
+    title: Acko raises USD 255mn in Series D round led by General Atlantic and Multiples
+    publisher: General Atlantic
+    kind: press
+    published: 2021-10-28
     retrieved: 2026-11-18

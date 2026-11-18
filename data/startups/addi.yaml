@@ -1,12 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: addi
 name: Addi
 one_liner: Installment payment option for in-store and online purchases in Colombia
+description: |-
+  Addi is a Colombian fintech and e-commerce company offering installment credit (buy now, pay later) for purchases from partner merchants online and in stores. It also runs a marketplace.
+
+  Wikipedia says that by 2026 it was the largest consumer credit provider in Colombia outside the supervision of the Superintendencia Financiera.
 category: fintech
 tags:
   - bnpl
   - latam
+founded: 2018
+hq: Bogotá, Colombia
+stage: Series D+
 logo:
   file: logos/startups/addi.svg
   source_url: https://framerusercontent.com/images/z1k7Q8vHsCRiRHF6UqTSfumiSHU.svg
@@ -22,13 +29,76 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Amount reported as $84M/$85M/$86M across sources; Business Wire headline $85M used. Participants GIC and Monashees from Wikipedia. (https://en.wikipedia.org/wiki/Addi_(company))"
+  - "note: Round ~$200M incl. debt; $80M Series C equity. Valuation over $700M, basis unstated. (https://en.wikipedia.org/wiki/Addi_(company))"
+  - "note: LatamList 2019-06 headline says $12.6M Series A. (https://news.google.com/rss/search?q=Addi+Colombia+raises)"
+  - "alt: hq = Bogotá (https://en.wikipedia.org/wiki/Addi_(company))"
+field_sources:
+  founded: wikipedia
+  hq: wikipedia
+  description: wikipedia
+people:
+  - person: santiago-sua-rez
+    role: Co-founder
+    founder: true
+    source: wikipedia
+    confidence: medium
+  - person: daniel-vallejo
+    role: Co-founder
+    founder: true
+    source: wikipedia
+    confidence: medium
+  - person: elmer-ortega
+    role: Co-founder
+    founder: true
+    source: wikipedia
+    confidence: medium
+rounds:
+  - round: Series D
+    date: 2026-07-01
+    amount_usd_m: 85
+    leads:
+      - citius
+      - btg-pactual
+    investors:
+      - gic
+      - monashees
+    source: business-wire-2026-07
+    confidence: medium
+  - round: Series C
+    date: 2021-12-23
+    amount_usd_m: 80
+    leads:
+      - gic
+    investors:
+      - softbank-latin-america-fund
+    source: wikipedia
+    confidence: medium
+  - round: Series A
+    date: 2019-04
+    amount_usd_m: 12.5
+    leads:
+      - andreessen-horowitz
+    investors: []
+    source: wikipedia
+    confidence: medium
 sources:
   co-addi-com:
     url: https://co.addi.com/
     title: Addi — one-liner source
     publisher: co.addi.com
     kind: company
+    retrieved: 2026-11-18
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/Addi_(company)
+    title: https://en.wikipedia.org/wiki/Addi_(company)
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-18
+  business-wire-2026-07:
+    url: https://news.google.com/rss/search?q=Addi+Colombia+raises
+    title: Addi Announces $85 Million Series D Led by Citius and Co-led by BTG Pactual
+    publisher: Business Wire
+    kind: press
+    published: 2026-07-01
     retrieved: 2026-11-18
