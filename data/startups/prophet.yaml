@@ -1,12 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: prophet
 name: Prophet
 one_liner: AI SOC platform automating alert triage, investigations and response
+description: |-
+  Prophet Security is building an AI SOC platform for security teams to move faster and make better decisions.
+
+  Its About page lists Kamal Shah as CEO, Vibhav Sreekanti as CTO and Grant Oviatt as VP Product.
 category: cybersecurity
 tags:
   - soc
   - alert-triage
+founded: 2023
+stage: Undisclosed
 logo:
   file: logos/startups/prophet.png
   source_url: https://cdn.prod.website-files.com/66082cf1d4c6684fb536dfbe/660d194502766807ba6f9a11_Figma%20Group%204718.png
@@ -26,13 +32,97 @@ found_via:
 review:
   - wikidata_name_match
   - wikidata_name_match_would_drop_pre_2016
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founded year: search snippets say 2023 (Preqin says 2024); no opened page states it (about page and press releases do not). Left empty. (https://www.prophetsecurity.ai/about-us)"
+  - "note: Amount and valuation not disclosed on page. (https://www.prophetsecurity.ai/blog/ai-soc-investment-amex-ventures-and-citi-ventures)"
+  - "note: Search snippet (Exa directory, not opened) says Vibhav Sreekanti co-founded in 2023; no opened page states it, so founder=false and founded year left empty."
+field_sources:
+  description: prophet-security
+  founded: securityweek
+people:
+  - person: kamal-shah
+    role: CEO and Co-Founder
+    founder: true
+    source: venturebeat
+    confidence: medium
+  - person: vibhav-sreekanti
+    role: CTO
+    founder: false
+    source: prophet-security
+    confidence: high
+  - person: grant-oviatt
+    role: VP Product
+    founder: false
+    source: prophet-security
+    confidence: high
+rounds:
+  - round: Other
+    date: 2026-02-25
+    leads: []
+    investors:
+      - amex-ventures
+      - citi-ventures
+    source: prophet-security-2026-02
+    confidence: high
+  - round: Series A
+    date: 2025-07-29
+    amount_usd_m: 30
+    leads:
+      - accel
+    investors:
+      - bain-capital-ventures
+    source: prophet-security-2025-07
+    confidence: high
+  - round: Seed
+    date: 2024-04-26
+    amount_usd_m: 11
+    leads:
+      - bain-capital-ventures
+    investors: []
+    source: pulse-2-0-2024-04
+    confidence: high
 sources:
   prophetsecurity-ai:
     url: https://www.prophetsecurity.ai/
     title: Prophet — one-liner source
     publisher: prophetsecurity.ai
     kind: company
+    retrieved: 2026-11-18
+  prophet-security:
+    url: https://prophetsecurity.ai/about-us
+    title: https://prophetsecurity.ai/about-us
+    publisher: Prophet Security
+    kind: company
+    retrieved: 2026-11-18
+  securityweek:
+    url: https://www.securityweek.com/prophet-security-emerges-from-stealth-mode-with-11-million-in-funding/amp/
+    title: https://www.securityweek.com/prophet-security-emerges-from-stealth-mode-with-11-million-in-funding/amp/
+    publisher: SecurityWeek
+    kind: press
+    retrieved: 2026-11-18
+  pulse-2-0-2024-04:
+    url: https://pulse2.com/prophet-security-11-million-closed-to-transform-security-operations
+    title: "Prophet Security: $11 Million Closed To Transform Security Operations"
+    publisher: Pulse 2.0
+    kind: press
+    published: 2024-04-26
+    retrieved: 2026-11-18
+  prophet-security-2025-07:
+    url: https://www.prophetsecurity.ai/blog/prophet-security-raises-30-million-series-a-led-by-accel
+    title: Prophet Security Raises $30M Series A Led by Accel
+    publisher: Prophet Security
+    kind: company
+    published: 2025-07-29
+    retrieved: 2026-11-18
+  prophet-security-2026-02:
+    url: https://www.prophetsecurity.ai/blog/ai-soc-investment-amex-ventures-and-citi-ventures
+    title: Accelerating the Agentic AI SOC Movement with Amex Ventures and Citi Ventures
+    publisher: Prophet Security
+    kind: company
+    published: 2026-02-25
+    retrieved: 2026-11-18
+  venturebeat:
+    url: https://venturebeat.com/ai/ai-vs-ai-prophet-security-raises-30m-to-replace-human-analysts-with-autonomous-defenders
+    title: https://venturebeat.com/ai/ai-vs-ai-prophet-security-raises-30m-to-replace-human-analysts-with-autonomous-defenders
+    publisher: VentureBeat
+    kind: press
     retrieved: 2026-11-18

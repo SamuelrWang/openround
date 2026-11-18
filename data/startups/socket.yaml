@@ -22,12 +22,25 @@ valuation_usd_m: 1000
 total_raised_usd_m: 125
 links:
   website: https://socket.dev
+  careers: https://socket.dev/careers
 ats:
   type: ashby
   board: socket
 last_verified: 2026-11-17
 source: rd
 confidence: medium
+review:
+  - "note: Existing record has Series C 2026-05-20 $60M, total $125M, founded 2020; Securityweek says Socket 'Launched in May 2022'; TechCrunch/Maginative disagree on founding year (2020 vs 2021). (https://techcrunch.com/2024/10/22/socket-lands-a-fresh-40m-to-scan-software-for-security-flaws)"
+  - "note: Page states total raised $65 million. Search snippets name Elad Gil and a16z as participants; not on opened page. (https://www.securityweek.com/socket-raises-40-million-for-supply-chain-security-tech/)"
+  - "note: Socket About page says Feross founded Socket in 2021; recorded founded 2020 kept as is. (https://socket.dev/about)"
+field_sources:
+  links.careers: socket
+people:
+  - person: feross-aboukhadijeh
+    role: Founder and CEO
+    founder: true
+    source: socket
+    confidence: high
 rounds:
   - round: Series C
     date: 2026-05-20
@@ -42,6 +55,34 @@ rounds:
       - capital-one-ventures
     source: rd
     confidence: high
+  - round: Series B
+    date: 2024-10-23
+    amount_usd_m: 40
+    leads:
+      - abstract-ventures
+    investors: []
+    source: securityweek-2024-10
+    confidence: high
+  - round: Series A
+    date: 2023-08-01
+    amount_usd_m: 20
+    leads:
+      - andreessen-horowitz
+    investors:
+      - abstract-ventures
+      - wndrco
+      - michael-ovitz
+      - arash-ferdowsi
+      - aaron-levie
+      - jawed-karim
+      - elad-gil
+      - dylan-field
+      - nat-friedman
+      - guillermo-rauch
+      - freddy-kerrest
+      - unusual-ventures
+    source: socket-2023-08
+    confidence: high
 sources:
   rd:
     url: https://socket.dev/blog/socket-raises-60m-series-c-press-release
@@ -50,3 +91,23 @@ sources:
     kind: company
     published: 2026-05-20
     retrieved: 2026-11-17
+  socket:
+    url: https://socket.dev/about
+    title: https://socket.dev/about
+    publisher: Socket
+    kind: company
+    retrieved: 2026-11-18
+  securityweek-2024-10:
+    url: https://www.securityweek.com/socket-raises-40-million-for-supply-chain-security-tech/
+    title: Socket Raises $40 Million for Supply Chain Security Tech
+    publisher: SecurityWeek
+    kind: press
+    published: 2024-10-23
+    retrieved: 2026-11-18
+  socket-2023-08:
+    url: https://socket.dev/blog/series-a
+    title: Series A
+    publisher: Socket
+    kind: company
+    published: 2023-08-01
+    retrieved: 2026-11-18

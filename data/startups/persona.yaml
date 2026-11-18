@@ -1,16 +1,25 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: persona
 name: Persona
 one_liner: Identity verification platform automating customer checks from onboarding to decisions
+description: |-
+  Persona Identities, Inc. is an American identity verification company that builds infrastructure for verifying individuals and organizations.
+
+  It was founded in 2018 by Charles Yeh and Rick Song and is headquartered in San Francisco.
 category: cybersecurity
 tags:
   - identity-verification
   - kyc
+founded: 2018
+hq: San Francisco
+stage: Series D+
 logo:
   file: logos/startups/persona.png
   source_url: https://www.google.com/s2/favicons?domain=withpersona.com&sz=128
   retrieved: 2026-11-18
+valuation_usd_m: 2000
+total_raised_usd_m: 217.5
 links:
   website: https://withpersona.com/
 last_verified: 2026-11-17
@@ -29,13 +38,88 @@ found_via:
 review:
   - one_liner_from_directory
   - wikidata_ambiguous
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Series B ($50M, 2021) reported only in search snippets with conflicting dates (Feb vs May 2021); not recorded. Search snippet gives total ~$418M elsewhere; recorded $217.5M as of Series C plus Series D $200M not summed. (https://multiples.vc/private-comps/persona)"
+  - "note: Valuation basis not stated on page; recorded as post. Other outlets dated the announcement 2025-04-30 (fintech.global/2025/04/30/...). Pulse 2.0 date is article date. (https://fintech.global/2025/04/30/identity-verification-firm-persona-hits-2bn-valuation-following-200m-funding-round/)"
+  - "note: Valuation basis not stated on page, recorded as post. A search snippet attributes Insight Partners as a Series C participant from Persona's blog (withpersona.com/blog/series-c); not opened, not recorded. (https://withpersona.com/blog/series-c)"
+  - "note: Company site withpersona.com/company returned 403; facts from Wikipedia and TechCrunch only."
+field_sources:
+  founded: persona-2021-09
+  valuation_usd_m: pulse-2-0-2025-05
+  total_raised_usd_m: persona-2021-09
+  description: wikipedia
+  hq: wikipedia
+people:
+  - person: rick-song
+    role: CEO and Co-Founder
+    founder: true
+    source: techcrunch
+    confidence: medium
+  - person: charles-yeh
+    role: Co-Founder
+    founder: true
+    source: techcrunch
+    confidence: medium
+rounds:
+  - round: Series D
+    date: 2025-05-04
+    amount_usd_m: 200
+    valuation_usd_m: 2000
+    valuation_basis: post
+    leads:
+      - founders-fund
+      - ribbit-capital
+    investors:
+      - bond
+      - coatue
+      - first-round-capital
+      - index-ventures
+      - chemistry
+    source: pulse-2-0-2025-05
+    confidence: high
+  - round: Series C
+    date: 2021-09-15
+    amount_usd_m: 150
+    valuation_usd_m: 1500
+    valuation_basis: post
+    leads:
+      - founders-fund
+    investors:
+      - meritech-capital-partners
+      - bond
+      - index-ventures
+      - coatue-management
+    source: persona-2021-09
+    confidence: high
 sources:
   indexventures-com:
     url: https://www.indexventures.com/companies/persona/
     title: Persona — one-liner source
     publisher: indexventures.com
     kind: database
+    retrieved: 2026-11-18
+  persona-2021-09:
+    url: https://prnewswire.com/news-releases/persona-closes-150-million-round-led-by-founders-fund-to-scale-the-worlds-first-trusted-identity-infrastructure-301377506.html
+    title: https://prnewswire.com/news-releases/persona-closes-150-million-round-led-by-founders-fund-to-scale-the-worlds-first-trusted-identity-infrastructure-301377506.html
+    publisher: Persona
+    kind: company
+    published: 2021-09-15
+    retrieved: 2026-11-18
+  pulse-2-0-2025-05:
+    url: https://pulse2.com/persona-200-million-raised-at-2-billion-valuation-for-agentic-ai-verified-identity-layer/
+    title: https://pulse2.com/persona-200-million-raised-at-2-billion-valuation-for-agentic-ai-verified-identity-layer/
+    publisher: Pulse 2.0
+    kind: press
+    published: 2025-05-04
+    retrieved: 2026-11-18
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/Persona_(identity_verification_service)
+    title: https://en.wikipedia.org/wiki/Persona_(identity_verification_service)
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2020/01/28/persona-raises-17-5m-for-an-identify-verification-platform-the-goes-beyond-user-ids-and-passwords
+    title: https://techcrunch.com/2020/01/28/persona-raises-17-5m-for-an-identify-verification-platform-the-goes-beyond-user-ids-and-passwords
+    publisher: TechCrunch
+    kind: press
     retrieved: 2026-11-18
