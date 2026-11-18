@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: remuner
 name: Remuner
 one_liner: Sales compensation software automating commission tracking and incentive plans
@@ -11,6 +11,9 @@ category: enterprise-software
 tags:
   - sales-compensation
   - commissions
+founded: 2023
+hq: Barcelona
+stage: Undisclosed
 logo:
   file: logos/startups/remuner.png
   source_url: https://www.remuner.com/wp-content/themes/remuner/images/favicon.png
@@ -27,16 +30,49 @@ found_via:
 review:
   - "note: Round is EUR 5.5M; USD figure not stated so amount omitted. Investors and founded year not retrieved (EU-Startups page returned 403). (https://www.eu-startups.com/2025/09/barcelona-based-remuner-raises-e5-5-million-to-turn-sales-incentives-into-a-growth-lever/)"
   - "note: No founders, founding year or HQ found on remuner.com (about page 404); footer shows Remuner S.L. (Spanish entity form, ENG/ESP site). Web search budget exhausted. (https://www.remuner.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Most sources say founded 2023; Startup Hub Catalonia lists 2022. Round is EUR 5.5M (Seaya-led, Pear VC); Tech.eu gives $6.5M. Earlier EUR 2M pre-seed Jan 2024 led by Pear VC (search summary, amount not recorded). (https://startupshub.catalonia.com/startup/barcelona/remuner/6504)"
 field_sources:
   description: remuner-com
+  founded: barcelona-catalonia-startup-hub
+  hq: startuprise
+people:
+  - person: sergio-gonza-lez-gaspar
+    role: Co-founder & CEO
+    founder: true
+    source: remuner
+    confidence: medium
+  - person: iva-n-ruz
+    role: Co-founder & CTO
+    founder: true
+    source: remuner
+    confidence: medium
+  - person: matias-haro
+    role: Co-founder & COO
+    founder: true
+    source: remuner
+    confidence: medium
 rounds:
   - round: Other
     date: 2025-09-10
     leads: []
     investors: []
     source: eu-startups
+    confidence: medium
+  - round: Seed
+    date: 2025-09-09
+    amount_usd_m: 6.5
+    leads:
+      - seaya
+    investors:
+      - pear-vc
+    source: tech-eu
+    confidence: medium
+  - round: Pre-seed
+    date: 2024-01
+    leads:
+      - pear-vc
+    investors: []
+    source: startuprise
     confidence: medium
 sources:
   remuner-com:
@@ -50,4 +86,28 @@ sources:
     title: Barcelona-based Remuner raises EUR 5.5 million to turn sales incentives into a growth lever
     publisher: EU-Startups
     kind: press
+    retrieved: 2026-11-18
+  barcelona-catalonia-startup-hub:
+    url: https://startupshub.catalonia.com/startup/barcelona/remuner/6504
+    title: https://startupshub.catalonia.com/startup/barcelona/remuner/6504
+    publisher: Barcelona & Catalonia Startup Hub
+    kind: press
+    retrieved: 2026-11-18
+  startuprise:
+    url: https://startuprise.co.uk/barcelona-based-remuner-raises-e5-5-million-funding-in-pre-seed-round/
+    title: https://startuprise.co.uk/barcelona-based-remuner-raises-e5-5-million-funding-in-pre-seed-round/
+    publisher: StartupRise
+    kind: press
+    retrieved: 2026-11-18
+  tech-eu:
+    url: https://tech.eu/2025/09/09/remuner-raises-65m-to-transform-sales-incentives-with-ai-driven-automation/
+    title: https://tech.eu/2025/09/09/remuner-raises-65m-to-transform-sales-incentives-with-ai-driven-automation/
+    publisher: Tech.eu
+    kind: press
+    retrieved: 2026-11-18
+  remuner:
+    url: https://www.remuner.com/about-remuner/
+    title: https://www.remuner.com/about-remuner/
+    publisher: Remuner
+    kind: company
     retrieved: 2026-11-18

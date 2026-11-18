@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: revenuebase
 name: RevenueBase
 one_liner: B2B data infrastructure delivering production-ready, cleaned and enriched records
@@ -11,6 +11,9 @@ category: enterprise-software
 tags:
   - b2b-data
   - enrichment
+founded: 2021
+hq: Waltham, MA
+stage: Seed
 logo:
   file: logos/startups/revenuebase.png
   source_url: https://cdn.prod.website-files.com/69aeeb63d4c5075af2fb954d/6a9e0237b7da01610a0621ac_logo.png
@@ -31,14 +34,36 @@ found_via:
 review:
   - category_unsure
   - "note: No founders, founding year or HQ found; GetLatka headline 'RevenueBase Revenue 2024: $8.9M Est., $6M Raised' via Google News RSS (unverified estimate). (https://news.google.com/rss/search?q=RevenueBase+founder+CEO)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founded 2021 inferred from 'officially launched Spring 2021' snippet. Preqin lists Bessemer and Gutbrain Ventures as co-leads. CB Insights shows total $10.41M incl. $0.41M convertible note Oct 2024. (https://www.cbinsights.com/company/revenuebase/financials)"
+  - "note: HQ: Employbl and Simplify list Boston. Preqin says founded 2020. $6M seed led by Bessemer. One SalesTechStar article claims acquisition by Dun & Bradstreet, unconfirmed. (https://www.demandgenreport.com/features/news-briefs/revenuebase-gains-6m-in-seed-funding-to-expand-b2b-data-offerings/)"
 field_sources:
   total_raised_usd_m: getlatka
   description: revenuebase-ai
   links.x: revenuebase-ai
   links.linkedin: revenuebase-ai
   links.github: revenuebase-ai
+  founded: demand-gen-report
+  hq: cb-insights
+people:
+  - person: mark-feldman
+    role: Co-founder & CEO
+    founder: true
+    source: salestechstar
+    confidence: medium
+  - person: milenko-beslic
+    role: Co-founder & CTO
+    founder: true
+    source: employbl
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2022-04-12
+    amount_usd_m: 6
+    leads:
+      - bessemer-venture-partners
+    investors: []
+    source: demand-gen-report
+    confidence: medium
 sources:
   revenuebase-ai:
     url: https://revenuebase.ai/
@@ -50,5 +75,29 @@ sources:
     url: https://news.google.com/rss/search?q=RevenueBase+raises
     title: https://news.google.com/rss/search?q=RevenueBase+raises
     publisher: GetLatka
+    kind: database
+    retrieved: 2026-11-18
+  demand-gen-report:
+    url: https://www.demandgenreport.com/industry-news/revenuebase-gains-6m-in-seed-funding-to-expand-b2b-data-offerings/7305
+    title: https://www.demandgenreport.com/industry-news/revenuebase-gains-6m-in-seed-funding-to-expand-b2b-data-offerings/7305
+    publisher: Demand Gen Report
+    kind: press
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/revenuebase
+    title: https://www.cbinsights.com/company/revenuebase
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  salestechstar:
+    url: https://salestechstar.com/?p=193283
+    title: https://salestechstar.com/?p=193283
+    publisher: SalesTechStar
+    kind: press
+    retrieved: 2026-11-18
+  employbl:
+    url: https://www.employbl.com/companies/revenuebase
+    title: https://www.employbl.com/companies/revenuebase
+    publisher: Employbl
     kind: database
     retrieved: 2026-11-18
