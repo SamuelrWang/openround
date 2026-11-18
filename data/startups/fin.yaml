@@ -1,12 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: fin
 name: Fin
 one_liner: Cross-border payments network with direct connections and no middlemen
+description: |-
+  Fin is a cross-border payments infrastructure company offering APIs for pay-ins, payouts, virtual accounts, wallets and crypto payments across stablecoins and local rails. It says it holds licenses and banking partnerships in 30+ countries.
+
+  Fin emerged from stealth in September 2026 with a $20 million seed round led by Expa and Garrett Camp, with Coinbase Ventures participating.
 category: fintech
 tags:
   - cross-border
   - payments
+founded: 2024
+hq: New York
+stage: Seed
 logo:
   file: logos/startups/fin.svg
   source_url: https://www.fin.com/favicon.svg
@@ -21,13 +28,64 @@ found_via:
     url: https://www.accel.com/companies
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Website states 'Fin has raised 20M seed round'; no founding year or founders stated. (https://www.fin.com/)"
+  - "note: CryptoRank says led by Expa and Garrett Camp; PR Newswire names Expa and Coinbase Ventures (https://news.google.com/rss/search?q=Fin.com+cross-border+payments+raises+seed)"
+  - "note: A LinkedIn snippet for Ian Krotinsky says 'Co-Founder + CEO of Fin (formerly TipLink)'; possibly a different Fin or a prior identity, not used. (https://www.linkedin.com/in/ian-krotinsky-01a76554)"
+field_sources:
+  description: fin
+  founded: seedlist
+  hq: dealroom
+people:
+  - person: nabeel-alamgir
+    role: Co-founder & CEO
+    founder: true
+    source: fin
+    confidence: high
+  - person: mustafa-dar
+    role: Co-founder
+    founder: true
+    source: fin
+    confidence: high
+rounds:
+  - round: Seed
+    date: 2026-09-15
+    amount_usd_m: 20
+    leads:
+      - expa
+      - garrett-camp
+    investors:
+      - coinbase-ventures
+    source: fortune-2026-09
+    confidence: medium
 sources:
   fin-com:
     url: https://www.fin.com/
     title: Fin — one-liner source
     publisher: fin.com
     kind: company
+    retrieved: 2026-11-18
+  fin:
+    url: https://www.fin.com/company
+    title: https://www.fin.com/company
+    publisher: Fin
+    kind: company
+    retrieved: 2026-11-18
+  seedlist:
+    url: https://seedlist.com/startups/fin-com
+    title: https://seedlist.com/startups/fin-com
+    publisher: Seedlist
+    kind: database
+    retrieved: 2026-11-18
+  dealroom:
+    url: https://dealroom.co/news/161279-fin-com-raises-20m-seed-to-fix-stablecoins-last-mile-problem/
+    title: https://dealroom.co/news/161279-fin-com-raises-20m-seed-to-fix-stablecoins-last-mile-problem/
+    publisher: Dealroom
+    kind: database
+    retrieved: 2026-11-18
+  fortune-2026-09:
+    url: https://news.google.com/rss/search?q=Fin.com+cross-border+payments+raises+seed
+    title: "Exclusive: Fin.com emerges from stealth with a $20M seed for global stablecoin infrastructure"
+    publisher: Fortune
+    kind: press
+    published: 2026-09-15
     retrieved: 2026-11-18

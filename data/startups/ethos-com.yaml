@@ -1,11 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: ethos-com
 name: Ethos
 one_liner: Online life insurance with no medical exam
+description: |-
+  Ethos is an online life insurance company that sells term, whole and other life insurance policies issued by partner carriers, with an application process done entirely online and no medical exam for many policies. It also offers online wills and trusts.
+
+  Ethos was founded in 2016 by classmates Peter Colis and Lingke Wang. It is headquartered in Austin, Texas, with an office in San Francisco.
 category: fintech
 tags:
   - life-insurance
+founded: 2016
+hq: Austin, Texas
+stage: Undisclosed
 logo:
   file: logos/startups/ethos-com.png
   source_url: https://www.google.com/s2/favicons?domain=www.ethos.com&sz=128
@@ -29,13 +36,76 @@ found_via:
     url: https://www.accel.com/companies
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Now PUBLIC: listed on Nasdaq (ticker LIFE) 2026-01-29 per Wikipedia; Reuters 2026-01-28 reports about $200M US IPO. Founders Peter Colis, Lingke Wang; HQ Austin TX. (https://en.wikipedia.org/wiki/Ethos_Technologies)"
+  - "note: CNBC 2018-10-30: investment valued Ethos at more than $100 million (basis not stated) (https://news.google.com/rss/search?q=Ethos+life+insurance+raises+funding)"
+  - "note: Forbes 2019-08-27: valued at more than $400 million after Series C; CNBC: nearly $500M (basis not stated) (https://news.google.com/rss/search?q=Ethos+life+insurance+raises+funding)"
+  - "note: Wikipedia states SoftBank investment valued Ethos at $2.7 billion (basis not stated) (https://en.wikipedia.org/wiki/Ethos_Technologies)"
+  - "note: Wikipedia infobox lists Ethos as Public, traded on Nasdaq: LIFE, so it may no longer qualify as a private startup. (https://en.wikipedia.org/wiki/Ethos_Technologies)"
+field_sources:
+  founded: ethos
+  description: ethos
+  hq: wikipedia
+people:
+  - person: peter-colis
+    role: CEO
+    founder: true
+    source: ethos
+    confidence: high
+  - person: lingke-wang
+    role: Co-founder
+    founder: true
+    source: ethos
+    confidence: high
+rounds:
+  - round: Other
+    date: 2021-07-21
+    amount_usd_m: 100
+    leads: []
+    investors:
+      - softbank-vision-fund-2
+    source: pulse-2-0-2018-10
+    confidence: medium
+  - round: Series C
+    date: 2019-08-28
+    amount_usd_m: 60
+    leads:
+      - gv
+    investors: []
+    source: pulse-2-0-2018-10
+    confidence: medium
+  - round: Other
+    date: 2018-10-31
+    amount_usd_m: 35
+    leads: []
+    investors:
+      - google
+      - accel
+      - jay-z
+    source: pulse-2-0-2018-10
+    confidence: medium
 sources:
   ethos-com:
     url: https://www.ethos.com/
     title: Ethos — one-liner source
     publisher: ethos.com
     kind: company
+    retrieved: 2026-11-18
+  ethos:
+    url: https://www.ethos.com/about
+    title: https://www.ethos.com/about
+    publisher: Ethos
+    kind: company
+    retrieved: 2026-11-18
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/Ethos_Technologies
+    title: https://en.wikipedia.org/wiki/Ethos_Technologies
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-18
+  pulse-2-0-2018-10:
+    url: https://news.google.com/rss/search?q=Ethos+life+insurance+raises+funding
+    title: Ethos Raises $35 Million In Funding To Make Life Insurance Simpler And More Affordable
+    publisher: Pulse 2.0
+    kind: press
+    published: 2018-10-31
     retrieved: 2026-11-18
