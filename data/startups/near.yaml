@@ -1,12 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: near
 name: NEAR
 one_liner: Open blockchain infrastructure for the agent economy with confidential inference
+description: |-
+  NEAR describes itself as open blockchain infrastructure for the agent economy with confidential inference. Wikipedia says the project began in early 2017 as Near.ai, an AI program-synthesis startup, before developing a sharded blockchain architecture.
+
+  Wikipedia reports a $12.1 million round in July 2019, mainnet launch in April 2020 and a $21.6 million round led by Andreessen Horowitz in May 2020.
 category: crypto
 tags:
   - layer-1
   - ai-agents
+founded: 2018
+stage: Undisclosed
 logo:
   file: logos/startups/near.png
   source_url: https://near.org/apple-touch-icon.png
@@ -24,13 +30,55 @@ found_via:
     url: https://multicoin.capital/portfolio/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Blockworks items dated 2026-03-12/13 ('$150M led by Three Arrows Capital', '$350M') conflict with the 2022 items and look misdated; left out. (https://news.google.com/rss/search?q=NEAR+Protocol+raised+funding)"
+  - "note: Wikipedia gives 2018 in the lead but says the project began in early 2017 as Near.ai. Quote not verbatim so omitted. HQ not stated. (https://en.wikipedia.org/wiki/NEAR_Protocol)"
+field_sources:
+  description: wikipedia
+  founded: wikipedia
+people:
+  - person: illia-polosukhin
+    role: Co-founder
+    founder: true
+    source: wikipedia
+    confidence: medium
+  - person: alexander-skidanov
+    role: Co-founder
+    founder: true
+    source: wikipedia
+    confidence: medium
+rounds:
+  - round: Other
+    date: 2022-04-06
+    amount_usd_m: 350
+    leads:
+      - tiger-global-2
+    investors: []
+    source: coindesk-2022-01
+    confidence: medium
+  - round: Other
+    date: 2022-01-13
+    amount_usd_m: 150
+    leads: []
+    investors: []
+    source: coindesk-2022-01
+    confidence: medium
 sources:
   near-org:
     url: https://near.org/
     title: NEAR — one-liner source
     publisher: near.org
     kind: company
+    retrieved: 2026-11-18
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/NEAR_Protocol
+    title: https://en.wikipedia.org/wiki/NEAR_Protocol
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-18
+  coindesk-2022-01:
+    url: https://news.google.com/rss/search?q=NEAR+Protocol+raised+funding
+    title: Near Raises $150M From Major Crypto Investment Firms
+    publisher: CoinDesk
+    kind: press
+    published: 2022-01-13
     retrieved: 2026-11-18
