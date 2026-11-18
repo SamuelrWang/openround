@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: sprinto
 name: Sprinto
 one_liner: Security assessment software for companies and their compliance teams
@@ -11,7 +11,9 @@ category: cybersecurity
 tags:
   - compliance
   - security-assessment
+founded: 2020
 hq: San Francisco
+stage: Series B
 logo:
   file: logos/startups/sprinto.png
   source_url: https://www.google.com/s2/favicons?domain=sprinto.com&sz=128
@@ -29,16 +31,23 @@ found_via:
 review:
   - one_liner_from_directory
   - "note: Founding year not found; sprinto.com about page returned only a title via fetch. (https://sprinto.com/about-us/)"
-  - "not promoted: no sourced founding year"
+  - "note: No 2025-2026 round found in search results. (https://techcrunch.com/2024/04/09/sprinto-funding-security-compliance-management/)"
+  - "note: HQ conflict: most directories San Francisco; one profile Mountain View with Bengaluru engineering; CB Insights Bangalore. Existing hq San Francisco kept. (https://www.cbinsights.com/investor/sprinto)"
 field_sources:
   total_raised_usd_m: techcrunch-2024-04
   description: sprinto
   hq: yourstory
+  founded: techcrunch-2024-04
 people:
   - person: girish-redekar
     role: Founder, CEO
     founder: true
     source: yourstory
+    confidence: medium
+  - person: raghuveer-kancherla
+    role: Co-founder
+    founder: true
+    source: yourstory-search-result
     confidence: medium
 rounds:
   - round: Series B
@@ -50,6 +59,21 @@ rounds:
       - elevation-capital
       - blume-ventures
     source: techcrunch-2024-04
+    confidence: medium
+  - round: Series A
+    date: "2022"
+    amount_usd_m: 10
+    leads: []
+    investors: []
+    source: inc42
+    confidence: medium
+  - round: Seed
+    date: 2020-01
+    amount_usd_m: 1.5
+    leads:
+      - blume-ventures
+    investors: []
+    source: clay
     confidence: medium
 sources:
   accel-com:
@@ -75,5 +99,23 @@ sources:
     url: https://news.google.com/rss/search?q=Sprinto+founders+compliance+raised
     title: https://news.google.com/rss/search?q=Sprinto+founders+compliance+raised
     publisher: YourStory
+    kind: press
+    retrieved: 2026-11-18
+  clay:
+    url: https://www.clay.com/dossier/sprinto-funding
+    title: Sprinto funding (Clay)
+    publisher: Clay
+    kind: database
+    retrieved: 2026-11-18
+  inc42:
+    url: https://inc42.com/buzz/sprinto-bags-20-mn-from-accel-others-to-automate-compliance-for-enterprises
+    title: Sprinto bags $20 Mn
+    publisher: Inc42
+    kind: press
+    retrieved: 2026-11-18
+  yourstory-search-result:
+    url: https://yourstory.com/2025/12/how-sprinto-is-building-the-worlds-first-autonomous-compliance-engine/
+    title: https://yourstory.com/2025/12/how-sprinto-is-building-the-worlds-first-autonomous-compliance-engine/
+    publisher: YourStory (search result)
     kind: press
     retrieved: 2026-11-18

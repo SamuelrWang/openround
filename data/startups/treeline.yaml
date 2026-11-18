@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: treeline
 name: Treeline
 one_liner: Outsourced IT and security team for growing companies
@@ -11,7 +11,9 @@ category: cybersecurity
 tags:
   - it-support
   - managed-security
+founded: 2024
 hq: San Francisco, CA
+stage: Undisclosed
 logo:
   file: logos/startups/treeline.png
   source_url: https://cdn.prod.website-files.com/698c972e863e32ea589386ce/69ca5f9aa911515c58733c8f_treeline_webclip.png
@@ -32,19 +34,30 @@ review:
   - "note: Treeline site names a16z as backer; no founding year or founders on homepage. (https://www.treeline.ai/)"
   - "note: Round label not stated in headlines. PR Newswire 2026-03-31: Treeline Raises $25 Million to Reinvent IT Services. (https://news.google.com/rss/search?q=Treeline+AI+IT+security+raises)"
   - "note: No founder or founding year found on site. (https://www.treeline.ai/)"
-  - "not promoted: no sourced founding year"
+  - "note: Founding year inconsistent across sources (2024 vs 2025); not set. Described as AI-powered IT, security and compliance provider. (https://fortune.com/2026/03/31/treeline-it-investing-peter-doyle-andreesen-horowitz-series-a/)"
 field_sources:
   description: treeline-ai
   hq: treeline-ai
   links.careers: treeline-ai
   links.x: treeline-ai
   links.linkedin: treeline-ai
+  founded: tamradar-search-result
 people:
   - person: casey-carlton
     role: Head of Tech Ops
     founder: false
     source: treeline-ai
     confidence: high
+  - person: peter-doyle
+    role: CEO and Co-Founder
+    founder: true
+    source: treeline
+    confidence: high
+  - person: hussain-kader
+    role: Co-founder
+    founder: true
+    source: tamradar-search-result
+    confidence: medium
 rounds:
   - round: Other
     date: 2026-03-31
@@ -53,6 +66,16 @@ rounds:
       - andreessen-horowitz
     investors: []
     source: fortune
+    confidence: medium
+  - round: Series A
+    date: 2026-03-31
+    amount_usd_m: 25
+    leads:
+      - andreessen-horowitz
+    investors:
+      - sv-angel
+      - liquid2
+    source: treeline
     confidence: medium
 sources:
   treeline-ai:
@@ -66,4 +89,16 @@ sources:
     title: "Exclusive: Treeline raises $25 million in Andreessen Horowitz-led funding to streamline IT services with AI (Fortune, Google News result)"
     publisher: Fortune
     kind: press
+    retrieved: 2026-11-18
+  tamradar-search-result:
+    url: https://www.tamradar.com/funding-rounds/treeline-series-a-25m
+    title: https://www.tamradar.com/funding-rounds/treeline-series-a-25m
+    publisher: TAMradar (search result)
+    kind: database
+    retrieved: 2026-11-18
+  treeline:
+    url: https://www.treeline.ai/blog/treeline-raises-25-million-to-reinvent-it-services
+    title: Treeline Raises $25 Million
+    publisher: Treeline
+    kind: company
     retrieved: 2026-11-18

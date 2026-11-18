@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: tier-3
 name: Tier 3
 one_liner: Security tool that finds AI agents in Kubernetes clusters and contains them
@@ -11,10 +11,13 @@ category: cybersecurity
 tags:
   - kubernetes
   - ai-agents
+founded: 2016
+stage: Series B
 logo:
   file: logos/startups/tier-3.png
   source_url: https://www.tigera.io/app/uploads/2026/01/Tigera-logo-2026-badge-orange-450x450-1-300x300.png?v=2
   retrieved: 2026-11-18
+total_raised_usd_m: 53
 links:
   website: https://tigera.io/
   x: https://twitter.com/tigeraio
@@ -32,8 +35,9 @@ review:
   - wikidata_name_match
   - "note: Listed site tigera.io shows no product named Tier 3; products are Calico/Lynx. Tigera says its story began in 2016 with Project Calico; investors NEA, Madrona, Insight shown as logos. Entry may mismatch Tigera; no round with amount found. (https://www.tigera.io/about/)"
   - "note: Record 'Tier 3' maps to Tigera (tigera.io); the site never uses the name 'Tier 3'. Tigera was founded by the original Project Calico team (story began 2016); Tigera is likely pre-2016-adjacent/older than a startup in scope; founders not named, HQ not stated. (https://www.tigera.io/about/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: ZoomInfo names NEA as Series B lead; press releases name Insight (used). (https://www.zoominfo.com/financial/tigera-inc/442317654)"
+  - "note: Series A date/amount from FinSMEs snippet via search; year only. (https://www.finsmes.com/?p=128252)"
+  - "note: Record 'Tier 3' maps to Tigera; HQ conflict San Francisco (most providers) vs San Jose (LinkedIn); not set. (https://yespress.io/tigera)"
 field_sources:
   links.website: tigera-io
   description: tigera-io
@@ -41,12 +45,57 @@ field_sources:
   links.linkedin: tigera-io
   links.github: tigera-io
   links.youtube: tigera-io
+  founded: tigera
+  total_raised_usd_m: securityweek
 people:
   - person: ratan-tipirneni
     role: CEO
     founder: false
     source: tigera
     confidence: high
+  - person: alex-pollitt
+    role: Founder & CTO
+    founder: true
+    source: madrona-search-result
+    confidence: medium
+  - person: andrew-randall
+    role: Founder
+    founder: true
+    source: madrona-search-result
+    confidence: medium
+  - person: christopher-liljenstolpe
+    role: Founder
+    founder: true
+    source: madrona-search-result
+    confidence: medium
+rounds:
+  - round: Series B
+    date: 2018-12-12
+    amount_usd_m: 30
+    leads:
+      - insight-venture-partners
+    investors: []
+    source: techcrunch
+    confidence: medium
+  - round: Other
+    date: 2018-01-24
+    amount_usd_m: 10
+    leads:
+      - madrona-venture-group
+    investors:
+      - new-enterprise-associates
+      - wing-venture-capital
+    source: techcrunch-2
+    confidence: medium
+  - round: Series A
+    date: "2016"
+    amount_usd_m: 13
+    leads:
+      - new-enterprise-associates
+    investors:
+      - wing-venture-capital
+    source: finsmes
+    confidence: medium
 sources:
   tigera-io:
     url: https://tigera.io/
@@ -59,4 +108,34 @@ sources:
     title: https://www.tigera.io/about/
     publisher: Tigera
     kind: company
+    retrieved: 2026-11-18
+  securityweek:
+    url: https://www.securityweek.com/kubernetes-security-firm-tigera-raises-30-million/
+    title: https://www.securityweek.com/kubernetes-security-firm-tigera-raises-30-million/
+    publisher: SecurityWeek
+    kind: press
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2018/12/12/tigera-raises-30m-series-b-for-its-kubernetes-security-and-compliance-platform
+    title: Tigera raises $30M Series B
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-18
+  techcrunch-2:
+    url: https://techcrunch.com/2018/01/24/tigera-raises-10m-to-help-enterprises-secure-their-cloud-native-applications/
+    title: Tigera raises $10M
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-18
+  finsmes:
+    url: https://www.finsmes.com/?p=128252
+    title: Tigera raises $10M (FinSMEs)
+    publisher: FinSMEs
+    kind: press
+    retrieved: 2026-11-18
+  madrona-search-result:
+    url: https://www.madrona.com/tigera
+    title: https://www.madrona.com/tigera
+    publisher: Madrona (search result)
+    kind: press
     retrieved: 2026-11-18

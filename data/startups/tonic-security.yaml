@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: tonic-security
 name: Tonic Security
 one_liner: Context-driven agentic exposure management for vulnerabilities and threats
@@ -10,6 +10,9 @@ description: |-
 category: cybersecurity
 tags:
   - vulnerability-management
+founded: 2024
+hq: Tel Aviv, Israel
+stage: Seed
 links:
   website: https://www.tonicsecurity.com/
   careers: https://www.tonicsecurity.com/about/#careers
@@ -25,14 +28,16 @@ found_via:
 review:
   - "note: Investors not named in feed headlines; Pulse 2.0 found_via article URL exists in YAML. (https://pulse2.com/tonic-security-7-million-raised-for-transforming-exposure-and-vulnerability-management/)"
   - "note: Founded year and HQ not stated; Tel Aviv appears only on a job posting. (https://www.tonicsecurity.com/about/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Preqin also lists Bullet Ventures; Business Wire release does not. (https://www.preqin.com/data/profile/asset/tonic-security-ltd-/758891)"
+  - "note: A directory lists 2018 as founded; looks erroneous. SecurityWeek: founded by Sygnia alumni. (https://www.securityweek.com/tonic-security-launches-with-7-million-in-seed-funding/amp/)"
 field_sources:
   links.website: tonicsecurity-com
   description: tonicsecurity-com
   links.careers: tonicsecurity-com
   links.linkedin: tonicsecurity-com
   links.youtube: tonicsecurity-com
+  founded: preqin
+  hq: cb-insights-search-result
 people:
   - person: sharon-issaci
     role: Co-founder & CEO
@@ -49,12 +54,19 @@ people:
     founder: true
     source: tonic-security
     confidence: high
+  - person: sharon-isaaci
+    role: Co-founder & CEO
+    founder: true
+    source: business-wire-search-result
+    confidence: medium
 rounds:
   - round: Seed
     date: 2025-07-28
     amount_usd_m: 7
     leads: []
-    investors: []
+    investors:
+      - hetz-ventures
+      - vesey-ventures
     source: business-wire
     confidence: medium
 sources:
@@ -75,4 +87,22 @@ sources:
     title: https://www.tonicsecurity.com/about/
     publisher: Tonic Security
     kind: company
+    retrieved: 2026-11-18
+  preqin:
+    url: https://www.preqin.com/data/profile/asset/tonic-security-ltd-/758891
+    title: https://www.preqin.com/data/profile/asset/tonic-security-ltd-/758891
+    publisher: Preqin
+    kind: database
+    retrieved: 2026-11-18
+  cb-insights-search-result:
+    url: https://www.cbinsights.com/company/tonic-security
+    title: https://www.cbinsights.com/company/tonic-security
+    publisher: CB Insights (search result)
+    kind: database
+    retrieved: 2026-11-18
+  business-wire-search-result:
+    url: https://www.businesswire.com/news/home/20250728466870/en
+    title: https://www.businesswire.com/news/home/20250728466870/en
+    publisher: Business Wire (search result)
+    kind: press
     retrieved: 2026-11-18

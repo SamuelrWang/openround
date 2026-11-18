@@ -31,8 +31,9 @@ review:
   - one_liner_truncated
   - "note: No funding, founding year or founders on antifraudcompany.com; Google News RSS had no funding item. Brown Political Review 2025-12-11 interview with Alex Shieh may relate but was headline-only. (https://news.google.com/rss/search?q=%22Antifraud+Company%22+raises)"
   - "note: Team page says CEO conceived the company but does not label him founder; founded year and HQ not stated. (https://antifraudcompany.com/team)"
+  - "note: Article says over $5M; launched in June (year not confirmed). Founders and founding year not found. (https://www.startuphub.ai/news/antifraud-company-raises-5m-for-its-ai-whistleblower-platform)"
+  - "note: Reason says company launched June 2025; no explicit founding year stated in snippet. (https://reason.com/2025/10/24/this-college-dropout-thinks-his-ai-startup-can-do-what-elon-musk-couldnt-expose-fraud)"
   - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
 field_sources:
   description: antifraudcompany-com
   links.x: antifraudcompany-com
@@ -53,6 +54,22 @@ people:
     founder: false
     source: the-antifraud-company
     confidence: high
+  - person: alex-shieh
+    role: Co-founder & President
+    founder: true
+    source: reason-search-result
+    confidence: medium
+rounds:
+  - round: Other
+    date: "2025"
+    amount_usd_m: 5
+    leads: []
+    investors:
+      - abstract-ventures
+      - browder-capital
+      - dune-ventures
+    source: startuphub-ai
+    confidence: medium
 sources:
   antifraudcompany-com:
     url: https://antifraudcompany.com/
@@ -65,4 +82,16 @@ sources:
     title: https://antifraudcompany.com/team
     publisher: The Antifraud Company
     kind: company
+    retrieved: 2026-11-18
+  startuphub-ai:
+    url: https://www.startuphub.ai/news/antifraud-company-raises-5m-for-its-ai-whistleblower-platform
+    title: Antifraud Company raises $5M
+    publisher: StartupHub.ai
+    kind: press
+    retrieved: 2026-11-18
+  reason-search-result:
+    url: https://reason.com/2025/10/24/this-college-dropout-thinks-his-ai-startup-can-do-what-elon-musk-couldnt-expose-fraud
+    title: https://reason.com/2025/10/24/this-college-dropout-thinks-his-ai-startup-can-do-what-elon-musk-couldnt-expose-fraud
+    publisher: Reason (search result)
+    kind: press
     retrieved: 2026-11-18

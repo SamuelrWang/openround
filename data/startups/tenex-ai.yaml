@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: tenex-ai
 name: Tenex.AI
 one_liner: AI-native managed security operations center with human-led decisions
@@ -11,7 +11,9 @@ category: cybersecurity
 tags:
   - soc
   - mdr
+founded: 2024
 hq: Overland Park, KS
+stage: Series B
 logo:
   file: logos/startups/tenex-ai.png
   source_url: https://cdn.prod.website-files.com/6aedeee2dce6f0cf40d1caa9/6aee57fdc781da63f21f8a30_tenex-favicon.png
@@ -32,25 +34,38 @@ review:
   - "note: Dealroom headline in same feed: 'TENEX.AI raises $27 million Series A led by Crosspoint Capital'. (https://news.google.com/rss/search?q=Tenex.AI+raises)"
   - "note: Also reported by Bloomberg, The Business Journals (Sarasota), SiliconANGLE, SC Media on 2026-03-31/04-03 as $250M Series B; valuation not stated in headlines. (https://news.google.com/rss/search?q=Tenex.AI+raises)"
   - "note: No page opened names founders or a founding year; Crunchbase profile may hold them. (https://news.google.com/rss/search?q=Tenex.AI+founded+CEO+Series+B)"
-  - "not promoted: no sourced founding year"
+  - "note: Valuation not disclosed by company; Dealroom reports over $1B. One source says the earlier round was a seed led by a16z. (https://dealroom.co/news/127130-tenex-ai-raises-250m-series-b-to-scale-ai-native-cybersecurity-with-huma/)"
+  - "note: CTO conflict: one profile Ryan Shreve, another Venkata Subba Rao Koppaka; not recorded. HQ Sarasota, FL per directories vs Overland Park KS in existing record. (https://www.ai-market-watch.com/company/tenex-ai)"
 field_sources:
   description: tenex-ai
   hq: tenex-ai
   links.x: tenex-ai
   links.linkedin: tenex-ai
+  founded: dealroom
 people:
   - person: eric-foster
     role: CEO
     founder: false
     source: tenex-ai
     confidence: high
+  - person: bashar-abouseido
+    role: President
+    founder: false
+    source: tenex-ai-2
+    confidence: medium
 rounds:
   - round: Series B
     date: 2026-03-31
     amount_usd_m: 250
     leads:
       - crosspoint-capital
-    investors: []
+    investors:
+      - crosspoint-capital-partners
+      - andreessen-horowitz
+      - shield-capital
+      - dtcp
+      - deepwork-capital
+      - florida-opportunity-fund
     source: financial-it
     confidence: medium
   - round: Series A
@@ -58,7 +73,8 @@ rounds:
     amount_usd_m: 27
     leads:
       - crosspoint-capital
-    investors: []
+    investors:
+      - crosspoint-capital-partners
     source: financial-it
     confidence: medium
 sources:
@@ -73,4 +89,16 @@ sources:
     title: TENEX Raises $27M Series A to Lead the AI-Native Security Operations Era (Financial IT, Google News result)
     publisher: Financial IT
     kind: press
+    retrieved: 2026-11-18
+  dealroom:
+    url: https://dealroom.co/news/127130-tenex-ai-raises-250m-series-b-to-scale-ai-native-cybersecurity-with-huma/
+    title: https://dealroom.co/news/127130-tenex-ai-raises-250m-series-b-to-scale-ai-native-cybersecurity-with-huma/
+    publisher: Dealroom
+    kind: database
+    retrieved: 2026-11-18
+  tenex-ai-2:
+    url: https://tenex.ai/news/bashar-abouseido-president-press-release/
+    title: https://tenex.ai/news/bashar-abouseido-president-press-release/
+    publisher: TENEX.AI
+    kind: company
     retrieved: 2026-11-18
