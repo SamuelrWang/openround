@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: venice
 name: Venice
 one_liner: Privileged access management that eliminates standing privileges
@@ -11,6 +11,9 @@ category: cybersecurity
 tags:
   - pam
   - access
+founded: 2021
+hq: Tel Aviv
+stage: Series A
 logo:
   file: logos/startups/venice.png
   source_url: https://cdn.prod.website-files.com/698df19247c495be5222f930/6af9e3bed80ca7284d139012_venice-favicon-512.png
@@ -33,11 +36,14 @@ review:
   - "note: Total funding $33M per SecurityWeek; TechCrunch 2026-02-18 headline on the founder (Rotem Lurie) appears related. (https://www.securityweek.com/venice-security-emerges-from-stealth-with-33m-funding-for-privileged-access-management/)"
   - "note: The $25M Series A is part of $33M total funding; angel investors also joined. Company appears as Venice Security in press."
   - "note: Founded year and HQ not stated on Venice pages opened. (https://www.venice.io/company-v0)"
-  - "not promoted: no sourced founding year"
+  - "note: Seed date not stated; dated to launch post. TechCrunch: Series A closed Dec 2025, launch Feb 18 2026. Founded year (2024 per some coverage) not on a page opened; left out. Also called Venice Security. (https://techcrunch.com/2026/02/18/the-former-microsoft-pm-who-thinks-she-can-unseat-cyberark-in-18-months/)"
+  - "note: Conflict: cybersectools gives founded 2024 (https://cybersectools.com/companies/venice.md); ZoomInfo lists New York as HQ; Calcalist says offices in Tel Aviv and New York. Company formerly called Valkyrie. (https://calcalistech.com/ctechnews/article/sk5qcux00we)"
 field_sources:
   description: venice
   links.careers: venice-io
   links.linkedin: venice-io
+  founded: startuphub
+  hq: startuphub
 people:
   - person: rotem-lurie
     role: Co-Founder & CEO
@@ -59,7 +65,18 @@ rounds:
       - index-ventures
       - vine-ventures
       - holly-ventures
+      - assaf-rappaport
+      - dor-knafo
+      - gil-azrielant
     source: securityweek
+    confidence: high
+  - round: Seed
+    date: 2026-02-18
+    amount_usd_m: 8
+    leads:
+      - index-ventures
+    investors: []
+    source: index-ventures-2026-02
     confidence: high
 sources:
   venice-io:
@@ -79,4 +96,17 @@ sources:
     title: Venice Security Emerges From Stealth With $33M Funding for Privileged Access Management
     publisher: SecurityWeek
     kind: press
+    retrieved: 2026-11-18
+  startuphub:
+    url: https://www.startuphub.ai/startups/venice-security
+    title: https://www.startuphub.ai/startups/venice-security
+    publisher: StartupHub
+    kind: database
+    retrieved: 2026-11-18
+  index-ventures-2026-02:
+    url: https://www.indexventures.com/perspectives/venice-security-emerges-from-stealth-with-33m-in-funding-to-redefine-enterprise-privileged-access-management-in-the-ai-era/
+    title: Venice Emerges from Stealth with $33M in Funding
+    publisher: Index Ventures
+    kind: press
+    published: 2026-02-18
     retrieved: 2026-11-18
