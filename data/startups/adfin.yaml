@@ -1,18 +1,27 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: adfin
 name: Adfin
 one_liner: "Automates business payments: direct debit, card, invoice chasing and reconciliation"
+description: |-
+  Adfin sells what it calls an agentic operating system for money movement. Its products cover payments, credit control, cash application and treasury, with bill capture and bill payments listed as upcoming.
+
+  The company's about page says it was founded at the start of 2025 and that its product integrates payment collection and credit control, with AI agents that chase customers.
 category: fintech
 tags:
   - payments
   - invoicing
+founded: 2025
+stage: Series A
 logo:
   file: logos/startups/adfin.png
   source_url: https://cdn.prod.website-files.com/6a69cb89a361f85b63b37d60/6a95e691302453f02aca617f_adfin_512x512.png
   retrieved: 2026-11-18
+total_raised_usd_m: 30
 links:
   website: https://adfin.com/
+  careers: https://adfin.com/careers
+  linkedin: https://www.linkedin.com/company/adfin-fs/
 last_verified: 2026-11-17
 source: adfin-com
 confidence: high
@@ -21,13 +30,62 @@ found_via:
     url: https://www.indexventures.com/companies/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Company about page says start of 2025; Index Ventures announced the seed on 2024-07-05 and TNW/others say founded 2024. Date conflict, company page recorded. (https://www.indexventures.com/perspectives/adfin-deploys-decades-of-fintech-experience-to-transform-billing-with-49m-in-seed-funding/)"
+  - "note: Stated as 'more than $30m'; 30 is a floor."
+  - "note: Index page says it is co-leading with Visionaries; Visionaries as co-lead not stated verbatim on page, listed as investor."
+  - "note: About page names founders only as Tom and Ciprian, no surnames or titles; no people added. (https://adfin.com/about)"
+field_sources:
+  founded: adfin-2026
+  total_raised_usd_m: tnw-2026-05
+  description: adfin-2026
+  links.careers: adfin-com
+  links.linkedin: adfin-com
+rounds:
+  - round: Series A
+    date: 2026-05-12
+    amount_usd_m: 18
+    leads:
+      - index-ventures
+    investors:
+      - visionaries-club
+      - ste-phane-kurgan
+      - andrey-khusid
+    source: tnw-2026-05
+    confidence: medium
+  - round: Seed
+    date: 2024-07-05
+    amount_usd_m: 4.9
+    leads:
+      - index-ventures
+    investors:
+      - visionaries-club
+    source: index-ventures-2024-07
+    confidence: high
 sources:
   adfin-com:
     url: https://adfin.com/
     title: Adfin — one-liner source
     publisher: adfin.com
     kind: company
+    retrieved: 2026-11-18
+  adfin-2026:
+    url: https://adfin.com/about
+    title: https://adfin.com/about
+    publisher: Adfin
+    kind: company
+    published: "2026"
+    retrieved: 2026-11-18
+  tnw-2026-05:
+    url: https://thenextweb.com/news/dfin-18m-series-a-index-ventures-agentic-finance
+    title: https://thenextweb.com/news/dfin-18m-series-a-index-ventures-agentic-finance
+    publisher: TNW
+    kind: press
+    published: 2026-05-12
+    retrieved: 2026-11-18
+  index-ventures-2024-07:
+    url: https://www.indexventures.com/perspectives/adfin-deploys-decades-of-fintech-experience-to-transform-billing-with-49m-in-seed-funding/
+    title: Adfin deploys decades of fintech experience to transform billing with $4.9m in seed funding
+    publisher: Index Ventures
+    kind: company
+    published: 2024-07-05
     retrieved: 2026-11-18

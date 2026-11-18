@@ -1,14 +1,24 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: counterpart
 name: Counterpart
 one_liner: Agentic insurance system for management and professional liability coverage
+description: |-
+  Counterpart builds an insurance platform it calls Agentic Insurance, offering management and professional liability coverage. The company says it is licensed in all 50 states and D.C.
+
+  Search coverage reports a $30M raise and, in a later press release, 10,000 policies written.
 category: fintech
 tags:
   - insurance
   - professional-liability
+founded: 2019
+stage: Series C
+total_raised_usd_m: 106
 links:
   website: https://yourcounterpart.com/
+  careers: https://yourcounterpart.com/about#careers
+  x: https://twitter.com/CounterpartIns
+  linkedin: https://www.linkedin.com/company/yourcounterpart/
 last_verified: 2026-11-17
 source: yourcounterpart-com
 confidence: high
@@ -17,13 +27,100 @@ found_via:
     url: https://www.felicis.com/portfolio
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founded year only in search snippet (2019); no opened page states it. Not recorded."
+  - "note: ZoomInfo snippet says $90M total; VCBacked snippet $16M. (https://www.zoominfo.com/financial/counterpart-inc/536027178)"
+  - "note: Exact date not on page; year from fintechfutures/BuiltInLA snippets. Page says $40M raised to date."
+  - "note: From a search-result summary of a job listing; page not opened."
+field_sources:
+  total_raised_usd_m: fintech-global-2026-04
+  description: yourcounterpart-com
+  founded: felicis-jobs-board
+  links.careers: yourcounterpart-com
+  links.x: yourcounterpart-com
+  links.linkedin: yourcounterpart-com
+people:
+  - person: tanner-hackett
+    role: CEO
+    founder: true
+    source: counterpart
+    confidence: high
+  - person: tobias-schuler
+    role: Chief Underwriting Officer
+    founder: false
+    source: counterpart
+    confidence: high
+  - person: dave-lin
+    role: Head of Product
+    founder: false
+    source: counterpart
+    confidence: high
+rounds:
+  - round: Series C
+    date: 2026-04-29
+    amount_usd_m: 50
+    leads:
+      - valor-equity-partners
+    investors:
+      - vy-capital
+    source: fintech-global-2026-04
+    confidence: medium
+  - round: Series B
+    date: "2022"
+    amount_usd_m: 30
+    leads:
+      - vy-capital
+    investors:
+      - valor-equity-partners
+      - felicis-ventures
+    source: coverager-2022
+    confidence: medium
+  - round: Other
+    date: 2021-03-23
+    amount_usd_m: 10
+    leads:
+      - valor-equity-partners
+    investors:
+      - susa-ventures
+      - felicis-ventures
+    source: techcrunch-2021-03
+    confidence: medium
 sources:
   yourcounterpart-com:
     url: https://yourcounterpart.com/
     title: Counterpart — one-liner source
     publisher: yourcounterpart.com
+    kind: company
+    retrieved: 2026-11-18
+  fintech-global-2026-04:
+    url: https://fintech.global/?p=239945
+    title: https://fintech.global/?p=239945
+    publisher: Fintech Global
+    kind: press
+    published: 2026-04-29
+    retrieved: 2026-11-18
+  felicis-jobs-board:
+    url: https://jobs.felicis.com/companies/counterpart?q=Trust+
+    title: https://jobs.felicis.com/companies/counterpart?q=Trust+
+    publisher: Felicis jobs board
+    kind: database
+    retrieved: 2026-11-18
+  coverager-2022:
+    url: https://coverager.com/counterpart-raises-30-million/
+    title: https://coverager.com/counterpart-raises-30-million/
+    publisher: Coverager
+    kind: press
+    published: "2022"
+    retrieved: 2026-11-18
+  techcrunch-2021-03:
+    url: https://techcrunch.com/2021/03/23/insuretech-startup-counterpart-raises-10m-in-funding-round-led-by-valor-equity-partners
+    title: https://techcrunch.com/2021/03/23/insuretech-startup-counterpart-raises-10m-in-funding-round-led-by-valor-equity-partners
+    publisher: TechCrunch
+    kind: press
+    published: 2021-03-23
+    retrieved: 2026-11-18
+  counterpart:
+    url: https://yourcounterpart.com/about
+    title: https://yourcounterpart.com/about
+    publisher: Counterpart
     kind: company
     retrieved: 2026-11-18

@@ -1,18 +1,28 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: ancep
 name: Ancep
 one_liner: AI agents turning client emails into insurance market submissions for brokers
+description: |-
+  Ancep builds AI agents for insurance brokers. Its agent OS reads submissions, fills insurer forms and pushes data into the broker's existing systems; a broker signs off before anything binds.
+
+  The site says it has raised $8.5m from Creandum, Kleiner Perkins and Vicus Ventures.
 category: fintech
 tags:
   - insurance-brokers
   - ai-agents
+founded: 2026
+hq: London, UK
+stage: Undisclosed
 logo:
   file: logos/startups/ancep.svg
   source_url: https://ancep.com/favicon.svg
   retrieved: 2026-11-18
 links:
   website: https://ancep.com/
+  careers: https://ancep.com/careers
+  x: https://x.com/ancep_ai
+  linkedin: https://www.linkedin.com/company/ancep-ai/
 last_verified: 2026-11-17
 source: ancep-com
 confidence: high
@@ -21,13 +31,61 @@ found_via:
     url: https://www.kleinerperkins.com/partnerships/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Round stage not named on page; angels also include executives from OpenAI, Anthropic and Google DeepMind (unnamed)."
+  - "note: Founded year not stated on company site or Tech.eu; a search snippet suggests 2026, unconfirmed. Jake Turner described as co-founder by press search results (not opened), so founder left false."
+field_sources:
+  founded: tnw-2026-11
+  description: ancep-com
+  hq: tech-eu
+  links.careers: ancep-com
+  links.x: ancep-com
+  links.linkedin: ancep-com
+people:
+  - person: gagan-khurana
+    role: CEO
+    founder: true
+    source: tech-eu
+    confidence: medium
+  - person: jake-turner
+    role: CTO
+    founder: false
+    source: ancep
+    confidence: high
+rounds:
+  - round: Other
+    date: 2026-11-10
+    amount_usd_m: 8.5
+    leads:
+      - creandum
+    investors:
+      - kleiner-perkins
+      - vicus-ventures
+      - christa-davies
+    source: tech-eu
+    confidence: medium
 sources:
   ancep-com:
     url: https://ancep.com/
     title: Ancep — one-liner source
     publisher: ancep.com
+    kind: company
+    retrieved: 2026-11-18
+  tnw-2026-11:
+    url: https://thenextweb.com/news/ancep-8-5m-ai-agents-insurance-brokers
+    title: https://thenextweb.com/news/ancep-8-5m-ai-agents-insurance-brokers
+    publisher: TNW
+    kind: press
+    published: 2026-11-10
+    retrieved: 2026-11-18
+  tech-eu:
+    url: https://tech.eu/2026/11/10/creandum-leads-85m-funding-for-ancep-to-turn-overlooked-insurance-risks-into-revenue/
+    title: https://tech.eu/2026/11/10/creandum-leads-85m-funding-for-ancep-to-turn-overlooked-insurance-risks-into-revenue/
+    publisher: Tech.eu
+    kind: press
+    retrieved: 2026-11-18
+  ancep:
+    url: https://ancep.com/about
+    title: https://ancep.com/about
+    publisher: Ancep
     kind: company
     retrieved: 2026-11-18
