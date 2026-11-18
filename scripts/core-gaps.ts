@@ -1,11 +1,15 @@
-/** npm run data:core-gaps [-- <dir>]: baseline gaps per core startup (description, founders, founded, website, round unless top accelerator, logo). With <dir>, writes batches of 15 needing research (logo-only gaps excluded: collect:logos fills those). */
+/** npm run data:core-gaps [-- <dir>] [--all]: --all = every active startup on the site, grouped by category, not just core. baseline gaps per core startup (description, founders, founded, website, round unless top accelerator, logo). With <dir>, writes batches of 15 needing research (logo-only gaps excluded: collect:logos fills those). */
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { parse } from "yaml";
 import { loadStore } from "../src/data/store";
 import { TOP_ACCELERATORS } from "../src/data/inclusion";
-const OUT = process.argv[2];
-const core = parse(readFileSync("data/core.yaml", "utf8")).categories as Record<string, string[]>;
+const OUT = process.argv.slice(2).find((a) => !a.startsWith("--"));
 const { store } = loadStore();
+let core = parse(readFileSync("data/core.yaml", "utf8")).categories as Record<string, string[]>;
+if (process.argv.includes("--all")) {
+  core = {};
+  for (const s of store.startups) if ((s.status ?? "active") === "active") (core[s.category] ??= []).push(s.id);
+}
 const by = new Map(store.startups.map((s) => [s.id, s]));
 const accel = new Set<string>((TOP_ACCELERATORS as any as string[]).map(String));
 const gapCount: Record<string, number> = {};
