@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: wizard
 name: Wizard
 one_liner: AI shopping agent for conversational search and universal checkout
@@ -11,6 +11,9 @@ category: commerce-marketplaces
 tags:
   - ai-shopping
   - checkout
+founded: 2021
+hq: New York
+stage: Series A
 logo:
   file: logos/startups/wizard.png
   source_url: https://cdn.prod.website-files.com/6886108d6991f33c6c6194dd/68c1925dae30bbb873d15269_android-chrome-512x512.png
@@ -31,18 +34,37 @@ review:
   - "note: Wizard Commerce (Marc Lore, Melissa Bridgeford) emerged from stealth 2026-02-11 (Fortune); Domain Name Wire 2021-10-11 says Wizard acquired Wizard.com. Same company inferred from domain; leads not stated. (https://news.google.com/rss/search?q=Wizard.com+AI+shopping+raised)"
   - "note: Marc Lore is named alongside Bridgeford in Fortune/Modern Retail headlines (Wizard emerges from stealth) but the role is not stated; Beauty Independent 2023 calls him a backer. Not added as founder. (https://news.google.com/rss/search?q=Wizard+Marc+Lore+AI+shopping+founded)"
   - "note: Site footer copyright 2025; founded year and HQ not stated. (https://wizard.com/)"
-  - "not promoted: no sourced founding year"
+  - "note: Accel participation from Modern Retail snippet via search; Marc Lore described as co-founder and chairman. (https://voicebot.ai/?p=24124)"
+  - "note: Founded year not stated; succeeded Stylust. AdExchanger 2026 says Wizard hasn't raised a round (conflicts with 2021 Series A). (https://www.adexchanger.com/commerce/wizard-commerce-launches-an-ai-shopping-agent-to-make-magic-of-ecommerce-madness/)"
+  - "note: Wizard began as a B2B text commerce startup in 2021 and launched as consumer AI shopping agent Feb 2026; Series A $50M led by NEA with Accel (2021). (https://voicebot.ai/2021/10/12/conversational-commerce-startup-wizard-raises-50m-adds-former-walmart-e-commerce-boss-marc-lore-as-co-founder/)"
 field_sources:
   description: wizard-com
   links.linkedin: wizard-com
   links.youtube: wizard-com
+  founded: voicebot-ai
+  hq: adexchanger-via-wizard-com
 people:
   - person: melissa-bridgeford
     role: Co-Founder and CEO
     founder: true
     source: unite-ai-via-google-news
     confidence: medium
+  - person: marc-lore
+    role: Co-founder and Chairman
+    founder: true
+    source: voicebot-ai
+    confidence: medium
 rounds:
+  - round: Series A
+    date: 2021-10-12
+    amount_usd_m: 50
+    leads:
+      - nea
+    investors:
+      - marc-lore
+      - accel
+    source: voicebot-ai
+    confidence: medium
   - round: Other
     date: 2021-10-07
     amount_usd_m: 50
@@ -68,5 +90,17 @@ sources:
     url: https://news.google.com/rss/search?q=Wizard+Marc+Lore+AI+shopping+founded
     title: https://news.google.com/rss/search?q=Wizard+Marc+Lore+AI+shopping+founded
     publisher: Unite.AI (via Google News)
+    kind: press
+    retrieved: 2026-11-18
+  voicebot-ai:
+    url: https://voicebot.ai/2021/10/12/conversational-commerce-startup-wizard-raises-50m-adds-former-walmart-e-commerce-boss-marc-lore-as-co-founder/
+    title: https://voicebot.ai/2021/10/12/conversational-commerce-startup-wizard-raises-50m-adds-former-walmart-e-commerce-boss-marc-lore-as-co-founder/
+    publisher: VoiceBot.ai
+    kind: press
+    retrieved: 2026-11-18
+  adexchanger-via-wizard-com:
+    url: https://wizard.com/press/2026-02-11-adexchanger-wizard-launches-independent-ai-shopping-agent
+    title: https://wizard.com/press/2026-02-11-adexchanger-wizard-launches-independent-ai-shopping-agent
+    publisher: AdExchanger (via wizard.com)
     kind: press
     retrieved: 2026-11-18

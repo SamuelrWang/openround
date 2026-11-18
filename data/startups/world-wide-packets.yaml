@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: world-wide-packets
 name: World Wide Packets
 one_liner: Mobile mechanics who come to you for auto repair, diagnostics and oil changes
@@ -11,6 +11,9 @@ category: commerce-marketplaces
 tags:
   - auto-repair
   - mobile-mechanics
+founded: 2016
+hq: Seattle
+stage: Undisclosed
 logo:
   file: logos/startups/world-wide-packets.png
   source_url: https://wrench.com/android-chrome-192x192.png
@@ -29,11 +32,21 @@ review:
   - category_unsure
   - "note: Name 'World Wide Packets' appears mismatched with site wrench.com (Wrench mobile mechanics); rounds are for Wrench per GeekWire headlines. GeekWire 2023-08-07: 'Wrench is raising more cash' (no amount). (https://news.google.com/rss/search?q=Wrench+mobile+mechanic+raised)"
   - "note: Entry name 'World Wide Packets' does not match the Wrench, Inc. site; name mismatch needs review. No founders, founded year or HQ designated on site (addresses Phoenix AZ and Seattle WA). (https://wrench.com/about/)"
-  - "not promoted: no sourced founding year"
+  - "note: Entry 'World Wide Packets' is mismatched with wrench.com (Wrench, Inc.). Rounds taken for Wrench. Founded 2016 per search snippet 'Petersen launched Wrench with four co-founders in 2016' (not page-verified). (https://wrench.com/)"
+  - "note: Bridgestone Americas acquired a 10% stake Sept 2021, terms undisclosed. (https://www.geekwire.com/2021/auto-care-giant-bridgestone-invests-seattle-mobile-car-repair-startup-wrench/)"
+  - "note: Entry name does not match wrench.com (Wrench, Inc.); facts taken for Wrench. Spelled Petersen/Peterson across sources; Wrench acquired YourMechanic in 2022. (https://wrench.com/blog/wrench-our-story/)"
 field_sources:
   links.website: wrench-com
   description: wrench
   links.x: wrench
+  founded: geekwire
+  hq: geekwire-2
+people:
+  - person: ed-petersen
+    role: Founder and CEO
+    founder: true
+    source: noln
+    confidence: medium
 rounds:
   - round: Other
     date: 2021-09-15
@@ -49,12 +62,30 @@ rounds:
     investors: []
     source: geekwire-2017-03
     confidence: medium
+  - round: Series C
+    date: 2019-11-07
+    amount_usd_m: 20
+    leads:
+      - vulcan-capital
+    investors: []
+    source: geekwire-3
+    confidence: medium
   - round: Other
     date: 2018-10-01
     amount_usd_m: 12
     leads: []
     investors: []
     source: geekwire-2017-03
+    confidence: medium
+  - round: Series B
+    date: 2018-10-01
+    amount_usd_m: 12
+    leads:
+      - tenaya-capital
+    investors:
+      - vulcan-capital
+      - madrona-venture-group
+    source: geekwire
     confidence: medium
   - round: Other
     date: 2017-03-28
@@ -82,4 +113,28 @@ sources:
     publisher: GeekWire
     kind: press
     published: 2017-03-28
+    retrieved: 2026-11-18
+  geekwire:
+    url: https://www.geekwire.com/2018/mobile-car-repair-service-wrench-raises-12m-expand-nationally-launch-corporate-benefit-program/
+    title: https://www.geekwire.com/2018/mobile-car-repair-service-wrench-raises-12m-expand-nationally-launch-corporate-benefit-program/
+    publisher: GeekWire
+    kind: press
+    retrieved: 2026-11-18
+  geekwire-2:
+    url: https://www.geekwire.com/2016/wrench-brings-mechanics-consumer
+    title: https://www.geekwire.com/2016/wrench-brings-mechanics-consumer
+    publisher: GeekWire
+    kind: press
+    retrieved: 2026-11-18
+  geekwire-3:
+    url: https://www.geekwire.com/2019/wrench-raises-20m-ratchet-growth-tech-powered-car-repair-platform/
+    title: Wrench raises $20M
+    publisher: GeekWire
+    kind: press
+    retrieved: 2026-11-18
+  noln:
+    url: https://www.noln.net/articles/2595-seattle-based-company-wrench-delivers-ase-certified-mechanic-to-your-door
+    title: https://www.noln.net/articles/2595-seattle-based-company-wrench-delivers-ase-certified-mechanic-to-your-door
+    publisher: NOLN
+    kind: press
     retrieved: 2026-11-18
