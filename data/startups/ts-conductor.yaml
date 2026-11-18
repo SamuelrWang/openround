@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: ts-conductor
 name: TS Conductor
 one_liner: Advanced conductors that double or triple power line capacity
@@ -11,7 +11,9 @@ category: energy-climate
 tags:
   - conductors
   - grid
+founded: 2018
 hq: Huntington Beach, CA
+stage: Series B
 links:
   website: https://tsconductor.com/
   x: https://x.com/tsconductorcorp
@@ -26,25 +28,39 @@ found_via:
 review:
   - "note: Lead per ABF Journal headline 'Wellington Management Leads $60MM Growth Investment Round for TS Conductor' (2024-08-05). Also PRWeb 2024-07-31 'TS Conductor raises $60 million from industry-leading investors...'. Company site dates its AECC technology to 2016 but states no founding year. (https://news.google.com/rss/search?q=TS+Conductor+raises)"
   - "note: Founded year not stated; site mentions installations since 2016 only. (https://tsconductor.com/about)"
-  - "not promoted: no sourced founding year"
+  - "note: Prior $25M Series A mentioned in press; details not seen. (https://www.canarymedia.com/articles/transmission/startup-nabs-60m-for-high-tech-cables-to-help-speed-clean-energy-rollout)"
+  - "note: CB Insights dates it 2024-07-05. (https://www.cbinsights.com/company/ts-conductor/financials)"
 field_sources:
   description: tsconductor-com
   hq: tsconductor-com
   links.x: tsconductor-com
   links.linkedin: tsconductor-com
+  founded: cb-insights
 people:
   - person: jason-huang
     role: Co-Founder and CEO
     founder: true
     source: ts-conductor
     confidence: high
+  - person: rulong-chen
+    role: Co-Founder
+    founder: true
+    source: cb-insights
+    confidence: medium
 rounds:
   - round: Series B
     date: 2024-07-31
     amount_usd_m: 60
     leads:
       - wellington-management
-    investors: []
+    investors:
+      - breakthrough-energy-ventures
+      - quanta-services
+      - gates-frontier
+      - energy-environment-investment
+      - blue-earth-capital
+      - edison-international
+      - national-grid-partners
     source: axios-2024-07
     confidence: medium
 sources:
@@ -66,4 +82,10 @@ sources:
     title: https://tsconductor.com/about
     publisher: TS Conductor
     kind: company
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/ts-conductor
+    title: https://www.cbinsights.com/company/ts-conductor
+    publisher: CB Insights
+    kind: database
     retrieved: 2026-11-18
