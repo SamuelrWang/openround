@@ -180,6 +180,20 @@ for (const d of docs)
     staged.set(s.id, e);
   }
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+/** URLs compare after normalising: lower-case host, no default port, no trailing slash; for a website, www. is the bare domain. */
+function normUrl(v: string, website = false) {
+  try {
+    const u = new URL(v);
+    let host = u.hostname.toLowerCase();
+    if (website) host = host.replace(/^www\./, "");
+    const port = u.port && !((u.protocol === "https:" && u.port === "443") || (u.protocol === "http:" && u.port === "80")) ? `:${u.port}` : "";
+    return `${u.protocol}//${host}${port}${u.pathname.replace(/\/+$/, "")}${u.search}${u.hash}`;
+  } catch {
+    return v;
+  }
+}
+/** Equal values, or URLs equal after normalising: not a conflict, the existing value stays. */
+const sameValue = (a: unknown, b: unknown, website = false) => same(a, b) || (typeof a === "string" && typeof b === "string" && /^https?:\/\//.test(a) && normUrl(a, website) === normUrl(b, website));
 const show = (f: FieldFact) => `${JSON.stringify(f.value)} (${f.source_url})`;
 
 const PERSON_ORDER = ["id", "name", "headline", "location", "links", "source", "confidence", "field_sources", "experience", "education", "affiliations", "media", "sources"];
@@ -191,7 +205,7 @@ for (const [id, e] of staged) {
   const path = dataPath("startups", `${id}.yaml`);
   const agreed = new Map<string, FieldFact>();
   for (const [k, list] of e.fields) {
-    const distinct = list.filter((f, i) => list.findIndex((g) => same(g.value, f.value)) === i);
+    const distinct = list.filter((f, i) => list.findIndex((g) => sameValue(g.value, f.value, k === "website")) === i);
     if (distinct.length > 1) conflicts.push(`- **${id}.${k}**: sources disagree: ${distinct.map(show).join(" vs ")}`);
     else agreed.set(k, list.sort((a, b) => (a.confidence === "high" ? -1 : 1) - (b.confidence === "high" ? -1 : 1))[0]);
   }
@@ -233,7 +247,7 @@ for (const [id, e] of staged) {
     }
     const existing = plain(target.get(k, true));
     if (existing !== undefined) {
-      if (!same(existing, f.value)) conflicts.push(`- **${id}.${inLinks ? "links." : ""}${k}**: file has ${JSON.stringify(existing)}, run found ${show(f)}`);
+      if (!sameValue(existing, f.value, k === "website")) conflicts.push(`- **${id}.${inLinks ? "links." : ""}${k}**: file has ${JSON.stringify(existing)}, run found ${show(f)}`);
       continue;
     }
     if (inLinks) target.set(k, f.value);
@@ -314,7 +328,7 @@ for (const [id, e] of staged) {
           links = proot.get("links", true) as unknown as YAMLMap;
         }
         const cur = plain(links.get(k, true));
-        if (cur && cur !== f.value) conflicts.push(`- **people/${pid}.links.${k}**: file has ${cur}, run found ${show(f)}`);
+        if (cur && !sameValue(cur, f.value)) conflicts.push(`- **people/${pid}.links.${k}**: file has ${cur}, run found ${show(f)}`);
         if (cur) continue;
         links.set(k, f.value);
         let fs = proot.get("field_sources", true) as unknown as YAMLMap | undefined;
