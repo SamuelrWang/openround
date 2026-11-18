@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: stoik
 name: Stoik
 one_liner: Cyber insurance, prevention and in-house incident response for European SMEs
@@ -10,7 +10,9 @@ description: |-
 category: fintech
 tags:
   - cyber-insurance
+founded: 2021
 hq: Paris
+stage: Series C
 logo:
   file: logos/startups/stoik.png
   source_url: https://www.stoik.com/favicon/apple-touch-icon.png
@@ -27,11 +29,12 @@ found_via:
 review:
   - "note: Series B reported as EUR 25M by EU-Startups and $27M by TechCrunch; used TechCrunch USD. Series C EUR 20M, no USD figure given. No founding year found on any opened page. (https://news.google.com/rss/search?q=Stoik+cyber+insurance+raises)"
   - "note: Founding year not found on opened pages. (https://www.stoik.com/a-propos)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Series C is EUR 20M; USD figure not stated so amount left off. Founded 2021 by Jules Veyrat, Alexandre Andreini, Nicolas Sayer, Philippe Mangematin per search summary. Seedtable lists $23.5M/Kravis lead, judged unreliable. (https://seedtable.com/companies/stoik/funding-rounds/series-c-2026-01)"
+  - "note: Alven press release gives 2020 as founding year; 2021 used (Alven portfolio page, InsurerBrain). (https://alven.co/news/stoik-the-first-cyber-insurance-company-in-europe-closes-its-first-round-of-financing-with-a-e3-8-million-seed)"
 field_sources:
   description: stoi-k
   hq: stoi-k
+  founded: alven
 people:
   - person: jules-veyrat
     role: CEO and co-founder
@@ -43,11 +46,25 @@ people:
     founder: true
     source: stoi-k
     confidence: high
+  - person: alexandre-andreini
+    role: Co-founder
+    founder: true
+    source: insurerbrain
+    confidence: medium
+  - person: nicolas-sayer
+    role: Co-founder
+    founder: true
+    source: insurerbrain
+    confidence: medium
 rounds:
   - round: Series C
     date: 2026-01-20
     leads: []
-    investors: []
+    investors:
+      - impala
+      - opera-tech-ventures
+      - alven-2
+      - andreessen-horowitz
     source: financial-it-2026-01
     confidence: medium
   - round: Series B
@@ -83,4 +100,16 @@ sources:
     publisher: Financial IT
     kind: feed
     published: 2026-01-20
+    retrieved: 2026-11-18
+  alven:
+    url: https://alven.co/portfolio/stoik
+    title: https://alven.co/portfolio/stoik
+    publisher: Alven
+    kind: press
+    retrieved: 2026-11-18
+  insurerbrain:
+    url: https://www.insurerbrain.com/wiki/Stoïk
+    title: https://www.insurerbrain.com/wiki/Stoïk
+    publisher: InsurerBrain
+    kind: database
     retrieved: 2026-11-18

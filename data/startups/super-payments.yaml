@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: super-payments
 name: Super Payments
 one_liner: Payment processing with 0% pay-later, card and open banking fees
@@ -11,7 +11,9 @@ category: fintech
 tags:
   - payments
   - pay-later
+founded: 2022
 hq: London
+stage: Undisclosed
 logo:
   file: logos/startups/super-payments.png
   source_url: https://framerusercontent.com/images/iei23AVuUqGXH20UtOhiX1onw9A.png
@@ -29,11 +31,18 @@ found_via:
 review:
   - "note: UKTN/Business Live report GBP 22.5m for the Aug 2022 round; TechCrunch says $27M (used). Founder Samir Desai (Funding Circle co-founder). No founding year found. (https://news.google.com/rss/search?q=Super+Payments+raises)"
   - "note: About page names Samir Desai CBE (co-founder of Funding Circle) but does not state his Super role; not recorded as a founder. Founding year not found. (https://www.superpayments.com/about)"
-  - "not promoted: no sourced founding year"
+  - "note: Round is GBP 22.5m (USD 27M per TechCrunch); Sky News earlier reported about $30M at $60M pre-money, valuation unconfirmed by announcement. (https://www.finextra.com/newsarticle/40098/ex-funding-circle-chief-raises-30m-for-payments-startup---sky)"
 field_sources:
   total_raised_usd_m: super-payments
   description: super-payments
   hq: super-payments
+  founded: uktn
+people:
+  - person: samir-desai
+    role: Founder
+    founder: true
+    source: city-a-m
+    confidence: medium
 rounds:
   - round: Other
     date: 2022-08-17
@@ -41,6 +50,16 @@ rounds:
     leads: []
     investors: []
     source: techcrunch-2022-08
+    confidence: medium
+  - round: Pre-seed
+    date: 2022-08-17
+    amount_usd_m: 27
+    leads:
+      - accel
+    investors:
+      - union-square-ventures
+      - localglobe
+    source: uktn
     confidence: medium
 sources:
   superpayments-com:
@@ -61,4 +80,16 @@ sources:
     publisher: TechCrunch
     kind: feed
     published: 2022-08-17
+    retrieved: 2026-11-18
+  uktn:
+    url: https://www.uktech.news/fintech/super-payments-20220817
+    title: https://www.uktech.news/fintech/super-payments-20220817
+    publisher: UKTN
+    kind: press
+    retrieved: 2026-11-18
+  city-a-m:
+    url: https://www.cityam.com/?p=1866871
+    title: https://www.cityam.com/?p=1866871
+    publisher: City A.M.
+    kind: press
     retrieved: 2026-11-18

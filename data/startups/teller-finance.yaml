@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: teller-finance
 name: Teller Finance
 one_liner: Traditional and stablecoin loans with little or no collateral
@@ -11,6 +11,9 @@ category: fintech
 tags:
   - lending
   - stablecoin
+founded: 2020
+hq: San Francisco
+stage: Undisclosed
 logo:
   file: logos/startups/teller-finance.png
   source_url: https://www.teller.org/icon-512.png
@@ -30,11 +33,20 @@ review:
   - "note: Founded year and founders not on teller.org. (https://www.teller.org/)"
   - "note: Lead not stated; Business Insider 2022-03-09 confirms $6.85M. (https://news.google.com/rss/search?q=Teller+Finance+raises+seed)"
   - "note: No founders, founding year or HQ found on any page opened. (https://www.teller.org/)"
-  - "not promoted: no sourced founding year"
+  - "note: ZoomInfo lists Signum Capital as lead and $6.9M; CB Insights calls the round Series A/Seed. Lead per search summary of press: Blockchain Capital. (https://www.zoominfo.com/financial/teller/506752082)"
+  - "alt: founded = 2021 (https://ethereum.org/ml/apps/teller)"
 field_sources:
   description: teller-org
   links.x: teller-org
   links.linkedin: teller-org
+  founded: cb-insights
+  hq: vcbacked
+people:
+  - person: ryan-berkun
+    role: Founder and CEO
+    founder: true
+    source: coindesk
+    confidence: medium
 rounds:
   - round: Other
     date: 2022-02-24
@@ -44,6 +56,9 @@ rounds:
       - blockchain-capital
       - franklin-templeton
       - toyota-ventures
+      - bessemer-venture-partners
+      - upstart
+      - signum-capital
     source: finyear-2022-02
     confidence: medium
 sources:
@@ -59,4 +74,22 @@ sources:
     publisher: Finyear
     kind: press
     published: 2022-02-24
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/teller-finance
+    title: https://www.cbinsights.com/company/teller-finance
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  vcbacked:
+    url: https://www.vcbacked.co/company/teller-finance
+    title: https://www.vcbacked.co/company/teller-finance
+    publisher: VCBacked
+    kind: database
+    retrieved: 2026-11-18
+  coindesk:
+    url: https://hotfix.coindesk.com/business/2021/03/23/teller-finances-mainnet-launch-puts-nfts-to-work-but-not-how-you-expect
+    title: https://hotfix.coindesk.com/business/2021/03/23/teller-finances-mainnet-launch-puts-nfts-to-work-but-not-how-you-expect
+    publisher: CoinDesk
+    kind: press
     retrieved: 2026-11-18

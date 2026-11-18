@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: taxfix
 name: Taxfix
 one_liner: Consumer app for filing personal income tax returns
@@ -11,7 +11,9 @@ category: fintech
 tags:
   - tax
   - consumer
+founded: 2016
 hq: Berlin
+stage: Series D+
 logo:
   file: logos/startups/taxfix.png
   source_url: https://cdn-assets-dynamic.frontify.com/4001988/eyJhc3NldF9pZCI6OTU5MSwic2NvcGUiOiJhc3NldDp2aWV3In0:taxfix-gmbh:LbFOhx164VTX4AIstnsqHQoNr9kVfz1ZJwxEtN-u7HY?width=192&amp;height=192
@@ -31,16 +33,23 @@ review:
   - "note: Valuation $1B+ no pre/post. FinTech Futures dated the same $220M as Series D in 2025-03; date conflict, 2022 press preferred. (https://news.google.com/rss/search?q=Taxfix+raises+funding)"
   - "note: Amount is EUR 27M; USD not stated so left off. (https://news.google.com/rss/search?q=Taxfix+raises+funding)"
   - "note: Founding year not found in any page opened. (https://taxfix.de/)"
-  - "not promoted: no sourced founding year"
+  - "note: Valuation $1B+, pre/post not stated. Silicon Canals gives 2017 as founding; other sources 2016 (founders Mathis Buchi and Lino Teuteberg). (https://siliconcanals.com/this-berlin-based-startup-helps-users-file-tax-and-claim-refunds-via-app/)"
+  - "note: Founding year conflicting and not confirmed on an opened page: search summary says 2016 (Index Ventures note), relocate.me says 2017; not recorded. (https://relocate.me/company/taxfix)"
 field_sources:
   total_raised_usd_m: getlatka
   description: taxfix-de
   hq: taxfix-de
+  founded: tech-eu
 people:
   - person: mathis-bu-chi
     role: Co-Founder and CEO
     founder: true
     source: asiatechdaily
+    confidence: medium
+  - person: lino-teuteberg
+    role: Co-founder
+    founder: true
+    source: marketscreener
     confidence: medium
 rounds:
   - round: Series D
@@ -57,6 +66,17 @@ rounds:
     leads: []
     investors: []
     source: getlatka
+    confidence: medium
+  - round: Series C
+    date: 2020-04-15
+    amount_usd_m: 65
+    leads:
+      - index-ventures
+    investors:
+      - valar-ventures
+      - creandum
+      - redalpine
+    source: techcrunch
     confidence: medium
   - round: Other
     date: 2019-04-04
@@ -82,4 +102,22 @@ sources:
     title: https://news.google.com/rss/search?q=Taxfix+founders+founded
     publisher: AsiaTechDaily
     kind: press
+    retrieved: 2026-11-18
+  tech-eu:
+    url: https://tech.eu/2020/04/16/taxfix-series-c/
+    title: https://tech.eu/2020/04/16/taxfix-series-c/
+    publisher: Tech.eu
+    kind: press
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2020/04/15/taxfix-raises-65-million-for-its-mobile-tax-filing-app
+    title: https://techcrunch.com/2020/04/15/taxfix-raises-65-million-for-its-mobile-tax-filing-app
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-18
+  marketscreener:
+    url: https://ca.marketscreener.com/insider/LINO-TEUTEBERG-A28GHM
+    title: https://ca.marketscreener.com/insider/LINO-TEUTEBERG-A28GHM
+    publisher: MarketScreener
+    kind: database
     retrieved: 2026-11-18

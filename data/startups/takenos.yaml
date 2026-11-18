@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: takenos
 name: Takenos
 one_liner: Digital wallet for freelancers to get paid by foreign clients without fees
@@ -11,6 +11,9 @@ category: fintech
 tags:
   - payments
   - latam
+founded: 2022
+hq: Buenos Aires
+stage: Seed
 logo:
   file: logos/startups/takenos.png
   source_url: https://framerusercontent.com/images/yMENRR3qZy8FCvgnzjwDFMH3U.png
@@ -28,16 +31,42 @@ found_via:
 review:
   - "note: Argentina-based per Dealroom headline. No founding year found. (https://news.google.com/rss/search?q=Takenos+raises)"
   - "note: Founders, founding year and HQ not found on opened pages. (https://takenos.com/)"
-  - "not promoted: no sourced founding year"
+  - "note: Buenos Aires-based; founders Lucas Posada, Simon Bouche, Joaquin Herrera, Francisco Goulu per El Economista. Total US$12M per El Economista; iProfesional says Seed of $10M, CB Insights $5.08M. (https://eleconomista.com.ar/finanzas/takenos-levanta-us-7-millones-apuesta-mas-15-paises-america-latina-2027-n99427/amp)"
+  - "note: Startup-seeker lists only Bouché and Alessandro Prioni as founders. (https://startup-seeker.com/company/takenos~com)"
 field_sources:
   total_raised_usd_m: tokenpost-2026-11
   description: takenos-com
+  founded: latam-list
+  hq: el-cronista
+people:
+  - person: lucas-posada
+    role: Co-founder and CEO
+    founder: true
+    source: mastercard
+    confidence: medium
+  - person: simo-n-bouche
+    role: Co-founder and CMO
+    founder: true
+    source: mastercard
+    confidence: medium
+  - person: joaqui-n-herrera
+    role: Co-founder
+    founder: true
+    source: iprofesional
+    confidence: medium
+  - person: francisco-goulu
+    role: Co-founder
+    founder: true
+    source: iprofesional
+    confidence: medium
 rounds:
   - round: Seed
     date: 2026-11-04
     amount_usd_m: 7
     leads: []
-    investors: []
+    investors:
+      - north-island-ventures
+      - road-capital-management
     source: tokenpost-2026-11
     confidence: medium
   - round: Seed
@@ -46,7 +75,13 @@ rounds:
     leads:
       - variant
       - lattice-2
-    investors: []
+    investors:
+      - reverie
+      - north-island-ventures
+      - refract-vc
+      - gumi-cryptos-capital
+      - nascent
+      - polaris
     source: tokenpost-2026-11
     confidence: medium
 sources:
@@ -62,4 +97,28 @@ sources:
     publisher: TOKENPOST
     kind: feed
     published: 2026-11-07
+    retrieved: 2026-11-18
+  latam-list:
+    url: https://latamlist.com/takenos-raises-5m-seed-round-co-led-by-variant-and-lattice/
+    title: https://latamlist.com/takenos-raises-5m-seed-round-co-led-by-variant-and-lattice/
+    publisher: LatAm List
+    kind: press
+    retrieved: 2026-11-18
+  el-cronista:
+    url: https://www.cronista.com/brand-strategy/egresados-de-digital-house-crean-una-fintech-para-que-freelancers-cobren-sus-servicios-en-el-exterior
+    title: https://www.cronista.com/brand-strategy/egresados-de-digital-house-crean-una-fintech-para-que-freelancers-cobren-sus-servicios-en-el-exterior
+    publisher: El Cronista
+    kind: press
+    retrieved: 2026-11-18
+  mastercard:
+    url: https://www.mastercard.com/news/latin-america/es/sala-de-prensa/comunicados-de-prensa/pr-es/2025/febrero/takenos-lanza-la-spicy-card-nueva-tarjeta-mastercard-para-trabajadores-globales
+    title: https://www.mastercard.com/news/latin-america/es/sala-de-prensa/comunicados-de-prensa/pr-es/2025/febrero/takenos-lanza-la-spicy-card-nueva-tarjeta-mastercard-para-trabajadores-globales
+    publisher: Mastercard
+    kind: press
+    retrieved: 2026-11-18
+  iprofesional:
+    url: https://www.iprofesional.com/tecnologia/421949-fintech-argentina-lanza-con-mastercard-tarjeta-prepaga-para-freelancers
+    title: https://www.iprofesional.com/tecnologia/421949-fintech-argentina-lanza-con-mastercard-tarjeta-prepaga-para-freelancers
+    publisher: iProfesional
+    kind: press
     retrieved: 2026-11-18
