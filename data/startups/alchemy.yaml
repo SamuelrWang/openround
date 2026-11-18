@@ -1,18 +1,30 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: alchemy
 name: Alchemy
 one_liner: Blockchain RPC, data APIs and developer tools across 100-plus chains
+description: |-
+  Alchemy is a web3 development platform that provides the tools and infrastructure developers need to build blockchain applications.
+
+  Its company page names Nikil Viswanathan as co-founder and CEO and Joe Lau as co-founder and president, and says Alchemy was founded in 2017.
 category: crypto
 tags:
   - rpc
   - developer-tools
+founded: 2017
+hq: San Francisco
+stage: Series C
 logo:
   file: logos/startups/alchemy.svg
   source_url: https://media.alchemy.com/1699253173-alchemy-logo.svg
   retrieved: 2026-11-18
 links:
   website: https://www.alchemy.com/
+  careers: https://www.alchemy.com/careers
+  x: https://twitter.com/Alchemy
+  linkedin: https://www.linkedin.com/company/alchemyinc
+  github: https://github.com/alchemyplatform
+  youtube: https://www.youtube.com/@AlchemyPlatform
 last_verified: 2026-11-17
 source: alchemy-com
 confidence: high
@@ -27,13 +39,114 @@ found_via:
     url: https://lsvp.com/companies/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: TechCrunch Oct 2021 states about $345M raised since 2017 inception (as of then, not current total). Founded year taken from article's 2017 inception reference. (https://techcrunch.com/2021/10/28/aws-for-blockchain-alchemy-boost-valuation-to-3-5b-with-250m-raise/)"
+  - "note: Feed headlines dated 2025-2026 (Yahoo Finance, Blockworks) about a $200M raise were not opened; dates looked like feed metadata, no 2025-26 round confirmed. (https://news.google.com/rss/search?q=Alchemy+blockchain+raised+valuation)"
+  - "note: Page states a $505 million valuation without pre/post basis; left off round. (https://techcrunch.com/2021/04/28/alchemy-raises-80m-at-a-505m-valuation-to-be-the-aws-for-blockchain/)"
+  - "note: Page says round values the company at $3.5 billion, no pre/post basis; left off round. (https://techcrunch.com/2021/10/28/aws-for-blockchain-alchemy-boost-valuation-to-3-5b-with-250m-raise/)"
+  - "note: Article calls it Series C1; valuation $10.2B with no pre/post basis, left off round. Lightspeed and Silver Lake described as co-leading. (https://techcrunch.com/2022/02/08/alchemy-which-aims-to-be-the-de-facto-platform-for-developers-to-build-on-web3-raises-another-200m-and-is-now-valued-at-10-2b/)"
+  - "note: LSVP investor page reportedly gives founding year 2020; company page says 2017 (kept). (https://lsvp.com/company/alchemy/)"
+  - "note: HQ San Francisco taken from the company page's structured data, no visible HQ sentence. (https://alchemy.com/company)"
+field_sources:
+  founded: alchemy
+  description: alchemy
+  hq: alchemy
+  links.careers: alchemy
+  links.x: alchemy
+  links.linkedin: alchemy
+  links.github: alchemy
+  links.youtube: alchemy
+people:
+  - person: nikil-viswanathan
+    role: CEO
+    founder: true
+    source: alchemy
+    confidence: high
+  - person: joe-lau
+    role: President
+    founder: true
+    source: alchemy
+    confidence: high
+rounds:
+  - round: Series C
+    date: 2022-02-08
+    amount_usd_m: 200
+    leads:
+      - lightspeed-venture-partners
+      - silver-lake
+    investors:
+      - andreessen-horowitz
+      - coatue
+      - dfj
+      - pantera-capital
+      - addition
+    source: techcrunch-2022-02
+    confidence: medium
+  - round: Series C
+    date: 2021-10-28
+    amount_usd_m: 250
+    leads:
+      - andreessen-horowitz
+    investors:
+      - lightspeed-venture-partners
+      - redpoint-2
+      - coatue
+      - addition
+      - dfj
+      - pantera-capital
+    source: techcrunch-2021-10
+    confidence: medium
+  - round: Series B
+    date: 2021-04-28
+    amount_usd_m: 80
+    leads:
+      - coatue
+      - addition
+    investors:
+      - dfj-growth
+      - k5-global
+      - the-chainsmokers
+      - jared-leto
+      - glazer-family
+      - jerry-yang
+      - pantera-capital
+      - coinbase-2
+      - signalfire
+      - samsung
+      - stanford-university
+      - reid-hoffman
+    source: techcrunch-2021-04
+    confidence: medium
 sources:
   alchemy-com:
     url: https://www.alchemy.com/
     title: Alchemy — one-liner source
     publisher: alchemy.com
     kind: company
+    retrieved: 2026-11-18
+  alchemy:
+    url: https://alchemy.com/company
+    title: https://alchemy.com/company
+    publisher: Alchemy
+    kind: company
+    retrieved: 2026-11-18
+  techcrunch-2021-04:
+    url: https://techcrunch.com/2021/04/28/alchemy-raises-80m-at-a-505m-valuation-to-be-the-aws-for-blockchain/
+    title: Alchemy raises $80M at a $505M valuation to be the 'AWS for blockchain'
+    publisher: TechCrunch
+    kind: press
+    published: 2021-04-28
+    retrieved: 2026-11-18
+  techcrunch-2021-10:
+    url: https://techcrunch.com/2021/10/28/aws-for-blockchain-alchemy-boost-valuation-to-3-5b-with-250m-raise/
+    title: AWS for blockchain Alchemy boosts valuation to $3.5B with $250M raise
+    publisher: TechCrunch
+    kind: press
+    published: 2021-10-28
+    retrieved: 2026-11-18
+  techcrunch-2022-02:
+    url: https://techcrunch.com/2022/02/08/alchemy-which-aims-to-be-the-de-facto-platform-for-developers-to-build-on-web3-raises-another-200m-and-is-now-valued-at-10-2b/
+    title: Alchemy ... raises another $200M and is now valued at $10.2B
+    publisher: TechCrunch
+    kind: press
+    published: 2022-02-08
     retrieved: 2026-11-18
