@@ -1,16 +1,24 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: sierra-space
 name: Sierra Space
 one_liner: Satellites, spaceplanes, propulsion and orbital infrastructure for defense
+description: |-
+  Sierra Space is a privately held aerospace and space technologies company headquartered in Louisville, Colorado. It builds the Dream Chaser spaceplane, selected by NASA for International Space Station resupply under the Commercial Resupply Services 2 contract, and the LIFE inflatable habitat for commercial space stations.
+
+  The company was spun off from Sierra Nevada Corporation in April 2021. Milestones include assembly of the first Dream Chaser, Tenacity, in November 2023, a full-scale LIFE habitat burst test in January 2024, and a $550 million Series C in March 2026.
 category: space
 tags:
   - satellites
   - spaceplanes
+founded: 2021
+hq: Louisville, Colorado
+stage: Undisclosed
 logo:
   file: logos/startups/sierra-space.png
   source_url: https://www.google.com/s2/favicons?domain=www.sierraspace.com&sz=128
   retrieved: 2026-11-18
+total_raised_usd_m: 1700
 links:
   website: https://www.sierraspace.com/
 last_verified: 2026-11-17
@@ -23,13 +31,102 @@ found_via:
 review:
   - has_parent
   - one_liner_from_directory
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Series B valuation $5.3B stated without pre/post; Series A valuation $4.5B (Euronews, Bloomberg 2021-11-19) no pre/post; March 2026 valuation $8B no pre/post (Bloomberg Government). Left off rounds. (https://news.bgov.com/private-equity/sierra-space-raises-550-million-lifting-value-to-8-billion)"
+  - "note: Wikipedia lists parent as Sierra Nevada Corporation (spin-off, April 2021); independence/ownership to verify. (https://en.wikipedia.org/wiki/Sierra_Space)"
+  - "note: 2021 Series A: Euronews says led by General Atlantic, Coatue and Moore Strategic; Bloomberg title says General Atlantic, Coatue bet values at $4.5B. (https://www.bloomberg.com/news/articles/2021-11-19/general-atlantic-coatue-bet-values-sierra-space-at-4-5-billion)"
+  - "note: Series A date set to 2021-11-19 per Bloomberg article URL date; round type 'Series A' per Satellite Today wording of 'combined Series A and B'. (https://www.satellitetoday.com/space-exploration/2023/09/27/sierra-space-raises-290m-series-b-round-at-5-3b-valuation/)"
+  - "note: Wikipedia founder listing carries a citation-needed tag per search summary; CEO sources conflict (Tom Vice 2021, then Fatih Ozmen, then Jablonsky Feb 2026 per Wikipedia). (https://en.wikipedia.com/wiki/Sierra_Space)"
+field_sources:
+  founded: wikipedia
+  total_raised_usd_m: satellite-today-2023-09
+  description: wikipedia
+  hq: wikipedia
+people:
+  - person: eren-ozmen
+    role: Co-founder
+    founder: true
+    source: wikipedia
+    confidence: medium
+  - person: fatih-ozmen
+    role: Co-founder, Chair
+    founder: true
+    source: wikipedia
+    confidence: medium
+  - person: dan-jablonsky
+    role: CEO
+    founder: false
+    source: wikipedia
+    confidence: medium
+rounds:
+  - round: Other
+    date: 2026-03-05
+    amount_usd_m: 550
+    leads:
+      - luminarx-capital-management
+    investors:
+      - general-atlantic
+      - coatue
+      - moore-strategic-ventures
+    source: bloomberg-government-2026-03
+    confidence: high
+  - round: Series B
+    date: 2023-09-27
+    amount_usd_m: 290
+    leads:
+      - mufg-bank
+      - kanematsu-corporation
+      - tokio-marine-nichido-fire-insurance
+    investors:
+      - general-atlantic
+      - coatue
+      - moore-strategic-ventures
+      - blackrock-private-equity-partners
+      - ae-industrial-partners
+    source: satellite-today-2023-09
+    confidence: high
+  - round: Series A
+    date: 2021-11-19
+    amount_usd_m: 1400
+    leads:
+      - general-atlantic
+      - coatue
+      - moore-strategic-ventures
+    investors:
+      - blackrock-private-equity-partners
+      - ae-industrial-partners
+    source: euronews-2021-11
+    confidence: medium
 sources:
   sierraspace-com:
     url: https://www.sierraspace.com/
     title: Sierra Space — one-liner source
     publisher: sierraspace.com
     kind: company
+    retrieved: 2026-11-18
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/Sierra_Space
+    title: https://en.wikipedia.org/wiki/Sierra_Space
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-18
+  satellite-today-2023-09:
+    url: https://www.satellitetoday.com/space-exploration/2023/09/27/sierra-space-raises-290m-series-b-round-at-5-3b-valuation/
+    title: https://www.satellitetoday.com/space-exploration/2023/09/27/sierra-space-raises-290m-series-b-round-at-5-3b-valuation/
+    publisher: Satellite Today
+    kind: press
+    published: 2023-09-27
+    retrieved: 2026-11-18
+  euronews-2021-11:
+    url: https://www.euronews.com/next/2021/11/20/sierra-space-funding
+    title: Sierra Space funding
+    publisher: Euronews
+    kind: press
+    published: 2021-11-19
+    retrieved: 2026-11-18
+  bloomberg-government-2026-03:
+    url: https://news.bgov.com/private-equity/sierra-space-raises-550-million-lifting-value-to-8-billion
+    title: Sierra Space Raises $550 Million, Lifting Value to $8 Billion
+    publisher: Bloomberg Government
+    kind: press
+    published: 2026-03-05
     retrieved: 2026-11-18
