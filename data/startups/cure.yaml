@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: cure
 name: Cure
 one_liner: Platform connecting pharmacies with delivery partners to sell online
@@ -11,7 +11,9 @@ category: healthcare
 tags:
   - pharmacy
   - delivery
+founded: 2021
 hq: Berlin
+stage: Undisclosed
 logo:
   file: logos/startups/cure.png
   source_url: https://cdn.prod.website-files.com/634fcd644ba948c301b88882/635b7ab9622b05849507fae0_CURE_Webclip.png
@@ -31,11 +33,13 @@ review:
   - "note: Footer reads CURE Group GmbH (Germany). Abstract Ventures lists Cure at getcure.app as Seed. Founding year not found. (https://www.abstract.com/companies-list/)"
   - "note: Matched to getcure.app by German CURE Group GmbH footer; investors and round name not read. (https://getcure.app/home-english)"
   - "note: No founding year found. (https://www.getcure.app/newsroom/alle-neuigkeiten)"
-  - "not promoted: no sourced founding year"
+  - "note: Series A is EUR 15M per release (USD not stated, left off); VCBacked dates it Sept 2022 and lists the co-investors; Pitchbook gives $14.8M; one aggregator lists a separate $4.7M seed Feb 2022. Dealroom founded 2007 looks wrong. (https://www.vcbacked.co/company/cure-one-app-all-things-health)"
+  - "note: Founding date Dec/autumn 2021 per search snippets; founders Ali El-Ali (CEO) and Manuel Aberle (COO) per PressBox release. (https://pressebox.com/pressrelease/cure-group-gmbh/healthcare-on-demand-app-cure-raises-15m-in-series-a-led-by-breega-and-aims-to-develop-its-one-stop-shop-healthcare-platform/boxid/1127736)"
 field_sources:
   description: cure
   hq: cure
   links.linkedin: getcure-app
+  founded: startbase
 people:
   - person: ali-el-ali
     role: CEO
@@ -54,6 +58,17 @@ rounds:
     leads: []
     investors: []
     source: business-insider-2022-09
+    confidence: medium
+  - round: Series A
+    date: "2022"
+    leads:
+      - breega
+    investors:
+      - craft-ventures
+      - fjlabs
+      - pi-labs
+      - artis-ventures
+    source: cure-group-gmbh
     confidence: medium
 sources:
   getcure-app:
@@ -74,4 +89,16 @@ sources:
     publisher: Business Insider
     kind: press
     published: 2022-09-15
+    retrieved: 2026-11-18
+  startbase:
+    url: https://www.startbase.com/news/apotheken-lieferdienst-cure-erhaelt-vier-millionen-euro/
+    title: https://www.startbase.com/news/apotheken-lieferdienst-cure-erhaelt-vier-millionen-euro/
+    publisher: Startbase
+    kind: press
+    retrieved: 2026-11-18
+  cure-group-gmbh:
+    url: https://pressebox.com/pressrelease/cure-group-gmbh/healthcare-on-demand-app-cure-raises-15m-in-series-a-led-by-breega-and-aims-to-develop-its-one-stop-shop-healthcare-platform/boxid/1127736
+    title: Healthcare on-demand app CURE raises 15M in Series A led by Breega
+    publisher: CURE Group GmbH
+    kind: company
     retrieved: 2026-11-18
