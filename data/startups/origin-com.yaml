@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: origin-com
 name: Origin
 one_liner: Monitors AI agents across an organization and investigates unexpected behavior in traces
@@ -12,6 +12,7 @@ tags:
   - agent-monitoring
   - traces
 founded: 2020
+stage: Undisclosed
 links:
   website: https://www.originhq.com/
   careers: https://www.originhq.com/careers
@@ -29,7 +30,9 @@ review:
   - "note: A Fortune article on 'Origin' $30M raise (benefits platform) is a different company; no facts taken."
   - "note: Several unrelated companies are named Origin; originhq.com matches the recorded site and Sequoia portfolio entry. Founded year rests on Sequoia page only (shows Founded 2020). (https://sequoiacap.com/companies/originhq)"
   - "note: Sequoia page lists him as Founder (no title); Origin news post calls him CEO of Origin (https://www.originhq.com/news/birgit-troy-chief-operating-officer)."
-  - "not promoted: no sourced round"
+  - "note: Fortune's $30M Origin raise (March 2026) is an AI benefits platform, a different company; nothing taken. (https://news.google.com/rss/search?q=Origin+originhq+raises+funding)"
+  - "note: Headline on the Origin news page is labelled Prelude Security (apparent former name); round type not stated, recorded as Other. Press release itself (Business Wire) not opened. (https://www.originhq.com/news)"
+  - "note: originhq.com/about returned 403; nothing new found. (https://www.originhq.com/about)"
 field_sources:
   founded: sequoia-capital
   description: originhq-com
@@ -47,6 +50,17 @@ people:
     founder: false
     source: origin
     confidence: high
+rounds:
+  - round: Other
+    date: 2025-09-25
+    amount_usd_m: 16
+    leads:
+      - brightmind-partners
+    investors:
+      - sequoia
+      - insight-partners
+    source: origin-2025-09
+    confidence: medium
 sources:
   originhq-com:
     url: https://www.originhq.com/
@@ -66,3 +80,10 @@ sources:
     publisher: Origin
     kind: company
     retrieved: 2026-11-17
+  origin-2025-09:
+    url: https://www.originhq.com/news
+    title: "Origin news: Additional $16M Investment Led by Brightmind Partners"
+    publisher: Origin
+    kind: company
+    published: 2025-09-25
+    retrieved: 2026-11-18
