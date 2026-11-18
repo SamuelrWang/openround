@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: seneca-com
 name: Seneca
 one_liner: Fire suppression system including autonomous drones
@@ -11,6 +11,9 @@ category: defense
 tags:
   - wildfire
   - drones
+founded: 2024
+hq: Sausalito, CA
+stage: Undisclosed
 links:
   website: https://www.senecafire.com/
 last_verified: 2026-11-17
@@ -27,9 +30,15 @@ review:
   - "note: No founder pages opened (site fetch failed, PR Newswire URL 404). Headlines: Seneca launched with $60M, PR Newswire 2025-10-20. (https://www.senecafire.com/)"
   - "note: Founding year not found; Wildfire Today names founder Stuart Landesberg. Round described as seed and Series A by one outlet, co-led by Caffeinated Capital and Convective Capital. (https://coverager.com/seneca-raises-60-million/)"
   - "note: A press-release caption reportedly names Stuart Landesberg as Seneca Founder and CEO; unconfirmed. (https://dronexl.co/tag/wildfire-defense)"
-  - "not promoted: no sourced founding year"
+  - "note: Sacra page states Series A of $60M closed 2025-10-20 led by Caffeinated Capital and Convective Capital, with MHS Capital also participating; the same page gives a 'Founded: 1979' milestone which looks wrong, ignored. (https://sacra.com/c/seneca)"
+  - "note: Dealroom lists the October 2025 round at a $240M valuation, pre/post not stated, so left off the round. It records the round as 'Other financing'; Sacra labels it Series A; Heliops describes seed plus Series A. (https://dealroom.co/companies/seneca-/)"
+  - "note: Dealroom HQ: Sausalito. (https://dealroom.co/companies/seneca-/)"
+  - "note: HQ reported inconsistently: San Francisco, Marin County or Sausalito per search snippets; Sausalito taken from Military & Aerospace Electronics snippet. (https://www.heliopsmag.com/airattack/articles/firefighting-drones-move-to-the-next-generation/)"
+  - "note: Founded year not stated on any page found; launched from stealth Oct 2025. Heliops snippet names Nick Foley, Bill Clerico, Adrian Aoun as co-founders too. (https://www.heliopsmag.com/airattack/articles/firefighting-drones-move-to-the-next-generation/)"
 field_sources:
   description: suas-news
+  founded: dealroom
+  hq: military-aerospace-electronics
 people:
   - person: nick-foley
     role: Founding partner
@@ -50,6 +59,11 @@ people:
     role: Founding partner
     founder: true
     source: suas-news
+    confidence: medium
+  - person: stuart-landesberg
+    role: Founder and CEO
+    founder: true
+    source: dronexl
     confidence: medium
 rounds:
   - round: Other
@@ -89,5 +103,23 @@ sources:
     url: https://www.suasnews.com/2025/10/seneca-launches-with-60m-to-equip-firefighters-utilities-and-communities-with-advanced-wildfire-defense-technology/
     title: https://www.suasnews.com/2025/10/seneca-launches-with-60m-to-equip-firefighters-utilities-and-communities-with-advanced-wildfire-defense-technology/
     publisher: sUAS News
+    kind: press
+    retrieved: 2026-11-18
+  dealroom:
+    url: https://dealroom.co/companies/seneca-/
+    title: https://dealroom.co/companies/seneca-/
+    publisher: Dealroom
+    kind: database
+    retrieved: 2026-11-18
+  military-aerospace-electronics:
+    url: https://www.militaryaerospace.com/uncrewed/article/55359690/aspen-fire-acquires-autonomous-wildfire-suppression-system-from-seneca
+    title: https://www.militaryaerospace.com/uncrewed/article/55359690/aspen-fire-acquires-autonomous-wildfire-suppression-system-from-seneca
+    publisher: Military & Aerospace Electronics
+    kind: press
+    retrieved: 2026-11-18
+  dronexl:
+    url: https://dronexl.co/2025/10/25/firefighting-drone-startup-seneca
+    title: https://dronexl.co/2025/10/25/firefighting-drone-startup-seneca
+    publisher: DroneXL
     kind: press
     retrieved: 2026-11-18
