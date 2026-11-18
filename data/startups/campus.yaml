@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: campus
 name: Campus
 legal_name: CampusGroup, Inc.
@@ -11,7 +11,9 @@ description: |-
 category: education
 tags:
   - online-college
+founded: 2016
 hq: Sacramento, California
+stage: Series B
 logo:
   file: logos/startups/campus.png
   source_url: https://www.google.com/s2/favicons?domain=campus.edu&sz=128
@@ -40,13 +42,16 @@ review:
   - "note: Series A extension. (https://techcrunch.com/2024/04/23/campus-a-community-college-startup-receives-23m-series-a-extension-led-by-founders-fund/)"
   - "note: Headline 'General Catalyst Leads $46 Million Investment'; no explicit 'led by' sentence in body. Page lists existing backers incl. Founders Fund, 8VC, Sam Altman, Jason Citron. (https://campus.edu/blog/press-release/general-catalyst-leads-46-million-investment-in-2-year-college-built-for-gen-z)"
   - "note: Search snippets say Campus acquired a California community college in 2022; no founding year found on opened pages. (https://techcrunch.com/2024/04/23/campus-a-community-college-startup-receives-23m-series-a-extension-led-by-founders-fund)"
-  - "not promoted: no sourced founding year"
   - "note: Existing rounds left as is; not re-verified this pass. (https://campus.edu/blog/press-release/general-catalyst-leads-46-million-investment-in-2-year-college-built-for-gen-z)"
   - "note: Wikipedia: college founded 1965 as MTI Business School by Arnold and Euna Zimmerman; renamed Campus Dec 2022; Oyerinde (CampusGroup) acquired controlling interest in 2022. (https://en.wikipedia.org/wiki/Campus_(college))"
   - "note: Founded year not settled: sources say 2016 (tied to Campuswire), 2021 or 2022 (rename Dec 2022). Left empty. (https://multiples.vc/private-comps/campus)"
   - "note: No valuation found for the Series B; aggregator shows pre/post blank. (https://multiples.vc/private-comps/campus)"
   - "note: Series B $46M Mar 20 2025 led by General Catalyst; participants include Founders Fund, 8VC, Bloomberg Beta, Rethink Education (snippet); matches existing record. (https://www.govtech.com/education/higher-ed/online-community-college-raises-46m-from-sam-altman-investors)"
   - "note: Founded year ambiguous: a search result says Oyerinde started the first iteration in 2016 (Campuswire software), another dates the launch to 2020; Campus bought MTI College in 2022. Not on an opened page, left empty. (https://mastersofscale.com/how-campus-won-over-sam-altman-shaq/)"
+  - "note: Round label and lead not stated on the page; the 2024 round is called a Series A extension by TechCrunch, so this is probably the Series A, left as Other. Date is the article date. (https://pulse2.com/campus-edu-29-million-funding/)"
+  - "note: Founded year conflicts: 2016 (AJC, Multiples, Tryfundable; software origin), 2020 (profile), 2021 (Multiples), 2022 (college launch after acquiring MTI College, founded 1965). 2016 chosen as best-sourced press value. (https://multiples.vc/private-comps/campus)"
+  - "note: Founded year left empty: first iteration 2016 per Masters of Scale snippet; college launched 2020 in one source; Campus acquired MTI College (founded 1965) in 2022 and renamed Dec 2022. (https://mastersofscale.com/how-campus-won-over-sam-altman-shaq/)"
+  - "note: Wikipedia: MTI Business School founded 1965 by Arnold and Euna Zimmerman, renamed Campus Dec 2022; Oyerinde founded Campuswire, not the college. (https://en.wikipedia.org/wiki/Campus_(college))"
 field_sources:
   legal_name: campus-edu
   description: campus-edu
@@ -54,6 +59,7 @@ field_sources:
   links.linkedin: campus-edu
   links.youtube: campus-edu
   hq: wikipedia
+  founded: atlanta-journal-constitution
 people:
   - person: tade-oyerinde
     role: Founder and CEO
@@ -77,6 +83,22 @@ rounds:
     investors:
       - 8vc
     source: techcrunch-2024-04
+    confidence: medium
+  - round: Other
+    date: 2023-05-08
+    amount_usd_m: 29
+    leads: []
+    investors:
+      - jason-citron
+      - sam-altman
+      - dylan-field
+      - lachy-groom
+      - bloomberg-beta
+      - founders-fund
+      - rethink-education
+      - reach-capital
+      - precursor-ventures
+    source: pulse-2-0-2023-05
     confidence: medium
   - round: Series A
     date: "2023"
@@ -119,4 +141,17 @@ sources:
     title: https://en.wikipedia.org/wiki/Campus_(college)
     publisher: Wikipedia
     kind: database
+    retrieved: 2026-11-18
+  atlanta-journal-constitution:
+    url: https://www.ajc.com/news/business/campus-an-online-college-backed-by-shaq-and-sam-altman-opens-atlanta-office/5LGDPQ3ZPFGSNPYRHJTHQ5EC2E
+    title: https://www.ajc.com/news/business/campus-an-online-college-backed-by-shaq-and-sam-altman-opens-atlanta-office/5LGDPQ3ZPFGSNPYRHJTHQ5EC2E
+    publisher: Atlanta Journal-Constitution
+    kind: press
+    retrieved: 2026-11-18
+  pulse-2-0-2023-05:
+    url: https://pulse2.com/campus-edu-29-million-funding/
+    title: "Campus.edu: $29 Million Secured To Make Community College More Accessible"
+    publisher: Pulse 2.0
+    kind: press
+    published: 2023-05-08
     retrieved: 2026-11-18
