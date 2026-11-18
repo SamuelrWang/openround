@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: ridgeline
 name: Ridgeline
 one_liner: Front-to-back system of record for investment managers with embedded AI
@@ -10,7 +10,9 @@ description: |-
 category: fintech
 tags:
   - investment-management
+founded: 2017
 hq: Incline Village
+stage: Series D+
 logo:
   file: logos/startups/ridgeline.png
   source_url: https://cdn.prod.website-files.com/6126ab68c73f925bdc355c97/619c83bbd8ad3f0844ee2eb3_webclip.png
@@ -30,19 +32,30 @@ review:
   - "note: Valuation $1.425B per GlobeNewswire/Pulse 2.0 headline ($1.4B per Wealth Management); pre/post not stated so not set on round. (https://news.google.com/rss/search?q=Ridgeline+ai+raises+Series)"
   - "note: Bloomberg headline says founder Duffield (Workday co-founder) minted his third billion-dollar firm; investors not read. (https://news.google.com/rss/search?q=Ridgeline+ai+raises+Series)"
   - "note: Founders and founding year not found; site names only Jack Lynch, Head of Strategy. Crunchbase blocked (403). (https://ridgeline.ai/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Founded 2017 by Dave Duffield (chairman); CEO Dave Blair; Incline Village NV, per search summary. (https://www.billionaires.africa/2026/09/22/workdays-dave-duffield-85-builds-a-third-1-billion-company/)"
+  - "note: $1.425B valuation, pre/post not stated; some outlets report Sep 23. (https://www.fintechfutures.com/venture-capital-funding/ridgeline-raises-250m-series-e)"
+  - "note: Some directories list 2018 as founded year. (https://www.cbinsights.com/company/ridgeline-1)"
 field_sources:
   description: ridgeline-ai
   hq: ridgeline-ai
   links.linkedin: ridgeline-ai
   links.youtube: ridgeline-ai
+  founded: pulse-2-0
+people:
+  - person: dave-duffield
+    role: Founder and Chairman
+    founder: true
+    source: pulse-2-0
+    confidence: high
 rounds:
   - round: Series E
     date: 2026-09-16
     amount_usd_m: 250
     leads: []
-    investors: []
+    investors:
+      - dave-duffield
+      - motley-fool-ventures
+      - patrick-o-shaughnessy
     source: globenewswire-2026-09
     confidence: medium
 sources:
@@ -58,4 +71,10 @@ sources:
     publisher: GlobeNewswire
     kind: company
     published: 2026-09-16
+    retrieved: 2026-11-18
+  pulse-2-0:
+    url: https://pulse2.com/ridgeline-raises-250-million-series-e-at-1-425-billion-valuation-to-expand-ai-native-investment-management-platform/
+    title: https://pulse2.com/ridgeline-raises-250-million-series-e-at-1-425-billion-valuation-to-expand-ai-native-investment-management-platform/
+    publisher: Pulse 2.0
+    kind: press
     retrieved: 2026-11-18

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: rainforest
 name: Rainforest
 one_liner: Payfac-as-a-service embedded payments for vertical SaaS companies
@@ -11,6 +11,8 @@ category: fintech
 tags:
   - payfac
   - embedded-payments
+founded: 2022
+stage: Series B
 logo:
   file: logos/startups/rainforest.png
   source_url: https://cdn.prod.website-files.com/682cdc7097ff49cf0ef60212/69cac67b30dd676e256f102c_Rainforest%20Pay%20web%20preview.png
@@ -29,16 +31,52 @@ found_via:
 review:
   - "note: No funding or founding year found: Google News feed rate-limited (429) and company about page lacked data. Left empty."
   - "note: No founder, founding year or HQ found on pages opened this session. (https://www.rainforestpay.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: salestools.io profile lists 2020 as founded; AJC and CB Insights say 2022. Atlanta-based. (https://salestools.io/pt/report/rainforest-29m-series-b-september-2025)"
+  - "note: Founded year conflicts across databases: 2020, 2021 (Accel jobs), 2022. No primary source; left empty. HQ Atlanta in one snippet, unconfirmed. (https://www.cbinsights.com/company/rainforest-1)"
 field_sources:
   description: rainforestpay-com
   links.careers: rainforestpay-com
   links.linkedin: rainforestpay-com
+  founded: atlanta-journal-constitution
+people:
+  - person: joshua-silver
+    role: Founder and CEO
+    founder: true
+    source: rainforest
+    confidence: high
+rounds:
+  - round: Series B
+    date: 2025-09-08
+    amount_usd_m: 29
+    leads:
+      - matrix-partners
+      - infinity-ventures
+    investors: []
+    source: business-wire-2025-09
+    confidence: high
 sources:
   rainforestpay-com:
     url: https://www.rainforestpay.com/
     title: Rainforest — one-liner source
     publisher: rainforestpay.com
+    kind: company
+    retrieved: 2026-11-18
+  atlanta-journal-constitution:
+    url: https://ajc.com/business/2025/09/this-atlanta-tech-startup-raised-29-million-in-a-matter-of-weeks
+    title: https://ajc.com/business/2025/09/this-atlanta-tech-startup-raised-29-million-in-a-matter-of-weeks
+    publisher: Atlanta Journal-Constitution
+    kind: press
+    retrieved: 2026-11-18
+  business-wire-2025-09:
+    url: https://www.businesswire.com/news/home/20250908143729/en/Rainforest-Raises-29M-Series-B-to-Scale-Seamless-Embedded-Payments-for-Vertical-SaaS-Platforms
+    title: Rainforest Raises $29M Series B to Scale Seamless Embedded Payments for Vertical SaaS Platforms
+    publisher: Business Wire
+    kind: company
+    published: 2025-09-08
+    retrieved: 2026-11-18
+  rainforest:
+    url: https://rainforestpay.com/blog/why-i-started-rainforest
+    title: https://rainforestpay.com/blog/why-i-started-rainforest
+    publisher: Rainforest
     kind: company
     retrieved: 2026-11-18

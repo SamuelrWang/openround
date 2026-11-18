@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: rainbow-com
 name: Rainbow
 one_liner: Specialized underwriting for restaurants and beauty and wellness businesses
@@ -11,6 +11,9 @@ category: fintech
 tags:
   - insurance
   - mgu
+founded: 2022
+hq: San Francisco
+stage: Series A
 logo:
   file: logos/startups/rainbow-com.png
   source_url: https://cdn.prod.website-files.com/6769b9aeec67789d18aafc30/6769b9aeec67789d18aafcf8_rainbow-icon.png
@@ -32,11 +35,14 @@ review:
   - "note: Founding year not stated on pages opened; about page names founders Bobby Touran, Jamie Hankinson, Shalom Yiblet. (https://www.userainbow.com/about)"
   - "note: Wikidata name match flag in YAML is a different company; this Rainbow is the userainbow.com insurance MGU."
   - "note: Founding year and HQ not found. (https://www.userainbow.com/about)"
-  - "not promoted: no sourced founding year"
+  - "note: CB Insights lists founded 2021; Business Wire says 2022. HQ San Francisco per search summary; total $20M. (https://www.cbinsights.com/company/rainbow-7)"
+  - "note: CB Insights and Coverager list 2021 as founded year. (https://www.cbinsights.com/company/rainbow-7)"
 field_sources:
   description: rainbow
   links.x: rainbow
   links.linkedin: rainbow
+  founded: business-wire
+  hq: insurancenewsnet-press-release
 people:
   - person: bobby-touran
     role: CEO & Founder
@@ -62,6 +68,17 @@ rounds:
     investors: []
     source: business-wire-2025-01
     confidence: medium
+  - round: Seed
+    date: 2024-01
+    amount_usd_m: 12
+    leads: []
+    investors:
+      - caffeinated-capital
+      - altai-ventures
+      - zigg-capital
+      - arch-capital-group
+    source: pulse-2-0-2024-01
+    confidence: medium
 sources:
   userainbow-com:
     url: https://www.userainbow.com/
@@ -81,4 +98,23 @@ sources:
     publisher: Business Wire
     kind: press
     published: 2025-01-15
+    retrieved: 2026-11-18
+  business-wire:
+    url: https://www.businesswire.com/news/home/20250115735260/en/Rainbow-Announces-%248-Million-Series-A-Funding-to-Expand-Small-Business-Insurance-Offerings
+    title: https://www.businesswire.com/news/home/20250115735260/en/Rainbow-Announces-%248-Million-Series-A-Funding-to-Expand-Small-Business-Insurance-Offerings
+    publisher: Business Wire
+    kind: company
+    retrieved: 2026-11-18
+  insurancenewsnet-press-release:
+    url: https://insurancenewsnet.com/oarticle/rainbow-announces-12-million-in-funding-to-transform-small-business-insurance-underwriting
+    title: https://insurancenewsnet.com/oarticle/rainbow-announces-12-million-in-funding-to-transform-small-business-insurance-underwriting
+    publisher: InsuranceNewsNet (press release)
+    kind: press
+    retrieved: 2026-11-18
+  pulse-2-0-2024-01:
+    url: https://pulse2.com/rainbow-8-million-series-a-secured-for-expanding-small-business-insurance-offerings
+    title: https://pulse2.com/rainbow-8-million-series-a-secured-for-expanding-small-business-insurance-offerings
+    publisher: Pulse 2.0
+    kind: press
+    published: 2024-01
     retrieved: 2026-11-18

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: public
 name: Public
 one_liner: Investing platform for stocks, bonds, options, ETFs, crypto and prediction markets
@@ -11,7 +11,9 @@ category: fintech
 tags:
   - investing
   - brokerage
+founded: 2019
 hq: New York
+stage: Undisclosed
 logo:
   file: logos/startups/public.svg
   source_url: https://public.com/wp-content/uploads/2026/03/favicon.svg
@@ -32,18 +34,43 @@ review:
   - "note: Founding year not found on any page opened; Wikipedia pages 404. Left empty."
   - "note: Feb 2021 valuation of about $1.2B reported without pre/post basis (Reuters/Business Insider headlines); not set on the round. (https://news.google.com/rss/articles/CBMiqAFBVV95cUxQSi1FVDBKWGVuRVN5aUhNWGpxekJ2M2M1bmJxN2NkdUlfakdtNXBXa1JnZzd1NnBuLUNzR0w5Yi00SVBNbnVpVjdteHNLaXZFNUNUclF1RzR6bnVCLXZLR3h1UU5zaHpOSE9IZHZWeEttMWJkWktjVmp2M1hFLUl4cnNYczlqMk1RSmtoeXQzSTlHZmhNTGxaUzUtT3ctcU5mLTZsOEtKeEg?oc=5)"
   - "note: No page opened this session states founders or founding year; Leif Abraham listed as co-CEO only (founder flag left false). (https://news.google.com/rss/search?q=Public.com+brokerage+founders+Leif+Abraham+Jannick+Malling)"
-  - "not promoted: no sourced founding year"
+  - "note: Founded 2019 per Crunchbase News snippet; another source lists first seed Sept 2018, so founding may be contested. (https://www.clay.com/fr/dossier/public-funding)"
+  - "note: Mirae Asset Securities said 2026-09-18 it ended talks to acquire Public.com; still independent. (https://www.hiive.com/securities/public.com-stock)"
+  - "note: Valuation $1.2B reported without pre/post basis. (https://www.businesswire.com/news/home/20210217005317/en)"
+  - "note: Series D-2 size conflicts: $135M (incl. $30M debt) vs $110M. (https://auth.startupintros.com/news/2024-12-01-public-series-d-2)"
+  - "note: Variety (2020 article) says the startup was founded in 2017 while the app launched Sept 2019; Mergermarket gives 2019, used here. (https://hn.jakechampion.name/reader/https://variety.com/2020/digital/news/public-com-funding-will-smith-jj-watt-sophia-amoruso-1203520261)"
 field_sources:
   description: public-com
   hq: public-com
   links.careers: public-com
   links.x: public-com
   links.linkedin: public-com
+  founded: crunchbase-news
 people:
   - person: leif-abraham
     role: Co-CEO
     founder: false
     source: the-hustle-via-google-news
+    confidence: medium
+  - person: jannick-malling
+    role: Co-CEO
+    founder: true
+    source: mergermarket
+    confidence: medium
+  - person: matt-kennedy
+    role: Co-founder
+    founder: true
+    source: mergermarket
+    confidence: medium
+  - person: peter-quinn
+    role: Co-founder
+    founder: true
+    source: mergermarket
+    confidence: medium
+  - person: sean-hendelman
+    role: Co-founder
+    founder: true
+    source: mergermarket
     confidence: medium
 rounds:
   - round: Other
@@ -58,21 +85,27 @@ rounds:
     date: 2024-12-02
     amount_usd_m: 135
     leads: []
-    investors: []
+    investors:
+      - accel
     source: crunchbase-news-2024-12
     confidence: medium
   - round: Series D
     date: 2021-02-17
     amount_usd_m: 220
     leads: []
-    investors: []
+    investors:
+      - accel
+      - greycroft
+      - lakestar
+      - tiger-global-2
     source: housingwire-2021-02
     confidence: medium
   - round: Series C
     date: 2020-12-15
     amount_usd_m: 65
     leads: []
-    investors: []
+    investors:
+      - accel
     source: crunchbase-news-2020-12
     confidence: medium
   - round: Other
@@ -131,5 +164,17 @@ sources:
     url: https://news.google.com/rss/search?q=Public.com+brokerage+founders+Leif+Abraham+Jannick+Malling
     title: https://news.google.com/rss/search?q=Public.com+brokerage+founders+Leif+Abraham+Jannick+Malling
     publisher: The Hustle (via Google News)
+    kind: press
+    retrieved: 2026-11-18
+  crunchbase-news:
+    url: https://news.crunchbase.com/fintech-ecommerce/public-vs-robinhood-competitors-take-aim-at-biggest-retail-trading-app/
+    title: https://news.crunchbase.com/fintech-ecommerce/public-vs-robinhood-competitors-take-aim-at-biggest-retail-trading-app/
+    publisher: Crunchbase News
+    kind: press
+    retrieved: 2026-11-18
+  mergermarket:
+    url: https://ionanalytics.com/insights/mergermarket/public-com-app-looking-strategic-investors/
+    title: https://ionanalytics.com/insights/mergermarket/public-com-app-looking-strategic-investors/
+    publisher: Mergermarket
     kind: press
     retrieved: 2026-11-18

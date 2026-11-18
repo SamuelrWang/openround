@@ -11,6 +11,8 @@ category: fintech
 tags:
   - ebt
   - benefits
+founded: 2014
+hq: Brooklyn
 logo:
   file: logos/startups/propel.png
   source_url: https://www.propel.app/android-chrome-384x384.png
@@ -32,11 +34,20 @@ found_via:
 review:
   - "note: Amounts from headlines only; round labels other than Series B not stated. (https://news.google.com/rss/search?q=Propel+EBT+app+raises)"
   - "note: No founders, founding year or HQ stated on propel.app or its about page; web search budget exhausted. (https://www.propel.app/about-us/)"
-  - "not promoted: no sourced founding year"
+  - "note: Search summary says Jimmy Chen founded Propel in 2014 via Blue Ridge Labs fellowship and total ~$80M since 2018 Series A; Series A and seed amounts/dates are search-summary only. (https://en.wikipedia.org/wiki/Propel_(company))"
+  - "not promoted: pre-2016 (founded 2014)"
 field_sources:
   description: propel-app
   links.careers: propel-app
   links.linkedin: propel-app
+  founded: wikipedia
+  hq: wikipedia
+people:
+  - person: jimmy-chen
+    role: Founder and CEO
+    founder: true
+    source: wikipedia
+    confidence: medium
 rounds:
   - round: Other
     date: 2024-08-29
@@ -50,7 +61,12 @@ rounds:
     amount_usd_m: 50
     leads:
       - nyca-partners
-    investors: []
+    investors:
+      - andreessen-horowitz
+      - kleiner-perkins
+      - flourish-ventures
+      - jpmorgan-chase
+      - salesforce-ventures
     source: forbes-2022-03
     confidence: medium
   - round: Other
@@ -59,6 +75,20 @@ rounds:
     leads: []
     investors: []
     source: forbes-2022-03
+    confidence: medium
+  - round: Series A
+    date: "2018"
+    amount_usd_m: 12.8
+    leads: []
+    investors: []
+    source: propel-medium-2018
+    confidence: medium
+  - round: Seed
+    date: "2017"
+    amount_usd_m: 4
+    leads: []
+    investors: []
+    source: techcrunch-2017
     confidence: medium
 sources:
   propel-app:
@@ -73,4 +103,24 @@ sources:
     publisher: Forbes
     kind: press
     published: 2022-03-08
+    retrieved: 2026-11-18
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/Propel_(company)
+    title: https://en.wikipedia.org/wiki/Propel_(company)
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-18
+  propel-medium-2018:
+    url: https://medium.com/@JoinPropel/propel-raises-50m-series-b-to-help-americans-with-low-income-make-it-through-the-month-every-3b7ea2ad3d54
+    title: https://medium.com/@JoinPropel/propel-raises-50m-series-b-to-help-americans-with-low-income-make-it-through-the-month-every-3b7ea2ad3d54
+    publisher: Propel (Medium)
+    kind: company
+    published: "2018"
+    retrieved: 2026-11-18
+  techcrunch-2017:
+    url: https://techcrunch.com/?p=1482085
+    title: Propel raises $4M to make the social safety net more tech savvy and user friendly
+    publisher: TechCrunch
+    kind: press
+    published: "2017"
     retrieved: 2026-11-18
