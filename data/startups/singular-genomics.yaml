@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: singular-genomics
 name: Singular Genomics
 one_liner: High-throughput in situ spatial multiomics platform at subcellular resolution
@@ -13,6 +13,7 @@ tags:
   - instruments
 founded: 2016
 hq: San Diego
+stage: Series B
 logo:
   file: logos/startups/singular-genomics.png
   source_url: https://cdn.prod.website-files.com/67a15cdf1b8bba2d544558bc/67b41a6d2e4234c4bb9fe48d_Singular%20Logo%20256.png
@@ -37,8 +38,10 @@ review:
   - "note: Founded 2016 from a search snippet only (founders Glezer, Barker, Spaventa, June 2016); no opened page states it. Inclusion check: was public before 2025. (https://pitchbook.com/profiles/company/226128-25)"
   - "note: Search results (not opened) say Singular was a Nasdaq-listed company acquired by Deerfield Management at $20/share, closed 2025-02-21, and is now private. Verify before inclusion: was public until 2025. (https://www.nasdaq.com/articles/singular-genomics-completes-acquisition-deerfield-management)"
   - "note: Company site does not mention the Deerfield transaction; footer reads Singular Genomics Systems, Inc. (https://www.singulargenomics.com/)"
-  - "not promoted: no sourced round"
   - "note: No new sources opened this pass. Record already notes take-private by Deerfield affiliate (closed 2025-02-21); was public before, so inclusion check applies. (https://www.biospace.com/press-releases/singular-genomics-announces-closing-of-acquisition-by-deerfield-management)"
+  - "note: Went public via IPO then taken private by Deerfield affiliate (closed 2025-02-21). (https://www.biospace.com/press-releases/singular-genomics-announces-closing-of-acquisition-by-deerfield-management)"
+  - "note: Another listing dates the Series B to January 2020; CB Insights says August 2019. (https://bouncewatch.com/company/singular-genomics)"
+  - "note: Founded June 2016 per TradingView snippet (Glezer, Barker, Spaventa). Previously Nasdaq-listed; taken private by Deerfield affiliate, closed 2025-02-21. (https://www.biospace.com/press-releases/singular-genomics-announces-closing-of-acquisition-by-deerfield-management)"
 field_sources:
   founded: pitchbook-2026
   description: singulargenomics-com
@@ -46,6 +49,35 @@ field_sources:
   links.careers: singulargenomics-com
   links.x: singulargenomics-com
   links.linkedin: singulargenomics-com
+people:
+  - person: andrew-drew-spaventa
+    role: Founder, CEO and Chairman
+    founder: true
+    source: the-org
+    confidence: medium
+  - person: eli-glezer
+    role: Co-founder, Chief Scientific Officer
+    founder: true
+    source: the-org-2
+    confidence: medium
+  - person: david-barker
+    role: Co-founder and board member
+    founder: true
+    source: tradingview
+    confidence: medium
+rounds:
+  - round: Series B
+    date: 2019-08
+    amount_usd_m: 45.5
+    leads: []
+    investors:
+      - f-prime-capital
+      - domain-associates
+      - revelation-partners
+      - arch-venture-partners
+      - coatue
+    source: cb-insights-2019-08
+    confidence: medium
 sources:
   singulargenomics-com:
     url: https://www.singulargenomics.com/
@@ -59,4 +91,29 @@ sources:
     publisher: PitchBook
     kind: database
     published: "2026"
+    retrieved: 2026-11-18
+  cb-insights-2019-08:
+    url: https://www.cbinsights.com/company/singular-genomics/financials
+    title: Singular Genomics financials
+    publisher: CB Insights
+    kind: database
+    published: 2019-08
+    retrieved: 2026-11-18
+  the-org:
+    url: https://theorg.com/org/singular-genomics/org-chart/andrew-spaventa
+    title: https://theorg.com/org/singular-genomics/org-chart/andrew-spaventa
+    publisher: The Org
+    kind: database
+    retrieved: 2026-11-18
+  the-org-2:
+    url: https://theorg.com/org/singular-genomics/org-chart/eli-glezer
+    title: https://theorg.com/org/singular-genomics/org-chart/eli-glezer
+    publisher: The Org
+    kind: database
+    retrieved: 2026-11-18
+  tradingview:
+    url: https://in.tradingview.com/symbols/NASDAQ-OMIC/?video=yes
+    title: https://in.tradingview.com/symbols/NASDAQ-OMIC/?video=yes
+    publisher: TradingView
+    kind: database
     retrieved: 2026-11-18

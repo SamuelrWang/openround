@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: scribe-therapeutics
 name: Scribe Therapeutics
 one_liner: CRISPR-based therapeutics aimed at lowering lifetime disease risk
@@ -11,6 +11,8 @@ category: biotech
 tags:
   - crispr
   - gene-editing
+founded: 2018
+stage: Series B
 logo:
   file: logos/startups/scribe-therapeutics.png
   source_url: https://cdn.prod.website-files.com/67379998a3c2ab40ed9468be/67379998a3c2ab40ed946912_webclip.jpg
@@ -31,13 +33,15 @@ review:
   - "note: STATUS: BioPharma Dive headline dated 2026-07-23 'Scribe secures $129M in a rare gene editing IPO'; company site now lists quarterly financial results and investor conferences (Nov 2026), so likely public. Inclusion rules require private. (https://news.google.com/rss/search?q=Scribe+Therapeutics+raises+Series)"
   - "note: Investors page: https://investors.scribetx.com (https://www.scribetx.com/)"
   - "note: Founded year and HQ not stated on pages opened. (https://www.scribetx.com/about)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Public: IPO priced at $15 on Nasdaq (SCTX), trading from 2026-07-24, $128.7M gross. Fails private rule. (https://www.iposcoop.com/the-ipo-buzz-scribe-therapeutics-upsizes-ipo-prices-it-at-15-top-of-range/)"
+  - "note: ALS News Today and ZoomInfo name a16z, Avoro, OrbiMed together as leads; company release says Avoro led. (https://alsnewstoday.com/news/scribe-raises-100-million-advance-crispr-therapies-als-neurologic-diseases/)"
+  - "note: Founded 2018 per search snippet summarising several press sources (founders Oakes, Staahl, Savage, Doudna); company about page does not state a year or HQ. (https://www.businesswire.com/news/home/20201006005510/en/Scribe-Therapeutics-Unveils-Fully-Integrated-Platform-for-Engineering-Breakthrough-CRISPR-based-Genetic-Medicines)"
 field_sources:
   description: scribetx-com
   links.careers: scribetx-com
   links.x: scribetx-com
   links.linkedin: scribetx-com
+  founded: uc-berkeley-ipira
 people:
   - person: benjamin-oakes
     role: Co-founder, President and CEO
@@ -59,12 +63,31 @@ people:
     founder: true
     source: scribe-therapeutics
     confidence: high
+  - person: benjamin-l-oakes
+    role: Co-founder, President and CEO
+    founder: true
+    source: scribe-therapeutics
+    confidence: high
+  - person: jennifer-a-doudna
+    role: Co-founder, Scientific Advisor
+    founder: true
+    source: scribe-therapeutics
+    confidence: high
+  - person: david-f-savage
+    role: Co-founder, Scientific Advisor
+    founder: true
+    source: scribe-therapeutics
+    confidence: high
 rounds:
   - round: Series B
     date: 2021-03-31
     amount_usd_m: 100
     leads: []
-    investors: []
+    investors:
+      - avoro-ventures
+      - avoro-capital-advisors
+      - orbimed-advisors
+      - andreessen-horowitz
     source: business-wire-via-google-news-rss-2021-03
     confidence: medium
 sources:
@@ -86,4 +109,10 @@ sources:
     title: https://www.scribetx.com/about
     publisher: Scribe Therapeutics
     kind: company
+    retrieved: 2026-11-18
+  uc-berkeley-ipira:
+    url: https://ipira.berkeley.edu/node/238
+    title: https://ipira.berkeley.edu/node/238
+    publisher: UC Berkeley IPIRA
+    kind: database
     retrieved: 2026-11-18

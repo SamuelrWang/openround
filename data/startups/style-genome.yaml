@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: style-genome
 name: Style Genome
 one_liner: Virtual human models that predict biology for clinical and investment decisions
@@ -11,6 +11,9 @@ category: biotech
 tags:
   - virtual-models
   - clinical
+founded: 2023
+hq: Seattle, WA
+stage: Seed
 logo:
   file: logos/startups/style-genome.png
   source_url: https://www.synthesize.bio/images/webclip.png
@@ -26,11 +29,13 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: Company website (synthesize.bio) presents the company as 'Synthesize Bio' (product VERDICT); name mismatch with record. A $10M Endpoints launch headline (2025-09-16) appeared in a search but was not opened; not attributed. (https://www.synthesize.bio/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Record 'Style Genome' maps to Synthesize Bio (synthesize.bio, co-founders Jeff Leek and Robert Bradley); name mismatch to confirm. Dealroom dates 2025-09-16. (https://www.geekwire.com/2025/fred-hutch-leaders-raise-10m-for-new-ai-startup-aiming-to-expedite-drug-discovery/)"
+  - "note: Company is Synthesize Bio. Founded year conflict: Dealroom 2023 (matches GeekWire 'nearly two years ago'); another article says 2025. $10M seed led by Madrona announced Sept 2025. (https://www.businesswire.com/news/home/20250917741007/en/Synthesize-Bio-Launches-with-10M-Seed-Round-to-Accelerate-Generative-Genomics/)"
 field_sources:
   links.website: synthesize-bio
   description: synthesize-bio-2
+  founded: dealroom
+  hq: geekwire
 people:
   - person: jeff-leek
     role: CEO & Co-Founder
@@ -47,6 +52,19 @@ people:
     founder: false
     source: synthesize-bio-2
     confidence: high
+rounds:
+  - round: Seed
+    date: 2025-09-17
+    amount_usd_m: 10
+    leads:
+      - madrona
+    investors:
+      - ai2-incubator
+      - sahsen-ventures
+      - inner-loop-capital
+      - point-field-partners
+    source: business-wire-2025-09
+    confidence: medium
 sources:
   synthesize-bio:
     url: https://www.synthesize.bio/
@@ -59,4 +77,23 @@ sources:
     title: https://www.synthesize.bio/company
     publisher: Synthesize Bio
     kind: company
+    retrieved: 2026-11-18
+  dealroom:
+    url: https://dealroom.co/companies/synthesize-bio/
+    title: https://dealroom.co/companies/synthesize-bio/
+    publisher: Dealroom
+    kind: database
+    retrieved: 2026-11-18
+  geekwire:
+    url: https://www.geekwire.com/2025/fred-hutch-leaders-raise-10m-for-new-ai-startup-aiming-to-expedite-drug-discovery/
+    title: https://www.geekwire.com/2025/fred-hutch-leaders-raise-10m-for-new-ai-startup-aiming-to-expedite-drug-discovery/
+    publisher: GeekWire
+    kind: press
+    retrieved: 2026-11-18
+  business-wire-2025-09:
+    url: https://www.businesswire.com/news/home/20250917741007/en
+    title: Synthesize Bio Launches with $10M Seed Round to Accelerate Generative Genomics
+    publisher: Business Wire
+    kind: company
+    published: 2025-09-17
     retrieved: 2026-11-18
