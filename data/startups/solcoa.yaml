@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: solcoa
 name: Solcoa
 one_liner: Produces NdPr rare earth metal in America for motors and generators
@@ -11,6 +11,8 @@ category: industrial-manufacturing
 tags:
   - rare-earths
   - metals
+founded: 2025
+stage: Seed
 logo:
   file: logos/startups/solcoa.png
   source_url: https://solcoaindustries.com/apple-touch-icon.png?v=3
@@ -29,11 +31,24 @@ review:
   - category_unsure
   - "note: Investors not named in headlines (Business Wire and Axios also report $75M, 2026-09-24). (https://news.google.com/rss/articles/CBMi1wFBVV95cUxOS1dkekhnckxRck5OSUhjQ2I4cHZyUmgweHluSWJHSjRSUXpEaWVIMkhId3lLNHFYSXZleklXOHdYdS16ellHVURLbmlqMUF4X1BSaXJfMG9FakNvdGwtTU8zdXBoVTduTUxOODFabjRTZXI4UEliRlFuM3NZaHl2S3V2anlDUVRNZlhOR1AydDZrS2tXa0FqYk82c1ZWbFQ0OTV0MlJCb1VQejJXcXlSa0dEQnBFbmhQWW1CNWFDWGFFN2I5eW81eUxTYW1FUENDejRkQjJpSQ?oc=5)"
   - "note: No founder named on company site; Google News lists Artem Yurkovskyi (Forbes 30 Under 30) with Solcoa but role unstated. (https://news.google.com/rss/search?q=Solcoa+rare+earth+founder)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: $75M = $45M equity led by Bain Capital Ventures + $30M debt/equipment financing anchored by JPMorgan (Axios Pro snippet). Dealroom headline calls it a seed. (https://dealroom.co/news/156101-solcoa-raises-75m-seed-to-build-largest-rare-earth-metal-plant-outside-c/)"
+  - "note: Founded 2025 per snippets; Built In SF and Distill Intelligence give 2024. Solcoa One site: Nevada per press release vs California per Interesting Engineering. (https://www.builtinsf.com/company/solcoa-industries/teams)"
+  - "note: FundedIQ gives founded 2024 and lists only Nezhad as co-founder. Company site names no team. (https://fundediq.co/solcoa-industries-solcoaindustries-com-funding/)"
 field_sources:
   description: solcoaindustries-com
   links.careers: solcoaindustries-com
+  founded: business-wire-2026-09
+people:
+  - person: hooman-reza-nezhad
+    role: CEO and co-founder
+    founder: true
+    source: axios-pro-2026-09
+    confidence: medium
+  - person: artem-iurkovskyi
+    role: CTO and co-founder
+    founder: true
+    source: simplify
+    confidence: medium
 rounds:
   - round: Seed
     date: 2026-09-24
@@ -41,6 +56,18 @@ rounds:
     leads: []
     investors: []
     source: dealroom-2026-09
+    confidence: medium
+  - round: Other
+    date: 2026-09-24
+    amount_usd_m: 75
+    leads:
+      - bain-capital-ventures
+    investors:
+      - gigascale-capital
+      - long-journey
+      - felicis
+      - dylan-field
+    source: axios-pro-2026-09
     confidence: medium
 sources:
   solcoaindustries-com:
@@ -55,4 +82,24 @@ sources:
     publisher: Dealroom
     kind: press
     published: 2026-09-24
+    retrieved: 2026-11-18
+  business-wire-2026-09:
+    url: https://secure.businesswire.com/news/home/20260924752270/en/Solcoa-Announces-%2475M-to-Scale-Americas-First-New-Metalmaking-Process-in-80-Years
+    title: https://secure.businesswire.com/news/home/20260924752270/en/Solcoa-Announces-%2475M-to-Scale-Americas-First-New-Metalmaking-Process-in-80-Years
+    publisher: Business Wire
+    kind: press
+    published: 2026-09-24
+    retrieved: 2026-11-18
+  axios-pro-2026-09:
+    url: https://www.axios.com/pro/climate-deals/2026/09/24/solcoa-75-million-rare-earth
+    title: "Exclusive: Solcoa Industries raises $75M for rare earth metal plant"
+    publisher: Axios Pro
+    kind: press
+    published: 2026-09-24
+    retrieved: 2026-11-18
+  simplify:
+    url: https://simplify.jobs/c/Solcoa-Industries
+    title: https://simplify.jobs/c/Solcoa-Industries
+    publisher: Simplify
+    kind: database
     retrieved: 2026-11-18

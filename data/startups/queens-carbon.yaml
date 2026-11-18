@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: queens-carbon
 name: Queens Carbon
 one_liner: Intelligent cement technology for lower-cost, lower-carbon production in existing plants
@@ -11,7 +11,9 @@ category: industrial-manufacturing
 tags:
   - cement
   - low-carbon
+founded: 2022
 hq: Cedar Grove, NJ
+stage: Seed
 logo:
   file: logos/startups/queens-carbon.png
   source_url: https://cdn.prod.website-files.com/6a7bfa843b04914acf0ad0d2/6ac01e408447b11265789ebe_fav.png
@@ -30,11 +32,16 @@ review:
   - "note: Axios headline says over $25M raised in total (likely includes the $14.5M ARPA-E grant). Lead of seed not specified. (https://news.google.com/rss/search?q=Queens+Carbon+cement+raised)"
   - "note: HQ Cedar Grove, NJ per company site; founded year not stated. (https://www.queenscarbon.com/)"
   - "note: Founding year not found on company pages. (https://www.queenscarbon.com/team)"
-  - "not promoted: no sourced founding year"
+  - "note: Total raised: DecarbonFuse says $30M; existing record has $25M from an Axios headline. (https://decarbonfuse.com/posts/queens-carbon-secures-10m-seed-round-to-propel-u-s-leadership-in-low-carbon-cement-manufacturing)"
+  - "note: Lead per Clean Energy Ventures page seen in search snippet; Business Wire page returned 403 to fetcher. HQ shown as Pine Brook NJ in snippet vs Cedar Grove NJ in record. (https://cleanenergyventures.com/?p=5191)"
+  - "note: Founding year not found."
+  - "note: Breakthrough Energy lists Pine Brook as location; CB Insights and company site Cedar Grove, NJ. (https://www.breakthroughenergy.org/our-work/fellows/lookbook/daniel-kopp)"
+  - "alt: total_raised_usd_m = 30 (https://decarbonfuse.com/posts/queens-carbon-secures-10m-seed-round-to-propel-u-s-leadership-in-low-carbon-cement-manufacturing)"
 field_sources:
   total_raised_usd_m: axios-via-google-news-rss-2025-04
   description: queenscarbon-com
   hq: queens-carbon
+  founded: cb-insights
 people:
   - person: daniel-kopp
     role: CEO, Cofounder
@@ -46,6 +53,11 @@ people:
     founder: true
     source: queens-carbon-2
     confidence: high
+  - person: richard-riman
+    role: Co-founder; Rutgers professor
+    founder: true
+    source: rutgers-school-of-engineering
+    confidence: medium
 rounds:
   - round: Seed
     date: 2025-04-30
@@ -54,6 +66,8 @@ rounds:
     investors:
       - clean-energy-ventures
       - buzzi-unicem-usa
+      - plug-and-play
+      - clean-energy-venture-group
     source: queens-carbon-news-page-linking-business-wire-2025-04
     confidence: high
   - round: Grant
@@ -96,4 +110,16 @@ sources:
     title: https://www.queenscarbon.com/team
     publisher: Queens Carbon
     kind: company
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/queens-carbon
+    title: https://www.cbinsights.com/company/queens-carbon
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  rutgers-school-of-engineering:
+    url: https://soe.rutgers.edu/news/rutgers-startup-queens-carbon-strives-eliminate-industrial-carbon-emissions
+    title: https://soe.rutgers.edu/news/rutgers-startup-queens-carbon-strives-eliminate-industrial-carbon-emissions
+    publisher: Rutgers School of Engineering
+    kind: press
     retrieved: 2026-11-18

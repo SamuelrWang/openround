@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: senra-systems
 name: Senra Systems
 one_liner: Wire harnesses built with proprietary technology unifying design, data and production
@@ -10,10 +10,13 @@ description: |-
 category: industrial-manufacturing
 tags:
   - wire-harnesses
+founded: 2023
+stage: Series B
 logo:
   file: logos/startups/senra-systems.svg
   source_url: https://senrasystems.us/favicon.svg
   retrieved: 2026-11-18
+total_raised_usd_m: 112
 links:
   website: https://senrasystems.us/
   careers: https://senrasystems.us/careers
@@ -33,13 +36,15 @@ review:
   - "note: Investors not named in headlines; found_via lists a16z and General Catalyst portfolios. Founders per headline: Jordan Black and Ken Venner (ex-SpaceX). (https://news.google.com/rss/articles/CBMiW0FVX3lxTFBGRWdOQm5OSm9xTlhBUFQyRjVvblRoVmNRdk5OYkVteTRkNVE4R3h1Q21RUFVWT0dIZmkxc0MzZXJQMU12LTlsMDFoQ0lzOVBEaDViMTBkbWtQNHM?oc=5)"
   - "note: No founded year or HQ label found; site lists Redondo Beach and Cypress, CA. Site footer says 2023-2026; Yahoo Finance Jun 2025 headline calls them an ex-SpaceX duo. (https://news.google.com/rss/search?q=Senra+Systems+founders+wire+harness)"
   - "note: Site names Jordan Black as CEO; founder status of both rests on a headline snippet. (https://senrasystems.us/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Series B participants per search snippet also include Sequoia Capital (TechCrunch/Pulse 2.0); Startup Fortune omits it. A company profile lists total funding $90M (likely pre-Series B). (https://pulse2.com/senra-systems-announces-65-million-series-b-and-plans-for-third-manufacturing-facility/)"
+  - "note: Search snippets name Jordan Black and Benjamin Shanahan as founders; existing record lists Ken Venner as co-founder. HQ listed as Redondo Beach by one listing; Cypress is the factory. (https://theflyingengineer.com/listing/senra-systems/)"
 field_sources:
   description: senrasystems-us
   links.careers: senrasystems-us
   links.x: senrasystems-us
   links.linkedin: senrasystems-us
+  founded: startup-fortune-2026-07
+  total_raised_usd_m: startup-fortune-2026-07
 people:
   - person: jordan-black
     role: CEO
@@ -51,12 +56,23 @@ people:
     founder: true
     source: google-news-finance-biggo-com-headline
     confidence: medium
+  - person: benjamin-shanahan
+    role: CTO and co-founder
+    founder: true
+    source: wiring-harness-news
+    confidence: medium
 rounds:
   - round: Series B
     date: 2026-07-15
     amount_usd_m: 65
     leads: []
-    investors: []
+    investors:
+      - lowercarbon-capital
+      - interlagos
+      - alumni-ventures
+      - andreessen-horowitz
+      - founders-fund
+      - general-catalyst
     source: finsmes-2026-07
     confidence: medium
   - round: Other
@@ -65,6 +81,15 @@ rounds:
     leads: []
     investors: []
     source: aviation-week-2025-06
+    confidence: medium
+  - round: Series A
+    date: 2025-06-18
+    amount_usd_m: 25
+    leads: []
+    investors:
+      - 8vc
+      - pax-2
+    source: o-melveny-2025-06
     confidence: medium
 sources:
   senrasystems-us:
@@ -92,4 +117,24 @@ sources:
     title: https://news.google.com/rss/search?q=Senra+Systems+founders+wire+harness
     publisher: Google News (finance.biggo.com headline)
     kind: feed
+    retrieved: 2026-11-18
+  startup-fortune-2026-07:
+    url: https://startupfortune.com/senra-systems-raises-65-million-to-drag-wire-harnesses-out-of-the-cold-war/
+    title: https://startupfortune.com/senra-systems-raises-65-million-to-drag-wire-harnesses-out-of-the-cold-war/
+    publisher: Startup Fortune
+    kind: press
+    published: 2026-07-16
+    retrieved: 2026-11-18
+  o-melveny-2025-06:
+    url: https://omm.com/news/press-releases/o-melveny-advises-senra-systems-on-us-25-million-series-a-funding-round
+    title: https://omm.com/news/press-releases/o-melveny-advises-senra-systems-on-us-25-million-series-a-funding-round
+    publisher: O'Melveny
+    kind: press
+    published: 2025-06-18
+    retrieved: 2026-11-18
+  wiring-harness-news:
+    url: https://wiringharnessnews.com/company-profile-senra-systems/
+    title: https://wiringharnessnews.com/company-profile-senra-systems/
+    publisher: Wiring Harness News
+    kind: press
     retrieved: 2026-11-18

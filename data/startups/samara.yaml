@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: samara
 name: Samara
 one_liner: Designs and builds homes, backyard ADUs and multifamily housing
@@ -11,7 +11,9 @@ category: industrial-manufacturing
 tags:
   - homes
   - adu
+founded: 2016
 hq: Redwood City
+stage: Series B
 logo:
   file: logos/startups/samara.png
   source_url: https://www.samara.com/assets/images/favicons/icon76x.png
@@ -31,17 +33,32 @@ review:
   - "note: Investors not named in headlines; round stage not stated. (https://news.google.com/rss/articles/CBMiaEFVX3lxTFA5WVEtSnQ1ZkJTb21aS1VZU0pTeUFhM3JEd3FLdGxaZ0FFbVI2Wjg0V3YxYS1QTjRqdzRkLVVRXzduaDZFcTBSZTNfcGxXRVdPM19Tb3RsdzNOZHdRQzlVRnJsWDBlOVpN?oc=5)"
   - "note: Company is Airbnb co-founder Joe Gebbia's startup per Fortune headline; no founding year found. (https://news.google.com/rss/articles/CBMitwFBVV95cUxOSmctbWNSOWs2Q0NDSmVvMlMwYUl0QW92RkRkWWR0UWkwcGlCU3dQZUFMUWFwLXBacTlKeXdOUW1KUHpaUHNLNXBacUs1aUdVTFRkeHVic3pwWWlCeW5FQi1IZW55TmxQVkRpZlZUU0gzQ3dibnV2NkRBZUtjSm5HOHVOMnQ3dzF4OThXMEFsWjhUZXhwUEtLRk1hY1ZXSTBGUm9HcDZ4dW1MeXNiZXBSUUxkS3V1R2M?oc=5)"
   - "note: No founded year found on company site or snippets; earliest coverage Nov 2022 (Archinect). (https://news.google.com/rss/search?q=Samara+ADU+founders)"
-  - "not promoted: no sourced founding year"
+  - "note: Series B lead per search snippet of The Real Deal article; one profile says $75M+ total. (https://therealdeal.com/la/2025/09/19/airbnb-spinoff-samara-raises-34-million-as-adu-demand-booms)"
+  - "note: Company says founded 2016 as an Airbnb research team; secondary profiles give 2022 as independent spin-out. (https://yespress.io/samara)"
 field_sources:
   description: samara-com
   hq: google-news-palo-alto-online-headline
+  founded: samara-2023-10
 people:
   - person: joe-gebbia
     role: Co-founder
     founder: true
     source: google-news-palo-alto-online-headline
     confidence: medium
+  - person: mike-mcnamara
+    role: Co-founder; CEO
+    founder: true
+    source: yespress
+    confidence: medium
 rounds:
+  - round: Series B
+    date: 2025-09-19
+    amount_usd_m: 34
+    leads:
+      - thrive-capital
+    investors: []
+    source: the-real-deal-2025-09
+    confidence: medium
   - round: Other
     date: 2025-09-17
     amount_usd_m: 34
@@ -56,6 +73,22 @@ rounds:
     investors: []
     source: fortune-2023-10
     confidence: medium
+  - round: Series A
+    date: 2023-10-30
+    amount_usd_m: 41
+    leads:
+      - thrive-capital
+    investors:
+      - 8vc
+      - general-catalyst
+      - new-legacy
+      - sv-angel
+      - airbnb
+      - brian-chesky
+      - michael-dell
+      - nate-blecharczyk
+    source: samara-2023-10
+    confidence: high
 sources:
   samara-com:
     url: https://www.samara.com/
@@ -82,4 +115,24 @@ sources:
     publisher: Fortune
     kind: press
     published: 2023-10-30
+    retrieved: 2026-11-18
+  samara-2023-10:
+    url: https://www.samara.com/news/samara-raises-41-million-to-bring-high-quality-adus-to-every-backyard-in-california-and-beyond
+    title: https://www.samara.com/news/samara-raises-41-million-to-bring-high-quality-adus-to-every-backyard-in-california-and-beyond
+    publisher: Samara
+    kind: company
+    published: 2023-10-30
+    retrieved: 2026-11-18
+  the-real-deal-2025-09:
+    url: https://therealdeal.com/la/2025/09/19/airbnb-spinoff-samara-raises-34-million-as-adu-demand-booms
+    title: https://therealdeal.com/la/2025/09/19/airbnb-spinoff-samara-raises-34-million-as-adu-demand-booms
+    publisher: The Real Deal
+    kind: press
+    published: 2025-09-19
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/samara
+    title: https://yespress.io/samara
+    publisher: YesPress
+    kind: database
     retrieved: 2026-11-18

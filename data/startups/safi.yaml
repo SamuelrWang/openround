@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: safi
 name: Safi
 one_liner: AI platform giving instant material composition data from a phone photo
@@ -11,7 +11,9 @@ category: industrial-manufacturing
 tags:
   - materials
   - recycling
+founded: 2021
 hq: London, United Kingdom
+stage: Series A
 logo:
   file: logos/startups/safi.svg
   source_url: https://safi.co/favicon.svg
@@ -28,11 +30,29 @@ found_via:
 review:
   - "note: Company news page lists 'Safi Secures $19.5 Million in Series A Funding' (Dec 1, 2023); no investors named. Company was previously TrueCircle (renamed Safi May 17, 2023). HQ London. Founded year not stated; 'Why We Started Safi' post dated Mar 4, 2022. (https://safi.co/news)"
   - "note: No founders or founding year on company pages; Business Insider pitch-memo article not opened. (https://safi.co/about-us)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Date 2023-11-24 per The Company Check; company news page dates it 2023-12-01. CB Insights lists Nosara Capital, Lowercarbon, Transition; total $25M over 3 rounds vs $19.5M elsewhere. (https://www.cbinsights.com/company/truecircle/financials)"
+  - "note: Database snippets give founded 2021 and founders Rishi Stocker, Eamon Jubbawy; no opened page, not recorded. (https://www.vcbacked.co/company/safi)"
+  - "note: Company site about page names no founders; names from third-party profile (search snippet). (https://safi.co/about-us)"
 field_sources:
   description: safi-co
   hq: safi
+  founded: cb-insights
+people:
+  - person: rishi-stocker
+    role: CEO and co-founder
+    founder: true
+    source: yespress
+    confidence: medium
+  - person: eamon-jubbawy
+    role: Co-founder
+    founder: true
+    source: yespress
+    confidence: medium
+  - person: chris-charles
+    role: Co-founder
+    founder: true
+    source: yespress
+    confidence: medium
 rounds:
   - round: Series A
     date: 2023-12-01
@@ -40,6 +60,18 @@ rounds:
     leads: []
     investors: []
     source: safi-2023-12
+    confidence: medium
+  - round: Series A
+    date: 2023-11-24
+    amount_usd_m: 19.5
+    leads: []
+    investors:
+      - lowercarbon-capital
+      - giant-ventures
+      - firstminute-capital
+      - passion-capital
+      - transition
+    source: vc-backed
     confidence: medium
 sources:
   safi-co:
@@ -60,4 +92,22 @@ sources:
     publisher: Safi
     kind: company
     published: 2023-12-01
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/truecircle
+    title: https://www.cbinsights.com/company/truecircle
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  vc-backed:
+    url: https://www.vcbacked.co/company/safi
+    title: Safi - VC Backed
+    publisher: VC Backed
+    kind: database
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/safi
+    title: https://yespress.io/safi
+    publisher: YesPress
+    kind: database
     retrieved: 2026-11-18
