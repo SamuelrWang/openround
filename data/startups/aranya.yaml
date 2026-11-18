@@ -1,18 +1,28 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: aranya
 name: Aranya
 one_liner: Multicluster operating system turning bare metal into production-ready clusters
+description: |-
+  Aranya builds clusterdOS, an open-source engine on top of Kubernetes that turns bare metal servers into custom, production-ready clusters. Its press release says the product is aimed at inference providers, AI startups and data centers, and that clusters can be delivered in under 48 hours.
+
+  On September 1, 2026 the company announced $11M in funding: a $9M seed round led by First Round Capital and a $2M pre-seed round led by Asylum Ventures. The release says Aranya manages more than $500M worth of GPUs.
 category: developer-tools
 tags:
   - clusters
   - bare-metal
+founded: 2025
+stage: Seed
 logo:
   file: logos/startups/aranya.svg
   source_url: https://cdn.prod.website-files.com/699e87bdb4e7a4dd631d2af7/69aad2cc8ffa795105390862_Group%2060.svg
   retrieved: 2026-11-18
+total_raised_usd_m: 11
 links:
   website: https://aranya.tech/
+  careers: https://aranya.tech/career
+  x: https://x.com/AranyaInc
+  linkedin: https://www.linkedin.com/company/aranya-inc/
 last_verified: 2026-11-17
 source: aranya-tech
 confidence: high
@@ -25,9 +35,51 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+field_sources:
+  total_raised_usd_m: pulse-2-0-2026-09
+  description: pr-newswire
+  founded: siliconangle
+  links.careers: aranya-tech
+  links.x: aranya-tech
+  links.linkedin: aranya-tech
+people:
+  - person: christian-bhatia-ondaatje
+    role: Co-founder and CEO
+    founder: true
+    source: pr-newswire
+    confidence: medium
+  - person: sasivarnan-kanaghasalam-sathyapriya
+    role: Founder
+    founder: true
+    source: pr-newswire-2
+    confidence: medium
+  - person: aryamika-bhatia-ondaatje
+    role: Founder
+    founder: true
+    source: pr-newswire-2
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2026-09-01
+    amount_usd_m: 9
+    leads:
+      - first-round-capital
+    investors:
+      - boxgroup
+      - vermilion-cliffs
+      - asylum-ventures
+    source: pulse-2-0-2026-09
+    confidence: medium
+  - round: Pre-seed
+    date: 2026-09-01
+    amount_usd_m: 2
+    leads: []
+    investors:
+      - founder-collective
+      - parable-vc
+      - uncommon-ventures
+    source: pulse-2-0-2026-09
+    confidence: medium
 sources:
   aranya-tech:
     url: https://aranya.tech/
@@ -35,3 +87,28 @@ sources:
     publisher: aranya.tech
     kind: company
     retrieved: 2026-11-18
+  pulse-2-0-2026-09:
+    url: https://pulse2.com/aranya-raises-11-million-to-scale-ai-infrastructure-platform/
+    title: https://pulse2.com/aranya-raises-11-million-to-scale-ai-infrastructure-platform/
+    publisher: Pulse 2.0
+    kind: press
+    published: 2026-09-01
+    retrieved: 2026-11-17
+  pr-newswire:
+    url: https://www.prnewswire.com/news-releases/aranya-secures-11m-to-convert-bare-metal-into-custom-production-ready-clusters-in-48-hours-with-full-visibility-into-inference-and-training-management-302865915.html
+    title: https://www.prnewswire.com/news-releases/aranya-secures-11m-to-convert-bare-metal-into-custom-production-ready-clusters-in-48-hours-with-full-visibility-into-inference-and-training-management-302865915.html
+    publisher: PR Newswire
+    kind: press
+    retrieved: 2026-11-17
+  siliconangle:
+    url: https://siliconangle.com/2026/04/28/aranya-debuts-cluster-scale-operating-system-partners-hydra-host-bare-metal-ai/
+    title: https://siliconangle.com/2026/04/28/aranya-debuts-cluster-scale-operating-system-partners-hydra-host-bare-metal-ai/
+    publisher: SiliconANGLE
+    kind: press
+    retrieved: 2026-11-17
+  pr-newswire-2:
+    url: https://www.prnewswire.com/news-releases/aranya-emerges-from-stealth-to-meet-surging-demand-for-ai-inference-infrastructure-announcing-partnerships-with-hydra-host-and-leading-ai-inference-companies-across-1-700-gpus-302755332.html
+    title: https://www.prnewswire.com/news-releases/aranya-emerges-from-stealth-to-meet-surging-demand-for-ai-inference-infrastructure-announcing-partnerships-with-hydra-host-and-leading-ai-inference-companies-across-1-700-gpus-302755332.html
+    publisher: PR Newswire
+    kind: press
+    retrieved: 2026-11-17
