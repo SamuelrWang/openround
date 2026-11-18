@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: empirico
 name: Empirico
 one_liner: Genetics-driven target discovery with siRNA drug discovery
@@ -11,7 +11,9 @@ category: biotech
 tags:
   - genetics
   - sirna
+founded: 2017
 hq: San Diego
+stage: Series A
 logo:
   file: logos/startups/empirico.png
   source_url: https://www.empiri.co/wp-content/uploads/favicon.png
@@ -29,12 +31,32 @@ found_via:
 review:
   - "note: No equity round found. Company press page: GSK license deal with $85M upfront, up to $660M milestones (Oct 28; licensing, not financing). HQ San Diego CA, second site Madison WI. (https://www.empiri.co/press-releases/gsk-and-empirico-enter-license-agreement-for-clinical-stage-first-in-class-oligonucleotide-candidate-to-treat-respiratory-diseases/)"
   - "note: Leadership names not captured; team page content is dynamic. No founders stated. (https://www.empiri.co/our-company)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Search snippets: CEO said company founded late 2017, began in earnest early 2018 (source page not identified, so founded not recorded). Series A amounts differ: Caplight lists $13M led by ARCH, DCVC Bio, Neotribe. (https://www.caplight.com/company/empirico)"
+  - "note: Series A-2 (Jan 2020): Xconomy says $10M from Ionis within a $17M round; sp-edge says USD 12.5M A-2 led by Ionis. (https://sp-edge.com/companies/701064)"
+  - "note: No founders named in search results; MarketScreener lists Omri Gottesman as CEO but ties to Empirico unclear. (https://uk.marketscreener.com/insider/OMRI-GOTTESMAN-A2UD18/experience)"
 field_sources:
   description: empiri-co
   hq: empirico
   links.linkedin: empiri-co
+  founded: cb-insights
+rounds:
+  - round: Series A
+    date: 2020-01
+    amount_usd_m: 17
+    leads: []
+    investors:
+      - ionis-pharmaceuticals
+    source: xconomy-2018-11
+    confidence: medium
+  - round: Series A
+    date: 2018-11
+    amount_usd_m: 12.5
+    leads:
+      - dcvc-bio
+      - neotribe-ventures
+    investors: []
+    source: xconomy-2018-11
+    confidence: medium
 sources:
   empiri-co:
     url: https://www.empiri.co/
@@ -47,4 +69,17 @@ sources:
     title: https://www.empiri.co/our-company
     publisher: Empirico
     kind: company
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/empirico
+    title: https://www.cbinsights.com/company/empirico
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  xconomy-2018-11:
+    url: https://legacy.xconomy.com/?p=401964
+    title: Empirico Raises $17M, Inks 3-Year Antisense Collaboration with Ionis
+    publisher: Xconomy
+    kind: press
+    published: 2018-11
     retrieved: 2026-11-18

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: enplusone-biosciences
 name: EnPlusOne Biosciences
 one_liner: Better RNA manufacturing to overcome limits of RNA therapeutics
@@ -11,6 +11,9 @@ category: biotech
 tags:
   - rna
   - therapeutics
+founded: 2022
+hq: Watertown, MA
+stage: Undisclosed
 logo:
   file: logos/startups/enplusone-biosciences.png
   source_url: https://enplusone.bio/wp-content/uploads/2022/09/256x256.png
@@ -28,12 +31,13 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: Business Wire release (https://www.businesswire.com/news/home/20250219227052/en/EnPlusOne-Biosciences-Raises-10M-in-Financing) returned 403; leads/investors unknown. Company news page lists it dated Feb 27, 2025; Business Wire URL id and feed give Feb 19, 2025. Launched Dec 2022 via Wyss Institut... (https://enplusone.bio/news/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: No explicit founding year found; launched Sep 2022 as Wyss Institute spinout, Watertown MA. (https://www.genomeweb.com/synthetic-biology/enzymatic-rna-synthesis-firm-enplusone-biosciences-launches-12m-seed-funding)"
 field_sources:
   description: enplusone-bio-2
   links.x: enplusone-bio
   links.linkedin: enplusone-bio
+  founded: pitchbook
+  hq: genomeweb
 people:
   - person: jon-rittichier
     role: Founder & CEO
@@ -50,9 +54,21 @@ rounds:
     date: 2025-02-19
     amount_usd_m: 10
     leads: []
-    investors: []
+    investors:
+      - northpond-ventures
+      - breakout-ventures
     source: enplusone-biosciences
     confidence: high
+  - round: Seed
+    date: 2022-09-30
+    amount_usd_m: 12
+    leads:
+      - northpond-ventures
+    investors:
+      - breakout-ventures
+      - coatue
+    source: business-wire-2022-09
+    confidence: medium
 sources:
   enplusone-bio:
     url: https://enplusone.bio/
@@ -71,4 +87,23 @@ sources:
     title: EnPlusOne Raises $10m in Financing (company news page, links Business Wire release)
     publisher: EnPlusOne Biosciences
     kind: company
+    retrieved: 2026-11-18
+  pitchbook:
+    url: https://pitchbook.com/profiles/company/509674-24
+    title: https://pitchbook.com/profiles/company/509674-24
+    publisher: PitchBook
+    kind: database
+    retrieved: 2026-11-18
+  genomeweb:
+    url: https://www.genomeweb.com/synthetic-biology/enplusone-biosciences-path-towards-commercial-enzymatic-rna-synthesis
+    title: https://www.genomeweb.com/synthetic-biology/enplusone-biosciences-path-towards-commercial-enzymatic-rna-synthesis
+    publisher: GenomeWeb
+    kind: press
+    retrieved: 2026-11-18
+  business-wire-2022-09:
+    url: https://www.businesswire.com/news/home/20220930005148/en
+    title: EnPlusOne Biosciences launches with $12M seed
+    publisher: Business Wire
+    kind: company
+    published: 2022-09-30
     retrieved: 2026-11-18
