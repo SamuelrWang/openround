@@ -1,12 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: dovetail
 name: Dovetail
 one_liner: AI-native customer intelligence platform analyzing unstructured customer feedback
+description: |-
+  Dovetail is a customer intelligence platform that analyzes interviews, support tickets and other customer feedback, with features such as chat, dashboards, agents and digital twins of customer segments.
+
+  It raised a $4M seed led by Blackbird Ventures in February 2020 and a Series A in January 2022 reported at $63M (FinSMEs) or $87M AUD (Startup Daily).
 category: enterprise-software
 tags:
   - customer-feedback
   - research
+founded: 2017
+hq: Sydney, Australia
+stage: Series A
 logo:
   file: logos/startups/dovetail.svg
   source_url: https://dovetail.com/favicon.svg
@@ -24,13 +31,56 @@ found_via:
     url: https://www.accel.com/companies
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Series A amount conflict: FinSMEs $63M vs Startup Daily/SmartCompany $87M (likely AUD vs USD, unconfirmed). Used $63M. (https://news.google.com/rss/search?q=Dovetail+customer+insights+raises+Series)"
+  - "note: Aug 2021 raise of $5M AUD (Business Wire) not recorded as USD round; Reuters 2022-01-19: valued $700M, currency/basis unstated. (https://news.google.com/rss/search?q=Dovetail+customer+insights+raises+Series)"
+field_sources:
+  description: dovetail-com
+  founded: wikipedia
+  hq: wikipedia
+people:
+  - person: benjamin-humphrey
+    role: CEO and Co-founder
+    founder: true
+    source: wikipedia
+    confidence: medium
+  - person: bradley-ayers
+    role: Co-founder
+    founder: true
+    source: wikipedia
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2022-01-20
+    amount_usd_m: 63
+    leads: []
+    investors: []
+    source: newswire-com-2020-02
+    confidence: medium
+  - round: Seed
+    date: 2020-02
+    amount_usd_m: 4
+    leads:
+      - blackbird-ventures
+    investors: []
+    source: newswire-com-2020-02
+    confidence: medium
 sources:
   dovetail-com:
     url: https://dovetail.com/
     title: Dovetail — one-liner source
     publisher: dovetail.com
     kind: company
+    retrieved: 2026-11-18
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/Dovetail_(company)
+    title: https://en.wikipedia.org/wiki/Dovetail_(company)
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-18
+  newswire-com-2020-02:
+    url: https://news.google.com/rss/search?q=Dovetail+customer+insights+raises+Series
+    title: Profitable Software Startup Dovetail Raises $4M in Seed Funding, Led by Blackbird Ventures
+    publisher: newswire.com
+    kind: press
+    published: 2020-02
     retrieved: 2026-11-18

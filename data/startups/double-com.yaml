@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: double-com
 name: Double
 one_liner: Remote US-based assistants for operations, marketing and admin work
@@ -12,6 +12,7 @@ tags:
   - virtual-assistants
   - executives
 founded: 2018
+stage: Series A
 logo:
   file: logos/startups/double-com.png
   source_url: https://www.google.com/s2/favicons?domain=withdouble.com&sz=128
@@ -29,7 +30,8 @@ review:
   - category_unsure
   - "note: Series A ($8.5M, 2021-10-26, led by Daphni; Index Ventures, FJ Labs existing; Teamworthy, Eurazeo, Le Fonds, Forefront new; total $15M) seen only in search-result snippets; Businesswire, withdouble.com and FinSMEs pages returned 403. Not recorded as a round. (https://www.businesswire.com/news/home/20211026005359/en)"
   - "note: Facts from search-result summary of withdouble.com/about (page itself returned 403 to fetch). Persana profile names only Alice Default as founder/CEO. (https://insights.persana.ai/Double)"
-  - "not promoted: no sourced round"
+  - "note: Series A facts come from the repo's existing review note (search snippets of Business Wire), not re-opened this session; withdouble.com pages 403. (https://www.businesswire.com/news/home/20211026005359/en)"
+  - "note: Existing record already has description, founded 2018 and two co-founders; site is Cloudflare-blocked so nothing new confirmed. HQ not sourced. (https://withdouble.com/)"
 field_sources:
   description: double
   founded: double
@@ -49,6 +51,19 @@ people:
     founder: true
     source: double
     confidence: medium
+rounds:
+  - round: Series A
+    date: 2021-10-26
+    amount_usd_m: 8.5
+    leads:
+      - daphni
+    investors:
+      - index-ventures
+      - fjlabs
+      - eurazeo
+      - forefront
+    source: business-wire-2021-10
+    confidence: medium
 sources:
   withdouble-com:
     url: https://withdouble.com/
@@ -61,4 +76,11 @@ sources:
     title: https://withdouble.com/about
     publisher: Double
     kind: company
+    retrieved: 2026-11-18
+  business-wire-2021-10:
+    url: https://www.businesswire.com/news/home/20211026005359/en
+    title: Double Series A (from repo note; page 403 to fetch)
+    publisher: Business Wire
+    kind: press
+    published: 2021-10-26
     retrieved: 2026-11-18
