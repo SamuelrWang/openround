@@ -1,17 +1,26 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: ossium-health
 name: Ossium Health
 one_liner: Healthcare company
+description: |-
+  Ossium Health is a bioengineering company developing cell therapies for blood and immune system diseases, using the deceased-donor transplant system as a source.
+
+  The company says it was incorporated on February 8, 2016, is based in San Francisco and also has a facility in Indianapolis, Indiana.
 category: healthcare
 tags:
   - stem-cells
+founded: 2016
+hq: San Francisco, CA
+stage: Series C
 logo:
   file: logos/startups/ossium-health.png
   source_url: https://ossiumhealth.com/static/theme/assets/images/favicon/android-icon-192x192.png
   retrieved: 2026-11-18
 links:
   website: https://ossiumhealth.com/
+  x: https://twitter.com/OssiumHealth
+  linkedin: https://www.linkedin.com/company/ossiumhealth/
 last_verified: 2026-11-17
 source: ossiumhealth-com
 confidence: high
@@ -22,13 +31,67 @@ found_via:
 review:
   - category_unsure
   - needs_one_liner
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Series A amount 'over $10M' per about page; Series B/C announcement dates approximate (WSJ 2021-03-18 reported $63M; Pharmaceutical Technology 2023-07-26 reported $52M Series C). (https://news.google.com/rss/search?q=Ossium+Health+raises)"
+  - "alt: one_liner = Bioengineering company developing cell therapies from deceased-donor bone marrow (https://ossiumhealth.com/about)"
+field_sources:
+  founded: ossium-health
+  description: ossium-health
+  hq: ossium-health
+  links.x: ossium-health
+  links.linkedin: ossium-health
+people:
+  - person: kevin-caldwell
+    role: CEO, Co-Founder & President
+    founder: true
+    source: ossium-health
+    confidence: high
+  - person: erik-woods
+    role: Chief Science Officer, Co-Founder
+    founder: true
+    source: ossium-health
+    confidence: high
+rounds:
+  - round: Series C
+    date: 2023-07-26
+    amount_usd_m: 52
+    leads:
+      - cpmg
+    investors:
+      - vivo-capital
+      - first-round-capital
+      - manta-ray-ventures
+      - alumni-ventures
+      - asahi-kasei
+    source: ossium-health
+    confidence: medium
+  - round: Series B
+    date: 2020-10
+    amount_usd_m: 63
+    leads:
+      - vivo-capital
+      - general-catalyst
+    investors: []
+    source: ossium-health
+    confidence: medium
+  - round: Series A
+    date: 2018-05
+    amount_usd_m: 10
+    leads:
+      - first-round-capital
+    investors:
+      - village-global
+    source: ossium-health
+    confidence: medium
 sources:
   ossiumhealth-com:
     url: https://ossiumhealth.com/
     title: Ossium Health — one-liner source
     publisher: ossiumhealth.com
+    kind: company
+    retrieved: 2026-11-18
+  ossium-health:
+    url: https://ossiumhealth.com/about
+    title: https://ossiumhealth.com/about
+    publisher: Ossium Health
     kind: company
     retrieved: 2026-11-18
