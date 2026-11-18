@@ -1,14 +1,24 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: exa
 name: Exa
 one_liner: Real-time web search API for AI agents
+description: |-
+  Exa is a search engine built for AIs: web search rebuilt for LLMs, offered as a search API.
+
+  The company was in Y Combinator's Summer 2021 batch, is based in the San Francisco Bay Area, and lists a team of 75 on its YC page.
 category: ai-infrastructure
 tags:
   - search
   - web-data
+founded: 2021
+hq: San Francisco Bay Area
+stage: Undisclosed
+valuation_usd_m: 2200
 links:
   website: https://exa.ai/
+  x: https://twitter.com/ExaAILabs
+  linkedin: https://www.linkedin.com/company/exa-ai/
 last_verified: 2026-11-17
 source: exa-ai
 confidence: high
@@ -28,6 +38,58 @@ found_via:
   - label: Lightspeed portfolio
     url: https://lsvp.com/companies/
     retrieved: 2026-11-17
+field_sources:
+  founded: y-combinator
+  valuation_usd_m: siliconangle-2026-05
+  description: y-combinator
+  hq: y-combinator
+  links.x: y-combinator
+  links.linkedin: y-combinator
+people:
+  - person: william-bryk
+    role: CEO
+    founder: true
+    source: y-combinator
+    confidence: medium
+  - person: jeffrey-wang
+    role: Founder
+    founder: true
+    source: y-combinator
+    confidence: medium
+rounds:
+  - round: Other
+    date: 2026-05-20
+    amount_usd_m: 250
+    valuation_usd_m: 2200
+    valuation_basis: post
+    leads:
+      - andreessen-horowitz
+    investors: []
+    source: siliconangle-2026-05
+    confidence: medium
+  - round: Series B
+    date: 2025-09-18
+    amount_usd_m: 85
+    valuation_usd_m: 700
+    valuation_basis: post
+    leads:
+      - benchmark
+    investors:
+      - lightspeed
+      - y-combinator
+      - nventures
+    source: latham-watkins
+    confidence: medium
+  - round: Series A
+    date: 2024-07-16
+    amount_usd_m: 17
+    leads:
+      - lightspeed
+    investors:
+      - nventures
+      - y-combinator
+    source: techcrunch
+    confidence: medium
 sources:
   exa-ai:
     url: https://exa.ai/
@@ -35,3 +97,28 @@ sources:
     publisher: exa.ai
     kind: company
     retrieved: 2026-11-18
+  y-combinator:
+    url: https://www.ycombinator.com/companies/exa
+    title: https://www.ycombinator.com/companies/exa
+    publisher: Y Combinator
+    kind: database
+    retrieved: 2026-11-17
+  siliconangle-2026-05:
+    url: https://siliconangle.com/2026/05/20/exa-labs-raises-250m-2-2b-valuation-ai-search-tools
+    title: https://siliconangle.com/2026/05/20/exa-labs-raises-250m-2-2b-valuation-ai-search-tools
+    publisher: SiliconANGLE
+    kind: press
+    published: 2026-05-20
+    retrieved: 2026-11-17
+  techcrunch:
+    url: https://techcrunch.com/2024/07/16/exa-raises-17m-lightspeed-nvidia-ycombinator-google-ai-models
+    title: Exa raises $17M
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-17
+  latham-watkins:
+    url: https://www.lw.com/en/news/2025/09/latham-watkins-advises-exa-in-us85-million-series-b-financing-with-benchmark-and-lightspeed
+    title: Latham & Watkins advises Exa in US$85 million Series B
+    publisher: Latham & Watkins
+    kind: press
+    retrieved: 2026-11-17
