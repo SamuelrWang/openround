@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: boost-insurance
 name: Boost Insurance
 one_liner: Digital insurance platform letting companies offer insurance products to their customers
@@ -13,6 +13,7 @@ tags:
   - embedded
 founded: 2018
 hq: New York, NY
+stage: Undisclosed
 logo:
   file: logos/startups/boost-insurance.png
   source_url: https://boostinsurance.com/icons/icon-512x512.png?v=f23cfae1a4de95ac55491851b18ed5d9
@@ -29,11 +30,18 @@ found_via:
 review:
   - "note: Founding year not found on any page opened; left empty. (https://boostinsurance.com/)"
   - "note: Amount not stated in headline. (https://news.google.com/rss/search?q=Boost+Insurance+boostinsurance+raises+Series)"
-  - "not promoted: no inclusion signal"
+  - "note: BHMS equity investment (2024) has no amount or date on Reinsurance News page seen. (https://www.reinsurancene.ws/boost-insurance-secures-equity-investment-from-bhms/)"
+  - "note: Search results (MarketScreener profile) date Maffeo's founder role from 2017 versus the recorded 2018 from the company site; kept 2018. (https://www.marketscreener.com/insider/ALEX-C-MAFFEO-A0W58S/experience/)"
 field_sources:
   description: boost-insurance
   founded: boost-insurance
   hq: boost-insurance
+people:
+  - person: alex-maffeo
+    role: Founder and CEO
+    founder: true
+    source: alleywatch
+    confidence: high
 rounds:
   - round: Other
     date: 2024-07-31
@@ -41,6 +49,23 @@ rounds:
     investors:
       - bhms
     source: business-wire-2024-07
+    confidence: medium
+  - round: Series B
+    date: 2021-05
+    amount_usd_m: 20
+    leads:
+      - rre-ventures
+    investors: []
+    source: insurtech-insights-2021-05
+    confidence: medium
+  - round: Series A
+    date: 2020-02-10
+    amount_usd_m: 14
+    leads:
+      - coatue
+      - greycroft
+    investors: []
+    source: insurance-journal-2020-02
     confidence: medium
 sources:
   boostinsurance-com:
@@ -61,4 +86,24 @@ sources:
     publisher: Business Wire
     kind: press
     published: 2024-07-31
+    retrieved: 2026-11-18
+  insurtech-insights-2021-05:
+    url: https://www.insurtechinsights.com/b2b-insurtech-platform-boost-raises-20m-series-b-to-make-insurance-market-accessible-for-all-companies/
+    title: B2B Insurtech Platform Boost Raises $20M Series B
+    publisher: Insurtech Insights
+    kind: press
+    published: 2021-05
+    retrieved: 2026-11-18
+  insurance-journal-2020-02:
+    url: https://insurancejournal.com/news/national/2020/02/10/557627.htm
+    title: Boost Raises $14 Million for Its 'White Label' Digital Insurance Platform
+    publisher: Insurance Journal
+    kind: press
+    published: 2020-02-10
+    retrieved: 2026-11-18
+  alleywatch:
+    url: https://alleywatch.com/2017/09/this-nyc-startup-raised-3m-to-fuel-the-future-of-insuretech/
+    title: https://alleywatch.com/2017/09/this-nyc-startup-raised-3m-to-fuel-the-future-of-insuretech/
+    publisher: AlleyWatch
+    kind: press
     retrieved: 2026-11-18

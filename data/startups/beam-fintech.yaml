@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: beam-fintech
 name: Beam
 one_liner: Software and card for construction teams to estimate, invoice and pay bills
@@ -13,6 +13,7 @@ tags:
   - cards
 founded: 2022
 hq: San Francisco
+stage: Series A
 logo:
   file: logos/startups/beam-fintech.png
   source_url: https://cdn.prod.website-files.com/64ae8206e4312cd55025a802/6743d803156afcafa48dfaf1_beam-webclip.png
@@ -32,7 +33,7 @@ found_via:
 review:
   - wikidata_name_match
   - "note: Beam says 'Beam is now a part of CompanyCam' (page updated 2026-03-02): likely acquired/merged; status should be reviewed. No funding round found. (https://www.trybeam.com/resources/beam-companycam)"
-  - "not promoted: no sourced round"
+  - "note: CompanyCam acquired Beam Finance Inc. in March 2026; status should be exited. (https://siliconprairienews.com/2026/03/companycam-acquires-california-construction-fintech-startup-beam/)"
 field_sources:
   description: trybeam-com
   founded: techcrunch
@@ -46,6 +47,26 @@ people:
     founder: true
     source: techcrunch
     confidence: medium
+rounds:
+  - round: Series A
+    date: 2025-02-12
+    amount_usd_m: 11
+    leads:
+      - zigg-capital
+    investors:
+      - accel
+    source: axios-pro-2025-02
+    confidence: medium
+  - round: Seed
+    date: 2023-03-23
+    amount_usd_m: 4
+    leads:
+      - accel
+    investors:
+      - susa-ventures
+      - wischoff-ventures
+    source: techcrunch-2023-03
+    confidence: high
 sources:
   trybeam-com:
     url: https://www.trybeam.com/
@@ -58,4 +79,18 @@ sources:
     title: https://techcrunch.com/2023/03/23/former-stripe-engineer-raises-4m-for-beam-a-fintech-startup-out-to-help-contractors-get-paid-faster/
     publisher: TechCrunch
     kind: press
+    retrieved: 2026-11-18
+  techcrunch-2023-03:
+    url: https://techcrunch.com/2023/03/23/former-stripe-engineer-raises-4m-for-beam-a-fintech-startup-out-to-help-contractors-get-paid-faster
+    title: Former Stripe engineer raises $4M for Beam
+    publisher: TechCrunch
+    kind: press
+    published: 2023-03-23
+    retrieved: 2026-11-18
+  axios-pro-2025-02:
+    url: https://www.axios.com/pro/fintech-deals/2025/02/12/construction-startup-fintech-beam-11-million
+    title: Construction startup fintech Beam $11 million
+    publisher: Axios Pro
+    kind: press
+    published: 2025-02-12
     retrieved: 2026-11-18

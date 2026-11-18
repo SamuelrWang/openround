@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: ava-com
 name: Ava
 one_liner: Credit-building app that improves credit scores for everyone
@@ -11,6 +11,9 @@ category: fintech
 tags:
   - credit-building
   - consumer
+founded: 2020
+hq: San Francisco
+stage: Seed
 logo:
   file: logos/startups/ava-com.png
   source_url: https://cdn.prod.website-files.com/65c273a37d3af533fdb6d79e/65c273a37d3af533fdb6d83c_Icon.png
@@ -26,10 +29,13 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: Company page lists founders Omar Sinno, Reza Rahman, Abed Lawand and investors Greylock, Precursor Ventures, Firebolt Ventures, Sure Ventures; no round amounts or dates found. (https://www.meetava.com/about)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Dealroom lists the round at $15M with a $60M valuation; not stated by other sources. (https://dealroom.co/companies/ava-financial/)"
+  - "note: Fintech.global dates it 2025-10-27; Axios/CB Insights 2025-10-24. (https://www.axios.com/pro/fintech-deals/2025/10/24/ava-credit-building-app-15-million)"
+  - "note: CB Insights lists HQ as Rancho Santa Margarita, California and founded 2020; the press release says San Francisco and also says the platform launched in 2021. A $15.5M raise is reported in the same release (funding job). (https://www.cbinsights.com/company/ava-7)"
 field_sources:
   description: ava
+  founded: ein-presswire
+  hq: ein-presswire
 people:
   - person: omar-sinno
     role: CEO and co-founder
@@ -46,6 +52,21 @@ people:
     founder: false
     source: ava
     confidence: high
+rounds:
+  - round: Seed
+    date: 2025-10-24
+    amount_usd_m: 15.5
+    leads: []
+    investors:
+      - greylock
+      - transform-vc
+      - firebolt-ventures
+      - twine-ventures
+      - sure-ventures
+      - defy-vc
+      - burst-capital
+    source: fintech-global-2025-10
+    confidence: medium
 sources:
   meetava-com:
     url: https://www.meetava.com/
@@ -58,4 +79,17 @@ sources:
     title: https://www.meetava.com/about
     publisher: Ava
     kind: company
+    retrieved: 2026-11-18
+  ein-presswire:
+    url: https://einpresswire.com/article/861078926/fintech-startup-ava-secures-15-5m-to-tackle-america-s-1t-debt-crisis
+    title: https://einpresswire.com/article/861078926/fintech-startup-ava-secures-15-5m-to-tackle-america-s-1t-debt-crisis
+    publisher: EIN Presswire
+    kind: press
+    retrieved: 2026-11-18
+  fintech-global-2025-10:
+    url: https://fintech.global/?p=219444
+    title: FinTech firm Ava raises $15.5m to fight US debt crisis
+    publisher: FinTech Global
+    kind: press
+    published: 2025-10-24
     retrieved: 2026-11-18

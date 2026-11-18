@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: blooma
 name: Blooma
 one_liner: AI-powered platform for commercial real estate deal origination and portfolio monitoring
@@ -13,6 +13,7 @@ tags:
   - lending
 founded: 2018
 hq: Encinitas, CA
+stage: Series A
 logo:
   file: logos/startups/blooma.png
   source_url: https://www.blooma.ai/hubfs/Blooma%20Icon-01-1.png
@@ -29,12 +30,37 @@ found_via:
 review:
   - "note: Company about page: Series A (~$15M per linked URL) led by Canapi Ventures; Series B to be led by BankTech Ventures. No date, so not recorded as a round. (https://www.blooma.ai/about-us)"
   - "note: Founded 2018 = project start per blog; commercial launch Jan 2020. (https://www.blooma.ai/blog/what-is-blooma)"
-  - "not promoted: no inclusion signal"
+  - "note: Blooma about page says BankTech Ventures will lead Series B (no amount/date); a database lists $20M Series B led by Goldman Sachs Asset Management, Sep 2023, unconfirmed. (https://www.blooma.ai/about-us)"
 field_sources:
   founded: blooma
   hq: blooma-ai
   description: blooma-ai
+people:
+  - person: shayne-skaff
+    role: Co-founder and CEO
+    founder: true
+    source: blooma
+    confidence: high
+  - person: tal-almog
+    role: COO and Head of Product
+    founder: false
+    source: blooma
+    confidence: high
+  - person: shy-blick
+    role: CTO
+    founder: false
+    source: blooma
+    confidence: high
 rounds:
+  - round: Series A
+    date: 2021-06-08
+    amount_usd_m: 15
+    leads:
+      - canapi-ventures
+    investors:
+      - nyca-partners
+    source: business-wire-2021-06
+    confidence: high
   - round: Seed
     date: 2019-08
     amount_usd_m: 2.75
@@ -61,4 +87,11 @@ sources:
     publisher: Pulse 2.0
     kind: press
     published: 2019-08
+    retrieved: 2026-11-18
+  business-wire-2021-06:
+    url: https://www.businesswire.com/news/home/20210608005700/en/Blooma-Raises-15-Million-in-Series-A-Funding-Led-by-Canapi-Ventures
+    title: Blooma Raises $15 Million in Series A Funding Led by Canapi Ventures
+    publisher: Business Wire
+    kind: company
+    published: 2021-06-08
     retrieved: 2026-11-18

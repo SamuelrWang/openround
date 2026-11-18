@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: augustus
 name: Augustus
 one_liner: Dollar and euro accounts for global fintechs and banks
@@ -11,6 +11,9 @@ category: fintech
 tags:
   - banking
   - fx
+founded: 2022
+hq: Dallas
+stage: Series B
 logo:
   file: logos/startups/augustus.png
   source_url: https://www.google.com/s2/favicons?domain=augustus.com&sz=128
@@ -26,17 +29,41 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: $1B valuation per headline, no pre/post stated. Thiel-backed per Dallas News. Fortune May 2026 $40M item may be an earlier round of same company, unconfirmed. (https://news.google.com/rss/search?q=Augustus+dollar+euro+accounts+fintech+raises)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Another source says founded 2022; company was formerly named Ivy (search snippet). (https://dealroom.co/companies/augustus/)"
+  - "note: Valuation $1B stated in headline; one source calls it post-money, not confirmed on page. Total funding $210M per search snippet. (https://www.crowdfundinsider.com/?p=292981)"
+  - "note: Company was then named Ivy; same entity per search summary only. (https://dealroom.co/companies/augustus/)"
+  - "note: Augustus is the rebrand (May 2026) of Berlin-founded Ivy, which began building payment rails in Europe in 2022; founded 2022 is the predecessor's start. Other executives: Simon Wimmer CTO, Joshua Becker COO, Peter Lieck CRO, Greg Quarles president. (https://dallasinnovates.com/inside-augustus-the-thiel-backed-bank-made-of-code-nearing-a-national-charter-from-dallas/)"
+  - "alt: founded = 2021 (https://dealroom.co/companies/augustus/)"
 field_sources:
   description: google-news-pr-newswire-yahoo-finance-headlines
+  founded: dallas-innovates
+  hq: dallas-innovates
+people:
+  - person: ferdinand-dabitz
+    role: CEO and co-founder
+    founder: true
+    source: decrypt
+    confidence: medium
 rounds:
   - round: Series B
     date: 2026-07-21
     amount_usd_m: 180
     leads: []
-    investors: []
+    investors:
+      - tiger-global-2
+      - hummingbird
+      - qed
     source: pr-newswire-2026-07
+    confidence: medium
+  - round: Series A
+    date: 2023-08
+    amount_usd_m: 20
+    leads:
+      - valar-ventures
+    investors:
+      - creandum
+      - 10x-founders
+    source: seedtable-2023-08
     confidence: medium
 sources:
   augustus-com:
@@ -57,4 +84,23 @@ sources:
     publisher: PR Newswire
     kind: feed
     published: 2026-07-21
+    retrieved: 2026-11-18
+  dallas-innovates:
+    url: https://dallasinnovates.com/inside-augustus-the-thiel-backed-bank-made-of-code-nearing-a-national-charter-from-dallas/
+    title: https://dallasinnovates.com/inside-augustus-the-thiel-backed-bank-made-of-code-nearing-a-national-charter-from-dallas/
+    publisher: Dallas Innovates
+    kind: press
+    retrieved: 2026-11-18
+  seedtable-2023-08:
+    url: https://seedtable.com/companies/augustus/funding-rounds/series-a-2023-08
+    title: Augustus Raises 20.0M USD in Series A Funding
+    publisher: Seedtable
+    kind: database
+    published: 2023-08
+    retrieved: 2026-11-18
+  decrypt:
+    url: https://decrypt.co/373996/augustus-raises-180-million-stablecoin-global-dollar-bank
+    title: https://decrypt.co/373996/augustus-raises-180-million-stablecoin-global-dollar-bank
+    publisher: Decrypt
+    kind: press
     retrieved: 2026-11-18

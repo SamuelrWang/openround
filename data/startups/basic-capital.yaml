@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: basic-capital
 name: Basic Capital
 one_liner: 401(k) provider offering recordkeeping, 3(16) administration and optional 3(38) fiduciary…
@@ -11,6 +11,9 @@ category: fintech
 tags:
   - 401k
   - retirement
+founded: 2023
+hq: New York
+stage: Series A
 logo:
   file: logos/startups/basic-capital.svg
   source_url: https://framerusercontent.com/images/URlsgxc00cQURiMoPPyY6w8iaMg.svg
@@ -36,13 +39,17 @@ review:
   - "note: Founded year conflicts across aggregators (2021 vs 2023); no primary page opened. No founded recorded."
   - "note: Pulse2 page dated 2025-08-24 on fetch; Axios exclusive dated 2025-08-18. (https://www.axios.com/2025/08/18/basic-capital-401k-private-credit)"
   - "note: Founded year conflicts across databases (one search summary: CB Insights 2023, another profile 2021); nothing from a company page, left empty."
-  - "not promoted: no sourced founding year"
   - "note: Series A $25M (Aug 2025) already recorded. Founding year not stated on basiccapital.com/company or Pulse 2.0; aggregators conflict 2021 vs 2023, left empty. (https://pulse2.com/basic-capital-25-million-series-a-raised-for-401k-platform/)"
   - "note: Founded year conflicts across aggregators (2021 vs 2023) and no company or press page opened states it or HQ; left empty. (https://pulse2.com/basic-capital-25-million-series-a-raised-for-401k-platform)"
   - "note: Company site team page names no individuals. (https://basiccapital.com/company)"
+  - "note: Another profile reports 2021; no company page states a year. (https://www.cbinsights.com/company/basic-capital/alternatives-competitors)"
+  - "note: Founded year conflicts across aggregators (2021 vs 2023 per CB Insights); picked 2021 from one profile. (https://yespress.io/basic-capital)"
+  - "alt: founded = 2021 (https://yespress.io/basic-capital)"
 field_sources:
   description: basic-capital
   links.careers: basiccapital-com
+  founded: cb-insights
+  hq: yespress
 people:
   - person: abdul-al-asaad
     role: Founder and CEO
@@ -62,6 +69,7 @@ rounds:
       - henry-kravis
       - hof-capital
       - inspired-capital
+      - forerunner-ventures
     source: pulse-2-0-2025-08
     confidence: medium
 sources:
@@ -83,4 +91,16 @@ sources:
     publisher: Pulse 2.0
     kind: press
     published: 2025-08-18
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/basic-capital/alternatives-competitors
+    title: https://www.cbinsights.com/company/basic-capital/alternatives-competitors
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/basic-capital
+    title: https://yespress.io/basic-capital
+    publisher: YesPress
+    kind: database
     retrieved: 2026-11-18
