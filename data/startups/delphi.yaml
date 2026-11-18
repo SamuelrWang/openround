@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: delphi
 name: Delphi
 legal_name: Delphi AI Inc.
@@ -12,6 +12,8 @@ category: education
 tags:
   - digital-minds
   - experts
+founded: 2022
+stage: Series A
 logo:
   file: logos/startups/delphi.svg
   source_url: https://www.delphi.co/favicon.svg
@@ -41,21 +43,30 @@ review:
   - "note: Page title says 'from Sequoia Capital'; no explicit 'led' sentence on opened page. (https://www.delphi.co/blog/delphi-raises-16m-series-a-from-sequoia)"
   - "note: Sequoia page says company started a month before ChatGPT; earlier attempt in 2021 as Helix. No year stated. (https://sequoiacap.com/podcast/training-data-dara-ladjevardian)"
   - "note: Co-founder 'Sam' named without last name. (https://sequoiacap.com/podcast/training-data-dara-ladjevardian)"
-  - "not promoted: no sourced founding year"
   - "note: Headline seen in Google News RSS feed only; investors not opened. Existing review note cites Fast Company snippet: led by Sequoia, with Menlo Ventures, Anthology Fund, Crossbeam. (https://www.fastcompany.com/91356476/delphi-ai-digital-mind)"
   - "note: No founded year, HQ or co-founder surname on pages opened; Sequoia podcast mentions co-founder Sam only. (https://sequoiacap.com/podcast/training-data-dara-ladjevardian)"
+  - "note: Seed lead conflict: Refresh Miami says Founders Fund; existing record cites Fast Company (snippet) naming Sequoia. Used Refresh Miami (opened). (https://refreshmiami.com/news/it-aint-your-grandpas-oracle-delphi-unlocks-scalability-for-thought-leaders/)"
+  - "note: Series A $16M, 2025-06-24: page is headed 'from Sequoia' but does not say 'led'. (https://www.delphi.co/blog/delphi-raises-16m-series-a-from-sequoia)"
+  - "note: Founders: Dara Ladjevardian and Samuel Spelsberg; team recently moved to San Francisco. (https://refreshmiami.com/news/it-aint-your-grandpas-oracle-delphi-unlocks-scalability-for-thought-leaders/)"
+  - "note: Sequoia says the founders started Delphi one month before ChatGPT launched; no year stated. Search summaries say Nov/Dec 2022 and list Spelsberg as CTO. (https://www.fastcompany.com/91356476/delphi-ai-digital-mind)"
 field_sources:
   legal_name: delphi-co
   description: delphi-co
   links.x: delphi-co
   links.linkedin: delphi-co
   links.youtube: delphi-co
+  founded: refresh-miami
 people:
   - person: dara-ladjevardian
     role: Founder and CEO
     founder: true
     source: sequoia-capital
     confidence: medium
+  - person: sam-spelsberg
+    role: Co-founder
+    founder: true
+    source: sequoia-capital-2
+    confidence: high
 rounds:
   - round: Series A
     date: 2025-06-24
@@ -69,7 +80,8 @@ rounds:
     date: 2023-09-07
     amount_usd_m: 2.7
     leads: []
-    investors: []
+    investors:
+      - founders-fund
     source: refresh-miami-2023-09
     confidence: medium
 sources:
@@ -98,4 +110,16 @@ sources:
     publisher: Refresh Miami
     kind: press
     published: 2023-09-07
+    retrieved: 2026-11-18
+  refresh-miami:
+    url: https://refreshmiami.com/news/it-aint-your-grandpas-oracle-delphi-unlocks-scalability-for-thought-leaders/
+    title: https://refreshmiami.com/news/it-aint-your-grandpas-oracle-delphi-unlocks-scalability-for-thought-leaders/
+    publisher: Refresh Miami
+    kind: press
+    retrieved: 2026-11-18
+  sequoia-capital-2:
+    url: https://sequoiacap.com/article/partnering-with-delphi-meet-your-heroes
+    title: https://sequoiacap.com/article/partnering-with-delphi-meet-your-heroes
+    publisher: Sequoia Capital
+    kind: press
     retrieved: 2026-11-18
