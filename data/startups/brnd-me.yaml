@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: brnd-me
 name: BRND.ME
 one_liner: Builds and scales health, wellness and lifestyle consumer brands
@@ -13,10 +13,12 @@ tags:
   - wellness
 founded: 2021
 hq: Bengaluru, India
+stage: Undisclosed
 logo:
   file: logos/startups/brnd-me.png
   source_url: https://brndme.in/assets/logo.png
   retrieved: 2026-11-18
+total_raised_usd_m: 304.85
 links:
   website: https://brndme.in/
   x: https://x.com/MensaBrands?lang=en
@@ -31,23 +33,87 @@ found_via:
 review:
   - "note: Entrackr 2026-04-09: BRND.ME to convert into public company, set to raise Rs 300 Cr debt; Inc42 2026-06-17: turns into public entity, eyes IPO within 12-18 months. Headlines only, no USD figures. (https://news.google.com/rss/search?q=BRND.ME+raised+funding)"
   - "note: Inc42 2025-04-21 'Mensa Brands to raise INR 48 Cr debt from Stride Ventures'; feed does not state Mensa Brands = BRND.ME, not used. (https://news.google.com/rss/search?q=BRND.ME+raised+funding)"
-  - "not promoted: no sourced round"
+  - "note: Series B lead differs: Alpha Wave Ventures and Falcon Edge vs Falcon Edge alone. (https://yourstory.com/2021/11/funding-alert-mensa-turns-unicorn-130-million-series-b-d2c-brands/amp)"
+  - "note: Debt: INR 48 Cr (~$5.6M) NCDs from Stride Ventures; INR 300 Cr debt planned, no date. (https://www.outlookbusiness.com/corporate/tiger-globalbacked-brndme-raises-48cr-via-ncds-boosts-authorised-capital-to-3406-crore)"
+  - "note: Valuation reported 'over $1 billion', basis not stated; 1000 is a floor, basis unconfirmed."
+  - "note: INR 48 Cr; USD ~5.6M from the article."
+  - "note: Business Standard reports Narayanan started Mensa Brands (now BRND.ME) after leaving PharmEasy/Medlife deal. (https://business-standard.com/article/companies/ananth-narayanan-starts-mensa-brands-after-exit-from-pharmeasy-medlife-deal-121053100675_1.html)"
+  - "note: Search snippet says domicile moved from Singapore to India in early 2026; unconfirmed on a fetched page. (https://www.cbinsights.com/company/mensa-brands)"
+  - "alt: hq = Bengaluru (https://www.cbinsights.com/company/mensa-brands)"
 field_sources:
   founded: brndme-in
   description: brndme-in
   hq: brndme-in
   links.x: brndme-in
   links.linkedin: brndme-in
+  total_raised_usd_m: cb-insights
 people:
   - person: ananth-narayanan
     role: Founder and CEO
     founder: true
     source: brndme-in
     confidence: high
+rounds:
+  - round: Debt
+    date: 2025-04
+    amount_usd_m: 5.6
+    leads: []
+    investors:
+      - stride-ventures
+    source: outlook-business-2025-04
+    confidence: medium
+  - round: Series B
+    date: 2021-11
+    amount_usd_m: 135
+    valuation_usd_m: 1000
+    valuation_basis: post
+    leads:
+      - falcon-edge-capital
+      - alpha-wave-ventures
+    investors: []
+    source: yourstory-2021-11
+    confidence: medium
+  - round: Series A
+    date: 2021-06
+    amount_usd_m: 50
+    leads: []
+    investors:
+      - accel
+      - falcon-edge-capital
+      - norwest-venture-partners
+    source: the-weekend-leader-2021-06
+    confidence: medium
 sources:
   brndme-in:
     url: https://brndme.in/
     title: BRND.ME — one-liner source
     publisher: brndme.in
     kind: company
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/mensa-brands/financials
+    title: https://www.cbinsights.com/company/mensa-brands/financials
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  yourstory-2021-11:
+    url: https://yourstory.com/2021/11/funding-alert-mensa-turns-unicorn-130-million-series-b-d2c-brands/amp
+    title: Mensa turns unicorn within 6 months with $135M Series B
+    publisher: YourStory
+    kind: press
+    published: 2021-11
+    retrieved: 2026-11-18
+  the-weekend-leader-2021-06:
+    url: https://www.theweekendleader.com/Headlines/61334/mensa-brands-raises-50m-funding-to-scale-digitalfirst.html
+    title: Mensa Brands raises $50M funding to scale digital-first brands
+    publisher: The Weekend Leader
+    kind: press
+    published: 2021-06
+    retrieved: 2026-11-18
+  outlook-business-2025-04:
+    url: https://www.outlookbusiness.com/corporate/tiger-globalbacked-brndme-raises-48cr-via-ncds-boosts-authorised-capital-to-3406-crore
+    title: https://www.outlookbusiness.com/corporate/tiger-globalbacked-brndme-raises-48cr-via-ncds-boosts-authorised-capital-to-3406-crore
+    publisher: Outlook Business
+    kind: press
+    published: 2025-04
     retrieved: 2026-11-18

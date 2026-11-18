@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: brumbrum
 name: Brumbrum
 one_liner: Online used-car marketplace in Italy with 12-month warranty and roadside assistance
@@ -11,7 +11,9 @@ category: commerce-marketplaces
 tags:
   - used-cars
   - italy
+founded: 2017
 hq: Milan, Italy
+stage: Undisclosed
 logo:
   file: logos/startups/brumbrum.png
   source_url: https://files.brumbrum.it/www2/icons/apple-touch-icon-180x180.png?v=nuovo-logo
@@ -28,17 +30,56 @@ found_via:
 review:
   - "note: Amount EUR 20M; no USD figure given, left off (https://news.google.com/rss/search?q=Brumbrum+used+car+Italy+raised)"
   - "note: Company page says part of Aramis Group (Stellantis) since Nov 2022: possibly not independent. Founders not stated. (https://www.brumbrum.it/chi-siamo)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Founding year conflict: CB Insights and Dealroom say 2016. (https://dealroom.co/companies/brumbrum/)"
+  - "note: Acquirer conflict: Aramis Group Oct 2022 vs Dealroom 'Cazoo, Jan 2022, EUR 80M'. Company page says part of Aramis since Nov 2022. (https://www.brumbrum.it/chi-siamo)"
+  - "note: Co-founder and CEO Francesco Banfi per search snippet. (https://tech.eu/2019/02/04/italian-automotive-retail-startup-brumbrum-raises-e20-million/)"
+  - "note: EUR 20M; $23M per VentureBeat headline. (https://venturebeat.com/technology/brumbrum-raises-23-million-led-by-accel-for-refurbished-car-platform)"
+  - "note: EUR 10M; no USD figure given."
+  - "note: EUR 65M for long-term rental; bouncewatch lists as debt, not confirmed. (https://bouncewatch.com/company/brumbrum)"
+  - "note: STATUS: acquired. Money.it: Cazoo bought it in January 2022 for about EUR 80m; after Cazoo exited, Aramis Group took over Brumbrum Italy. Aramis says it joined the group in 2022. (https://www.money.it/brumbrum-la-startup-fondata-da-alberto-genovese-che-ha-anticipato-l-e-commerce-dell-auto-e-oggi-guarda-a-stellantis)"
+  - "note: Founded conflict: CB Insights says 2016; Money.it says early 2010s. CB Insights used. (https://www.money.it/brumbrum-la-startup-fondata-da-alberto-genovese-che-ha-anticipato-l-e-commerce-dell-auto-e-oggi-guarda-a-stellantis)"
+  - "alt: founded = 2016 (https://www.cbinsights.com/company/brumbrum)"
+  - "alt: hq = Milan (https://www.cbinsights.com/company/brumbrum)"
 field_sources:
   description: brumbrum
   hq: brumbrum
+  founded: forbes-italia
+people:
+  - person: alberto-genovese
+    role: Founder
+    founder: true
+    source: money-it
+    confidence: medium
 rounds:
+  - round: Debt
+    date: 2021-06
+    leads: []
+    investors: []
+    source: forbes-italia
+    confidence: medium
   - round: Other
     date: 2019-02
     leads: []
     investors: []
     source: tech-eu-2019-02
+    confidence: medium
+  - round: Series B
+    date: 2019-02
+    amount_usd_m: 23
+    leads:
+      - accel
+    investors:
+      - bonsai-ventures
+      - e-ventures
+      - united-ventures
+    source: tech-eu-2019-02-2
+    confidence: medium
+  - round: Series A
+    date: 2018-01
+    leads:
+      - united-ventures
+    investors: []
+    source: unquote-2018-01
     confidence: medium
 sources:
   brumbrum-it:
@@ -59,4 +100,30 @@ sources:
     publisher: Tech.eu
     kind: press
     published: 2019-02
+    retrieved: 2026-11-18
+  forbes-italia:
+    url: https://forbes.it/2021/06/21/startup-italiana-brumbrum-raccoglie-65-milioni-focus-noleggio-lungo-termine
+    title: https://forbes.it/2021/06/21/startup-italiana-brumbrum-raccoglie-65-milioni-focus-noleggio-lungo-termine
+    publisher: Forbes Italia
+    kind: press
+    retrieved: 2026-11-18
+  tech-eu-2019-02-2:
+    url: https://tech.eu/2019/02/04/italian-automotive-retail-startup-brumbrum-raises-e20-million/
+    title: https://tech.eu/2019/02/04/italian-automotive-retail-startup-brumbrum-raises-e20-million/
+    publisher: Tech.eu
+    kind: press
+    published: 2019-02
+    retrieved: 2026-11-18
+  unquote-2018-01:
+    url: https://www.unquote.com/southern-europe/official-record/3008349/united-ventures-leads-eur10m-round-for-brumbrum
+    title: https://www.unquote.com/southern-europe/official-record/3008349/united-ventures-leads-eur10m-round-for-brumbrum
+    publisher: Unquote
+    kind: press
+    published: 2018-01
+    retrieved: 2026-11-18
+  money-it:
+    url: https://www.money.it/brumbrum-la-startup-fondata-da-alberto-genovese-che-ha-anticipato-l-e-commerce-dell-auto-e-oggi-guarda-a-stellantis
+    title: https://www.money.it/brumbrum-la-startup-fondata-da-alberto-genovese-che-ha-anticipato-l-e-commerce-dell-auto-e-oggi-guarda-a-stellantis
+    publisher: Money.it
+    kind: press
     retrieved: 2026-11-18

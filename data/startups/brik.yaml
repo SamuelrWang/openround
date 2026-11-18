@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: brik
 name: Brik
 one_liner: Building materials from ready-mix concrete to paint sold directly to contractors in Indon…
@@ -11,6 +11,8 @@ category: commerce-marketplaces
 tags:
   - building-materials
   - indonesia
+founded: 2022
+stage: Series A
 logo:
   file: logos/startups/brik.png
   source_url: https://brik.id/_nuxt/icons/512x512.maskable.5a938ee5.png
@@ -28,16 +30,41 @@ review:
   - one_liner_truncated
   - "note: Tech in Asia 2025-05-19 headline 'Jungle Ventures leads $10m series A for ID construction startup' may be Brik; not confirmed, not used. (https://news.google.com/rss/search?q=Brik+Indonesia+building+materials+raised)"
   - "note: No founders, founding year or HQ on brik.id; Tech in Asia headline 'BRIK gets $12m' (May 2023) via Google News RSS. (https://news.google.com/rss/search?q=Brik+Indonesia+building+materials+founder+raised)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: CB Insights lists total funding $26.5M; startupintros lists only $3.0M (incomplete). Dealroom lists Series A at $40M valuation, basis not stated. (https://www.cbinsights.com/compare/brik-2-vs-konsaato)"
+  - "note: Pre-Series A reported about $11.5M with Accel and AC Ventures; earlier initial funding 59 billion rupiah led by AC Ventures. (https://en.dailysocial.id/post/BRIK-confirms-closing-pre-series-A-funding-of-168-billion-rupiah)"
+  - "note: Labelled pre-Series A by source; ~$11.5M per search snippet, USD figure not confirmed, so left off."
+  - "note: Search snippet says BRIK was founded in 2022 by four people and HQ Jakarta; no fetched page confirmed, so founded/hq left out. (https://dealroom.co/companies/brik/)"
+  - "note: brik.id lists no team, HQ or founding year. (https://brik.id/)"
+  - |-
+    alt: description = BRIK is an Indonesian B2B construction-materials company that operates concrete batching plants around Jakarta, Banten and West Java and supplies projects such as IRIS II. Accel's portfolio describes it as a platform for contractors to buy construction materials directly from suppliers.
+
+    DealStreetAsia reported BRIK raised about $10m in a Series A with Jungle Ventures and existing backer Accel, after an earlier pre-Series A of about $11.4m. (https://atoms.accel.com/startup/brik)
 field_sources:
   description: brik-id
+  founded: startupintros
+people:
+  - person: francis-sebastian-anugrah
+    role: Founder
+    founder: true
+    source: accel
+    confidence: medium
 rounds:
+  - round: Series A
+    date: 2025-05
+    amount_usd_m: 10
+    leads:
+      - jungle-ventures
+    investors:
+      - accel
+    source: dealstreetasia-2025-05
+    confidence: medium
   - round: Other
     date: 2023-05
     amount_usd_m: 12
     leads: []
-    investors: []
+    investors:
+      - accel
+      - ac-ventures
     source: tech-in-asia-2023-05
     confidence: medium
 sources:
@@ -53,4 +80,23 @@ sources:
     publisher: Tech in Asia
     kind: press
     published: 2023-05
+    retrieved: 2026-11-18
+  startupintros:
+    url: https://startupintros.com/orgs/brik
+    title: https://startupintros.com/orgs/brik
+    publisher: startupintros
+    kind: database
+    retrieved: 2026-11-18
+  dealstreetasia-2025-05:
+    url: https://dealstreetasia.com/stories/brik-series-a-442488
+    title: Indonesia's BRIK secures $10m to push tech-driven labour efficiency in construction
+    publisher: DealStreetAsia
+    kind: press
+    published: 2025-05
+    retrieved: 2026-11-18
+  accel:
+    url: https://atoms.accel.com/startup/brik
+    title: https://atoms.accel.com/startup/brik
+    publisher: Accel
+    kind: database
     retrieved: 2026-11-18

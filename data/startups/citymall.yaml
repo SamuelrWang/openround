@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: citymall
 name: CityMall
 one_liner: Community commerce app selling groceries, fashion and home essentials with cash on delive…
@@ -11,11 +11,14 @@ category: commerce-marketplaces
 tags:
   - community-commerce
   - groceries
+founded: 2019
 hq: Gurgaon, Haryana
+stage: Series D+
 logo:
   file: logos/startups/citymall.png
   source_url: https://citymall.live/icons/icon-512.png
   retrieved: 2026-11-18
+total_raised_usd_m: 165
 links:
   website: https://citymall.live/
   linkedin: https://www.linkedin.com/company/citymall91
@@ -35,15 +38,65 @@ review:
   - one_liner_truncated
   - "note: Also in feed: Series A $11M led by Accel (Mar 2021, YourStory) and Series B $22.5M with General Catalyst and Jungle Ventures (Jun 2021, Entrackr); headlines only. Founded year not found. (https://news.google.com/rss/search?q=CityMall+raises+funding+Accel+Series)"
   - "note: Founders and founding year not stated; CIN U52190HR2020PTC086114 suggests 2020 incorporation but the page does not call it a founding year. (https://citymall.live/about-us)"
-  - "not promoted: no sourced founding year"
+  - "note: Total raised ranges $159M-$165M. Series D amount $47M vs $41M CB Insights. Valuation ~ $320M flat, basis not stated. (https://www.cbinsights.com/company/citymall/financials)"
+  - "note: Founders Angad Kikla and Naisheel Verdhan per search snippet. (https://inc42.com/company/citymall/)"
+  - "note: $75M Series C per snippet; lead names from one source."
+  - "note: Search snippet also lists Rahul Gupta as co-founder under Rashanbox Retail Pvt Ltd; not recorded. (https://productmint.com/citymall-business-model-how-does-citymall-make-money/)"
+  - "note: General Catalyst page does not label them founders; founder status from search snippets (Forbes India/StartupHub). (https://www.startuphub.ai/startups/citymall.md)"
+  - "alt: hq = Gurugram (https://selectedfirms.co/news/meesho-rival-citymall-raises-47m-to-boost-private-label-growth)"
 field_sources:
   description: citymall
   hq: citymall
   links.linkedin: citymall
+  founded: selectedfirms
+  total_raised_usd_m: clay
+people:
+  - person: angad-kikla
+    role: Co-founder
+    founder: true
+    source: general-catalyst
+    confidence: medium
+  - person: naisheel-verdhan
+    role: Co-founder
+    founder: true
+    source: general-catalyst
+    confidence: medium
 rounds:
   - round: Series D
     date: 2025-09
     amount_usd_m: 47
+    leads:
+      - accel
+    investors:
+      - waterbridge
+      - citius
+      - general-catalyst
+      - elevation-capital
+      - norwest-venture-partners
+      - jungle-ventures
+    source: entrackr-vccircle-via-google-news-rss-2025-09
+    confidence: medium
+  - round: Series C
+    date: 2022-03
+    amount_usd_m: 75
+    leads:
+      - norwest-venture-partners
+      - citius
+    investors: []
+    source: entrepreneur-india-2022-03
+    confidence: medium
+  - round: Series B
+    date: 2021-06
+    amount_usd_m: 22.5
+    leads: []
+    investors:
+      - general-catalyst
+      - jungle-ventures
+    source: entrackr-vccircle-via-google-news-rss-2025-09
+    confidence: medium
+  - round: Series A
+    date: 2021-03
+    amount_usd_m: 11
     leads:
       - accel
     investors: []
@@ -68,4 +121,29 @@ sources:
     publisher: Entrackr / VCCircle (via Google News RSS)
     kind: press
     published: 2025-09
+    retrieved: 2026-11-18
+  selectedfirms:
+    url: https://selectedfirms.co/news/meesho-rival-citymall-raises-47m-to-boost-private-label-growth
+    title: https://selectedfirms.co/news/meesho-rival-citymall-raises-47m-to-boost-private-label-growth
+    publisher: SelectedFirms
+    kind: press
+    retrieved: 2026-11-18
+  clay:
+    url: https://www.clay.com/dossier/citymall-funding
+    title: https://www.clay.com/dossier/citymall-funding
+    publisher: Clay
+    kind: database
+    retrieved: 2026-11-18
+  entrepreneur-india-2022-03:
+    url: https://india.entrepreneur.com/?p=86763
+    title: https://india.entrepreneur.com/?p=86763
+    publisher: Entrepreneur India
+    kind: press
+    published: 2022-03
+    retrieved: 2026-11-18
+  general-catalyst:
+    url: https://generalcatalyst.com/stories/our-investment-in-citymall-community-group-buying
+    title: https://generalcatalyst.com/stories/our-investment-in-citymall-community-group-buying
+    publisher: General Catalyst
+    kind: press
     retrieved: 2026-11-18

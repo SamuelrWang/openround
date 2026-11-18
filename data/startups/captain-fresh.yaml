@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: captain-fresh
 name: Captain Fresh
 one_liner: Global seafood supplier with brands serving distributors and retailers
@@ -11,6 +11,9 @@ category: commerce-marketplaces
 tags:
   - seafood
   - supply-chain
+founded: 2019
+hq: Bengaluru
+stage: Undisclosed
 logo:
   file: logos/startups/captain-fresh.svg
   source_url: https://www.captainfresh.in/brand/captainfresh/favicon.svg
@@ -32,11 +35,24 @@ review:
   - "note: Valuation reported ~$500M, basis not stated, left off (https://news.google.com/rss/search?q=Captain+Fresh+raised+funding)"
   - "note: Seafoodnews reported $29M for same; INR figure, USD not given by feed (https://news.google.com/rss/search?q=Captain+Fresh+raised+funding)"
   - "note: Founders, founding year, HQ not stated on homepage. (https://www.captainfresh.in/)"
-  - "not promoted: no sourced founding year"
+  - "note: Founding year 2019 per YourStory snippet; no source gave 2018. (https://yourstory.com/2023/09/captain-fresh-secures-20-million-for-global-expansion)"
+  - "note: Late-2024 pre-IPO round INR 250 crore from existing investors; USD not given. (https://www.entrepreneur.com/en-in/news-and-trends/captain-fresh-secures-inr-250-cr-in-pre-ipo-round-led-by/486481)"
+  - "note: $50M Series C per search snippet; date year not confirmed from an opened page."
+  - "note: Extended Series C; $25M per Entrepreneur snippet. (https://india.entrepreneur.com/?p=13385)"
+  - "note: One source says founded 2020; 2019 used (several profiles). (https://www.uplers.com/company/captain-fresh-5050)"
+  - "note: Search snippet mentions a 2025 IPO plan; not confirmed listed. (https://seafoodnews.com/Story/1296589/Captain-Fresh-Secures-29M-as-It-Prepares-for-2025-IPO)"
 field_sources:
   description: captainfresh-in
   links.linkedin: captainfresh-in
   links.youtube: captainfresh-in
+  founded: yourstory
+  hq: yourstory
+people:
+  - person: utham-gowda
+    role: Founder and CEO
+    founder: true
+    source: seafoodsource
+    confidence: medium
 rounds:
   - round: Other
     date: 2025-01
@@ -54,11 +70,40 @@ rounds:
     source: vccircle-2020-08
     confidence: medium
   - round: Series C
+    date: 2024-02
+    amount_usd_m: 25
+    leads: []
+    investors:
+      - nekkanti-seafoods-group
+      - british-international-investment
+    source: yourstory-2024-02
+    confidence: medium
+  - round: Series C
+    date: 2023-09
+    amount_usd_m: 20
+    leads:
+      - sbi-investment
+      - evolvence-capital
+    investors: []
+    source: yourstory
+    confidence: medium
+  - round: Series C
     date: 2022-03
     amount_usd_m: 50
     leads: []
     investors: []
     source: vccircle-2020-08
+    confidence: medium
+  - round: Series C
+    date: "2022"
+    amount_usd_m: 50
+    leads: []
+    investors:
+      - accel
+      - prosus-ventures
+      - incubate-fund-india
+      - tiger-global-2
+    source: clay-2022
     confidence: medium
   - round: Series B
     date: 2021-12
@@ -98,4 +143,30 @@ sources:
     publisher: VCCircle
     kind: press
     published: 2020-08
+    retrieved: 2026-11-18
+  yourstory:
+    url: https://yourstory.com/2023/09/captain-fresh-secures-20-million-for-global-expansion
+    title: https://yourstory.com/2023/09/captain-fresh-secures-20-million-for-global-expansion
+    publisher: YourStory
+    kind: press
+    retrieved: 2026-11-18
+  clay-2022:
+    url: https://www.clay.com/dossier/captain-fresh-funding
+    title: https://www.clay.com/dossier/captain-fresh-funding
+    publisher: Clay
+    kind: database
+    published: "2022"
+    retrieved: 2026-11-18
+  yourstory-2024-02:
+    url: https://nextjs-prod.yourstory.com/2024/02/seafood-startup-captain-fresh-raises-funding-sbi-investment-evolvence-capital
+    title: https://nextjs-prod.yourstory.com/2024/02/seafood-startup-captain-fresh-raises-funding-sbi-investment-evolvence-capital
+    publisher: YourStory
+    kind: press
+    published: 2024-02
+    retrieved: 2026-11-18
+  seafoodsource:
+    url: https://www.seafoodsource.com/news/business-finance/seven-years-in-captain-fresh-ceo-utham-gowda-s-vision-focused-on-boosting-seafood-s-image
+    title: https://www.seafoodsource.com/news/business-finance/seven-years-in-captain-fresh-ceo-utham-gowda-s-vision-focused-on-boosting-seafood-s-image
+    publisher: SeafoodSource
+    kind: press
     retrieved: 2026-11-18

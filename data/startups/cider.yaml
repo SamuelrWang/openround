@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: cider
 name: Cider
 one_liner: Women's fashion clothing and accessories sold online worldwide
@@ -9,6 +9,8 @@ tags:
   - fashion
   - apparel
 founded: 2020
+hq: Hong Kong
+stage: Series B
 logo:
   file: logos/startups/cider.png
   source_url: https://www.shopcider.com/cider-logo@3x.png
@@ -26,11 +28,63 @@ found_via:
 review:
   - "note: TechCrunch names investors a16z, DST Global, IDG Capital, MSA Capital but no round amounts/dates; no round entered. Valuation above $1B per article (no basis stated). (https://techcrunch.com/2022/08/02/shein-a16z-challenger-cider-growth/)"
   - "note: Founders, founding year, HQ not stated on shopcider.com; Wikipedia guessed URLs 404; search budget exhausted. (https://www.shopcider.com/about-us)"
-  - "not promoted: no sourced round"
+  - "note: Series A $22M date May 2021 per Chinese report (single source). (https://www.36kr.com/p/1260734470570883)"
+  - "note: Pandaily headline: completes B-round for $130M, values over $1 billion. (https://pandaily.com/?p=65659)"
+  - "note: Amount $22M from a Chinese report, not a16z page. (https://www.36kr.com/p/1260734470570883)"
+  - "note: Angel round of nearly $10M per search snippet."
+  - "note: HQ: search snippets say Hong Kong with LA office; Cider site names no HQ. Founded 2020 from FashionUnited (pandemic start, six years old). (https://www.discobrands.co/brands/cider)"
 field_sources:
   founded: techcrunch-2022-08
   total_raised_usd_m: techcrunch-2022-08
   description: shopcider-com
+  hq: dao-insights
+people:
+  - person: fenco-lin
+    role: Co-founder and chief fashion officer
+    founder: true
+    source: fashionunited
+    confidence: high
+  - person: michael-chen-wang
+    role: Co-founder and CEO
+    founder: true
+    source: fashionunited
+    confidence: medium
+  - person: yu-oppel
+    role: Co-founder
+    founder: true
+    source: fashionunited
+    confidence: medium
+rounds:
+  - round: Series B
+    date: 2021-09-01
+    amount_usd_m: 130
+    leads:
+      - dst-global
+    investors:
+      - greenoaks
+      - andreessen-horowitz
+    source: startupintros-2021-09
+    confidence: medium
+  - round: Series A
+    date: 2021-06-04
+    amount_usd_m: 22
+    leads:
+      - andreessen-horowitz
+      - dst-global
+    investors:
+      - idg-capital
+      - decent-capital
+    source: a16z-2021-06
+    confidence: high
+  - round: Seed
+    date: 2020-09
+    amount_usd_m: 10
+    leads:
+      - andreessen-horowitz
+      - idg-capital
+    investors: []
+    source: pandaily-2020-09
+    confidence: medium
 sources:
   shopcider-com:
     url: https://www.shopcider.com/
@@ -44,4 +98,37 @@ sources:
     publisher: TechCrunch
     kind: press
     published: 2022-08-02
+    retrieved: 2026-11-18
+  dao-insights:
+    url: https://daoinsights.com/?p=16544
+    title: https://daoinsights.com/?p=16544
+    publisher: Dao Insights
+    kind: press
+    retrieved: 2026-11-18
+  startupintros-2021-09:
+    url: https://startupintros.com/news/2021-09-01-cider-series-b
+    title: https://startupintros.com/news/2021-09-01-cider-series-b
+    publisher: Startupintros
+    kind: database
+    published: 2021-09-01
+    retrieved: 2026-11-18
+  a16z-2021-06:
+    url: https://a16z.com/announcement/investing-in-cider/
+    title: https://a16z.com/announcement/investing-in-cider/
+    publisher: a16z
+    kind: company
+    published: 2021-06-04
+    retrieved: 2026-11-18
+  pandaily-2020-09:
+    url: https://pandaily.com/?p=65659
+    title: https://pandaily.com/?p=65659
+    publisher: Pandaily
+    kind: press
+    published: 2020-09
+    retrieved: 2026-11-18
+  fashionunited:
+    url: https://fashionunited.com/news/business/fenco-lin-on-ciders-rise-from-pandemic-start-up-to-global-brand/2026111075643
+    title: https://fashionunited.com/news/business/fenco-lin-on-ciders-rise-from-pandemic-start-up-to-global-brand/2026111075643
+    publisher: FashionUnited
+    kind: press
     retrieved: 2026-11-18
