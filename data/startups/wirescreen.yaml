@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: wirescreen
 name: WireScreen
 one_liner: Risk intelligence platform on Chinese corporations and their relationships
@@ -12,6 +12,8 @@ tags:
   - risk-intelligence
   - china
 founded: 2019
+hq: New York
+stage: Series A
 logo:
   file: logos/startups/wirescreen.png
   source_url: https://cdn.prod.website-files.com/64931623777f43bb5c1e709f/6a3d70837316f10f2cd58591_wirescreen%20square%20logo%20-%20red.png
@@ -30,12 +32,36 @@ found_via:
 review:
   - "note: Backed by Sequoia Capital and Harpoon per about page; no round amounts found. Division of The Wire Digital Inc. (NYC); founders David Barboza, Lynn Zhang. (https://wirescreen.ai/about-us)"
   - "note: No founders, founded year or HQ found on site. (https://wirescreen.ai/)"
-  - "not promoted: no sourced round"
+  - "note: Conflict: VCBacked total $14M (Nov 2022); Welcome to the Jungle lists two $14M Series A rounds (May and Nov 2022), total $28M; CB Insights shows Seed Jan 2020 with Sequoia. (https://app.welcometothejungle.com/companies/WireScreen)"
+  - "note: CB Insights financials page. (https://www.cbinsights.com/company/wirescreen/financials)"
+  - "note: Simplify Jobs gives founded 2020; Craft.co gives 2017 for parent The Wire Digital Inc. Existing 2019 kept. (https://simplify.jobs/c/WireScreen)"
 field_sources:
   founded: wirescreen
   description: wirescreen-ai
   links.careers: wirescreen-ai
   links.linkedin: wirescreen-ai
+  hq: cb-insights
+people:
+  - person: david-barboza
+    role: Founder
+    founder: true
+    source: wirescreen
+    confidence: high
+  - person: lynn-zhang
+    role: Co-founder and COO
+    founder: true
+    source: wirescreen
+    confidence: high
+rounds:
+  - round: Series A
+    date: 2022-11
+    amount_usd_m: 14
+    leads: []
+    investors:
+      - sequoia-capital
+      - harpoon-ventures
+    source: vcbacked
+    confidence: medium
 sources:
   wirescreen-ai:
     url: https://wirescreen.ai/
@@ -48,4 +74,16 @@ sources:
     title: Our Story - WireScreen
     publisher: WireScreen
     kind: company
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/wirescreen
+    title: https://www.cbinsights.com/company/wirescreen
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  vcbacked:
+    url: https://www.vcbacked.co/company/wirescreen
+    title: https://www.vcbacked.co/company/wirescreen
+    publisher: VCBacked
+    kind: press
     retrieved: 2026-11-18
