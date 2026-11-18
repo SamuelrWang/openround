@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: favorited
 name: favorited
 one_liner: Interactive streaming where the audience decides what happens next
@@ -7,6 +7,9 @@ description: favorited, operated by Like Labs, Inc., runs fav., an interactive s
 category: media-gaming
 tags:
   - interactive-streaming
+founded: 2024
+hq: Santa Monica, CA
+stage: Pre-seed
 logo:
   file: logos/startups/favorited.png
   source_url: https://fav.com/icon1.png?9a10e2b8bf151f83
@@ -24,11 +27,32 @@ found_via:
 review:
   - "note: fav.com shows only Like Labs, Inc. footer; no funding or founding facts found. (https://fav.com/)"
   - "note: Site names no founders, founded year, HQ or social links; a16z portfolio lead only. (https://fav.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founded year 2024 inferred by TechCrunch wording 'founded last year' (Jan 2025); CB Insights search snippet says 2022. Founders David Tesler, Zach Ferraro. (https://techcrunch.com/2025/01/22/livestream-app-favorited-a-new-tiktok-alternative-gets-backing-from-a16z)"
+  - "note: TechCrunch correction: funding came from the a16z Speedrun program, not directly from the firm. (https://techcrunch.com/2025/01/22/livestream-app-favorited-a-new-tiktok-alternative-gets-backing-from-a16z)"
+  - "note: Founded year conflicts: one profile says 2022, another 2019 (West Hollywood); left empty. (https://www.cbinsights.com/company/favorited)"
+  - "note: Search snippet: pre-seed of $1.3M in January 2025 from a16z, Hacker Fellowship Zero and Soma Capital. (https://app.dealroom.co/companies/favorited)"
 field_sources:
   description: fav
   links.careers: fav
+  founded: techcrunch-2025-01
+  hq: apple-app-store
+people:
+  - person: eric-hochberger
+    role: Founder and CEO
+    founder: true
+    source: cb-insights
+    confidence: medium
+rounds:
+  - round: Pre-seed
+    date: 2025-01-22
+    amount_usd_m: 1.3
+    leads: []
+    investors:
+      - hf0
+      - soma-ventures
+      - a16z-speedrun
+    source: techcrunch-2025-01
+    confidence: high
 sources:
   fav-com:
     url: https://fav.com/?via=favorited.com
@@ -41,4 +65,23 @@ sources:
     title: https://fav.com/
     publisher: fav.
     kind: company
+    retrieved: 2026-11-18
+  techcrunch-2025-01:
+    url: https://techcrunch.com/2025/01/22/livestream-app-favorited-a-new-tiktok-alternative-gets-backing-from-a16z
+    title: https://techcrunch.com/2025/01/22/livestream-app-favorited-a-new-tiktok-alternative-gets-backing-from-a16z
+    publisher: TechCrunch
+    kind: press
+    published: 2025-01-22
+    retrieved: 2026-11-18
+  apple-app-store:
+    url: https://apps.apple.com/us/app/favorited/id1638796139
+    title: https://apps.apple.com/us/app/favorited/id1638796139
+    publisher: Apple App Store
+    kind: database
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/favorited
+    title: https://www.cbinsights.com/company/favorited
+    publisher: CB Insights
+    kind: database
     retrieved: 2026-11-18

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: gamefam
 name: Gamefam
 one_liner: Immersive gaming experiences for brands on Roblox and Fortnite
@@ -12,6 +12,8 @@ tags:
   - roblox
   - brands
 founded: 2019
+hq: Los Angeles, CA
+stage: Series A
 logo:
   file: logos/startups/gamefam.png
   source_url: https://www.google.com/s2/favicons?domain=gamefam.com&sz=128
@@ -29,10 +31,33 @@ review:
   - category_unsure
   - "note: No funding stated on company about page or LA Business Journal article; found via Bessemer portfolio. (https://labusinessjournal.com/media/video-games/gamefam/)"
   - "note: Founders and HQ not stated on site; a Deloitte link references Los Angeles and an Ad Age link slug references Alli Guglielmino, neither confirmed. (https://gamefam.com/about)"
-  - "not promoted: no sourced round"
+  - "note: CB Insights lists a Sept 2025 round with Realm Capital Ventures and $41.5M total; not confirmed elsewhere. (https://www.cbinsights.com/company/gamefam/financials)"
+  - "note: ZoomInfo lists Makers Fund as lead; company release names Konvoy. (https://zoominfo.com/financial/gamefam-inc/546915205)"
+  - "note: Alli Guglielmino is SVP Growth, not a founder. CB Insights item says Ricardo Briceno will become CEO (date unconfirmed); CB Insights says formerly Chroma Games. (https://www.cbinsights.com/company/gamefam)"
+  - "note: GamesBeat: Gamefam raised $25M to build games for Roblox. (https://gamesbeat.com/gamefam-raises-25m-to-build-games-for-roblox/)"
 field_sources:
   founded: gamefam
   description: gamefam
+  hq: wikipedia
+people:
+  - person: joe-ferencz
+    role: Founder
+    founder: true
+    source: wikipedia
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2022-03-23
+    amount_usd_m: 25
+    leads:
+      - konvoy-ventures
+    investors:
+      - play-ventures
+      - makers-fund
+      - bessemer-venture-partners
+      - galaxy-interactive
+    source: gamefam-2022-03
+    confidence: high
 sources:
   gamefam-com:
     url: https://gamefam.com/
@@ -45,4 +70,17 @@ sources:
     title: https://gamefam.com/about
     publisher: Gamefam
     kind: company
+    retrieved: 2026-11-18
+  wikipedia:
+    url: https://www.wikipedia.org/wiki/Gamefam
+    title: https://www.wikipedia.org/wiki/Gamefam
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-18
+  gamefam-2022-03:
+    url: https://gamefam.com/news/gamefam-closes-25m-series-a-raise-fueling-studios-rapid-growth
+    title: Gamefam Closes $25M Series A Raise, Fueling Studio's Rapid Growth
+    publisher: Gamefam
+    kind: company
+    published: 2022-03-23
     retrieved: 2026-11-18
