@@ -1,17 +1,27 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: flox
 name: Flox
 one_liner: Reproducible declared environments for every developer and agent
+description: |-
+  Flox makes reproducible development environments built on Nix. Its about page says it helps teams focus on building fast by providing reproducible environments that span the entire software lifecycle.
+
+  The company was founded as a spinout from the D. E. Shaw group and announced a $25 million Series B in September 2025, led by Addition.
 category: developer-tools
 tags:
   - software-lifecycle
+founded: 2021
+stage: Series B
 logo:
   file: logos/startups/flox.svg
   source_url: https://flox.dev/favicon.svg
   retrieved: 2026-11-18
 links:
   website: https://flox.dev/
+  x: https://twitter.com/floxdevelopment
+  linkedin: https://www.linkedin.com/company/floxdev/
+  github: https://github.com/flox/flox
+  youtube: https://www.youtube.com/@floxdev
 last_verified: 2026-11-17
 source: flox-dev
 confidence: high
@@ -20,11 +30,49 @@ found_via:
     url: https://pulse2.com/flox-25-million-series-b-raised-for-unified-software-lifecycle-platform/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Company post https://flox.dev/blog/about-our-series-b/ confirms lead Addition but states no amount."
+  - "note: Article gives $16.5M as new funding and does not label it explicitly as the Series A amount."
+  - "note: Search results (not opened) call Brantley a co-founder; Flox about page lists him as CTO only, so founder false."
 field_sources:
   links.website: flox-dev
+  founded: siliconangle-2025-09
+  description: flox
+  links.x: flox
+  links.linkedin: flox
+  links.github: flox
+  links.youtube: flox
+people:
+  - person: ron-efroni
+    role: CEO
+    founder: true
+    source: flox-2
+    confidence: high
+  - person: michael-brantley
+    role: CTO
+    founder: false
+    source: flox
+    confidence: high
+rounds:
+  - round: Series B
+    date: 2025-09-25
+    amount_usd_m: 25
+    leads:
+      - addition
+    investors:
+      - nea
+      - hetz-ventures
+      - illuminate-financial
+      - d-e-shaw-group
+    source: siliconangle-2025-09
+    confidence: high
+  - round: Series A
+    date: 2023-02-07
+    amount_usd_m: 16.5
+    leads:
+      - new-enterprise-associates
+    investors: []
+    source: siliconangle-2023-02
+    confidence: high
 sources:
   flox-dev:
     url: https://flox.dev/
@@ -32,3 +80,29 @@ sources:
     publisher: flox.dev
     kind: company
     retrieved: 2026-11-18
+  siliconangle-2025-09:
+    url: https://siliconangle.com/2025/09/25/flox-raises-25m-make-software-development-environments-efficient/
+    title: https://siliconangle.com/2025/09/25/flox-raises-25m-make-software-development-environments-efficient/
+    publisher: SiliconANGLE
+    kind: press
+    published: 2025-09-25
+    retrieved: 2026-11-17
+  flox:
+    url: https://flox.dev/about
+    title: https://flox.dev/about
+    publisher: Flox
+    kind: company
+    retrieved: 2026-11-17
+  siliconangle-2023-02:
+    url: https://siliconangle.com/2023/02/07/nix-management-startup-flox-raises-16-5m-launches-open-source-platform/
+    title: Flox raises $16.5M
+    publisher: SiliconANGLE
+    kind: press
+    published: 2023-02-07
+    retrieved: 2026-11-17
+  flox-2:
+    url: https://flox.dev/news/flox-raises-25m-series-b/
+    title: https://flox.dev/news/flox-raises-25m-series-b/
+    publisher: Flox
+    kind: company
+    retrieved: 2026-11-17
