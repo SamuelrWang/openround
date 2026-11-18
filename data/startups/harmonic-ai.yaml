@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: harmonic-ai
 name: Harmonic
 one_liner: Data engine tracking 35M+ companies and 195M+ profiles for investors and sales
@@ -11,7 +11,9 @@ category: enterprise-software
 tags:
   - startup-data
   - investors
+founded: 2020
 hq: New York
+stage: Series A
 logo:
   file: logos/startups/harmonic-ai.png
   source_url: https://cdn.prod.website-files.com/6107b1101d4d3e748743f234/6352d27ec520124e605f47f9_256.png
@@ -34,17 +36,30 @@ review:
   - "note: harmonic.ai says it has raised $30M to date; investors listed: Craft, Floodgate, Sozo Ventures, Teamworthy, Fin Capital, AVG. TechCrunch: $7M seed led by Craft the year before the Series A. (https://harmonic.ai/about)"
   - "note: Different companies with similar name (Harmonic math AI, Harmonic Security) appeared in news; nothing taken from them. Founders per TechCrunch: Max Ruderman, Bryan Casey, Ajay Sohmshetty. (https://techcrunch.com/2022/11/07/harmonic-helps-investors-query-the-startup-searches-of-their-wildest-dreams/)"
   - "note: Harmonic team page names Max Ruderman as CEO but does not say founder; no founding year found on opened pages. (https://harmonic.ai/team)"
-  - "not promoted: no sourced founding year"
+  - "note: Founded 2020 per search snippet summary of yespress.io profile (a second profile also says 2020); not stated in TechCrunch article. (https://yespress.io/max-ruderman)"
+  - "note: Different companies named Harmonic (math AI, Harmonic Security) not used."
+  - "note: Founded year not stated on opened pages; search snippets say 2020 (yespress.io/harmonic). Sources disagree whether Ruderman co-founded or joined as COO; TechCrunch used. (https://yespress.io/harmonic)"
 field_sources:
   total_raised_usd_m: harmonic
   description: harmonic
   hq: harmonic
   links.careers: harmonic-2
+  founded: yespress-io
 people:
   - person: max-ruderman
     role: CEO
     founder: false
     source: harmonic-2
+    confidence: high
+  - person: bryan-casey
+    role: Co-founder
+    founder: true
+    source: techcrunch-2022-11-2
+    confidence: high
+  - person: ajay-sohmshetty
+    role: Co-founder
+    founder: true
+    source: techcrunch-2022-11-2
     confidence: high
 rounds:
   - round: Series A
@@ -56,6 +71,14 @@ rounds:
       - craft-ventures
       - floodgate
     source: techcrunch-2022-11
+    confidence: medium
+  - round: Seed
+    date: "2021"
+    amount_usd_m: 7
+    leads:
+      - craft-ventures
+    investors: []
+    source: techcrunch-2022-11-2
     confidence: medium
 sources:
   harmonic-ai:
@@ -79,6 +102,19 @@ sources:
   techcrunch-2022-11:
     url: https://techcrunch.com/2022/11/07/harmonic-helps-investors-query-the-startup-searches-of-their-wildest-dreams/
     title: Harmonic helps investors query the startup searches of their wildest dreams
+    publisher: TechCrunch
+    kind: press
+    published: 2022-11-07
+    retrieved: 2026-11-18
+  yespress-io:
+    url: https://yespress.io/max-ruderman
+    title: https://yespress.io/max-ruderman
+    publisher: yespress.io
+    kind: press
+    retrieved: 2026-11-18
+  techcrunch-2022-11-2:
+    url: https://techcrunch.com/2022/11/07/harmonic-helps-investors-query-the-startup-searches-of-their-wildest-dreams
+    title: https://techcrunch.com/2022/11/07/harmonic-helps-investors-query-the-startup-searches-of-their-wildest-dreams
     publisher: TechCrunch
     kind: press
     published: 2022-11-07

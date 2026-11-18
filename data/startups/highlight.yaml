@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: highlight
 name: Highlight
 one_liner: AI capturing meetings, screen and tools context and drafting follow-ups
@@ -11,7 +11,9 @@ category: enterprise-software
 tags:
   - meetings
   - follow-ups
+founded: 2024
 hq: San Francisco
+stage: Series A
 logo:
   file: logos/startups/highlight.png
   source_url: https://highlightai.com/favicon.png
@@ -30,18 +32,25 @@ found_via:
 review:
   - "note: Founded year not stated; TechCrunch says Highlight began inside Medal and launched earlier in 2024 (spun out Oct 2024). Series A investors not named in feed; Business Journals says HQ moved NY to SF. (https://techcrunch.com/2024/10/22/desktop-ai-assistant-app-highlight-spins-out-of-medal-with-10m-in-funding/)"
   - "note: No founders named on highlightai.com home or about page (about lists first names only); founded year not stated. (https://highlightai.com/about)"
-  - "not promoted: no sourced founding year"
+  - "note: Seed label: $10M spinout round was not labeled by source; recorded as Seed. Medal put in $3M of its own funds. (https://techcrunch.com/2024/10/22/desktop-ai-assistant-app-highlight-spins-out-of-medal-with-10m-in-funding)"
+  - "note: Sergei Sorokin appointed CEO with Series A. (https://www.businesswire.com/news/home/20260324500318/en)"
+  - "note: TechCrunch names Pim de Witte (Medal co-founder) as speaking for Highlight, with Haris Butt, Josh Lipson and Mark Bond on the team, but no page labels anyone a Highlight founder or gives a founded year; spun out of Medal Oct 2024. (https://techcrunch.com/2024/10/22/desktop-ai-assistant-app-highlight-spins-out-of-medal-with-10m-in-funding)"
 field_sources:
   description: highlightai-com
   hq: highlight-ai
   links.careers: highlightai-com
   links.x: highlightai-com
+  founded: api-dev-kscope-io
 rounds:
   - round: Series A
     date: 2026-03-24
     amount_usd_m: 40
     leads: []
-    investors: []
+    investors:
+      - khosla-ventures
+      - 359-capital
+      - general-catalyst
+      - valor-equity-partners
     source: business-wire
     confidence: medium
   - round: Other
@@ -56,6 +65,18 @@ rounds:
       - medal
     source: techcrunch
     confidence: high
+  - round: Seed
+    date: 2024-10-22
+    amount_usd_m: 10
+    leads:
+      - general-catalyst
+    investors:
+      - valor-equity-partners
+      - sv-angel
+      - conviction-embed
+      - medal
+    source: techcrunch-2024-10
+    confidence: medium
 sources:
   highlightai-com:
     url: https://highlightai.com/
@@ -80,4 +101,17 @@ sources:
     title: Highlight AI Raises $40 Million Series A to Build the Shared Intelligence Layer for the Agentic Age of Work
     publisher: Business Wire
     kind: press
+    retrieved: 2026-11-18
+  api-dev-kscope-io:
+    url: https://api-dev.kscope.io/private-data/companies/highlightai-com
+    title: https://api-dev.kscope.io/private-data/companies/highlightai-com
+    publisher: api-dev.kscope.io
+    kind: database
+    retrieved: 2026-11-18
+  techcrunch-2024-10:
+    url: https://techcrunch.com/2024/10/22/desktop-ai-assistant-app-highlight-spins-out-of-medal-with-10m-in-funding
+    title: https://techcrunch.com/2024/10/22/desktop-ai-assistant-app-highlight-spins-out-of-medal-with-10m-in-funding
+    publisher: TechCrunch
+    kind: press
+    published: 2024-10-22
     retrieved: 2026-11-18

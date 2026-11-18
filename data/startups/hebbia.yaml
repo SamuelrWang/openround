@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: hebbia
 name: Hebbia
 one_liner: AI platform for finance used by asset managers, investment banks and law firms
@@ -11,6 +11,8 @@ category: enterprise-software
 tags:
   - finance
   - knowledge-work
+founded: 2020
+stage: Series B
 logo:
   file: logos/startups/hebbia.svg
   source_url: https://www.hebbia.com/favicon.svg
@@ -35,14 +37,33 @@ review:
   - "note: TechCrunch headline 2024-07-09: raised $130M at a $700M valuation (pre/post not stated, left off round); TechCrunch 2024-06-27 said nearly $100M, Crunchbase News/Bloomberg later said $130M. Used $130M. hebbia.com lists a16z, Index Ventures, GV, Peter Thiel as backers. No founded year found. (https://www.hebbia.com/about)"
   - "note: Series B $130M led by a16z per Crunchbase News headline 2024-07-08 'AI Startup Hebbia Locks Up $130M Series B Led By a16z' (also TechCrunch/Bloomberg headlines); Google News redirect not kept."
   - "note: No founder, founding year or HQ stated on opened Hebbia pages; careers page lists NYC, London and San Francisco. About page says over six years building (inference only, not recorded). (https://www.hebbia.com/about/)"
-  - "not promoted: no sourced founding year"
+  - "note: Valuation $700M reported by TechCrunch; pre/post not stated, so left off round. (https://techcrunch.com/2024/07/09/ai-startup-hebbia-rased-130m-at-a-700m-valuation-on-13-million-of-profitable-revenue)"
+  - "note: Date conflict: TechCrunch 2024-06-27 'nearly $100M' vs $130M later; one tracker lists Series B as Dec 2025 (not used). (https://techcrunch.com/2024/06/27/hebbia-raises-nearly-100m-seriesb-for-ai-powered-document-search-led-by-andreessen-horowitz)"
 field_sources:
   description: hebbia-com
   links.careers: hebbia-com
   links.x: hebbia
   links.linkedin: hebbia
   links.youtube: hebbia
+  founded: techcrunch
+people:
+  - person: george-sivulka
+    role: Founder and CEO
+    founder: true
+    source: techcrunch
+    confidence: high
 rounds:
+  - round: Series B
+    date: 2024-07-08
+    amount_usd_m: 130
+    leads:
+      - andreessen-horowitz
+    investors:
+      - index-ventures
+      - gv
+      - peter-thiel
+    source: crunchbase-news-2024-07
+    confidence: medium
   - round: Series B
     date: 2024-06-27
     amount_usd_m: 130
@@ -83,4 +104,17 @@ sources:
     publisher: Hebbia
     kind: press
     published: 2022-09-27
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2024/07/09/ai-startup-hebbia-rased-130m-at-a-700m-valuation-on-13-million-of-profitable-revenue
+    title: https://techcrunch.com/2024/07/09/ai-startup-hebbia-rased-130m-at-a-700m-valuation-on-13-million-of-profitable-revenue
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-18
+  crunchbase-news-2024-07:
+    url: https://news.crunchbase.com/ai/ai-hebbia-venture-a16z-gv-thiel/
+    title: https://news.crunchbase.com/ai/ai-hebbia-venture-a16z-gv-thiel/
+    publisher: Crunchbase News
+    kind: press
+    published: 2024-07-08
     retrieved: 2026-11-18

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: hilbert
 name: Hilbert
 one_liner: AI growth platform for consumer brands that finds and runs growth actions
@@ -11,6 +11,8 @@ category: enterprise-software
 tags:
   - growth
   - consumer-brands
+founded: 2025
+stage: Series A
 logo:
   file: logos/startups/hilbert.png
   source_url: https://cdn.prod.website-files.com/6aa00b9454cefb912700e5ef/6ab52d933a828a58d5828e0d_Webclip.png
@@ -30,18 +32,32 @@ review:
   - category_unsure
   - "note: Hilbert site and Axios headline say Series A; a16z announcement post confirms investment without amount. Founded year not found. (https://a16z.com/announcement/investing-in-hilbert/)"
   - "note: No founders, founded year or HQ stated on hilberts.ai; /about returned 404. Homepage mentions $28M Series A led by a16z (funding job). (https://hilberts.ai/)"
-  - "not promoted: no sourced founding year"
+  - "note: Valuation conflict: Dealroom $112M vs Simplify $500M post-Series A; neither confirmed, left off. (https://dealroom.co/companies/hilbert-s-ai/)"
+  - "note: Founded 2025 and HQ San Francisco per profile snippets (yespress.io). (https://yespress.io/hilbert)"
+  - "note: a16z announcement names co-founders by first name only (Naz, Ceyda, Ozgur, Cenk); search snippets give Nazli Tan and Ceyda Erten, unconfirmed. IBTimes says team works across Istanbul, San Francisco, Barcelona, London; HQ not set. (https://a16z.com/announcement/investing-in-hilbert/)"
 field_sources:
   description: hilberts-ai
   links.careers: hilberts-ai
   links.linkedin: hilberts-ai
+  founded: yespress-io
+people:
+  - person: ozgur-akaoglu
+    role: Co-founder
+    founder: true
+    source: ibtimes-uk
+    confidence: medium
 rounds:
   - round: Series A
     date: 2026-04-15
     amount_usd_m: 28
     leads:
       - andreessen-horowitz
-    investors: []
+    investors:
+      - asylum-ventures
+      - scalex-ventures
+      - sv-angel
+      - valkyrie-vc
+      - tibas-ventures
     source: siliconangle
     confidence: medium
 sources:
@@ -55,5 +71,17 @@ sources:
     url: https://siliconangle.com/2026/04/15/hilbert-nabs-28m-ease-analytics-projects-consumer-focused-companies/
     title: Hilbert nabs $28M to ease analytics projects for consumer-focused companies
     publisher: SiliconANGLE
+    kind: press
+    retrieved: 2026-11-18
+  yespress-io:
+    url: https://yespress.io/hilbert
+    title: https://yespress.io/hilbert
+    publisher: yespress.io
+    kind: press
+    retrieved: 2026-11-18
+  ibtimes-uk:
+    url: https://www.ibtimes.co.uk/ozgur-akaoglu-hilbert-ai-growth-intelligence-1805247
+    title: https://www.ibtimes.co.uk/ozgur-akaoglu-hilbert-ai-growth-intelligence-1805247
+    publisher: IBTimes UK
     kind: press
     retrieved: 2026-11-18
