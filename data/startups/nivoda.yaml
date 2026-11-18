@@ -34,6 +34,9 @@ review:
   - one_liner_from_directory
   - "note: Amount reported as £41M / ~£40M / €48.4M (EU-Startups); no USD figure on the pages seen (https://news.google.com/rss/search?q=Nivoda+raised+funding)"
   - "note: Founders not named on nivoda.com; founded year inferred from April 2017 trading start, Companies House no. 10736332. (https://nivoda.com/about)"
+  - "note: Sept 2025 $60M is a financing facility from i80 Group, not equity; CEO cites $81M primary equity total. Northzone-led equity round also reported as $35M in one source vs $51M in Pulse 2.0; Pulse 2.0 recorded. (https://www.startupmag.co.uk/funding/nivoda-raised-44620000)"
+  - "note: Founders David Sutton and Andre Woons per Startupmag. (https://www.startupmag.co.uk/funding/nivoda-raised-44620000)"
+  - "note: Headline Ventures notes Sutton previously started Taylor & Hart. (https://blog.headline.com/p/investing-in-nivoda-the-future-of)"
 field_sources:
   description: nivoda
   founded: nivoda
@@ -46,6 +49,11 @@ people:
     founder: false
     source: eu-startups-google-news-headline
     confidence: low
+  - person: andre-woons
+    role: CTO and co-founder
+    founder: true
+    source: techweek
+    confidence: medium
 rounds:
   - round: Other
     date: 2025-09-30
@@ -54,11 +62,23 @@ rounds:
     investors: []
     source: uk-tech-investment-news-2024-11
     confidence: medium
+  - round: Debt
+    date: 2025-09-30
+    amount_usd_m: 60
+    leads: []
+    investors:
+      - i80-group
+    source: cb-insights
+    confidence: medium
   - round: Series C
     date: 2024-11-21
     leads:
       - northzone
-    investors: []
+    investors:
+      - avenir
+      - headline
+      - abstract-ventures
+      - canaan-partners
     source: uk-tech-investment-news-2024-11
     confidence: medium
   - round: Other
@@ -94,4 +114,16 @@ sources:
     publisher: UK Tech Investment News
     kind: press
     published: 2024-11-21
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/nivoda/financials
+    title: https://www.cbinsights.com/company/nivoda/financials
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  techweek:
+    url: https://techweek.com/?p=34974
+    title: https://techweek.com/?p=34974
+    publisher: Techweek
+    kind: press
     retrieved: 2026-11-18
