@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: keycard
 name: Keycard
 one_liner: Runtime authorization giving each AI agent its own identity and access policy
@@ -11,6 +11,9 @@ category: cybersecurity
 tags:
   - agent-identity
   - authorization
+founded: 2025
+hq: San Francisco, California
+stage: Seed
 logo:
   file: logos/startups/keycard.svg
   source_url: https://www.keycard.ai/favicon.svg
@@ -32,12 +35,15 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: Executives at Groq, Datadog and other tech firms also invested. Keycard blog post (dated 2025-10-21) confirms $38M total. (https://www.keycard.ai/blog)"
-  - "not promoted: no sourced founding year"
+  - "note: Round dates not separated in the article; announcement date used for both. (https://www.securityweek.com/keycard-emerges-from-stealth-mode-with-38-million-in-funding/)"
+  - "note: HQ conflict: Boldstart lists 'Distributed'; Upstarts Media says founders based in Halifax, Canada, remote-first; company site registered address Wilmington, DE. (https://boldstart.vc/?p=2432)"
 field_sources:
   description: keycard
   links.x: keycard
   links.linkedin: keycard
   links.github: keycard
+  founded: securityweek-2025-10
+  hq: sacra
 people:
   - person: ian-livingstone
     role: CEO
@@ -61,7 +67,8 @@ rounds:
     leads:
       - andreessen-horowitz
       - boldstart
-    investors: []
+    investors:
+      - boldstart-ventures
     source: siliconangle
     confidence: high
   - round: Series A
@@ -69,7 +76,13 @@ rounds:
     amount_usd_m: 30
     leads:
       - acrew-capital
-    investors: []
+    investors:
+      - essence-ventures
+      - exceptional-capital
+      - mantis-vc
+      - modern-technical-fund
+      - tapestry-ventures
+      - vermillion-cliffs-ventures
     source: siliconangle
     confidence: high
 sources:
@@ -90,4 +103,17 @@ sources:
     title: AI agent security startup Keycard reels in $38M
     publisher: SiliconANGLE
     kind: press
+    retrieved: 2026-11-18
+  securityweek-2025-10:
+    url: https://www.securityweek.com/keycard-emerges-from-stealth-mode-with-38-million-in-funding/
+    title: https://www.securityweek.com/keycard-emerges-from-stealth-mode-with-38-million-in-funding/
+    publisher: SecurityWeek
+    kind: press
+    published: 2025-10-22
+    retrieved: 2026-11-18
+  sacra:
+    url: https://sacra.com/research/keycard
+    title: https://sacra.com/research/keycard
+    publisher: Sacra
+    kind: database
     retrieved: 2026-11-18
