@@ -260,3 +260,20 @@ export function PageLoading() {
     </main>
   );
 }
+
+/** A short numbered how-to: a label and a few-word subline per step. The last step is marked in coral (the payoff). */
+export function Steps({ items }: { items: { title: string; sub?: ReactNode }[] }) {
+  return (
+    <ol className={s.steps}>
+      {items.map((it, i) => (
+        <li key={it.title} className={cx(s.step, i === items.length - 1 && s.stepLast)}>
+          <span className={s.stepNum}>{i + 1}</span>
+          <span className={s.stepText}>
+            <Text weight="medium">{it.title}</Text>
+            {it.sub && <Text size="small" tone="muted">{it.sub}</Text>}
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}

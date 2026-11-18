@@ -1,10 +1,22 @@
 import { Banknote, Handshake, Newspaper, UserPlus } from "lucide-react";
 import { Compare, FeedItem, LeaderRow, money, RoundTimeline } from "@/design/ui-blocks";
-import { Card, CardHead, List } from "@/design/ui-page";
+import { ContributorBoard, type Contributor } from "@/design/contributors";
+import { Card, CardHead, List, Steps } from "@/design/ui-page";
 import { Button, Delta, Grid, Pill, Text } from "@/design/ui";
 import { Segmented } from "@/design/interactive";
 import { COMPANIES, ROUNDS } from "./data";
 import { Group, Specimen } from "./specimen";
+
+const PEOPLE: Contributor[] = [
+  ["mira-k", 142, 18, 9, "2026-11-17"],
+  ["devon.l", 96, 12, 4, "2026-11-16"],
+  ["tomasz", 61, 9, 2, "2026-11-12"],
+  ["ana-r", 34, 6, 0, "2026-11-02"],
+  ["jules", 20, 4, 1, "2026-10-21"],
+  ["priya-s", 11, 2, 0, "2026-09-30"],
+].map(([name, score, contributions, startupsAdded, lastActive]) => ({ key: name as string, name: name as string, score: score as number, contributions: contributions as number, startupsAdded: startupsAdded as number, lastActive: lastActive as string }));
+const BOARDS = { all: PEOPLE, month: PEOPLE.slice(0, 5), week: PEOPLE.slice(1, 3) };
+const FORMULA = "5 per merged PR · 10 per startup added · 3 per person or investor added · 1 per file fixed (max 20 per PR)";
 
 const byGrowth = [...COMPANIES].sort((a, c) => c.growth - a.growth).slice(0, 6);
 const [lumen, mirelle, kiln] = [COMPANIES[0], COMPANIES[9], COMPANIES[1]];
@@ -49,6 +61,32 @@ export function Lists() {
           </Card>
         </Specimen>
       </Grid>
+      <Grid min="lg">
+        <Specimen name="ContributorBoard · podium + ranked rows">
+          <Card flush>
+            <ContributorBoard boards={BOARDS} formula={FORMULA} sub="Merged PRs · hourly" />
+          </Card>
+        </Specimen>
+        <Specimen name="ContributorBoard · empty">
+          <Card flush>
+            <ContributorBoard boards={{ all: [], month: [], week: [] }} formula={FORMULA} empty={<Button variant="primary">Suggest a startup</Button>} />
+          </Card>
+        </Specimen>
+        <Specimen name="Steps">
+          <Card>
+            <CardHead title="How an edit lands" />
+            <Steps
+              items={[
+                { title: "Find a source", sub: "Public page, URL + date" },
+                { title: "Edit the YAML", sub: "In GitHub, no install" },
+                { title: "Checks run", sub: "Schema, sources, refs" },
+                { title: "Review + merge", sub: "A maintainer approves" },
+                { title: "You rank", sub: "Board updates hourly" },
+              ]}
+            />
+          </Card>
+        </Specimen>
+      </Grid>
       <Specimen name="Compare">
         <Card flush>
           <CardHead pad title="Compare" sub="Inference and compute" end={<Button size="sm" variant="primary">Add company</Button>} />
@@ -65,7 +103,7 @@ export function Lists() {
           />
         </Card>
       </Specimen>
-      <Text size="micro" tone="faint">All companies and investors are fictional.</Text>
+      <Text size="micro" tone="faint">All companies, investors and contributors are fictional.</Text>
     </Group>
   );
 }
