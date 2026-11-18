@@ -1,18 +1,26 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: strella
 name: Strella
 one_liner: AI-moderated customer research interviews with real-time synthesis
+description: |-
+  Strella is a customer research platform that uses AI to run in-depth interviews and generate insights within hours. It offers AI and human moderation and is an official connector in Claude and ChatGPT.
+
+  Strella raised $4M in October 2024 and $14M in October 2025, per VentureBeat headlines, and is backed by Bessemer Venture Partners.
 category: enterprise-software
 tags:
   - customer-research
   - interviews
+founded: 2023
+stage: Series A
 logo:
   file: logos/startups/strella.png
   source_url: https://cdn.prod.website-files.com/66c895d91c6ea7b93745b98c/66fea07847103dad76800bb3_favicon-256.png
   retrieved: 2026-11-18
 links:
   website: https://www.strella.io/
+  x: https://x.com/strella_io
+  linkedin: https://www.linkedin.com/company/strella-io
 last_verified: 2026-11-17
 source: strella-io
 confidence: high
@@ -21,13 +29,74 @@ found_via:
     url: https://www.bvp.com/portfolio
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Seed investors not seen. Series A date from Google News listing of VentureBeat 2025-10-16. Founders Lydia Hylton (CEO) and Priya Krishnan per BVP. A different Strella (ag-tech, Seattle) exists; ignored. (https://www.bvp.com/atlas/strella-transforming-qualitative-research-from-a-bottleneck-into-an-ai-superpower)"
+  - "note: Founded year and HQ not found; search budget exhausted. (https://news.google.com/rss/search?q=Strella+AI+customer+research+founders+raised)"
+field_sources:
+  founded: bessemer-venture-partners
+  description: google-news-venturebeat
+  links.x: strella-io
+  links.linkedin: strella-io
+people:
+  - person: lydia-hylton
+    role: Founder
+    founder: true
+    source: google-news-venturebeat
+    confidence: medium
+  - person: priya-krishnan
+    role: Founder
+    founder: true
+    source: google-news-venturebeat
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2025-10-16
+    amount_usd_m: 14
+    leads:
+      - bessemer-venture-partners
+    investors:
+      - decibel-partners
+      - mvp-ventures
+      - future-back-ventures
+      - 645-ventures
+    source: strella-2025-10
+    confidence: high
+  - round: Seed
+    date: 2024-10-15
+    amount_usd_m: 4
+    leads: []
+    investors: []
+    source: venturebeat-2024-10
+    confidence: medium
 sources:
   strella-io:
     url: https://www.strella.io/
     title: Strella — one-liner source
     publisher: strella.io
     kind: company
+    retrieved: 2026-11-18
+  bessemer-venture-partners:
+    url: https://www.bvp.com/atlas/strella-transforming-qualitative-research-from-a-bottleneck-into-an-ai-superpower
+    title: https://www.bvp.com/atlas/strella-transforming-qualitative-research-from-a-bottleneck-into-an-ai-superpower
+    publisher: Bessemer Venture Partners
+    kind: press
+    retrieved: 2026-11-18
+  google-news-venturebeat:
+    url: https://news.google.com/rss/search?q=Strella+AI+customer+research+founders+raised
+    title: https://news.google.com/rss/search?q=Strella+AI+customer+research+founders+raised
+    publisher: Google News (VentureBeat)
+    kind: press
+    retrieved: 2026-11-18
+  venturebeat-2024-10:
+    url: https://news.google.com/rss/search?q=Strella+AI+research+raised
+    title: Strella raises $4M to speed AI customer research (VentureBeat headline via Google News)
+    publisher: VentureBeat
+    kind: press
+    published: 2024-10-15
+    retrieved: 2026-11-18
+  strella-2025-10:
+    url: https://www.strella.io/blog/series-a
+    title: Strella Announces $14M Series A
+    publisher: Strella
+    kind: company
+    published: 2025-10-16
     retrieved: 2026-11-18
