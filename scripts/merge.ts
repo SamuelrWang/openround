@@ -15,7 +15,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from "node:path";
 import { isMap, isSeq, parseDocument, type Document, YAMLMap, YAMLSeq } from "yaml";
 import { InvestorFile } from "../src/data/files";
-import { get, host, insertKey, normName, plain, same, slug, sourceKey, type Prov } from "./lib/doc";
+import { get, host, insertKey, normName, plain, replaceBatchFounded, same, slug, sourceKey, type Prov } from "./lib/doc";
 import { promoteDoc } from "./lib/promote";
 import { StagingFile, type StagingDoc } from "../src/data/staging";
 import { loadStore } from "../src/data/store";
@@ -204,6 +204,10 @@ for (const [id, e] of staged) {
       target = links;
     }
     const existing = plain(target.get(k, true));
+    if (k === "founded" && existing !== undefined && typeof f.value === "number" && replaceBatchFounded(d, root, f.value, f)) {
+      inserted.fields++;
+      continue;
+    }
     if (existing !== undefined) {
       if (!sameValue(existing, f.value, k === "website")) conflicts.push(`- **${id}.${inLinks ? "links." : ""}${k}**: file has ${JSON.stringify(existing)}, run found ${show(f)}`);
       continue;

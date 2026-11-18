@@ -47,3 +47,19 @@ export function sourceKey(d: Document, p: Prov) {
   return k;
 }
 
+
+/** Samuel ruling 2026-11-18: a directly sourced founding year beats one derived from an accelerator batch.
+ *  When the file's `founded` is batch-derived, replace it with the direct year and its source (the batch stays
+ *  under `programs`). Returns true when it applied (no conflict to log). */
+export function replaceBatchFounded(d: Document, root: YAMLMap, year: number, p: Prov) {
+  if (plain(get(root, "founded_basis")) !== "accelerator_batch") return false;
+  root.set("founded", year);
+  root.delete("founded_basis");
+  let fs = get(root, "field_sources") as YAMLMap | undefined;
+  if (!isMap(fs)) {
+    insertKey(d, root, "field_sources", {});
+    fs = get(root, "field_sources") as YAMLMap;
+  }
+  fs.set("founded", sourceKey(d, p));
+  return true;
+}
