@@ -1,12 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: aetherflux
 name: Aetherflux
 one_liner: Orbital data centers for AI (Cowboy Space Corporation)
+description: |-
+  Aetherflux is a private company that aims to commercialize space-based solar power, collecting solar energy in orbit and beaming it to Earth with infrared lasers. It was founded in 2024 as Aetherflux Inc.
+
+  In May 2026 it rebranded as Cowboy Space and announced a $275M raise to build orbital data centers, per Via Satellite and Yahoo Finance headlines.
 category: energy-climate
 tags:
   - space-solar
   - orbital
+founded: 2024
+hq: San Carlos, California
+stage: Series B
 logo:
   file: logos/startups/aetherflux.png
   source_url: https://framerusercontent.com/images/sWnMj5M5KoHlX2ldG4opPYLWE4.png
@@ -23,11 +30,45 @@ found_via:
 review:
   - category_unsure
   - shared_domain
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Rebranded to Cowboy Space Corporation (May 2026); site cowboyspace.com. Payload reports $2B valuation with Series B; basis (pre/post) not stated so left off round. (https://payloadspace.com/aetherflux-rebrands-pivots-business-and-raises-275m/)"
+  - "note: Founded year not stated on pages opened. Founder and CEO Baiju Bhatt (Robinhood co-founder) per TechCrunch. (https://techcrunch.com/2025/04/02/space-solar-startup-aetherflux-raises-50m-to-launch-first-space-demo-in-2026/)"
+  - "note: Rebranded as Cowboy Space (May 2026); cowboyspace.com says 'Based in San Carlos, CA, and Seattle, WA'. (https://cowboyspace.com/)"
 field_sources:
   links.website: aetherflux-com
+  hq: techcrunch-2025-04
+  description: wikipedia
+  founded: wikipedia
+people:
+  - person: baiju-bhatt
+    role: Founder & CEO
+    founder: true
+    source: wikipedia
+    confidence: medium
+rounds:
+  - round: Series B
+    date: 2026-05-11
+    amount_usd_m: 275
+    leads:
+      - index-ventures
+    investors:
+      - breakthrough-energy-ventures
+      - construct-capital
+      - ivp
+    source: payload-space-2026-05
+    confidence: medium
+  - round: Series A
+    date: 2025-04-02
+    amount_usd_m: 50
+    leads:
+      - index-ventures
+      - interlagos
+    investors:
+      - breakthrough-energy-ventures
+      - andreessen-horowitz
+      - nea
+      - jared-leto
+    source: techcrunch-2025-04
+    confidence: high
 sources:
   cowboyspace-com:
     url: https://www.cowboyspace.com/
@@ -40,4 +81,24 @@ sources:
     title: Aetherflux — website
     publisher: aetherflux.com
     kind: database
+    retrieved: 2026-11-18
+  techcrunch-2025-04:
+    url: https://techcrunch.com/2025/04/02/space-solar-startup-aetherflux-raises-50m-to-launch-first-space-demo-in-2026/
+    title: https://techcrunch.com/2025/04/02/space-solar-startup-aetherflux-raises-50m-to-launch-first-space-demo-in-2026/
+    publisher: TechCrunch
+    kind: press
+    published: 2025-04-02
+    retrieved: 2026-11-18
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/Aetherflux
+    title: https://en.wikipedia.org/wiki/Aetherflux
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-18
+  payload-space-2026-05:
+    url: https://payloadspace.com/aetherflux-rebrands-pivots-business-and-raises-275m/
+    title: Aetherflux Rebrands, Pivots Business and Raises $275M
+    publisher: Payload Space
+    kind: press
+    published: 2026-05-11
     retrieved: 2026-11-18
