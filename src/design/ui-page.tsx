@@ -230,9 +230,10 @@ export function ExternalLinks({ links, label }: { links: { label: string; href: 
 }
 
 /** The home hero: an ink panel with display type, the main search, jump-in chips and a data motif. */
-export function Hero({ eyebrow, title, search, chips, art }: { eyebrow: ReactNode; title: ReactNode; search: ReactNode; chips?: ReactNode; art?: ReactNode }) {
-  return (
-    <section className={s.hero}>
+/** `foot` sits below the ink hero and overlaps its bottom edge (the connect card). */
+export function Hero({ eyebrow, title, search, chips, art, foot }: { eyebrow: ReactNode; title: ReactNode; search: ReactNode; chips?: ReactNode; art?: ReactNode; foot?: ReactNode }) {
+  const hero = (
+    <section className={cx(s.hero, !!foot && s.heroHasFoot)}>
       <div className={s.heroBody}>
         <div className={s.heroEyebrow}>{eyebrow}</div>
         <h1 className={s.heroTitle}>{title}</h1>
@@ -241,6 +242,13 @@ export function Hero({ eyebrow, title, search, chips, art }: { eyebrow: ReactNod
       </div>
       {art && <div className={s.heroArt} aria-hidden>{art}</div>}
     </section>
+  );
+  if (!foot) return hero;
+  return (
+    <div className={s.heroWrap}>
+      {hero}
+      <div className={s.heroFoot}>{foot}</div>
+    </div>
   );
 }
 
