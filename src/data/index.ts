@@ -347,7 +347,7 @@ export async function searchIndex(): Promise<SearchItem[]> {
   const items: SearchItem[] = [];
   for (const s of d.startups) {
     // Discovered entries stay light (name, one-liner, link): the browser builds their search terms.
-    if (s.tier === "discovered") items.push({ type: "startup", title: s.name, sub: s.oneLiner, href: `/s/${s.slug}` });
+    if (s.tier === "discovered") items.push({ type: "startup", title: s.name, sub: s.oneLiner, href: `/s/${s.slug}`, logo: s.logo ?? undefined });
     else items.push({ type: "startup", title: s.name, sub: s.oneLiner, href: `/s/${s.slug}`, terms: [s.name, s.oneLiner, s.category.name, ...s.tags].join(" ").toLowerCase(), hue: s.hue, logo: s.logo ?? undefined });
   }
   for (const p of d.people) items.push({ type: "person", title: p.name, sub: p.headline, href: `/people/${p.slug}`, terms: [p.name, p.headline, ...p.companies.map((c) => c.startup.name)].join(" ").toLowerCase(), hue: p.hue });

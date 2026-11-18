@@ -202,7 +202,7 @@ export function SearchBox({ size = "md", placeholder = "Search", primary, indexU
                             <Folder className={s.iconXs} />
                           </span>
                         ) : (
-                          <Logo name={h.title} hue={h.hue ?? "well"} size="sm" face={h.type === "person"} src={h.logo} />
+                          <ResultMark name={h.title} hue={h.hue} face={h.type === "person"} src={h.logo} />
                         )}
                         <span className={s.hitText}>
                           <span className={s.hitTitle}>{highlight(h.title, query)}</span>
@@ -225,4 +225,17 @@ export function SearchBox({ size = "md", placeholder = "Search", primary, indexU
       )}
     </div>
   );
+}
+
+/** The result's logo, lazy-loaded at a fixed size; the monogram when there is none or it fails to load. */
+function ResultMark({ name, hue, face, src }: { name: string; hue?: Hue; face?: boolean; src?: string }) {
+  const [failed, setFailed] = useState(false);
+  if (src && !failed)
+    return (
+      <span className={s.mark24} aria-hidden>
+        {/* eslint-disable-next-line @next/next/no-img-element -- small static files from public/logos */}
+        <img src={src} alt="" width={24} height={24} loading="lazy" decoding="async" onError={() => setFailed(true)} />
+      </span>
+    );
+  return <Logo name={name} hue={hue ?? "well"} size="sm" face={face} />;
 }
