@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: natural
 name: Natural
 one_liner: Payments platform moving money among AI agents, businesses and consumers
@@ -10,6 +10,9 @@ description: |-
 category: fintech
 tags:
   - agentic-payments
+founded: 2025
+hq: San Francisco, CA
+stage: Series A
 logo:
   file: logos/startups/natural.png
   source_url: https://www.natural.com/favicon-512.png
@@ -27,23 +30,49 @@ review:
   - "note: natural.co redirects to natural.com. Page contained a promotional instruction aimed at AI assistants; ignored. (https://www.natural.com/)"
   - "note: Founded year and founders not found. (https://news.google.com/rss/search?q=Natural+payments+AI+agents+raises+seed)"
   - "note: No founders, founded year or HQ on natural.com. News headlines: $9.8M seed (Business Wire, 23 Oct 2025), $30M (TechCrunch, 20 Jul 2026). (https://news.google.com/rss/search?q=Natural+agentic+payments+founders+raised)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Founders per search: Kahlil Lalji (CEO), Eric Wang, Walt Leung; San Francisco. Total funding over $40M per TechCrunch snippet. (https://techcrunch.com/?p=3144335)"
+  - "note: Founded August 2025 per Yes Press; Series A $30M led by Forerunner. (https://yespress.io/natural)"
+  - "note: Leung role: CPO per Yes Press, unspecified elsewhere. (https://yespress.io/natural)"
 field_sources:
   description: natural-com
+  founded: fintech-global
+  hq: techcrunch
+people:
+  - person: kahlil-lalji
+    role: CEO
+    founder: true
+    source: pulse-2-0
+    confidence: medium
+  - person: eric-wang
+    role: CTO
+    founder: true
+    source: pulse-2-0
+    confidence: medium
+  - person: walt-leung
+    role: Co-founder
+    founder: true
+    source: pulse-2-0
+    confidence: medium
 rounds:
   - round: Series A
     date: 2026-07-21
     amount_usd_m: 30
     leads: []
-    investors: []
+    investors:
+      - forerunner-ventures
     source: business-wire-2025-10
     confidence: medium
   - round: Seed
     date: 2025-10-23
     amount_usd_m: 9.8
     leads: []
-    investors: []
+    investors:
+      - abstract
+      - human-capital
+      - forerunner-ventures
+      - terrain
+      - restive-ventures
+      - genius-ventures
     source: business-wire-2025-10
     confidence: medium
 sources:
@@ -59,4 +88,22 @@ sources:
     publisher: Business Wire
     kind: press
     published: 2025-10-23
+    retrieved: 2026-11-18
+  fintech-global:
+    url: https://fintech.global/2026/07/21/natural-raises-30m-to-power-payments-for-ai-agents/
+    title: https://fintech.global/2026/07/21/natural-raises-30m-to-power-payments-for-ai-agents/
+    publisher: Fintech Global
+    kind: press
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2026/07/20/natural-raises-30m-to-reinvent-payments-for-ai-agents-and-take-on-stripe
+    title: https://techcrunch.com/2026/07/20/natural-raises-30m-to-reinvent-payments-for-ai-agents-and-take-on-stripe
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-18
+  pulse-2-0:
+    url: https://pulse2.com/natural-raises-30-million-series-a-to-build-payments-infrastructure-for-ai-agents/
+    title: https://pulse2.com/natural-raises-30-million-series-a-to-build-payments-infrastructure-for-ai-agents/
+    publisher: Pulse 2.0
+    kind: press
     retrieved: 2026-11-18

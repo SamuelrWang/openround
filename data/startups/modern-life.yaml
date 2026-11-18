@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: modern-life
 name: Modern Life
 one_liner: Technology and team helping advisors place life insurance cases faster
@@ -11,6 +11,9 @@ category: fintech
 tags:
   - life-insurance
   - advisors
+founded: 2021
+hq: New York, NY
+stage: Series A
 logo:
   file: logos/startups/modern-life.png
   source_url: https://cdn.prod.website-files.com/617db5b45d5bdc18467fdf99/674f784ae85fe97d5c458367_Webclip.png
@@ -28,10 +31,12 @@ review:
   - "note: Beinsure 2025-11-24: 'Modern Life launches $15mn of seed funding by Thrive Capital'; Thrive is the only investor named. (https://news.google.com/rss/search?q=%22Modern+Life%22+life+insurance+advisors+raises)"
   - "note: Lead not named in feed. (https://news.google.com/rss/search?q=%22Modern+Life%22+life+insurance+advisors+raises)"
   - "note: Beinsure (2025-11-24) headline says $15M seed led by Thrive Capital; unclear if same as this 2022 round. (https://news.google.com/rss/search?q=%22Modern+Life%22+life+insurance+advisors+raises)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Coverager lists founding year 2022; company press kit says 2021 (used). (https://coverager.com/company/modern-life/)"
+  - "note: Founded 2021 per most sources; Coverager lists 2022 (public launch Aug 2022). (https://coverager.com/company/modern-life/)"
 field_sources:
   description: modernlife-com
+  founded: modern-life-2
+  hq: modern-life-2
 people:
   - person: michael-konialian
     role: Founder & CEO
@@ -43,19 +48,29 @@ people:
     founder: true
     source: modern-life
     confidence: high
+  - person: jack-arenas
+    role: Co-founder and CTO
+    founder: true
+    source: yes-press
+    confidence: medium
 rounds:
   - round: Series A
     date: 2025-11-19
     amount_usd_m: 20
     leads: []
-    investors: []
+    investors:
+      - thrive-capital
+      - new-york-life-ventures
+      - northwestern-mutual-future-ventures
+      - allegis
     source: pr-newswire-2025-11
     confidence: medium
   - round: Seed
     date: 2022-08-11
     amount_usd_m: 15
     leads: []
-    investors: []
+    investors:
+      - thrive-capital
     source: pr-newswire-2025-11
     confidence: medium
 sources:
@@ -77,4 +92,16 @@ sources:
     title: https://www.modernlife.com/about
     publisher: Modern Life
     kind: company
+    retrieved: 2026-11-18
+  modern-life-2:
+    url: https://www.modernlife.com/press-kit
+    title: https://www.modernlife.com/press-kit
+    publisher: Modern Life
+    kind: company
+    retrieved: 2026-11-18
+  yes-press:
+    url: https://yespress.io/modern-life
+    title: https://yespress.io/modern-life
+    publisher: Yes Press
+    kind: database
     retrieved: 2026-11-18

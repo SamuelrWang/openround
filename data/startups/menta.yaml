@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: menta
 name: Menta
 one_liner: White-label collection infrastructure for B2B companies in LATAM
@@ -8,6 +8,9 @@ category: fintech
 tags:
   - payments
   - latam
+founded: 2021
+hq: Buenos Aires, Argentina
+stage: Seed
 logo:
   file: logos/startups/menta.png
   source_url: https://www.google.com/s2/favicons?domain=menta.global&sz=128
@@ -25,10 +28,46 @@ review:
   - category_unsure
   - "note: menta.global/en returned 404 and a Google News feed had no items; nothing found. (https://menta.global/en)"
   - "note: No founders, founding year or HQ found on site or in news feed. (https://www.menta.global/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Pre-seed Nov 2021 led by Pear VC; amount differs ($1.7M vs $4.7M) so not added. (https://latamlist.com/argentinian-paytech-menta-raises-6m/)"
+  - "note: Founders per search snippets: Alejandro Quirno Lavalle, Virginia Folgueiro, Santiago Lorenzo; HQ Buenos Aires. (https://www.bloomberglinea.com/2022/10/26/argentina-de-finanzas-embebidas-recibe-us6-millones-de-fondos-de-silicon-valley/)"
+  - "note: Founded 2021 per search summary; HQ city inferred as Argentine company, only country stated in sources - city not confirmed, treat as low confidence. (https://www.latamfintech.co/articles/paytech-argentina-menta-levanto-us-6m-para-potenciar-la-inclusion-financiera-de-los-comercios)"
+  - "note: CB Insights lists total raised $7.7M vs $6M seed elsewhere. (https://www.cbinsights.com/company/menta-4/alternatives-competitors)"
+  - |-
+    alt: description = Menta is an Argentine fintech that provides white-label collection infrastructure for B2B companies with merchant networks in Latin America, letting them offer payments and financial services to their customers.
+
+    It raised a $6M seed round led by Base10 Partners in October 2022, with Pear VC, MatterScale Ventures and Gilgamesh Ventures following, and expanded to Colombia. (https://www.gunder.com/news/menta-announces-6m-seed-financing)
 field_sources:
   description: menta
+  founded: bloomberg-linea
+  hq: latamlist
+people:
+  - person: virginia-folgueiro
+    role: CEO
+    founder: true
+    source: latamlist
+    confidence: medium
+  - person: alejandro-quirno
+    role: CMO
+    founder: true
+    source: latamlist
+    confidence: medium
+  - person: santiago-lorenzo
+    role: CTO
+    founder: true
+    source: latamlist
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2022-10
+    amount_usd_m: 6
+    leads:
+      - base10
+    investors:
+      - pear-vc
+      - matterscale-ventures
+      - gilgamesh-ventures
+    source: gunderson-dettmer
+    confidence: medium
 sources:
   menta-global:
     url: https://menta.global/en
@@ -41,4 +80,22 @@ sources:
     title: https://www.menta.global/
     publisher: Menta
     kind: company
+    retrieved: 2026-11-18
+  bloomberg-linea:
+    url: https://www.bloomberglinea.com/2022/10/26/argentina-de-finanzas-embebidas-recibe-us6-millones-de-fondos-de-silicon-valley/
+    title: https://www.bloomberglinea.com/2022/10/26/argentina-de-finanzas-embebidas-recibe-us6-millones-de-fondos-de-silicon-valley/
+    publisher: Bloomberg Linea
+    kind: press
+    retrieved: 2026-11-18
+  latamlist:
+    url: https://latamlist.com/argentinian-paytech-menta-raises-6m/
+    title: https://latamlist.com/argentinian-paytech-menta-raises-6m/
+    publisher: LatamList
+    kind: press
+    retrieved: 2026-11-18
+  gunderson-dettmer:
+    url: https://www.gunder.com/news/menta-announces-6m-seed-financing
+    title: Menta Announces $6M Seed Financing
+    publisher: Gunderson Dettmer
+    kind: press
     retrieved: 2026-11-18

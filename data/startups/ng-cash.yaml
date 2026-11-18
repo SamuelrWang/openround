@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: ng-cash
 name: NG.CASH
 one_liner: Digital bank account with Mastercard card, Pix payments and savings for minors and adults
@@ -11,6 +11,9 @@ category: fintech
 tags:
   - digital-bank
   - brazil
+founded: 2021
+hq: São Paulo, Brazil
+stage: Undisclosed
 logo:
   file: logos/startups/ng-cash.png
   source_url: https://cdn.prod.website-files.com/677d2671cb3b8b73c5c62129/67b87b450971fd19e0318082_NG.CASH%20FavIcon%20(1).png
@@ -30,10 +33,30 @@ review:
   - "note: Round name not stated in headlines. Pulse 2.0 headline states total funding over $65M. (https://news.google.com/rss/search?q=NG.CASH+raised+funding)"
   - "note: Round name not stated in headline. (https://news.google.com/rss/search?q=NG.CASH+raised+funding)"
   - "note: No founder, founding year or HQ found on the company site; Google News feed returned nothing. (https://www.ng.cash/)"
-  - "not promoted: no sourced founding year"
+  - "note: Series A is R$65M; USD $12.5M (LatamList/CB Insights) vs $13M (Startup Intros). (https://startupintros.com/news/ng-cash-series-a-2024-04)"
+  - "note: Total funding over $65M per Pulse 2.0. (https://pulse2.com/ng-cash-raises-15-million-led-by-blockchain-capital-bringing-total-funding-to-over-65-million/)"
+  - "note: Founded 2021 per most sources; one source says 2018 as Neagle Bank. HQ: Rio per CB Insights/Dealroom, Sao Paulo per PitchBook (Finsiders reports move to Sao Paulo). (https://finsidersbrasil.com.br/?p=203603)"
+  - "note: Series B $26.5M. (https://fintech.global/?p=210554)"
+  - |-
+    alt: description = NG.CASH is a Brazilian digital account for younger users, offering Pix transfers, a prepaid Mastercard and a savings feature called Cofrinho. It describes itself as a payment institution authorized by the Central Bank of Brazil.
+
+    It reported more than 2 million users in February 2024 and raised a $26.5M Series B. (https://forbes.com.br/forbes-money/2024/02/fintech-ng-cash-supera-marca-de-2-milhoes-de-usuarios/)
 field_sources:
   description: ng-cash
   links.careers: ng-cash
+  founded: cb-insights
+  hq: pitchbook
+people:
+  - person: mario-augusto-sa
+    role: CEO and co-founder
+    founder: true
+    source: puc-rio
+    confidence: medium
+  - person: luis-felipe-carvalho
+    role: Co-founder
+    founder: true
+    source: puc-rio
+    confidence: medium
 rounds:
   - round: Other
     date: 2026-09-23
@@ -51,6 +74,17 @@ rounds:
     investors: []
     source: pulse-2-0-2026-09
     confidence: medium
+  - round: Series B
+    date: 2025-07
+    amount_usd_m: 26.5
+    leads:
+      - new-enterprise-associates
+    investors:
+      - quantumlight
+      - monashees
+      - andreessen-horowitz
+    source: pulse-2-0
+    confidence: medium
   - round: Series A
     date: 2024-05-15
     amount_usd_m: 12.5
@@ -58,12 +92,33 @@ rounds:
     investors: []
     source: pulse-2-0-2026-09
     confidence: medium
+  - round: Series A
+    date: 2024-04
+    amount_usd_m: 12.5
+    leads:
+      - monashees
+    investors:
+      - andreessen-horowitz
+      - 17sigma
+      - tekton-ventures
+      - generalist-capital
+    source: latamlist
+    confidence: medium
   - round: Other
     date: 2022-08-10
     amount_usd_m: 10
     leads: []
     investors: []
     source: pulse-2-0-2026-09
+    confidence: medium
+  - round: Seed
+    date: 2022-08
+    amount_usd_m: 10
+    leads:
+      - andreessen-horowitz
+      - monashees
+    investors: []
+    source: gunderson-dettmer
     confidence: medium
 sources:
   ng-cash:
@@ -78,4 +133,40 @@ sources:
     publisher: Pulse 2.0
     kind: press
     published: 2026-09-23
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/ngcash/financials
+    title: https://www.cbinsights.com/company/ngcash/financials
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  pitchbook:
+    url: https://pitchbook.com/profiles/company/503023-42
+    title: https://pitchbook.com/profiles/company/503023-42
+    publisher: PitchBook
+    kind: database
+    retrieved: 2026-11-18
+  gunderson-dettmer:
+    url: https://www.gunder.com/en/news-insights/client-news/brazil-based-ng-cash-announces-10m-seed-led-by-a16z-and-monashees
+    title: https://www.gunder.com/en/news-insights/client-news/brazil-based-ng-cash-announces-10m-seed-led-by-a16z-and-monashees
+    publisher: Gunderson Dettmer
+    kind: press
+    retrieved: 2026-11-18
+  latamlist:
+    url: https://latamlist.com/brazilian-gen-z-neobank-ng-cash-lands-a-12-5m-series-a/
+    title: Brazilian Gen Z neobank NG.CASH lands a $12.5M Series A
+    publisher: LatamList
+    kind: press
+    retrieved: 2026-11-18
+  pulse-2-0:
+    url: https://pulse2.com/ng-cash-26-5-million-series-b-raised-for-fintech-platform
+    title: https://pulse2.com/ng-cash-26-5-million-series-b-raised-for-fintech-platform
+    publisher: Pulse 2.0
+    kind: press
+    retrieved: 2026-11-18
+  puc-rio:
+    url: https://www.inf.puc-rio.br/en/?p=6718
+    title: https://www.inf.puc-rio.br/en/?p=6718
+    publisher: PUC-Rio
+    kind: press
     retrieved: 2026-11-18

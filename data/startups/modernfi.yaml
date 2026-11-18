@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: modernfi
 name: ModernFi
 one_liner: Institution-owned deposit networks helping U.S. financial institutions grow deposits
@@ -11,6 +11,9 @@ category: fintech
 tags:
   - deposits
   - banking
+founded: 2022
+hq: New York, NY
+stage: Series B
 logo:
   file: logos/startups/modernfi.png
   source_url: https://modernfi.com/icon.png?9f13f61894a0a44a
@@ -27,16 +30,30 @@ found_via:
 review:
   - "note: Investors not read. (https://news.google.com/rss/search?q=ModernFi+raises)"
   - "note: No founders, founded year or HQ found on company pages fetched. (https://modernfi.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Search summary says seed $4.5M was led by Andreessen Horowitz; total funding over $60M. (https://pulse2.com/modernfi-30-million-series-b-raised-for-deposit-management-technology)"
+  - "note: Founders per search: Paolo Bertolotti (CEO), Adam DeVita. (https://crunchbase.com/organization/modernfi-d92e)"
+  - "note: Series B $30M led by Canapi Ventures with a16z, Curql, Remarkable Ventures, ICE per search summary of FF News/Pulse 2.0. (https://ffnews.com/newsarticle/funding/modernfi-raises-30m-series-b-strengthening-its-position-as-foundational-infrastructure-for-the-u-s-banking-system/)"
 field_sources:
   description: modernfi-com
+  founded: cb-insights
+  hq: cb-insights-2
+people:
+  - person: paolo-bertolotti
+    role: CEO and co-founder
+    founder: true
+    source: business-wire
+    confidence: medium
 rounds:
   - round: Series B
     date: 2025-09-03
     amount_usd_m: 30
     leads: []
-    investors: []
+    investors:
+      - canapi-ventures
+      - andreessen-horowitz
+      - curql
+      - remarkable-ventures
+      - intercontinental-exchange
     source: business-wire-2025-09
     confidence: medium
   - round: Series A
@@ -66,4 +83,22 @@ sources:
     publisher: Business Wire
     kind: press
     published: 2025-09-03
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/modernfi/customers
+    title: https://www.cbinsights.com/company/modernfi/customers
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  cb-insights-2:
+    url: https://www.cbinsights.com/company/modernfi
+    title: https://www.cbinsights.com/company/modernfi
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  business-wire:
+    url: https://www.businesswire.com/news/home/20250724344682/en
+    title: https://www.businesswire.com/news/home/20250724344682/en
+    publisher: Business Wire
+    kind: press
     retrieved: 2026-11-18

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: nevis
 name: Nevis
 one_liner: AI platform automating end-to-end workflows for financial advisors
@@ -11,6 +11,8 @@ category: fintech
 tags:
   - wealth-management
   - advisors
+founded: 2024
+stage: Series B
 logo:
   file: logos/startups/nevis.svg
   source_url: https://cdn.neviswealth.com/assets/favicon/favicon-dark.svg
@@ -33,12 +35,32 @@ review:
   - "note: Wealth Management/FF News/Pulse 2.0 report $40M (Ventureburn: convertible notes); using $35M (Finextra, FinTech Futures, InvestmentNews). FF News names Sequoia Capital, ICONIQ and Ribbit. (https://news.google.com/rss/search?q=Nevis+AI+financial+advisors+raises)"
   - "note: EU-Startups reports EUR 62M for the same round. Schwab and QuantumLight per Tech Funding News. (https://news.google.com/rss/search?q=Nevis+AI+financial+advisors+raises)"
   - "note: Founders described only as an ex-Revolut trio in headlines (Tech Funding News, Dec 2025); names, founded year, HQ not found. (https://news.google.com/rss/search?q=Nevis+wealth+AI+founded+raised)"
-  - "not promoted: no sourced founding year"
+  - "note: Series B valuation about $500M reported from anonymous source, unconfirmed by Nevis. (https://magica.com/news/nevis-raises-70m-ai-wealth-platform-500m-valuation)"
+  - "note: Founders per Pulse 2.0: Mark Swan, Philipp Burda, Ivan Chalov (ex-Revolut). Founding year not found; HQ New York vs London conflict. (https://pulse2.com/nevis-40-million-funding/amp/)"
+  - "note: Series A reported as $40M by Pulse 2.0 (includes seed). (https://pulse2.com/nevis-40-million-funding/)"
+  - "note: Another source says founded 2025 and New York-based; HQ not set. Series B $70M led by EQT Ventures. (https://www.fintechfutures.com/venture-capital-funding/nevis-lands-70m-series-b)"
 field_sources:
   description: neviswealth-com
   links.careers: neviswealth-com
   links.x: neviswealth-com
   links.linkedin: neviswealth-com
+  founded: fortune
+people:
+  - person: mark-swan
+    role: CEO
+    founder: true
+    source: sifted
+    confidence: medium
+  - person: philipp-burda
+    role: CPO
+    founder: true
+    source: sifted
+    confidence: medium
+  - person: ivan-chalov
+    role: COO
+    founder: true
+    source: sifted
+    confidence: medium
 rounds:
   - round: Series B
     date: 2026-10-26
@@ -48,6 +70,10 @@ rounds:
     investors:
       - schwab
       - quantumlight
+      - charles-schwab
+      - sequoia-capital
+      - iconiq
+      - ribbit-capital
     source: fintech-futures-2025-12
     confidence: medium
   - round: Series A
@@ -59,6 +85,14 @@ rounds:
       - iconiq
       - ribbit-capital
     source: fintech-futures-2025-12
+    confidence: medium
+  - round: Seed
+    date: "2024"
+    amount_usd_m: 5
+    leads:
+      - sequoia-capital
+    investors: []
+    source: sequoia-capital
     confidence: medium
 sources:
   neviswealth-com:
@@ -73,4 +107,22 @@ sources:
     publisher: FinTech Futures
     kind: press
     published: 2025-12-02
+    retrieved: 2026-11-18
+  fortune:
+    url: https://fortune.com/2026/10/26/former-revolut-execs-70-million-financial-advisor-shortage/
+    title: https://fortune.com/2026/10/26/former-revolut-execs-70-million-financial-advisor-shortage/
+    publisher: Fortune
+    kind: press
+    retrieved: 2026-11-18
+  sequoia-capital:
+    url: https://sequoiacap.com/article/nevis-bringing-ai-to-wealth-management
+    title: https://sequoiacap.com/article/nevis-bringing-ai-to-wealth-management
+    publisher: Sequoia Capital
+    kind: company
+    retrieved: 2026-11-18
+  sifted:
+    url: https://sifted.eu/articles/revolut-alumni-nevis-wealth-tech-management-funding-round/
+    title: https://sifted.eu/articles/revolut-alumni-nevis-wealth-tech-management-funding-round/
+    publisher: Sifted
+    kind: press
     retrieved: 2026-11-18

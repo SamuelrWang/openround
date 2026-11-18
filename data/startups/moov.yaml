@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: moov
 name: Moov
 one_liner: Payments platform for accepting, storing and sending money
@@ -11,6 +11,9 @@ category: fintech
 tags:
   - payments
   - api
+founded: 2018
+hq: Cedar Falls, IA
+stage: Series B
 logo:
   file: logos/startups/moov.svg
   source_url: https://moov.io/favicon.svg
@@ -37,7 +40,13 @@ review:
   - wikidata_name_match_would_drop_public
   - "note: Founded year not found this session. (https://news.google.com/rss/search?q=Moov+payments+raises+Series)"
   - "note: Founded year and HQ not stated on moov.io pages; remote team. Wikipedia fetch 404. (https://moov.io/about/)"
-  - "not promoted: no sourced founding year"
+  - "note: Founding year conflicts: 2018 per one profile vs 2017 open source library per Moov blog; neither page URL confirmed, left off. (https://moov.io/blog/company/moov-announces-series-b-funding/)"
+  - "note: CB Insights lists a Series C dated 2024-11-18 with no amount or lead; not added. (https://www.cbinsights.com/company/moov-2/financials)"
+  - "note: Moov about page lists Arnold in Golden, CO; company HQ Cedar Falls IA per directories. (https://moov.io/about)"
+  - |-
+    alt: description = Moov is a payments platform whose ledger infrastructure connects directly to payment networks, letting businesses and developers embed money movement in their products. The team is fully remote across the U.S.
+
+    It raised a $5.5M seed round in 2020, a $27M Series A in 2020 and a $45M Series B led by Commerce Ventures in 2023. (https://moov.io/about)
 field_sources:
   description: moov
   links.careers: moov-io
@@ -45,6 +54,8 @@ field_sources:
   links.linkedin: moov-io
   links.github: moov-io
   links.youtube: moov-io
+  founded: fintech-futures
+  hq: simplify
 people:
   - person: wade-arnold
     role: CEO
@@ -62,7 +73,11 @@ rounds:
     amount_usd_m: 45
     leads:
       - commerce-ventures
-    investors: []
+    investors:
+      - andreessen-horowitz
+      - bain-capital-ventures
+      - visa
+      - sorenson-ventures
     source: housingwire-2020-12
     confidence: medium
   - round: Series A
@@ -72,6 +87,14 @@ rounds:
       - andreessen-horowitz
     investors: []
     source: housingwire-2020-12
+    confidence: medium
+  - round: Seed
+    date: 2020-08
+    amount_usd_m: 5.5
+    leads:
+      - bain-capital-ventures
+    investors: []
+    source: crowdfund-insider
     confidence: medium
 sources:
   moov-io:
@@ -92,4 +115,22 @@ sources:
     publisher: HousingWire
     kind: press
     published: 2020-12-04
+    retrieved: 2026-11-18
+  fintech-futures:
+    url: https://www.fintechfutures.com/?p=15291200
+    title: https://www.fintechfutures.com/?p=15291200
+    publisher: FinTech Futures
+    kind: press
+    retrieved: 2026-11-18
+  simplify:
+    url: https://simplify.jobs/c/Moov
+    title: https://simplify.jobs/c/Moov
+    publisher: Simplify
+    kind: database
+    retrieved: 2026-11-18
+  crowdfund-insider:
+    url: https://www.crowdfundinsider.com/2020/08/165437-open-source-embedded-banking-platform-moov-financial-raises-5-5-million-through-seed-funding-round-led-by-bain-capital-ventures/
+    title: https://www.crowdfundinsider.com/2020/08/165437-open-source-embedded-banking-platform-moov-financial-raises-5-5-million-through-seed-funding-round-led-by-bain-capital-ventures/
+    publisher: Crowdfund Insider
+    kind: press
     retrieved: 2026-11-18

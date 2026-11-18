@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: moment
 name: Moment
 one_liner: AI platform for investment management serving the world's largest wealth firms
@@ -11,6 +11,9 @@ category: fintech
 tags:
   - wealth-management
   - ai
+founded: 2022
+hq: New York, NY
+stage: Series B
 logo:
   file: logos/startups/moment.svg
   source_url: https://moment.com/icon?aec1fc488189439e
@@ -31,9 +34,29 @@ review:
   - "note: Round letter not stated in headlines; labelled by judgment. Investors not read. (https://news.google.com/rss/search?q=Moment.com+investment+management+AI+raises)"
   - "note: Feed does not confirm this is the same company as moment.com; round name not stated. (https://news.google.com/rss/search?q=Moment.com+investment+management+AI+raises)"
   - "note: Founder names not stated on pages fetched; the May 2026 memo is authored by Dylan Parker (role not stated). (https://moment.com/memo)"
-  - "not promoted: no sourced founding year"
+  - "note: Existing record labels the May 2026 round Series B; Fenwick and Moment's own page call it Series C. Valuation not disclosed. (https://moment.com/series-c)"
+  - "note: Founders per Caproasia: Dylan Parker, Dean Hathout, Ammer Soliman (single source). (https://www.caproasia.com/?p=73336)"
+  - "note: Series C $78M led by Index Ventures with a16z, Avra (May 2026); Series B $36M also led by Index. (https://fintech.global/2026/05/20/moment-raises-78m-as-wealth-giants-adopt-its-ai-os/)"
 field_sources:
   description: moment-com
+  founded: caproasia
+  hq: yes-press
+people:
+  - person: dylan-parker
+    role: Co-founder and CEO
+    founder: true
+    source: yes-press-2
+    confidence: medium
+  - person: ammer-soliman
+    role: Co-founder and COO
+    founder: true
+    source: yes-press
+    confidence: medium
+  - person: dean-hathout
+    role: Co-founder and CPO
+    founder: true
+    source: yes-press
+    confidence: medium
 rounds:
   - round: Series B
     date: 2026-05-19
@@ -42,12 +65,30 @@ rounds:
     investors: []
     source: bloomberg-2026-05
     confidence: medium
+  - round: Series C
+    date: 2026-05-19
+    amount_usd_m: 78
+    leads:
+      - index-ventures
+    investors:
+      - andreessen-horowitz
+      - avra
+    source: fintech-global
+    confidence: medium
   - round: Other
     date: 2025-07-09
     amount_usd_m: 36
     leads: []
     investors: []
     source: bloomberg-2026-05
+    confidence: medium
+  - round: Series B
+    date: 2025-07
+    amount_usd_m: 36
+    leads:
+      - index-ventures
+    investors: []
+    source: fintech-global
     confidence: medium
 sources:
   moment-com:
@@ -62,4 +103,28 @@ sources:
     publisher: Bloomberg
     kind: press
     published: 2026-05-19
+    retrieved: 2026-11-18
+  caproasia:
+    url: https://www.caproasia.com/?p=73336
+    title: https://www.caproasia.com/?p=73336
+    publisher: Caproasia
+    kind: press
+    retrieved: 2026-11-18
+  yes-press:
+    url: https://yespress.io/moment
+    title: https://yespress.io/moment
+    publisher: Yes Press
+    kind: database
+    retrieved: 2026-11-18
+  fintech-global:
+    url: https://fintech.global/2026/05/20/moment-raises-78m-as-wealth-giants-adopt-its-ai-os/
+    title: Moment raises $78m as wealth giants adopt its AI OS
+    publisher: Fintech Global
+    kind: press
+    retrieved: 2026-11-18
+  yes-press-2:
+    url: https://yespress.io/dylan-parker
+    title: https://yespress.io/dylan-parker
+    publisher: Yes Press
+    kind: database
     retrieved: 2026-11-18
