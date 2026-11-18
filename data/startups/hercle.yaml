@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: hercle
 name: Hercle
 one_liner: Institutional infrastructure bridging fiat, digital assets and stablecoins
@@ -11,7 +11,9 @@ category: crypto
 tags:
   - stablecoins
   - settlement
+founded: 2019
 hq: Milan, Italy
+stage: Undisclosed
 logo:
   file: logos/startups/hercle.svg
   source_url: https://hercle.com/favicon.svg
@@ -30,27 +32,48 @@ found_via:
 review:
   - "note: Series not stated in headline; leads and investors not named in the feed. (https://news.google.com/rss/search?q=Hercle+raised+60+million)"
   - "note: HQ taken from first-listed registered office on hercle.com (Hercle S.r.l., Milan); second entity HERCLE SA in Lugano. Founding year not stated. (https://hercle.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: $60M = $10M equity (F-Prime led) + $50M credit facility. Founded 2019 per search snippet; aggregators name Falcon Ventures/Original Capital instead of Fulgur/Exponential Science (Business Wire preferred). Seedtable labels it Series A. (https://seedtable.com/companies/hercle/funding-rounds/series-a-2025-10)"
+  - "alt: Other 2025-10-29 amount = 10 (https://www.businesswire.com/news/home/20251029412708/en/Hercle-Raises-%25252460M-to-Scale-Institutional-Grade-Infrastructure-for-Global-Money-Movement)"
 field_sources:
   links.website: hercle-com
   description: pulse-2-0
   hq: hercle-com
   links.x: hercle-com
   links.linkedin: hercle-com
+  founded: business-wire-2025-10-2
 people:
   - person: gabriele-sabbatini
     role: Co-Founder and Chief Executive Officer
     founder: true
     source: pulse-2-0
     confidence: medium
+  - person: marco-levarato
+    role: Co-founder
+    founder: true
+    source: fulgur-ventures
+    confidence: medium
+  - person: arturo-schembri
+    role: Co-founder
+    founder: true
+    source: fulgur-ventures
+    confidence: medium
 rounds:
   - round: Other
     date: 2025-10-29
     amount_usd_m: 60
     leads: []
-    investors: []
+    investors:
+      - f-prime
+      - fulgur-ventures
+      - exponential-science
     source: business-wire-2025-10
+    confidence: medium
+  - round: Debt
+    date: 2025-10-29
+    amount_usd_m: 50
+    leads: []
+    investors: []
+    source: business-wire-2025-10-2
     confidence: medium
 sources:
   hercle-com:
@@ -71,4 +94,17 @@ sources:
     publisher: Business Wire
     kind: press
     published: 2025-10-29
+    retrieved: 2026-11-18
+  business-wire-2025-10-2:
+    url: https://www.businesswire.com/news/home/20251029412708/en/Hercle-Raises-%25252460M-to-Scale-Institutional-Grade-Infrastructure-for-Global-Money-Movement
+    title: Hercle Raises $60M
+    publisher: Business Wire
+    kind: press
+    published: 2025-10-29
+    retrieved: 2026-11-18
+  fulgur-ventures:
+    url: https://fulgur.ventures/articles/83
+    title: https://fulgur.ventures/articles/83
+    publisher: Fulgur Ventures
+    kind: press
     retrieved: 2026-11-18

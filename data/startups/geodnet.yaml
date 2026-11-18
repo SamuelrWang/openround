@@ -28,8 +28,9 @@ review:
   - category_unsure
   - "note: Investors not named in feed. Footer lists GEODNET Foundation PTE LTD. (https://geodnet.com/)"
   - "note: Entity in footer: GEODNET Foundation PTE LTD; founded year/HQ not stated. Horton is 'Project Creator', not labelled founder. (https://www.geodnet.com/about)"
+  - "note: Search snippet: total financing $15M per coverage of the Feb 2025 round; CB Insights gives $13.5M over 4 rounds. Investors bought GEOD tokens from GEODNET Foundation. (https://www.cbinsights.com/company/geodnet/financials)"
+  - "note: Search snippet: employbl directory lists Mike Horton as CEO with Yudan Yi and David Chen as founders, HQ Los Altos CA; single weak listing, not recorded. Company about page labels Horton 'Project Creator'. (https://www.employbl.com/companies/GEODNET)"
   - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
 field_sources:
   description: geodnet
 people:
@@ -53,9 +54,32 @@ rounds:
     date: 2025-02-26
     amount_usd_m: 8
     leads: []
-    investors: []
+    investors:
+      - multicoin-capital
+      - parafi
+      - dacm
     source: inside-gnss-via-google-news-rss-2025-02
     confidence: medium
+  - round: Seed
+    date: 2024-02
+    amount_usd_m: 3.5
+    leads:
+      - north-island-ventures
+    investors:
+      - modular-capital
+      - road-capital
+      - tangent
+      - reverie
+    source: startupintros-2024-02
+    confidence: medium
+  - round: Other
+    date: 2023-07-06
+    amount_usd_m: 1.5
+    leads:
+      - borderless-capital
+    investors: []
+    source: business-wire-2023-07
+    confidence: high
 sources:
   geodnet-com:
     url: https://geodnet.com/
@@ -75,4 +99,18 @@ sources:
     publisher: Inside GNSS (via Google News RSS)
     kind: feed
     published: 2025-02-26
+    retrieved: 2026-11-18
+  startupintros-2024-02:
+    url: https://startupintros.com/news/geodnet-seed-2024-02
+    title: GEODNET seed funding round February 2024
+    publisher: StartupIntros
+    kind: database
+    published: 2024-02
+    retrieved: 2026-11-18
+  business-wire-2023-07:
+    url: https://www.businesswire.com/news/home/20230706322004/en/borderless-capital-leads-1.5m-investment-into-the-geodnet-foundation-to-support-a-precise-and-trusted-decentralized-location-service
+    title: Borderless Capital leads $1.5M investment into the GEODNET Foundation
+    publisher: Business Wire
+    kind: press
+    published: 2023-07-06
     retrieved: 2026-11-18

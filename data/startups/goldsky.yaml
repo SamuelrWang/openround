@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: goldsky
 name: Goldsky
 one_liner: Real-time blockchain data and automation platform for fintech and institutions
@@ -11,6 +11,9 @@ category: crypto
 tags:
   - blockchain-data
   - indexing
+founded: 2021
+hq: San Francisco
+stage: Undisclosed
 logo:
   file: logos/startups/goldsky.svg
   source_url: https://goldsky.com/images/favicon.svg?v2
@@ -32,14 +35,27 @@ review:
   - "note: Investors not named in feed. Press post (2026-05-26) calls Goldsky a Circle Ventures portfolio company, no round details. (https://goldsky.com/blog)"
   - "note: Mining company Goldsky Resources and a 2018 Australian Goldsky fraud story appear in the feed; different companies, nothing taken. (https://news.google.com/rss/search?q=Goldsky+raises)"
   - "note: Founders, founded year, HQ not found; footer legal entity is Endless Sky Inc. Google News 'Goldsky founder Ken Grace' items concern an unrelated Australian hedge fund; nothing taken. (https://goldsky.com/team)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Search snippet from BetaKit; Elad Gil angel participated; one listing gives total funding $22M, ZoomInfo $20M. No later round found. (https://betakit.com/with-20-million-goldsky-aims-to-make-blockchain-data-easy-to-use/)"
+  - "note: Founded/HQ from search snippet of database listings; BetaKit says about half the team is in Vancouver. (https://betakit.com/with-20-million-goldsky-aims-to-make-blockchain-data-easy-to-use/)"
 field_sources:
   description: goldsky-com
   links.careers: goldsky-com
   links.x: goldsky-com
   links.linkedin: goldsky-com
   links.github: goldsky-com
+  founded: dealroom
+  hq: dealroom
+people:
+  - person: jeffrey-ling
+    role: Founder
+    founder: true
+    source: betakit
+    confidence: medium
+  - person: kevin-li
+    role: Co-founder
+    founder: true
+    source: founderlodge
+    confidence: medium
 rounds:
   - round: Other
     date: 2022-09-13
@@ -47,6 +63,19 @@ rounds:
     leads: []
     investors: []
     source: techcrunch-via-google-news-rss-2022-09
+    confidence: medium
+  - round: Seed
+    date: 2022-09-12
+    amount_usd_m: 20
+    leads:
+      - felicis
+      - dragonfly-capital
+    investors:
+      - uniswap-labs-ventures
+      - zeroex-holdings
+      - protocol-labs-2
+      - lux-capital
+    source: the-block-2022-09
     confidence: medium
 sources:
   goldsky-com:
@@ -61,4 +90,29 @@ sources:
     publisher: TechCrunch (via Google News RSS)
     kind: feed
     published: 2022-09-13
+    retrieved: 2026-11-18
+  dealroom:
+    url: https://dealroom.co/companies/goldsky/
+    title: https://dealroom.co/companies/goldsky/
+    publisher: Dealroom
+    kind: database
+    retrieved: 2026-11-18
+  the-block-2022-09:
+    url: https://www.theblock.co/news/deals/2022-09-12-crypto-data-infrastructure-platform-goldsky-raises-20-million-seed-round-169190
+    title: Crypto data infrastructure platform Goldsky raises $20 million seed round
+    publisher: The Block
+    kind: press
+    published: 2022-09-12
+    retrieved: 2026-11-18
+  betakit:
+    url: https://betakit.com/with-20-million-goldsky-aims-to-make-blockchain-data-easy-to-use/
+    title: https://betakit.com/with-20-million-goldsky-aims-to-make-blockchain-data-easy-to-use/
+    publisher: BetaKit
+    kind: press
+    retrieved: 2026-11-18
+  founderlodge:
+    url: https://founderlodge.com/round/Goldsky-raises-20000000-Seed-2022-09-16-Kevin-Li-MzcyNg
+    title: https://founderlodge.com/round/Goldsky-raises-20000000-Seed-2022-09-16-Kevin-Li-MzcyNg
+    publisher: FounderLodge
+    kind: database
     retrieved: 2026-11-18
