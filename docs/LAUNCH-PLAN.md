@@ -14,6 +14,7 @@ Open source fast. Do not wait for every company to be enriched. Ship a baseline 
 - 500 Global: drop companies whose only source is 500 Global (1,383 cut, kept in `data/_staging/discovery2/pf-0.500global-cut.json`).
 - Firms are tiered before any portfolio sweep. Tier 1 = short editorial rankings only (`data/firm-rankings.yaml`). Tier 2 = ≥3 leads, ≥8 rounds, or a sourced fund ≥$100M. Tier 3 = everything else; new tier-3 firms go to `data/archive/firms.json`.
 - Research agents = Sonnet. Code and design = Opus. The main session merges and commits by path.
+- Core list (`data/core.yaml`, `npm run data:core`): pre-2016 startups found during core enrichment stay in core (Samuel 2026-11-18, 138 at the time).
 - Geography: keep as is. Don't chase non-US/EU sources yet.
 - Deeper non-YC sweeps: not yet.
 
