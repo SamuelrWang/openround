@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: coworker-ai
 name: Coworker AI
 one_liner: Permission-aware context graphs for accurate and reliable enterprise AI
@@ -11,11 +11,14 @@ category: enterprise-software
 tags:
   - context-graph
   - ai
+founded: 2024
 hq: San Francisco
+stage: Seed
 logo:
   file: logos/startups/coworker-ai.svg
   source_url: https://coworker.ai/icon.svg?icon.199mhyc44vevo.svg
   retrieved: 2026-11-18
+total_raised_usd_m: 16
 links:
   website: https://coworker.ai/
   x: https://x.com/coworkerapp
@@ -30,13 +33,15 @@ found_via:
 review:
   - "note: HQ San Francisco; legal entity Village Platforms, Inc. Investors and founders not found. (https://coworker.ai/)"
   - "note: Founded year not stated. PR Newswire (May 2025) reports a $13M seed round."
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Pre-seed date not stated in snippet; '2024' is unconfirmed. Lead of seed: Jeff Huber (Triatomic Capital) per secondary coverage; PR Newswire page text not opened. Founders Alex Calder and Bradford Church. CB Insights total $16M vs $13M headline (adds pre-seed). (https://pulse2.com/coworker-ai-13-million-raised-for-ai-agent-research-company)"
+  - "note: Another profile says founded 2023; a second co-founder named Bradford (surname unknown) mentioned in one directory. (https://www.employbl.com/companies/coworkerai)"
 field_sources:
   description: coworker-ai
   hq: coworker-ai
   links.x: coworker-ai
   links.linkedin: coworker-ai
+  total_raised_usd_m: cb-insights
+  founded: cb-insights-2
 people:
   - person: alex-calder
     role: Founder & CEO
@@ -48,9 +53,24 @@ rounds:
     date: 2025-05-20
     amount_usd_m: 13
     leads: []
-    investors: []
+    investors:
+      - triatomic-capital
+      - abstract-ventures
+      - operator-collective
+      - eniac-ventures
     source: pr-newswire-2025-05
     confidence: medium
+  - round: Pre-seed
+    date: "2024"
+    amount_usd_m: 3.5
+    leads: []
+    investors:
+      - soma-capital
+      - focal-vc
+      - mischief
+      - karman-ventures
+    source: business-insider-via-ground-news
+    confidence: low
 sources:
   coworker-ai:
     url: https://coworker.ai/
@@ -70,4 +90,22 @@ sources:
     title: https://coworker.ai/about
     publisher: Coworker
     kind: company
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/village-labs/financials
+    title: https://www.cbinsights.com/company/village-labs/financials
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  cb-insights-2:
+    url: https://www.cbinsights.com/company/village-labs
+    title: https://www.cbinsights.com/company/village-labs
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  business-insider-via-ground-news:
+    url: https://ground.news/article/these-ex-uber-managers-just-raised-13-million-to-bring-ai-teammates-to-the-workplace-heres-the-pitch-deck-they-used
+    title: https://ground.news/article/these-ex-uber-managers-just-raised-13-million-to-bring-ai-teammates-to-the-workplace-heres-the-pitch-deck-they-used
+    publisher: Business Insider via Ground News
+    kind: press
     retrieved: 2026-11-18

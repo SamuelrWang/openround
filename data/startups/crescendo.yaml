@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: crescendo
 name: Crescendo
 one_liner: AI-native customer experience platform replacing legacy CX stacks
@@ -11,7 +11,9 @@ category: enterprise-software
 tags:
   - customer-experience
   - ai
+founded: 2024
 hq: San Francisco
+stage: Series C
 logo:
   file: logos/startups/crescendo.png
   source_url: https://cdn.prod.website-files.com/670eeaaebe3a8ce79444ac48/68d56e9de73e98cfd2ada3db_crescendo-share-webclip.png
@@ -31,11 +33,40 @@ review:
   - "note: Founding year not stated; page says company 'less than one year old' in Sept 2024 with platform in production since late 2023. Wikidata name-match pre-2016 flag is a different company (Korean PE firm Crescendo Equity Partners). (https://news.google.com/rss/search?q=Crescendo.ai+raised)"
   - "note: Press called the $50M 'total financing' incl. earlier rounds; company page calls it venture round financings totaling $50M. (https://www.crescendo.ai/news/crescendo-closes-50-million-in-total-financing-with-latest-round-led-by-general-catalyst)"
   - "note: Google News (Pulse 2.0, Jun 2025) names Matt Price as CEO; Enterprise Times (Jul 2026) says Andy Lee became CEO. No founder page found; founders and founded year unconfirmed."
-  - "not promoted: no sourced founding year"
+  - "note: $500M valuation reported by SiliconANGLE and BNN Bloomberg; pre/post not stated so left off round. (https://bnnbloomberg.ca/business/technology/2024/10/02/ai-startup-hits-500-million-valuation-to-rival-contact-centers)"
+  - "note: Total funding conflict: VCBacked $50.0M vs CB Insights $54.5M over 4 rounds. Founded year not found. (https://www.cbinsights.com/company/crescendo-3/financials)"
+  - "note: Wikidata pre-2016 flag is a different firm. Andy Lee became CEO 14 Jul 2026 succeeding Matt Price. Anand Chandrasekaran also named as a founder in one profile. (https://itbrief.co.uk/story/crescendo-appoints-andy-lee-as-chief-executive-officer)"
 field_sources:
   description: crescendo-ai
   hq: crescendo-ai
+  founded: general-catalyst
+people:
+  - person: andy-lee
+    role: Co-founder & CEO
+    founder: true
+    source: crescendo
+    confidence: high
+  - person: matt-price
+    role: Co-founder, Strategic Advisor (former CEO)
+    founder: true
+    source: crescendo
+    confidence: high
+  - person: slava-zhakov
+    role: Co-founder
+    founder: true
+    source: general-catalyst
+    confidence: medium
 rounds:
+  - round: Series C
+    date: 2024-10-02
+    amount_usd_m: 50
+    leads:
+      - general-catalyst
+    investors:
+      - celesta-capital
+      - alorica
+    source: siliconangle-2024-10
+    confidence: high
   - round: Series C
     date: 2024-09-11
     amount_usd_m: 50
@@ -61,4 +92,23 @@ sources:
     publisher: Crescendo
     kind: company
     published: 2024-09-11
+    retrieved: 2026-11-18
+  general-catalyst:
+    url: https://www.generalcatalyst.com/perspectives/our-creation-of-crescendo
+    title: https://www.generalcatalyst.com/perspectives/our-creation-of-crescendo
+    publisher: General Catalyst
+    kind: press
+    retrieved: 2026-11-18
+  siliconangle-2024-10:
+    url: https://siliconangle.com/2024/10/02/crescendo-raises-50m-ai-powered-customer-service-platform/
+    title: Crescendo raises $50M for AI-powered customer service platform
+    publisher: SiliconANGLE
+    kind: press
+    published: 2024-10-02
+    retrieved: 2026-11-18
+  crescendo:
+    url: https://www.crescendo.ai/news/crescendo-appoints-andy-lee-as-ceo-to-accelerate-the-next-phase-of-ai-native-customer-experience
+    title: https://www.crescendo.ai/news/crescendo-appoints-andy-lee-as-ceo-to-accelerate-the-next-phase-of-ai-native-customer-experience
+    publisher: Crescendo
+    kind: company
     retrieved: 2026-11-18

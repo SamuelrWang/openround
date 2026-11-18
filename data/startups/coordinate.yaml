@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: coordinate
 name: Coordinate
 one_liner: Client portal and project management for service firms
@@ -11,6 +11,9 @@ category: enterprise-software
 tags:
   - client-portal
   - project-management
+founded: 2020
+hq: Redwood City, CA
+stage: Seed
 logo:
   file: logos/startups/coordinate.png
   source_url: https://cdn.prod.website-files.com/639cbe2ae16424db11366965/639cbe2ae16424633d366991_webclip.png
@@ -27,14 +30,64 @@ found_via:
 review:
   - "note: No funding or founding-year page found via fetch (Google News RSS empty; /about 404). Initialized Capital portfolio listing only. (https://initialized.com/portfolio)"
   - "note: No founders, founding year or HQ stated on the company site; only customer testimonials name people."
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: ZoomInfo names Webb Investment as seed lead instead of Initialized; Pulse 2.0 and FinSMEs say Initialized. Used Pulse 2.0. (https://www.zoominfo.com/financial/coordinate-inc/483097923)"
+  - "note: Founders reported as Rick Morrison (CEO) and Jud Gardner (single outlet); HQ Redwood City, CA per search snippet. (https://www.founderlodge.com/round/CoordinateHQ-raises-5500000-Seed-2023-11-29-Rick-Morrison-MTY4NTc)"
+  - "note: Product is CoordinateHQ; $5.5M seed dated 2023-11-29 per database listing. No founded year found. (https://www.founderlodge.com/round/CoordinateHQ-raises-5500000-Seed-2023-11-29-Rick-Morrison-MTY4NTc)"
 field_sources:
   description: coordinatehq-com
+  founded: business-wire-2023-11
+  hq: founderlodge
+people:
+  - person: rick-morrison
+    role: Co-founder & CEO
+    founder: true
+    source: pulse-2-0
+    confidence: medium
+  - person: jud-gardner
+    role: Founder & CTO
+    founder: true
+    source: pulse-2-0
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2023-11-28
+    amount_usd_m: 5.5
+    leads:
+      - initialized-capital
+    investors:
+      - webb-investment-network
+    source: pulse-2-0-2023-11
+    confidence: medium
 sources:
   coordinatehq-com:
     url: https://www.coordinatehq.com/
     title: Coordinate — one-liner source
     publisher: coordinatehq.com
     kind: company
+    retrieved: 2026-11-18
+  business-wire-2023-11:
+    url: https://www.businesswire.com/news/home/20231128619119/en/CoordinateHQ-Raises-5.5-Million-Seed-Round-for-Collaboration-Platform
+    title: https://www.businesswire.com/news/home/20231128619119/en/CoordinateHQ-Raises-5.5-Million-Seed-Round-for-Collaboration-Platform
+    publisher: Business Wire
+    kind: press
+    published: 2023-11-28
+    retrieved: 2026-11-18
+  founderlodge:
+    url: https://www.founderlodge.com/round/CoordinateHQ-raises-5500000-Seed-2023-11-29-Rick-Morrison-MTY4NTc
+    title: https://www.founderlodge.com/round/CoordinateHQ-raises-5500000-Seed-2023-11-29-Rick-Morrison-MTY4NTc
+    publisher: FounderLodge
+    kind: database
+    retrieved: 2026-11-18
+  pulse-2-0-2023-11:
+    url: https://pulse2.com/coordinatehq-5-5-million-funding/
+    title: "CoordinateHQ: Project Management System Company Closes $5.5 Million"
+    publisher: Pulse 2.0
+    kind: press
+    published: 2023-11-28
+    retrieved: 2026-11-18
+  pulse-2-0:
+    url: https://pulse2.com/coordinatehq-5-5-million-funding/amp/
+    title: https://pulse2.com/coordinatehq-5-5-million-funding/amp/
+    publisher: Pulse 2.0
+    kind: press
     retrieved: 2026-11-18

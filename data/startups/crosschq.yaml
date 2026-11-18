@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: crosschq
 name: Crosschq
 one_liner: Hiring intelligence platform with data-driven recruiting insights
@@ -11,6 +11,9 @@ category: enterprise-software
 tags:
   - hiring
   - analytics
+founded: 2018
+hq: San Francisco, CA
+stage: Series A
 links:
   website: https://www.crosschq.com/
   x: https://twitter.com/crosschqhq
@@ -26,17 +29,45 @@ review:
   - "note: GetLatka headline: $23.6M raised total (database snippet, no rounds). Company 'Our Story' timeline starts 2019. (https://news.google.com/rss/search?q=Crosschq+raises)"
   - "note: Notable Capital logo shown among investors on company page. (https://www.crosschq.com/about)"
   - "note: Founders, founded year, HQ not found. One unattributed testimonial says 'buying Crosschq'; no acquisition confirmed."
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: The $30M Sept 2021 release is described as the extended Series A total (round including the earlier $13M), so amounts overlap; do not sum. (https://www.crosschq.com/press/2021/09/21/crosschq-raises-30m)"
+  - "note: Total raised conflict: ZoomInfo $34.1M, CB Insights $35.1M, Employbl $40.6M. (https://www.zoominfo.com/financial/crosschq-inc/454775827)"
 field_sources:
   description: crosschq-com
   links.x: crosschq-com
   links.linkedin: crosschq-com
+  founded: built-in
+  hq: frontlines
 people:
   - person: mike-fitzsimmons
     role: CEO
     founder: false
     source: crosschq-com
+    confidence: high
+  - person: pete-goettner
+    role: Co-founder & Chief Product Officer
+    founder: true
+    source: crunchbase
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2021-09-21
+    amount_usd_m: 30
+    leads:
+      - tiger-global
+    investors: []
+    source: globenewswire-2021-09
+    confidence: high
+  - round: Series A
+    date: 2021-03-30
+    amount_usd_m: 13
+    leads:
+      - tiger-global
+    investors:
+      - ggv-capital
+      - bessemer-venture-partners
+      - slack-fund
+      - sap-io
+    source: crosschq-2021-03
     confidence: high
 sources:
   crosschq-com:
@@ -44,4 +75,36 @@ sources:
     title: Crosschq — one-liner source
     publisher: crosschq.com
     kind: company
+    retrieved: 2026-11-18
+  built-in:
+    url: https://builtin.com/company/crosschq
+    title: https://builtin.com/company/crosschq
+    publisher: Built In
+    kind: database
+    retrieved: 2026-11-18
+  frontlines:
+    url: https://frontlines.io/podcasts/mike-fitzsimmons
+    title: https://frontlines.io/podcasts/mike-fitzsimmons
+    publisher: Frontlines
+    kind: press
+    retrieved: 2026-11-18
+  crosschq-2021-03:
+    url: https://crosschq.com/2021/03/30/crosschq-raises-13-million-to-pioneer-data-driven-hiring-for-the-modern-enterprise/
+    title: Crosschq raises $13 million to pioneer data-driven hiring for the modern enterprise
+    publisher: Crosschq
+    kind: company
+    published: 2021-03-30
+    retrieved: 2026-11-18
+  globenewswire-2021-09:
+    url: https://www.globenewswire.com/news-release/2021/09/21/2300320/0/en/Crosschq-Secures-30M-in-Tiger-Global-Led-Series-A-Financing-To-Expand-and-Scale-AI-Powered-Talent-Intelligence-Cloud.html
+    title: Crosschq Secures $30M in Tiger Global Led Series A Financing
+    publisher: GlobeNewswire
+    kind: press
+    published: 2021-09-21
+    retrieved: 2026-11-18
+  crunchbase:
+    url: https://crunchbase.com/person/pete-goettner
+    title: https://crunchbase.com/person/pete-goettner
+    publisher: Crunchbase
+    kind: database
     retrieved: 2026-11-18
