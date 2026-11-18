@@ -1,12 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: shortwave
 name: Shortwave
 one_liner: Agentic AI email client to organize, write, search and schedule
+description: |-
+  Shortwave is an AI email client built on Gmail that helps users organize, write, search and schedule email. The company describes itself as building an AI agent app for business communications.
+
+  It is backed by Union Square Ventures and Lightspeed Venture Partners, and launched publicly in February 2022.
 category: enterprise-software
 tags:
   - email
   - agents
+founded: 2020
+hq: San Francisco
+stage: Series A
 logo:
   file: logos/startups/shortwave.png
   source_url: https://www.shortwave.com/favicon.png
@@ -24,15 +31,17 @@ found_via:
     url: https://lsvp.com/companies/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
   - "note: About page names founders Andrew Lee and Jonny Dimond and investors USV and Lightspeed; no amounts, rounds or founding year. (https://www.shortwave.com/about/)"
   - "note: Founding year and HQ not on company pages; homepage cites Business Insider calling it founded by ex-Googlers. (https://www.shortwave.com/)"
+  - "note: TechCrunch says the $9M Series A closed in April 2020 but was announced later; Sacra and VCBacked date announcement Feb 2022. Sacra also reports a $0.5M convertible note April 2026. (https://techcrunch.com/?p=2271992)"
+  - "note: Alternate year 2022 = public launch; Andrew Lee's blog says the team started Shortwave in stealth a year before unveiling. (https://shortwave.com/blog/introducing-shortwave/)"
 field_sources:
   links.careers: shortwave
   links.x: shortwave
   links.linkedin: shortwave
+  founded: sacra
+  description: shortwave-3
+  hq: shortwave-3
 people:
   - person: andrew-lee
     role: Founder
@@ -44,6 +53,21 @@ people:
     founder: true
     source: shortwave-2
     confidence: high
+  - person: jacob-wenger
+    role: CPO
+    founder: true
+    source: techcrunch
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2022-02
+    amount_usd_m: 9
+    leads:
+      - union-square-ventures
+      - lightspeed-venture-partners
+    investors: []
+    source: sacra
+    confidence: medium
 sources:
   shortwave-com:
     url: https://www.shortwave.com/#r
@@ -62,4 +86,22 @@ sources:
     title: https://www.shortwave.com/about/
     publisher: Shortwave
     kind: company
+    retrieved: 2026-11-18
+  sacra:
+    url: https://sacra.com/c/shortwave
+    title: https://sacra.com/c/shortwave
+    publisher: Sacra
+    kind: database
+    retrieved: 2026-11-18
+  shortwave-3:
+    url: https://shortwave.com/about
+    title: https://shortwave.com/about
+    publisher: Shortwave
+    kind: company
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/?p=2271992
+    title: https://techcrunch.com/?p=2271992
+    publisher: TechCrunch
+    kind: press
     retrieved: 2026-11-18

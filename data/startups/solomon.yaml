@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: solomon
 name: Solomon
 one_liner: Agentic AI specialized for tax firms
@@ -11,6 +11,9 @@ category: enterprise-software
 tags:
   - tax
   - agents
+founded: 2024
+hq: New York
+stage: Seed
 logo:
   file: logos/startups/solomon.png
   source_url: https://solomontax.ai/android-chrome-512x512.png
@@ -27,15 +30,31 @@ found_via:
 review:
   - "note: Match is 'Solomon Labs' (AI tax agent) to solomontax.ai by product description only; founding year not found. (https://news.google.com/rss/articles/CBMiU0FVX3lxTE9Gd2cwSkE3SWlZWWV1NkZtYTZFRmd3bVMzSENUdWVqT0JCZmtrQkF4alQtbUFsNnAxZnQtRkEtRGJic2UzX3g4VS15dnB5czhhcm53?oc=5)"
   - "note: No founders, founding year or HQ found on site or Google News feed. (https://solomontax.ai/)"
-  - "not promoted: no sourced founding year"
+  - "note: $6.8M seed from Bessemer July 2025 (Dealroom lists $27M valuation, basis unstated); founded 2024 in New York per search summary. Totals conflict: CB Insights $15.75M, VCBacked $8.5M. (https://app.dealroom.co/companies/solomon_ai)"
+  - "note: Founding year 2023 vs 2024 across sources; Solomon Labs matched to solomontax.ai by product only. (https://www.preqin.com/data/profile/asset/solomon-labs--inc-/725303)"
 field_sources:
   description: solomontax-ai
+  founded: dealroom
+  hq: vcbacked
+people:
+  - person: ki-kyung-lee
+    role: CEO
+    founder: true
+    source: startup-recipe
+    confidence: medium
+  - person: david-im
+    role: Founder
+    founder: true
+    source: fundediq
+    confidence: medium
 rounds:
   - round: Seed
     date: 2025-08-13
     amount_usd_m: 4.7
     leads: []
-    investors: []
+    investors:
+      - dunamu-partners
+      - bass-ventures
     source: wowtale
     confidence: medium
   - round: Seed
@@ -64,4 +83,28 @@ sources:
     title: Solomon Labs Raises $4.7M in Additional Seed Funding to Enhance AI-driven Tax Agent Solution
     publisher: Wowtale
     kind: press
+    retrieved: 2026-11-18
+  dealroom:
+    url: https://app.dealroom.co/companies/solomon_4
+    title: https://app.dealroom.co/companies/solomon_4
+    publisher: Dealroom
+    kind: database
+    retrieved: 2026-11-18
+  vcbacked:
+    url: https://www.vcbacked.co/company/solomon-new-york
+    title: https://www.vcbacked.co/company/solomon-new-york
+    publisher: VCBacked
+    kind: database
+    retrieved: 2026-11-18
+  startup-recipe:
+    url: https://en.startuprecipe.co.kr/archives/21409
+    title: https://en.startuprecipe.co.kr/archives/21409
+    publisher: Startup Recipe
+    kind: press
+    retrieved: 2026-11-18
+  fundediq:
+    url: https://fundediq.co/solomon-ai-solomonlegal-ai-funding/
+    title: https://fundediq.co/solomon-ai-solomonlegal-ai-funding/
+    publisher: FundedIQ
+    kind: database
     retrieved: 2026-11-18
