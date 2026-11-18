@@ -82,6 +82,7 @@ People privacy: public professional facts only. No personal contact, address, fa
 
 ## Routes
 `/` hero + search + categories · `/c/[category]` startup table (name, one-liner, round, valuation, raised) · `/s/[startup]` dossier · `/people/[slug]` · `/investors` + `/investors/[slug]` · `/data` downloads · `/playground` design system gallery. Unknown slug = real 404 (`src/proxy.ts`).
+MCP: `/api/mcp` = read-only MCP server, same snapshot as pages, no DB/auth, per-IP limit. Tools in `src/mcp/tools.ts` (every fact keep source url, cap sizes). Endpoint from `SITE_URL` in `src/config.ts`. Change tool → `npm run test:mcp`.
 
 ## Design system
 `src/design/` = one implementation. Pages compose components only. No page CSS, no className overrides. New variation → add to `src/design` + show in `/playground` FIRST, then use.

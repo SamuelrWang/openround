@@ -6,6 +6,46 @@ An open dataset of startups (profiles, founders, funding rounds and participants
 - **Contribute:** see [CONTRIBUTING.md](CONTRIBUTING.md). Research method: [docs/RESEARCH.md](docs/RESEARCH.md).
 - **Downloads:** `/data/startups.xlsx`, `/data/csv/<table>.csv` and `/data/startups.json` are route handlers built from `data/` (static at build, live in dev), linked from `/data`.
 
+## MCP
+
+Agents can query the data through a read-only [MCP](https://modelcontextprotocol.io) server at `/api/mcp` (streamable HTTP, stateless, no auth, 120 requests per minute per IP). It reads the same build-time snapshot as the pages; `data/archive/` is never served. Code: `src/app/api/mcp/route.ts` (transport, rate limit) and `src/mcp/tools.ts` (tools).
+
+| Tool | Does |
+| --- | --- |
+| `search` | Startups, investors and people by name or keyword (`query`, `type`, `limit` ≤25) |
+| `get_startup` | Full dossier by slug: profile, people, rounds with leads and investors, programs, exit, sources |
+| `list_category` | A category's startups: `stage`, `region`, `tier`, `status`, `tag`, `sort`, `limit` ≤50, `offset` |
+| `list_categories` | Every category with active and tracked counts |
+| `recent_rounds` | Rounds newest first: `from`, `to`, `category`, `min_amount_usd_m`, `round`, `limit` ≤100 |
+| `get_investor` | Firm profile plus portfolio, alumni, category mix and co-investors computed from rounds |
+| `get_person` | Founder, angel or partner: companies, experience, education, affiliations, angel deals |
+
+Money is US$ millions, missing fields are unknown, and every fact carries its source URL. The public endpoint comes from `NEXT_PUBLIC_SITE_URL` (`src/config.ts`); replace `https://atlas.example` below with it, or `http://localhost:3000` in dev.
+
+```bash
+claude mcp add --transport http atlas https://atlas.example/api/mcp
+```
+
+Cursor (`.cursor/mcp.json`) and other clients that take a URL:
+
+```json
+{ "mcpServers": { "atlas": { "url": "https://atlas.example/api/mcp" } } }
+```
+
+Claude Desktop (through the `mcp-remote` bridge):
+
+```json
+{ "mcpServers": { "atlas": { "command": "npx", "args": ["-y", "mcp-remote", "https://atlas.example/api/mcp"] } } }
+```
+
+Raw JSON-RPC:
+
+```bash
+curl -s -X POST http://localhost:3000/api/mcp -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search","arguments":{"query":"anthropic","limit":3}}}'
+```
+
+`npm run test:mcp` calls every tool against the real data and checks the shape of each answer.
+
 ## Layout
 
 ```
@@ -20,6 +60,7 @@ scripts/              check, export, collectors
 src/data/             schemas (zod), loader, view models, export tables
 src/design/           design system; src/app/playground shows every component
 src/app/(site)/       /, /c/[category], /s/[startup], /investors, /investors/[investor], /people/[person], /data
+src/app/api/mcp/      MCP endpoint; tools in src/mcp/
 ```
 
 ## Commands
@@ -29,6 +70,7 @@ npm run data:check     # gate: schema, cross-references, sources
 npm run dev            # next dev; pages, search and downloads re-read data/ when it changes
 npm run build          # data:check, then next build (bad data fails the build)
 npm run data:schemas   # rewrite schemas/ after changing src/data/files.ts
+npm run test:mcp       # call every MCP tool against data/
 npm run collect:roles | collect:news | collect:formd | collect:yc | collect:logos
 ```
 

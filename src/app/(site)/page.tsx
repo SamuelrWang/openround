@@ -1,6 +1,8 @@
 import { getCategories, getStartups, latestRounds, summarize } from "@/data";
 import { SITE_NAME } from "@/config";
 import { SearchBox } from "@/design/search";
+import { ConnectCard } from "@/design/connect";
+import { mcpSnippets } from "@/mcp/snippets";
 import { CategoryCard, money, month } from "@/design/ui-blocks";
 import { DotBurst } from "@/design/ui-data";
 import { Card, CardHead, ChipLinks, Hero, List, ListRow, SectionHead, ValueCol } from "@/design/ui-page";
@@ -31,6 +33,7 @@ export default async function Home() {
         search={<SearchBox size="lg" primary placeholder="Search startups, investors, founders" />}
         chips={<ChipLinks onInk label="Tracked categories" items={tracked.map((c) => ({ label: c.category.name, href: `/c/${c.category.slug}`, count: c.count }))} />}
         art={<DotBurst values={rhythm(roundDates)} />}
+        foot={<ConnectCard title="Search from your agent" badge={<Pill tone="black">MCP</Pill>} snippets={mcpSnippets()} />}
       />
 
       <Stack gap={4}>

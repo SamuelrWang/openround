@@ -199,5 +199,73 @@ a.listRow:hover { background: var(--well); }
   .hero { padding: var(--s7) var(--s5) var(--s6); border-radius: var(--r-panel); }
   .heroTitle { font-size: calc(38 * var(--u)); }
 }
+/* Hero foot: a coral card below the hero, overlapping its bottom edge by --hero-overlap */
+.heroWrap { --hero-overlap: calc(56 * var(--u)); display: flex; flex-direction: column; min-width: 0; }
+.heroHasFoot { padding-bottom: calc(56 * var(--u) + var(--hero-overlap)); }
+.heroFoot { position: relative; z-index: 1; margin: calc(-1 * var(--hero-overlap)) calc(64 * var(--u)) 0; max-width: calc(760 * var(--u)); min-width: 0; }
+@media (max-width: 960px) {
+  .heroHasFoot { padding-bottom: calc(var(--s8) + var(--hero-overlap)); }
+  .heroFoot { margin-left: var(--s4); margin-right: var(--s4); }
+}
+@media (max-width: 720px) {
+  .heroWrap { --hero-overlap: calc(40 * var(--u)); }
+  .heroHasFoot { padding-bottom: calc(var(--s6) + var(--hero-overlap)); }
+  .heroFoot { margin-left: var(--s2); margin-right: var(--s2); }
+}
+
+/* Connect card: coral, a title row with setup choices, then the snippet */
+.connect {
+  background: var(--accent);
+  color: var(--text);
+  border-radius: var(--r-panel);
+  box-shadow: var(--shadow-card);
+  padding: var(--s5) var(--s6) var(--s6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  min-width: 0;
+}
+.connectHead { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--s3); min-width: 0; }
+.connectTitle { display: flex; align-items: center; gap: var(--s2); min-width: 0; }
+.connectTabs { max-width: 100%; overflow-x: auto; scrollbar-width: none; border-radius: var(--r-pill); }
+.connectTabs::-webkit-scrollbar { display: none; }
+@media (max-width: 720px) {
+  .connect { padding: var(--s4) var(--s4) var(--s4); border-radius: var(--r-card); }
+}
+
+/* Copyable code: dark well, monospace, copy button pinned top right */
+.code { position: relative; background: var(--primary); color: var(--on-ink); border-radius: var(--r-well); min-width: 0; }
+.codeLine,
+.codeBlock {
+  margin: 0;
+  padding: var(--s3) calc(var(--h-sm) + var(--s4)) var(--s3) var(--s4);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--t-small);
+  line-height: 1.55;
+  overflow-x: auto;
+  white-space: pre;
+  scrollbar-width: thin;
+}
+.codeLine { min-height: var(--h-lg); display: flex; align-items: center; }
+.codeLine:focus-visible,
+.codeBlock:focus-visible { outline: none; box-shadow: var(--focus); border-radius: inherit; }
+.codeCopy {
+  position: absolute;
+  top: calc((var(--h-lg) - var(--h-sm)) / 2);
+  right: calc((var(--h-lg) - var(--h-sm)) / 2);
+  width: var(--h-sm);
+  height: var(--h-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--on-ink-line);
+  color: var(--on-ink);
+  cursor: pointer;
+}
+.codeCopy:hover { background: rgba(249, 249, 247, 0.24); }
+.codeCopy:focus-visible { outline: none; box-shadow: var(--focus); }
+
 .factLong { flex-direction: column; align-items: flex-start; gap: var(--s0); }
 .factLong dd { text-align: left; white-space: normal; overflow: visible; }

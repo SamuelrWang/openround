@@ -8,11 +8,11 @@ import b from "./base.module.css";
 import d from "./data.module.css";
 import { cx } from "./ui";
 
-export function Segmented<T extends string>({ options, value, onChange, size = "sm", tone = "light", label }: { options: readonly T[]; value?: T; onChange?: (v: T) => void; size?: "sm" | "md"; tone?: "light" | "ink"; label: string }) {
+export function Segmented<T extends string>({ options, value, onChange, size = "sm", tone = "light", label }: { options: readonly T[]; value?: T; onChange?: (v: T) => void; size?: "sm" | "md"; tone?: "light" | "ink" | "accent"; label: string }) {
   const [own, setOwn] = useState<T>(value ?? options[0]);
   const current = value ?? own;
   return (
-    <div role="radiogroup" aria-label={label} className={cx(b.seg, size === "md" && b.segMd, tone === "ink" && b.segInk)}>
+    <div role="radiogroup" aria-label={label} className={cx(b.seg, size === "md" && b.segMd, tone === "ink" && b.segInk, tone === "accent" && b.segAccent)}>
       {options.map((o) => (
         <button
           key={o}

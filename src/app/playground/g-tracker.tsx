@@ -1,6 +1,8 @@
 import { ExternalLink, Inbox } from "lucide-react";
 import { getCategories, getInvestor, getPerson, getStartup, getStartups, startupsIn, summarize } from "@/data";
 import { SearchBox } from "@/design/search";
+import { ConnectCard, CopyCode } from "@/design/connect";
+import { mcpSnippets } from "@/mcp/snippets";
 import { Suspense } from "react";
 import { CategoryExplorer, PortfolioTable, StartupTable } from "@/design/tracker-table";
 import { REGIONS, regionOf } from "@/data/regions";
@@ -18,15 +20,27 @@ export async function Tracker() {
   const neuro = (await startupsIn("neurotech")).active;
   return (
     <Group id="tracker" index="09" title="Tracker pages">
-      <Specimen name="Hero · SearchBox lg · ChipLinks onInk · DotBurst">
+      <Specimen name="Hero · SearchBox lg · ChipLinks onInk · DotBurst · foot ConnectCard">
         <Hero
           eyebrow={<Pill tone="accent" size="md">Atlas</Pill>}
           title="Every startup, round and open role, sourced."
           search={<SearchBox size="lg" placeholder="Search startups, investors, founders" />}
           chips={<ChipLinks onInk label="Tracked" items={tracked.map((c) => ({ label: c.category.name, href: `/c/${c.category.slug}`, count: c.count }))} />}
           art={<DotBurst values={[2, 1, 3, 1, 2, 4, 1, 2, 5, 3, 1, 2, 3, 6, 2, 1, 4, 2, 3, 5, 2, 4, 3, 6]} />}
+          foot={<ConnectCard title="Search from your agent" badge={<Pill tone="black">MCP</Pill>} snippets={mcpSnippets()} />}
         />
       </Specimen>
+      <Grid min="lg">
+        <Specimen name="ConnectCard · Segmented accent · CopyCode">
+          <ConnectCard title="Search from your agent" badge={<Pill tone="black">MCP</Pill>} snippets={mcpSnippets()} />
+        </Specimen>
+        <Specimen name="CopyCode · one line and block">
+          <Stack gap={2}>
+            <CopyCode label="endpoint" code="https://atlas.example/api/mcp" />
+            <CopyCode label="config" code={mcpSnippets()[2].code} />
+          </Stack>
+        </Specimen>
+      </Grid>
       <Specimen name="TierBadge · discovered startups">
         <Row gap={2}>
           <TierBadge tier="discovered" />
