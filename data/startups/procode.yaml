@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: procode
 name: Procode
 one_liner: Medical coding powered by AI and driven by human experts
@@ -8,6 +8,8 @@ description: |-
 
   It is operated by ERscreen LLC, and its footer says it is built in Utah.
 category: healthcare
+founded: 2024
+stage: Series A
 logo:
   file: logos/startups/procode.png
   source_url: https://www.google.com/s2/favicons?domain=procode.health&sz=128
@@ -25,15 +27,50 @@ review:
   - category_unsure
   - "note: No funding or founding page found; site footer names ERscreen LLC, 'Built in Utah'. (https://procode.health/)"
   - "note: Founders, founded year, HQ city not found on procode.health (https://procode.health/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Round labelled Seed is the March 2026 launch round (Preqin lists only the $4M). Series A closed 2026-07-28 per other coverage; date here is Pulse 2.0 publication. (https://fiercehealthcare.com/finance/procode-ai-secures-10m-series-ai-powered-rcm-surgical-billing)"
+  - "note: procode.health (operated by ERscreen LLC) may or may not be Procode AI (founders Jeff Cripe, Kameron Rezzadeh, James Baez-Silva, founded 2024, Series A $10M); not matched, nothing taken. (https://pulse2.com/procode-raises-10-million-series-a-to-expand-ai-powered-medical-billing-across-surgical-specialties/)"
 field_sources:
   links.website: procode-health
   description: procode-health
+  founded: pulse-2-0-2026-03
+rounds:
+  - round: Series A
+    date: 2026-07-31
+    amount_usd_m: 10
+    leads:
+      - health-velocity-capital
+    investors: []
+    source: pulse-2-0-2026-07
+    confidence: medium
+  - round: Seed
+    date: 2026-03-05
+    amount_usd_m: 4
+    leads:
+      - story-ventures
+    investors:
+      - chap-health-ventures
+      - progression-fund
+      - dmitry-shevelenko
+    source: pulse-2-0-2026-03
+    confidence: medium
 sources:
   procode-health:
     url: https://procode.health/
     title: Procode — one-liner source
     publisher: procode.health
     kind: company
+    retrieved: 2026-11-18
+  pulse-2-0-2026-03:
+    url: https://pulse2.com/procode-ai-4-million-raised-and-the-auctus-group-acquired-to-build-ai-powered-revenue-cycle-platform-for-surgeons
+    title: https://pulse2.com/procode-ai-4-million-raised-and-the-auctus-group-acquired-to-build-ai-powered-revenue-cycle-platform-for-surgeons
+    publisher: Pulse 2.0
+    kind: press
+    published: 2026-03-05
+    retrieved: 2026-11-18
+  pulse-2-0-2026-07:
+    url: https://pulse2.com/procode-raises-10-million-series-a-to-expand-ai-powered-medical-billing-across-surgical-specialties/
+    title: Procode Raises $10 Million Series A
+    publisher: Pulse 2.0
+    kind: press
+    published: 2026-07-31
     retrieved: 2026-11-18

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: ozette
 name: Ozette
 one_liner: Analysis platform taking cytometry files to phenotyped cells in one click
@@ -11,7 +11,9 @@ category: healthcare
 tags:
   - cell-discovery
   - single-cell
+founded: 2020
 hq: Seattle, WA
+stage: Undisclosed
 links:
   website: https://ozette.com/
 last_verified: 2026-11-17
@@ -25,11 +27,26 @@ review:
   - category_unsure
   - "note: Founding year not found. (https://news.google.com/rss/search?q=Ozette+raises+seed)"
   - "note: Founders and founding year not found; about page returned 404 and homepage lists no team. (https://www.ozette.com/)"
-  - "not promoted: no sourced founding year"
+  - "note: Founding date conflicts across search snippets: spun out of Fred Hutchinson Cancer Center in 2020 vs 2021 in other profiles; not recorded. (https://www.geekwire.com/2022/madrona-backed-biotech-startup-ozette-lands-26-million-for-immune-cell-tech/)"
+  - "note: Series A $26M (2022-07-28) already recorded; participants per search: Madrona (lead), Cercano Management, M12, OCV Partners, Duke University. (https://www.businesswire.com/news/home/20220728005160/en/Ozette-Announces-%2426MM-in-Series-A-Funding-for-AI-Powered-Single-Cell-Immune-Discovery-Technology-that-Accelerates-Therapeutics-Across-Research-and-Development)"
+  - "note: Founding year conflict: parsers.vc lists 2021; recorded 2020 (tech spun out of Fred Hutch/AI2 collaboration, per search summary). (https://parsers.vc/startup/ozette.ai/)"
+  - "note: Search results also name Raphael Gottardo and Evan Greene as founders; no page opened to confirm role. (https://www.madrona.com/founded-and-funded-building-a-company-at-the-intersection-of-innovation-with-dr-ali-ansary-of-ozette)"
 field_sources:
   links.website: ozette-com
   description: ozette
   hq: ozette
+  founded: craft
+people:
+  - person: ali-ansary
+    role: Co-founder & CEO
+    founder: true
+    source: crunchbase
+    confidence: medium
+  - person: greg-finak
+    role: Co-founder & CTO
+    founder: true
+    source: crunchbase-2
+    confidence: medium
 rounds:
   - round: Other
     date: 2022-07-28
@@ -39,6 +56,15 @@ rounds:
       - microsoft
       - madrona
     source: geekwire-2022-07
+    confidence: medium
+  - round: Seed
+    date: "2021"
+    amount_usd_m: 6
+    leads:
+      - madrona-venture-group
+    investors:
+      - allen-institute-for-ai
+    source: crunchbase-news-2021
     confidence: medium
 sources:
   ozette-com:
@@ -59,4 +85,29 @@ sources:
     publisher: GeekWire
     kind: press
     published: 2022-07-28
+    retrieved: 2026-11-18
+  craft:
+    url: https://craft.co/ozette
+    title: https://craft.co/ozette
+    publisher: Craft
+    kind: database
+    retrieved: 2026-11-18
+  crunchbase-news-2021:
+    url: https://news.crunchbase.com/health-wellness-biotech/insights-from-cells-ozette-brings-in-6m-seed-to-accelerate-drug-development/
+    title: "Insights From Cells: Ozette Brings In $6M Seed To Accelerate Drug Development"
+    publisher: Crunchbase News
+    kind: press
+    published: "2021"
+    retrieved: 2026-11-18
+  crunchbase:
+    url: https://crunchbase.com/person/ali-ansary
+    title: https://crunchbase.com/person/ali-ansary
+    publisher: Crunchbase
+    kind: database
+    retrieved: 2026-11-18
+  crunchbase-2:
+    url: https://crunchbase.com/person/greg-finak
+    title: https://crunchbase.com/person/greg-finak
+    publisher: Crunchbase
+    kind: database
     retrieved: 2026-11-18

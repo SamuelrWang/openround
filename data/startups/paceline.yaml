@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: paceline
 name: Paceline
 one_liner: Health and wellness app for tracking goals, spotting patterns and staying consistent
@@ -11,6 +11,9 @@ category: healthcare
 tags:
   - wellness
   - fitness
+founded: 2019
+hq: San Francisco, CA
+stage: Series A
 logo:
   file: logos/startups/paceline.svg
   source_url: https://paceline.fit/cdn/shop/files/Paceline_Logo_Icon_tiny_ps-bimi.svg?crop=center&height=32&v=1748449553&width=32
@@ -28,14 +31,63 @@ review:
   - category_unsure
   - "note: WSJ 2021-06-24 'Paceline raises nearly $30M Series A' (fitness rewards) could not be confirmed as paceline.fit; no rounds recorded. (https://news.google.com/rss/search?q=Paceline+fit+raises)"
   - "note: Founders, founding year, HQ not stated on site. (https://paceline.fit/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Series A date June 2021 from Business Wire URL date stamp (20210625); Grit Daily page itself is marked updated 2023-02-10. Business Wire page could not be fetched (403) and its title mentions financial services; not used as source. (https://www.businesswire.com/news/home/20210625005018/en/Paceline-Raises-29.5-Million-in-Series-A-Financing-to-Transform-Traditional-Financial-Services-Models)"
+  - "note: CB Insights lists a Series B of about $20.31M in Dec 2023; unconfirmed elsewhere, not recorded. (https://www.cbinsights.com/company/paceline/financials)"
+  - "note: Legal entity Tam(squared) Inc. per App Store listing. (https://apps.apple.com/app/id1491824216)"
 field_sources:
   description: paceline-fit
+  founded: coverager
+  hq: coverager
+people:
+  - person: joel-lieginger
+    role: Founder & CEO
+    founder: true
+    source: fitt-insider
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2021-06
+    amount_usd_m: 29.5
+    leads:
+      - acrew-capital
+    investors:
+      - mubadala-capital
+    source: grit-daily-2021-06
+    confidence: medium
+  - round: Seed
+    date: 2020-11
+    amount_usd_m: 5
+    leads:
+      - montage-ventures
+      - propel-venture-partners
+    investors:
+      - northwestern-mutual
+      - mark-mccombe
+    source: coverager
+    confidence: medium
 sources:
   paceline-fit:
     url: https://paceline.fit/
     title: Paceline — one-liner source
     publisher: paceline.fit
     kind: company
+    retrieved: 2026-11-18
+  coverager:
+    url: https://coverager.com/wellness-platform-paceline-raises-5-million/
+    title: https://coverager.com/wellness-platform-paceline-raises-5-million/
+    publisher: Coverager
+    kind: press
+    retrieved: 2026-11-18
+  grit-daily-2021-06:
+    url: https://gritdaily.com/wellness-platform-paceline-completes-series-a-funding-round-for-29-5-million/
+    title: Wellness Platform Paceline Completes Series A Funding Round for $29.5 million
+    publisher: Grit Daily
+    kind: press
+    published: 2021-06
+    retrieved: 2026-11-18
+  fitt-insider:
+    url: https://insider.fitt.co/122-joel-lieginger-founder-and-ceo-of-paceline/
+    title: https://insider.fitt.co/122-joel-lieginger-founder-and-ceo-of-paceline/
+    publisher: Fitt Insider
+    kind: press
     retrieved: 2026-11-18
