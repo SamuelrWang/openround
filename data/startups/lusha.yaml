@@ -1,12 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: lusha
 name: Lusha
 one_liner: B2B contact data and sales intelligence for go-to-market teams
+description: |-
+  Lusha is a sales intelligence software company that provides business contact and company data, initially through a browser extension for sales prospecting and lead generation.
+
+  It raised a $40 million Series A led by PSG in February 2021 and a $205 million Series B in November 2021 at about a $1.5 billion valuation. It acquired Novacy in January 2025.
 category: enterprise-software
 tags:
   - sales-intelligence
   - b2b-data
+founded: 2016
+hq: Boston, MA
+stage: Series B
 logo:
   file: logos/startups/lusha.png
   source_url: https://www.lusha.com/wp-content/uploads/2020/09/cropped-Favicon-192x192.png
@@ -21,13 +28,50 @@ found_via:
     url: https://www.cbinsights.com/research-unicorn-companies
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Wikipedia says the Series B valued Lusha at roughly $1.5B (pre/post not stated). Sum of A+B = $245M, not a page-stated total. Founders Yoni Tserruya and Assaf Eisenstein; HQ Boston per Wikipedia. (https://en.wikipedia.org/wiki/Lusha)"
+field_sources:
+  founded: wikipedia
+  description: wikipedia
+  hq: wikipedia
+people:
+  - person: yoni-tserruya
+    role: Co-founder
+    founder: true
+    source: wikipedia
+    confidence: medium
+  - person: assaf-eisenstein
+    role: Co-founder
+    founder: true
+    source: wikipedia
+    confidence: medium
+rounds:
+  - round: Series B
+    date: 2021-11
+    amount_usd_m: 205
+    leads:
+      - psg-equity
+    investors:
+      - ion-crossover-partners
+    source: wikipedia
+    confidence: medium
+  - round: Series A
+    date: 2021-02
+    amount_usd_m: 40
+    leads:
+      - psg-equity
+    investors: []
+    source: wikipedia
+    confidence: medium
 sources:
   lusha-com:
     url: https://www.lusha.com/
     title: Lusha — one-liner source
     publisher: lusha.com
     kind: company
+    retrieved: 2026-11-18
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/Lusha
+    title: https://en.wikipedia.org/wiki/Lusha
+    publisher: Wikipedia
+    kind: database
     retrieved: 2026-11-18
