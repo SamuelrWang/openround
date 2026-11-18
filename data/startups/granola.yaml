@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: granola
 name: Granola
 one_liner: AI notepad for back-to-back meetings with notes, actions and memory
@@ -10,12 +10,14 @@ description: |-
 category: enterprise-software
 tags:
   - meeting-notes
+founded: 2023
 hq: London
+stage: Series C
 logo:
   file: logos/startups/granola.svg
   source_url: https://www.granola.ai/favicon/favicon.svg
   retrieved: 2026-11-18
-valuation_usd_m: 250
+valuation_usd_m: 1500
 total_raised_usd_m: 67
 links:
   website: https://www.granola.ai/
@@ -38,9 +40,14 @@ review:
   - "note: Article mentions $4.25M seed before Series A without a date; 2024-05 is the launch month, date approximate. (https://techcrunch.com/2024/10/23/vcs-love-using-the-ai-meeting-notepad-granola-so-they-gave-it-20m/)"
   - "note: Valuation basis (pre/post) not stated, left off round. (https://techcrunch.com/2025/05/14/ai-note-taking-app-granola-raises-43m-at-250m-valuation-launches-collaborative-features/)"
   - "note: Chris Pedregal appears in an FT headline (2026-08-25) but no page opened states his role or founder status; not added. Founding year not found. (https://news.google.com/rss/search?q=Granola+AI+notepad+founders+Chris+Pedregal)"
-  - "not promoted: no sourced founding year"
+  - "note: Valuation $1.5bn, pre/post not stated, so left off the round. (https://www.granola.ai/blog/series-c)"
+  - "alt: valuation_usd_m = 250 (https://techcrunch.com/2025/05/14/ai-note-taking-app-granola-raises-43m-at-250m-valuation-launches-collaborative-features/)"
+  - |-
+    alt: description = Granola makes an AI notepad for meetings that combines the user's own notes with a transcript to produce enhanced notes. It was founded in London.
+
+    It raised a $43 million Series B in 2025 and launched an AI workspace for teams. (https://pulse2.com/granola-43-million-series-b-raised-for-ai-based-notepad/)
 field_sources:
-  valuation_usd_m: techcrunch-2025-05
+  valuation_usd_m: granola-2026-03
   total_raised_usd_m: techcrunch-2025-05
   description: granola
   hq: granola
@@ -48,7 +55,31 @@ field_sources:
   links.x: granola-ai
   links.linkedin: granola-ai
   links.youtube: granola-ai
+  founded: silicon-canals
+people:
+  - person: chris-pedregal
+    role: Co-founder and CEO
+    founder: true
+    source: silicon-canals
+    confidence: medium
+  - person: sam-stephenson
+    role: Co-founder
+    founder: true
+    source: silicon-canals
+    confidence: medium
 rounds:
+  - round: Series C
+    date: 2026-03-25
+    amount_usd_m: 125
+    leads:
+      - index-ventures
+    investors:
+      - kleiner-perkins
+      - lightspeed
+      - spark-capital
+      - nfdg
+    source: granola-2026-03
+    confidence: high
   - round: Series B
     date: 2025-05-14
     amount_usd_m: 43
@@ -111,4 +142,17 @@ sources:
     publisher: TechCrunch
     kind: press
     published: 2024-10-23
+    retrieved: 2026-11-18
+  granola-2026-03:
+    url: https://www.granola.ai/blog/series-c
+    title: Granola raises $125M to put your company's context to work
+    publisher: Granola
+    kind: company
+    published: 2026-03-25
+    retrieved: 2026-11-18
+  silicon-canals:
+    url: https://siliconcanals.com/introducing-granola-the-ai-notepad-that-enhances-not-replaces-your-thinking-in-meetings
+    title: https://siliconcanals.com/introducing-granola-the-ai-notepad-that-enhances-not-replaces-your-thinking-in-meetings
+    publisher: Silicon Canals
+    kind: press
     retrieved: 2026-11-18

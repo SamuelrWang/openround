@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: glue
 name: Glue
 one_liner: AI-assisted chat platform that helps teams turn talk into action
@@ -11,6 +11,9 @@ category: enterprise-software
 tags:
   - team-chat
   - collaboration
+founded: 2021
+hq: San Francisco
+stage: Series A
 logo:
   file: logos/startups/glue.png
   source_url: https://www.google.com/s2/favicons?domain=glue.ai&sz=128
@@ -27,14 +30,58 @@ found_via:
 review:
   - "note: No funding or founding facts found; glue.ai site states only product description and 'Glue, Inc.'. A TechCrunch 2024 headline mentions a Glue by David Sacks but page not opened, so unlinked. (https://glue.ai/)"
   - "note: No founders, founding year or HQ found on glue.ai or glue.ai/company. (https://glue.ai/company)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founding year 2021 is a CB Insights search snippet; Salestools gives 2024 (also lists unsupported valuation/investors). Founders David Sacks and Evan Owen (CEO) per Pulse 2.0. (https://salestools.io/report/glue-raises-20m-series-a)"
+  - "note: Press release (Business Wire) dated 2025-10-08; Pulse 2.0 page shows 2025-10-15. (https://www.businesswire.com/news/home/20251008293325/en/Glue-Raises-$20M-for-Agentic-Team-Chat)"
+  - "note: Founding year not stated in the pages seen; CB Insights page 'Founded Year' not opened. (https://www.cbinsights.com/company/glue-2)"
+  - "note: HQ San Francisco comes from a directory listing that may be dated. (https://www.cbinsights.com/company/glue-2)"
+  - |-
+    alt: description = Glue makes an AI-native team chat platform in which AI agents take part in conversations alongside coworkers. Its threading model breaks channels into threads and groups to give AI more precise context.
+
+    In October 2025 the company raised a $20 million Series A led by Abstract Ventures, with Chapter One, Goldcrest Capital and Craft Ventures, which incubated it. (https://pulse2.com/glue-20-million-series-a/)
 field_sources:
   description: glue-ai
+  founded: cb-insights
+  hq: cb-insights
+people:
+  - person: david-sacks
+    role: Co-founder
+    founder: true
+    source: pulse-2-0-2025-10
+    confidence: medium
+  - person: evan-owen
+    role: Co-founder and CEO
+    founder: true
+    source: pulse-2-0-2025-10
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2025-10-08
+    amount_usd_m: 20
+    leads:
+      - abstract-ventures
+    investors:
+      - chapter-one
+      - goldcrest-capital
+      - craft-ventures
+    source: pulse-2-0-2025-10
+    confidence: medium
 sources:
   glue-ai:
     url: https://glue.ai/
     title: Glue — one-liner source
     publisher: glue.ai
     kind: company
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/glue-2
+    title: CB Insights - Glue
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  pulse-2-0-2025-10:
+    url: https://pulse2.com/glue-20-million-series-a/
+    title: "Glue: $20 Million Series A Raised To Pioneer Agentic Team Chat Platform"
+    publisher: Pulse 2.0
+    kind: press
+    published: 2025-10-08
     retrieved: 2026-11-18

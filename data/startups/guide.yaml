@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: guide
 name: Guide
 one_liner: AI-powered interview scheduling with human-level candidate experience
@@ -11,6 +11,9 @@ category: enterprise-software
 tags:
   - recruiting
   - scheduling
+founded: 2021
+hq: San Francisco
+stage: Seed
 logo:
   file: logos/startups/guide.png
   source_url: https://cdn.prod.website-files.com/63d2a8083901610270ff19e1/67c76541b161e8133b911604_webclip.png
@@ -29,10 +32,38 @@ review:
   - wikidata_name_match_would_drop_pre_2016
   - "note: No funding found; Guide site names Troy Sultan as CEO & Co-Founder, copyright IDK Labs, Inc. (https://www.guide.co/)"
   - "note: Footer shows legal entity IDK Labs, Inc. No founders, founding year or HQ stated on guide.co pages; YAML flags a name-match to a pre-2016 Wikidata entity - unresolved. (https://www.guide.co/about-us)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founders Troy Sultan and Austin Cooley; HQ San Francisco per EveryDev. Wikidata name-match flag likely a different Guide. (https://www.everydev.ai/developers/idk-labs)"
+  - "note: Founder names come from a single AI-tools directory; Startup Seeker says founder details unavailable. (https://startup-seeker.com/company/guide~co)"
+  - |-
+    alt: description = Guide makes an AI agent, Aria, for recruiting coordination, including interview scheduling, and integrates with Greenhouse.
+
+    It reportedly raised an $8 million seed in March 2022. (https://www.vcbacked.co/company/guide)
 field_sources:
   description: guide
+  founded: everydev
+  hq: cb-insights
+people:
+  - person: troy-sultan
+    role: Co-founder and CEO
+    founder: true
+    source: everydev
+    confidence: medium
+  - person: austin-cooley
+    role: Co-founder and CTO
+    founder: true
+    source: everydev
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2022-03-08
+    amount_usd_m: 8
+    leads:
+      - spero-ventures
+      - first-round-capital
+    investors:
+      - scribble-ventures
+    source: everydev
+    confidence: medium
 sources:
   guide-co:
     url: https://www.guide.co/
@@ -45,4 +76,16 @@ sources:
     title: https://www.guide.co/about
     publisher: Guide
     kind: company
+    retrieved: 2026-11-18
+  everydev:
+    url: https://www.everydev.ai/developers/idk-labs
+    title: IDK Labs (Guide) on EveryDev
+    publisher: EveryDev
+    kind: database
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/guide-1
+    title: https://www.cbinsights.com/company/guide-1
+    publisher: CB Insights
+    kind: database
     retrieved: 2026-11-18
