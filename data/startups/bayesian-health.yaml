@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: bayesian-health
 name: Bayesian Health
 one_liner: Monitors every patient continuously and surfaces those who need clinician attention
@@ -11,6 +11,9 @@ category: healthcare
 tags:
   - patient-monitoring
   - clinical-ai
+founded: 2016
+hq: New York
+stage: Undisclosed
 logo:
   file: logos/startups/bayesian-health.png
   source_url: https://framerusercontent.com/images/8mN3tuIyY9hvZNa6YNdadOxub8.png
@@ -29,15 +32,30 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: Founder Dr. Suchi Saria per company site. No funding or founding year found. (https://www.bayesianhealth.com/about)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: CB Insights snippet dates a $15M Series A to 2018-11-09; others say 2021-07-12 (article date), Caplight calls it seed. Used the article date; series label unstated by the article. (https://www.cbinsights.com/company/bayesian-health)"
+  - "note: Founding year not found on any opened page. (https://www.hcinnovationgroup.com/clinical-it/clinical-decision-support/article/21230042/johns-hopkins-spin-out-offers-ai-based-clinical-decision-support)"
+  - "note: CB Insights gives founded 2015 and HQ Chicago; Craft/TrueUp/LeadIQ say 2016 and New York (used). (https://www.cbinsights.com/company/bayesian-health/people)"
 field_sources:
   description: bayesianhealth-com
+  founded: craft
+  hq: leadiq
 people:
   - person: suchi-saria
     role: Founder
     founder: true
     source: bayesian-health
+    confidence: high
+rounds:
+  - round: Other
+    date: 2021-07-12
+    amount_usd_m: 15
+    leads:
+      - andreessen-horowitz
+    investors:
+      - health-2047-capital-partners
+      - lifeforce-capital
+      - catalio-investments
+    source: healthcare-innovation-2021-07
     confidence: high
 sources:
   bayesianhealth-com:
@@ -51,4 +69,23 @@ sources:
     title: https://www.bayesianhealth.com/about
     publisher: Bayesian Health
     kind: company
+    retrieved: 2026-11-18
+  craft:
+    url: https://craft.co/bayesian-health
+    title: https://craft.co/bayesian-health
+    publisher: Craft
+    kind: database
+    retrieved: 2026-11-18
+  leadiq:
+    url: https://leadiq.com/c/bayesian-health/5f89f49b12990524e75cde70
+    title: https://leadiq.com/c/bayesian-health/5f89f49b12990524e75cde70
+    publisher: LeadIQ
+    kind: database
+    retrieved: 2026-11-18
+  healthcare-innovation-2021-07:
+    url: https://www.hcinnovationgroup.com/clinical-it/clinical-decision-support/article/21230042/johns-hopkins-spin-out-offers-ai-based-clinical-decision-support
+    title: https://www.hcinnovationgroup.com/clinical-it/clinical-decision-support/article/21230042/johns-hopkins-spin-out-offers-ai-based-clinical-decision-support
+    publisher: Healthcare Innovation
+    kind: press
+    published: 2021-07-12
     retrieved: 2026-11-18

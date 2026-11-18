@@ -3,10 +3,16 @@ tier: discovered
 id: blink-health
 name: Blink Health
 one_liner: Digital health platform making prescriptions more affordable
+description: |-
+  Blink Health runs a free app and website that shows the lowest prices on generic prescription drugs; customers pay online and pick up at a pharmacy.
+
+  It was founded by brothers Geoffrey and Matthew Chaiken in 2015 and raised $90 million in December 2017.
 category: healthcare
 tags:
   - prescriptions
   - pharmacy
+founded: 2015
+hq: New York
 logo:
   file: logos/startups/blink-health.png
   source_url: https://www.blinkhealth.com/images/512x512.png
@@ -24,15 +30,62 @@ review:
   - one_liner_from_directory
   - "note: Business Insider headline 2017-04-12 also reports $90M raise; may be a different round or the same. Founded year not found. (https://news.google.com/rss/search?q=Blink+Health+raises+funding)"
   - "note: No founders, year or HQ obtainable: blinkhealth.com returned empty, /about 404, Wikipedia 404, Crunchbase 403, search budget exhausted. Headlines exist (WSJ 2016, Bloomberg 2019) but no snippets. (https://news.google.com/rss/search?q=Blink+Health+founder+CEO+founded)"
-  - needs description
-  - "not promoted: no sourced founding year"
+  - "note: Series B $90M dated 2017-04-12 (StartupIntros) vs existing record 2017-12-15 (Axios); likely the same round, merge should dedupe. (https://startupintros.com/news/2016-04-01-blink-health-series-a)"
+  - "note: Series D valuation: Bloomberg ~ $2B, another source ~ $1.3B; basis unstated, left off. Company now also called BlinkRx. (https://bnnbloomberg.ca/business/2024/11/15/anti-woke-1789-capital-bets-on-drug-startup-blinkrx)"
+  - "note: Series D date: CB Insights 2024-11-01, Preqin 2024-11-15; one aggregator lists a 2024-06-10 $128M Series D. (https://multiples.vc/private-comps/blinkrx)"
+  - "note: MarketScreener says founded 2014; most sources say 2015 (used). Pre-2016 founding: fails inclusion rule. (https://be.marketscreener.com/insider/GEOFFREY-E-CHAIKEN-A0FILW/)"
+  - "alt: founded = 2014 (https://craft.co/blink-health)"
+  - "not promoted: pre-2016 (founded 2015)"
+field_sources:
+  founded: csq
+  description: hit-consultant
+  hq: marketscreener
+people:
+  - person: geoffrey-chaiken
+    role: Co-Founder
+    founder: true
+    source: csq
+    confidence: medium
+  - person: matthew-chaiken
+    role: Co-Founder
+    founder: true
+    source: csq
+    confidence: medium
 rounds:
+  - round: Series D
+    date: 2024-11-15
+    amount_usd_m: 140
+    leads:
+      - 1789-capital
+    investors:
+      - fidelity-investments
+      - cercano-management
+      - sweetwater-capital-partners
+      - 8vc
+    source: bnn-bloomberg-2024-11
+    confidence: medium
   - round: Other
     date: 2017-12-15
     amount_usd_m: 90
     leads: []
     investors: []
     source: axios-2017-12
+    confidence: medium
+  - round: Series B
+    date: 2017-04-12
+    amount_usd_m: 90
+    leads:
+      - joe-lonsdale
+    investors: []
+    source: startupintros-2016-04
+    confidence: medium
+  - round: Series A
+    date: 2016-04-01
+    amount_usd_m: 75
+    leads: []
+    investors:
+      - friedom-partners
+    source: startupintros-2016-04
     confidence: medium
 sources:
   8vc-com:
@@ -47,4 +100,36 @@ sources:
     publisher: Axios
     kind: feed
     published: 2017-12-15
+    retrieved: 2026-11-18
+  csq:
+    url: https://csq.com/2019/05/geoffrey-chaiken-prescription-pioneer/
+    title: https://csq.com/2019/05/geoffrey-chaiken-prescription-pioneer/
+    publisher: CSQ
+    kind: press
+    retrieved: 2026-11-18
+  hit-consultant:
+    url: https://hitconsultant.net/2016/02/12/new-mobile-health-apps-helps-consumers-save-up-to-80-on-prescriptions
+    title: https://hitconsultant.net/2016/02/12/new-mobile-health-apps-helps-consumers-save-up-to-80-on-prescriptions
+    publisher: HIT Consultant
+    kind: press
+    retrieved: 2026-11-18
+  marketscreener:
+    url: https://be.marketscreener.com/insider/GEOFFREY-E-CHAIKEN-A0FILW/
+    title: https://be.marketscreener.com/insider/GEOFFREY-E-CHAIKEN-A0FILW/
+    publisher: MarketScreener
+    kind: database
+    retrieved: 2026-11-18
+  startupintros-2016-04:
+    url: https://startupintros.com/news/2016-04-01-blink-health-series-a
+    title: https://startupintros.com/news/2016-04-01-blink-health-series-a
+    publisher: StartupIntros
+    kind: database
+    published: 2016-04-01
+    retrieved: 2026-11-18
+  bnn-bloomberg-2024-11:
+    url: https://bnnbloomberg.ca/business/2024/11/15/anti-woke-1789-capital-bets-on-drug-startup-blinkrx
+    title: https://bnnbloomberg.ca/business/2024/11/15/anti-woke-1789-capital-bets-on-drug-startup-blinkrx
+    publisher: BNN Bloomberg
+    kind: press
+    published: 2024-11-15
     retrieved: 2026-11-18
