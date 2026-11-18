@@ -1,18 +1,28 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: httpie
 name: HTTPie
 one_liner: API testing client that makes APIs simple and intuitive
+description: |-
+  HTTPie makes API testing tools: HTTPie for Terminal, an open-source API testing client, and HTTPie for Web & Desktop, a graphical interface for the same workflow.
+
+  The about page says the project began as an open-source tool that became one of the top projects on GitHub, and that the company raised a $6.5M seed round from Coatue, Blossom Capital and the founders of Intercom, Checkout.com and Monzo.
 category: developer-tools
 tags:
   - api
   - testing
+founded: 2020
+stage: Seed
 logo:
   file: logos/startups/httpie.png
   source_url: https://httpie.io/Brand/Favicons/Black/android-icon-192x192.png
   retrieved: 2026-11-18
+total_raised_usd_m: 6.5
 links:
   website: https://httpie.io/
+  careers: https://httpie.io/jobs
+  x: https://twitter.com/httpie
+  github: https://github.com/httpie
 last_verified: 2026-11-17
 source: httpie-io
 confidence: high
@@ -21,9 +31,35 @@ found_via:
     url: https://www.coatue.com/portfolio
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Lead conflict: Nordic9 says Coatue led; Blossom page says Blossom co-led with Coatue and Addition; SeedTable lists Blossom as lead. (https://www.blossomcap.com/portfolio/pie)"
+  - "note: HN thread titled with the $6.5M seed is dated Oct 2023; Nordic9 article dated 2 Oct 2021. Round date taken from Nordic9. (https://news.ycombinator.com/item?id=37817494)"
+  - "note: No founding year on the company site. Aggregator search results (CB Insights, Crunchbase mirrors) say company founded 2020 and name Marc MacLeod as co-founder; not opened as primary pages, so not recorded. (https://www.cbinsights.com/company/httpie/people)"
+  - "note: Footer address 548 Market St, San Francisco is not labeled HQ. (https://httpie.io/)"
+field_sources:
+  founded: nordic9-2021-10
+  total_raised_usd_m: httpie
+  description: httpie
+  links.careers: httpie-io
+  links.x: httpie-io
+  links.github: httpie-io
+people:
+  - person: jakub-roztocil
+    role: Founder & CEO
+    founder: true
+    source: httpie
+    confidence: high
+rounds:
+  - round: Seed
+    date: 2021-10-02
+    amount_usd_m: 6.5
+    leads:
+      - coatue
+    investors:
+      - cultivate-capital
+      - addition
+      - blossom-capital
+    source: nordic9-2021-10
+    confidence: medium
 sources:
   httpie-io:
     url: https://httpie.io/
@@ -31,3 +67,16 @@ sources:
     publisher: httpie.io
     kind: company
     retrieved: 2026-11-18
+  nordic9-2021-10:
+    url: https://nordic9.com/news/httpie-raised-65-million-from-coatue-cultivate-and-blossom-capital/
+    title: https://nordic9.com/news/httpie-raised-65-million-from-coatue-cultivate-and-blossom-capital/
+    publisher: Nordic9
+    kind: press
+    published: 2021-10-02
+    retrieved: 2026-11-17
+  httpie:
+    url: https://httpie.io/about
+    title: https://httpie.io/about
+    publisher: HTTPie
+    kind: company
+    retrieved: 2026-11-17
