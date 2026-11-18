@@ -1,0 +1,23 @@
+<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    /* NUVO-430. The mark carries its own contrast instead of sitting on an
+       opaque plate, so the icon is transparent where the plate used to be and
+       still legible on dark browser chrome — the two things the ticket asks
+       for, which one fixed fill cannot satisfy together.
+
+       Safari largely ignores SVG favicons and falls back to `apple-icon.png`,
+       which stays opaque by design (iOS draws it on its own tile), so this
+       degrades to today's appearance rather than to an invisible mark. */
+    .mark {
+      fill: #091942;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .mark {
+        fill: #f2f6fe;
+      }
+    }
+  </style>
+  <path class="mark" d="M72.5554 93.7117C71.0142 94.2712 69.5574 94.9363 68.2272 95.7175L27.5 119.385V55.3386L68.2167 31.6813C77.7809 26.118 93.4046 26.1075 103.043 31.6813C112.681 37.2446 112.723 46.2916 103.159 51.8549L79.2061 65.7685C74.7512 68.3548 72.5343 71.7646 72.5554 75.1638V93.7117Z"/>
+  <path class="mark" d="M72.555 139.245C72.5867 142.645 74.8458 146.023 79.3218 148.609C88.3054 153.792 102.873 153.792 111.783 148.609L152.5 124.941V60.9051L111.783 84.5729C102.873 89.7457 88.3054 89.7457 79.3218 84.5729C74.8352 81.9866 72.5761 78.5768 72.555 75.1776V139.256V139.245Z"/>
+</svg>

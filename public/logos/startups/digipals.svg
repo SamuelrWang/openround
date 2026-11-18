@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.86" r="0.75">
+      <stop offset="0" stop-color="#2b1207"/>
+      <stop offset="0.55" stop-color="#110c0a"/>
+      <stop offset="1" stop-color="#0a0908"/>
+    </radialGradient>
+    <linearGradient id="slab" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#5a544e"/>
+      <stop offset="0.45" stop-color="#24211e"/>
+      <stop offset="1" stop-color="#0f0e0d"/>
+    </linearGradient>
+    <radialGradient id="heat" cx="0.5" cy="0.62" r="0.55">
+      <stop offset="0" stop-color="#ff5a1f" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="core" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ffe2b0"/>
+      <stop offset="0.45" stop-color="#ffa04a"/>
+      <stop offset="1" stop-color="#e23a12"/>
+    </linearGradient>
+    <filter id="blur3" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="blur1" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.1"/></filter>
+    
+    <path id="shape" d="M21 55.5 C20.2 47 21.8 37 21 27.5 L24 26.5 L24.8 22.4 L28.8 21.4 L29.8 17.2 L34.8 16.2 L35.8 12.1 L40.6 9.4 C42.3 9.8 43.6 11 44.1 13 C45 22 43.2 31 44.4 40 C45 45 46 50 43.6 54 C37 56.4 28 57 21 55.5 Z"/>
+    <clipPath id="clip"><use href="#shape"/></clipPath>
+  </defs>
+
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  
+  <ellipse cx="32.5" cy="55.5" rx="15" ry="3.2" fill="#ff5a1f" opacity="0.45" filter="url(#blur3)"/>
+
+  <use href="#shape" fill="url(#slab)"/>
+  <g clip-path="url(#clip)">
+    <rect x="16" y="8" width="34" height="50" fill="url(#heat)"/>
+    
+    <path d="M25 52 C24.6 44 25.4 36 25 29 M39.6 53 C40 44 39.2 30 39.8 16" fill="none" stroke="#000" stroke-opacity="0.35" stroke-width="0.7"/>
+  </g>
+  
+  <path d="M21 27.5 L24 26.5 L24.8 22.4 L28.8 21.4 L29.8 17.2 L34.8 16.2 L35.8 12.1 L40.6 9.4" fill="none" stroke="#b3a89c" stroke-width="0.8" stroke-linejoin="round" opacity="0.55"/>
+
+  
+  <g fill="none" stroke-linecap="round">
+    <path d="M32.6 53 C30.8 45 34.6 38.5 31.8 30.5 S33.8 21.5 32.8 17.5" stroke="#ff4a12" stroke-width="5" opacity="0.55" filter="url(#blur3)"/>
+    <path d="M32.6 53 C30.8 45 34.6 38.5 31.8 30.5 S33.8 21.5 32.8 17.5" stroke="#ff6a24" stroke-width="2.6" opacity="0.9" filter="url(#blur1)"/>
+    <path d="M32.6 53 C30.8 45 34.6 38.5 31.8 30.5 S33.8 21.5 32.8 17.5" stroke="url(#core)" stroke-width="1.5"/>
+    <path d="M33.2 40.5 C35 38.5 36.6 37.8 38.4 35" stroke="#ff7a30" stroke-width="1" opacity="0.85"/>
+  </g>
+
+  
+  <circle cx="37.5" cy="6.5" r="0.9" fill="#ffb26b"/>
+  <circle cx="31.5" cy="9" r="0.6" fill="#ff7a30" opacity="0.8"/>
+  <circle cx="43.5" cy="5" r="0.5" fill="#ff5a1f" opacity="0.7"/>
+</svg>
