@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: mega
 name: MEGA
 one_liner: AI agents that manage SEO, ads and websites at lower cost
@@ -11,6 +11,8 @@ category: enterprise-software
 tags:
   - seo
   - ads
+founded: 2025
+stage: Undisclosed
 logo:
   file: logos/startups/mega.png
   source_url: https://www.gomega.ai/logo-icon-512.png
@@ -31,12 +33,26 @@ review:
   - wikidata_name_match_would_drop_pre_2016
   - "note: Headline only (Forbes, AdExchanger, GlobeNewswire all dated 2026-03-09); round name, investors, founders not seen (https://news.google.com/rss/search?q=gomega.ai+MEGA+raises)"
   - "note: Forbes, AdExchanger and GlobeNewswire (Mar 9, 2026) report an $11.5M raise; founders, founding year and HQ not seen. Mega AI, Inc. per footer. (https://news.google.com/rss/search?q=gomega.ai+Mega+AI+founder+raised)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Founded 2025 comes from one account only (search summary, gaming-to-AI pivot); other listings date raise 2025. Not verified on a page opened. (https://www.advanced-television.com/2026/03/09/mega-ai-funding-seriea/)"
+  - "note: Series A label and Goodwater lead per search summary of coverage; SignalFire post. (https://www.signalfire.com/blog/mega-investor)"
+  - "note: Series A $11.5M led by Goodwater Capital with a16z and SignalFire per search results (https://raising.fi/news/mega-series-a-march-2026)"
+  - "note: AdExchanger says founded in 2025 as a gaming business, later pivoted (https://www.adexchanger.com/ai/ai-driven-software-startup-mega-raises-11-5-million-in-funding-to-help-smbs-drive-sales/)"
 field_sources:
   description: gomega-ai
   links.x: gomega-ai
   links.linkedin: gomega-ai
+  founded: search-summary
+people:
+  - person: lucas-pellan
+    role: Co-founder
+    founder: true
+    source: tech-economy
+    confidence: medium
+  - person: robbie-schneidman
+    role: Co-founder
+    founder: true
+    source: tech-economy
+    confidence: medium
 rounds:
   - round: Other
     date: 2026-03-09
@@ -44,6 +60,18 @@ rounds:
     leads: []
     investors: []
     source: globenewswire-2026-03
+    confidence: medium
+  - round: Series A
+    date: 2026-03-09
+    amount_usd_m: 11.5
+    leads:
+      - goodwater-capital
+    investors:
+      - andreessen-horowitz
+      - atreides
+      - signalfire
+      - kearny-jackson
+    source: search-summary
     confidence: medium
 sources:
   gomega-ai:
@@ -58,4 +86,16 @@ sources:
     publisher: GlobeNewswire
     kind: feed
     published: 2026-03-09
+    retrieved: 2026-11-18
+  search-summary:
+    url: https://www.advanced-television.com/2026/03/09/mega-ai-funding-seriea/
+    title: https://www.advanced-television.com/2026/03/09/mega-ai-funding-seriea/
+    publisher: search summary
+    kind: press
+    retrieved: 2026-11-18
+  tech-economy:
+    url: https://techeconomy.ng/mega-raises-11-5m-funding-ai-growth-platform-smbs/
+    title: https://techeconomy.ng/mega-raises-11-5m-funding-ai-growth-platform-smbs/
+    publisher: Tech Economy
+    kind: press
     retrieved: 2026-11-18

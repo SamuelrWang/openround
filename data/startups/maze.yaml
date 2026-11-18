@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: maze
 name: Maze
 one_liner: Market and user research platform combining recruiting, testing and analysis
@@ -11,10 +11,13 @@ category: enterprise-software
 tags:
   - user-research
   - testing
+founded: 2018
+stage: Undisclosed
 logo:
   file: logos/startups/maze.png
   source_url: https://www.datocms-assets.com/38511/1762960626-image.png?w=192&amp;h=192
   retrieved: 2026-11-18
+total_raised_usd_m: 60
 links:
   website: https://maze.co/
   careers: https://maze.co/careers/
@@ -31,13 +34,17 @@ found_via:
 review:
   - "note: Round name and investors not seen; headline only (https://news.google.com/rss/search?q=maze+user+research+raises+series+b)"
   - "note: Founding year and HQ not stated on pages opened. (https://maze.co/about-us/)"
-  - "not promoted: no sourced founding year"
+  - "note: CB Insights lists total $57.47M vs Maze blog ~$60M; blog used. (https://www.cbinsights.com/company/maze/financials)"
+  - "note: HQ London per search summary of yespress.io. (https://yespress.io/maze)"
+  - "note: HQ conflicts: directories say Paris, Remote, or Menlo Park; left empty (https://yespress.io/maze.md)"
 field_sources:
   description: maze
   links.careers: maze-co
   links.x: maze-co
   links.linkedin: maze-co
   links.youtube: maze-co
+  founded: cb-insights-search-snippet
+  total_raised_usd_m: maze-2
 people:
   - person: jonathan-widawski
     role: CEO and Co-founder
@@ -56,6 +63,21 @@ rounds:
     leads: []
     investors: []
     source: techcrunch-2022-06
+    confidence: medium
+  - round: Series B
+    date: 2022-06
+    amount_usd_m: 40
+    leads:
+      - felicis
+    investors:
+      - emergence
+      - amplify
+      - partech
+      - seedcamp
+      - atlassian-ventures-2
+      - zoom
+      - hubspot-ventures
+    source: maze-2
     confidence: medium
 sources:
   maze-co:
@@ -76,4 +98,16 @@ sources:
     publisher: TechCrunch
     kind: feed
     published: 2022-06-09
+    retrieved: 2026-11-18
+  cb-insights-search-snippet:
+    url: https://www.cbinsights.com/company/maze/financials
+    title: https://www.cbinsights.com/company/maze/financials
+    publisher: CB Insights (search snippet)
+    kind: database
+    retrieved: 2026-11-18
+  maze-2:
+    url: https://maze.co/blog/maze-series-b/
+    title: https://maze.co/blog/maze-series-b/
+    publisher: Maze
+    kind: company
     retrieved: 2026-11-18
