@@ -1,12 +1,20 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: cred
 name: CRED
+legal_name: Dreamplug Technologies Private Limited
 one_liner: Financial and lifestyle membership experiences for creditworthy customers
+description: |-
+  CRED, legally Dreamplug Technologies Private Limited, is an Indian fintech company that began as a rewards-based credit card payments app. Its platform covers bill payments and lending, and it has expanded into wealth management, motor insurance distribution and payment aggregation.
+
+  Its site describes a membership program with credit card bill payments, UPI payments, credit score checks and cashback. General Catalyst lists it as a portfolio company backing it since 2019.
 category: fintech
 tags:
   - membership
   - consumer
+founded: 2018
+hq: Bengaluru
+stage: Undisclosed
 logo:
   file: logos/startups/cred.png
   source_url: https://web-images.credcdn.in/v2/_next/assets/icons/logo.png
@@ -24,13 +32,81 @@ found_via:
     url: https://www.coatue.com/portfolio
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Wikipedia lists it as Series H at $4.5B valuation (basis not stated) for a 20% stake; CNBC headline says ~$4B. Wikipedia flags the details as failing verification. (https://en.wikipedia.org/wiki/Cred_(company))"
+  - "note: Earlier reports (2025-05-27) say $75M at $3.5B valuation led by GIC, a down round; Arc Web says Kunal Shah invested $19M at $3.5B. Valuation basis not stated, so kept off the round. (https://news.google.com/rss/search?q=CRED+Kunal+Shah+raises+valuation)"
+  - "note: Moneycontrol headline: raises $80M from GIC, others at $6.2B valuation (Wikipedia: $6.4B); basis not stated. (https://news.google.com/rss/search?q=CRED+Kunal+Shah+raises+valuation)"
+  - "note: Investors Coatue and Insight Partners from Wikipedia round table; $2.2B valuation basis not stated. (https://en.wikipedia.org/wiki/Cred_(company))"
+  - "note: Wikipedia lists the Series C as $81M. (https://en.wikipedia.org/wiki/Cred_(company))"
+field_sources:
+  legal_name: wikipedia
+  founded: wikipedia
+  description: wikipedia
+  hq: wikipedia
+people:
+  - person: kunal-shah
+    role: Founder
+    founder: true
+    source: wikipedia
+    confidence: medium
+rounds:
+  - round: Other
+    date: 2026-06
+    amount_usd_m: 900
+    leads: []
+    investors:
+      - meta
+    source: reuters-via-google-news-2026-06
+    confidence: medium
+  - round: Other
+    date: 2025-06
+    amount_usd_m: 72
+    leads: []
+    investors: []
+    source: reuters-via-google-news-2026-06
+    confidence: medium
+  - round: Series F
+    date: 2022-06
+    amount_usd_m: 80
+    leads:
+      - gic
+    investors:
+      - tiger-global
+    source: wikipedia
+    confidence: medium
+  - round: Series D
+    date: 2021-04-07
+    amount_usd_m: 215
+    leads: []
+    investors:
+      - coatue
+      - insight-partners
+    source: reuters-via-google-news-2026-06
+    confidence: medium
+  - round: Series C
+    date: 2020-12-01
+    amount_usd_m: 80
+    leads:
+      - dst-global-partners
+    investors: []
+    source: reuters-via-google-news-2026-06
+    confidence: medium
 sources:
   cred-club:
     url: https://cred.club/
     title: CRED — one-liner source
     publisher: cred.club
     kind: company
+    retrieved: 2026-11-18
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/Cred_(company)
+    title: Cred (company) - Wikipedia
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-18
+  reuters-via-google-news-2026-06:
+    url: https://news.google.com/rss/search?q=CRED+Kunal+Shah+raises+valuation
+    title: Meta to invest $900 million in India's CRED, taps founder to lead WhatsApp
+    publisher: Reuters (via Google News)
+    kind: press
+    published: 2026-06
     retrieved: 2026-11-18
