@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: clockwise
 name: ClockWise
 one_liner: AI-powered calendar assistant for managing schedules
@@ -11,6 +11,9 @@ category: enterprise-software
 tags:
   - calendar
   - scheduling
+founded: 2016
+hq: San Francisco
+stage: Undisclosed
 logo:
   file: logos/startups/clockwise.png
   source_url: https://www.google.com/s2/favicons?domain=getclockwise.com&sz=128
@@ -36,9 +39,28 @@ review:
   - "note: Company site says it is joining Salesforce and product shuts down 2026-03-27; The Register calls it an acquihire. Likely exited; status for review. (https://getclockwise.com/)"
   - "note: Acquihire reported March 2026. (https://news.google.com/rss/search?q=Clockwise+calendar+Salesforce+founder+Matt+Martin)"
   - "note: Founders and founded year not found on any page opened."
-  - "not promoted: no sourced founding year"
+  - "note: Founded 2016 by Gary Lerhaupt, Matt Martin, Mike Grinolds per search summary (source snippet set). Total about $76M. (https://crunchbase.com/organization/clockwise)"
+  - "note: Salesforce hired the team March 2026; product shut 2026-03-27; outlets differ on acquisition vs acquihire. (https://vantagepoint.io/blog/sf/clockwise-salesforce-agentic-ai-acquihire-crm-strategy)"
 field_sources:
   description: getclockwise-com
+  founded: venturebeat
+  hq: venturebeat
+people:
+  - person: matt-martin
+    role: Co-founder and CEO
+    founder: true
+    source: unite-ai
+    confidence: medium
+  - person: gary-lerhaupt
+    role: Co-founder
+    founder: true
+    source: venturebeat
+    confidence: high
+  - person: mike-grinolds
+    role: Co-founder
+    founder: true
+    source: venturebeat
+    confidence: high
 rounds:
   - round: Other
     date: 2022-01-18
@@ -47,6 +69,26 @@ rounds:
     investors: []
     source: techcrunch
     confidence: medium
+  - round: Series C
+    date: 2022-01-18
+    amount_usd_m: 45
+    leads:
+      - coatue
+    investors:
+      - atlassian-ventures-2
+      - accel
+      - greylock-partners
+      - bain-capital-ventures
+    source: business-wire-2022-01
+    confidence: high
+  - round: Series B
+    date: 2020-06-16
+    amount_usd_m: 18
+    leads:
+      - bain-capital-ventures
+    investors: []
+    source: business-wire-2020-06
+    confidence: high
 sources:
   getclockwise-com:
     url: https://getclockwise.com/
@@ -58,5 +100,31 @@ sources:
     url: https://news.google.com/rss/search?q=Clockwise+calendar+%2445M+Series+C
     title: Smart calendar tool Clockwise raises $45M to help remote teams avoid burnout using AI
     publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-18
+  venturebeat:
+    url: https://venturebeat.com/business/clockwise-raises-45m-to-help-employees-better-manage-time
+    title: https://venturebeat.com/business/clockwise-raises-45m-to-help-employees-better-manage-time
+    publisher: VentureBeat
+    kind: press
+    retrieved: 2026-11-18
+  business-wire-2022-01:
+    url: https://www.businesswire.com/news/home/20220118005076/en/Clockwise-Announces-45-Million-Series-C-Funding-Round-Led-by-Coatue-with-Participation-from-Atlassian-Ventures-and-Existing-Investors
+    title: https://www.businesswire.com/news/home/20220118005076/en/Clockwise-Announces-45-Million-Series-C-Funding-Round-Led-by-Coatue-with-Participation-from-Atlassian-Ventures-and-Existing-Investors
+    publisher: Business Wire
+    kind: press
+    published: 2022-01-18
+    retrieved: 2026-11-18
+  business-wire-2020-06:
+    url: https://www.businesswire.com/news/home/20200616005294/en/Clockwise-Raises-18M-Series-Funding-Led-Bain
+    title: https://www.businesswire.com/news/home/20200616005294/en/Clockwise-Raises-18M-Series-Funding-Led-Bain
+    publisher: Business Wire
+    kind: press
+    published: 2020-06-16
+    retrieved: 2026-11-18
+  unite-ai:
+    url: https://www.unite.ai/matt-martin-co-founder-ceo-of-clockwise-interview-series/
+    title: https://www.unite.ai/matt-martin-co-founder-ceo-of-clockwise-interview-series/
+    publisher: Unite.AI
     kind: press
     retrieved: 2026-11-18

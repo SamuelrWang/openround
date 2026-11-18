@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: check
 name: Check
 one_liner: Payroll infrastructure API letting platforms embed native payroll products
@@ -11,6 +11,9 @@ category: enterprise-software
 tags:
   - payroll
   - api
+founded: 2019
+hq: New York
+stage: Series C
 logo:
   file: logos/startups/check.png
   source_url: https://cdn.prod.website-files.com/66bc5326faf12d39519ab28f/66bc53ab898100af8617a01e_Frame%20(2).png
@@ -27,22 +30,38 @@ found_via:
 review:
   - "note: Funding amounts from PR Newswire headlines via Google News RSS. (https://news.google.com/rss/search?q=Check+checkhq+payroll+founder+Series)"
   - "note: No founding year or HQ found. (https://www.checkhq.com/about)"
-  - "not promoted: no sourced founding year"
+  - "note: Founded 2019 per CB Insights and Rocketlist snippets. Total funding: CB Insights $119M, other aggregators differ. (https://www.cbinsights.com/company/check-1/financials)"
+  - "note: Company says it is spread between New York City and San Fransisco; Built In SF lists SF. (https://builtinsf.com/company/check)"
 field_sources:
   description: check
+  founded: cb-insights
+  hq: built-in
 people:
   - person: andrew-brown
     role: Founder and CEO
     founder: true
     source: check-2
     confidence: high
+  - person: vivek-patel
+    role: Co-founder
+    founder: true
+    source: fintech-futures
+    confidence: medium
+  - person: eric-stromberg
+    role: Co-founder
+    founder: true
+    source: fintech-futures
+    confidence: medium
 rounds:
   - round: Series C
     date: 2022-02-16
     amount_usd_m: 75
     leads:
       - stripe
-    investors: []
+    investors:
+      - bedrock
+      - thrive-capital
+      - index-ventures
     source: pr-newswire-2
     confidence: medium
   - round: Series B
@@ -84,4 +103,22 @@ sources:
     title: https://www.checkhq.com/company/press
     publisher: Check
     kind: company
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/check-1
+    title: https://www.cbinsights.com/company/check-1
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  built-in:
+    url: https://builtinnyc.com/company/check
+    title: https://builtinnyc.com/company/check
+    publisher: Built In
+    kind: database
+    retrieved: 2026-11-18
+  fintech-futures:
+    url: https://www.fintechfutures.com/accounting-payroll/payroll-fintech-founded-by-google-alums-raises-35m
+    title: https://www.fintechfutures.com/accounting-payroll/payroll-fintech-founded-by-google-alums-raises-35m
+    publisher: FinTech Futures
+    kind: press
     retrieved: 2026-11-18

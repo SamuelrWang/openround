@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: charthop
 name: Charthop
 one_liner: Organizational intelligence connecting people and business data for HR and headcount plan…
@@ -11,6 +11,9 @@ category: enterprise-software
 tags:
   - hr
   - org-intelligence
+founded: 2018
+hq: New York
+stage: Undisclosed
 logo:
   file: logos/startups/charthop.png
   source_url: https://cdn.prod.website-files.com/660705f9180be6a0b53d847b/667b5ad31adfa64d1e3b27e3_ChartHop-favicon-violet-01%20(1).png
@@ -35,13 +38,16 @@ review:
   - one_liner_truncated
   - "note: Headline does not name ChartHop; matched via ChartHop a16z-portfolio search result. (https://news.google.com/rss/articles/)"
   - "note: No founding year or HQ stated on fetched pages. (https://www.charthop.com/about)"
-  - "not promoted: no sourced founding year"
+  - "note: Founded year not found. ZoomInfo lists Cowboy Ventures as lead of latest round, contradicting press (a16z). (https://www.zoominfo.com/financial/charthop-inc/472583214)"
+  - "note: Built In and Preqin list founded 2019; CB Insights/ZoomInfo 2018 used. HQ listed as Brooklyn address by CB Insights. (https://www.builtinnyc.com/company/charthop)"
 field_sources:
   description: charthop
   links.careers: charthop
   links.x: charthop
   links.linkedin: charthop
   links.youtube: charthop
+  founded: cb-insights
+  hq: cb-insights
 people:
   - person: ian-white
     role: Founder and CEO
@@ -57,6 +63,16 @@ rounds:
     investors: []
     source: business-insider
     confidence: medium
+  - round: Series B
+    date: 2021-06-09
+    amount_usd_m: 35
+    leads:
+      - andreessen-horowitz
+    investors:
+      - cowboy-ventures
+      - sempervirens
+    source: techcrunch-2021-06
+    confidence: high
   - round: Other
     date: 2020-08-31
     amount_usd_m: 14
@@ -64,6 +80,28 @@ rounds:
     investors: []
     source: pulse-2-0
     confidence: medium
+  - round: Series A
+    date: 2020-08
+    amount_usd_m: 14
+    leads:
+      - andreessen-horowitz
+    investors: []
+    source: people-matters-2020-08
+    confidence: medium
+  - round: Seed
+    date: 2020-02-20
+    amount_usd_m: 5
+    leads:
+      - andreessen-horowitz
+    investors:
+      - abstract-ventures
+      - cowboy-ventures
+      - flybridge-capital
+      - shrug-capital
+      - work-life-ventures
+      - cofound
+    source: business-wire-2020-02
+    confidence: high
 sources:
   charthop-com:
     url: https://www.charthop.com/
@@ -88,4 +126,31 @@ sources:
     title: Organizational Management Platform ChartHop Secures $14 Million
     publisher: Pulse 2.0
     kind: press
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/charthop
+    title: https://www.cbinsights.com/company/charthop
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  business-wire-2020-02:
+    url: https://www.businesswire.com/news/home/20200220005266/en/Andreessen-Horowitz-Leads-5-Million-Seed-Investment
+    title: https://www.businesswire.com/news/home/20200220005266/en/Andreessen-Horowitz-Leads-5-Million-Seed-Investment
+    publisher: Business Wire
+    kind: press
+    published: 2020-02-20
+    retrieved: 2026-11-18
+  people-matters-2020-08:
+    url: https://www.peoplemattersglobal.com/?p=29621
+    title: https://www.peoplemattersglobal.com/?p=29621
+    publisher: People Matters
+    kind: press
+    published: 2020-08
+    retrieved: 2026-11-18
+  techcrunch-2021-06:
+    url: https://techcrunch.com/2021/06/09/charthop-raises-35m-for-its-internal-org-chart-and-people-analytics-platform/
+    title: https://techcrunch.com/2021/06/09/charthop-raises-35m-for-its-internal-org-chart-and-people-analytics-platform/
+    publisher: TechCrunch
+    kind: press
+    published: 2021-06-09
     retrieved: 2026-11-18

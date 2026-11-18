@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: contractbook
 name: Contractbook
 one_liner: Contract management software to store, analyze and act on contracts
@@ -10,6 +10,9 @@ description: |-
 category: enterprise-software
 tags:
   - contracts
+founded: 2017
+hq: Copenhagen
+stage: Series B
 logo:
   file: logos/startups/contractbook.png
   source_url: https://cdn.prod.website-files.com/622f565bf125560c02725fde/62c81509462fce378e47544e_favicon.png
@@ -26,15 +29,29 @@ found_via:
 review:
   - category_unsure
   - "note: Rounds rest on Google News headline snippets only; no investors or founding year confirmed. HQ Copenhagen per site footer. (https://contractbook.com/)"
-  - "not promoted: no sourced founding year"
+  - "note: Founded year varies: 2017 most common; others cite 2015 or 2016. Contractbook's own blog post dated 2022-05-30 conflicts with 2021 date; aggregator says Aug 2023 (likely wrong). (https://contractbook.com/blog/contractbook-announce-our-30-million-series-b-to-lead-a-revolt-against-pdfs)"
+  - "note: Founded year conflict: Tech.eu 2015 used; jobicy says 2017, Stanford tech index 2016. (https://jobicy.com/company/contractbook.md)"
+  - "alt: founded = 2015 (https://tech.eu/2019/11/19/danish-startup-contractbook-seals-e3-5-million-seed-to-tackle-booming-legal-tech-market/)"
 field_sources:
   description: contractbook-com
+  founded: nordic9
+  hq: tech-eu
+people:
+  - person: niels-martin-brochner
+    role: CEO and founder
+    founder: true
+    source: tech-eu
+    confidence: high
 rounds:
   - round: Series B
     date: 2021-05-11
     amount_usd_m: 30
     leads: []
-    investors: []
+    investors:
+      - tiger-global-2
+      - bessemer-venture-partners
+      - byfounders
+      - gradient-ventures
     source: legal-it-insider-2021-05
     confidence: medium
   - round: Other
@@ -64,4 +81,16 @@ sources:
     publisher: Legal IT Insider
     kind: feed
     published: 2021-05-11
+    retrieved: 2026-11-18
+  nordic9:
+    url: https://nordic9.com/news/contractbook-announced-completing-a-30-million-series-b-round-led-by-tiger-global/
+    title: https://nordic9.com/news/contractbook-announced-completing-a-30-million-series-b-round-led-by-tiger-global/
+    publisher: Nordic9
+    kind: press
+    retrieved: 2026-11-18
+  tech-eu:
+    url: https://tech.eu/2019/11/19/danish-startup-contractbook-seals-e3-5-million-seed-to-tackle-booming-legal-tech-market/
+    title: https://tech.eu/2019/11/19/danish-startup-contractbook-seals-e3-5-million-seed-to-tackle-booming-legal-tech-market/
+    publisher: Tech.eu
+    kind: press
     retrieved: 2026-11-18
