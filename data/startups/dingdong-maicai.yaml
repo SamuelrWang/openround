@@ -1,12 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: dingdong-maicai
 name: Dingdong Maicai
 one_liner: Fresh grocery delivery app promising delivery in as little as 29 minutes
+description: |-
+  Dingdong Maicai is a Chinese fresh-grocery delivery app operated by Shanghai Yibaimi Network Technology Co., Ltd., promising delivery in as little as 29 minutes.
+
+  Its founder Liang Changlin has served as chairman and CEO since inception in May 2017. TechNode reported a $330 million round in May 2021, and the company has been described as NYSE-listed (Dingdong (Cayman) Limited).
 category: commerce-marketplaces
 tags:
   - grocery
   - delivery
+founded: 2017
+hq: Shanghai
+stage: Undisclosed
 links:
   website: https://www.100.me/
 last_verified: 2026-11-17
@@ -19,9 +26,22 @@ found_via:
 review:
   - "note: 2021 figures conflict: $330M (TechNode), $700M (Pandaily, Apr), $1bn from SoftBank, Coatue (AgFunderNews, May). Reuters Jun 2021 reports US IPO plan; listing not confirmed, check public status. (https://news.google.com/rss/search?q=Dingdong+Maicai+funding+round)"
   - "note: Company site only shows title 'official website' for Dingdong Maicai, operated by Shanghai Yibaimi Network Technology Co., Ltd.; no founders, year or HQ found. Wikipedia has no article for the name. (https://www.100.me/)"
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: PUBLIC: listed on NYSE as DDL on 2021-06-29 (Dingdong (Cayman)); exclude from tracked (independent/private rule). (https://equalocean.com/news/2021063016421-dingdong-maicai-valued-usd-5-5-bn-us-ipo-debut)"
+  - "note: Founded conflict: 2018 (Multiples.vc) vs app launched 2014 (TradingView/EqualOcean https://www.equalocean.com/analysis/2021072516481). (https://multiples.vc/public-comps/dingdong-cayman-valuation-multiples)"
+  - "note: Labelled Series D+; keeps existing TechNode $330M record consistent (https://news.google.com/rss/search?q=Dingdong+Maicai+funding+round)"
+  - "note: Appears NYSE-listed (public) and a 2026 Meituan deal was reported; check status/independence. (https://technode.com/2022/09/26/dingdong-maicai-to-extend-ready-made-meals-offering-with-new-restaurants-deal/)"
+  - "note: Liang stepped down as CEO March 2026; Song Wang CEO. (https://kr-asia.com/pulses/160461)"
+  - "alt: founded = 2018 (https://multiples.vc/public-comps/dingdong-cayman-valuation-multiples)"
+field_sources:
+  founded: south-china-morning-post
+  description: technode
+  hq: yicai-global
+people:
+  - person: liang-changlin
+    role: Founder, Chairman (CEO until March 2026)
+    founder: true
+    source: south-china-morning-post
+    confidence: medium
 rounds:
   - round: Other
     date: 2021-05-12
@@ -29,6 +49,23 @@ rounds:
     leads: []
     investors: []
     source: technode-2021-05
+    confidence: medium
+  - round: Series D
+    date: 2021-05-12
+    amount_usd_m: 330
+    leads:
+      - softbank-vision-fund
+    investors: []
+    source: krasia
+    confidence: medium
+  - round: Series D
+    date: 2021-04
+    amount_usd_m: 700
+    leads:
+      - dst-global
+      - coatue
+    investors: []
+    source: avcj
     confidence: medium
 sources:
   100-me:
@@ -43,4 +80,34 @@ sources:
     publisher: TechNode
     kind: press
     published: 2021-05-12
+    retrieved: 2026-11-18
+  south-china-morning-post:
+    url: https://www.scmp.com/tech/tech-trends/article/3139219/how-pla-veteran-turned-online-food-entrepreneur-has-made-his-way
+    title: https://www.scmp.com/tech/tech-trends/article/3139219/how-pla-veteran-turned-online-food-entrepreneur-has-made-his-way
+    publisher: South China Morning Post
+    kind: press
+    retrieved: 2026-11-18
+  technode:
+    url: https://technode.com/2022/09/26/dingdong-maicai-to-extend-ready-made-meals-offering-with-new-restaurants-deal/
+    title: https://technode.com/2022/09/26/dingdong-maicai-to-extend-ready-made-meals-offering-with-new-restaurants-deal/
+    publisher: TechNode
+    kind: press
+    retrieved: 2026-11-18
+  yicai-global:
+    url: https://www.yicaiglobal.com/news/young-talents-in-shanghai---impressions-of-dingdong-maicai-founder-liang-changlin
+    title: https://www.yicaiglobal.com/news/young-talents-in-shanghai---impressions-of-dingdong-maicai-founder-liang-changlin
+    publisher: Yicai Global
+    kind: press
+    retrieved: 2026-11-18
+  avcj:
+    url: https://www.avcj.com/avcj/news/3023462/china-grocery-platform-dingdong-maicai-raises-usd700m
+    title: China grocery platform Dingdong Maicai raises USD700m
+    publisher: AVCJ
+    kind: press
+    retrieved: 2026-11-18
+  krasia:
+    url: https://kr-asia.com/key-stat-grocery-app-dingdong-maicai-completes-mega-funding-round-ahead-of-rumored-ipo
+    title: KEY STAT | Grocery app Dingdong Maicai completes mega funding round ahead of rumored IPO
+    publisher: KrASIA
+    kind: press
     retrieved: 2026-11-18

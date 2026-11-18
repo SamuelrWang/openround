@@ -11,6 +11,8 @@ category: commerce-marketplaces
 tags:
   - meal-delivery
   - food
+founded: 2015
+hq: Brooklyn, New York
 logo:
   file: logos/startups/cookunity.png
   source_url: https://www.google.com/s2/favicons?domain=www.cookunity.com&sz=128
@@ -31,17 +33,29 @@ review:
   - "note: Series label not stated in headline. (https://news.google.com/rss/search?q=CookUnity+raised+funding)"
   - "note: Series/lead not stated in headline; also reported by Pulse 2.0 on 2025-11-25. (https://news.google.com/rss/search?q=CookUnity+raised+funding)"
   - "note: No page opened states founders, founding year or HQ; Mateo Marietti is shown as CEO only. A Google News feed query described him as founder but no article confirmed it. (https://news.google.com/rss/search?q=CookUnity+founder+Mateo+Marietti+founded)"
-  - "not promoted: no sourced founding year"
+  - "note: Founded year conflict: 2015 (Persana), 2014 (Premier Alts https://www.premieralts.com/companies/cookunity/funding-rounds), 2018 (AlleyWatch https://www.alleywatch.com/profile/cookunity). (https://insights.persana.ai/CookUnity)"
+  - "note: Series C conflict: $11.2M Oct 2024 (Revenue Memo) vs $4.54M Dec 2022 (CB Insights https://www.cbinsights.com/company/cookunity/financials); also $47M debt Apr 2025 per CB Insights. Totals range $70M (Insight Partners https://www.insightpartners.com/ideas/cookunity-whips-up-nationwide-expansion-fo... (https://www.cbinsights.com/company/cookunity/financials)"
+  - "note: Described as a non-dilutive facility of up to $250M from General Catalyst; the existing 2025-11-24 'Other' $250M round in the YAML is likely this facility, not equity. (https://www.revenuememo.com/p/who-owns-cookunity)"
+  - "note: Founded year conflicts: MarketScreener says 2014, Jobicy 2018; LinkedIn 2015 used. (https://marketscreener.com/insider/MATEO-MARIETTI-A20GKY)"
+  - "note: Co-founder lists differ: Matias Serebrinsky vs Clara Quiroga named alongside Marietti and Cisilotto. (https://wikwiand-revamp.pages.dev/en/Draft:CookUnity)"
+  - "not promoted: pre-2016 (founded 2015)"
 field_sources:
   description: cookunity-com
   links.careers: cookunity-com
   links.x: cookunity-com
   links.linkedin: cookunity-com
+  founded: persana
+  hq: cb-insights
 people:
   - person: mateo-marietti
     role: CEO
     founder: false
     source: google-news-entrepreneur-headline
+    confidence: medium
+  - person: lucia-cisilotto
+    role: Co-founder
+    founder: true
+    source: wikipedia-draft-mirror
     confidence: medium
 rounds:
   - round: Other
@@ -52,12 +66,32 @@ rounds:
       - general-catalyst
     source: pr-newswire-2021-01
     confidence: medium
+  - round: Debt
+    date: 2025-11
+    amount_usd_m: 250
+    leads: []
+    investors:
+      - general-catalyst
+    source: revenue-memo
+    confidence: medium
   - round: Other
     date: 2021-09-14
     amount_usd_m: 47
     leads: []
     investors: []
     source: pr-newswire-2021-01
+    confidence: medium
+  - round: Series B
+    date: 2021-09-09
+    amount_usd_m: 47
+    leads:
+      - insight-partners
+    investors:
+      - endeavor-catalyst
+      - idc-ventures
+      - fuel-ventures
+      - gaingels
+    source: techcrunch-2021-09
     confidence: medium
   - round: Series A
     date: 2021-01-13
@@ -85,4 +119,35 @@ sources:
     title: https://news.google.com/rss/search?q=CookUnity+founder+Mateo+Marietti+founded
     publisher: Google News (Entrepreneur headline)
     kind: press
+    retrieved: 2026-11-18
+  persana:
+    url: https://insights.persana.ai/CookUnity
+    title: https://insights.persana.ai/CookUnity
+    publisher: Persana
+    kind: database
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/cookunity/people
+    title: https://www.cbinsights.com/company/cookunity/people
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  techcrunch-2021-09:
+    url: https://techcrunch.com/2021/09/09/cookunity-whips-up-nationwide-expansion-following-47m-round/
+    title: CookUnity whips up nationwide expansion following $47M round
+    publisher: TechCrunch
+    kind: press
+    published: 2021-09-09
+    retrieved: 2026-11-18
+  revenue-memo:
+    url: https://www.revenuememo.com/p/who-owns-cookunity
+    title: who owns cookunity
+    publisher: Revenue Memo
+    kind: press
+    retrieved: 2026-11-18
+  wikipedia-draft-mirror:
+    url: https://wikwiand-revamp.pages.dev/en/Draft:CookUnity
+    title: https://wikwiand-revamp.pages.dev/en/Draft:CookUnity
+    publisher: Wikipedia draft mirror
+    kind: database
     retrieved: 2026-11-18

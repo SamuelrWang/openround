@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: dupe
 name: Dupe
 one_liner: Finds cheaper lookalikes of furniture, fragrance and fashion across stores
@@ -11,11 +11,14 @@ category: commerce-marketplaces
 tags:
   - dupes
   - shopping
+founded: 2021
 hq: New York
+stage: Seed
 logo:
   file: logos/startups/dupe.png
   source_url: https://dupe.com/android-chrome-512x512.png
   retrieved: 2026-11-18
+total_raised_usd_m: 5.5
 links:
   website: https://dupe.com/
   x: https://x.com/dupedotcom
@@ -30,13 +33,17 @@ review:
   - "note: M13 portfolio page lists Dupe, initial investment 'Seed', founders Bobby Ghoshal and Ramin Bozorgzadeh; no date, amount or founded year. (https://www.m13.co/company/dupe)"
   - "note: Search snippets only: CB Insights lists $5.5M over 2 rounds, founded 2021; Abstract Ventures link not confirmed."
   - "note: Founded year not on company page. Search snippet (Business of Home) says launched spring 2024 out of earlier company Carrot; not recorded. (https://businessofhome.com/articles/furniture-dupes-kim-kardashian-donald-judd-knockoffs)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
   - "note: No funding coverage found in Google News feed; only lawsuit coverage (Williams-Sonoma, settled Nov 2025). (https://news.google.com/rss/search?q=Dupe.com+raised+funding)"
+  - "note: Founded conflict: 2021 (CB Insights) vs 2020 (https://startups.fm/startups/dupe). (https://startups.fm/startups/dupe)"
+  - "note: Amount not stated; M13 portfolio page lists initial investment Seed https://www.m13.co/company/dupe (https://www.m13.co/company/dupe)"
+  - "note: Second seed round, date May 1 2024 per search summary; amount not stated (https://www.cbinsights.com/company/carrot-2/financials)"
+  - "note: Founded year via search snippet 2021; CB Insights says 2020 and Scotch Plains NJ (as Carrot). (https://www.cbinsights.com/company/carrot-2/people)"
 field_sources:
   description: dupe
   hq: dupe
   links.x: dupe
+  founded: cb-insights
+  total_raised_usd_m: cb-insights-2
 people:
   - person: bobby-ghoshal
     role: Co-founder and CEO
@@ -48,6 +55,21 @@ people:
     founder: true
     source: dupe
     confidence: high
+rounds:
+  - round: Seed
+    date: 2024-05
+    leads: []
+    investors:
+      - detroit-venture-partners
+    source: cb-insights-2
+    confidence: medium
+  - round: Seed
+    date: 2021-11-15
+    leads: []
+    investors:
+      - m13
+    source: caplight
+    confidence: medium
 sources:
   dupe-com:
     url: https://dupe.com/
@@ -60,4 +82,22 @@ sources:
     title: https://dupe.com/about
     publisher: Dupe
     kind: company
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/carrot-2
+    title: https://www.cbinsights.com/company/carrot-2
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  cb-insights-2:
+    url: https://www.cbinsights.com/company/carrot-2/financials
+    title: https://www.cbinsights.com/company/carrot-2/financials
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  caplight:
+    url: https://www.caplight.com/company/dupecom
+    title: https://www.caplight.com/company/dupecom
+    publisher: Caplight
+    kind: database
     retrieved: 2026-11-18

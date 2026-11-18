@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: cryptoys
 name: Cryptoys
 one_liner: Collectible digital characters from brands like Disney and Mattel
@@ -11,6 +11,9 @@ category: commerce-marketplaces
 tags:
   - collectibles
   - digital-toys
+founded: 2018
+hq: Miami
+stage: Series A
 links:
   website: https://digitoys.io/
 last_verified: 2026-11-17
@@ -23,11 +26,49 @@ found_via:
 review:
   - "note: No funding facts found: digitoys.io returned 403; Google News RSS only a Refresh Miami roundup (2026-03-06) mentioning Digitoys. (https://news.google.com/rss/search?q=Cryptoys+Digitoys+raised)"
   - "note: digitoys.io returned 403; no founders, founding year or HQ found. (https://digitoys.io/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Legal entity is OnChain Studios; Dealroom lists Cryptoys at https://app.dealroom.co/companies/cryptoys. Trueup total ~$34M. (https://www.trueup.io/co/onchain-studios)"
+  - "note: OnChain Studios (parent) founded 2018 per PR Newswire/Decrypt; Dealroom and CB Insights give 2021 for Cryptoys. (https://dealroom.co/companies/cryptoys/)"
+  - "alt: founded = 2021 (https://www.trueup.io/co/onchain-studios)"
 field_sources:
   links.website: digitoys-io
   description: google-news-anb-media-refresh-miami-headlines
+  founded: pr-newswire
+  hq: refresh-miami
+people:
+  - person: will-weinraub
+    role: Founder & CEO, OnChain Studios
+    founder: true
+    source: florida-trend
+    confidence: medium
+  - person: emilio-cueto
+    role: CTO
+    founder: true
+    source: florida-trend
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2022-06-23
+    amount_usd_m: 23
+    leads:
+      - andreessen-horowitz
+    investors:
+      - dapper-labs-2
+      - mattel
+      - draper-associates-2
+      - acrew-capital
+      - coinfund
+      - animoca-brands
+      - sound-ventures
+    source: the-block-2022-06
+    confidence: medium
+  - round: Seed
+    date: 2021-10
+    amount_usd_m: 7.5
+    leads:
+      - andreessen-horowitz
+    investors: []
+    source: refresh-miami-2
+    confidence: medium
 sources:
   digitoys-io:
     url: https://digitoys.io/
@@ -39,5 +80,36 @@ sources:
     url: https://news.google.com/rss/search?q=Cryptoys+Disney+Mattel+founder
     title: https://news.google.com/rss/search?q=Cryptoys+Disney+Mattel+founder
     publisher: Google News (aNb Media, Refresh Miami headlines)
+    kind: press
+    retrieved: 2026-11-18
+  pr-newswire:
+    url: https://prnewswire.com/news-releases/onchain-studios-launches-its-much-anticipated-secondary-marketplace-302231777.html
+    title: https://prnewswire.com/news-releases/onchain-studios-launches-its-much-anticipated-secondary-marketplace-302231777.html
+    publisher: PR Newswire
+    kind: press
+    retrieved: 2026-11-18
+  refresh-miami:
+    url: https://refreshmiami.com/news/onchain-studios-raises-7-5m-seed-round-led-by-a16z-to-develop-cryptoys-nft-platform/
+    title: https://refreshmiami.com/news/onchain-studios-raises-7-5m-seed-round-led-by-a16z-to-develop-cryptoys-nft-platform/
+    publisher: Refresh Miami
+    kind: press
+    retrieved: 2026-11-18
+  refresh-miami-2:
+    url: https://refreshmiami.com/onchain-studios-raises-7-5m-seed-round-led-by-a16z-to-develop-cryptoys-nft-platform/
+    title: OnChain Studios raises $7.5M seed round led by a16z to develop Cryptoys NFT platform
+    publisher: Refresh Miami
+    kind: press
+    retrieved: 2026-11-18
+  the-block-2022-06:
+    url: https://www.theblock.co/news/web3/2022-06-23-cryptoys-announces-23-million-series-a-led-by-andreesen-horowitz-153943
+    title: a16z leads $23 million funding round for NFT gaming platform Cryptoys
+    publisher: The Block
+    kind: press
+    published: 2022-06-23
+    retrieved: 2026-11-18
+  florida-trend:
+    url: https://floridatrend.com/article/36467/childs-play
+    title: https://floridatrend.com/article/36467/childs-play
+    publisher: Florida Trend
     kind: press
     retrieved: 2026-11-18

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: co-create
 name: Co:Create
 one_liner: Zero-commission booking and payments platform for tattoo artists
@@ -11,6 +11,8 @@ category: commerce-marketplaces
 tags:
   - tattoo
   - booking
+founded: 2023
+stage: Seed
 logo:
   file: logos/startups/co-create.svg
   source_url: https://www.cocreate.ink/icon?6218dde69bf72ea1
@@ -27,14 +29,51 @@ found_via:
 review:
   - "note: No funding, founding year or founder information found: cocreate.ink page shows only footer 'Gesso Labs, Inc.'; Google News RSS returned no relevant items. (https://www.cocreate.ink/)"
   - "note: Site names no founders, founding year or HQ; copyright holder is Gesso Labs, Inc. (https://www.cocreate.ink/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founded year conflict: Simplify/BounceWatch say 2022 (https://www.bouncewatch.com/explore/startup/cocreate-ink); company LLM info page says 2023. (https://www.cocreate.ink/llm/ai-llm-information)"
+  - "note: Round was raised when Co:Create was an NFT/DAO infrastructure startup; search results say it later pivoted to tattoo booking under Gesso Labs, Inc. (cocreate.ink). Same-company link rests on Gesso Labs name and cocreate.ink redirect from usecocreate.io. (https://www.cocreate.ink/llm/ai-llm-information)"
+  - "note: Search snippet only for founded 2023 and founder; podcast names a 'Patrick' with unknown role. (https://www.buzzsprout.com/2252909/episodes/14651580-patrick-and-co-create-ink-bringing-tattoo-artistry-to-digital-age)"
+  - "alt: founded = 2022 (https://simplify.jobs/c/Co-Create)"
 field_sources:
   description: cocreate-ink
+  founded: co-create
+people:
+  - person: tara-fung
+    role: Founder & CEO
+    founder: true
+    source: co-create-2
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2022-05-10
+    amount_usd_m: 25
+    leads:
+      - andreessen-horowitz
+    investors: []
+    source: the-block-2022-05
+    confidence: medium
 sources:
   cocreate-ink:
     url: https://www.cocreate.ink/
     title: Co:Create — one-liner source
     publisher: cocreate.ink
+    kind: company
+    retrieved: 2026-11-18
+  co-create:
+    url: https://faq.cocreate.ink/what-is-cocreate
+    title: https://faq.cocreate.ink/what-is-cocreate
+    publisher: Co:Create
+    kind: company
+    retrieved: 2026-11-18
+  the-block-2022-05:
+    url: https://www.theblock.co/news/deals/2022-05-10-nft-infra-cocreate-crypto-raises-seed-funding-a16z-146041
+    title: A16z leads $25 million seed round for NFT infrastructure startup Co:Create
+    publisher: The Block
+    kind: press
+    published: 2022-05-10
+    retrieved: 2026-11-18
+  co-create-2:
+    url: https://www.cocreate.ink/about
+    title: https://www.cocreate.ink/about
+    publisher: Co:Create
     kind: company
     retrieved: 2026-11-18

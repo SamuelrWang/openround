@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: evy
 name: Evy
 one_liner: Post-sale protection, insurance and repair platform behind retail brands
@@ -11,7 +11,9 @@ category: commerce-marketplaces
 tags:
   - aftersales
   - repair
+founded: 2021
 hq: Paris, France
+stage: Seed
 logo:
   file: logos/startups/evy.png
   source_url: https://www.google.com/s2/favicons?domain=www.evy.eu&sz=128
@@ -29,15 +31,64 @@ review:
   - category_unsure
   - "note: No funding or founding year found on evy.eu or news feed; Paris-registered SAS (RCS 902 019 819). (https://www.evy.eu/)"
   - "note: No founders or founding year on company site; no About page. (https://www.evy.eu/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founded conflict: 2021 (Coverager, PitchBook https://pitchbook.com/profiles/company/484628-50) vs launched 2022 (fintech.global). PitchBook lists a Series A Feb 2025, unconfirmed. Founders per search: Simon Kemoun, Shana Azria, Tanguy Le Stradic. (https://pitchbook.com/profiles/company/484628-50)"
+  - "note: Amount EUR 6.5M (https://coverager.com/evy-raises-e6-5-million/); no USD figure stated so amount_usd_m omitted. Frenchweb headline names Sequoia and Xavier Niel https://www.frenchweb.fr/seed-assurtech-evy-leve-65-millions-deuros-aupres-de-sequoia-et-de-xavier-niel/436543 (https://coverager.com/evy-raises-e6-5-million/)"
+  - "note: fintech.global says launched 2022; most sources 2021. (https://fintech.global/?p=82753)"
 field_sources:
   description: evy-eu
   hq: evy-eu
+  founded: coverager
+people:
+  - person: simon-kemoun
+    role: Co-founder & CEO
+    founder: true
+    source: boring-business-nerd
+    confidence: medium
+  - person: shana-azria
+    role: Co-founder & CTO
+    founder: true
+    source: boring-business-nerd
+    confidence: medium
+  - person: tanguy-le-stradic
+    role: Co-founder & CPO
+    founder: true
+    source: boring-business-nerd
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2022-10-26
+    leads: []
+    investors:
+      - sequoia-capital
+      - la-famiglia
+      - global-founders-capital
+      - motier-ventures
+      - xavier-niel
+    source: techcrunch-2022-10
+    confidence: medium
 sources:
   evy-eu:
     url: https://www.evy.eu/
     title: Evy — one-liner source
     publisher: evy.eu
     kind: company
+    retrieved: 2026-11-18
+  coverager:
+    url: https://coverager.com/evy-raises-e6-5-million/
+    title: https://coverager.com/evy-raises-e6-5-million/
+    publisher: Coverager
+    kind: press
+    retrieved: 2026-11-18
+  techcrunch-2022-10:
+    url: https://techcrunch.com/2022/10/26/evy-wants-to-offer-product-protection-insurance-everywhere/
+    title: Evy wants to offer product protection insurance everywhere
+    publisher: TechCrunch
+    kind: press
+    published: 2022-10-26
+    retrieved: 2026-11-18
+  boring-business-nerd:
+    url: https://www.boringbusinessnerd.com/startups/evy
+    title: https://www.boringbusinessnerd.com/startups/evy
+    publisher: Boring Business Nerd
+    kind: database
     retrieved: 2026-11-18
