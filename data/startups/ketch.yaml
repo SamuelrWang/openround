@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: ketch
 name: Ketch
 one_liner: Data privacy management for consent, DSARs, data mapping, AI and assessments
@@ -13,6 +13,7 @@ tags:
   - compliance
 founded: 2020
 hq: San Francisco
+stage: Series B
 logo:
   file: logos/startups/ketch.svg
   source_url: https://www.ketch.com/icon.svg
@@ -29,18 +30,60 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: Timeline gives Series A 2021 and Series B 2024 with no amounts or investors. (https://www.ketch.com/about)"
-  - "not promoted: no inclusion signal"
+  - "note: Ketch site says $68M raised (existing); Yahoo says $43M after A1; Series B 2024 amount and lead not published (ketch.com/about). (https://www.ketch.com/about)"
+  - "note: Described as an A1 round; Yahoo states total $43M since stealth. (https://finance.yahoo.com/news/ketch-raises-another-20m-demand-130015120.html)"
+  - "note: Founders per search snippets; the MediaPost page returned 403 on fetch, roles taken from search result text. (https://www.mediapost.com/publications/article/361712/microsoft-salesforce-vets-launch-startup-with-23.html)"
 field_sources:
   founded: ketch
   total_raised_usd_m: ketch
   description: ketch
   hq: ketch
+people:
+  - person: tom-chavez
+    role: CEO
+    founder: true
+    source: mediapost
+    confidence: medium
+  - person: vivek-vaidya
+    role: CTO
+    founder: true
+    source: mediapost
+    confidence: medium
+  - person: max-anderson
+    role: Head of Product
+    founder: true
+    source: ketch-2
+    confidence: medium
 rounds:
   - round: Series B
     date: "2024"
     leads: []
     investors: []
     source: ketch
+    confidence: medium
+  - round: Other
+    date: 2021-09-17
+    amount_usd_m: 20
+    leads:
+      - acrew-capital
+    investors:
+      - crv
+      - super-set
+      - ridge-ventures
+      - silicon-valley-bank
+    source: yahoo-finance
+    confidence: medium
+  - round: Series A
+    date: 2021-03-26
+    amount_usd_m: 23
+    leads: []
+    investors:
+      - crv
+      - super-set
+      - ridge-ventures
+      - acrew-capital
+      - silicon-valley-bank
+    source: fintech-global
     confidence: medium
   - round: Series A
     date: "2021"
@@ -58,6 +101,30 @@ sources:
   ketch:
     url: https://www.ketch.com/about
     title: https://www.ketch.com/about
+    publisher: Ketch
+    kind: company
+    retrieved: 2026-11-18
+  fintech-global:
+    url: https://fintech.global/2021/03/26/salesforce-and-microsoft-veterans-launch-data-compliance-automation-firm-ketch-with-23m-in-funding/
+    title: Salesforce and Microsoft veterans launch data compliance automation firm Ketch with $23m in funding
+    publisher: FinTech Global
+    kind: press
+    retrieved: 2026-11-18
+  yahoo-finance:
+    url: https://finance.yahoo.com/news/ketch-raises-another-20m-demand-130015120.html
+    title: Ketch raises another $20M as demand grows for its privacy data control platform
+    publisher: Yahoo Finance
+    kind: press
+    retrieved: 2026-11-18
+  mediapost:
+    url: https://www.mediapost.com/publications/article/361712/microsoft-salesforce-vets-launch-startup-with-23.html
+    title: https://www.mediapost.com/publications/article/361712/microsoft-salesforce-vets-launch-startup-with-23.html
+    publisher: MediaPost
+    kind: press
+    retrieved: 2026-11-18
+  ketch-2:
+    url: https://www.ketch.com/privacy-huddles/what-happens-when-two-adtech-nerds-walk-into-a-privacy-bar
+    title: https://www.ketch.com/privacy-huddles/what-happens-when-two-adtech-nerds-walk-into-a-privacy-bar
     publisher: Ketch
     kind: company
     retrieved: 2026-11-18

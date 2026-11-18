@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: kojo
 name: Kojo
 one_liner: Materials management and purchasing software for construction contractors
@@ -11,6 +11,9 @@ category: enterprise-software
 tags:
   - construction
   - procurement
+founded: 2018
+hq: San Francisco
+stage: Series C
 logo:
   file: logos/startups/kojo.png
   source_url: https://cdn.prod.website-files.com/62729c594454f55c901fb1f2/627bb89a2fcc7be6d933319d_webclip.jpg
@@ -33,11 +36,16 @@ review:
   - "note: Backers listed on site: Bienville Capital, RXR, Tiger Global, Schneider Electric, Battery Ventures, Tishman Speyer, Suffolk Construction, Box Group, Abstract Ventures, 8VC. No round amounts or dates found. (https://www.usekojo.com/about)"
   - "note: GetLatka headline (Google News listing) says $11.4M raised; not opened. (https://news.google.com/rss/search?q=Kojo+usekojo+raised)"
   - "note: No founders, HQ or founding year stated on usekojo.com; Forbes headline 'Maria Davidson Builds Kojo To Make Construction More Efficient' (Oct 2023) suggests she may be a founder but the page does not say so. (https://news.google.com/rss/search?q=Kojo+usekojo+founder+CEO+founded)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: TechCrunch: total $84M after Series C (2022). Founded as Agora in 2018. Site lists CEO Maria Davidson; 2022 press names Maria Rioumine as CEO. (https://techcrunch.com/2022/09/14/construction-tech-kojo-materials-management-supply-chain/)"
+  - "note: Series C extension; Axios first reported Sept 2025; some aggregators call it Series C Plus led by another investor; total venture raised $94M per search snippets. (https://www.axios.com/pro/supply-chain-deals/2025/09/12/kojo-10m-wesco-data-center-materials)"
+  - "note: PitchBook lists HQ Covina, CA; most sources San Francisco. (https://pitchbook.com/profiles/company/234144-01)"
+  - "note: Formerly Agora Systems; Agora platform launched March 2020 per one source. (https://forconstructionpros.com/22249110)"
+  - "note: Wesco invested $10M (Series C extension) Sept 2025. (https://distributionstrategy.com/2025/09/kojo-secures-10-million-investment-from-wesco-expanding-construction-tech-platform/)"
 field_sources:
   description: usekojo-com
   links.careers: usekojo-com
+  founded: techcrunch-2022-09
+  hq: contrary-research
 people:
   - person: maria-davidson
     role: CEO
@@ -48,6 +56,39 @@ people:
     role: COO
     founder: false
     source: kojo
+    confidence: medium
+rounds:
+  - round: Series C
+    date: 2025-10-16
+    amount_usd_m: 10
+    leads:
+      - wesco-international
+    investors: []
+    source: business-wire
+    confidence: medium
+  - round: Series C
+    date: 2022-09-14
+    amount_usd_m: 39
+    leads:
+      - battery-ventures
+    investors:
+      - schneider-electric
+      - rxr
+      - bienville-capital
+      - 8vc
+      - suffolk-technologies
+      - human-capital
+      - ame
+      - boxgroup
+    source: pr-newswire-2022-09
+    confidence: high
+  - round: Series B
+    date: 2021-08
+    amount_usd_m: 33
+    leads:
+      - tiger-global-2
+    investors: []
+    source: techcrunch-2022-09
     confidence: medium
 sources:
   usekojo-com:
@@ -61,4 +102,30 @@ sources:
     title: https://www.usekojo.com/about
     publisher: Kojo
     kind: company
+    retrieved: 2026-11-18
+  techcrunch-2022-09:
+    url: https://techcrunch.com/2022/09/14/construction-tech-kojo-materials-management-supply-chain/
+    title: https://techcrunch.com/2022/09/14/construction-tech-kojo-materials-management-supply-chain/
+    publisher: TechCrunch
+    kind: press
+    published: 2022-09-14
+    retrieved: 2026-11-18
+  contrary-research:
+    url: https://research.contrary.com/company/kojo
+    title: https://research.contrary.com/company/kojo
+    publisher: Contrary Research
+    kind: database
+    retrieved: 2026-11-18
+  pr-newswire-2022-09:
+    url: https://prnewswire.com/news-releases/kojo-raises-39-million-series-c-to-accelerate-modernizing-the-construction-industry-301624113.html
+    title: Kojo Raises $39 Million Series C
+    publisher: PR Newswire
+    kind: press
+    published: 2022-09-14
+    retrieved: 2026-11-18
+  business-wire:
+    url: https://www.businesswire.com/news/home/20251016530530/en/Kojo-Poised-to-Revolutionize-Construction-Materials-Management
+    title: Kojo Poised to Revolutionize Construction Materials Management
+    publisher: Business Wire
+    kind: press
     retrieved: 2026-11-18
