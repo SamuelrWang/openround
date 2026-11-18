@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: reflexer-labs
 name: Reflexer Labs
 one_liner: Platform for minting RAI, a non-pegged stablecoin backed by ETH collateral
@@ -11,6 +11,8 @@ category: crypto
 tags:
   - stablecoin
   - defi
+founded: 2020
+stage: Seed
 logo:
   file: logos/startups/reflexer-labs.png
   source_url: https://reflexer.finance/icon.png
@@ -29,16 +31,71 @@ found_via:
 review:
   - "note: Company site gives no founding year, funding or investors; footer '(c) GEB Foundation 2024'; metrics fields show '-', activity status unconfirmed. (https://reflexer.finance/)"
   - "note: No founders, founding year or HQ on reflexer.finance; footer names GEB Foundation, may indicate protocol handed to a foundation. (https://reflexer.finance/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Search summary: CoinDesk first reported $4.4M for the Feb 2021 round then corrected to $4.14M; amount taken as corrected. Round label 'Seed' per search summary of funding trackers; month of 2020 round from same summary. Stefan Ionescu named founder/CEO by CoinDesk per search summary. (https://www.coindesk.com/reflexer-labs-raises-4-4m-to-build-out-eth-backed-stable-asset-rai)"
+  - "note: HQ conflict: New York (CB Insights), Wilmington DE, San Francisco in other listings; not recorded. (https://www.cbinsights.com/company/reflexer-labs)"
+  - "note: Founded 2020 per search snippets of DefiLlama wiki and RootData; CoinDesk article not opened (404 on fetch). Soleimani role differs: part-time co-founder (CoinDesk 2020) vs CEO (IQ.wiki). (https://iq.wiki/wiki/ameen-soleimani)"
 field_sources:
   description: reflexer-finance
   links.x: reflexer-finance
   links.github: reflexer-finance
+  founded: cb-insights
+people:
+  - person: stefan-ionescu
+    role: CEO
+    founder: true
+    source: coindesk-2020-08
+    confidence: medium
+  - person: ameen-soleimani
+    role: Co-founder
+    founder: true
+    source: coindesk-2020-08
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2021-02-11
+    amount_usd_m: 4.14
+    leads:
+      - pantera-capital
+      - lemniscap
+    investors:
+      - paradigm
+      - variant-fund
+    source: coindesk-2021-02
+    confidence: medium
+  - round: Seed
+    date: 2020-08
+    amount_usd_m: 1.68
+    leads:
+      - paradigm
+    investors:
+      - standard-crypto
+      - variant-fund
+    source: coindesk-2020-08
+    confidence: medium
 sources:
   reflexer-finance:
     url: https://reflexer.finance/
     title: Reflexer Labs — one-liner source
     publisher: reflexer.finance
     kind: company
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/reflexer-labs
+    title: https://www.cbinsights.com/company/reflexer-labs
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  coindesk-2021-02:
+    url: https://www.coindesk.com/reflexer-labs-raises-4-4m-to-build-out-eth-backed-stable-asset-rai
+    title: Reflexer Labs raises $4.4M to build out ETH-backed stable asset RAI
+    publisher: CoinDesk
+    kind: press
+    published: 2021-02-11
+    retrieved: 2026-11-18
+  coindesk-2020-08:
+    url: https://www.coindesk.com/eth-lite-reflexer-labs-raises-1-7m-to-build-a-somewhat-stable-coin-for-defi
+    title: "ETH Lite: Reflexer Labs Raises $1.7M to Build a Somewhat-Stable Coin for DeFi"
+    publisher: CoinDesk
+    kind: press
+    published: 2020-08
     retrieved: 2026-11-18

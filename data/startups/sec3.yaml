@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: sec3
 name: Sec3
 one_liner: Solana security audits, formal verification and smart contract security
@@ -12,6 +12,7 @@ tags:
   - solana
   - security-audits
 founded: 2021
+stage: Seed
 logo:
   file: logos/startups/sec3.png
   source_url: https://sec3.dev/favicon.png
@@ -30,18 +31,33 @@ found_via:
 review:
   - "note: Founded 2021 from site's 'Active Since 2021', not an explicit founding date. Seed from headline via Google News RSS; investors not stated. (https://sec3.dev/)"
   - "note: No founders named on sec3.dev; Active Since 2021 is not necessarily the founded year so not recorded as founded. CB Insights returned 403. (https://sec3.dev/)"
-  - "not promoted: no inclusion signal"
+  - "note: Round closed April 2022, announced 31 Jan 2023. Angels incl. Anatoly Yakovenko and Santiago Santos not recorded. Formerly Soteria. (https://www.theblock.co/news/business/2023-01-31-blockchain-security-firm-sec3-raises-10-million-in-seed-funding-207043)"
+  - "note: Multicoin post names both as founders. Solana Compass says round closed April 2022; The Block reported seed 31 Jan 2023. (https://www.theblock.co/post/207043/blockchain-security-firm-sec3-raises-10-million-in-seed-funding)"
 field_sources:
   founded: sec3-dev
   description: sec3-dev
   links.x: sec3-dev
   links.github: sec3-dev
+people:
+  - person: chris-wang
+    role: Co-founder
+    founder: true
+    source: solana-compass
+    confidence: medium
+  - person: jeff-huang
+    role: Founder
+    founder: true
+    source: multicoin-capital
+    confidence: medium
 rounds:
   - round: Seed
     date: 2023-01-31
     amount_usd_m: 10
     leads: []
-    investors: []
+    investors:
+      - multicoin-capital
+      - sanctor-capital
+      - essence-vc
     source: the-block
     confidence: medium
 sources:
@@ -55,5 +71,17 @@ sources:
     url: https://news.google.com/rss/search?q=Sec3+Solana+security+raises+funding
     title: Blockchain security firm Sec3 raises $10 million in seed funding
     publisher: The Block
+    kind: press
+    retrieved: 2026-11-18
+  solana-compass:
+    url: https://solanacompass.com/projects/sec3
+    title: https://solanacompass.com/projects/sec3
+    publisher: Solana Compass
+    kind: database
+    retrieved: 2026-11-18
+  multicoin-capital:
+    url: https://multicoin.capital/2023/01/31/full-stack-decentralized-security
+    title: https://multicoin.capital/2023/01/31/full-stack-decentralized-security
+    publisher: Multicoin Capital
     kind: press
     retrieved: 2026-11-18
