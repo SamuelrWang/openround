@@ -1,18 +1,28 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: glean
 name: Glean
 one_liner: Enterprise AI search, assistant and agents connected to company data
+description: |-
+  Glean is an enterprise AI platform that connects company knowledge and powers search, answers and AI agents.
+
+  Its about page lists Palo Alto, California as headquarters and January 2019 as the founding date.
 category: enterprise-software
 tags:
   - enterprise-search
   - agents
+founded: 2019
+hq: Palo Alto
+stage: Series D+
 logo:
   file: logos/startups/glean.png
   source_url: https://cdn.prod.website-files.com/6127a84dfe068e153ef20572/67189bfac8da27b3a70ddd93_256%20x%20256%20Glean%20Favicon.png
   retrieved: 2026-11-18
+valuation_usd_m: 7200
 links:
   website: https://www.glean.com/
+  x: https://twitter.com/glean
+  linkedin: https://www.linkedin.com/company/gleanwork/
 last_verified: 2026-11-17
 source: glean-com
 confidence: high
@@ -39,13 +49,83 @@ found_via:
     url: https://www.generalcatalyst.com/portfolio
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Saasrise lists a $768M growth financing on 2026-08-29 without valuation or investors; looks like cumulative total, not confirmed as a new round. No 2026 round found on a primary page. (https://www.saasrise.com/deals/glean-raises-768m-to-expand-its-enterprise-search-platform-857bac1a-8a6c-493b-be3e-96836f03d49e)"
+  - "note: Founded year not found on an opened page. (https://www.glean.com/)"
+  - "note: Page does not state pre/post; 'post' placeholder. Page shows 'Last updated Jun 10, 2025'. (https://www.glean.com/blog/glean-series-f-announcement)"
+  - "note: About page lists the four founders without roles; role field is 'Founder' only. Quote of founded line paraphrased from fetch summary. (https://www.glean.com/about)"
+field_sources:
+  valuation_usd_m: glean-2025-06
+  description: glean
+  founded: glean
+  hq: glean
+  links.x: glean
+  links.linkedin: glean
+people:
+  - person: arvind-jain
+    role: Founder
+    founder: true
+    source: glean
+    confidence: high
+  - person: vishwanath-t-r
+    role: Founder
+    founder: true
+    source: glean
+    confidence: high
+  - person: tony-gentilcore
+    role: Founder
+    founder: true
+    source: glean
+    confidence: high
+  - person: piyush-prahladka
+    role: Founder
+    founder: true
+    source: glean
+    confidence: high
+rounds:
+  - round: Series F
+    date: 2025-06-10
+    amount_usd_m: 150
+    valuation_usd_m: 7200
+    valuation_basis: post
+    leads:
+      - wellington-management
+    investors:
+      - khosla-ventures
+      - bicycle-capital
+      - geodesic-capital
+      - archerman-capital
+      - altimeter
+      - capital-one-ventures
+      - citi
+      - coatue
+      - dst-global
+      - general-catalyst
+      - iconiq
+      - ivp
+      - kleiner-perkins
+      - latitude-capital
+      - lightspeed-venture-partners
+      - sapphire-ventures
+      - sequoia-capital
+    source: glean-2025-06
+    confidence: high
 sources:
   glean-com:
     url: https://www.glean.com/
     title: Glean — one-liner source
     publisher: glean.com
+    kind: company
+    retrieved: 2026-11-18
+  glean-2025-06:
+    url: https://www.glean.com/blog/glean-series-f-announcement
+    title: Glean raises $150M Series F at $7.2B valuation
+    publisher: Glean
+    kind: company
+    published: 2025-06-10
+    retrieved: 2026-11-18
+  glean:
+    url: https://www.glean.com/about
+    title: https://www.glean.com/about
+    publisher: Glean
     kind: company
     retrieved: 2026-11-18
