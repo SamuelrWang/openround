@@ -1,18 +1,26 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: hertha-metals
 name: Hertha Metals
 one_liner: Clean iron and steel made in one step from any ore and fuel
+description: |-
+  Hertha Metals makes iron and steel from ore in a single furnace step. The company says it makes American iron and steel from any grade of ore in a single step, with a pilot facility in Houston.
+
+  MIT News describes it as founded by CEO Laureen Meroueh and says she officially founded it in 2022.
 category: industrial-manufacturing
 tags:
   - steel
   - iron
+founded: 2022
+stage: Series A
 logo:
   file: logos/startups/hertha-metals.png
   source_url: https://herthametals.com/wp-content/uploads/2026/11/cropped-Hertha-Metals-Site-Icon-192x192.jpeg
   retrieved: 2026-11-18
 links:
   website: https://herthametals.com/
+  x: https://x.com/HerthaMetals
+  linkedin: http://linkedin.com/company/hertha-metals-inc
 last_verified: 2026-11-17
 source: herthametals-com
 confidence: high
@@ -24,13 +32,71 @@ found_via:
     url: https://www.breakthroughenergy.org/portfolio
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: No lead stated; ZoomInfo claims Pear led (database, conflicting). (https://www.zoominfo.com/financial/herthametalscom/1328158275)"
+  - "note: Includes $65M equity investment from the US government (not entered as investor). Mining Weekly/Engineering News cover this round (403, not opened). (https://www.miningweekly.com/article/high-purity-iron-producer-hertha-secures-133m-in-venture-capital-funding-for-single-step-production-scaling-2026-09-30)"
+  - "note: Footer address is Conroe, TX; site also says Houston, Texas; HQ not recorded. (https://herthametals.com/)"
+field_sources:
+  founded: mit-news
+  description: herthametals-com
+  links.x: herthametals-com
+  links.linkedin: herthametals-com
+people:
+  - person: laureen-meroueh
+    role: CEO
+    founder: true
+    source: mit-news
+    confidence: high
+rounds:
+  - round: Series A
+    date: 2026-09-29
+    amount_usd_m: 133.65
+    leads:
+      - khosla-ventures
+      - doerr-capital
+    investors:
+      - clean-energy-ventures
+      - pear-ventures
+      - gates-frontier
+      - global-brain
+      - toyota-ventures
+      - siemens-financial-services
+    source: dealroom-co-2026-09
+    confidence: medium
+  - round: Seed
+    date: 2026-07-12
+    amount_usd_m: 17
+    leads: []
+    investors:
+      - khosla-ventures
+      - breakthrough-energy-fellows
+      - pear-vc
+      - clean-energy-ventures
+    source: dealroom-co-2026-07
+    confidence: medium
 sources:
   herthametals-com:
     url: https://herthametals.com/
     title: Hertha Metals — one-liner source
     publisher: herthametals.com
     kind: company
+    retrieved: 2026-11-18
+  mit-news:
+    url: https://news.mit.edu/2026/new-way-make-steel-could-reduce-americas-reliance-imports-0213
+    title: https://news.mit.edu/2026/new-way-make-steel-could-reduce-americas-reliance-imports-0213
+    publisher: MIT News
+    kind: press
+    retrieved: 2026-11-18
+  dealroom-co-2026-07:
+    url: https://dealroom.co/news/138360-hertha-metals-raises-17m-seed-to-make-high-purity-iron-in-the-us/
+    title: Hertha Metals raises $17M seed to make high purity iron in the US
+    publisher: Dealroom.co
+    kind: press
+    published: 2026-07-12
+    retrieved: 2026-11-18
+  dealroom-co-2026-09:
+    url: https://dealroom.co/news/157644-hertha-metals-lands-133-65m-series-a-with-the-us-government-taking-a-sta/
+    title: Hertha Metals lands $133.65M Series A with the US government taking a stake
+    publisher: Dealroom.co
+    kind: press
+    published: 2026-09-29
     retrieved: 2026-11-18
