@@ -1,12 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: replay
 name: Replay
 one_liner: Autonomous app testing that files root-caused bug reports for every build
+description: |-
+  Replay QA is autonomous QA software: it autonomously explores every new build, reproduces the failures it finds, and sends the team evidence. The company's earlier product was a time-travel debugger.
+
+  The company says it was founded by ex-Mozilla engineers. Andreessen Horowitz published an investment post on Replay on 15 September 2021.
 category: developer-tools
 tags:
   - qa
   - testing
+founded: 2020
+stage: Series A
 logo:
   file: logos/startups/replay.png
   source_url: https://www.google.com/s2/favicons?domain=replay.io&sz=128
@@ -23,9 +29,53 @@ found_via:
 review:
   - wikidata_name_match
   - wikidata_name_match_would_drop_pre_2016
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Replay blog says it is discontinuing Replay Test Suites August 31st and reducing workforce; DevTools continues. Status operating. (https://www.replay.io/blog/a-new-direction)"
+  - "note: Wikidata name match flagged earlier; founded 2020 per company, so not pre-2016."
+  - "note: CB Insights and Crunchbase list 2021. (https://www.cbinsights.com/company/replay-1)"
+  - "note: Changelog 53 says IA Ventures led the first round. Gunderson page names a16z as lead. (https://www.replay.io/blog/changelog-53-replay-for-test-suites)"
+  - "note: Post gives no amount. Search summaries say $13M and CB Insights dates it 2022-12-02; neither opened. (https://www.cbinsights.com/company/replay-1/financials)"
+  - "note: Founded 2020 per Plushcap blog summary (medium); a search snippet of CB Insights gave 2021 (page not opened, 403). Existing wikidata_name_match flag: replay.io is the Replay QA company, not checked against Wikidata entity. (https://www.plushcap.com/companies/replay/blog/summaries/2024/07)"
+  - "note: replay.io/about says team is 'Distributed globally'; no HQ stated. (https://www.replay.io/about)"
+  - "note: Not listed on replay.io/about now; a 2021 VersionOne post titles him CEO, co-founder."
+field_sources:
+  founded: replay
+  description: replay-2
+people:
+  - person: brian-hackett
+    role: CEO
+    founder: true
+    source: replay-3
+    confidence: high
+  - person: jason-laster
+    role: Co-founder
+    founder: true
+    source: andreessen-horowitz
+    confidence: medium
+  - person: thomas-daly
+    role: Head of Product
+    founder: false
+    source: replay-3
+    confidence: high
+rounds:
+  - round: Series A
+    date: 2023-06-14
+    leads:
+      - ia-ventures
+    investors:
+      - andreessen-horowitz
+      - felicis-ventures
+      - nat-friedman
+      - guillermo-rauch
+    source: replay-2023-06
+    confidence: high
+  - round: Seed
+    date: 2021-09-17
+    amount_usd_m: 5.7
+    leads:
+      - andreessen-horowitz
+    investors: []
+    source: gunderson-dettmer-2021-09
+    confidence: medium
 sources:
   replay-io:
     url: https://replay.io/
@@ -33,3 +83,41 @@ sources:
     publisher: replay.io
     kind: company
     retrieved: 2026-11-18
+  replay:
+    url: https://www.replay.io/blog/a-new-direction
+    title: https://www.replay.io/blog/a-new-direction
+    publisher: Replay
+    kind: company
+    retrieved: 2026-11-17
+  replay-2:
+    url: https://www.replay.io/
+    title: https://www.replay.io/
+    publisher: Replay
+    kind: company
+    retrieved: 2026-11-17
+  gunderson-dettmer-2021-09:
+    url: https://www.gunder.com/news/replay-raises-5-7m-series-seed-financing
+    title: Replay Raises $5.7M Series Seed Financing
+    publisher: Gunderson Dettmer
+    kind: press
+    published: 2021-09-17
+    retrieved: 2026-11-17
+  replay-2023-06:
+    url: https://www.replay.io/blog/changelog-53-replay-for-test-suites
+    title: https://www.replay.io/blog/changelog-53-replay-for-test-suites
+    publisher: Replay
+    kind: company
+    published: 2023-06-14
+    retrieved: 2026-11-17
+  replay-3:
+    url: https://www.replay.io/about
+    title: https://www.replay.io/about
+    publisher: Replay
+    kind: company
+    retrieved: 2026-11-17
+  andreessen-horowitz:
+    url: https://a16z.com/2021/09/15/investing-in-replay/
+    title: https://a16z.com/2021/09/15/investing-in-replay/
+    publisher: Andreessen Horowitz
+    kind: press
+    retrieved: 2026-11-17

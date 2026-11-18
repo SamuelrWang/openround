@@ -1,18 +1,31 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: redpanda
 name: Redpanda
 one_liner: Streaming data platform and agentic data plane for real-time workloads
+description: |-
+  Redpanda builds a data streaming platform and an agentic data plane. Its streaming product is Kafka API-compatible with a C++ engine, Redpanda Connect offers 300+ connectors, and Redpanda SQL is a PostgreSQL-compatible distributed OLAP engine.
+
+  The company's site says Redpanda was named a Leader in G2's Fall 2026 reports and lists a founding year of 2019 in its structured data.
 category: developer-tools
 tags:
   - streaming
   - kafka
+founded: 2019
+hq: San Francisco
+stage: Series D+
 logo:
   file: logos/startups/redpanda.png
   source_url: https://cdn.prod.website-files.com/68ed36e99e31581dedf5dc7c/68fbe910c263282ff5f65171_webclip.png
   retrieved: 2026-11-18
+valuation_usd_m: 1000
+total_raised_usd_m: 265
 links:
   website: https://www.redpanda.com/
+  x: https://twitter.com/redpandadata
+  linkedin: https://www.linkedin.com/company/redpanda-data
+  github: https://github.com/redpanda-data/redpanda
+  youtube: https://www.youtube.com/@RedpandaData
 last_verified: 2026-11-17
 source: redpanda-com
 confidence: high
@@ -21,9 +34,48 @@ found_via:
     url: https://lsvp.com/companies/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Series B ($50M, GV) appears only in a search summary, not opened; not recorded."
+  - "note: Company is private; site lists no acquisition or IPO."
+  - "note: Consistent with Series C page ($165M to date incl. Series C) plus $100M Series D. (https://redpanda.com/press/redpanda-raises-100m-in-series-c-funding)"
+  - "note: Lightspeed participation is stated by Pulse 2.0, not on the Redpanda page. (https://pulse2.com/redpanda-100-million-series-d-raised-for-agentic-ai-service-for-the-enterprise/)"
+  - "note: Round valuation basis (pre/post) not stated, so left off the round."
+  - "note: Redpanda site lists its founder only in page structured data; no team page found. (https://www.redpanda.com/)"
+field_sources:
+  founded: redpanda
+  valuation_usd_m: redpanda
+  total_raised_usd_m: pulse-2-0-2025-04
+  description: redpanda-com
+  hq: redpanda-com
+  links.x: redpanda-com
+  links.linkedin: redpanda-com
+  links.github: redpanda-com
+  links.youtube: redpanda-com
+people:
+  - person: alexander-gallego
+    role: CEO
+    founder: true
+    source: redpanda-com
+    confidence: high
+rounds:
+  - round: Series D
+    date: 2025-04-03
+    amount_usd_m: 100
+    leads:
+      - gv
+    investors:
+      - lightspeed-venture-partners
+    source: redpanda
+    confidence: high
+  - round: Series C
+    date: 2023-06-27
+    amount_usd_m: 100
+    leads:
+      - lightspeed-venture-partners
+    investors:
+      - gv
+      - haystack-vc
+    source: redpanda-2023-06
+    confidence: high
 sources:
   redpanda-com:
     url: https://www.redpanda.com/
@@ -31,3 +83,23 @@ sources:
     publisher: redpanda.com
     kind: company
     retrieved: 2026-11-18
+  redpanda:
+    url: https://www.redpanda.com/press/redpanda-raises-100m-launches-enterprise-agentic-ai-platform
+    title: https://www.redpanda.com/press/redpanda-raises-100m-launches-enterprise-agentic-ai-platform
+    publisher: Redpanda
+    kind: company
+    retrieved: 2026-11-17
+  pulse-2-0-2025-04:
+    url: https://pulse2.com/redpanda-100-million-series-d-raised-for-agentic-ai-service-for-the-enterprise/
+    title: https://pulse2.com/redpanda-100-million-series-d-raised-for-agentic-ai-service-for-the-enterprise/
+    publisher: Pulse 2.0
+    kind: press
+    published: 2025-04-04
+    retrieved: 2026-11-17
+  redpanda-2023-06:
+    url: https://redpanda.com/press/redpanda-raises-100m-in-series-c-funding
+    title: https://redpanda.com/press/redpanda-raises-100m-in-series-c-funding
+    publisher: Redpanda
+    kind: company
+    published: 2023-06-27
+    retrieved: 2026-11-17

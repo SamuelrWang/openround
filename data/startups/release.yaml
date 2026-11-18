@@ -3,11 +3,15 @@ tier: tracked
 id: release
 name: Release
 one_liner: Ephemeral full-stack preview environments for every pull request and AI agent
+description: |-
+  Release delivers staging environments as a service: a staging environment is automatically generated with every pull request, removing the bottleneck of having a single shared staging environment.
+
+  The company went through Y Combinator in the Winter 2020 batch. Its YC page lists launches of Release AI and Instant Datasets.
 category: developer-tools
 tags:
   - preview-environments
-founded: 2020
-founded_basis: accelerator_batch
+founded: 2019
+hq: Los Angeles
 stage: Undisclosed
 links:
   website: https://release.com/
@@ -25,8 +29,56 @@ review:
   - wikidata_name_match
   - wikidata_name_match_would_drop_pre_2016
   - needs description
+  - "note: A DBTA headline says ReleaseHub raised 27 million; Release's own post says $20M Series A after $2.7M seed. Not resolved. (https://www.dbta.com/Editorial/News-Flashes/ReleaseHub-Raises-27-Million-in-Funding-Round-Debuts-Environments-as-a-Service-Platform-146628.aspx)"
+  - "note: Earlier Wikidata name match flag (pre-2016) is not supported here: YC page states founded 2019. (https://www.ycombinator.com/companies/release)"
+  - "note: Series A page says the seed closed April 2020; seed post is dated April 2021. (https://release.com/blog/releasehub-20-million-series-a-led-by-crv)"
+  - "note: Existing record has founded 2020 from the YC batch year; YC page states Founded: 2019. Existing wikidata_name_match review flag not resolved here. (https://www.ycombinator.com/companies/release)"
+  - "note: release.com is JS-rendered; only the page title was readable (Ephemeral Preview Environments for Shipping with AI), consistent with the YC description. No socials found on it. (https://release.com/)"
 field_sources:
   founded: y-combinator
+  description: y-combinator
+  hq: y-combinator
+people:
+  - person: david-giffin
+    role: Founder
+    founder: true
+    source: y-combinator
+    confidence: medium
+  - person: erik-landerholm
+    role: Founder
+    founder: true
+    source: y-combinator
+    confidence: medium
+  - person: tommy-mcclung
+    role: Founder
+    founder: true
+    source: y-combinator
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2021-10-04
+    amount_usd_m: 20
+    leads:
+      - crv
+    investors:
+      - sequoia-capital
+      - y-combinator
+      - bow-capital
+      - artisanal-ventures
+      - hack-vc
+      - amit-agarwal
+      - bill-clerico
+      - chase-gilbert
+    source: release-2021-10
+    confidence: high
+  - round: Seed
+    date: 2021-04-29
+    amount_usd_m: 2.7
+    leads:
+      - sequoia-capital
+    investors: []
+    source: release-2021-04
+    confidence: high
 programs:
   - program: y-combinator
     batch: W20
@@ -46,3 +98,17 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
+  release-2021-04:
+    url: https://release.com/blog/releasehub-sequoia-funded
+    title: https://release.com/blog/releasehub-sequoia-funded
+    publisher: Release
+    kind: company
+    published: 2021-04-29
+    retrieved: 2026-11-17
+  release-2021-10:
+    url: https://release.com/blog/releasehub-20-million-series-a-led-by-crv
+    title: https://release.com/blog/releasehub-20-million-series-a-led-by-crv
+    publisher: Release
+    kind: company
+    published: 2021-10-04
+    retrieved: 2026-11-17
