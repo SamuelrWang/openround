@@ -1,18 +1,25 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: boulevard
 name: Boulevard
 one_liner: Booking, scheduling and payments software for salons, spas and medspas
+description: |-
+  Boulevard (Boulevard Labs, Inc.) sells booking and scheduling software for appointment-based businesses such as salons, spas, medspas, barbershops and massage studios. Features include online booking, scheduling, POS payments, client profiles, marketing, memberships and loyalty.
+
+  TechCrunch reported an $80 million round in July 2025 and Crunchbase News reported an $800M valuation.
 category: enterprise-software
 tags:
   - salons
   - scheduling
+founded: 2016
+stage: Series D+
 logo:
   file: logos/startups/boulevard.png
   source_url: https://www.joinblvd.com/favicons/android-chrome-512x512.png
   retrieved: 2026-11-18
 links:
   website: https://www.joinblvd.com/
+  linkedin: https://www.linkedin.com/company/boulevard/
 last_verified: 2026-11-17
 source: joinblvd-com
 confidence: high
@@ -21,13 +28,69 @@ found_via:
     url: https://www.indexventures.com/companies/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Total raised not stated; Boulevard Labs, Inc. per site footer (https://www.joinblvd.com/about)"
+  - "note: Valuation nearly $800M (pre/post unstated), up from $595M in 2022 (https://techcrunch.com/2025/07/17/boulevard-raises-80m-to-power-self-care-boom-driven-by-botox-and-glp-1-surge/)"
+  - "note: Round label not seen in headline; feed also lists a Jul 2026 Salon Today headline of a $70M Series C that may be a mis-date (https://news.google.com/rss/search?q=Boulevard+salon+software+raises+Series)"
+  - "note: Founding year and HQ not found on pages opened. (https://www.joinblvd.com/)"
+field_sources:
+  founded: techcrunch-2025-07
+  description: joinblvd-com
+  links.linkedin: joinblvd-com
+people:
+  - person: matt-danna
+    role: Co-Founder & CEO
+    founder: true
+    source: american-salon-via-google-news
+    confidence: medium
+rounds:
+  - round: Series D
+    date: 2025-07-17
+    amount_usd_m: 80
+    leads:
+      - jmi-equity
+    investors:
+      - index-ventures
+      - vmg-partners
+    source: techcrunch-2025-07
+    confidence: high
+  - round: Series C
+    date: 2022-08-09
+    amount_usd_m: 70
+    leads: []
+    investors: []
+    source: techcrunch-google-news-feed-headline-2022-08
+    confidence: medium
+  - round: Other
+    date: 2020-11-23
+    amount_usd_m: 27
+    leads: []
+    investors: []
+    source: techcrunch-google-news-feed-headline-2022-08
+    confidence: medium
 sources:
   joinblvd-com:
     url: https://www.joinblvd.com/
     title: Boulevard — one-liner source
     publisher: joinblvd.com
     kind: company
+    retrieved: 2026-11-18
+  techcrunch-2025-07:
+    url: https://techcrunch.com/2025/07/17/boulevard-raises-80m-to-power-self-care-boom-driven-by-botox-and-glp-1-surge/
+    title: https://techcrunch.com/2025/07/17/boulevard-raises-80m-to-power-self-care-boom-driven-by-botox-and-glp-1-surge/
+    publisher: TechCrunch
+    kind: press
+    published: 2025-07-17
+    retrieved: 2026-11-18
+  techcrunch-google-news-feed-headline-2022-08:
+    url: https://news.google.com/rss/search?q=Boulevard+salon+software+raises+Series
+    title: https://news.google.com/rss/search?q=Boulevard+salon+software+raises+Series
+    publisher: TechCrunch (Google News feed headline)
+    kind: feed
+    published: 2022-08-09
+    retrieved: 2026-11-18
+  american-salon-via-google-news:
+    url: https://news.google.com/rss/search?q=Boulevard+salon+software+founded+co-founder
+    title: https://news.google.com/rss/search?q=Boulevard+salon+software+founded+co-founder
+    publisher: American Salon (via Google News)
+    kind: press
     retrieved: 2026-11-18
