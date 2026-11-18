@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: theorycraft-games
 name: Theorycraft Games
 one_liner: Game studio founded by veterans of Blizzard, Riot and Bungie
@@ -11,6 +11,8 @@ category: media-gaming
 tags:
   - game-studio
 founded: 2020
+hq: Seattle
+stage: Series B
 links:
   website: https://www.theorycraftgames.com/
   x: https://x.com/theorycraft_inc
@@ -26,20 +28,60 @@ found_via:
 review:
   - "note: Investors not named in feed (headline only). Site lists a16z as found_via source. (https://news.google.com/rss/search?q=Theorycraft+Games+raised)"
   - "note: No founders named on company site; Wikipedia page URL returned 404. Founders not found this run. (https://www.theorycraftgames.com/)"
-  - "not promoted: no inclusion signal"
+  - "note: Startupintros lists total raised $126M, inconsistent with $37.5M + $50M = $87.5M in press; total not recorded. (https://startupintros.com/news/theorycraft-games-series-b-2022-09)"
+  - "note: Launch round described as raised 'last year' relative to Sept 2022 article; exact date not seen. (https://gameworldobserver.com/2022/09/22/theorycraft-games-loki-50-million-competitive-pvp-game)"
+  - "note: Press release gives founding as December 2020; GamesDaily quotes the company saying November 2020. (https://www.gamedaily.biz/?p=510)"
 field_sources:
   founded: theorycraftgames-com
   description: theorycraftgames-com
   links.x: theorycraftgames-com
   links.linkedin: theorycraftgames-com
   links.youtube: theorycraftgames-com
+  hq: built-in-seattle
+people:
+  - person: joe-tung
+    role: CEO
+    founder: true
+    source: triple-point-pr
+    confidence: medium
+  - person: mike-tipul
+    role: Co-founder
+    founder: true
+    source: triple-point-pr
+    confidence: medium
+  - person: michael-evans
+    role: Co-founder
+    founder: true
+    source: triple-point-pr
+    confidence: medium
+  - person: areeb-pirani
+    role: Co-founder
+    founder: true
+    source: triple-point-pr
+    confidence: medium
+  - person: moby-francke
+    role: Co-founder
+    founder: true
+    source: triple-point-pr
+    confidence: medium
 rounds:
   - round: Series B
     date: 2022-09-22
     amount_usd_m: 50
     leads: []
-    investors: []
+    investors:
+      - makers-fund
+      - nea
+      - a16z
     source: business-wire-2022-09
+    confidence: medium
+  - round: Other
+    date: "2021"
+    amount_usd_m: 37.5
+    leads:
+      - netease
+    investors: []
+    source: game-world-observer-2021
     confidence: medium
 sources:
   theorycraftgames-com:
@@ -54,4 +96,23 @@ sources:
     publisher: Business Wire
     kind: press
     published: 2022-09-22
+    retrieved: 2026-11-18
+  built-in-seattle:
+    url: https://builtinseattle.com/company/theorycraft-games
+    title: https://builtinseattle.com/company/theorycraft-games
+    publisher: Built In Seattle
+    kind: database
+    retrieved: 2026-11-18
+  game-world-observer-2021:
+    url: https://gameworldobserver.com/2022/09/22/theorycraft-games-loki-50-million-competitive-pvp-game
+    title: Theorycraft Games raises $50 million (Game World Observer)
+    publisher: Game World Observer
+    kind: press
+    published: "2021"
+    retrieved: 2026-11-18
+  triple-point-pr:
+    url: https://pressreleases.triplepointpr.com/2022/05/06/theorycraft-games-expands-its-supergroup-of-developers-with-leads-from-smash-hits-legends-of-runeterra-and-arcane/
+    title: https://pressreleases.triplepointpr.com/2022/05/06/theorycraft-games-expands-its-supergroup-of-developers-with-leads-from-smash-hits-legends-of-runeterra-and-arcane/
+    publisher: Triple Point PR
+    kind: press
     retrieved: 2026-11-18

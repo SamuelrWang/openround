@@ -1,12 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: voyce-me
 name: Voyce.me
 one_liner: Free reading app for English-originated webcomics, webnovels, manga and manhwa
+description: |-
+  Voyce.me is a reading platform for webcomics, webnovels, manga and manhwa. It describes itself as the largest studio creating English-original manga and webtoons in North America.
+
+  It raised a $10 million seed round in August 2024 with Redpoint Ventures leading, after an earlier $2.5 million round reported in November 2022.
 category: media-gaming
 tags:
   - webcomics
   - webnovels
+founded: 2020
+stage: Seed
+total_raised_usd_m: 10
 links:
   website: https://www.voyce.me/
 last_verified: 2026-11-17
@@ -19,16 +26,30 @@ found_via:
 review:
   - "note: Headline says Redpoint-backed; lead not stated. (https://news.google.com/rss/search?q=Voyce.me+webcomics+raised)"
   - "note: Site page rendered only a loading placeholder; no description, founders or founding year found. (https://www.voyce.me/)"
-  - needs description
-  - "not promoted: no sourced founding year"
+  - "note: Fortune/press frame $10M as total raised to date (existing record shows $10M as one round); Redpoint calls this a $5.5M seed extension. (https://fortune.com/2024/08/14/redpoint-voyceme-raised-10-million-seed-funding-anime-manga-webtoons/)"
+  - "alt: Seed 2024-08-14 amount = 10 (https://news.google.com/rss/search?q=Voyce.me+webcomics+raised)"
+field_sources:
+  total_raised_usd_m: fortune-2024-08
+  description: fortune-2024-08
+  founded: tubefilter
+people:
+  - person: dylan-telano
+    role: Founder
+    founder: true
+    source: the-beat
+    confidence: medium
 rounds:
   - round: Seed
     date: 2024-08-14
-    amount_usd_m: 10
+    amount_usd_m: 5.5
     leads: []
     investors:
       - redpoint-2
-    source: tubefilter-2022-11
+      - redpoint
+      - torch-capital
+      - red-sea-ventures
+      - clara-vista-partners
+    source: redpoint-2024-08
     confidence: medium
   - round: Other
     date: 2022-11-10
@@ -36,6 +57,16 @@ rounds:
     leads: []
     investors: []
     source: tubefilter-2022-11
+    confidence: medium
+  - round: Seed
+    date: 2022-11-10
+    amount_usd_m: 2.5
+    leads:
+      - red-sea-ventures
+    investors:
+      - torch-capital
+      - riverpark-ventures
+    source: martech-series-2022-11
     confidence: medium
 sources:
   voyce-me:
@@ -50,4 +81,37 @@ sources:
     publisher: Tubefilter
     kind: press
     published: 2022-11-10
+    retrieved: 2026-11-18
+  fortune-2024-08:
+    url: https://fortune.com/2024/08/14/redpoint-voyceme-raised-10-million-seed-funding-anime-manga-webtoons/
+    title: https://fortune.com/2024/08/14/redpoint-voyceme-raised-10-million-seed-funding-anime-manga-webtoons/
+    publisher: Fortune
+    kind: press
+    published: 2024-08-14
+    retrieved: 2026-11-18
+  tubefilter:
+    url: https://www.tubefilter.com/2022/11/10/voyce-me-anime-manga-platform-funding-seed-round-gen-z-founder/amp/
+    title: https://www.tubefilter.com/2022/11/10/voyce-me-anime-manga-platform-funding-seed-round-gen-z-founder/amp/
+    publisher: Tubefilter
+    kind: press
+    retrieved: 2026-11-18
+  redpoint-2024-08:
+    url: https://redpoint.com/start/written/the-ink-voyceme-s-usd5-5m-seed-extension-funding
+    title: "The Ink: VoyceMe's $5.5M seed extension"
+    publisher: Redpoint
+    kind: company
+    published: 2024-08-14
+    retrieved: 2026-11-18
+  martech-series-2022-11:
+    url: https://martechseries.com/technology/voyce-me-closes-seed-round-at-2-5m-with-pre-seed-lead-investor-red-sea-ventures-alongside-torch-capital-riverpark-ventures/
+    title: Voyce.me closes seed round at $2.5M with pre-seed lead investor Red Sea Ventures alongside Torch Capital, RiverPark Ventures
+    publisher: MarTech Series
+    kind: press
+    published: 2022-11-10
+    retrieved: 2026-11-18
+  the-beat:
+    url: https://www.comicsbeat.com/voyceme-manga-webtoon-platform-raises-10-million
+    title: https://www.comicsbeat.com/voyceme-manga-webtoon-platform-raises-10-million
+    publisher: The Beat
+    kind: press
     retrieved: 2026-11-18
