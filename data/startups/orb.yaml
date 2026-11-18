@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: orb
 name: Orb
 one_liner: Usage-based billing and pricing platform for software companies
@@ -11,6 +11,9 @@ category: enterprise-software
 tags:
   - billing
   - usage-based
+founded: 2021
+hq: San Francisco
+stage: Series B
 logo:
   file: logos/startups/orb.png
   source_url: https://www.withorb.com/apple-touch-icon.png
@@ -36,7 +39,9 @@ review:
   - "note: No page found stating founding year"
   - "note: Round name not stated in snippet"
   - "note: Founded year and HQ not found on pages opened. (https://www.withorb.com/about)"
-  - "not promoted: no sourced founding year"
+  - "note: No Series C found in search results; founding year not found."
+  - "note: Secondary sites say Adyen agreed to acquire Orb in June 2026 for $335M; unverified against Adyen or Orb announcement. (https://yespress.io/orb)"
+  - "alt: total_raised_usd_m = 44.1 (https://www.crowdfundinsider.com/2024/09/230231-billing-platform-orb-announces-25m-in-series-b-funding/)"
 field_sources:
   total_raised_usd_m: orb
   description: orb-2
@@ -44,12 +49,19 @@ field_sources:
   links.x: orb-2
   links.linkedin: orb-2
   links.youtube: orb-2
+  founded: pulse-2-0
+  hq: south-park-commons
 people:
   - person: alvaro-morales
     role: CEO and co-founder
     founder: true
     source: orb
     confidence: high
+  - person: kshitij-grover
+    role: CTO
+    founder: true
+    source: pulse-2-0
+    confidence: medium
 rounds:
   - round: Series B
     date: 2024-09-17
@@ -63,6 +75,7 @@ rounds:
       - south-park-commons
       - scribble-ventures
       - uncorrelated-ventures
+      - mayfield
     source: orb
     confidence: medium
   - round: Other
@@ -96,4 +109,16 @@ sources:
     title: Orb Launches with $19.1M to Enable Businesses to Unlock Revenue
     publisher: Business Wire
     kind: press
+    retrieved: 2026-11-18
+  pulse-2-0:
+    url: https://pulse2.com/orb-alvaro-morales-profile/
+    title: https://pulse2.com/orb-alvaro-morales-profile/
+    publisher: Pulse 2.0
+    kind: press
+    retrieved: 2026-11-18
+  south-park-commons:
+    url: https://spc.app.render.com/companies/orb
+    title: https://spc.app.render.com/companies/orb
+    publisher: South Park Commons
+    kind: database
     retrieved: 2026-11-18

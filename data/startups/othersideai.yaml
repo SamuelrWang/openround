@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: othersideai
 name: OthersideAI
 one_liner: AI writing assistant for content generation, research, speeches and rewriting
@@ -11,6 +11,8 @@ category: enterprise-software
 tags:
   - writing
   - ai-assistant
+founded: 2020
+stage: Seed
 logo:
   file: logos/startups/othersideai.png
   source_url: https://cdn.prod.website-files.com/63fcd79d410b22ddf397e1b8/654272554402410a71c84ab9_6405c1cabdf9c69f05b1080e_otherside_logo_symbol.webp
@@ -30,17 +32,85 @@ review:
   - status_note_unverified
   - "note: No funding or founding facts found in available sources; HyperWrite pages 404 and news feed had no funding items"
   - "note: Founders, founded year, HQ not found on company pages; not added. (https://www.hyperwriteai.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founders per Syracuse caption: Matt Shumer, Miles Feldstein, Jason Kuperberg; another source omits Feldstein. (https://library.syracuse.edu/news/othersideai-announces-funding-of-26-million/)"
+  - "note: 2023 $2.8M round: lead unclear across sources. (https://www.martechcube.com/?p=157028)"
+  - "note: Single source (yespress.io) says Shumer and Kuperberg stepped away in May 2026 and Josh Bickett became CEO; unverified. (https://yespress.io/products/hyperwrite.md)"
+  - "note: Seed round of $2.6M led by Madrona, 2020. (https://www.geekwire.com/2020/madrona-leads-2-6m-round-othersideai-startup-using-gpt-3-tech-write-automated-emails/)"
 field_sources:
   links.website: hyperwriteai-com
   description: hyperwriteai-com
   links.x: hyperwriteai-com
   links.linkedin: hyperwriteai-com
+  founded: syracuse-university-news
+people:
+  - person: matt-shumer
+    role: Co-founder
+    founder: true
+    source: syracuse-university-news-2
+    confidence: medium
+  - person: jason-kuperberg
+    role: Co-founder
+    founder: true
+    source: syracuse-university-news-2
+    confidence: medium
+  - person: miles-feldstein
+    role: Co-founder
+    founder: true
+    source: madrona
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2023-03-09
+    amount_usd_m: 2.8
+    leads: []
+    investors: []
+    source: martech-series
+    confidence: medium
+  - round: Seed
+    date: 2020-11-12
+    amount_usd_m: 2.6
+    leads:
+      - madrona-venture-group
+    investors:
+      - active-capital
+      - hustle-fund
+      - chapter-one
+    source: business-wire
+    confidence: medium
 sources:
   hyperwriteai-com:
     url: https://www.hyperwriteai.com/
     title: OthersideAI — one-liner source
     publisher: hyperwriteai.com
     kind: company
+    retrieved: 2026-11-18
+  syracuse-university-news:
+    url: https://news.syr.edu/blog/2020/11/16/launchpad-startup-othersideai-receives-2-6-million-in-seed-funding
+    title: https://news.syr.edu/blog/2020/11/16/launchpad-startup-othersideai-receives-2-6-million-in-seed-funding
+    publisher: Syracuse University News
+    kind: press
+    retrieved: 2026-11-18
+  business-wire:
+    url: https://www.businesswire.com/news/home/20201112005064/en/OthersideAI-Announces-Funding-of-2.6-Million-to-Bring-Magic-to-Your-Inbox
+    title: OthersideAI Announces Funding of $2.6 million
+    publisher: Business Wire
+    kind: company
+    retrieved: 2026-11-18
+  martech-series:
+    url: https://martechseries.com/predictive-ai/ai-platforms-machine-learning/othersideai-raises-2-8m-to-make-writing-faster-and-easier-with-personalized-ai/
+    title: OthersideAI raises $2.8M
+    publisher: MarTech Series
+    kind: press
+    retrieved: 2026-11-18
+  syracuse-university-news-2:
+    url: https://news.syr.edu/2023/12/07/former-blackstone-launchpad-duo-shine-in-forbes-30-under-30-awards-with-othersideai/
+    title: https://news.syr.edu/2023/12/07/former-blackstone-launchpad-duo-shine-in-forbes-30-under-30-awards-with-othersideai/
+    publisher: Syracuse University News
+    kind: press
+    retrieved: 2026-11-18
+  madrona:
+    url: https://www.madrona.com/announcing-othersideai-making-email-magical-through-ai/
+    title: https://www.madrona.com/announcing-othersideai-making-email-magical-through-ai/
+    publisher: Madrona
+    kind: press
     retrieved: 2026-11-18

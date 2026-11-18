@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: octane-ai
 name: Octane AI
 one_liner: AI quiz maker and analytics for Shopify brands
@@ -12,6 +12,8 @@ tags:
   - shopify
   - quizzes
 founded: 2016
+hq: San Francisco
+stage: Undisclosed
 logo:
   file: logos/startups/octane-ai.png
   source_url: http://octaneai.com/images/octane-flame.png
@@ -32,13 +34,15 @@ review:
   - category_unsure
   - "note: Investors and founded year not stated in headlines. (https://news.google.com/rss/search?q=Octane+AI+Shopify+quiz+raises+Series)"
   - "note: Founder status not stated on page (CEO and President listed); HQ not found. (http://octaneai.com/)"
-  - "not promoted: no inclusion signal"
+  - "note: Aggregators list other totals ($15.41M) and a $6.75M round; unverified. (https://www.trysignalbase.com/news/funding/octane-ai-raises-675m-seed-round-to-revolutionize-zeroparty-data-marketing-for-shopify-merchants)"
+  - "note: Product Hunt lists Matt Schlicht as CEO of Octane AI; no page opened calls him founder. Current site lists Gabriel Menezes as CEO. (https://www.producthunt.com/products/octane-ai/makers)"
 field_sources:
   description: octaneai-com
   founded: octaneai-com
   links.x: octaneai-com
   links.linkedin: octaneai-com
   links.youtube: octaneai-com
+  hq: cb-insights
 people:
   - person: gabriel-menezes
     role: CEO
@@ -50,13 +54,33 @@ people:
     founder: false
     source: octaneai-com
     confidence: high
+  - person: matt-schlicht
+    role: CEO
+    founder: false
+    source: product-hunt
+    confidence: medium
 rounds:
   - round: Other
     date: 2021-07-20
     amount_usd_m: 5
     leads: []
-    investors: []
+    investors:
+      - javelin-venture-partners
     source: business-insider-pr-newswire-via-google-news-rss-2021-07
+    confidence: medium
+  - round: Other
+    date: 2020-08-23
+    amount_usd_m: 4.25
+    leads:
+      - bullpen-capital
+    investors:
+      - general-catalyst
+      - boost-vc
+      - fjlabs
+      - mana-ventures
+      - nelstone-ventures
+      - true-search
+    source: pulse-2-0
     confidence: medium
 sources:
   octaneai-com:
@@ -71,4 +95,22 @@ sources:
     publisher: Business Insider / PR Newswire (via Google News RSS)
     kind: feed
     published: 2021-07-20
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/octane-ai
+    title: https://www.cbinsights.com/company/octane-ai
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  pulse-2-0:
+    url: https://pulse2.com/octane-ai-4-25-million-funding/
+    title: "Octane AI: $4.25 Million Funding And Shoppable Quiz Launches"
+    publisher: Pulse 2.0
+    kind: press
+    retrieved: 2026-11-18
+  product-hunt:
+    url: https://www.producthunt.com/products/octane-ai/makers
+    title: https://www.producthunt.com/products/octane-ai/makers
+    publisher: Product Hunt
+    kind: database
     retrieved: 2026-11-18
