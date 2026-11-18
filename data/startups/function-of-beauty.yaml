@@ -1,17 +1,23 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: tracked
+tier: discovered
 id: function-of-beauty
 name: Function of Beauty
 one_liner: Custom shampoo, conditioner and treatments formulated for your hair type
+description: |-
+  Function of Beauty is a customized beauty brand making hair, skin and body care products at the intersection of tech and beauty. Its stated aim is to democratize custom beauty.
+
+  The company was part of Y Combinator's Winter 2016 batch and is based in New York City. Y Combinator lists a team of 300.
 category: commerce-marketplaces
 tags:
   - beauty
   - hair-care
-founded: 2016
-founded_basis: accelerator_batch
+founded: 2015
+hq: New York City, NY
 stage: Undisclosed
 links:
   website: https://functionofbeauty.com/
+  x: https://twitter.com/fxofbeauty
+  linkedin: https://www.linkedin.com/company/10877282
 last_verified: 2026-11-17
 source: functionofbeauty-com
 confidence: high
@@ -20,9 +26,49 @@ found_via:
     url: https://www.ycombinator.com/companies/function-of-beauty
     retrieved: 2026-11-17
 review:
-  - needs description
+  - "note: Founded 2015 per Beauty Independent and YC page (YC batch W16); existing record 2016 is batch-derived. (https://www.ycombinator.com/companies/function-of-beauty)"
+  - "note: Page says valued at over $110 million in 2017; basis not stated. (https://www.beautyindependent.com/l-catterton-invests-150m-in-product-personalization-leader-function-of-beauty/)"
+  - "note: YC page names the chief scientist as both Hien Kaplan and 'cosmetic chemist Hien Nguyen' in the founder story. (https://www.ycombinator.com/companies/function-of-beauty)"
+  - "demoted from tracked: pre-2016 (founded 2015)"
+  - "not promoted: pre-2016 (founded 2015)"
 field_sources:
   founded: y-combinator
+  description: y-combinator
+  hq: y-combinator
+  links.x: y-combinator
+  links.linkedin: y-combinator
+people:
+  - person: zahir-dossa
+    role: Founder/CEO
+    founder: true
+    source: y-combinator
+    confidence: medium
+  - person: hien-kaplan
+    role: Founder/Chief Scientist
+    founder: true
+    source: y-combinator
+    confidence: medium
+  - person: joshua-maciejewski
+    role: Founder/COO
+    founder: true
+    source: y-combinator
+    confidence: medium
+rounds:
+  - round: Series B
+    date: 2020-12-02
+    amount_usd_m: 150
+    leads:
+      - l-catterton
+    investors: []
+    source: beauty-independent-2020-12
+    confidence: high
+  - round: Series A
+    date: "2017"
+    amount_usd_m: 12
+    leads: []
+    investors: []
+    source: beauty-independent-2020-12
+    confidence: medium
 programs:
   - program: y-combinator
     batch: W16
@@ -46,4 +92,11 @@ sources:
     title: Y Combinator company directory (batch Winter 2016)
     publisher: Y Combinator
     kind: database
+    retrieved: 2026-11-18
+  beauty-independent-2020-12:
+    url: https://www.beautyindependent.com/l-catterton-invests-150m-in-product-personalization-leader-function-of-beauty/
+    title: L Catterton Invests $150M In Product Personalization Leader Function Of Beauty
+    publisher: Beauty Independent
+    kind: press
+    published: 2020-12-02
     retrieved: 2026-11-18
