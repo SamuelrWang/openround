@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: unblocked
 name: Unblocked
 one_liner: Gives AI coding agents trusted context across code, conversations, issues and docs
@@ -7,6 +7,9 @@ category: developer-tools
 tags:
   - coding-agents
   - context
+founded: 2021
+stage: Series A
+total_raised_usd_m: 30
 links:
   website: https://getunblocked.com/
 last_verified: 2026-11-17
@@ -17,9 +20,25 @@ found_via:
     url: https://www.firstround.com/companies
     retrieved: 2026-11-17
 review:
+  - "note: Founded year conflict: AI Engineer says 2021; The Logic says Pilarinos started Unblocked in January 2022. (https://thelogic.co/?p=2129437)"
+  - "note: Total raised conflict: TechCrunch $30M vs The Logic US$28M to date. (https://thelogic.co/?p=2129437)"
+  - "note: Amount is USD 20M (CAD 27.5M per BetaKit headline). Company blog page metadata shows 2025-05-23; TechCrunch dated May 6, BetaKit May 7. (https://getunblocked.com/blog/series-a/)"
+  - "note: Earlier seed investors named by TechCrunch: Amplify Partners, First Round Capital, XYZ Capital; seed date/amount not stated. (https://www.techcrunch.com/2025/05/06/unblocked-raises-20-million-for-its-ai-assistant-to-help-devs-understand-legacy-codebases)"
   - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+field_sources:
+  founded: ai-engineer
+  total_raised_usd_m: techcrunch-2025-05
+rounds:
+  - round: Series A
+    date: 2025-05-07
+    amount_usd_m: 20
+    leads:
+      - b-capital
+    investors:
+      - radical-ventures
+      - artisanal-ventures
+    source: betakit-2025-05
+    confidence: medium
 sources:
   getunblocked-com:
     url: https://getunblocked.com/
@@ -27,3 +46,23 @@ sources:
     publisher: getunblocked.com
     kind: company
     retrieved: 2026-11-18
+  ai-engineer:
+    url: https://www.ai.engineer/orgs/unblocked
+    title: Unblocked | AI Engineer
+    publisher: AI Engineer
+    kind: press
+    retrieved: 2026-11-17
+  techcrunch-2025-05:
+    url: https://www.techcrunch.com/2025/05/06/unblocked-raises-20-million-for-its-ai-assistant-to-help-devs-understand-legacy-codebases
+    title: Unblocked raises $20 million
+    publisher: TechCrunch
+    kind: press
+    published: 2025-05-06
+    retrieved: 2026-11-17
+  betakit-2025-05:
+    url: https://betakit.com/unblocked-raises-27-5-million-series-a-to-make-sure-developers-actually-understand-their-code/
+    title: Unblocked raises $27.5 million Series A
+    publisher: BetaKit
+    kind: press
+    published: 2025-05-07
+    retrieved: 2026-11-17

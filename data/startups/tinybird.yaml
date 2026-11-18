@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: tinybird
 name: Tinybird
 one_liner: Managed ClickHouse for shipping analytical features faster
@@ -7,6 +7,8 @@ category: developer-tools
 tags:
   - clickhouse
   - analytics
+founded: 2019
+stage: Series B
 logo:
   file: logos/startups/tinybird.png
   source_url: https://www.google.com/s2/favicons?domain=www.tinybird.co&sz=128
@@ -22,9 +24,24 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "note: Nordic9 pages report an earlier $37M Series A (CRV, Singular) and $3M seed (Crane.vc, angels) but give no date; not recorded as rounds. (https://nordic9.com/news/tinybird-raised-a-37-million-series-a-round-led-by-crv-and-singular-ventures)"
+  - "note: SiliconANGLE repeats a TechCrunch report that a source put Tinybird at $240 million; unconfirmed, not recorded. (https://siliconangle.com/?p=660829)"
+  - "note: Company blog page also shows a later date (Apr 24, 2025) in page metadata; announcement date taken as 2024-06-17 per page and SiliconANGLE. (https://guides.tinybird.co/blog-posts/announcing-tinybird-series-b)"
   - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+field_sources:
+  founded: stacksync
+rounds:
+  - round: Series B
+    date: 2024-06-17
+    amount_usd_m: 30
+    leads:
+      - balderton-capital
+    investors:
+      - crv
+      - singular
+      - crane
+    source: tinybird-2024-06
+    confidence: high
 sources:
   tinybird-co:
     url: https://www.tinybird.co/
@@ -32,3 +49,16 @@ sources:
     publisher: tinybird.co
     kind: company
     retrieved: 2026-11-18
+  stacksync:
+    url: https://stacksync.com/blog/the-telecom-engineers-who-went-small-the-origin-story-of-tinybird
+    title: "The Telecom Engineers Who Went Small: The Origin Story of Tinybird"
+    publisher: StackSync
+    kind: press
+    retrieved: 2026-11-17
+  tinybird-2024-06:
+    url: https://guides.tinybird.co/blog-posts/announcing-tinybird-series-b
+    title: $30M to lead the shift to real-time data
+    publisher: Tinybird
+    kind: company
+    published: 2024-06-17
+    retrieved: 2026-11-17

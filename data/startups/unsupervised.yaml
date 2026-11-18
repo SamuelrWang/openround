@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: unsupervised
 name: Unsupervised
 one_liner: Harnesses, workflows and checks that make agent autonomy trustworthy
@@ -7,6 +7,8 @@ category: developer-tools
 tags:
   - agents
   - observability
+founded: 2017
+stage: Series B
 logo:
   file: logos/startups/unsupervised.png
   source_url: https://www.google.com/s2/favicons?domain=www.unsupervised.com&sz=128
@@ -21,9 +23,33 @@ found_via:
     url: https://www.coatue.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "note: 2019 round: BizWest (paywalled) says first round, equity and SAFE sales from seven investors per SEC filings; series not stated, recorded as Other. (https://bizwest.com/2019/09/12/ai-analysis-firm-unsupervised-com-raises-12-75m-in-initial-funding/)"
+  - "note: Tracker one-liner describes agent harnesses; company site unsupervised.com says it builds tools for agentic engineering and data analysis and cites results since 2021, consistent with the same Unsupervised Inc. as the 2021 analytics startup. (https://www.unsupervised.com/)"
+  - "note: SiliconANGLE says total raised more than $55 million (not an exact figure, not recorded). (https://siliconangle.com/?p=544330)"
   - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+field_sources:
+  founded: cb-insights
+rounds:
+  - round: Series B
+    date: 2021-04-23
+    amount_usd_m: 35
+    leads:
+      - cathay-innovation
+      - signalfire
+    investors:
+      - coatue
+      - eniac-ventures
+      - nextgen-venture-partners
+      - elad-gil
+    source: siliconangle-2021-04
+    confidence: medium
+  - round: Other
+    date: 2019-09-12
+    amount_usd_m: 12.75
+    leads: []
+    investors: []
+    source: bizwest-2019-09
+    confidence: medium
 sources:
   unsupervised-com:
     url: https://www.unsupervised.com/
@@ -31,3 +57,23 @@ sources:
     publisher: unsupervised.com
     kind: company
     retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/unsupervisedcom
+    title: Unsupervised - CB Insights
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-17
+  bizwest-2019-09:
+    url: https://bizwest.com/2019/09/12/ai-analysis-firm-unsupervised-com-raises-12-75m-in-initial-funding/
+    title: AI analysis firm Unsupervised.com raises $12.75M in initial funding
+    publisher: BizWest
+    kind: press
+    published: 2019-09-12
+    retrieved: 2026-11-17
+  siliconangle-2021-04:
+    url: https://siliconangle.com/?p=544330
+    title: Unsupervised raises $35M
+    publisher: SiliconANGLE
+    kind: press
+    published: 2021-04-23
+    retrieved: 2026-11-17

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: trunk
 name: Trunk
 one_liner: Merge queue and CI tooling that skips jobs and quarantines flaky tests
@@ -7,6 +7,8 @@ category: developer-tools
 tags:
   - ci
   - merge-queue
+founded: 2021
+stage: Series A
 logo:
   file: logos/startups/trunk.svg
   source_url: https://trunk.io/favicon.svg
@@ -24,9 +26,27 @@ found_via:
     url: https://initialized.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "note: Conflict on lead: company says led by Initialized Capital with a16z participating; SiliconANGLE says Initialized and Andreessen Horowitz co-led. (https://siliconangle.com/2022/04/05/trunk-raises-25m-build-developer-experience-box-platform/)"
+  - "note: SiliconANGLE mentions $3.5M seed (a16z); no seed page opened, not recorded. CB Insights page (not used) shows a later $2.83M Series A-II and $31.35M total. (https://www.cbinsights.com/company/trunk-technologies)"
   - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+field_sources:
+  founded: siliconangle-2022-04
+rounds:
+  - round: Series A
+    date: 2022-04-05
+    amount_usd_m: 25
+    leads:
+      - initialized-capital
+    investors:
+      - a16z
+      - haystack-ventures
+      - garage-capital
+      - tom-preston-werner
+      - geoffrey-schmidt
+      - oleg-rogynskyy
+      - nicolas-dessaigne
+    source: trunk-2022-04
+    confidence: high
 sources:
   trunk-io:
     url: https://trunk.io/
@@ -34,3 +54,17 @@ sources:
     publisher: trunk.io
     kind: company
     retrieved: 2026-11-18
+  siliconangle-2022-04:
+    url: https://siliconangle.com/2022/04/05/trunk-raises-25m-build-developer-experience-box-platform/
+    title: Trunk raises $25M to build a developer experience platform
+    publisher: SiliconANGLE
+    kind: press
+    published: 2022-04-05
+    retrieved: 2026-11-17
+  trunk-2022-04:
+    url: https://trunk.io/blog/trunk-raises-25m-to-build-a-unified-devex-platform
+    title: Trunk raises $25M to build a unified DevEx Platform
+    publisher: Trunk
+    kind: company
+    published: 2022-04-05
+    retrieved: 2026-11-17

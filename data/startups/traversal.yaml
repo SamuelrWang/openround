@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: traversal
 name: Traversal
 one_liner: AI SRE that triages alerts, finds root cause and resolves incidents
@@ -7,10 +7,14 @@ category: developer-tools
 tags:
   - sre
   - incident-response
+founded: 2023
+stage: Series B
 logo:
   file: logos/startups/traversal.png
   source_url: https://cdn.prod.website-files.com/69b7cf82f441917cfe884de9/6a62261fefb70c2b16089feb_traversal-webclip.png
   retrieved: 2026-11-18
+valuation_usd_m: 1000
+total_raised_usd_m: 173
 links:
   website: https://www.traversal.com/
 last_verified: 2026-11-17
@@ -24,9 +28,39 @@ found_via:
     url: https://sequoiacap.com/our-companies
     retrieved: 2026-11-17
 review:
+  - "note: $48M is one combined figure for seed and Series A (Sequoia led seed, Kleiner Perkins led Series A per the company post); split not stated, so recorded as Other. (https://traversal.com/blog/launch-announcement)"
+  - "note: Company llms.txt lists Series A and about $53M total funding, older than the Nov 2026 Series B ($173M total per Pulse 2.0). (https://www.traversal.com/llms.txt)"
+  - "note: Series B rests on a single press source (Pulse 2.0); valuation basis not stated, so not put on the round. (https://pulse2.com/traversal-raises-120-million-at-1-billion-valuation-to-expand-ai-site-reliability-engineering-platform/)"
   - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+field_sources:
+  founded: traversal
+  valuation_usd_m: pulse-2-0-2026-11
+  total_raised_usd_m: pulse-2-0-2026-11
+rounds:
+  - round: Series B
+    date: 2026-11-03
+    amount_usd_m: 120
+    leads:
+      - kleiner-perkins
+      - redpoint
+      - khosla-ventures
+    investors:
+      - sequoia-capital
+      - battery-ventures
+      - amex-ventures
+    source: pulse-2-0-2026-11
+    confidence: medium
+  - round: Other
+    date: 2025-06-18
+    amount_usd_m: 48
+    leads:
+      - sequoia-capital
+      - kleiner-perkins
+    investors:
+      - nfdg
+      - hanabi
+    source: siliconangle-2025-06
+    confidence: medium
 sources:
   traversal-com:
     url: https://www.traversal.com/
@@ -34,3 +68,23 @@ sources:
     publisher: traversal.com
     kind: company
     retrieved: 2026-11-18
+  traversal:
+    url: https://www.traversal.com/llms.txt
+    title: Traversal llms.txt
+    publisher: Traversal
+    kind: company
+    retrieved: 2026-11-17
+  pulse-2-0-2026-11:
+    url: https://pulse2.com/traversal-raises-120-million-at-1-billion-valuation-to-expand-ai-site-reliability-engineering-platform/
+    title: Traversal Raises $120 Million At $1 Billion Valuation
+    publisher: Pulse 2.0
+    kind: press
+    published: 2026-11-03
+    retrieved: 2026-11-17
+  siliconangle-2025-06:
+    url: https://siliconangle.com/?p=700984
+    title: Traversal launches with $48M
+    publisher: SiliconANGLE
+    kind: press
+    published: 2025-06-18
+    retrieved: 2026-11-17

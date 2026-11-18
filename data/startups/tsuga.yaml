@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: tsuga
 name: Tsuga
 one_liner: Bring-your-own-cloud observability for logs, metrics, traces and APM
@@ -7,6 +7,8 @@ category: developer-tools
 tags:
   - observability
   - byoc
+founded: 2024
+stage: Series A
 logo:
   file: logos/startups/tsuga.svg
   source_url: https://www.tsuga.com/icon.svg?icon.0ylhi11_0316u.svg
@@ -21,9 +23,36 @@ found_via:
     url: https://www.generalcatalyst.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "note: Seed was EUR 8.7 million; no USD figure on the page, so amount left out. (https://pulse2.com/tsuga-e8-7-million-raised-to-help-enterprises-manage-rapidly-increasing-data-volumes)"
+  - "note: Pulse 2.0 also lists Picus Capital and Databricks as Series A backers; company release does not, so not recorded. (https://pulse2.com/tsuga-raises-35-million-series-a-to-build-ai-native-resilient-observability-platform/)"
   - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+field_sources:
+  founded: tsuga-2026-06
+rounds:
+  - round: Series A
+    date: 2026-06-23
+    amount_usd_m: 35
+    leads:
+      - singular
+    investors:
+      - general-catalyst
+      - dst-global-partners
+      - quantumlight
+    source: tsuga-2026-06
+    confidence: high
+  - round: Seed
+    date: 2025-11-06
+    leads:
+      - general-catalyst
+    investors:
+      - singular
+      - amjad-masad
+      - charles-gorintin
+      - jonathan-benhamou
+      - olivier-bonnet
+      - philippe-corrot
+    source: pulse-2-0-2025-11
+    confidence: medium
 sources:
   tsuga-com:
     url: https://www.tsuga.com/
@@ -31,3 +60,17 @@ sources:
     publisher: tsuga.com
     kind: company
     retrieved: 2026-11-18
+  tsuga-2026-06:
+    url: https://www.tsuga.com/resources/blog/pr/tsuga-raises-35-million-series-a
+    title: "Press release: Tsuga raises $35 million Series A"
+    publisher: Tsuga
+    kind: company
+    published: 2026-06-23
+    retrieved: 2026-11-17
+  pulse-2-0-2025-11:
+    url: https://pulse2.com/tsuga-e8-7-million-raised-to-help-enterprises-manage-rapidly-increasing-data-volumes
+    title: "Tsuga: EUR 8.7 Million Raised"
+    publisher: Pulse 2.0
+    kind: press
+    published: 2025-11-06
+    retrieved: 2026-11-17
