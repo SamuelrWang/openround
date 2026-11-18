@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: siterx
 name: SiteRx
 one_liner: Healthcare research organization expanding access to clinical trials
@@ -10,10 +10,14 @@ description: |-
 category: healthcare
 tags:
   - clinical-trials
+founded: 2018
+hq: New York, NY
+stage: Series B
 logo:
   file: logos/startups/siterx.png
   source_url: https://siterx.com/wp-content/uploads/2024/12/cropped-favicon-1-192x192.png
   retrieved: 2026-11-18
+total_raised_usd_m: 10
 links:
   website: https://siterx.com/
 last_verified: 2026-11-17
@@ -26,16 +30,45 @@ found_via:
 review:
   - "note: No funding or founding-year page found (Google News RSS returned nothing relevant; about page 404). (https://news.google.com/rss/search?q=SiteRx+clinical+trials+raised)"
   - "note: Founded year and HQ not stated on siterx.com about page. (https://siterx.com/about/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Conflict: CB Insights lists latest round as Series A $6.07M on 2020-09-15; Caplight lists Series B on 2021-11-03 (amount paywalled). Both kept as separate rounds. (https://www.cbinsights.com/company/siterx/financials)"
+  - "note: A CB Insights comparison page lists 2014 and Morrisville, NC; possibly a different entity, not used. (https://www.cbinsights.com/compare/evolution-research-group-vs-siterx)"
+  - "alt: founded = 2019 (https://www.boringbusinessnerd.com/startups/siterx)"
 field_sources:
   description: siterx
+  founded: caplight
+  total_raised_usd_m: caplight
+  hq: zoominfo
 people:
   - person: seth-goodman
     role: CEO and Founder
     founder: true
     source: siterx
     confidence: high
+rounds:
+  - round: Series B
+    date: 2021-11-03
+    leads: []
+    investors:
+      - 01-advisors
+      - first-round-capital
+      - valor-equity-partners
+      - cofound-partners
+    source: caplight
+    confidence: medium
+  - round: Series A
+    date: 2020-09-15
+    amount_usd_m: 6.07
+    leads: []
+    investors: []
+    source: cb-insights
+    confidence: medium
+  - round: Pre-seed
+    date: 2019-06
+    leads: []
+    investors:
+      - eugene-m-lang-entrepreneurial-initiative-fund
+    source: caplight
+    confidence: medium
 sources:
   siterx-com:
     url: https://siterx.com/
@@ -48,4 +81,22 @@ sources:
     title: https://siterx.com/about/
     publisher: SiteRx
     kind: company
+    retrieved: 2026-11-18
+  caplight:
+    url: https://www.caplight.com/company/siterx
+    title: https://www.caplight.com/company/siterx
+    publisher: Caplight
+    kind: database
+    retrieved: 2026-11-18
+  zoominfo:
+    url: https://www.zoominfo.com/c/siterx/479893060
+    title: https://www.zoominfo.com/c/siterx/479893060
+    publisher: ZoomInfo
+    kind: database
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/siterx/financials
+    title: SiteRx financials
+    publisher: CB Insights
+    kind: database
     retrieved: 2026-11-18

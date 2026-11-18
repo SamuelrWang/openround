@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: solv
 name: Solv
 one_liner: Same-day healthcare appointment booking with wait times at urgent care and labs
@@ -11,6 +11,9 @@ category: healthcare
 tags:
   - appointments
   - urgent-care
+founded: 2016
+hq: San Francisco, CA
+stage: Undisclosed
 links:
   website: https://www.solvhealth.com/
 last_verified: 2026-11-17
@@ -23,9 +26,12 @@ found_via:
 review:
   - "note: Investors and round names not stated in snippets; founding year not found. (https://news.google.com/rss/search?q=Solv+Health+raised)"
   - "note: Founded year and HQ not stated on solvhealth.com about page. (https://www.solvhealth.com/about-us)"
-  - "not promoted: no sourced founding year"
+  - "note: Series C $45M date conflict: Dealroom/existing record 2021-09; Seedtable says May 2022. Total raised conflicts: CB Insights $95.05M over 5 rounds vs Seedtable $72M over 3. (https://seedtable.com/startups/Solv_Health-AMBJ8D3)"
+  - "note: CB Insights describes Solv as Oakland-based; outlier. (https://www.cbinsights.com/compare/carbon-health-vs-solv-health)"
 field_sources:
   description: solv
+  founded: cb-insights
+  hq: built-in
 people:
   - person: heather-mirjahangir-fernandez
     role: Co-Founder and CEO
@@ -59,6 +65,14 @@ rounds:
     investors: []
     source: forbes
     confidence: medium
+  - round: Other
+    date: 2017-04
+    amount_usd_m: 6.25
+    leads: []
+    investors:
+      - benchmark
+    source: mobihealthnews
+    confidence: medium
 sources:
   solvhealth-com:
     url: https://www.solvhealth.com/
@@ -76,5 +90,23 @@ sources:
     url: https://news.google.com/rss/search?q=Solv+Health+raised
     title: Healthcare Startup Solv Raises $16.8 Million To Build The OpenTable For Urgent Care
     publisher: Forbes
+    kind: press
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/solv-health
+    title: https://www.cbinsights.com/company/solv-health
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  built-in:
+    url: https://www.builtinsf.com/company/solv
+    title: https://www.builtinsf.com/company/solv
+    publisher: Built In
+    kind: database
+    retrieved: 2026-11-18
+  mobihealthnews:
+    url: https://www.mobihealthnews.com/news/appointment-booking-app-solv-announces-168m-funding-round-launch-new-payments-product
+    title: Appointment booking app Solv announces $16.8M funding round, launch new payments product
+    publisher: MobiHealthNews
     kind: press
     retrieved: 2026-11-18
