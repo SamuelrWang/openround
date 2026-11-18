@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: ava-protocol
 name: Ava Protocol
 one_liner: AI agent that suggests DeFi actions and acts within limits you set
@@ -11,6 +11,8 @@ category: crypto
 tags:
   - defi
   - automation
+founded: 2020
+stage: Seed
 logo:
   file: logos/startups/ava-protocol.png
   source_url: https://avaprotocol.org/android-chrome-512x512.png
@@ -31,19 +33,42 @@ found_via:
 review:
   - "note: No funding or founding page found; company site and Google News RSS had nothing about Ava Protocol. (https://www.avaprotocol.org)"
   - "note: Founded year and HQ not stated on the company site."
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Announcement describes $10M total seed as $5.5M initial round plus $4.5M seed+ round (leads listed are the seed+ leads). Formerly OAK Network. Founded year not stated. (https://avaprotocol.org/blog/web3-automation-ava-protocol-raises-usd10m-after-securing-usd4-5m-seed-funding)"
+  - "note: Bitcoin.com article calls Chris Li founder and CTO; company blog and Crunchbase use CEO. (https://avaprotocol.org/blog/author/chris-li)"
 field_sources:
   description: ava-protocol
   links.x: ava-protocol
   links.linkedin: ava-protocol
   links.github: ava-protocol
   links.youtube: ava-protocol
+  founded: cb-insights
 people:
   - person: chris-li
     role: Founder & CEO
     founder: true
     source: ava-protocol-2
+    confidence: high
+  - person: irsal-mcginnis
+    role: Co-founder
+    founder: true
+    source: cb-insights
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2024-06-11
+    amount_usd_m: 10
+    leads:
+      - electric-capital
+      - taisu-ventures
+      - bloccelerate-vc
+      - bingx-exchange
+      - shima-capital
+    investors:
+      - greylock
+      - foundation-capital
+      - gsr
+      - sandeep-nailwal
+    source: ava-protocol-2024-06
     confidence: high
 sources:
   avaprotocol-org:
@@ -63,4 +88,17 @@ sources:
     title: https://www.avaprotocol.org/about
     publisher: Ava Protocol
     kind: company
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/ava-protocol
+    title: https://www.cbinsights.com/company/ava-protocol
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  ava-protocol-2024-06:
+    url: https://avaprotocol.org/blog/web3-automation-ava-protocol-raises-usd10m-after-securing-usd4-5m-seed-funding
+    title: "Web3 automation: Ava Protocol raises $10M after securing $4.5M seed funding"
+    publisher: Ava Protocol
+    kind: company
+    published: 2024-06-11
     retrieved: 2026-11-18

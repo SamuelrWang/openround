@@ -32,9 +32,18 @@ review:
   - "note: Headline: 'Coinbase leads'; Ledger Insights/CoinDesk say Coinbase, Sony, Samsung back it. Total 'surpasses $40M' per GlobeNewswire headline. (https://news.google.com/rss/search?q=Bastion+stablecoin+raises+Series+A)"
   - "note: No founders, founded year or HQ found on bastion.com; /about 404."
   - "not promoted: no sourced founding year"
+  - "note: Founded year conflict: Blockworks says 2022, another outlet says 2023; neither opened. Bastion's own blog calls the 2025 round a strategic financing; some outlets call it Series A, so round recorded as Other. (https://blockworks.com/news/coinbase-backs-bastion)"
+  - "note: Seed round of $25M in 2023 led by a16z crypto per The Block article text; exact date not stated. (https://www.theblock.co/news/deals/2025-09-24-coinbase-leads-14-6-million-round-in-bastion-as-firm-leans-into-stablecoin-infrastructure-372188)"
+  - "note: The Block says Bastion was founded by two former a16z crypto executives; second co-founder not named on opened pages. (https://www.theblock.co/news/deals/2025-09-24-coinbase-leads-14-6-million-round-in-bastion-as-firm-leans-into-stablecoin-infrastructure-372188)"
 field_sources:
   total_raised_usd_m: globenewswire-via-google-news-rss
   description: bastion-com
+people:
+  - person: nassim-eddequiouaq
+    role: Co-founder and CEO
+    founder: true
+    source: the-block-2025-09
+    confidence: high
 rounds:
   - round: Other
     date: 2025-09-24
@@ -44,7 +53,19 @@ rounds:
     investors:
       - sony
       - samsung
+      - sony-innovation-fund
+      - a16z-crypto
+      - samsung-next
+      - hashed
     source: globenewswire-via-google-news-rss
+    confidence: medium
+  - round: Seed
+    date: "2023"
+    amount_usd_m: 25
+    leads:
+      - a16z-crypto
+    investors: []
+    source: the-block-2025-09
     confidence: medium
 sources:
   bastion-com:
@@ -58,4 +79,11 @@ sources:
     title: Bastion Surpasses $40 Million in Funding Amid Explosive Growth in the Stablecoin Market
     publisher: GlobeNewswire (via Google News RSS)
     kind: feed
+    retrieved: 2026-11-18
+  the-block-2025-09:
+    url: https://www.theblock.co/news/deals/2025-09-24-coinbase-leads-14-6-million-round-in-bastion-as-firm-leans-into-stablecoin-infrastructure-372188
+    title: Coinbase leads $14.6 million round in Bastion as firm leans into stablecoin infrastructure
+    publisher: The Block
+    kind: press
+    published: 2025-09-24
     retrieved: 2026-11-18

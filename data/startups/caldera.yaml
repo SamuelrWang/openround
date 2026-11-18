@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: caldera
 name: Caldera
 one_liner: Network of interconnected purpose-built blockchains settling on Ethereum
@@ -11,10 +11,13 @@ category: crypto
 tags:
   - blockchains
   - ethereum
+founded: 2022
+stage: Series A
 logo:
   file: logos/startups/caldera.svg
   source_url: https://framerusercontent.com/images/6Ft6sJ4lQIr60bAGFcrRBA8fu2s.svg
   retrieved: 2026-11-18
+total_raised_usd_m: 25
 links:
   website: https://caldera.xyz/
   careers: https://app.dover.com/jobs/calderaxyz
@@ -29,18 +32,36 @@ found_via:
 review:
   - "note: Founded year and founders not found on caldera.xyz; CoinDesk and CryptoSlate also report the $15M Series A on 2024-07-24 (via Google News feed). (https://news.google.com/rss/search?q=Caldera+rollups+raises)"
   - "note: Founders, founded year and HQ not found on caldera.xyz (about page 404); Crunchbase 403. Funding for the funding job: $15M Series A led by Founders Fund, The Block 2024-07-24 (Google News RSS item). (https://news.google.com/rss/search?q=Caldera+rollup+founders+raised)"
-  - "not promoted: no sourced founding year"
+  - "note: Founded 2022 per CryptoSlate (Matt Katz CEO, Parker Jou CTO) and Caldera page; total capital raised $25M per company. (https://cryptoslate.com/?p=434772)"
+  - "note: Founded 2022 inferred from the article saying the founders left Stanford in 2022 to build Caldera; no explicit founding statement. (https://www.theblock.co/amp/post/307187/peter-thiel-founders-fund-ethereum-caldera-funding)"
 field_sources:
   description: caldera-xyz
   links.careers: caldera-xyz
   links.x: caldera-xyz
+  founded: caldera-2024-07
+  total_raised_usd_m: caldera-2024-07
+people:
+  - person: matt-katz
+    role: Co-founder and CEO
+    founder: true
+    source: the-block
+    confidence: high
+  - person: parker-jou
+    role: Co-founder and CTO
+    founder: true
+    source: the-block
+    confidence: high
 rounds:
   - round: Series A
     date: 2024-07-24
     amount_usd_m: 15
     leads:
       - founders-fund
-    investors: []
+    investors:
+      - dragonfly-2
+      - sequoia-capital
+      - arkstream-capital
+      - lattice-2
     source: the-block-2024-07
     confidence: medium
 sources:
@@ -56,4 +77,17 @@ sources:
     publisher: The Block
     kind: press
     published: 2024-07-24
+    retrieved: 2026-11-18
+  caldera-2024-07:
+    url: https://caldera.xyz/blog/caldera-announces-series-a-to-build-the-metalayer
+    title: https://caldera.xyz/blog/caldera-announces-series-a-to-build-the-metalayer
+    publisher: Caldera
+    kind: company
+    published: 2024-07-24
+    retrieved: 2026-11-18
+  the-block:
+    url: https://www.theblock.co/amp/post/307187/peter-thiel-founders-fund-ethereum-caldera-funding
+    title: https://www.theblock.co/amp/post/307187/peter-thiel-founders-fund-ethereum-caldera-funding
+    publisher: The Block
+    kind: press
     retrieved: 2026-11-18

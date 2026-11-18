@@ -1,12 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: babylon
 name: Babylon
 one_liner: Native Bitcoin staking protocol
+description: |-
+  Babylon builds a Bitcoin staking protocol that lets bitcoin holders contribute to the security of other blockchains without moving their coins off the Bitcoin network.
+
+  The company was co-founded by Stanford professor David Tse and Fisher Yu in January 2022, and completed a $70 million raise led by Paradigm announced in May 2024.
 category: crypto
 tags:
   - bitcoin
   - staking
+founded: 2022
+stage: Undisclosed
 logo:
   file: logos/startups/babylon.png
   source_url: https://www.google.com/s2/favicons?domain=babylonlabs.io&sz=128
@@ -26,15 +32,55 @@ found_via:
 review:
   - one_liner_from_directory
   - "note: babylonlabs.io returned 403 and no founder/founding page was reachable; WebSearch budget exhausted. (https://babylonlabs.io/)"
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Series A investor lists come from search-result snippets of The Block, Hack VC and Blockworks. Series label of the $70M May 2024 round not stated in snippets. (https://blog.hack.vc/hack-vcs-investment-thesis-babylon/)"
+  - "note: Description's raise sentence rests on a Babylon press release PDF title seen in search results. (https://s206.q4cdn.com/295320002/files/doc_news/Babylon-completes-70M-raise-led-by-Paradigm-to-advance-trustless-Bitcoin-staking-05-30-2024-2024.pdf)"
+field_sources:
+  description: babylon-labs
+  founded: babylon-labs
+people:
+  - person: fisher-yu
+    role: Co-founder and CTO
+    founder: true
+    source: babylon-labs
+    confidence: high
+  - person: david-tse
+    role: Co-founder, Stanford professor
+    founder: true
+    source: babylon-labs
+    confidence: high
 rounds:
+  - round: Other
+    date: 2024-05-30
+    amount_usd_m: 70
+    leads:
+      - paradigm
+    investors:
+      - bullish-capital
+      - polychain-capital
+      - hashkey-capital
+      - mantle
+      - galaxy
+      - hack-vc
+      - viabtc-capital
+      - amber-2
+      - htx-ventures
+    source: the-block-2024-05
+    confidence: high
   - round: Series A
     date: 2023-12-07
     amount_usd_m: 18
     leads: []
-    investors: []
+    investors:
+      - polychain-capital
+      - hack-vc
+      - framework-ventures
+      - polygon-ventures
+      - castle-island-ventures
+      - okx-ventures
+      - finality-capital
+      - breyer-capital
+      - symbolic-capital
+      - iosg
     source: the-block-via-google-news-rss-2023-12
     confidence: medium
 sources:
@@ -50,4 +96,17 @@ sources:
     publisher: The Block (via Google News RSS)
     kind: feed
     published: 2023-12-07
+    retrieved: 2026-11-18
+  babylon-labs:
+    url: https://babylonlabs.io/blog/ama-with-fisher-yu-babylon-co-founder
+    title: https://babylonlabs.io/blog/ama-with-fisher-yu-babylon-co-founder
+    publisher: Babylon Labs
+    kind: company
+    retrieved: 2026-11-18
+  the-block-2024-05:
+    url: https://www.theblock.co/news/deals/2024-05-30-paradigm-leads-70-million-raise-for-bitcoin-staking-protocol-babylon-297639
+    title: Paradigm leads $70 million raise for Bitcoin staking protocol Babylon
+    publisher: The Block
+    kind: press
+    published: 2024-05-30
     retrieved: 2026-11-18
