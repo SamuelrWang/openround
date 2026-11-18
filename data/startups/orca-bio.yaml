@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: orca-bio
 name: Orca Bio
 one_liner: Clinical-stage developer of high-precision allogeneic cell therapy products
@@ -11,6 +11,9 @@ category: biotech
 tags:
   - cell-therapy
   - allogeneic
+founded: 2016
+hq: Menlo Park, CA
+stage: Undisclosed
 logo:
   file: logos/startups/orca-bio.png
   source_url: https://orcabio.com/wp-content/themes/orca-corporate-theme/assets/img/favicon/favicon-196x196.png
@@ -34,12 +37,15 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: $250M described as aggregate financing (round type not stated in headline). Orca site states FDA approval of TREGZI; company is late-stage/commercial. Founding year and investors not found. (https://news.google.com/rss/search?q=Orca+Bio+raises+Series)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: $250M is aggregate of Series E (2024) and Series F (Dec 2025); amounts per round not stated. Aggregators give $550M/$625M total raised, not used. (https://www.fiercebiotech.com/marketing/orca-rides-250m-funding-wave-toward-cancer-cell-therapy-launch)"
+  - "note: Series D summary says total raised since 2016 reached $300M; founding year not stated outright. (https://www.biospace.com/orca-bio-raises-192-million-series-d-for-cell-therapies)"
+  - "note: Another profile lists Ivan Dimov as CEO and Fernhoff as CSO; company page (used) lists Fernhoff as CEO. Preqin also lists Ronald Martell as founder. (https://www.preqin.com/data/profile/asset/orca-biosystems-inc-/379850)"
 field_sources:
   description: orcabio-com
   links.x: orcabio-com
   links.linkedin: orcabio-com
+  founded: orca-bio-2
+  hq: cb-insights
 people:
   - person: nate-fernhoff
     role: Co-founder and Chief Executive Officer
@@ -51,6 +57,11 @@ people:
     founder: true
     source: orca-bio
     confidence: high
+  - person: ivan-dimov
+    role: Co-founder
+    founder: true
+    source: preqin
+    confidence: medium
 rounds:
   - round: Other
     date: 2026-01-09
@@ -59,11 +70,29 @@ rounds:
     investors: []
     source: bioinformant-2020-06
     confidence: medium
+  - round: Series F
+    date: 2025-12
+    leads:
+      - lightspeed-venture-partners
+    investors: []
+    source: business-wire-2026-01
+    confidence: high
+  - round: Series E
+    date: "2024"
+    leads: []
+    investors: []
+    source: fierce-biotech
+    confidence: medium
   - round: Series D
     date: 2020-06-25
     amount_usd_m: 192
     leads: []
-    investors: []
+    investors:
+      - 8vc
+      - dcvc-bio
+      - nd-capital
+      - mubadala-investment-company
+      - kaiser-foundation-hospitals
     source: bioinformant-2020-06
     confidence: medium
 sources:
@@ -85,4 +114,35 @@ sources:
     title: https://orcabio.com/our-company/
     publisher: Orca Bio
     kind: company
+    retrieved: 2026-11-18
+  orca-bio-2:
+    url: https://orcabio.com/our-company
+    title: https://orcabio.com/our-company
+    publisher: Orca Bio
+    kind: company
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/orca-bio
+    title: https://www.cbinsights.com/company/orca-bio
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  business-wire-2026-01:
+    url: https://www.businesswire.com/news/home/20260109208951/en/Orca-Bio-Announces-$250M-in-Aggregate-Financing-in-Preparation-for-Potential-Commercialization
+    title: Orca Bio Announces $250M in Aggregate Financing
+    publisher: Business Wire
+    kind: company
+    published: 2026-01-09
+    retrieved: 2026-11-18
+  fierce-biotech:
+    url: https://www.fiercebiotech.com/marketing/orca-rides-250m-funding-wave-toward-cancer-cell-therapy-launch
+    title: Orca rides $250M funding wave toward cancer cell therapy launch
+    publisher: Fierce Biotech
+    kind: press
+    retrieved: 2026-11-18
+  preqin:
+    url: https://www.preqin.com/data/profile/asset/orca-biosystems-inc-/379850
+    title: https://www.preqin.com/data/profile/asset/orca-biosystems-inc-/379850
+    publisher: Preqin
+    kind: database
     retrieved: 2026-11-18

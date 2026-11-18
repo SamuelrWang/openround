@@ -29,8 +29,10 @@ review:
   - category_unsure
   - "note: Google News feed for Bioptic returned nothing relevant; site bioptic.io states no founding year or funding in pages opened. No round found. (https://news.google.com/rss/search?q=Bioptic+pharma+AI+raises)"
   - "note: Company is branded BIOPTIC; about page does not call anyone a founder or give a founding year. (https://www.bioptic.io/about)"
+  - "note: Total funding conflicts: Caplight $11M, a CB Insights-style profile $17.5M, VCBacked $1.0M; none stated as total here. No founding year found. (https://www.vcbacked.co/company/optic)"
+  - "note: Search snippet reports Vinogradov and Doronin as co-founders on third-party profiles; company about page lists them only as VP AI / VP Engineering and names no founding year. Company began as OPTIC (web3 content recognition) per snippet. (https://www.cbinsights.com/company/optic-1/people)"
   - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "not promoted: no inclusion signal"
 field_sources:
   description: bioptic
   hq: bioptic
@@ -40,6 +42,23 @@ people:
     founder: false
     source: bioptic
     confidence: high
+  - person: vlad-vinogradov
+    role: VP, AI
+    founder: false
+    source: bioptic
+    confidence: high
+rounds:
+  - round: Seed
+    date: 2022-07-20
+    leads: []
+    investors:
+      - greylock
+      - kleiner-perkins
+      - pantera-capital
+      - neon-dao
+      - lattice-capital
+    source: caplight
+    confidence: medium
 sources:
   bioptic-io:
     url: https://www.bioptic.io/
@@ -52,4 +71,10 @@ sources:
     title: https://www.bioptic.io/about
     publisher: BIOPTIC
     kind: company
+    retrieved: 2026-11-18
+  caplight:
+    url: https://www.caplight.com/company/bioptic
+    title: Bioptic - Caplight
+    publisher: Caplight
+    kind: database
     retrieved: 2026-11-18
