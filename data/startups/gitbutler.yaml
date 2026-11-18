@@ -1,18 +1,28 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: gitbutler
 name: Gitbutler
 one_liner: Git CLI and desktop client for stacked branches, built for humans and AI agents
+description: |-
+  GitButler builds version control tooling for software teams and coding agents. Its Series A post says it was started because development practices have been shoehorned into what Git could do for a long time.
+
+  On April 8, 2026 GitButler announced a $17M Series A led by a16z, with continuing support from lead seed investors Fly Ventures and A Capital.
 category: developer-tools
 tags:
   - git
   - coding-agents
+founded: 2023
+stage: Series A
 logo:
   file: logos/startups/gitbutler.svg
   source_url: https://gitbutler.com/favicon/favicon.svg
   retrieved: 2026-11-18
 links:
   website: https://gitbutler.com/
+  x: https://x.com/gitbutler
+  linkedin: https://www.linkedin.com/company/gitbutler
+  github: https://github.com/gitbutlerapp/gitbutler
+  youtube: https://www.youtube.com/@gitbutlerapp
 last_verified: 2026-11-17
 source: gitbutler-com
 confidence: high
@@ -22,9 +32,44 @@ found_via:
     retrieved: 2026-11-17
 review:
   - wikidata_ambiguous
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Blog page shows no absolute date; date from a16z post and SiliconANGLE (Apr 8 2026). Search snippet headline of StartupHub says $22M; company says $17M. (https://siliconangle.com/?p=737840)"
+  - "note: No founded year found. Series A post (Apr 2026) says 'GitButler was started three years ago'; not converted to a year. (https://blog.gitbutler.com/series-a)"
+  - "note: Startuphub.ai headline says $22M Series A; GitButler's own post says $17M. (https://blog.gitbutler.com/series-a)"
+  - "note: a16z calls him technical lead and says the company is 'founded by' a team including him; no opened page calls him co-founder. (https://a16z.com/announcement/investing-in-gitbutler/)"
+field_sources:
+  founded: siliconangle-2026-04
+  description: gitbutler
+  links.x: gitbutler-com
+  links.linkedin: gitbutler-com
+  links.github: gitbutler-com
+  links.youtube: gitbutler-com
+people:
+  - person: scott-chacon
+    role: CEO
+    founder: true
+    source: gitbutler-2
+    confidence: high
+  - person: kiril-videlov
+    role: Technical lead
+    founder: false
+    source: andreessen-horowitz
+    confidence: medium
+  - person: anne-leuschner
+    role: Operator
+    founder: false
+    source: andreessen-horowitz
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2026-04-08
+    amount_usd_m: 17
+    leads:
+      - andreessen-horowitz
+    investors:
+      - fly-ventures
+      - a-capital
+    source: gitbutler
+    confidence: high
 sources:
   gitbutler-com:
     url: https://gitbutler.com/
@@ -32,3 +77,28 @@ sources:
     publisher: gitbutler.com
     kind: company
     retrieved: 2026-11-18
+  siliconangle-2026-04:
+    url: https://siliconangle.com/?p=737840
+    title: https://siliconangle.com/?p=737840
+    publisher: SiliconANGLE
+    kind: press
+    published: 2026-04-08
+    retrieved: 2026-11-17
+  gitbutler:
+    url: https://blog.gitbutler.com/series-a
+    title: https://blog.gitbutler.com/series-a
+    publisher: GitButler
+    kind: company
+    retrieved: 2026-11-17
+  gitbutler-2:
+    url: https://blog.gitbutler.com/introducing-gitbutler
+    title: https://blog.gitbutler.com/introducing-gitbutler
+    publisher: GitButler
+    kind: company
+    retrieved: 2026-11-17
+  andreessen-horowitz:
+    url: https://a16z.com/announcement/investing-in-gitbutler/
+    title: https://a16z.com/announcement/investing-in-gitbutler/
+    publisher: Andreessen Horowitz
+    kind: press
+    retrieved: 2026-11-17
