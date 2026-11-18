@@ -1,18 +1,27 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: doppler
 name: Doppler
 one_liner: Secrets management platform syncing secrets across cloud and on-prem environments
+description: |-
+  Doppler is a secrets management platform for developers, DevOps and security teams. It centralises and syncs secrets across cloud and on-prem environments.
+
+  The company's about page says it was founded in 2018 and that its platform reads more than 75 billion secrets every month.
 category: cybersecurity
 tags:
   - secrets
   - devops
+founded: 2018
+stage: Undisclosed
 logo:
   file: logos/startups/doppler.svg
   source_url: https://cdn.sanity.io/images/q3zajrd2/production/01ad0eb786c8260c4daa709fe8a6f57fb063655e-101x100.svg?fit=max&amp;auto=format
   retrieved: 2026-11-18
 links:
   website: https://www.doppler.com/
+  careers: https://www.doppler.com/careers
+  linkedin: https://www.linkedin.com/company/dopplerhq/
+  github: https://github.com/dopplerhq
 last_verified: 2026-11-17
 source: doppler-com
 confidence: high
@@ -29,13 +38,67 @@ found_via:
 review:
   - wikidata_name_match
   - wikidata_name_match_would_drop_pre_2016
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: A 2026-01-29 PR Newswire item (Doppler, $9M led by Pantera Capital, onchain asset launch infrastructure) is a different company with the same name; nothing taken. (https://news.google.com/rss/search?q=Doppler+secrets+raised)"
+  - "note: Round names for 2021 and 2022 not stated in snippets; investors beyond Sequoia/Kleiner (2020) not seen."
+  - "note: HQ not stated on opened pages; Brian Vallelunga's title not given. (https://www.doppler.com/about)"
+field_sources:
+  founded: doppler
+  description: doppler
+  links.careers: doppler
+  links.linkedin: doppler
+  links.github: doppler
+people:
+  - person: brian-vallelunga
+    role: Founder
+    founder: true
+    source: doppler
+    confidence: high
+  - person: amber-britton
+    role: CEO
+    founder: false
+    source: doppler
+    confidence: high
+rounds:
+  - round: Other
+    date: 2022-04-27
+    amount_usd_m: 20
+    leads: []
+    investors: []
+    source: forbes-2020-10
+    confidence: medium
+  - round: Other
+    date: 2021-03-04
+    amount_usd_m: 6.5
+    leads: []
+    investors: []
+    source: forbes-2020-10
+    confidence: medium
+  - round: Seed
+    date: 2020-10-06
+    amount_usd_m: 2.3
+    leads: []
+    investors:
+      - sequoia
+      - kleiner-perkins
+    source: forbes-2020-10
+    confidence: medium
 sources:
   doppler-com:
     url: https://www.doppler.com/
     title: Doppler — one-liner source
     publisher: doppler.com
     kind: company
+    retrieved: 2026-11-18
+  doppler:
+    url: https://www.doppler.com/about
+    title: About Doppler
+    publisher: Doppler
+    kind: company
+    retrieved: 2026-11-18
+  forbes-2020-10:
+    url: https://news.google.com/rss/search?q=Doppler+secrets+raised
+    title: "Forbes via Google News: Doppler raised $2.3 million"
+    publisher: Forbes
+    kind: press
+    published: 2020-10-06
     retrieved: 2026-11-18
