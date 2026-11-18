@@ -1,14 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: tracked
+tier: discovered
 id: mio
 name: Mio
 one_liner: Messaging and file sharing interoperability between Google Workspace, Microsoft Teams and…
+description: |-
+  Mio powers communication between workplace chat apps, connecting Slack, Microsoft Teams and Webex Teams.
+
+  The company went through Y Combinator in Winter 2016 and is based in Austin, Texas.
 category: enterprise-software
 tags:
   - messaging
   - interoperability
-founded: 2016
-founded_basis: accelerator_batch
+founded: 2015
+hq: Austin, Texas
 stage: Undisclosed
 logo:
   file: logos/startups/mio.png
@@ -25,9 +29,41 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_truncated
-  - needs description
+  - "note: Company site says $12M raised in total; YC batch W16 implies 2016 but company page states 2015 founding. (https://www.m.io/)"
+  - "note: YC page says founded November 2015 (pre-2016); existing record uses YC batch W16 year 2016. Founded value 2015 is the direct sourced year. (https://www.ycombinator.com/companies/mio)"
+  - "demoted from tracked: pre-2016 (founded 2015)"
+  - "not promoted: pre-2016 (founded 2015)"
 field_sources:
-  founded: y-combinator
+  founded: m-io
+  description: y-combinator
+  hq: y-combinator
+people:
+  - person: tom-hadfield
+    role: Founder and CEO
+    founder: true
+    source: y-combinator
+    confidence: medium
+  - person: james-cundle
+    role: Founder and CTO
+    founder: true
+    source: y-combinator
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2021-12-09
+    amount_usd_m: 8.7
+    leads:
+      - zoom
+      - cisco-investments
+    investors:
+      - goldcrest-capital
+      - eniac-ventures
+      - two-sigma-ventures
+      - khosla-ventures
+      - y-combinator
+      - capital-factory
+    source: techcrunch-2021-12
+    confidence: high
 programs:
   - program: y-combinator
     batch: W16
@@ -51,4 +87,11 @@ sources:
     title: Y Combinator company directory (batch Winter 2016)
     publisher: Y Combinator
     kind: database
+    retrieved: 2026-11-18
+  techcrunch-2021-12:
+    url: https://techcrunch.com/2021/12/09/mio-raises-8-7m-series-a-to-make-enterprise-messaging-interoperable/
+    title: Mio raises $8.7M Series A to make enterprise messaging interoperable
+    publisher: TechCrunch
+    kind: press
+    published: 2021-12-09
     retrieved: 2026-11-18
