@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: zo-computer
 name: Zo Computer
 one_liner: Cloud computer that runs business and personal work 24/7
@@ -10,7 +10,9 @@ description: |-
 category: enterprise-software
 tags:
   - cloud-computer
+founded: 2023
 hq: Brooklyn and San Francisco
+stage: Seed
 logo:
   file: logos/startups/zo-computer.png
   source_url: https://www.zo.computer/icon.png
@@ -31,8 +33,9 @@ found_via:
 review:
   - "note: Team page lists institutional investors Lightspeed, Decibel, Craft plus angels (Collison brothers, Guillermo Rauch, Chris Best, Clem Delangue and others); no round date, amount or founding year stated. Founders Rob Cheung and Ben Guo. (https://www.zo.computer/team)"
   - "note: No founding year stated; site says launched June 2025. Left founded empty. (https://www.zo.computer/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: 2024 $8M seed was announced as Substrate (founders Rob Cheung, Ben Guo); a directory page says Substrate now builds Zo Computer. Fundz 2026-06-15 $7.84M seed may duplicate or be separate; unconfirmed. (https://ai.engineer/orgs/substrate)"
+  - "note: Lightspeed portfolio entry for Zo Computer, seed 2024. (https://lsvp.com/company/zocomputer/)"
+  - "note: Founded year conflicts: welcome.ai says June 2025 (launch); startups.fm says 2020 (as Substrate); Lightspeed says 2023. (https://welcome.ai/company/zo-computer)"
 field_sources:
   description: zo-computer
   hq: zo-computer-2
@@ -40,6 +43,7 @@ field_sources:
   links.x: zo-computer
   links.linkedin: zo-computer
   links.youtube: zo-computer
+  founded: lightspeed
 people:
   - person: rob-cheung
     role: Co-founder
@@ -51,6 +55,28 @@ people:
     founder: true
     source: zo-computer-2
     confidence: high
+rounds:
+  - round: Seed
+    date: 2026-06-15
+    amount_usd_m: 7.84
+    leads:
+      - lightspeed-venture-partners
+    investors:
+      - craft-ventures
+      - factorial-capital
+      - lorimer-ventures
+    source: fundz-2026-06
+    confidence: medium
+  - round: Seed
+    date: 2024-06-20
+    amount_usd_m: 8
+    leads:
+      - lightspeed-venture-partners
+    investors:
+      - south-park-commons
+      - craft-ventures
+    source: business-wire-2024-06
+    confidence: medium
 sources:
   zo-computer:
     url: https://www.zo.computer/
@@ -63,4 +89,24 @@ sources:
     title: https://www.zo.computer/team
     publisher: Zo Computer
     kind: company
+    retrieved: 2026-11-18
+  lightspeed:
+    url: https://lsvp.com/?p=12063
+    title: https://lsvp.com/?p=12063
+    publisher: Lightspeed
+    kind: press
+    retrieved: 2026-11-18
+  business-wire-2024-06:
+    url: https://www.businesswire.com/news/home/20240620159165/en/Substrate-closes-$8M-round-to-build-API-to-accelerate-AI-deployment
+    title: Substrate closes $8M round to build API to accelerate AI deployment
+    publisher: Business Wire
+    kind: press
+    published: 2024-06-20
+    retrieved: 2026-11-18
+  fundz-2026-06:
+    url: https://app.fundz.net/fundings/the-zo-computer-company-funding-round-seed-df8013
+    title: The Zo Computer Company seed round
+    publisher: Fundz
+    kind: database
+    published: 2026-06-15
     retrieved: 2026-11-18
