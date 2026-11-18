@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: forus
 name: Forus
 one_liner: Automates prior authorizations and medication access for healthcare providers
@@ -11,6 +11,8 @@ category: healthcare
 tags:
   - prior-authorization
   - medication
+founded: 2023
+stage: Series C
 logo:
   file: logos/startups/forus.svg
   source_url: https://forus.com/favicon.svg
@@ -41,18 +43,33 @@ review:
   - "note: Founded year and founders not found. (https://forus.com/company)"
   - "note: Founders, founded year and HQ not found on pages opened; company page says it was formerly Tandem. (https://forus.com/)"
   - "note: Forbes Mar 2026 headline cites a $600M figure for a prior-authorization startup; relation to Forus unconfirmed. (https://news.google.com/rss/search?q=Forus+Tandem+prior+authorization+founders)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Founded 2023 per single source (ValueAdd VC); $3B valuation stated without pre/post. Company says total raised >$300M. (https://hlth.com/insights/news/forus-raises-150m-series-c-reaching-3b-valuation)"
+  - "note: Founded 2023 as Tandem by Sahir Jaggi per search snippet; Business Wire and Pear VC also list him as CEO. (https://pear.vc/companies/forus/)"
 field_sources:
   description: forus-com
   links.x: forus-com
   links.linkedin: forus-com
+  founded: yespress
+people:
+  - person: sahir-jaggi
+    role: Founder and CEO
+    founder: true
+    source: yespress-2
+    confidence: medium
 rounds:
   - round: Series C
     date: 2026-09-08
     amount_usd_m: 150
     leads: []
-    investors: []
+    investors:
+      - bain-capital-ventures
+      - thrive-capital
+      - general-catalyst
+      - accel
+      - redpoint
+      - boxgroup
+      - pear-vc
+      - sv-angel
     source: fierce-healthcare-2026-09
     confidence: medium
   - round: Other
@@ -75,4 +92,16 @@ sources:
     publisher: Fierce Healthcare
     kind: press
     published: 2026-09-08
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/forus
+    title: https://yespress.io/forus
+    publisher: YesPress
+    kind: press
+    retrieved: 2026-11-18
+  yespress-2:
+    url: https://yespress.io/sahir-jaggi
+    title: https://yespress.io/sahir-jaggi
+    publisher: YesPress
+    kind: press
     retrieved: 2026-11-18

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: fortell
 name: Fortell
 one_liner: AI hearing aids that separate speech from background noise
@@ -11,6 +11,8 @@ category: healthcare
 tags:
   - hearing-aids
   - ai
+founded: 2021
+stage: Undisclosed
 logo:
   file: logos/startups/fortell.svg
   source_url: https://cdn.prod.website-files.com/68483ae9b9193f5347f397e0/68ee2a9c6b5c35209953463d_e0e06f213ef9a5a27fefd3655b17a365_favicon-32x32.svg
@@ -32,24 +34,51 @@ review:
   - "note: Dealroom headline 13 Aug 2026: 'Inside Fortell: the AI hearing-aid startup that raised its Series A with Founders Fund'; unclear if same round as $163M, so no investors attached. (https://news.google.com/rss/search?q=Fortell+hearing+aids+raises)"
   - "note: Founding year and founders not on company site; press list incl. WIRED/TIME/Forbes not accessible. (https://www.fortell.com/)"
   - "note: Founded year and HQ not found on any page opened. (https://www.fortell.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: $740M valuation without pre/post. Dealroom company profile says ~$150M raised vs $163M round headline. Series label not confirmed. (https://app.dealroom.co/companies/fortell_1)"
+  - "note: Founders named from a WIRED photo caption via mirror; de Jonge as CEO from search snippet. (https://kompas.wasmer.app/https_www_wired_com/story/hearing-aid-startup-ai-fortell)"
 field_sources:
   description: fortell-com
   links.linkedin: fortell-com
   links.youtube: fortell-com
+  founded: dealroom
 people:
   - person: matthew-de-jonge
     role: Co-Founder and CEO
     founder: true
     source: google-news-adam-mendler-interview-aug-2026
     confidence: medium
+  - person: matt-de-jonge
+    role: CEO and co-founder
+    founder: true
+    source: hearing-health-matters
+    confidence: medium
+  - person: cole-morris
+    role: Co-founder
+    founder: true
+    source: wired-mirror
+    confidence: medium
+  - person: igor-lovchinsky
+    role: Co-founder
+    founder: true
+    source: wired-mirror
+    confidence: medium
+  - person: andrew-casper
+    role: Co-founder
+    founder: true
+    source: wired-mirror
+    confidence: medium
 rounds:
   - round: Other
     date: 2026-09-09
     amount_usd_m: 163
     leads: []
-    investors: []
+    investors:
+      - founders-fund
+      - thrive-capital
+      - valor-equity-partners
+      - optum-ventures
+      - lux-capital
+      - atreides-management
     source: dealroom-2026-09
     confidence: medium
 sources:
@@ -70,5 +99,23 @@ sources:
     url: https://news.google.com/rss/search?q=Fortell+hearing+aids+founder
     title: https://news.google.com/rss/search?q=Fortell+hearing+aids+founder
     publisher: Google News (Adam Mendler interview, Aug 2026)
+    kind: press
+    retrieved: 2026-11-18
+  dealroom:
+    url: https://app.dealroom.co/companies/fortell_1
+    title: https://app.dealroom.co/companies/fortell_1
+    publisher: Dealroom
+    kind: database
+    retrieved: 2026-11-18
+  hearing-health-matters:
+    url: https://hearinghealthmatters.org/?p=44500
+    title: https://hearinghealthmatters.org/?p=44500
+    publisher: Hearing Health Matters
+    kind: press
+    retrieved: 2026-11-18
+  wired-mirror:
+    url: https://kompas.wasmer.app/https_www_wired_com/story/hearing-aid-startup-ai-fortell
+    title: https://kompas.wasmer.app/https_www_wired_com/story/hearing-aid-startup-ai-fortell
+    publisher: WIRED (mirror)
     kind: press
     retrieved: 2026-11-18

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: emed
 name: eMed
 one_liner: Weight management and workplace wellness combining clinician care and at-home diagnostics
@@ -11,6 +11,8 @@ category: healthcare
 tags:
   - weight-management
   - glp-1
+founded: 2020
+stage: Series A
 logo:
   file: logos/startups/emed.png
   source_url: https://cdn.prod.website-files.com/68f68303263e8880aed58d40/6a6912481608c896c32034f9_Webclip.png
@@ -28,10 +30,13 @@ found_via:
 review:
   - "note: $2B+ valuation, pre/post not stated. Aon strategic investment per company page https://www.emed.com/about. Founding year not found. (https://news.google.com/rss/search?q=eMed+weight+management+raised)"
   - "note: Founders and founded year not stated on pages opened; Brady's title is 'Founding Chief Wellness Officer' so founder flag left false. (https://www.emed.com/about)"
-  - "not promoted: no sourced founding year"
+  - "note: Valuation 'over $2 billion', pre/post not stated. Lead and investor list from search snippet. (https://hitconsultant.net/2026/03/26/emed-200m-series-a-linda-yaccarino-tom-brady-glp-1-employer-costs/)"
+  - "note: Altss and Crunchbase list Patrice Harris as Co-Founder and CEO; 2025-26 press names Linda Yaccarino CEO. Company about page (emed.com/about) names no founders. (https://www.emed.com/about)"
+  - "note: CB Insights shows an older eMed Technologies Corporation (1994), a different company; nothing taken. (https://www.cbinsights.com/company/emed-technologies-corporation)"
 field_sources:
   valuation_usd_m: reuters-2026-03
   description: emed
+  founded: pulse-2-0
 people:
   - person: tom-brady
     role: Founding Chief Wellness Officer
@@ -43,6 +48,16 @@ people:
     founder: false
     source: emed
     confidence: high
+  - person: patrice-harris
+    role: Co-Founder
+    founder: true
+    source: altss
+    confidence: medium
+  - person: michael-mina
+    role: Co-Founder, Chief Science Officer
+    founder: true
+    source: altss
+    confidence: medium
 rounds:
   - round: Series A
     date: 2026-03-26
@@ -50,6 +65,11 @@ rounds:
     leads: []
     investors:
       - aon
+      - tom-brady
+      - jeff-aronin
+      - antonio-gracias
+      - joe-lonsdale
+      - linda-yaccarino
     source: reuters-2026-03
     confidence: medium
 sources:
@@ -71,4 +91,16 @@ sources:
     title: https://www.emed.com/about
     publisher: eMed
     kind: company
+    retrieved: 2026-11-18
+  pulse-2-0:
+    url: https://pulse2.com/emed-200-million-at-2-billion-valuation-raised-for-digital-healthcare-platform
+    title: https://pulse2.com/emed-200-million-at-2-billion-valuation-raised-for-digital-healthcare-platform
+    publisher: Pulse 2.0
+    kind: press
+    retrieved: 2026-11-18
+  altss:
+    url: https://altss.com/profile/emed
+    title: https://altss.com/profile/emed
+    publisher: Altss
+    kind: database
     retrieved: 2026-11-18
