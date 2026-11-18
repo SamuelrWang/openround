@@ -1,14 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: tracked
+tier: discovered
 id: lattice
 name: Lattice
 one_liner: HR platform with AI tools to manage people and performance
+description: |-
+  Lattice is people management software that helps companies align employees to objectives, measure and reward performance, and run feedback loops between employees and managers.
+
+  The company went through Y Combinator in Winter 2016, raised $175M at a $3B valuation in a Series F in January 2022 and lists nearly 4,000 customer companies on its YC profile.
 category: enterprise-software
 tags:
   - hr
   - performance-management
-founded: 2016
-founded_basis: accelerator_batch
+founded: 2015
+hq: San Francisco
 stage: Undisclosed
 logo:
   file: logos/startups/lattice.png
@@ -16,6 +20,9 @@ logo:
   retrieved: 2026-11-18
 links:
   website: https://lattice.com/
+  x: https://twitter.com/LatticeHQ
+  linkedin: https://www.linkedin.com/company/lattice-hq
+  youtube: https://www.youtube.com/c/Latticehq
 last_verified: 2026-11-17
 source: lattice-com
 confidence: high
@@ -27,9 +34,46 @@ found_via:
     url: https://www.cbinsights.com/research-unicorn-companies
     retrieved: 2026-11-17
 review:
-  - needs description
+  - "note: Valuation $3B stated by Business Insider headline (Jan 2022) without pre/post; left off round. (https://news.google.com/rss/search?q=Lattice+Series+F+%24175+million+Thrive+Capital)"
+  - "note: Forbes headline Jul 2017: Lattice raised $6.4M from Thrive Capital and Khosla Ventures (RSS only, no article opened). (https://news.google.com/rss/search?q=Lattice+HR+raised+funding)"
+  - "note: Founded 2015 per YC page; earlier record used 2016 from YC batch year. (https://www.ycombinator.com/companies/lattice)"
+  - "demoted from tracked: pre-2016 (founded 2015)"
+  - "not promoted: pre-2016 (founded 2015)"
 field_sources:
   founded: y-combinator
+  description: y-combinator
+  hq: y-combinator
+  links.x: lattice-com
+  links.linkedin: lattice-com
+  links.youtube: lattice-com
+people:
+  - person: jack-altman
+    role: Co-founder, former CEO
+    founder: true
+    source: y-combinator
+    confidence: medium
+  - person: eric-koslow
+    role: Co-founder, CTO
+    founder: true
+    source: y-combinator
+    confidence: medium
+  - person: sarah-franklin
+    role: CEO
+    founder: false
+    source: lattice
+    confidence: high
+rounds:
+  - round: Series F
+    date: 2022-01-19
+    amount_usd_m: 175
+    leads: []
+    investors:
+      - thrive-capital
+      - elad-gil
+      - tiger-global-2
+      - dragoneer-2
+    source: siliconangle
+    confidence: medium
 programs:
   - program: y-combinator
     batch: W16
@@ -48,4 +92,16 @@ sources:
     title: Y Combinator company directory (batch Winter 2016)
     publisher: Y Combinator
     kind: database
+    retrieved: 2026-11-18
+  siliconangle:
+    url: https://siliconangle.com/2022/01/19/people-management-startup-lattice-closes-175m-investment-3b-valuation/
+    title: People management startup Lattice closes $175M investment at $3B valuation
+    publisher: SiliconANGLE
+    kind: press
+    retrieved: 2026-11-18
+  lattice:
+    url: https://lattice.com/about
+    title: https://lattice.com/about
+    publisher: Lattice
+    kind: company
     retrieved: 2026-11-18
