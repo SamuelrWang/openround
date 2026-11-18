@@ -1,14 +1,25 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: prefect
 name: Prefect
 one_liner: Workflow orchestration for data pipelines and AI agents
+description: |-
+  Prefect builds workflow orchestration for data pipelines and AI agents, and offers FastMCP, MCP hosting and an MCP gateway. Its site lists SOC 2 Type II, HIPAA and GDPR compliance.
+
+  A company blog post says Jeremiah Lowin founded Prefect in 2018 in Washington, D.C.
 category: developer-tools
 tags:
   - workflow-orchestration
   - data-pipelines
+founded: 2018
+hq: Washington, D.C.
+stage: Series B
 links:
   website: https://www.prefect.io/
+  x: https://twitter.com/PrefectIO
+  linkedin: https://www.linkedin.com/company/prefect/
+  github: https://github.com/PrefectHQ
+  youtube: https://www.youtube.com/c/PrefectIO
 last_verified: 2026-11-17
 source: prefect-io
 confidence: high
@@ -17,9 +28,31 @@ found_via:
     url: https://www.bvp.com/portfolio
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Prefect announced 2026-07-13 that it is acquiring Dagster Labs; Prefect is the acquirer and stays independent. Terms not disclosed. Later rounds (e.g. 2024 note) seen only in aggregator snippets, not recorded. (https://www.prefect.io/prefect-acquires-dagster)"
+field_sources:
+  founded: prefect
+  hq: venturebeat-2021-06
+  description: prefect
+  links.x: prefect-io
+  links.linkedin: prefect-io
+  links.github: prefect-io
+  links.youtube: prefect-io
+people:
+  - person: jeremiah-lowin
+    role: Founder and CEO
+    founder: true
+    source: prefect
+    confidence: high
+rounds:
+  - round: Series B
+    date: 2021-06-10
+    amount_usd_m: 32
+    leads:
+      - tiger-global-2
+    investors:
+      - bessemer-venture-partners
+    source: venturebeat-2021-06
+    confidence: medium
 sources:
   prefect-io:
     url: https://www.prefect.io/
@@ -27,3 +60,16 @@ sources:
     publisher: prefect.io
     kind: company
     retrieved: 2026-11-18
+  prefect:
+    url: https://www.prefect.io/blog/how-jeremiah-lowin-turned-a-life-long-question-into-an-industry-leading-startup
+    title: https://www.prefect.io/blog/how-jeremiah-lowin-turned-a-life-long-question-into-an-industry-leading-startup
+    publisher: Prefect
+    kind: company
+    retrieved: 2026-11-17
+  venturebeat-2021-06:
+    url: https://venturebeat.com/business/data-flow-automation-engine-prefect-raises-32m
+    title: https://venturebeat.com/business/data-flow-automation-engine-prefect-raises-32m
+    publisher: VentureBeat
+    kind: press
+    published: 2021-06-10
+    retrieved: 2026-11-17

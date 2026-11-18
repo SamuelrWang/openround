@@ -3,16 +3,24 @@ tier: discovered
 id: polars
 name: Polars
 one_liner: Open-source DataFrame library for Python and Rust from laptop to cloud
+description: |-
+  Polars is an open-source DataFrame and compute engine for Python, Rust and SQL, released under the MIT license. The company, Polars BV, also sells Polars Nanook, a data platform for cloud and on-premise.
+
+  The about page says the project started in 2020 and reports 40k+ GitHub stars and 920M+ downloads.
 category: developer-tools
 tags:
   - dataframes
   - open-source
+founded: 2020
 logo:
   file: logos/startups/polars.svg
   source_url: https://pola.rs/favicon.svg
   retrieved: 2026-11-18
 links:
   website: https://pola.rs/
+  x: https://x.com/DataPolars
+  linkedin: https://www.linkedin.com/company/pola-rs
+  github: https://github.com/pola-rs/polars/
 last_verified: 2026-11-17
 source: pola-rs
 confidence: high
@@ -21,9 +29,44 @@ found_via:
     url: https://www.accel.com/companies
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founded year not stated for the company. Company site: 'Polars started in 2020 as an open source project.' Left empty; project start is not a company founding date. (https://pola.rs/about-us/)"
+  - "note: Company states EUR 18M only; press snippets report about $21M. USD amount left out as no opened page gives it. (https://pola.rs/posts/series_a/)"
+  - "note: Quote dates the open-source project, not the company Polars BV; company incorporation year not found on a page opened. (https://pola.rs/about-us)"
+  - "not promoted: no inclusion signal"
+field_sources:
+  description: polars
+  founded: polars
+  links.x: pola-rs
+  links.linkedin: pola-rs
+  links.github: pola-rs
+people:
+  - person: ritchie-vink
+    role: BDFL & Co-founder
+    founder: true
+    source: polars
+    confidence: high
+  - person: chiel-peters
+    role: Co-founder
+    founder: true
+    source: polars
+    confidence: high
+rounds:
+  - round: Series A
+    date: 2025-09-29
+    leads:
+      - accel
+    investors:
+      - bain-capital-ventures
+    source: polars-2025-09
+    confidence: high
+  - round: Seed
+    date: 2023-08-03
+    amount_usd_m: 4
+    leads:
+      - bain-capital-ventures
+    investors: []
+    source: silicon-canals-2023-08
+    confidence: medium
 sources:
   pola-rs:
     url: https://pola.rs/
@@ -31,3 +74,23 @@ sources:
     publisher: pola.rs
     kind: company
     retrieved: 2026-11-18
+  polars:
+    url: https://pola.rs/about-us
+    title: https://pola.rs/about-us
+    publisher: Polars
+    kind: company
+    retrieved: 2026-11-17
+  silicon-canals-2023-08:
+    url: https://siliconcanals.com/bain-capital-backs-polars-in-3-6m/
+    title: https://siliconcanals.com/bain-capital-backs-polars-in-3-6m/
+    publisher: Silicon Canals
+    kind: press
+    published: 2023-08-04
+    retrieved: 2026-11-17
+  polars-2025-09:
+    url: https://pola.rs/posts/series_a/
+    title: Polars raises €18M Series A
+    publisher: Polars
+    kind: company
+    published: 2025-09-29
+    retrieved: 2026-11-17

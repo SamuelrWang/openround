@@ -1,12 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: portainer
 name: Portainer
 one_liner: Platform to deploy, run, secure and govern Kubernetes across your fleet
+description: |-
+  Portainer is a multi-cluster Kubernetes management platform. Its products include Portainer Business, Portainer-IDP for developer self-service and KubeSolo for single-node edge Kubernetes.
+
+  A press release says Portainer began in 2017 as an open-source tool for managing Docker Swarm and later raised a $6M Series A from Bessemer Venture Partners, Sonae IM and Movac.
 category: developer-tools
 tags:
   - kubernetes
   - container-management
+founded: 2017
+hq: Auckland, New Zealand
+stage: Series A
 logo:
   file: logos/startups/portainer.svg
   source_url: https://www.portainer.io/
@@ -21,9 +28,43 @@ found_via:
     url: https://www.bvp.com/portfolio
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Source says 'launched in 2017', not 'founded'; company incorporation year not stated. (https://www.prnewswire.com/news-releases/container-management-solution-provider-portainerio-raises-6m-series-a-round-from-bessemer-venture-partners-sonae-im-and-movac-to-accelerate-global-expansion-301283209.html)"
+  - "note: portainer.io has no linked company socials in fetched HTML; none recorded. (https://www.portainer.io/)"
+field_sources:
+  founded: pr-newswire-2021-05
+  hq: pr-newswire-2021-05
+  description: cloud-native-now
+people:
+  - person: neil-cresswell
+    role: Co-Founder and CEO
+    founder: true
+    source: cloud-native-now
+    confidence: medium
+  - person: anthony-lapenna
+    role: Founder
+    founder: true
+    source: cloud-native-now
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2021-05-04
+    amount_usd_m: 6
+    leads:
+      - bessemer-venture-partners
+    investors:
+      - sonae-investment-management
+      - movac
+    source: pr-newswire-2021-05
+    confidence: high
+  - round: Seed
+    date: 2020-08-18
+    amount_usd_m: 1.2
+    leads: []
+    investors:
+      - bessemer-venture-partners
+      - black-nova-group
+    source: black-nova-2020-08
+    confidence: medium
 sources:
   portainer-io:
     url: https://www.portainer.io/
@@ -31,3 +72,23 @@ sources:
     publisher: portainer.io
     kind: company
     retrieved: 2026-11-18
+  pr-newswire-2021-05:
+    url: https://www.prnewswire.com/news-releases/container-management-solution-provider-portainerio-raises-6m-series-a-round-from-bessemer-venture-partners-sonae-im-and-movac-to-accelerate-global-expansion-301283209.html
+    title: https://www.prnewswire.com/news-releases/container-management-solution-provider-portainerio-raises-6m-series-a-round-from-bessemer-venture-partners-sonae-im-and-movac-to-accelerate-global-expansion-301283209.html
+    publisher: PR Newswire
+    kind: press
+    published: 2021-05-04
+    retrieved: 2026-11-17
+  cloud-native-now:
+    url: https://cloudnativenow.com/news/news-releases/container-management-solution-provider-portainer-io-raises-6m-series-a-round-from-bessemer-venture-partners-sonae-im-and-movac-to-accelerate-global-expansion/
+    title: https://cloudnativenow.com/news/news-releases/container-management-solution-provider-portainer-io-raises-6m-series-a-round-from-bessemer-venture-partners-sonae-im-and-movac-to-accelerate-global-expansion/
+    publisher: Cloud Native Now
+    kind: press
+    retrieved: 2026-11-17
+  black-nova-2020-08:
+    url: https://blacknova.vc/news-portainer-io-closes-us1-2-million-seed-round-financing/
+    title: https://blacknova.vc/news-portainer-io-closes-us1-2-million-seed-round-financing/
+    publisher: Black Nova
+    kind: press
+    published: 2020-08-18
+    retrieved: 2026-11-17
