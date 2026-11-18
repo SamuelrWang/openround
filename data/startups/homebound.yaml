@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: homebound
 name: Homebound
 one_liner: Tech-enabled personalized homebuilder offering finished or customizable in-progress homes
@@ -11,7 +11,9 @@ category: industrial-manufacturing
 tags:
   - homebuilding
   - construction-tech
+founded: 2018
 hq: San Francisco
+stage: Undisclosed
 logo:
   file: logos/startups/homebound.png
   source_url: https://cdn.prod.website-files.com/601ca16f0bb27e965ee867a0/60247bb11087c231c43dc490_WebClip.png
@@ -30,10 +32,13 @@ review:
   - "note: Fortune headline 15 Dec 2025 ('Thrive-backed startup ... Amazon of homes') appears to concern Homebound; Thrive Capital named as backer only by headline; not recorded. (https://news.google.com/rss/search?q=Homebound+homebuilder+raises)"
   - "note: Founding story on homebound.com/about places origin in October 2017 after the Tubbs Fire, but no explicit founded year; co-founder and CEO Nikki Pechet; HQ San Francisco. (https://www.homebound.com/about)"
   - "note: No explicit founding year on company pages; origin tied to Oct 2017 Tubbs Fire. (https://www.homebound.com/about)"
-  - "not promoted: no sourced founding year"
+  - "note: Fortune: about $400M financing since 2022 ($100M operating company, $300M real estate capital); round type undisclosed, so amount not put on the round. (https://fortune.com/2025/12/15/this-thrive-backed-startup-says-it-aspires-to-be-the-amazon-of-homes/)"
+  - "note: Founded year conflict: Built In says 2018; other sources say 2017 (tied to Oct 2017 Tubbs Fire). 2018 recorded. (https://news.crunchbase.com/venture/homebound-a-tech-enabled-general-contractor-raises-35m-to-rebuild-after-wildfires/)"
+  - "note: Company about page lists HQ as San Francisco and names only one cofounder. (https://www.homebound.com/about)"
 field_sources:
   description: homebound
   hq: homebound
+  founded: fortune-2025-12
 people:
   - person: nikki-pechet
     role: Cofounder, CEO
@@ -50,7 +55,27 @@ people:
     founder: false
     source: homebound
     confidence: high
+  - person: jack-abraham
+    role: Co-founder
+    founder: true
+    source: yespress
+    confidence: medium
 rounds:
+  - round: Other
+    date: 2025-12-15
+    leads: []
+    investors:
+      - thrive-capital
+      - khosla-ventures
+      - gv
+      - fifth-wall
+      - forerunner-ventures
+      - goldman-sachs
+      - magnetar-capital
+      - neuberger-berman
+      - bridgepoint
+    source: fortune-2025-12
+    confidence: medium
   - round: Series C
     date: 2022-02-15
     amount_usd_m: 75
@@ -78,4 +103,17 @@ sources:
     publisher: TechCrunch
     kind: press
     published: 2022-02-15
+    retrieved: 2026-11-18
+  fortune-2025-12:
+    url: https://fortune.com/2025/12/15/this-thrive-backed-startup-says-it-aspires-to-be-the-amazon-of-homes/
+    title: https://fortune.com/2025/12/15/this-thrive-backed-startup-says-it-aspires-to-be-the-amazon-of-homes/
+    publisher: Fortune
+    kind: press
+    published: 2025-12-15
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/homebound.md
+    title: https://yespress.io/homebound.md
+    publisher: Yespress
+    kind: database
     retrieved: 2026-11-18

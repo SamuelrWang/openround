@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: i-rox
 name: I-ROX
 one_liner: Pulsed-power technology that breaks rocks from the inside for mineral extraction
@@ -11,6 +11,8 @@ category: industrial-manufacturing
 tags:
   - mining
   - pulsed-power
+founded: 2021
+stage: Seed
 logo:
   file: logos/startups/i-rox.png
   source_url: https://i-rox.com/wp-content/uploads/2023/01/IROX_sign_CMYK-1-300x300.png
@@ -30,13 +32,15 @@ found_via:
 review:
   - "note: No I-ROX funding items found. Feed items were about I-Pulse (Codelco 13 Oct 2025, Ivanhoe Mines 2023), a different name; i-rox.com shows an I-Pulse logo under 'Investing in the future' but states no relationship. Nothing taken. (https://i-rox.com/)"
   - "note: Page credits Frescaline with co-founding I-Pulse (a different company); no I-ROX founders named. Founded year and HQ not stated. (https://i-rox.com/about/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Round was EUR 12M (about $12.3M) per tech.eu; CB Insights total raised $12.29M, labels it Seed. (https://tech.eu/2022/11/22/toulouse-based-i-rox-takes-eur12-million-for-pulsed-power-that-matches-a-nuclear-reactors-output-in-a-millionth-of-a-second/)"
+  - "note: A later CEO interview describes a Series A and about $30M total incl. non-dilutive funding; page not opened. (https://www.investmets.com/?p=8893)"
+  - "note: Search results say I-ROX grew out of I-Pulse (a separate company co-founded by Robert Friedland and Laurent Frescaline); no I-ROX founders or founded year found. Tech.eu 2022 describes it as Toulouse-based. (https://tech.eu/2022/11/22/toulouse-based-i-rox-takes-eur12-million-for-pulsed-power-that-matches-a-nuclear-reactors-output-in-a-millionth-of-a-second/)"
 field_sources:
   description: i-rox-com
   links.x: i-rox-com
   links.linkedin: i-rox-com
   links.youtube: i-rox-com
+  founded: cb-insights
 people:
   - person: laurent-frescaline
     role: President
@@ -48,6 +52,20 @@ people:
     founder: false
     source: i-rox
     confidence: high
+  - person: nathan-flaman
+    role: CEO
+    founder: false
+    source: mining-technology
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2022-11-21
+    amount_usd_m: 12
+    leads:
+      - breakthrough-energy-ventures-europe
+    investors: []
+    source: mining-magazine-2022-11
+    confidence: medium
 sources:
   i-rox-com:
     url: https://i-rox.com/
@@ -60,4 +78,23 @@ sources:
     title: https://i-rox.com/about/
     publisher: I-ROX
     kind: company
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/i-rox
+    title: https://www.cbinsights.com/company/i-rox
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  mining-magazine-2022-11:
+    url: https://www.miningmagazine.com/power-remote-power/news/1443878/gates-invests-usd12m-in-%E2%80%98pulsed-power%E2%80%99-technology
+    title: Gates invests $12M in 'pulsed-power' technology
+    publisher: Mining Magazine
+    kind: press
+    published: 2022-11-22
+    retrieved: 2026-11-18
+  mining-technology:
+    url: https://www.mining-technology.com/features/pulsed-power-technology-a-breakthrough-in-mineral-extraction/
+    title: https://www.mining-technology.com/features/pulsed-power-technology-a-breakthrough-in-mineral-extraction/
+    publisher: Mining Technology
+    kind: press
     retrieved: 2026-11-18

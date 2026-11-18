@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: hippo-harvest
 name: Hippo Harvest
 one_liner: Smart greenhouses for produce
@@ -11,6 +11,8 @@ category: industrial-manufacturing
 tags:
   - greenhouses
   - agtech
+founded: 2019
+stage: Series C
 logo:
   file: logos/startups/hippo-harvest.png
   source_url: https://www.google.com/s2/favicons?domain=www.hippoharvest.com&sz=128
@@ -31,19 +33,36 @@ review:
   - one_liner_from_directory
   - "note: Founded year not found. (https://news.google.com/rss/search?q=Hippo+Harvest+greenhouse+raises)"
   - "note: Founders, founded year, HQ not on pages opened; Pescadero is the farm location, not confirmed HQ. (https://www.hippoharvest.com/our-story)"
-  - "not promoted: no sourced founding year"
+  - "note: Series C date: Dealroom 2026-07-09, New Ag International 2026-07-15. (https://www.newaginternational.com/?p=3856)"
+  - "note: Pescadero greenhouse came online in 2022; HQ not confirmed. (https://hortidaily.com/article/9696551/the-goal-is-to-reach-a-unit-economy-that-is-competitive-with-outdoor-production)"
 field_sources:
   description: hippo-harvest
   links.careers: hippo-harvest
   links.x: hippo-harvest
   links.linkedin: hippo-harvest
+  founded: dealroom-2026-07
+people:
+  - person: eitan-marder-eppstein
+    role: Co-founder and CEO
+    founder: true
+    source: yespress
+    confidence: medium
+  - person: wim-meeussen
+    role: Co-founder
+    founder: true
+    source: yespress
+    confidence: medium
 rounds:
   - round: Series C
     date: 2026-07-09
     amount_usd_m: 30
     leads:
       - cox-farms
-    investors: []
+    investors:
+      - congruent-ventures
+      - hawthorne-food-ventures
+      - collaborative-fund
+      - fresh-investment-club
     source: pr-newswire-2026-07
     confidence: medium
   - round: Other
@@ -52,6 +71,14 @@ rounds:
     leads: []
     investors: []
     source: pr-newswire-2026-07
+    confidence: medium
+  - round: Series B
+    date: 2024-02-14
+    amount_usd_m: 21
+    leads:
+      - standard-investments
+    investors: []
+    source: pulse-2-0
     confidence: medium
 sources:
   congruentvc-com:
@@ -72,4 +99,23 @@ sources:
     publisher: PR Newswire
     kind: press
     published: 2026-07-09
+    retrieved: 2026-11-18
+  dealroom-2026-07:
+    url: https://dealroom.co/news/138047-hippo-harvest-raises-30m-series-c-led-by-cox-farms-north-americas-larges/
+    title: https://dealroom.co/news/138047-hippo-harvest-raises-30m-series-c-led-by-cox-farms-north-americas-larges/
+    publisher: Dealroom
+    kind: database
+    published: 2026-07-09
+    retrieved: 2026-11-18
+  pulse-2-0:
+    url: https://pulse2.com/hippo-harvest-raises-30-million-series-c-to-scale-robotic-organic-greenhouses-and-launch-indoor-grown-spinach/
+    title: Hippo Harvest Raises $30 Million Series C
+    publisher: Pulse 2.0
+    kind: press
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/hippo-harvest
+    title: https://yespress.io/hippo-harvest
+    publisher: Yespress
+    kind: database
     retrieved: 2026-11-18
