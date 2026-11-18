@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: boost
 name: Boost
 one_liner: Token incentive campaigns that drive and measure real user transactions
@@ -13,6 +13,7 @@ tags:
   - growth
 founded: 2020
 hq: Los Angeles
+stage: Series A
 logo:
   file: logos/startups/boost.png
   source_url: https://www.google.com/s2/favicons?domain=www.boost.xyz&sz=128
@@ -35,7 +36,9 @@ review:
   - "note: Boost (Boost Studios, formerly RabbitHole) backed by Electric Capital, Greylock and TCG Crypto per Wellfound; Electric Capital jobs page lists Series A stage, founded 2020; CryptoRank lists Series A 2022-02-15 (amount paywalled). (https://jobs.electriccapital.com/companies/boost-studios)"
   - "note: No amount found so no round recorded; search snippets only. Boost docs state RabbitHole is merging into Boost. (https://docs.boost.xyz/v2/documentation/overview/why-we-built-boost)"
   - "note: Boost Studios evolved from Rabbithole per podcast description; founded 2020 per Electric Capital listing. (https://share.transistor.fm/s/fed67c56)"
-  - "not promoted: no sourced round"
+  - "note: Rounds were raised by RabbitHole, which is merging into Boost per Boost docs. Electric Capital led the $3.6M round per a search summary; only listed as investor. Series A date 2022-02-16 per FounderLodge. (https://founderlodge.com/round/RabbitHole-raises-18000000-Series-A-2022-02-16-Brian-Flynn-MjI2MA)"
+  - "note: Boost docs: RabbitHole is merging into Boost. (https://docs.boost.xyz/v2/documentation/overview/why-we-built-boost)"
+  - "note: Podcast listing calls Flynn CEO of Boost.xyz and founder of Boost Protocol; RabbitHole merging into Boost. (https://docs.boost.xyz/v2/documentation/overview/why-we-built-boost)"
 field_sources:
   description: boost-xyz
   links.careers: boost-xyz
@@ -48,6 +51,25 @@ people:
     role: Founder of Boost Protocol
     founder: true
     source: liquid-culture-podcast
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2022-02-16
+    amount_usd_m: 18
+    leads:
+      - greylock
+      - tcg-crypto
+    investors:
+      - electric-capital
+    source: tokeninsight-2022-02
+    confidence: medium
+  - round: Seed
+    date: 2021-06-24
+    amount_usd_m: 3.6
+    leads: []
+    investors:
+      - electric-capital
+    source: rabbithole-2021-06
     confidence: medium
 sources:
   boost-xyz:
@@ -67,4 +89,18 @@ sources:
     title: https://share.transistor.fm/s/fed67c56
     publisher: Liquid Culture podcast
     kind: press
+    retrieved: 2026-11-18
+  tokeninsight-2022-02:
+    url: https://tokeninsight.com/en/news/rabbithole-closed-18-million-series-a-funding-round-led-by-greylock-and-tcg-crypto
+    title: RabbitHole Closed $18 Million Series A Funding Round Led by Greylock and TCG Crypto
+    publisher: TokenInsight
+    kind: press
+    published: 2022-02
+    retrieved: 2026-11-18
+  rabbithole-2021-06:
+    url: https://rabbithole.mirror.xyz/ZYcTE1mh5TxpGNHEPWon8KH7R3MlllJE4VhG_yJIr-M
+    title: RabbitHole raises 3.6M to build the on-chain resume for the future of work
+    publisher: RabbitHole
+    kind: company
+    published: 2021-06-24
     retrieved: 2026-11-18
