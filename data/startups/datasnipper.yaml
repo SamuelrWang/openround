@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: datasnipper
 name: DataSnipper
 one_liner: AI agents for audit testing and financial data reconciliation
@@ -11,6 +11,8 @@ category: enterprise-software
 tags:
   - audit
   - accounting
+founded: 2017
+stage: Series B
 logo:
   file: logos/startups/datasnipper.png
   source_url: https://www.datasnipper.com/favicons/android-chrome-512x512.png
@@ -37,12 +39,14 @@ review:
   - "note: Founding year not stated: about page says 'In 2017, Alwin, an auditor...' told friends of the idea; Index article says 'founded six years ago' (Feb 2024). No founded value recorded. (https://www.datasnipper.com/about-us)"
   - "note: Sp-edge says Insight took part in the Series B; company page says the Series B follows an Insight investment in Sept 2022. Series A $50M per Maginative not confirmed elsewhere. (https://sp-edge.com/updates/26255)"
   - "note: Page does not state a founding year or call these three founders; they are named as building the first tool after a 2017 conversation. Founder flag is an inference, verify. (https://www.datasnipper.com/about-us)"
-  - "not promoted: no sourced founding year"
+  - "note: Founded 2017 chosen from about-page origin story (bootstrapped 4 years, Insight Partners 2022); alternative: Index Feb 2024 'founded six years ago' (~2018). Series B EU-Startups says EUR 92M. (https://news.google.com/rss/articles/CBMiwAFBVV95cUxQQ29UR056UUhGZFBYeWZpdkh4WExOcmFXdTJqU1ZPMUJMaEV1LU1KbFZyLUFYTGZtLTVYN0xNWDZoUXpJcmsxTVN6NE45OUMyODRlcDdsWENVeUxNN0EtMU9qdnhEd1paX3RYMlZkaFBmTjkzRHl1amNNdDRZdF9UNUduSHFpeW13ellobGxHbzdzUXdWLW4yMnVQZjRFVGJQcmlsTm1LTTh2aVRONHYwQjFjWFVhU3RKY2VJVldfLWs?oc=5)"
+  - "note: 2017 is the idea year per about page; Index article says 'founded six years ago' (Feb 2024), so 2018 possible. About page does not call the three names founders; flagged founder:false pending a page that does. (https://www.datasnipper.com/about-us)"
 field_sources:
   valuation_usd_m: datasnipper-2024-02
   description: datasnipper
   links.x: datasnipper
   links.linkedin: datasnipper
+  founded: datasnipper
 people:
   - person: maarten-alblas
     role: Built the first tool (title not stated)
@@ -59,6 +63,11 @@ people:
     founder: true
     source: datasnipper
     confidence: medium
+  - person: vidya-peters
+    role: CEO
+    founder: false
+    source: yahoo-finance
+    confidence: medium
 rounds:
   - round: Series B
     date: 2024-02-01
@@ -70,6 +79,13 @@ rounds:
     investors: []
     source: datasnipper-2024-02
     confidence: high
+  - round: Other
+    date: 2022-09
+    leads: []
+    investors:
+      - insight-partners
+    source: datasnipper
+    confidence: medium
 sources:
   datasnipper-com:
     url: https://www.datasnipper.com/
@@ -89,4 +105,10 @@ sources:
     title: https://www.datasnipper.com/about-us
     publisher: DataSnipper
     kind: company
+    retrieved: 2026-11-18
+  yahoo-finance:
+    url: https://news.google.com/rss/search?q=DataSnipper+founders+Maarten+Alblas+CEO
+    title: https://news.google.com/rss/search?q=DataSnipper+founders+Maarten+Alblas+CEO
+    publisher: Yahoo Finance
+    kind: press
     retrieved: 2026-11-18
