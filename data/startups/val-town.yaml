@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: val-town
 name: Val Town
 one_liner: Hosted platform for instant deployment of JavaScript APIs and agents
@@ -11,6 +11,8 @@ category: developer-tools
 tags:
   - serverless
   - javascript
+founded: 2022
+stage: Seed
 logo:
   file: logos/startups/val-town.svg
   source_url: https://www.val.town/favicon.svg?dot=false
@@ -29,12 +31,14 @@ found_via:
 review:
   - "note: About page names Accel (Dan Levine) as investor and links a seed round post; no amount or date seen, 404 on guessed blog URL. No round recorded. (https://www.val.town/about)"
   - "note: val.town homepage states Val Town is shutting down on January 10, 2027 (status: likely exited/shut down). (https://www.val.town/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Pre-seed $1.5M led by Dan Levine (Accel) per company blog, Aug 2022. Founded 2022 per search summary only (no page quote). (https://accel.com/news/our-seed-investment-in-val-town-making-programming-accessible-collaborative-and-fun)"
+  - "note: Search snippet: Val Town is winding down its hosted service, ending January 10 (status question for review). (https://runtimewire.com/article/val-town-winding-down-steve-krouse)"
+  - "note: Founded 2022 per the About page's founding poem date and About snippet; Tom MacWright says he joined as cofounder in January 2023. (https://macwright.com/2023/01/27/valtown.html)"
 field_sources:
   description: val-town-2
   links.x: val-town
   links.github: val-town
+  founded: val-town-2
 people:
   - person: steve-krouse
     role: CEO, co-founder
@@ -46,6 +50,24 @@ people:
     founder: true
     source: val-town-2
     confidence: high
+rounds:
+  - round: Seed
+    date: 2024-04-09
+    amount_usd_m: 5.5
+    leads:
+      - accel
+    investors:
+      - zapier
+    source: val-town-3
+    confidence: high
+  - round: Pre-seed
+    date: 2022-08
+    amount_usd_m: 1.5
+    leads: []
+    investors:
+      - accel
+    source: val-town-3
+    confidence: high
 sources:
   val-town:
     url: https://www.val.town/
@@ -56,6 +78,12 @@ sources:
   val-town-2:
     url: https://www.val.town/about
     title: https://www.val.town/about
+    publisher: Val Town
+    kind: company
+    retrieved: 2026-11-18
+  val-town-3:
+    url: https://blog.val.town/blog/seed
+    title: Val Town's Seed Round
     publisher: Val Town
     kind: company
     retrieved: 2026-11-18

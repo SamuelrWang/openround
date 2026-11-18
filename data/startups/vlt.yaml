@@ -29,8 +29,10 @@ review:
   - "note: www.vlt.sh 301-redirects to www.vlt.io. No funding, founders or founding year on the page; Google News found only unrelated VLT results. (https://www.vlt.io/)"
   - "note: Accel portfolio page names Darcy Clarke as Founder; vlt.io/about lists him as CEO (Toronto) without a founder label. Site vlt.sh redirects (301) to vlt.io; founded year and HQ not stated on pages seen. (https://www.vlt.io/about)"
   - "alt: links.website = https://www.vlt.io/ (https://www.vlt.io/)"
+  - "note: Accel post gives no amount or lead wording; no amount found elsewhere. (https://accel.com/news/our-seed-investment-in-vlt-the-future-of-javascript-packages)"
+  - "note: Accel seed note names 'Darcy, Isaac and Ruy' as the founding team (first names only); surnames from vlt.io/about (Darcy Clarke CEO, Ruy Adorno) and Clarke's announcement listing Isaac Z. Schlueter. Founding year not stated; vlt.sh redirects to vlt.io. (https://accel.com/news/our-seed-investment-in-vlt-the-future-of-javascript-packages)"
   - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "not promoted: no inclusion signal"
 field_sources:
   description: vlt
 people:
@@ -38,6 +40,24 @@ people:
     role: CEO
     founder: true
     source: accel
+    confidence: medium
+  - person: isaac-z-schlueter
+    role: Co-founder
+    founder: true
+    source: accel-2
+    confidence: medium
+  - person: ruy-adorno
+    role: Co-founder
+    founder: true
+    source: accel-2
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2024-04-02
+    leads: []
+    investors:
+      - accel
+    source: accel-2
     confidence: medium
 sources:
   accel-com:
@@ -57,4 +77,10 @@ sources:
     title: https://www.accel.com/companies/vlt
     publisher: Accel
     kind: database
+    retrieved: 2026-11-18
+  accel-2:
+    url: https://accel.com/news/our-seed-investment-in-vlt-the-future-of-javascript-packages
+    title: Our Seed Investment in vlt
+    publisher: Accel
+    kind: company
     retrieved: 2026-11-18

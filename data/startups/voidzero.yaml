@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: voidzero
 name: VoidZero
 one_liner: JavaScript tooling company building next-generation frontend developer tools
@@ -12,6 +12,7 @@ tags:
   - javascript
   - tooling
 founded: 2023
+stage: Series A
 logo:
   file: logos/startups/voidzero.svg
   source_url: https://voidzero.dev/favicon.svg
@@ -32,7 +33,7 @@ review:
   - "note: Acquired by Cloudflare, announced 2026-06-04; price undisclosed. Status likely exited. (https://voidzero.dev/posts/voidzero-cloudflare)"
   - "note: Post says Accel led Seed and Series A (Casey Aylward); also Peak XV, Sunflower Capital, Amplify Partners, PWV. No dates or amounts stated, so no rounds recorded. (https://voidzero.dev/posts/voidzero-cloudflare)"
   - "note: Founding year not stated on company pages; announcement dated 2024-10-01. Site banner says VoidZero is joining Cloudflare (acquisition status unverified, check separately). (https://voidzero.dev/)"
-  - "not promoted: no sourced round"
+  - "note: Total raised varies: CB Insights $17.1M, StartupIntros $18M. (https://www.cbinsights.com/company/voidzero/financials)"
 field_sources:
   founded: voidzero-2026-06
   description: voidzero-dev
@@ -45,6 +46,25 @@ people:
     founder: true
     source: voidzero
     confidence: high
+rounds:
+  - round: Series A
+    date: 2025-10-30
+    amount_usd_m: 12.5
+    leads:
+      - accel
+    investors:
+      - peak-xv-partners
+      - sunflower-capital
+    source: voidzero-2
+    confidence: medium
+  - round: Seed
+    date: 2024-10
+    amount_usd_m: 4.6
+    leads:
+      - accel
+    investors: []
+    source: accel
+    confidence: medium
 sources:
   voidzero-dev:
     url: https://voidzero.dev/
@@ -63,5 +83,17 @@ sources:
     url: https://voidzero.dev/posts/announcing-voidzero-inc
     title: https://voidzero.dev/posts/announcing-voidzero-inc
     publisher: VoidZero
+    kind: company
+    retrieved: 2026-11-18
+  voidzero-2:
+    url: https://voidzero.dev/posts/announcing-series-a
+    title: Announcing VoidZero's Series A
+    publisher: VoidZero
+    kind: company
+    retrieved: 2026-11-18
+  accel:
+    url: https://accel.com/news/our-seed-investment-in-voidzero-evan-yous-bold-vision-for-javascript-tooling
+    title: Our Seed Investment in VoidZero
+    publisher: Accel
     kind: company
     retrieved: 2026-11-18

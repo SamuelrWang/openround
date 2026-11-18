@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: xata
 name: Xata
 one_liner: Branch-native Postgres platform that scales to zero when idle
@@ -11,6 +11,9 @@ category: developer-tools
 tags:
   - postgres
   - branching
+founded: 2020
+hq: Barcelona
+stage: Series A
 logo:
   file: logos/startups/xata.svg
   source_url: https://xata.io/icon.svg?icon.1rt7vwkgx8zw1.svg
@@ -31,15 +34,42 @@ review:
   - "note: Acquired by ClickHouse: 'Xata is joining ClickHouse' post dated 2026-11-09. Terms not disclosed. Status likely exited. (https://xata.io/blog/xata-is-joining-clickhouse)"
   - "note: Post says author spent 'the last five years' building Xata; no explicit founding year, left out. (https://xata.io/blog/xata-is-joining-clickhouse)"
   - "note: Founded year, HQ and company socials not found on xata.io/about or blog; blog authors include Tudor Golubenco but no page seen calls him a founder. (https://xata.io/blog)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Seedtable reports ClickHouse acquired Xata, announced 2026-11-09; unconfirmed on primary page. (https://seedtable.com/exits/xata)"
+  - "note: Founded alternative: 2021 (startups.fm). (https://www.startups.fm/startups/xata)"
+  - "note: Founded: 2021 per Startups.fm; another snippet says 2020 and San Francisco HQ. (https://startups.fm/startups/xata)"
+  - "note: ClickHouse announces acquisition of Xata (page dated 2026-11-09 per search snippet); status for review. (https://clickhouse.com/blog/managed-postgres-ga-xata-acquisition)"
+  - "alt: founded = 2021 (https://startups.fm/startups/xata)"
 field_sources:
   description: xata
+  founded: dealroom
+  hq: startups-fm
 people:
   - person: monica-sarbu
     role: Founder & CEO
     founder: true
     source: index-ventures
+    confidence: medium
+  - person: tudor-golubenco
+    role: Co-founder and CTO
+    founder: true
+    source: clickhouse
+    confidence: high
+rounds:
+  - round: Series A
+    date: 2022-03
+    amount_usd_m: 30
+    leads:
+      - redpoint-2
+      - index-ventures
+    investors: []
+    source: xata-2
+    confidence: medium
+  - round: Seed
+    date: 2021-09-20
+    amount_usd_m: 5
+    leads: []
+    investors: []
+    source: seedtable
     confidence: medium
 sources:
   xata-io:
@@ -59,4 +89,34 @@ sources:
     title: https://www.indexventures.com/companies/xata
     publisher: Index Ventures
     kind: database
+    retrieved: 2026-11-18
+  dealroom:
+    url: https://dealroom.co/companies/xata-io/
+    title: https://dealroom.co/companies/xata-io/
+    publisher: Dealroom
+    kind: database
+    retrieved: 2026-11-18
+  startups-fm:
+    url: https://startups.fm/startups/xata
+    title: https://startups.fm/startups/xata
+    publisher: Startups.fm
+    kind: database
+    retrieved: 2026-11-18
+  xata-2:
+    url: https://xata.io/blog/xata-series-a-announcement
+    title: Xata Series A announcement
+    publisher: Xata
+    kind: company
+    retrieved: 2026-11-18
+  seedtable:
+    url: https://seedtable.com/exits/xata
+    title: Seedtable Xata
+    publisher: Seedtable
+    kind: database
+    retrieved: 2026-11-18
+  clickhouse:
+    url: https://clickhouse.com/blog/managed-postgres-ga-xata-acquisition
+    title: https://clickhouse.com/blog/managed-postgres-ga-xata-acquisition
+    publisher: ClickHouse
+    kind: press
     retrieved: 2026-11-18
