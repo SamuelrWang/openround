@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: protego-bio
 name: Protego Bio
 one_liner: Small molecule therapies for AL amyloidosis and other protein misfolding disorders
@@ -11,6 +11,8 @@ category: biotech
 tags:
   - small-molecules
   - amyloidosis
+founded: 2017
+stage: Series B
 logo:
   file: logos/startups/protego-bio.svg
   source_url: https://www.protegobio.com/images/general/favicon.svg
@@ -28,17 +30,49 @@ found_via:
 review:
   - "note: Legal name Protego Biopharma. Investors not named on company pages; press release pages blocked/404. HQ San Diego. Co-founders Jeffery W. Kelly and Richard Labaudiniere (story page). Founded year not stated. (https://www.protegobio.com/story.html)"
   - "note: No founder, founding year, HQ or social links found on pages opened; leadership/story pages 404. Series B and IND from headlines. (https://news.google.com/rss/search?q=Protego+Bio+amyloidosis+founded)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Founded year not found. Some outlets name only Novartis Venture Fund as lead; Forbion's own page says co-led. (https://pulse2.com/protego-biopharma-130-million-series-b/)"
+  - "note: Dealroom lists founded 2011; press release says co-founded 2017 (used). (https://dealroom.co/companies/protego-bio/)"
 field_sources:
   description: protegobio-com
   links.careers: protegobio-com
+  founded: globenewswire
+people:
+  - person: jeffery-w-kelly
+    role: Co-founder
+    founder: true
+    source: globenewswire
+    confidence: medium
+  - person: richard-labaudinie-re
+    role: Co-founder
+    founder: true
+    source: globenewswire
+    confidence: medium
+  - person: xin-jiang
+    role: Co-founder
+    founder: true
+    source: globenewswire
+    confidence: medium
+  - person: brent-warner
+    role: CEO
+    founder: false
+    source: san-diego-business-journal
+    confidence: medium
 rounds:
   - round: Series B
     date: 2025-12-01
     amount_usd_m: 130
     leads: []
-    investors: []
+    investors:
+      - novartis-venture-fund
+      - forbion
+      - omega-funds
+      - droia-ventures
+      - yk-bioventures
+      - digitalis-ventures
+      - vida-ventures
+      - mpm-bioimpact
+      - lightspeed-venture-partners
+      - scripps-research
     source: protego-bio-2025-12
     confidence: high
   - round: Series A
@@ -68,4 +102,16 @@ sources:
     publisher: GlobeNewswire
     kind: press
     published: 2021-11-17
+    retrieved: 2026-11-18
+  globenewswire:
+    url: https://www.globenewswire.com/de/news-release/2021/11/17/2336493/0/en/Protego-Biopharma-Raises-51-Million-Series-A-Financing-to-Advance-the-Treatment-of-Protein-Misfolding-Diseases.html
+    title: https://www.globenewswire.com/de/news-release/2021/11/17/2336493/0/en/Protego-Biopharma-Raises-51-Million-Series-A-Financing-to-Advance-the-Treatment-of-Protein-Misfolding-Diseases.html
+    publisher: GlobeNewswire
+    kind: press
+    retrieved: 2026-11-18
+  san-diego-business-journal:
+    url: https://sdbj.com/life-sciences/pharmaceuticals/protego-advancing-drug-candidate-with-130m-series-b/
+    title: https://sdbj.com/life-sciences/pharmaceuticals/protego-advancing-drug-candidate-with-130m-series-b/
+    publisher: San Diego Business Journal
+    kind: press
     retrieved: 2026-11-18

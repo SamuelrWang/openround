@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: rubedo
 name: Rubedo
 one_liner: Discovers and develops medicines to keep people biologically young
@@ -11,6 +11,8 @@ category: biotech
 tags:
   - longevity
   - aging
+founded: 2018
+stage: Series A
 logo:
   file: logos/startups/rubedo.png
   source_url: https://www.rubedolife.com/wp-content/uploads/2022/06/rubedo-logo.png
@@ -30,11 +32,13 @@ review:
   - "note: Founded year not stated on site; CEO bio says Marco Quarta led company 2018-2024 (existed by 2018, not a founding date). (https://www.rubedolife.com/)"
   - "note: Site logos suggest other investors (AGE1, Refactor Capital, R42, Hevolution, LongeVC...), not tied to specific rounds. (https://www.rubedolife.com/)"
   - "note: Founded year and HQ not stated on pages opened (site mentions a Rubedo Italy entity). (https://www.rubedolife.com/about/)"
-  - "not promoted: no sourced founding year"
+  - "note: Preqin post-money valuation $89.71M for Series A, Preqin only, not recorded. Lifespan.io: Series B round launched Jan 2025, no close found. (https://lifespan.io/organizations/rubedo-life-sciences/)"
+  - "note: MarketScreener boilerplate lists other co-founders (Jay Sarkar, Vittorio Sebastiano); HQ listed Mountain View or Sunnyvale CA, not confirmed. (https://at.marketscreener.com/insider/MARCO-QUARTA-A2RMKB/)"
 field_sources:
   description: rubedolife-com
   links.careers: rubedolife-com
   links.linkedin: rubedolife-com
+  founded: preqin
 people:
   - person: marco-quarta
     role: Co-Founder and Chief Scientific Officer
@@ -51,6 +55,11 @@ people:
     founder: false
     source: rubedo-life-sciences
     confidence: high
+  - person: julian-klein
+    role: Co-founder
+    founder: true
+    source: employbl
+    confidence: medium
 rounds:
   - round: Series A
     date: 2024-04-22
@@ -58,7 +67,10 @@ rounds:
     leads:
       - khosla-ventures
       - ahren-innovation-capital
-    investors: []
+    investors:
+      - hevolution-foundation
+      - r42
+      - modi-ventures
     source: hit-consultant-via-google-news-rss-2020-12
     confidence: medium
   - round: Other
@@ -68,6 +80,17 @@ rounds:
     investors:
       - khosla-ventures
     source: hit-consultant-via-google-news-rss-2020-12
+    confidence: medium
+  - round: Seed
+    date: 2020-12-03
+    amount_usd_m: 12
+    leads:
+      - khosla-ventures
+    investors:
+      - longevity-fund
+      - refactor-capital
+      - shanda
+    source: business-wire-2020-12
     confidence: medium
 sources:
   rubedolife-com:
@@ -88,4 +111,23 @@ sources:
     title: https://www.rubedolife.com/about/
     publisher: Rubedo Life Sciences
     kind: company
+    retrieved: 2026-11-18
+  preqin:
+    url: https://preqin.com/data/profile/asset/rubedo-life-sciences-inc/404347
+    title: Rubedo Life Sciences - Preqin
+    publisher: Preqin
+    kind: database
+    retrieved: 2026-11-18
+  business-wire-2020-12:
+    url: https://www.businesswire.com/news/home/20201203005330/en
+    title: Rubedo Life Sciences seed financing
+    publisher: Business Wire
+    kind: press
+    published: 2020-12-03
+    retrieved: 2026-11-18
+  employbl:
+    url: https://www.employbl.com/companies/Rubedo-Life-Sciences
+    title: https://www.employbl.com/companies/Rubedo-Life-Sciences
+    publisher: Employbl
+    kind: press
     retrieved: 2026-11-18

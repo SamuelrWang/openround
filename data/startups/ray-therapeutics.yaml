@@ -1,12 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: ray-therapeutics
 name: Ray Therapeutics
 one_liner: Experimental treatments that restore sight in blinding retinal diseases
+description: |-
+  Ray Therapeutics is a Berkeley, California biotech developing an optogenetics gene therapy to restore sight in retinitis pigmentosa and other blinding retinal diseases, using an approach that works regardless of the underlying gene mutation.
+
+  It was seeded in 2021 with $6 million from 4BIO Capital and later raised a Series B reported at $125 million in April 2026.
 category: biotech
 tags:
   - gene-therapy
   - ophthalmology
+founded: 2021
+hq: Berkeley, CA
+stage: Series B
 logo:
   file: logos/startups/ray-therapeutics.png
   source_url: https://www.google.com/s2/favicons?domain=www.raytherapeutics.com&sz=128
@@ -24,17 +31,45 @@ review:
   - one_liner_from_directory
   - "note: Round date given only as the week of Apr 18-24, 2026; recorded as 2026-04. (https://news.crunchbase.com/venture/biggest-funding-rounds-ai-autonomy-biotech-anthropic/)"
   - "note: Company site blocked by bot check (Cloudflare) this session; no founders, founded year or HQ confirmed. (https://www.raytherapeutics.com/)"
-  - needs description
-  - "not promoted: no sourced founding year"
+  - "note: HQ conflict: most sources Berkeley CA; one aggregator San Diego, another San Francisco. (https://multiples.vc/private-comps/ray-therapeutics)"
+  - "note: A 2022 release said Ray is based in San Diego; Berkeley used per Bakar Labs. (https://www.businesswire.com/news/home/20220104005009/en/Ray-Therapeutics-Closes-6M-Seed-Financing-to-Advance-Novel-Optogenetics-Platform-to-Treat-Blinding-Diseases)"
+field_sources:
+  founded: bakar-labs
+  description: bakar-labs-2
+  hq: bakar-labs
+people:
+  - person: paul-bresge
+    role: Co-founder and CEO
+    founder: true
+    source: bakar-labs-2
+    confidence: medium
 rounds:
   - round: Series B
     date: 2026-04
     amount_usd_m: 125
     leads:
       - janus-henderson-investors
-    investors: []
+    investors:
+      - adage-capital-management
+      - franklin-templeton
+      - invus
+      - marshall-wace
+      - 4bio-capital
+      - deerfield-management
+      - mrl-ventures-fund
+      - norwest
+      - novo-holdings
+      - platanus
     source: crunchbase-news-2026-04
     confidence: high
+  - round: Series A
+    date: 2023-05
+    amount_usd_m: 100
+    leads:
+      - novo-holdings
+    investors: []
+    source: pulse-2-0-2023-05
+    confidence: medium
 sources:
   raytherapeutics-com:
     url: https://www.raytherapeutics.com/
@@ -48,4 +83,23 @@ sources:
     publisher: Crunchbase News
     kind: press
     published: 2026-04-24
+    retrieved: 2026-11-18
+  bakar-labs:
+    url: https://bakarlabs.berkeley.edu/inspired-by-founders-daughter-east-bay-startup-ray-therapeutics-raises-100m-to-tackle-eye-diseases
+    title: https://bakarlabs.berkeley.edu/inspired-by-founders-daughter-east-bay-startup-ray-therapeutics-raises-100m-to-tackle-eye-diseases
+    publisher: Bakar Labs
+    kind: press
+    retrieved: 2026-11-18
+  bakar-labs-2:
+    url: https://bakarlabs.berkeley.edu/on-a-personal-mission-for-his-daughter-paul-bresge-launches-another-eye-disease-biotech-with-100m-for-ray-therapeutics
+    title: https://bakarlabs.berkeley.edu/on-a-personal-mission-for-his-daughter-paul-bresge-launches-another-eye-disease-biotech-with-100m-for-ray-therapeutics
+    publisher: Bakar Labs
+    kind: press
+    retrieved: 2026-11-18
+  pulse-2-0-2023-05:
+    url: https://pulse2.com/ray-therapeutics-125-million-series-b-raised-for-vision-restoration-therapies/
+    title: "Ray Therapeutics: $125 Million Series B (mentions Series A)"
+    publisher: Pulse 2.0
+    kind: press
+    published: 2023-05
     retrieved: 2026-11-18

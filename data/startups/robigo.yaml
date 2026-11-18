@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: robigo
 name: Robigo
 one_liner: Programmed biology for crop protection without compromise
@@ -11,7 +11,9 @@ category: biotech
 tags:
   - crop-protection
   - pesticides
+founded: 2021
 hq: Cambridge, MA
+stage: Series A
 logo:
   file: logos/startups/robigo.png
   source_url: https://www.google.com/s2/favicons?domain=www.robigo.bio&sz=128
@@ -31,24 +33,40 @@ review:
   - "note: Series A amount not stated in any headline seen. Company site links Bayer release: https://www.bayer.com/media/en-us/robigo-and-leaps-by-bayer-announce-series-a-financing-to-advance-engineered-biologicals-that-protect-yields-and-reduce-costs/ (403 on fetch). (https://www.robigo.bio/)"
   - "note: NSF grant $1.25M listed on company site (grant, not round). (https://www.robigo.bio/)"
   - "note: Founded year not found on pages opened. (https://www.robigo.bio/about)"
-  - "not promoted: no sourced founding year"
+  - "note: Amount undisclosed per several outlets. Parsers.vc lists San Francisco and 2017 founding, conflicting with Cambridge MA elsewhere; not used. (https://parsers.vc/news/260919-agricultural-innovation-takes-root--robigo/)"
+  - "note: 2021 is spin-out year per search snippet. (https://news.mit.edu/index%2ephp/2026/robigo-gives-farmers-more-sustainable-way-protect-crops-0903)"
 field_sources:
   description: agfundernews
   hq: agfundernews
   links.careers: robigo-bio
   links.linkedin: robigo
+  founded: the-chemical-engineer
 people:
   - person: andee-wallace
     role: Founder and CEO
     founder: true
     source: agfundernews
     confidence: high
+  - person: jai-padmakumar
+    role: Co-founder
+    founder: true
+    source: the-packer
+    confidence: medium
+  - person: connor-sweeney
+    role: Co-founder
+    founder: true
+    source: the-packer
+    confidence: medium
 rounds:
   - round: Series A
     date: 2026-09-17
     leads:
       - leaps-by-bayer
-    investors: []
+    investors:
+      - illumina-ventures
+      - svg-thrive
+      - congruent-ventures
+      - endeavor8
     source: agfundernews-via-google-news-rss-2021-11
     confidence: medium
   - round: Seed
@@ -89,4 +107,16 @@ sources:
     publisher: AgFunderNews (via Google News RSS)
     kind: press
     published: 2021-11-05
+    retrieved: 2026-11-18
+  the-chemical-engineer:
+    url: https://www.thechemicalengineer.com/news/mit-spinout-to-expand-pathogen-fighting-microbe-solution-for-crops/
+    title: https://www.thechemicalengineer.com/news/mit-spinout-to-expand-pathogen-fighting-microbe-solution-for-crops/
+    publisher: The Chemical Engineer
+    kind: press
+    retrieved: 2026-11-18
+  the-packer:
+    url: https://www.thepacker.com/news/robigos-engineered-biologicals-aim-restore-grower-trust
+    title: https://www.thepacker.com/news/robigos-engineered-biologicals-aim-restore-grower-trust
+    publisher: The Packer
+    kind: press
     retrieved: 2026-11-18

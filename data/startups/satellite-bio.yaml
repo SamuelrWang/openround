@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: satellite-bio
 name: Satellite Bio
 one_liner: Therapies for the liver and other elusive diseases when functional cells fail
@@ -11,7 +11,9 @@ category: biotech
 tags:
   - liver
   - cell-therapy
+founded: 2020
 hq: Newton, MA
+stage: Undisclosed
 logo:
   file: logos/startups/satellite-bio.svg
   source_url: https://satellite.bio/dist/favicon.svg
@@ -31,13 +33,14 @@ review:
   - category_unsure
   - "note: Round label and investors not stated in headlines. FDA IND cleared 2026-08-04 per company site. (https://satellite.bio/news)"
   - "note: Founded year not stated on company site; BioPharma Dive/Fierce headlines (2022-04-20, via Google News RSS) describe a launch in April 2022. (https://news.google.com/rss/search?q=Satellite+Bio+launch+founded+Bhatia)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Founded year conflict across snippets: 2020 vs 2019; none recorded. $110M described as seed plus Series A combined. (https://www.bu.edu/eng/2022/05/17/biotech-developing-tissue-therapeutics-to-treat-diseased-organs-launches-from-bu-and-mit-labs)"
+  - "note: Founded 2020 per search snippet; launched from stealth April 2022. (https://www.biospace.com/satellite-bio-reveals-pioneering-tissue-therapeutics-bioengineered-tissues-that-restore-organ-function-bringing-hope-across-diseases)"
 field_sources:
   description: satellite-bio-2
   hq: satellite-bio-2
   links.careers: satellite-bio
   links.linkedin: satellite-bio
+  founded: biopharma-dive
 people:
   - person: sangeeta-bhatia
     role: Co-Founder
@@ -67,6 +70,14 @@ rounds:
     investors: []
     source: fierce-biotech-via-google-news-rss-2022-04
     confidence: medium
+  - round: Series A
+    date: 2022-04-20
+    amount_usd_m: 110
+    leads:
+      - amoon-growth
+    investors: []
+    source: citybiz-2022-04
+    confidence: medium
 sources:
   satellite-bio:
     url: https://satellite.bio/
@@ -84,6 +95,19 @@ sources:
     url: https://news.google.com/rss/search?q=Satellite+Bio+Series+A+financing
     title: Satellite Bio lifts off with $110M to fuel development of its implantable tissue therapies
     publisher: Fierce Biotech (via Google News RSS)
+    kind: press
+    published: 2022-04-20
+    retrieved: 2026-11-18
+  biopharma-dive:
+    url: https://www.biopharmadive.com/news/satellite-bio-launch-bhatia-lennon-tissue-bioengineered/622246/
+    title: https://www.biopharmadive.com/news/satellite-bio-launch-bhatia-lennon-tissue-bioengineered/622246/
+    publisher: BioPharma Dive
+    kind: press
+    retrieved: 2026-11-18
+  citybiz-2022-04:
+    url: https://www.citybiz.co/article/249335/satellite-bio-raises-110m-in-series-a/
+    title: Satellite Bio raises $110M in Series A
+    publisher: citybiz
     kind: press
     published: 2022-04-20
     retrieved: 2026-11-18
