@@ -3,6 +3,10 @@ tier: discovered
 id: mill
 name: Mill
 one_liner: Kitchen bin that turns food waste into feed
+description: |-
+  Mill sells a kitchen appliance that processes household food waste overnight, reducing its volume by 80% into nutrient-rich grounds usable for gardens or backyard chickens. It also sells Mill Commercial for grocery and food service.
+
+  The site claims 26,000,000 pounds of food kept out of landfills. Reported 2025 coverage includes a deal with Amazon and Whole Foods.
 category: energy-climate
 tags:
   - food-waste
@@ -26,13 +30,44 @@ found_via:
 review:
   - wikidata_name_match
   - wikidata_name_match_would_drop_defunct
-  - needs description
+  - "note: Product still on sale on company site; Wikidata defunct flag appears to be a different entity (name match). (https://www.mill.com/)"
+  - "note: Axios headline says Mill Industries was raising a $100M Series C (raising, not closed). Business Insider 2023-01-17 headline says Mill used pitch deck to raise $100M 'from Google Ventures and others'; possibly the same or an earlier round. (https://news.google.com/rss/search?q=Mill+food+recycler+raised+funding)"
+  - "note: Headlines say Matt Rogers (Nest co-founder) 'Nest and Mill co-founder' (TechCrunch, 24 Jun 2024); founding year and HQ not found. Wikidata name-match drop flag: site is actively selling, no defunct evidence. (https://news.google.com/rss/search?q=Mill+food+waste+founder+Matt+Rogers)"
   - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "not promoted: no inclusion signal"
+field_sources:
+  description: mill-com
+people:
+  - person: matt-rogers
+    role: Co-founder
+    founder: true
+    source: google-news-headlines-geekwire-techcrunch-cnbc
+    confidence: medium
+rounds:
+  - round: Series C
+    date: 2023-09-06
+    amount_usd_m: 100
+    leads: []
+    investors: []
+    source: axios-via-google-news-feed-2023-09
+    confidence: medium
 sources:
   mill-com:
     url: https://www.mill.com/
     title: Mill — one-liner source
     publisher: mill.com
     kind: company
+    retrieved: 2026-11-18
+  axios-via-google-news-feed-2023-09:
+    url: https://news.google.com/rss/search?q=Mill+food+recycler+raised+funding
+    title: Food-recycling startup Mill Industries raising $100M Series C
+    publisher: Axios (via Google News feed)
+    kind: feed
+    published: 2023-09-06
+    retrieved: 2026-11-18
+  google-news-headlines-geekwire-techcrunch-cnbc:
+    url: https://news.google.com/rss/search?q=Mill+food+waste+founder+Matt+Rogers
+    title: https://news.google.com/rss/search?q=Mill+food+waste+founder+Matt+Rogers
+    publisher: "Google News (headlines: GeekWire, TechCrunch, CNBC)"
+    kind: press
     retrieved: 2026-11-18
