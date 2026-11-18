@@ -1,14 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: tracked
+tier: discovered
 id: aerones
 name: Aerones
 one_liner: Robotic wind turbine maintenance, inspection and repair service worldwide
+description: |-
+  Aerones builds robotic systems for wind turbine blade maintenance. The robots perform lightning conductivity testing, high-resolution inspection, drainage hole cleaning, cleaning, painting and leading-edge repair.
+
+  The company went through Y Combinator in Winter 2018. Press listed on its YC page reports a $9M raise in April 2022 and a $30M raise reported in January 2023.
 category: robotics
 tags:
   - wind-turbines
   - maintenance
-founded: 2018
-founded_basis: accelerator_batch
+founded: 2015
+hq: Riga, Latvia
 stage: Undisclosed
 logo:
   file: logos/startups/aerones.png
@@ -16,6 +20,8 @@ logo:
   retrieved: 2026-11-18
 links:
   website: https://aerones.com/
+  linkedin: https://www.linkedin.com/company/18286397
+  youtube: https://www.youtube.com/channel/UCWDAHoHE4LpiVDEq0AOtVmQ
 last_verified: 2026-11-17
 source: aerones-com
 confidence: high
@@ -24,9 +30,68 @@ found_via:
     url: https://www.ycombinator.com/companies/aerones
     retrieved: 2026-11-17
 review:
-  - needs description
+  - "note: YC page states founded 2015; recorded value 2018 came from batch year. 2015 is before the 2016 inclusion cutoff; needs ruling. (https://www.ycombinator.com/companies/aerones)"
+  - "note: Company page mentions a $30M round in 2023 and a EUR 4M EU Innovation Fund grant in 2024 (no USD figure). YC page lists $39M Dec 2022 and $30M Jan 2023, which may overlap. (https://aerones.com/aerones-secures-62m-in-oversubscribed-financing-round/)"
+  - "note: Round series not stated on the page."
+  - "note: Headlines in the feed: TechCrunch ~$39M, The Robot Report and Labs of Latvia $38.9M. Possibly same as the $30M 2023 round named on the company page."
+  - "note: Existing record has founded 2018 from the YC batch year; YC page states Founded: 2015, which is the direct year. (https://www.ycombinator.com/companies/aerones)"
+  - "demoted from tracked: pre-2016 (founded 2015)"
+  - "not promoted: pre-2016 (founded 2015)"
 field_sources:
   founded: y-combinator
+  description: y-combinator
+  hq: y-combinator
+  links.linkedin: aerones-com
+  links.youtube: aerones-com
+people:
+  - person: dainis-kruze
+    role: CEO
+    founder: true
+    source: aerones
+    confidence: high
+  - person: janis-putrams
+    role: CTO
+    founder: true
+    source: aerones
+    confidence: high
+rounds:
+  - round: Other
+    date: 2025-06-03
+    amount_usd_m: 62
+    leads:
+      - activate-capital
+      - s2g-investments
+    investors:
+      - carbon-equity
+      - overlap-holdings
+      - lightrock
+      - blume-equity
+      - metaplanet
+      - change-ventures
+      - extantia
+    source: aerones-2025-06
+    confidence: high
+  - round: Other
+    date: 2022-12-27
+    amount_usd_m: 38.9
+    leads: []
+    investors: []
+    source: techcrunch-2022-12
+    confidence: medium
+  - round: Other
+    date: 2022-04-28
+    amount_usd_m: 9
+    leads: []
+    investors: []
+    source: techcrunch-2022-12
+    confidence: medium
+  - round: Other
+    date: 2020-06-16
+    amount_usd_m: 1.6
+    leads: []
+    investors: []
+    source: techcrunch-2022-12
+    confidence: medium
 programs:
   - program: y-combinator
     batch: W18
@@ -50,4 +115,24 @@ sources:
     title: Y Combinator company directory (batch Winter 2018)
     publisher: Y Combinator
     kind: database
+    retrieved: 2026-11-18
+  aerones-2025-06:
+    url: https://aerones.com/aerones-secures-62m-in-oversubscribed-financing-round/
+    title: Aerones Secures $62M in Oversubscribed Financing Round
+    publisher: Aerones
+    kind: company
+    published: 2025-06-03
+    retrieved: 2026-11-18
+  techcrunch-2022-12:
+    url: https://news.google.com/rss/search?q=Aerones+raised+funding
+    title: "Clean energy: Scrubbing wind turbines with robots nets Aerones $39M"
+    publisher: TechCrunch
+    kind: press
+    published: 2022-12-27
+    retrieved: 2026-11-18
+  aerones:
+    url: https://aerones.com/about/
+    title: https://aerones.com/about/
+    publisher: Aerones
+    kind: company
     retrieved: 2026-11-18
