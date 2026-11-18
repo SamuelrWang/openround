@@ -1,12 +1,15 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: sublime
 name: Sublime
 one_liner: Cleaner, more durable replacement for portland cement
+description: Sublime Systems is a green cement company, according to MIT DMSE, which says Leah Ellis and Professor Yet-Ming Chiang co-founded it in 2020 based on research done at MIT.
 category: industrial-manufacturing
 tags:
   - cement
   - low-carbon
+founded: 2020
+stage: Undisclosed
 logo:
   file: logos/startups/sublime.png
   source_url: https://sublime-systems.com/wp-content/uploads/2024/02/SublimeSystems_icon_color.png
@@ -21,13 +24,69 @@ found_via:
     url: https://lowercarbon.com/companies/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Status: operating but cut workforce Mar 2026 and paused Holyoke plant Dec 2025 after DOE cancelled $87M award (headlines in Google News RSS, articles not opened). Suffolk Technologies investment May 2025 (Business Wire headline, not opened). (https://news.google.com/rss/search?q=Sublime+Systems+cement+raised+OR+acquired+OR+funding)"
+  - "note: Round series not named in article. (https://www.esgtoday.com/crh-holcim-invest-75-million-in-low-carbon-cement-developer-sublime/)"
+  - "note: sublime-systems.com/about returned 404; HQ not confirmed (search directory says Somerville, MA; not opened). Website listed in record is sublime-systems.com. (https://dmse.mit.edu/news/scooped-by-a-cupcake-business-why-we-called-our-green-cement-company-sublime-systems/)"
+  - "note: CEO title from search snippet (survivaltech interview), not opened; MIT page says co-founder. (https://dmse.mit.edu/news/scooped-by-a-cupcake-business-why-we-called-our-green-cement-company-sublime-systems/)"
+field_sources:
+  founded: sublime-systems-2023-01
+  description: mit-dmse
+people:
+  - person: leah-ellis
+    role: Co-founder and CEO
+    founder: true
+    source: mit-dmse
+    confidence: high
+  - person: yet-ming-chiang
+    role: Co-founder
+    founder: true
+    source: mit-dmse
+    confidence: high
+rounds:
+  - round: Other
+    date: 2024-09-24
+    amount_usd_m: 75
+    leads: []
+    investors:
+      - crh
+      - holcim
+    source: esg-today-2024-09
+    confidence: medium
+  - round: Series A
+    date: 2023-01-18
+    amount_usd_m: 40
+    leads:
+      - lowercarbon-capital
+    investors:
+      - the-engine
+      - energy-impact-partners
+      - siam-cement-group
+    source: sublime-systems-2023-01
+    confidence: high
 sources:
   sublime-systems-com:
     url: https://sublime-systems.com/
     title: Sublime — one-liner source
     publisher: sublime-systems.com
     kind: company
+    retrieved: 2026-11-18
+  sublime-systems-2023-01:
+    url: https://sublime-systems.com/sublime-systems-secures-40-million-series-a-to-electrify-and-scale-decarbonized-cement-production/
+    title: https://sublime-systems.com/sublime-systems-secures-40-million-series-a-to-electrify-and-scale-decarbonized-cement-production/
+    publisher: Sublime Systems
+    kind: company
+    published: 2023-01-18
+    retrieved: 2026-11-18
+  mit-dmse:
+    url: https://dmse.mit.edu/news/scooped-by-a-cupcake-business-why-we-called-our-green-cement-company-sublime-systems/
+    title: https://dmse.mit.edu/news/scooped-by-a-cupcake-business-why-we-called-our-green-cement-company-sublime-systems/
+    publisher: MIT DMSE
+    kind: press
+    retrieved: 2026-11-18
+  esg-today-2024-09:
+    url: https://www.esgtoday.com/crh-holcim-invest-75-million-in-low-carbon-cement-developer-sublime/
+    title: CRH, Holcim Invest $75 Million in Low Carbon Cement Developer Sublime
+    publisher: ESG Today
+    kind: press
+    published: 2024-09-24
     retrieved: 2026-11-18

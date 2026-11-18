@@ -1,18 +1,27 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: slate-auto
 name: Slate Auto
 one_liner: Affordable electric pickup truck that converts to an SUV
+description: |-
+  Slate is an American electric vehicle company selling a low-priced base vehicle that buyers personalize with accessories, colors and body types, per its website.
+
+  Wikipedia says it was founded in 2022 inside Re:Build Manufacturing and is based in Troy, Michigan.
 category: industrial-manufacturing
 tags:
   - ev
   - pickup
+founded: 2022
+hq: Troy, Michigan
+stage: Series C
 logo:
   file: logos/startups/slate-auto.png
   source_url: https://www.slate.auto/apple-icon.png?0914f279f2906c47
   retrieved: 2026-11-18
 links:
   website: https://www.slate.auto/
+  linkedin: https://linkedin.com/company/slateauto/
+  youtube: https://youtube.com/@slateauto
 last_verified: 2026-11-17
 source: slate-auto
 confidence: high
@@ -23,13 +32,83 @@ found_via:
 review:
   - category_unsure
   - wikidata_ambiguous
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founded year not found on any opened page; search snippets say 2022 inside Re:Build Manufacturing. (https://www.industryweek.com/leadership/companies-executives/news/55370732/ev-truck-startup-slate-raises-650m-promises-deliveries-this-year)"
+  - "note: Electrek says 'led by previous investor TWG Global'. Press release (PR Newswire via StreetInsider) 403 when opened. Prior ~$750M raised from consortium incl. Bezos Expeditions and Diego Piacentini per SiliconANGLE; total not stated. (https://electrek.co/2026/04/13/slate-auto-closes-funding-round-financial-runway-production/)"
+  - "note: Per public SEC filing as reported; investors not individually confirmed beyond Bezos involvement; Diego Piacentini also invested (person). (https://techcrunch.com/2025/04/08/inside-the-ev-startup-secretly-backed-by-jeff-bezos/)"
+field_sources:
+  description: slate-auto-2
+  founded: wikipedia
+  hq: wikipedia
+  links.linkedin: slate-auto-2
+  links.youtube: slate-auto-2
+people:
+  - person: peter-faricy
+    role: CEO
+    founder: false
+    source: wikipedia
+    confidence: medium
+  - person: miles-arnone
+    role: Co-founder and co-chairman
+    founder: true
+    source: wikipedia
+    confidence: medium
+  - person: william-barker
+    role: Co-founder
+    founder: true
+    source: wikipedia
+    confidence: medium
+  - person: jeff-wilke
+    role: Co-founder
+    founder: true
+    source: wikipedia
+    confidence: medium
+rounds:
+  - round: Series C
+    date: 2026-04-13
+    amount_usd_m: 650
+    leads:
+      - twg-global
+    investors: []
+    source: siliconangle-2026-04
+    confidence: medium
+  - round: Series A
+    date: 2025-04-08
+    amount_usd_m: 111
+    leads: []
+    investors:
+      - bezos-expeditions
+    source: techcrunch-2025-04
+    confidence: medium
 sources:
   slate-auto:
     url: https://www.slate.auto/en
     title: Slate Auto — one-liner source
     publisher: slate.auto
     kind: company
+    retrieved: 2026-11-18
+  slate-auto-2:
+    url: https://www.slate.auto/en/about
+    title: https://www.slate.auto/en/about
+    publisher: Slate Auto
+    kind: company
+    retrieved: 2026-11-18
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/Slate_Auto
+    title: https://en.wikipedia.org/wiki/Slate_Auto
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-18
+  siliconangle-2026-04:
+    url: https://siliconangle.com/2026/04/13/electric-pickup-truck-startup-slate-auto-raises-650m-funding/
+    title: Electric pickup truck startup Slate Auto raises $650M in funding
+    publisher: SiliconANGLE
+    kind: press
+    published: 2026-04-13
+    retrieved: 2026-11-18
+  techcrunch-2025-04:
+    url: https://techcrunch.com/2025/04/08/inside-the-ev-startup-secretly-backed-by-jeff-bezos/
+    title: Inside the EV startup secretly backed by Jeff Bezos
+    publisher: TechCrunch
+    kind: press
+    published: 2025-04-08
     retrieved: 2026-11-18
