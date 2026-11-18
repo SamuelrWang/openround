@@ -1,14 +1,24 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: 100-thieves
 name: 100 Thieves
 one_liner: Gaming lifestyle brand with esports teams, creators and apparel
+description: |-
+  100 Thieves is a lifestyle brand and gaming organization at the intersection of entertainment, esports and culture. It fields esports teams and sells apparel.
+
+  The organization was founded in 2017 by Matthew "Nadeshot" Haag and is based in Los Angeles, California. It competes in games including Valorant, Call of Duty and Counter-Strike 2.
 category: media-gaming
 tags:
   - esports
   - apparel
+founded: 2017
+hq: Los Angeles
+stage: Series C
 links:
   website: https://100thieves.com/
+  careers: https://100thieves.com/pages/careers
+  x: https://twitter.com/100Thieves
+  youtube: https://www.youtube.com/channel/UCnrX2_FoKieobtw19PiphDw
 last_verified: 2026-11-17
 source: 100thieves-com
 confidence: high
@@ -17,13 +27,72 @@ found_via:
     url: https://sequoiacap.com/our-companies
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Series C investors not named in sources seen."
+  - "note: Wikipedia says Drake and Scooter Braun co-led the $25M Series A; Tubefilter headline says Drake and Scooter Braun joined, $25M raised to date. (https://news.google.com/rss/search?q=100+Thieves+raised+funding)"
+  - "note: NY Post (Jul 11 2019) headline says valued at $125M, differing from TechCrunch $160M post-funding; TechCrunch chosen. (https://news.google.com/rss/search?q=100+Thieves+raised+funding)"
+  - "note: Forbes, Variety, Bloomberg headlines (Dec 2 2021) report $60M Series C at a $460M valuation; pre/post not stated on pages seen. Forbes page itself returned 403; seen via feed. (https://news.google.com/rss/search?q=100+Thieves+raised+funding)"
+field_sources:
+  founded: techcrunch-2019-07
+  description: wikipedia
+  hq: wikipedia
+  links.careers: 100thieves-com
+  links.x: 100thieves-com
+  links.youtube: 100thieves-com
+people:
+  - person: matthew-haag
+    role: Founder
+    founder: true
+    source: wikipedia
+    confidence: medium
+rounds:
+  - round: Series C
+    date: 2021-12-02
+    amount_usd_m: 60
+    leads: []
+    investors: []
+    source: wikipedia
+    confidence: medium
+  - round: Series B
+    date: 2019-07-16
+    amount_usd_m: 35
+    valuation_usd_m: 160
+    valuation_basis: post
+    leads:
+      - artist-capital-management
+    investors:
+      - aglae-ventures
+    source: techcrunch-2019-07
+    confidence: high
+  - round: Series A
+    date: 2018-10-23
+    amount_usd_m: 25
+    leads:
+      - drake
+      - scooter-braun
+    investors:
+      - sequoia-capital
+      - ludlow-ventures
+      - courtside-ventures
+      - wndrco
+    source: wikipedia
+    confidence: medium
 sources:
   100thieves-com:
     url: https://100thieves.com/
     title: 100 Thieves — one-liner source
     publisher: 100thieves.com
     kind: company
+    retrieved: 2026-11-18
+  techcrunch-2019-07:
+    url: https://techcrunch.com/2019/07/16/esports-org-100-thieves-raises-35-million-in-series-b/
+    title: https://techcrunch.com/2019/07/16/esports-org-100-thieves-raises-35-million-in-series-b/
+    publisher: TechCrunch
+    kind: press
+    published: 2019-07-16
+    retrieved: 2026-11-18
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/100_Thieves
+    title: https://en.wikipedia.org/wiki/100_Thieves
+    publisher: Wikipedia
+    kind: database
     retrieved: 2026-11-18
