@@ -1,12 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: alt
 name: Alt
 one_liner: Marketplace to buy and sell graded sports cards with no sales tax
+description: |-
+  Alt is a marketplace and alternative-asset platform for graded sports trading cards. It sells only cards it holds in its vault that were graded by a third party such as PSA, and also runs an investment fund.
+
+  Alt launched after raising $31 million across seed and Series A financing, and a later report says it raised a $75 million Series B.
 category: commerce-marketplaces
 tags:
   - sports-cards
   - collectibles
+founded: 2020
+stage: Undisclosed
 logo:
   file: logos/startups/alt.png
   source_url: https://alt.xyz/manifest-icon-512.maskable.png
@@ -27,8 +33,16 @@ review:
   - "note: Forbes headline same day: Alexis Ohanian backing; leads not stated. (https://news.google.com/rss/search?q=Alt.xyz+sports+cards+raises)"
   - "note: SportsPro headline: Tom Brady, Giannis Antetokounmpo, Alex Morgan join the round; leads not stated. (https://news.google.com/rss/search?q=Alt.xyz+sports+cards+raises)"
   - "note: alt.xyz page text unavailable; no founders, founded year or HQ confirmed this session. Google News RSS shows only headlines (e.g. $40M round, Front Office Sports 2022-08-15). (https://news.google.com/rss/search?q=Alt+sports+cards+marketplace)"
-  - needs description
-  - "not promoted: no sourced founding year"
+  - "note: $31M is combined seed and Series A; split not given, so amount left off. Seed was reportedly led by First Round (search summary). (https://news.crunchbase.com/news/alt-raises-31m-to-buy-and-sell-sports-cards)"
+field_sources:
+  description: crunchbase-news
+  founded: theorg
+people:
+  - person: leore-avidar
+    role: Founder and CEO
+    founder: true
+    source: theorg
+    confidence: medium
 rounds:
   - round: Other
     date: 2021-11-11
@@ -37,6 +51,15 @@ rounds:
     investors: []
     source: techcrunch-2021-03
     confidence: medium
+  - round: Series B
+    date: 2021-11-11
+    amount_usd_m: 75
+    leads:
+      - spearhead
+    investors:
+      - seven-seven-six
+    source: built-in-2021-11
+    confidence: medium
   - round: Other
     date: 2021-03-11
     amount_usd_m: 31
@@ -44,6 +67,22 @@ rounds:
     investors: []
     source: techcrunch-2021-03
     confidence: medium
+  - round: Series A
+    date: 2021-03-11
+    leads:
+      - seven-seven-six
+    investors:
+      - first-round-capital
+      - thirty-five-ventures
+      - addition
+      - sv-angel
+      - boxgroup
+      - chapter-one
+      - nat-friedman
+      - john-collison
+      - patrick-collison
+    source: crunchbase-news
+    confidence: high
 sources:
   alt-xyz:
     url: https://alt.xyz/
@@ -57,4 +96,23 @@ sources:
     publisher: TechCrunch
     kind: press
     published: 2021-03-11
+    retrieved: 2026-11-18
+  crunchbase-news:
+    url: https://news.crunchbase.com/news/alt-raises-31m-to-buy-and-sell-sports-cards
+    title: https://news.crunchbase.com/news/alt-raises-31m-to-buy-and-sell-sports-cards
+    publisher: Crunchbase News
+    kind: press
+    retrieved: 2026-11-18
+  theorg:
+    url: https://theorg.com/org/alt-xyz/org-chart/leore-avidar
+    title: https://theorg.com/org/alt-xyz/org-chart/leore-avidar
+    publisher: TheOrg
+    kind: database
+    retrieved: 2026-11-18
+  built-in-2021-11:
+    url: https://builtin.com/articles/alt-raises-75m-series-b-hiring-alternative-assets
+    title: Alt Scores $75M to Build the 'Next Generation' of Alternative Investments
+    publisher: Built In
+    kind: press
+    published: 2021-11-11
     retrieved: 2026-11-18
