@@ -8,6 +8,8 @@ category: commerce-marketplaces
 tags:
   - beauty
   - booking
+founded: 2011
+hq: San Francisco
 logo:
   file: logos/startups/styleseat.png
   source_url: https://www.styleseat.com/favicons/android-chrome-512x512.png
@@ -24,9 +26,25 @@ found_via:
 review:
   - "note: Investors not named in feed headlines; founded year not found on styleseat.com or Wikipedia (404). Founded ~before 2015 round, so inclusion on founded>=2016 unverified. (https://news.google.com/rss/search?q=StyleSeat+raised)"
   - "note: Homepage fetch returned only the page title ('Online Booking for Hair Stylists & Beauty Professionals'); no founders, founded year or HQ obtainable this session; Wikipedia page for StyleSeat returned 404. (https://www.styleseat.com/)"
-  - "not promoted: no sourced founding year"
+  - "note: Fortune says the platform launched in 2011 (no explicit founded year); search summary also says founded 2011. Founders per Fortune: Melody McCloskey and Dan Levine. (https://fortune.com/2015/07/13/styleseat-series-b)"
+  - "note: Existing 2016-07-26 $40M round conflicts with Fortune's July 2015 Series B date ($25M); CB Insights lists ~$42M over 9 rounds, ~2020 PPP-backed ~$1M debt round. (https://www.cbinsights.com/company/styleseat/financials)"
+  - "note: Founded 2011 means pre-2016 per inclusion rule; flag for review. (https://thestoryexchange.org/creating-killer-beautybooking-app/)"
+  - "not promoted: pre-2016 (founded 2011)"
 field_sources:
   description: styleseat
+  founded: fortune-2015-07-2
+  hq: the-story-exchange
+people:
+  - person: melody-mccloskey
+    role: Co-founder and CEO
+    founder: true
+    source: the-story-exchange
+    confidence: medium
+  - person: dan-levine
+    role: Co-founder and CTO
+    founder: true
+    source: the-story-exchange
+    confidence: medium
 rounds:
   - round: Other
     date: 2016-07-26
@@ -41,6 +59,37 @@ rounds:
     leads: []
     investors: []
     source: fortune-2015-07
+    confidence: medium
+  - round: Series B
+    date: 2015-07-13
+    amount_usd_m: 25
+    leads:
+      - fosun-kinzon-capital
+    investors:
+      - lightspeed-venture-partners
+      - cowboy-ventures
+      - slow-ventures
+    source: fortune-2015-07-2
+    confidence: high
+  - round: Series A
+    date: 2014-01
+    amount_usd_m: 10.2
+    leads:
+      - lightspeed-venture-partners
+    investors:
+      - lowercase-capital
+      - cowboy-ventures
+      - softtech-vc
+    source: techcrunch
+    confidence: medium
+  - round: Seed
+    date: 2012-03
+    amount_usd_m: 0.775
+    leads: []
+    investors:
+      - founders-fund
+      - ashton-kutcher
+    source: techcrunch-2012-03
     confidence: medium
 sources:
   styleseat-com:
@@ -61,4 +110,30 @@ sources:
     publisher: Fortune
     kind: press
     published: 2015-07-13
+    retrieved: 2026-11-18
+  fortune-2015-07-2:
+    url: https://fortune.com/2015/07/13/styleseat-series-b
+    title: https://fortune.com/2015/07/13/styleseat-series-b
+    publisher: Fortune
+    kind: press
+    published: 2015-07-13
+    retrieved: 2026-11-18
+  the-story-exchange:
+    url: https://thestoryexchange.org/creating-killer-beautybooking-app/
+    title: https://thestoryexchange.org/creating-killer-beautybooking-app/
+    publisher: The Story Exchange
+    kind: press
+    retrieved: 2026-11-18
+  techcrunch-2012-03:
+    url: https://techcrunch.com/2012/03/15/ashton-kutcher-founders-fund-go-in-for-775k-on-opentable-for-stylists-styleseat
+    title: Ashton Kutcher, Founders Fund Go In For $775K On 'OpenTable For Stylists' StyleSeat
+    publisher: TechCrunch
+    kind: press
+    published: 2012-03-15
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/?p=944226
+    title: StyleSeat, An Online Marketplace For Stylists & Beauty Pros, Raises $10.2M Series A From Lightspeed
+    publisher: TechCrunch
+    kind: press
     retrieved: 2026-11-18

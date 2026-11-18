@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: spacejoy
 name: Spacejoy
 one_liner: Online interior design with real designers and shoppable 3D room plans
@@ -11,6 +11,8 @@ category: commerce-marketplaces
 tags:
   - interior-design
   - 3d
+founded: 2019
+stage: Undisclosed
 logo:
   file: logos/startups/spacejoy.png
   source_url: https://ik.imagekit.io/spacejoy/e-com/logo/favicon.png?updatedAt=1772448452398
@@ -27,14 +29,63 @@ found_via:
 review:
   - "note: YourStory 2022-03-07 headline 'This Accel-backed startup's 3D platform helps US homeowners design their spaces virtually' may concern Spacejoy but does not name it in the feed; no round recorded. spacejoy.com/about-us returned 404. (https://news.google.com/rss/search?q=Spacejoy+raises+funding)"
   - "note: No founders, founding year or HQ on company pages opened. YourStory (2022-03-07) headline: 'This Accel-backed startup's 3D platform helps US homeowners design their spaces virtually'. (https://news.google.com/rss/search?q=Spacejoy+interior+design+founder+raised)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Accel page says founders Arnab and Vinay pivoted from Homefuly to Spacejoy in 2019; search summaries give April 2019 founding. Founders per search: Arnab Saharoy and Vinay Indresh. (https://yourstory.com/2019/09/startup-funding-myntra-flipkart-execs-spacejoy-accel-partners)"
+  - "note: Aggregators total ~$5M; VCBacked says $4.0M total. (https://www.vcbacked.co/company/spacejoy)"
+  - "note: Accel page says founders Arnab and Vinay pivoted from earlier startup Homefuly in 2019; search summary gave April 2019. HQ not confirmed (US/Bengaluru both mentioned). (https://accel.com/news/how-two-friends-from-20-years-ago-started-spacejoy-to-help-people-design-their-homes)"
 field_sources:
   description: spacejoy-com
+  founded: accel-2020-09
+people:
+  - person: arnab-saharoy
+    role: Co-founder
+    founder: true
+    source: yourstory
+    confidence: medium
+  - person: vinay-indresh
+    role: Co-founder
+    founder: true
+    source: yourstory
+    confidence: medium
+rounds:
+  - round: Other
+    date: 2022-02
+    amount_usd_m: 4
+    leads:
+      - accel
+    investors: []
+    source: india-education-diary
+    confidence: medium
+  - round: Seed
+    date: 2019-09
+    amount_usd_m: 1
+    leads:
+      - accel
+    investors: []
+    source: yourstory
+    confidence: medium
 sources:
   spacejoy-com:
     url: https://www.spacejoy.com/
     title: Spacejoy — one-liner source
     publisher: spacejoy.com
     kind: company
+    retrieved: 2026-11-18
+  accel-2020-09:
+    url: https://accel.com/news/how-two-friends-from-20-years-ago-started-spacejoy-to-help-people-design-their-homes
+    title: https://accel.com/news/how-two-friends-from-20-years-ago-started-spacejoy-to-help-people-design-their-homes
+    publisher: Accel
+    kind: company
+    published: 2020-09-29
+    retrieved: 2026-11-18
+  yourstory:
+    url: https://yourstory.com/2019/09/startup-funding-myntra-flipkart-execs-spacejoy-accel-partners
+    title: Former Myntra and Flipkart executives' e-design startup Spacejoy raises $1M from Accel Partners
+    publisher: YourStory
+    kind: press
+    retrieved: 2026-11-18
+  india-education-diary:
+    url: https://indiaeducationdiary.in/?p=238109
+    title: Spacejoy, A Design-Led E-Commerce Platform, Raises $4 Million In Pre-Series A Funding Round led by Accel Partners
+    publisher: India Education Diary
+    kind: press
     retrieved: 2026-11-18

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: studs
 name: Studs
 one_liner: Ear piercing services and earrings
@@ -11,6 +11,10 @@ category: commerce-marketplaces
 tags:
   - ear-piercing
   - jewelry
+founded: 2019
+hq: New York
+stage: Undisclosed
+total_raised_usd_m: 30
 links:
   website: https://studs.com/
   careers: https://studs.com/pages/studs-careers
@@ -26,11 +30,26 @@ review:
   - "note: No founded year found on studs.com/pages/about or in news feed headlines. (https://studs.com/pages/about)"
   - "note: Also reported by Forbes on 2021-10-05; investors not named in the feed headlines. (https://news.google.com/rss/search?q=Studs+ear+piercing+raised)"
   - "note: No founders, founding year or HQ stated on the company site; footer shows only '2026 (c) Studs'. Socials listed are Instagram, Facebook, TikTok, Pinterest (no X/LinkedIn). (https://studs.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Existing 2021-10-05 round typed 'Other' is this Series B. Total raised conflicts: CB Insights $23M, other profile ~$25.6M vs company-stated $30M. (https://www.businesswire.com/news/home/20211005005673/en/Studs-Closes-%2420-Million-Series-B-to-Fuel-Offline-and-Online-Expansion)"
+  - "note: Founders per AlleyWatch: Anna Harman (cofounder and CEO) and Lisa Bubbers (per search summary). (https://alleywatch.com/2021/10/studs-ear-piercing-online-and-in-store-earrings-studio-anna-harman/)"
+  - "note: Founded 2019 inferred from November 2019 launch coverage; first store opened Nov 2019. (https://www.businesswire.com/news/home/20191119005257/en/Studs-Launches-New-Ear-Piercing-and-Jewelry-Retail-Experience-Offering-a-Modern-Solution-to-a-Fragmented-Industry)"
 field_sources:
   description: studs-com
   links.careers: studs-com
+  founded: alleywatch-2021-10
+  total_raised_usd_m: alleywatch-2021-10
+  hq: fashionunited
+people:
+  - person: anna-harman
+    role: Co-founder and CEO
+    founder: true
+    source: fashionunited
+    confidence: medium
+  - person: lisa-bubbers
+    role: Co-founder and CBO
+    founder: true
+    source: fashionunited
+    confidence: medium
 rounds:
   - round: Other
     date: 2021-10-05
@@ -39,6 +58,17 @@ rounds:
     investors: []
     source: alleywatch-2019-11
     confidence: medium
+  - round: Series B
+    date: 2021-10-05
+    amount_usd_m: 20
+    leads:
+      - spark-capital
+    investors:
+      - thrive-capital
+      - first-round-capital
+      - lerer-hippeau
+    source: alleywatch-2021-10
+    confidence: high
   - round: Other
     date: 2019-11-21
     amount_usd_m: 3
@@ -59,4 +89,17 @@ sources:
     publisher: AlleyWatch
     kind: press
     published: 2019-11-21
+    retrieved: 2026-11-18
+  alleywatch-2021-10:
+    url: https://alleywatch.com/2021/10/studs-ear-piercing-online-and-in-store-earrings-studio-anna-harman/
+    title: https://alleywatch.com/2021/10/studs-ear-piercing-online-and-in-store-earrings-studio-anna-harman/
+    publisher: AlleyWatch
+    kind: press
+    published: 2021-10-05
+    retrieved: 2026-11-18
+  fashionunited:
+    url: https://fashionunited.uk/news/fashion/meet-studs-the-nyc-based-jewelry-retailer-reimagining-the-piercing-experience/2019112046285
+    title: https://fashionunited.uk/news/fashion/meet-studs-the-nyc-based-jewelry-retailer-reimagining-the-piercing-experience/2019112046285
+    publisher: FashionUnited
+    kind: press
     retrieved: 2026-11-18

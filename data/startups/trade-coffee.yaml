@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: trade-coffee
 name: Trade Coffee
 one_liner: Coffee marketplace matching you with roasted-to-order coffees from independent roasters
@@ -8,6 +8,9 @@ category: commerce-marketplaces
 tags:
   - coffee
   - subscription
+founded: 2017
+hq: New York
+stage: Seed
 logo:
   file: logos/startups/trade-coffee.svg
   source_url: https://www.drinktrade.com/cdn/shop/files/Group_1000002521.svg?crop=center&height=32&v=1765997605&width=32
@@ -24,10 +27,18 @@ found_via:
 review:
   - "note: Headline does not say 'Trade Coffee' explicitly; matched on name and at-home coffee focus. Round stage not stated. (https://news.google.com/rss/search?q=Trade+Coffee+raises+Series)"
   - "note: Site footer names legal entity Seed Leaf Inc.; no founders, founding year or HQ stated on pages opened. (https://www.drinktrade.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Press release says Trade launched 2018; CB Insights says 2017. No explicit founded year. CEO Mike Lackman; founders not named. Search summaries: $21M total, CB Insights labels this round Series A, Caplight lists seed April 2018. (https://www.cbinsights.com/company/trade-coffee/financials)"
+  - "note: CB Insights lists Mike Lackman as president; founder claim rests on a third-party brand page. (https://www.cbinsights.com/investor/trade-coffee)"
 field_sources:
   description: drinktrade-com
+  founded: cb-insights
+  hq: cb-insights
+people:
+  - person: mike-lackman
+    role: Founder
+    founder: true
+    source: 1800dtc
+    confidence: medium
 rounds:
   - round: Seed
     date: 2020-09-02
@@ -36,6 +47,16 @@ rounds:
     investors: []
     source: pr-newswire
     confidence: medium
+  - round: Other
+    date: 2020-09-02
+    amount_usd_m: 9
+    leads:
+      - madrona-venture-group
+    investors:
+      - jab-holding-company
+      - launch
+    source: pr-newswire-2020-09
+    confidence: high
 sources:
   drinktrade-com:
     url: https://www.drinktrade.com/
@@ -47,5 +68,24 @@ sources:
     url: https://news.google.com/rss/search?q=Trade+Coffee+raises+Series
     title: Trade Raises $9 Million to Transform The Nation's At-Home Coffee Experience (Google News RSS, 2 Sep 2020)
     publisher: PR Newswire
+    kind: press
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/investor/trade-coffee
+    title: https://www.cbinsights.com/investor/trade-coffee
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  pr-newswire-2020-09:
+    url: https://prnewswire.com/news-releases/trade-raises-9-million-to-transform-the-nations-at-home-coffee-experience-301120623.html
+    title: Trade raises $9 million to transform the nation's at-home coffee experience
+    publisher: PR Newswire
+    kind: company
+    published: 2020-09-02
+    retrieved: 2026-11-18
+  1800dtc:
+    url: https://1800dtc.com/brand/trade-coffee
+    title: https://1800dtc.com/brand/trade-coffee
+    publisher: 1800DTC
     kind: press
     retrieved: 2026-11-18

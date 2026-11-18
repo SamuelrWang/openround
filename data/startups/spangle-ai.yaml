@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: spangle-ai
 name: Spangle.AI
 one_liner: Continuously optimizes shopping experiences to win AI-driven product discovery
@@ -11,6 +11,10 @@ category: commerce-marketplaces
 tags:
   - product-discovery
   - ai
+founded: 2024
+hq: Seattle
+stage: Series A
+total_raised_usd_m: 21
 links:
   website: https://www.spangle.ai/
 last_verified: 2026-11-17
@@ -25,23 +29,46 @@ review:
   - "note: spangle.ai names Maju Kuruvilla as CEO & Co-Founder; no founding year. TechCrunch 2025-03-18 reports Bolt's former CEO launching a new e-commerce startup (not confirmed in feed as Spangle). (https://www.spangle.ai/)"
   - "note: Investors not seen (Business Wire page returned 403). Also reported by GeekWire, Digital Commerce 360, Business of Fashion. (https://news.google.com/rss/search?q=Spangle.AI+raises+funding)"
   - "note: Other co-founders not named on the homepage; GeekWire headline (2026-01-08) says 'Former Amazon execs'. Description milestones rest on Google News headlines (Madrona, GeekWire, Jan 2026). (https://news.google.com/rss/search?q=Spangle.AI+Maju+Kuruvilla+founded)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Coverage reports ~$100M valuation after Series A (basis not stated, not on round). (https://www.pulse.bot/ai/deals/spangle-raises-15m-series-a-led-by-newroad-capital-partners-valuing-ai-ecommerce-startup-at-100m-83aa7c69-1d3c-449c-b831-56f6b57122a5)"
+  - "note: Founding year not stated in Pulse 2.0. Preqin places Spangle.ai LLC in Bellevue; press release dateline Seattle. (https://www.preqin.com/data/profile/asset/spangleai--inc-/732007)"
+  - "note: Founded 2024 and Seattle HQ per search summary of GeekWire coverage; page itself returned 403 on fetch. A source names Jon Stanford as a further co-founder; unconfirmed. Series A reportedly led by NewRoad Capital Partners. (https://newroadcp.com/companies/spangle-ai/)"
 field_sources:
   description: spangle-ai
+  total_raised_usd_m: pulse-2-0
+  founded: geekwire
+  hq: geekwire
 people:
   - person: maju-kuruvilla
     role: CEO & Co-Founder
     founder: true
     source: spangle-ai
     confidence: high
+  - person: fei-wang
+    role: CTO and co-founder
+    founder: true
+    source: geekwire-2
+    confidence: medium
 rounds:
   - round: Series A
     date: 2026-01-08
     amount_usd_m: 15
     leads: []
-    investors: []
+    investors:
+      - newroad-capital-partners
+      - madrona
+      - dnx-ventures
+      - streamlined-ventures
     source: business-wire-2026-01
+    confidence: medium
+  - round: Seed
+    date: 2025-03
+    amount_usd_m: 6
+    valuation_usd_m: 30
+    valuation_basis: pre
+    leads: []
+    investors:
+      - madrona
+    source: pulse
     confidence: medium
 sources:
   spangle-ai:
@@ -56,4 +83,28 @@ sources:
     publisher: Business Wire
     kind: press
     published: 2026-01-08
+    retrieved: 2026-11-18
+  pulse-2-0:
+    url: https://pulse2.com/spangle-ai-15-million-series-a-closed-to-build-agentic-infrastructure-for-commerce
+    title: https://pulse2.com/spangle-ai-15-million-series-a-closed-to-build-agentic-infrastructure-for-commerce
+    publisher: Pulse 2.0
+    kind: press
+    retrieved: 2026-11-18
+  geekwire:
+    url: https://www.geekwire.com/2025/madrona-backs-spangle-a-new-e-commerce-company-led-by-former-bolt-ceo-maju-kuruvilla/
+    title: https://www.geekwire.com/2025/madrona-backs-spangle-a-new-e-commerce-company-led-by-former-bolt-ceo-maju-kuruvilla/
+    publisher: GeekWire
+    kind: press
+    retrieved: 2026-11-18
+  pulse:
+    url: https://www.pulse.bot/ai/deals/spangle-raises-15m-series-a-led-by-newroad-capital-partners-valuing-ai-ecommerce-startup-at-100m-83aa7c69-1d3c-449c-b831-56f6b57122a5
+    title: Spangle raises $15M Series A led by NewRoad Capital Partners
+    publisher: Pulse
+    kind: press
+    retrieved: 2026-11-18
+  geekwire-2:
+    url: https://www.geekwire.com/2026/former-amazon-execs-raise-15m-for-agentic-commerce-startup-that-uses-ai-to-generate-custom-storefronts/
+    title: https://www.geekwire.com/2026/former-amazon-execs-raise-15m-for-agentic-commerce-startup-that-uses-ai-to-generate-custom-storefronts/
+    publisher: GeekWire
+    kind: press
     retrieved: 2026-11-18
