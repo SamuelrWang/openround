@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: boards
 name: Boards
 one_liner: Organize scripts, training, product info and opportunity materials for distributors in on…
@@ -11,6 +11,9 @@ category: enterprise-software
 tags:
   - sales
   - distributors
+founded: 2020
+hq: Tel Aviv, Israel
+stage: Seed
 logo:
   file: logos/startups/boards.png
   source_url: https://static.wixstatic.com/media/b17a8e_f5b9919a881b4315b67f5e317de3c5ea%7Emv2.png/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_0.66_1.00_0.01/b17a8e_f5b9919a881b4315b67f5e317de3c5ea%7Emv2.png
@@ -29,14 +32,64 @@ review:
   - one_liner_truncated
   - "note: Site gives no founding, funding or founder data; only headline in feed 'Boards.com direct sales app raises Bessemer' (no article). Possibly an unrelated Boards (https://www.boards.com/)"
   - "note: No founder, founding year or HQ found on boards.com pages opened (about page 404). (https://www.boards.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Lead on the 2021 seed: Bessemer per some profiles, Global Founders Capital per another. Total raised $9.5M/$14M/$15M by source. (https://standout.work/companies/08debc8b-24dc-43ce-8d6e-adfc0e775aa6)"
+  - "note: 2023-09 SAFE $6M: Flint Capital, R-Squared Ventures, Cerca Partners. (https://www.cbinsights.com/company/boards/financials)"
+  - "note: Directories disagree on who is CEO; titles unconfirmed by a primary source. (https://startupim.com/company/bliss-ventures)"
+  - "alt: hq = Tel Aviv (https://startupim.com/company/bliss-ventures)"
 field_sources:
   description: boards-com
+  founded: bessemer-venture-partners
+  hq: cb-insights
+people:
+  - person: tal-adler
+    role: Co-founder and CEO
+    founder: true
+    source: startupim
+    confidence: medium
+  - person: ori-magen
+    role: Co-founder and COO
+    founder: true
+    source: startupim
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2021-07
+    amount_usd_m: 6.5
+    leads:
+      - bessemer-venture-partners
+    investors:
+      - global-founders-capital
+      - omri-casspi
+    source: cb-insights-2
+    confidence: medium
 sources:
   boards-com:
     url: https://www.boards.com/
     title: Boards — one-liner source
     publisher: boards.com
     kind: company
+    retrieved: 2026-11-18
+  bessemer-venture-partners:
+    url: https://www.bvp.com/portfolio/boards
+    title: https://www.bvp.com/portfolio/boards
+    publisher: Bessemer Venture Partners
+    kind: database
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/boards
+    title: https://www.cbinsights.com/company/boards
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  cb-insights-2:
+    url: https://www.cbinsights.com/company/boards/financials
+    title: Boards financials
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  startupim:
+    url: https://startupim.com/company/bliss-ventures
+    title: https://startupim.com/company/bliss-ventures
+    publisher: StartupIM
+    kind: database
     retrieved: 2026-11-18

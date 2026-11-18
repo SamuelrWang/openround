@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: basis
 name: Basis
 one_liner: AI agents that do accounting, tax and audit work for accounting firms
@@ -12,10 +12,14 @@ tags:
   - accounting
   - ai-agents
 founded: 2023
+hq: New York
+stage: Series B
 logo:
   file: logos/startups/basis.png
   source_url: https://cdn.prod.website-files.com/6758b94c1f0dc8ffe7f503a7/68e4142e935a05dc5eb0dbc3_website-preview.png
   retrieved: 2026-11-18
+valuation_usd_m: 1150
+total_raised_usd_m: 138
 links:
   website: https://www.getbasis.ai/
 last_verified: 2026-11-17
@@ -34,15 +38,42 @@ found_via:
 review:
   - wikidata_name_match
   - wikidata_name_match_would_drop_pre_2016
-  - "not promoted: no sourced round"
+  - "note: Valuation $1.15B stated alongside the Series B; pre/post basis not stated in what I saw. (https://www.accountingtoday.com/articles/ai-for-accounting-startup-basis-hits-1-15b-valuation)"
+  - "note: Seed $3.6M Oct 2023 per PYMNTS; Accounting Today says $3.8M. (https://www.pymnts.com/?p=2390457)"
 field_sources:
   description: siliconangle
   founded: siliconangle
+  valuation_usd_m: cpa-practice-advisor
+  total_raised_usd_m: cpa-practice-advisor
+  hq: accounting-today
 people:
   - person: matt-harpe
     role: Co-founder and CEO
     founder: true
     source: siliconangle
+    confidence: medium
+rounds:
+  - round: Series B
+    date: 2026-02-24
+    amount_usd_m: 100
+    leads:
+      - accel
+    investors:
+      - gv
+      - khosla-ventures
+      - lloyd-blankfein
+    source: cpa-practice-advisor
+    confidence: medium
+  - round: Series A
+    date: 2024-12-17
+    amount_usd_m: 34
+    leads:
+      - khosla-ventures
+    investors:
+      - better-tomorrow-ventures
+      - boxgroup
+      - nfdg
+    source: fintech-global-2024-12
     confidence: medium
 sources:
   getbasis-ai:
@@ -56,4 +87,23 @@ sources:
     title: https://www.siliconangle.com/2026/02/24/ai-accounting-startup-basis-secures-100m-1-15b-valuation-firms-adopt-agent-based-workflows/
     publisher: SiliconANGLE
     kind: press
+    retrieved: 2026-11-18
+  cpa-practice-advisor:
+    url: https://www.cpapracticeadvisor.com/2026/02/24/basis-raises-100-million-to-deploy-ai-agents-for-accounting-firms/178759/
+    title: https://www.cpapracticeadvisor.com/2026/02/24/basis-raises-100-million-to-deploy-ai-agents-for-accounting-firms/178759/
+    publisher: CPA Practice Advisor
+    kind: press
+    retrieved: 2026-11-18
+  accounting-today:
+    url: https://www.accountingtoday.com/news/basis-offers-ai-agents-love-letters-and-an-ode-to-accounting
+    title: https://www.accountingtoday.com/news/basis-offers-ai-agents-love-letters-and-an-ode-to-accounting
+    publisher: Accounting Today
+    kind: press
+    retrieved: 2026-11-18
+  fintech-global-2024-12:
+    url: https://fintech.global/2024/12/18/basis-raises-34m-to-transform-accounting-with-ai-powered-software/
+    title: Basis raises $34m to transform accounting with AI-powered software
+    publisher: FinTech Global
+    kind: press
+    published: 2024-12-18
     retrieved: 2026-11-18
