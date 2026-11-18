@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: numeric
 name: Numeric
 one_liner: Finance data platform covering close management, order-to-cash and ERP replacement
@@ -11,6 +11,9 @@ category: enterprise-software
 tags:
   - finance
   - erp
+founded: 2020
+hq: San Francisco, CA
+stage: Series B
 logo:
   file: logos/startups/numeric.png
   source_url: https://cdn.prod.website-files.com/683907d38b135da8b22f5ce5/687592f8f903aeac1110a06e_numeric-webclip.png
@@ -32,12 +35,14 @@ found_via:
 review:
   - "note: Investors and founded year not stated in headlines; Menlo Ventures and IVP are found_via portfolio pages only. (https://news.google.com/rss/search?q=Numeric+accounting+raises+Series)"
   - "note: Founding year and HQ not stated on company site; web search budget exhausted. Offices: San Francisco, New York, London. (https://www.numeric.io/about)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Seed/Series A figures from search summary; total ~$89M vs $92.5M in another source. Co-founders Parker Gilbert, Anthony Alvernaz, Andrew Bihl. (https://seedtable.com/companies/numeric/funding-rounds/series-b-2025-11)"
+  - "note: Some directories list founded 2021 (8VC) or 2024 (CB Insights). (https://jobs.8vc.com/companies/numeric-2)"
 field_sources:
   description: numeric
   links.careers: numeric
   links.linkedin: numeric
+  founded: pr-newswire
+  hq: pr-newswire
 people:
   - person: parker-gilbert
     role: Co-Founder & CEO
@@ -59,15 +64,26 @@ rounds:
     date: 2025-11-19
     amount_usd_m: 51
     leads: []
-    investors: []
+    investors:
+      - ivp
+      - menlo-ventures
+      - founders-fund
     source: techcrunch-siliconangle-via-google-news-rss-2024-10
     confidence: medium
   - round: Series A
     date: 2024-10-10
     amount_usd_m: 28
     leads: []
-    investors: []
+    investors:
+      - menlo-ventures
     source: techcrunch-siliconangle-via-google-news-rss-2024-10
+    confidence: medium
+  - round: Seed
+    date: 2024-05
+    amount_usd_m: 10
+    leads: []
+    investors: []
+    source: international-accounting-bulletin
     confidence: medium
 sources:
   numeric-io:
@@ -88,4 +104,16 @@ sources:
     publisher: TechCrunch / SiliconANGLE (via Google News RSS)
     kind: feed
     published: 2024-10-10
+    retrieved: 2026-11-18
+  pr-newswire:
+    url: https://prnewswire.com/news-releases/28m-series-a-fuels-numerics-mission-to-build-the-next-gen-financial-data-platform-302273249.html
+    title: https://prnewswire.com/news-releases/28m-series-a-fuels-numerics-mission-to-build-the-next-gen-financial-data-platform-302273249.html
+    publisher: PR Newswire
+    kind: press
+    retrieved: 2026-11-18
+  international-accounting-bulletin:
+    url: https://www.internationalaccountingbulletin.com/news/numeric-series-b-round/
+    title: Numeric Series B round
+    publisher: International Accounting Bulletin
+    kind: press
     retrieved: 2026-11-18
