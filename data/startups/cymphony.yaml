@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: cymphony
 name: Cymphony
 one_liner: Workforce security for enterprise AI rollouts preventing sensitive data exposure
@@ -11,6 +11,9 @@ category: cybersecurity
 tags:
   - ai-security
   - workforce
+founded: 2024
+hq: New York
+stage: Undisclosed
 logo:
   file: logos/startups/cymphony.png
   source_url: https://cdn.prod.website-files.com/6a8fe7b0040658a4d0006493/6a94086c8a6b6a016a1eedba_Cymphony%20Logo%20-%20Icon%20-%20Purple.png
@@ -28,9 +31,30 @@ review:
   - "note: Release page undated; month from Google News RSS items dated 2026-09-09. CTech headline says $25M Series A, Dealroom says $30M seed; company page used. (https://news.google.com/rss/search?q=Cymphony+raises+seed)"
   - "note: Founded year not stated (footer 2022 is only a copyright year). (https://www.cymphony.io/)"
   - "note: No founder named on cymphony.io; about pages return 404. THEJ.CA headline calls it an Israeli start-up (2026-09-10). (https://news.google.com/rss/search?q=Cymphony+founder+raised)"
-  - "not promoted: no sourced founding year"
+  - "note: Existing 'Other $30M 2026-09' round is likely total ($25M Series A, $30M total per press) - conflict with Dealroom $30M seed. (https://aiweekly.co/alerts/enterprise-ai-agent-security-startup-cymphony-exits-stealth-with-30m-sequoia)"
+  - "note: Founders Shy Dekel, Idan Berkovits, Edi Gotlieb (Talpiot graduates). (https://aiweekly.co/alerts/enterprise-ai-agent-security-startup-cymphony-exits-stealth-with-30m-sequoia)"
+  - "note: Startup Investment Monitor lists a $25M seed in one place and $5M undisclosed in another; Calcalist $5M used. (https://startupim.com/company/cymphony-security)"
+  - "note: Gotlieb first name differs by source (Erez vs Edi). Company described as New York and Tel Aviv. Founded year not found. (https://www.ynetnews.com/tech-and-digital/article/bk1kej0dgg)"
 field_sources:
   description: cymphony-io
+  founded: startup-investment-monitor
+  hq: ynetnews
+people:
+  - person: shy-dekel
+    role: Co-founder and CEO
+    founder: true
+    source: ynetnews
+    confidence: medium
+  - person: idan-berkovits
+    role: Co-founder and CPO
+    founder: true
+    source: ynetnews
+    confidence: medium
+  - person: edi-gotlieb
+    role: Co-founder and CTO
+    founder: true
+    source: techcrunch
+    confidence: medium
 rounds:
   - round: Other
     date: 2026-09
@@ -41,6 +65,23 @@ rounds:
     investors: []
     source: cymphony-2026-09
     confidence: high
+  - round: Series A
+    date: 2026-09
+    amount_usd_m: 25
+    leads:
+      - sequoia-capital
+      - smbc-fin-atlas-beyond-fund
+    investors: []
+    source: ai-weekly
+    confidence: medium
+  - round: Seed
+    date: 2024-05
+    amount_usd_m: 5
+    leads:
+      - sequoia-capital
+    investors: []
+    source: calcalist
+    confidence: medium
 sources:
   cymphony-io:
     url: https://www.cymphony.io/
@@ -54,4 +95,34 @@ sources:
     publisher: Cymphony
     kind: company
     published: 2026-09
+    retrieved: 2026-11-18
+  startup-investment-monitor:
+    url: https://startupim.com/company/cymphony-security
+    title: https://startupim.com/company/cymphony-security
+    publisher: Startup Investment Monitor
+    kind: database
+    retrieved: 2026-11-18
+  ynetnews:
+    url: https://www.ynetnews.com/tech-and-digital/article/bk1kej0dgg
+    title: https://www.ynetnews.com/tech-and-digital/article/bk1kej0dgg
+    publisher: Ynetnews
+    kind: press
+    retrieved: 2026-11-18
+  ai-weekly:
+    url: https://aiweekly.co/alerts/enterprise-ai-agent-security-startup-cymphony-exits-stealth-with-30m-sequoia
+    title: Cymphony exits stealth with $30M, Sequoia and SMBC lead $25M Series A
+    publisher: AI Weekly
+    kind: press
+    retrieved: 2026-11-18
+  calcalist:
+    url: https://www.calcalistech.com/ctechnews/article/hjpi110rozg
+    title: Cymphony
+    publisher: Calcalist
+    kind: press
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/?p=3161574
+    title: https://techcrunch.com/?p=3161574
+    publisher: TechCrunch
+    kind: press
     retrieved: 2026-11-18

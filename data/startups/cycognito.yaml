@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: cycognito
 name: Cycognito
 one_liner: Exposure management platform that finds and validates critical security exposures
@@ -11,6 +11,9 @@ category: cybersecurity
 tags:
   - attack-surface
   - exposure
+founded: 2017
+hq: Palo Alto, California
+stage: Series C
 logo:
   file: logos/startups/cycognito.png
   source_url: https://www.cycognito.com/images/favicon/favicon-196x196.png
@@ -30,10 +33,15 @@ review:
   - "note: 2020 $30M round stage not stated in the headline snippet. (https://news.google.com/rss/search?q=CyCognito+raises)"
   - "note: No 2025-2026 round found; founded year not found on a page."
   - "note: About page gives no founding year or HQ. (https://www.cycognito.com/about)"
-  - "not promoted: no sourced founding year"
+  - "note: Founding date: Israeli registry incorporation 2017-05-21 per search summary; database says January 2017. (https://nocamels.com/2020/07/us-israel-cycognito-cybersecurity-accel/)"
+  - "note: Company press release dated 2020-06-23 per search summary; this is the Series B (the existing 'Other' 2020-07-23 round). (https://www.cycognito.com/news/press-releases/cycognito-raises-30-million-in-series-b-funding.php)"
+  - "note: Crunchbase News says Series A was $18M about seven months before the Series B; NoCamels says $23M. (https://nocamels.com/2020/07/us-israel-cycognito-cybersecurity-accel/)"
+  - "note: Some sources place HQ in Tel Aviv with Palo Alto office. (https://startupim.com/company/cycognito)"
 field_sources:
   total_raised_usd_m: techcrunch-2021-12
   description: cycognito
+  founded: nocamels
+  hq: craft
 people:
   - person: rob-gurzeev
     role: CEO
@@ -68,6 +76,24 @@ rounds:
     investors: []
     source: business-insider-via-google-news-rss-2020-07
     confidence: medium
+  - round: Series B
+    date: 2020-07-23
+    amount_usd_m: 30
+    leads:
+      - accel
+    investors:
+      - lightspeed-venture-partners
+      - sorenson-ventures
+      - upwest
+    source: nocamels
+    confidence: medium
+  - round: Series A
+    date: "2019"
+    amount_usd_m: 18
+    leads: []
+    investors: []
+    source: crunchbase-news
+    confidence: medium
 sources:
   cycognito-com:
     url: https://www.cycognito.com/
@@ -94,4 +120,22 @@ sources:
     publisher: Business Insider (via Google News RSS)
     kind: feed
     published: 2020-07-23
+    retrieved: 2026-11-18
+  nocamels:
+    url: https://nocamels.com/2020/07/us-israel-cycognito-cybersecurity-accel/
+    title: https://nocamels.com/2020/07/us-israel-cycognito-cybersecurity-accel/
+    publisher: NoCamels
+    kind: press
+    retrieved: 2026-11-18
+  craft:
+    url: https://craft.co/cycognito
+    title: https://craft.co/cycognito
+    publisher: Craft
+    kind: database
+    retrieved: 2026-11-18
+  crunchbase-news:
+    url: https://news.crunchbase.com/startups/accel-backs-cycognito-in-30m-series-b-to-expand-cyber-risk-tool/
+    title: Accel backs CyCognito in $30M Series B
+    publisher: Crunchbase News
+    kind: press
     retrieved: 2026-11-18
