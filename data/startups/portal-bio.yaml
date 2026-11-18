@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: portal-bio
 name: Portal Bio
 one_liner: Mechanoporation for cell engineering and drug discovery with broad intracellular delivery
@@ -11,6 +11,9 @@ category: biotech
 tags:
   - cell-engineering
   - mechanoporation
+founded: 2023
+hq: Watertown, MA
+stage: Undisclosed
 logo:
   file: logos/startups/portal-bio.png
   source_url: https://www.google.com/s2/favicons?domain=portal.bio&sz=128
@@ -30,13 +33,16 @@ review:
   - "note: Legal name Portal Biotechnologies. Round labels: 2026 round not labelled on page; 2024 round called seed. Press releases on businesswire.com returned 403. $8M DARPA contract June 2025 is a contract, not equity. Addresses Watertown MA and San Carlos CA; HQ not labelled. (https://portal.bio/)"
   - "note: Site lists two addresses (Watertown MA; San Carlos CA) without naming an HQ; founding year not stated. (https://portal.bio/about)"
   - "note: Fierce Biotech 2023-12-12 headline: SQZ founder Armon Sharei opens Portal. (https://news.google.com/rss/search?q=Portal+Biotechnologies+Sharei+founder)"
-  - "not promoted: no sourced founding year"
   - "note: Founded year not stated on any page seen; Fierce Biotech Dec 2023 headline says Sharei opened Portal. $9M amount from search summary of Business Wire release (round unlabelled). (https://www.businesswire.com/news/home/20260618787432/en/Portal-Biotechnologies-Accelerates-Growth-with-Latest-Round-Led-by-NFX-Expanded-DARPA-Contract-and-Broad-Adoption-Across-Top-Pharma-and-Academic-Centers)"
   - "note: HQ unclear: releases list Watertown MA or Cambridge MA. Founded year not stated on a page seen (one snippet: inception early 2023). (https://pharmavoice.com/news/robots-cell-therapy-bottleneck-portal-multiply/717293)"
+  - "note: Pre-seed date is approximate (month from Fierce Dec 2023 launch story); amount and leads per citybiz snippet. Founding year not stated. (https://www.citybiz.co/article/534147/portal-biotechnologies-raises-5m-pre-seed-funding/)"
+  - "note: Company emerged from stealth December 2023; site also lists San Carlos, CA address. (https://www.biospace.com/introducing-portal-biotechnologies)"
 field_sources:
   description: portal-bio
   links.x: portal-bio
   links.linkedin: portal-bio
+  founded: cb-insights
+  hq: cb-insights
 people:
   - person: armon-sharei
     role: Founder and CEO
@@ -54,7 +60,12 @@ rounds:
     amount_usd_m: 9
     leads:
       - nfx
-    investors: []
+    investors:
+      - ia-ventures
+      - pear-vc
+      - undeterred-ventures
+      - ikj-capital
+      - techu-ventures
     source: portal-bio
     confidence: high
   - round: Seed
@@ -67,6 +78,7 @@ rounds:
       - undeterred-ventures
       - page-one-ventures
       - ikj-capital
+      - page-one-vc
     source: portal-bio
     confidence: high
   - round: Pre-seed
@@ -78,6 +90,16 @@ rounds:
       - conscience-vc
       - 10x-capital
     source: biospace-2024-03
+    confidence: medium
+  - round: Pre-seed
+    date: 2023-12
+    amount_usd_m: 5
+    leads:
+      - pear-vc
+    investors:
+      - conscience-vc
+      - 10x-capital
+    source: citybiz-2023-12
     confidence: medium
 sources:
   portal-bio:
@@ -98,4 +120,17 @@ sources:
     publisher: BioSpace
     kind: press
     published: 2024-03
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/portal-biotechnologies
+    title: https://www.cbinsights.com/company/portal-biotechnologies
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  citybiz-2023-12:
+    url: https://www.citybiz.co/article/534147/portal-biotechnologies-raises-5m-pre-seed-funding/
+    title: Portal Biotechnologies raises $5M pre-seed funding
+    publisher: citybiz
+    kind: press
+    published: 2023-12
     retrieved: 2026-11-18
