@@ -1,18 +1,26 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: scanner
 name: Scanner
 one_liner: Security data lake for search and detection across petabytes
+description: |-
+  Scanner builds a security data lake for SOC teams and AI agents, with schemaless indexing across an organization's logs, full-text search and continuous detection.
+
+  The company announced a Series A led by Sequoia Capital with a headline figure of $22 million.
 category: cybersecurity
 tags:
   - security-data-lake
   - detection
+founded: 2022
+hq: San Francisco
+stage: Series A
 logo:
   file: logos/startups/scanner.png
   source_url: https://cdn.prod.website-files.com/6836573d3a1395f663d3daac/68d05b57bf98bcbb35bf76d1_scanner-webclip.png
   retrieved: 2026-11-18
 links:
   website: https://scanner.dev/
+  careers: https://job-boards.greenhouse.io/scanner
 last_verified: 2026-11-17
 source: scanner-dev
 confidence: high
@@ -24,13 +32,52 @@ found_via:
     url: https://www.crv.com/companies
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Company about page says Series A led by Sequoia with CRV and Mantis VC; founders Cliff Crosland (CEO), Steven Wu (CTO). (https://scanner.dev/about)"
+  - "note: Founding year not stated on scanner.dev. (https://scanner.dev/about)"
+field_sources:
+  founded: securityweek-2026-03
+  description: scanner-dev
+  hq: scanner
+  links.careers: scanner-dev
+people:
+  - person: cliff-crosland
+    role: Co-Founder & CEO
+    founder: true
+    source: scanner
+    confidence: high
+  - person: steven-wu
+    role: Co-Founder & CTO
+    founder: true
+    source: scanner
+    confidence: high
+rounds:
+  - round: Series A
+    date: 2026-03-11
+    amount_usd_m: 22
+    leads:
+      - sequoia-capital
+    investors:
+      - crv
+      - mantis-vc
+    source: securityweek-2026-03
+    confidence: high
 sources:
   scanner-dev:
     url: https://scanner.dev/
     title: Scanner — one-liner source
     publisher: scanner.dev
+    kind: company
+    retrieved: 2026-11-18
+  securityweek-2026-03:
+    url: https://www.securityweek.com/scanner-raises-22-million-for-ai-powered-threat-hunting/
+    title: https://www.securityweek.com/scanner-raises-22-million-for-ai-powered-threat-hunting/
+    publisher: SecurityWeek
+    kind: press
+    published: 2026-03-11
+    retrieved: 2026-11-18
+  scanner:
+    url: https://scanner.dev/about
+    title: https://scanner.dev/about
+    publisher: Scanner
     kind: company
     retrieved: 2026-11-18
