@@ -1,17 +1,23 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: tracked
+tier: discovered
 id: the-flex-company
 name: The Flex Company
 one_liner: Menstrual discs, cups and pads as a tampon alternative
+description: |-
+  The Flex Company makes period care products, including the Flex Disc, FlexCup, Softdisc and Softcup. The products are patented and manufactured in the U.S. and Canada.
+
+  The company sells online and in more than 30,000 U.S. retail stores including Walmart, Target, CVS and Walgreens, and went through Y Combinator in Summer 2016.
 category: commerce-marketplaces
 tags:
   - period-care
   - consumer
-founded: 2016
-founded_basis: accelerator_batch
+founded: 2015
+hq: Los Angeles, CA
 stage: Undisclosed
 links:
   website: https://flexfits.com/
+  x: https://twitter.com/flex
+  linkedin: https://www.linkedin.com/company/the-flex-company/
 last_verified: 2026-11-17
 source: flexfits-com
 confidence: high
@@ -21,9 +27,43 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
-  - needs description
+  - "note: YC page says founded 2015; existing record has 2016 from batch year. Direct year preferred. (https://www.ycombinator.com/companies/the-flex-company)"
+  - "note: YC page gives founded 2015; existing record used 2016 from YC batch year. YC page text places the company in Venice, California; HQ listed as Los Angeles, CA. (https://www.ycombinator.com/companies/the-flex-company)"
+  - "alt: hq = Los Angeles (https://www.ycombinator.com/companies/the-flex-company)"
+  - "demoted from tracked: pre-2016 (founded 2015)"
+  - "not promoted: pre-2016 (founded 2015)"
 field_sources:
   founded: y-combinator
+  hq: y-combinator
+  description: y-combinator
+  links.x: y-combinator
+  links.linkedin: y-combinator
+people:
+  - person: lauren-schulte-wang
+    role: Founder/CEO
+    founder: true
+    source: y-combinator
+    confidence: medium
+  - person: panpan-wang
+    role: Founder/CFO
+    founder: true
+    source: y-combinator
+    confidence: medium
+rounds:
+  - round: Other
+    date: 2018-10-16
+    amount_usd_m: 3.6
+    leads: []
+    investors: []
+    source: forbes
+    confidence: medium
+  - round: Other
+    date: 2016-08
+    amount_usd_m: 1
+    leads: []
+    investors: []
+    source: forbes
+    confidence: medium
 programs:
   - program: y-combinator
     batch: S16
@@ -47,4 +87,10 @@ sources:
     title: Y Combinator company directory (batch Summer 2016)
     publisher: Y Combinator
     kind: database
+    retrieved: 2026-11-18
+  forbes:
+    url: https://news.google.com/rss/search?q=Flex+menstrual+disc+company+raises
+    title: How Flex's Lauren Schulte Pitched Menstrual Discs To Boardrooms Full Of Men - And Raised $1M (Google News RSS, 30 Aug 2016)
+    publisher: Forbes
+    kind: press
     retrieved: 2026-11-18

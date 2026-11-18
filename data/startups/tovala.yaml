@@ -1,14 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: tracked
+tier: discovered
 id: tovala
 name: Tovala
 one_liner: Fresh meal delivery service paired with a smart oven
+description: |-
+  Tovala is a Chicago-based food-tech company that pairs a smart oven with a weekly meal delivery subscription.
+
+  The company went through Y Combinator in Winter 2016 and reports a team of about 375 on its YC profile.
 category: commerce-marketplaces
 tags:
   - meal-delivery
   - smart-oven
-founded: 2016
-founded_basis: accelerator_batch
+founded: 2015
+hq: Chicago, IL
 stage: Undisclosed
 logo:
   file: logos/startups/tovala.png
@@ -16,6 +20,7 @@ logo:
   retrieved: 2026-11-18
 links:
   website: https://www.tovala.com/
+  x: https://twitter.com/tovalafood
 last_verified: 2026-11-17
 source: tovala-com
 confidence: high
@@ -24,9 +29,59 @@ found_via:
     url: https://www.ycombinator.com/companies/tovala
     retrieved: 2026-11-17
 review:
-  - needs description
+  - "note: Wikipedia: Series B leads/participants and Series C lead per Wikipedia; Wikipedia says total raised $68.6M as of 2024. (https://en.wikipedia.org/wiki/Tovala)"
+  - "note: YC page also says founded 2015; existing record 2016 from batch year. (https://www.ycombinator.com/companies/tovala)"
+  - "note: Series B/C leads taken from Wikipedia, headlines only give amounts. Mar 2026 headline stage not stated. (https://news.google.com/rss/search?q=Tovala+raises)"
+  - "note: YC page gives founded 2015; existing record used 2016 from the YC batch year. YC founder Q&A mentions a co-founder named Bryan with no surname. (https://www.ycombinator.com/companies/tovala)"
+  - "demoted from tracked: pre-2016 (founded 2015)"
+  - "not promoted: pre-2016 (founded 2015)"
 field_sources:
   founded: y-combinator
+  hq: y-combinator
+  description: y-combinator
+  links.x: y-combinator
+people:
+  - person: david-rabie
+    role: Founder/CEO
+    founder: true
+    source: y-combinator
+    confidence: medium
+rounds:
+  - round: Other
+    date: 2026-03-02
+    amount_usd_m: 30
+    leads: []
+    investors: []
+    source: business-wire
+    confidence: medium
+  - round: Series C
+    date: 2021-02-04
+    amount_usd_m: 30
+    leads:
+      - left-lane-capital
+    investors: []
+    source: business-wire
+    confidence: medium
+  - round: Series B
+    date: 2020-06-02
+    amount_usd_m: 20
+    leads:
+      - finistere-ventures
+    investors:
+      - comcast-ventures
+      - ourcrowd
+      - rich-products-ventures
+      - pritzker-group-venture-capital
+    source: business-wire
+    confidence: medium
+  - round: Series A
+    date: "2017"
+    amount_usd_m: 9.2
+    leads:
+      - origin-ventures
+    investors: []
+    source: wikipedia
+    confidence: medium
 programs:
   - program: y-combinator
     batch: W16
@@ -50,4 +105,16 @@ sources:
     title: Y Combinator company directory (batch Winter 2016)
     publisher: Y Combinator
     kind: database
+    retrieved: 2026-11-18
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/Tovala
+    title: Tovala - Wikipedia
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-18
+  business-wire:
+    url: https://news.google.com/rss/search?q=Tovala+raises
+    title: Tovala Raises $20M Series B to Forge the Future of Home Cooking (Google News RSS, 2 Jun 2020)
+    publisher: Business Wire
+    kind: press
     retrieved: 2026-11-18
