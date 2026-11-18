@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: plus-ai
 name: Plus AI
 one_liner: AI assistant for PowerPoint and Slides that creates usable presentations
@@ -8,10 +8,14 @@ category: enterprise-software
 tags:
   - presentations
   - ai-assistant
+founded: 2021
+hq: Seattle
+stage: Seed
 logo:
   file: logos/startups/plus-ai.svg
   source_url: https://plusai.com/favicon.svg
   retrieved: 2026-11-18
+total_raised_usd_m: 8
 links:
   website: https://plusai.com/
 last_verified: 2026-11-17
@@ -25,14 +29,56 @@ review:
   - category_unsure
   - "note: No funding or founded info found on plusai.com; Google News feed had no matching items. (https://plusai.com/)"
   - "note: Founders, founded year and HQ not found; no about page, crunchbase blocked. (https://plusai.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Total raised conflict: company site says about $8M (used); Caplight and ToolJunction say $5.5M (https://www.tooljunction.io/ai-tools/plus-ai/company)"
+  - "note: Seed reported as $5.5M led by Madrona; another source says $8-10M. (https://yespress.io/plus-ai)"
 field_sources:
   description: plusai-com
+  founded: plus-ai
+  total_raised_usd_m: plus-ai
+  hq: yespress
+people:
+  - person: daniel-li
+    role: Co-founder and CEO
+    founder: true
+    source: plus-ai
+    confidence: medium
+  - person: chloe-qi
+    role: Co-founder and head of product
+    founder: true
+    source: yespress
+    confidence: medium
+rounds:
+  - round: Seed
+    date: "2021"
+    amount_usd_m: 5.5
+    leads:
+      - madrona
+    investors:
+      - positive-sum
+    source: caplight
+    confidence: medium
 sources:
   plusai-com:
     url: https://plusai.com/
     title: Plus AI — one-liner source
     publisher: plusai.com
     kind: company
+    retrieved: 2026-11-18
+  plus-ai:
+    url: https://plusai.com/company
+    title: https://plusai.com/company
+    publisher: Plus AI
+    kind: company
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/plus-ai
+    title: https://yespress.io/plus-ai
+    publisher: YesPress
+    kind: database
+    retrieved: 2026-11-18
+  caplight:
+    url: https://www.caplight.com/company/plusai
+    title: https://www.caplight.com/company/plusai
+    publisher: Caplight
+    kind: database
     retrieved: 2026-11-18
