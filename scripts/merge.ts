@@ -14,7 +14,8 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { isMap, isSeq, parseDocument, type Document, YAMLMap, YAMLSeq } from "yaml";
-import { STARTUP_KEY_ORDER } from "../src/data/files";
+import { InvestorFile, STARTUP_KEY_ORDER, StartupFile } from "../src/data/files";
+import { MIN_FOUNDED, signals } from "../src/data/inclusion";
 import { StagingFile, type StagingDoc } from "../src/data/staging";
 import { loadStore } from "../src/data/store";
 import { dataPath, today } from "./lib/yaml";
@@ -56,6 +57,8 @@ const notes: string[] = [];
 const verify: string[] = [];
 const created = { startups: 0, investors: 0, people: 0 };
 const inserted = { fields: 0, rounds: 0, participants: 0, people: 0, programs: 0, candidates: 0 };
+const touched = new Set<string>();
+const promotion = { promoted: [] as string[], held: [] as string[] };
 
 /* Files are edited through yaml Documents and written once at the end. */
 const open = new Map<string, Document>();
@@ -239,6 +242,14 @@ for (const [id, e] of staged) {
     inserted.fields++;
   }
 
+  // A sourced exit (acquired, listed, shut down): keep the startup, record the exit with that source.
+  const st = agreed.get("status");
+  if (st && st.value !== "active" && get(root, "exit") === undefined) {
+    insertKey(d, root, "exit", { date: st.published ?? st.retrieved, note: st.quote ?? `Status: ${String(st.value)}`, source: sourceKey(d, st), confidence: st.confidence });
+    inserted.fields++;
+  }
+  touched.add(id);
+
   for (const s of e.s) {
     // Rounds: match by round + date (or round + month); insert new ones in date order, add missing participants
     let rounds = get(root, "rounds") as YAMLSeq | undefined;
@@ -384,6 +395,54 @@ if (discovery.length) {
   notes.push(`discovery: ${discovery.length} entries → ${queue.length} unique, ${queued} to enrich (${queue.filter((q) => q.needs_site_check).length} flagged needs_site_check), written to enrich-queue.json`);
 }
 
+/* 6c. Promote: a touched discovered startup that now meets the inclusion rules becomes tracked; one that
+   does not stays discovered with the unmet rules in its review list. --no-promote skips this. */
+if (!process.argv.includes("--no-promote")) {
+  const investorsById = new Map(store.investors.map((i) => [i.id, i]));
+  for (const [path, d] of open)
+    if (path.includes(`${dataPath("investors")}/`)) {
+      const v = InvestorFile.safeParse(d.toJSON());
+      if (v.success) investorsById.set(v.data.id, v.data);
+    }
+  for (const id of touched) {
+    const d = open.get(dataPath("startups", `${id}.yaml`));
+    if (!d) continue;
+    const root = d.contents as YAMLMap;
+    if (plain(root.get("tier")) !== "discovered") continue;
+    const parsed = StartupFile.safeParse(d.toJSON());
+    if (!parsed.success) {
+      notes.push(`startups/${id}: not promoted, file does not validate yet (${parsed.error.issues[0]?.path.join(".")}: ${parsed.error.issues[0]?.message})`);
+      continue;
+    }
+    const x = parsed.data;
+    // Stage follows from the sourced rounds when the run did not state it.
+    const derivedStage = x.stage ?? (x.rounds.some((r) => /^Series [D-G]$|^Growth$/.test(r.round)) ? "Series D+" : (["Series C", "Series B", "Series A", "Seed", "Pre-seed"] as const).find((st) => x.rounds.some((r) => r.round === st)));
+    const unmet: string[] = [];
+    if (x.status !== "active") unmet.push(`exited (${x.status})`);
+    if (x.founded === undefined) unmet.push("no sourced founding year");
+    else if (x.founded < MIN_FOUNDED) unmet.push(`pre-${MIN_FOUNDED} (founded ${x.founded})`);
+    if (!x.rounds.length) unmet.push("no sourced round");
+    else if (!signals(x, investorsById).length) unmet.push("no inclusion signal");
+    if (!x.description) unmet.push("no description");
+    if (!derivedStage) unmet.push("no stage");
+    const review = (plain(root.get("review")) as string[] | undefined) ?? [];
+    const kept = review.filter((r) => !r.startsWith("not promoted: "));
+    if (!unmet.length) {
+      root.set("tier", "tracked");
+      if (!x.stage && derivedStage) insertKey(d, root, "stage", derivedStage);
+      if (kept.length !== review.length) root.set("review", kept);
+      promotion.promoted.push(id);
+    } else {
+      const next = [...kept, ...unmet.map((u) => `not promoted: ${u}`)];
+      if (!same(next, review)) {
+        if (root.get("review") === undefined) insertKey(d, root, "review", next);
+        else root.set("review", next);
+      }
+      promotion.held.push(`${id} (${unmet.join("; ")})`);
+    }
+  }
+}
+
 /* 7. Write */
 if (!dry) {
   for (const [path, d] of open) {
@@ -396,8 +455,11 @@ const summary = [
   "",
   `Staging files: ${docs.length}. Created: ${created.startups} startups, ${created.investors} investors, ${created.people} people.`,
   `Inserted: ${inserted.fields} fields, ${inserted.rounds} rounds, ${inserted.participants} participants, ${inserted.people} people links, ${inserted.programs} programs, ${inserted.candidates} candidates.`,
+  `Promoted to tracked: ${promotion.promoted.length}. Still discovered: ${promotion.held.length}.`,
   `Conflicts: ${conflicts.length} (see conflicts.md). Notes: ${notes.length}. Verify checks: ${verify.length}.`,
   "",
+  ...(promotion.promoted.length ? ["## Promoted", ...promotion.promoted.map((n) => `- ${n}`), ""] : []),
+  ...(promotion.held.length ? ["## Not promoted", ...promotion.held.map((n) => `- ${n}`), ""] : []),
   ...(notes.length ? ["## Notes", ...notes.map((n) => `- ${n}`)] : []),
 ].join("\n");
 writeFileSync(join(dir, "summary.md"), `${summary}\n`);
