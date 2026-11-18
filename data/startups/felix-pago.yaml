@@ -1,12 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: felix-pago
 name: Felix Pago
 one_liner: Sends money to 10 Latin American countries through WhatsApp messages
+description: |-
+  Félix is a fintech that lets Latino immigrants in the United States send money and use financial services through WhatsApp, without a separate app.
+
+  The company is based in Miami and was co-founded by Manuel Godoy and Bernardo García.
 category: fintech
 tags:
   - remittances
   - whatsapp
+founded: 2020
+hq: Miami
+stage: Series B
 logo:
   file: logos/startups/felix-pago.png
   source_url: https://cdn.prod.website-files.com/663002023d3d42ffa6937084/67e38deb1c0673eb61c8d1c2_webclip.jpg
@@ -27,13 +34,95 @@ found_via:
     url: https://a16zfrontier.com/portfolio/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Two rounds both labelled Series B (2025-04 $75M; 2026-09 $200M package of $87M equity and $113M credit line). Forkast figure from Bloomberg as cited. (https://forkast.news/felix-pagos-200m-series-b-a16z-validates-stablecoin-rails-for-latam-immigrants/)"
+  - "note: 2025-04 other participants Monashees, Switch Ventures, Castle Island per LatamList (search snippet). (https://latamlist.com/felix-pago-raises-75m-series-b-to-expand-cross-border-payments-in-latam/)"
+  - "note: Orrick page names no other investors; participants from LatamList. (https://latamlist.com/felix-pago-raises-75m-series-b-to-expand-cross-border-payments-in-latam/)"
+  - "note: Equity portion only; packaged as $200M Series B with $113M credit line."
+  - "note: Founded 2021 per Built In and Techloy (search results); 2020 per Dealroom recorded. (https://builtinlondon.uk/company/felix-felixpago)"
+  - "note: felixpago.com/about returned 404; no company-site team page read. (https://www.felixpago.com/)"
+field_sources:
+  description: dealroom
+  founded: dealroom
+  hq: dealroom
+people:
+  - person: manuel-godoy
+    role: Co-founder & CEO
+    founder: true
+    source: dealroom
+    confidence: medium
+  - person: bernardo-garci-a
+    role: Co-founder & COO
+    founder: true
+    source: dealroom
+    confidence: medium
+  - person: claudia-garavini
+    role: VP of Strategy and Business Development
+    founder: false
+    source: refresh-miami
+    confidence: medium
+rounds:
+  - round: Series B
+    date: 2026-09-01
+    amount_usd_m: 87
+    leads:
+      - andreessen-horowitz
+    investors:
+      - qed-investors
+      - castle-island-ventures
+      - switch-ventures
+      - contour-venture-partners
+      - endeavor-catalyst
+    source: forkast-2026-09
+    confidence: medium
+  - round: Debt
+    date: 2026-09-01
+    amount_usd_m: 113
+    leads: []
+    investors:
+      - general-catalyst-customer-value-fund
+    source: forkast-2026-09
+    confidence: medium
+  - round: Series B
+    date: 2025-04-07
+    amount_usd_m: 75
+    leads:
+      - qed-investors
+    investors:
+      - monashees
+      - switch-ventures
+      - castle-island-ventures
+    source: orrick-2025-04
+    confidence: medium
 sources:
   felixpago-com:
     url: https://www.felixpago.com/
     title: Felix Pago — one-liner source
     publisher: felixpago.com
     kind: company
+    retrieved: 2026-11-18
+  dealroom:
+    url: https://dealroom.co/companies/felix-1-4/
+    title: https://dealroom.co/companies/felix-1-4/
+    publisher: Dealroom
+    kind: database
+    retrieved: 2026-11-18
+  orrick-2025-04:
+    url: https://orrick.com/en/News/2025/04/Remittance-Platform-Felix-Pago-Announces-75-Million-Series-B-Led-by-QED-Investors
+    title: Remittance Platform Felix Pago Announces $75 Million Series B Led by QED Investors
+    publisher: Orrick
+    kind: press
+    published: 2025-04-07
+    retrieved: 2026-11-18
+  forkast-2026-09:
+    url: https://forkast.news/felix-pagos-200m-series-b-a16z-validates-stablecoin-rails-for-latam-immigrants/
+    title: Felix Pago's $200M Series B
+    publisher: Forkast
+    kind: press
+    published: 2026-09-02
+    retrieved: 2026-11-18
+  refresh-miami:
+    url: https://refreshmiami.com/news/felix-is-turning-whatsapp-into-a-remittance-engine-for-400000-immigrants/
+    title: https://refreshmiami.com/news/felix-is-turning-whatsapp-into-a-remittance-engine-for-400000-immigrants/
+    publisher: Refresh Miami
+    kind: press
     retrieved: 2026-11-18
