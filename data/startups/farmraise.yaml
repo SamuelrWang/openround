@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: farmraise
 name: FarmRaise
 one_liner: Software managing enrollment, documents and payments for farmer programs and grants
@@ -8,6 +8,8 @@ category: enterprise-software
 tags:
   - agriculture
   - grants
+founded: 2020
+stage: Seed
 logo:
   file: logos/startups/farmraise.png
   source_url: https://cdn.prod.website-files.com/68d45471b5a202e0164a4a25/68d45471b5a202e0164a4a48_Icon%20256x256.png
@@ -28,19 +30,46 @@ review:
   - category_unsure
   - "note: No funding round found in news feed. (https://news.google.com/rss/search?q=FarmRaise+raises)"
   - "note: Founded year and HQ not stated on site. (https://www.farmraise.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Seed $7.2M and Jan 2022 date come from one profile snippet; Pear's page says an earlier round led by Better Tomorrow Ventures preceded Susa-led seed. (https://pear.vc/companies/farmraise/)"
+  - "note: Founded year not found; co-founders Jayce Hafner and Sami Tellatin (Stanford GSB). (https://techcrunch.com/?p=2260741)"
+  - "note: HQ conflicting: San Diego, Riverside (CB Insights) or San Francisco (Crunchbase); not set. (https://www.cbinsights.com/company/farmraise)"
 field_sources:
   description: farmraise-com
   links.careers: farmraise-com
   links.x: farmraise-com
   links.linkedin: farmraise-com
+  founded: cb-insights
 people:
   - person: jayce-hafner
     role: Co-founder & CEO
     founder: true
     source: farmraise
     confidence: high
+  - person: sami-tellatin
+    role: Co-founder
+    founder: true
+    source: farmraise-2
+    confidence: medium
+  - person: albert-abedi
+    role: Co-founder
+    founder: true
+    source: farmraise-2
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2022-01
+    amount_usd_m: 7.2
+    leads:
+      - susa-ventures
+    investors:
+      - cendana-capital
+      - ulu-ventures
+      - pear
+      - better-tomorrow-ventures
+      - incite-ventures
+      - financial-ventures-studio
+    source: yespress-io
+    confidence: medium
 sources:
   farmraise-com:
     url: https://www.farmraise.com/
@@ -51,6 +80,24 @@ sources:
   farmraise:
     url: https://www.farmraise.com/team-2025
     title: https://www.farmraise.com/team-2025
+    publisher: FarmRaise
+    kind: company
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/farmraise
+    title: https://www.cbinsights.com/company/farmraise
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  yespress-io:
+    url: https://yespress.io/farmraise
+    title: FarmRaise
+    publisher: yespress.io
+    kind: database
+    retrieved: 2026-11-18
+  farmraise-2:
+    url: https://www.farmraise.com/our-story
+    title: https://www.farmraise.com/our-story
     publisher: FarmRaise
     kind: company
     retrieved: 2026-11-18

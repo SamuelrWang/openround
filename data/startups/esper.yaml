@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: esper
 name: Esper
 one_liner: AI-powered policy management for government agencies
@@ -12,6 +12,8 @@ tags:
   - govtech
   - policy
 founded: 2018
+hq: Austin, Texas
+stage: Undisclosed
 logo:
   file: logos/startups/esper.png
   source_url: https://cdn.prod.website-files.com/6a4682ef18c1873a1178a6db/6acfc52588069f60f611bbb4_Logo%20Icon_1024x1024.png
@@ -32,11 +34,41 @@ found_via:
 review:
   - "note: esper.com/about team section is titled 'Meet the minds behind Helio'; unclear if same company or a rebrand. No funding found. 8VC/Madrona portfolio only. (https://esper.com/about)"
   - "note: About page showed a team list (Alex Carter etc.) and founding 2018 that looked inconsistent with the rest of the site (mentions a product 'Helio'); not used. Needs manual check. (https://esper.com/company/about)"
-  - "not promoted: no sourced round"
+  - "note: Series A date uncertain: snippets give 2021 or 2023 for the $8M round; 2021 used, not confirmed from a page body. (https://builtin.com/articles/esper-raises-8m-series-a-hiring)"
+  - "note: March 2026 round amount not stated in snippet. Several other companies named Esper exist (satellite imagery, Esper device mgmt); nothing taken from them. (https://pulse2.com/esper-new-funding-raised-for-government-policy-management-platform)"
+  - "note: Search snippet only; esper.com/about content previously judged inconsistent (Helio). Joe Lonsdale named as co-founder in a Wikipedia draft. (https://wiki.riteme.site/wiki/Draft:Esper_(company))"
 field_sources:
   founded: esper
   description: esper-com
   links.linkedin: esper-com
+  hq: built-in-austin
+people:
+  - person: maleka-momand
+    role: Co-founder and CEO
+    founder: true
+    source: crunchbase
+    confidence: medium
+rounds:
+  - round: Other
+    date: 2026-03-10
+    leads:
+      - 8vc
+      - cota-capital
+    investors:
+      - stand-together-ventures-lab
+    source: kbew-press-release
+    confidence: medium
+  - round: Series A
+    date: "2021"
+    amount_usd_m: 8
+    leads:
+      - cota-capital
+    investors:
+      - 8vc
+      - gaingels
+      - stand-together-ventures-lab
+    source: venture-capital-journal
+    confidence: medium
 sources:
   esper-com:
     url: https://esper.com/
@@ -49,4 +81,28 @@ sources:
     title: https://esper.com/about
     publisher: Esper
     kind: company
+    retrieved: 2026-11-18
+  built-in-austin:
+    url: https://builtin.com/articles/esper-raises-8m-series-a-hiring
+    title: https://builtin.com/articles/esper-raises-8m-series-a-hiring
+    publisher: Built In Austin
+    kind: press
+    retrieved: 2026-11-18
+  venture-capital-journal:
+    url: https://www.venturecapitaljournal.com/govtech-startup-esper-rakes-in-8m-series-a/
+    title: Govtech startup Esper rakes in $8m Series A
+    publisher: Venture Capital Journal
+    kind: press
+    retrieved: 2026-11-18
+  kbew-press-release:
+    url: https://lifestyle.kbew98country.com/story/105130/esper-raises-new-funding-following-record-growth-and-leadership-expansion/
+    title: Esper Raises New Funding Following Record Growth and Leadership Expansion
+    publisher: KBEW press release
+    kind: press
+    retrieved: 2026-11-18
+  crunchbase:
+    url: https://www.crunchbase.com/person/maleka-momand
+    title: https://www.crunchbase.com/person/maleka-momand
+    publisher: Crunchbase
+    kind: database
     retrieved: 2026-11-18

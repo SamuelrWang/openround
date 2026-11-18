@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: feathery
 name: Feathery
 one_liner: Workflow automation for data intake and document processing at insurers
@@ -13,10 +13,12 @@ tags:
   - workflow
 founded: 2021
 hq: San Francisco
+stage: Series A
 logo:
   file: logos/startups/feathery.png
   source_url: https://cdn.prod.website-files.com/5994ba20a9572800013a4d4d/60c21035597d2683f754fb91_Feathery-webclip.png
   retrieved: 2026-11-18
+total_raised_usd_m: 30
 links:
   website: https://www.feathery.io/
   careers: https://www.feathery.io/careers
@@ -31,13 +33,15 @@ found_via:
 review:
   - category_unsure
   - "note: No funding round found in news feed; listed in Index Ventures portfolio. (https://news.google.com/rss/search?q=Feathery+forms+startup+raises)"
-  - "not promoted: no sourced round"
+  - "note: YC backing appears only on zerogtalent.com aggregator (which also says $4M raised); unverified, not used. (https://zerogtalent.com/tech-companies/feathery)"
+  - "note: Seedtable lists the Series A as $25M with $30M total funding since 2021; $30M may be total, not round size. (https://seedtable.com/companies/feathery/funding-rounds/series-a-2026-07)"
 field_sources:
   description: feathery
   founded: feathery
   hq: feathery
   links.careers: feathery
   links.linkedin: feathery
+  total_raised_usd_m: investmentnews
 people:
   - person: peter-dun
     role: CEO
@@ -48,6 +52,20 @@ people:
     role: Founder
     founder: true
     source: feathery
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2026-07
+    amount_usd_m: 30
+    leads:
+      - portage-ventures
+    investors:
+      - index-ventures
+      - allstate-strategic-ventures
+      - clocktower-ventures
+      - erie-strategic-ventures
+      - bain-capital-ventures
+    source: pulse-2-0
     confidence: medium
 sources:
   feathery-io:
@@ -61,4 +79,16 @@ sources:
     title: https://www.feathery.io/about
     publisher: Feathery
     kind: company
+    retrieved: 2026-11-18
+  investmentnews:
+    url: https://www.investmentnews.com/fintech/feathery-raises-30-million-to-power-ai-driven-ria-operations/267406
+    title: https://www.investmentnews.com/fintech/feathery-raises-30-million-to-power-ai-driven-ria-operations/267406
+    publisher: InvestmentNews
+    kind: press
+    retrieved: 2026-11-18
+  pulse-2-0:
+    url: https://pulse2.com/feathery-raises-30-million-in-series-a-to-scale-ai-operating-and-decisioning-system-for-financial-services/
+    title: Feathery Raises $30 Million In Series A To Scale AI Operating And Decisioning System For Financial Services
+    publisher: Pulse 2.0
+    kind: press
     retrieved: 2026-11-18

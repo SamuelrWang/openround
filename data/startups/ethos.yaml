@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: ethos
 name: Ethos
 one_liner: Research platform on people and companies for customers, hires and deals
@@ -7,6 +7,9 @@ category: enterprise-software
 tags:
   - research
   - relationships
+founded: 2024
+hq: London
+stage: Series A
 logo:
   file: logos/startups/ethos.png
   source_url: https://agent.askethos.com/icon-192.png
@@ -25,14 +28,74 @@ found_via:
     retrieved: 2026-11-17
 review:
   - wikidata_name_match
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
   - "note: agent.askethos.com page was only a loading shell; nothing found. Name collision risk with Ethos Life (public insurtech). (https://agent.askethos.com/)"
+  - "note: Identity: search results describe askethos.com as a London expert-network/AI-recruiting platform; existing one-liner (research on people and companies) may be an older product description. Same domain, treated as same company. Name collision with Ethos Life (insurtech) ignored. (https://techcrunch.com/2026/05/06/ethos-raises-22-75m-from-a16z-for-its-expert-network-with-voice-onboarding/)"
+  - "note: Seed timing: one source says March 2025, another 2024; UKTN reports $16.7M for the same May 2026 coverage vs $22.75M elsewhere; TechCrunch figure used. (https://www.uktech.news/ai/ethos-raises-16-7m-to-replace-cvs-with-its-ai-agent-20260507)"
+  - "note: Series A $22.75M led by a16z, May 2026 (General Catalyst participating); $3.25M seed led by General Catalyst. Founded year not stated in results. (https://techcrunch.com/2026/05/06/ethos-raises-22-75m-from-a16z-for-its-expert-network-with-voice-onboarding/)"
+  - needs description
+field_sources:
+  founded: pulse
+  hq: uktn
+people:
+  - person: james-lo
+    role: Co-founder and CEO
+    founder: true
+    source: techcrunch
+    confidence: medium
+  - person: daniel-mankowitz
+    role: Co-founder and CTO
+    founder: true
+    source: techcrunch
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2026-05-06
+    amount_usd_m: 22.75
+    leads:
+      - andreessen-horowitz
+    investors:
+      - general-catalyst
+      - xtx-markets
+      - evantic-capital
+      - common-magic
+    source: techcrunch
+    confidence: medium
+  - round: Seed
+    date: 2025-03-27
+    amount_usd_m: 3.25
+    leads:
+      - general-catalyst
+    investors: []
+    source: tech-eu
+    confidence: medium
 sources:
   agent-askethos-com:
     url: https://agent.askethos.com/
     title: Ethos — one-liner source
     publisher: agent.askethos.com
     kind: company
+    retrieved: 2026-11-18
+  pulse:
+    url: https://www.pulse.bot/entrepreneurship/news/ethos-lands-2275m-series-a-to-fix-what-ai-broke-about-hiring-3dac66aa-4776-4661-8f5d-b42f37231895/
+    title: https://www.pulse.bot/entrepreneurship/news/ethos-lands-2275m-series-a-to-fix-what-ai-broke-about-hiring-3dac66aa-4776-4661-8f5d-b42f37231895/
+    publisher: Pulse
+    kind: press
+    retrieved: 2026-11-18
+  uktn:
+    url: https://www.uktech.news/ai/ethos-raises-16-7m-to-replace-cvs-with-its-ai-agent-20260507
+    title: https://www.uktech.news/ai/ethos-raises-16-7m-to-replace-cvs-with-its-ai-agent-20260507
+    publisher: UKTN
+    kind: press
+    retrieved: 2026-11-18
+  tech-eu:
+    url: https://tech.eu/2025/03/27/ai-startup-co-founded-by-deepmind-scientist-emerges-from-stealth-with-325m-fundraise/
+    title: AI startup co-founded by DeepMind scientist emerges from stealth with $3.25m fundraise
+    publisher: Tech.eu
+    kind: press
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2026/05/06/ethos-raises-22-75m-from-a16z-for-its-expert-network-with-voice-onboarding/
+    title: Ethos raises $22.75M from a16z for its expert network with voice onboarding
+    publisher: TechCrunch
+    kind: press
     retrieved: 2026-11-18

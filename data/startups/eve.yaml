@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: eve
 name: Eve
 one_liner: Legal AI software helping plaintiff law firms handle more cases
@@ -13,10 +13,13 @@ tags:
   - plaintiff
 founded: 2023
 hq: San Mateo
+stage: Series B
 logo:
   file: logos/startups/eve.svg
   source_url: https://www.eve.legal/favicon.svg
   retrieved: 2026-11-18
+valuation_usd_m: 1000
+total_raised_usd_m: 164
 links:
   website: https://www.eve.legal/
   x: https://x.com/evelegalai
@@ -36,13 +39,16 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: Series B $103M (Spark Capital, a16z, Lightspeed, Menlo) in page structured data; no date or lead stated so round not added. (https://www.eve.legal/tort-report)"
-  - "not promoted: no sourced round"
+  - "note: One aggregator lists the Series B as Jan 2026; press says 2025-09-30. (https://www.artificiallawyer.com/2025/09/30/eve-bags-103m-hits-1bn-valuation/)"
+  - "note: Valuation stated as $1B+ (no pre/post), so left off the round. (https://legaltechnology.com/2025/09/30/plaintiff-legal-ai-startup-eve-raises-103m-series-b-at-a-1bn-valuation)"
 field_sources:
   founded: eve
   description: eve-legal
   hq: eve-legal
   links.x: eve-legal
   links.linkedin: eve-legal
+  valuation_usd_m: lawnext
+  total_raised_usd_m: multiples
 people:
   - person: jay-madheswaran
     role: Founder and CEO
@@ -59,6 +65,32 @@ people:
     founder: true
     source: eve
     confidence: high
+rounds:
+  - round: Series B
+    date: 2025-09-30
+    amount_usd_m: 103
+    leads:
+      - spark-capital
+    investors:
+      - andreessen-horowitz
+      - lightspeed-venture-partners
+      - menlo-ventures
+    source: lawnext
+    confidence: medium
+  - round: Series A
+    date: 2025-01
+    amount_usd_m: 47
+    leads: []
+    investors: []
+    source: multiples
+    confidence: medium
+  - round: Seed
+    date: "2023"
+    amount_usd_m: 14
+    leads: []
+    investors: []
+    source: multiples
+    confidence: medium
 sources:
   eve-legal:
     url: https://www.eve.legal/
@@ -71,4 +103,16 @@ sources:
     title: https://www.eve.legal/about
     publisher: Eve
     kind: company
+    retrieved: 2026-11-18
+  lawnext:
+    url: https://www.lawnext.com/2025/09/eve-ai-driven-platform-for-plaintiff-side-law-firms-raises-103-million-in-series-b-round.html
+    title: https://www.lawnext.com/2025/09/eve-ai-driven-platform-for-plaintiff-side-law-firms-raises-103-million-in-series-b-round.html
+    publisher: LawNext
+    kind: press
+    retrieved: 2026-11-18
+  multiples:
+    url: https://multiples.vc/private-comps/eve
+    title: https://multiples.vc/private-comps/eve
+    publisher: Multiples
+    kind: database
     retrieved: 2026-11-18

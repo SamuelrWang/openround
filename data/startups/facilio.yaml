@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: facilio
 name: Facilio
 one_liner: Multi-site facility management platform with AI agents for buildings
@@ -8,6 +8,10 @@ category: enterprise-software
 tags:
   - facilities
   - buildings
+founded: 2017
+hq: Chennai
+stage: Series B
+total_raised_usd_m: 45.5
 links:
   website: https://facilio.com/
   careers: https://facilio.com/careers/
@@ -23,12 +27,37 @@ found_via:
 review:
   - "note: Dec 2018 round amount not stated in feed. Founded year not found. (https://news.google.com/rss/search?q=Facilio+raises)"
   - "note: Founders, founded year and HQ not found: about page returned 403. (https://facilio.com/)"
-  - "not promoted: no sourced founding year"
+  - "note: Founders per Venture Intelligence snippet: Prabhu Ramachandran, Krishnamoorthi Rangasamy, Rajavel Subramanian, Yogendra Babu. Some outlets give a different founding year; total $45M per Finledger vs $45.5M YourStory. (https://finledger.com/articles/facilio-raises-35m-for-iot-led-building-operations-software)"
+  - "note: HQ conflict: Chennai head office per company site vs New York global HQ in some reports; not set. (https://facilio.com/about/)"
 field_sources:
   description: facilio-com
   links.careers: facilio-com
   links.x: facilio-com
   links.linkedin: facilio-com
+  founded: venture-intelligence
+  hq: venture-intelligence
+  total_raised_usd_m: yourstory
+people:
+  - person: prabhu-ramachandran
+    role: Co-founder and CEO
+    founder: true
+    source: facilio
+    confidence: medium
+  - person: rajavel-subramanian
+    role: Co-founder
+    founder: true
+    source: yourstory-2
+    confidence: medium
+  - person: yogendra-babu
+    role: Co-founder
+    founder: true
+    source: yourstory-2
+    confidence: medium
+  - person: krishnamoorthi-rangasamy
+    role: Co-founder
+    founder: true
+    source: yourstory-2
+    confidence: medium
 rounds:
   - round: Series B
     date: 2022-02-22
@@ -37,6 +66,8 @@ rounds:
       - dragoneer
     investors:
       - brookfield-growth
+      - accel
+      - tiger-global-2
     source: livemint-2018-12
     confidence: medium
   - round: Other
@@ -60,4 +91,28 @@ sources:
     publisher: Livemint
     kind: press
     published: 2018-12-06
+    retrieved: 2026-11-18
+  venture-intelligence:
+    url: https://news.ventureintelligence.com/private-equity/proptech-startup-facilio-raises-$35-m-from-dragoneer,-brookfield-growth
+    title: https://news.ventureintelligence.com/private-equity/proptech-startup-facilio-raises-$35-m-from-dragoneer,-brookfield-growth
+    publisher: Venture Intelligence
+    kind: press
+    retrieved: 2026-11-18
+  yourstory:
+    url: https://yourstory.com/2022/02/funding-facilio-dragoneer-investments-brookfield-tiger-global-accel-india/amp
+    title: https://yourstory.com/2022/02/funding-facilio-dragoneer-investments-brookfield-tiger-global-accel-india/amp
+    publisher: YourStory
+    kind: press
+    retrieved: 2026-11-18
+  facilio:
+    url: https://facilio.com/about/
+    title: https://facilio.com/about/
+    publisher: Facilio
+    kind: company
+    retrieved: 2026-11-18
+  yourstory-2:
+    url: https://yourstory.com/2018/04/accel-funds-ex-zoho-teams-startup-facilio-that-makes-buildings-smarter
+    title: https://yourstory.com/2018/04/accel-funds-ex-zoho-teams-startup-facilio-that-makes-buildings-smarter
+    publisher: YourStory
+    kind: press
     retrieved: 2026-11-18
