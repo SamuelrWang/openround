@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: monad
 name: Monad
 one_liner: Security data pipeline normalizing, filtering and routing data before it reaches your SIEM
@@ -11,6 +11,8 @@ category: cybersecurity
 tags:
   - security-data
   - pipelines
+founded: 2020
+stage: Undisclosed
 logo:
   file: logos/startups/monad.png
   source_url: https://cdn.prod.website-files.com/64eccd375717312326d818c7/64fbe0a05858957e3ad3341b_webclip.png
@@ -29,12 +31,12 @@ found_via:
 review:
   - "note: monad.com media page lists a podcast titled '$19 Million Raised to Solve the Cybersecurity Big Data Problem' (2024-10-23), suggesting $19M total or a later raise; not recorded as a round. Monad acquired Tarsal (YC S21) per monad.com blog, 2025-07-21. Sequoia portfolio listing is the found_via. (https://www.monad.com/media)"
   - "note: Founding year and HQ not stated on site. (https://www.monad.com/about)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Search snippet gave founding as May 2020; CB Insights lists a later Series A-II on 2024-03-01 with Figment Capital, amount not shown. (https://www.cbinsights.com/company/monad/financials)"
 field_sources:
   description: monad
   links.careers: monad-com
   links.linkedin: monad-com
+  founded: techcrunch
 people:
   - person: christian-almenar
     role: Co-founder & CEO
@@ -46,6 +48,11 @@ people:
     founder: false
     source: monad
     confidence: high
+  - person: jacolon-walker
+    role: Co-founder
+    founder: true
+    source: techcrunch
+    confidence: high
 rounds:
   - round: Other
     date: 2021-08-26
@@ -53,6 +60,15 @@ rounds:
     leads: []
     investors: []
     source: google-news-pr-newswire-headline-2021-08
+    confidence: medium
+  - round: Series A
+    date: 2021-08-26
+    amount_usd_m: 17
+    leads:
+      - index-ventures
+    investors:
+      - sequoia-capital
+    source: techcrunch
     confidence: medium
 sources:
   monad-com:
@@ -73,4 +89,10 @@ sources:
     publisher: Google News (PR Newswire headline)
     kind: press
     published: 2021-08-26
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2021/08/26/monad-emerges-from-stealth-with-17m-to-solve-the-cybersecurity-big-data-problem
+    title: https://techcrunch.com/2021/08/26/monad-emerges-from-stealth-with-17m-to-solve-the-cybersecurity-big-data-problem
+    publisher: TechCrunch
+    kind: press
     retrieved: 2026-11-18

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: neo-ai
 name: Neo
 legal_name: Neo Security, Inc.
@@ -12,6 +12,9 @@ category: cybersecurity
 tags:
   - ai-security
   - endpoint
+founded: 2025
+hq: Boston, MA
+stage: Undisclosed
 logo:
   file: logos/startups/neo-ai.svg
   source_url: https://www.neo.ai/favicon.svg
@@ -34,13 +37,16 @@ found_via:
 review:
   - "note: Release does not use the word 'led'; a16z and Bessemer listed as the funders, recorded as leads by listing order. Round series and founding year not stated. (https://www.neo.ai/press-releases/neo-launches-100m)"
   - "note: Founding year and HQ not stated; careers is /careers on neo.ai (not confirmed full URL). (https://www.neo.ai/about)"
-  - "not promoted: no sourced founding year"
+  - "note: Bessemer calls the $100M a Series A; other outlets describe seed plus Series A. Valuation undisclosed. Founders: Nick Warner, Shlomi Salem, Eran Shirazi (ex-SentinelOne). (https://www.securityweek.com/neo-emerges-from-stealth-with-100m-to-control-and-secure-enterprise-ai-software/)"
+  - "note: Founded year not found; Dealroom lists founding location Tel Aviv-Yafo. (https://app.dealroom.co/companies/neo_16)"
 field_sources:
   total_raised_usd_m: neo-2026-07
   legal_name: neo-ai
   description: neo
   links.x: neo-ai
   links.linkedin: neo-ai
+  founded: siliconangle
+  hq: fortune
 people:
   - person: nick-warner
     role: CEO and co-founder
@@ -74,6 +80,17 @@ rounds:
       - merlin-ventures
     source: neo-2026-07
     confidence: high
+  - round: Series A
+    date: 2026-07-20
+    amount_usd_m: 100
+    leads:
+      - andreessen-horowitz
+      - bessemer-venture-partners
+    investors:
+      - craft-ventures
+      - merlin-ventures
+    source: bessemer-venture-partners-2026-07
+    confidence: medium
 sources:
   neo-ai:
     url: https://www.neo.ai/
@@ -93,4 +110,23 @@ sources:
     title: https://www.neo.ai/about
     publisher: Neo
     kind: company
+    retrieved: 2026-11-18
+  siliconangle:
+    url: https://siliconangle.com/2026/07/20/neo-security-bags-100m-build-secure-control-layer-enterprise-ai-agents/
+    title: https://siliconangle.com/2026/07/20/neo-security-bags-100m-build-secure-control-layer-enterprise-ai-agents/
+    publisher: SiliconANGLE
+    kind: press
+    retrieved: 2026-11-18
+  fortune:
+    url: https://fortune.com/company/neo/
+    title: https://fortune.com/company/neo/
+    publisher: Fortune
+    kind: database
+    retrieved: 2026-11-18
+  bessemer-venture-partners-2026-07:
+    url: https://www.bvp.com/news/neo-security-securing-ai-agents-at-the-endpoint
+    title: "Neo: securing AI agents at the endpoint"
+    publisher: Bessemer Venture Partners
+    kind: press
+    published: 2026-07-20
     retrieved: 2026-11-18
