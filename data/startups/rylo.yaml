@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: rylo
 name: Rylo
 one_liner: Free phone call captioning app for communicating on calls
@@ -11,6 +11,8 @@ category: enterprise-software
 tags:
   - accessibility
   - captioning
+founded: 2021
+stage: Series D+
 logo:
   file: logos/startups/rylo.png
   source_url: https://rylo.com/webclip.jpg
@@ -31,16 +33,34 @@ review:
   - category_unsure
   - "note: Rebrand with $85M raise reported Jun 9 2026 (Pulse 2.0). Lead/investors and founded year not found; a search hint suggests Ava captioning may be the former name, unconfirmed. (https://news.google.com/rss/search?q=rylo+phone+captioning+raised)"
   - "note: No founder, founded year or HQ found in pages opened; web search budget was exhausted. Entrepreneur headline mentions an unnamed founder who raised $85M. (https://rylo.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Rylo is formerly Nagish; CEO and co-founder Tomer Aharoni. (https://pulse2.com/rylo-raises-85-million-and-rebrands-to-expand-ai-communication-tools-for-the-deaf-and-hard-of-hearing-community/)"
+  - "note: Business Wire/Seedtable credit General Catalyst Customer Value Fund as lead; CTech names General Catalyst and Canaan. (https://secure.businesswire.com/news/home/20260604498117/en/Rylo-Launches-Next-Chapter-With-%2485-Million-in-New-Funding-to-Expand-AI-Communication-Tools-for-the-Deaf-and-Hard-of-Hearing-Community)"
+  - "note: CTech reports ~$500M valuation, founded 2022. (https://calcalistech.com/ctechnews/article/rjgulkbbgx)"
+  - "note: Rylo is the former Nagish (rebrand June 2026); founded 2021 as Nagish. Not formerly Ava. (https://rylo.com/post/nagish-is-now-rylo.md)"
 field_sources:
   description: rylo-com
+  founded: pulse-2-0
+people:
+  - person: tomer-aharoni
+    role: CEO and co-founder
+    founder: true
+    source: pulse-2-0
+    confidence: medium
+  - person: alon-ezer
+    role: CTO and co-founder
+    founder: true
+    source: pulse-2-0
+    confidence: medium
 rounds:
   - round: Growth
     date: 2026-06-09
     amount_usd_m: 85
     leads: []
-    investors: []
+    investors:
+      - canaan
+      - general-catalyst-customer-value-fund
+      - vertex-ventures
+      - contour-venture-partners
     source: business-wire
     confidence: medium
 sources:
@@ -54,5 +74,11 @@ sources:
     url: https://news.google.com/rss/search?q=rylo+phone+captioning+raised
     title: Rylo launches next chapter with $85M in new funding (Business Wire; Ventureburn calls it Series Growth)
     publisher: Business Wire
+    kind: press
+    retrieved: 2026-11-18
+  pulse-2-0:
+    url: https://pulse2.com/rylo-raises-85-million-and-rebrands-to-expand-ai-communication-tools-for-the-deaf-and-hard-of-hearing-community/
+    title: https://pulse2.com/rylo-raises-85-million-and-rebrands-to-expand-ai-communication-tools-for-the-deaf-and-hard-of-hearing-community/
+    publisher: Pulse 2.0
     kind: press
     retrieved: 2026-11-18
