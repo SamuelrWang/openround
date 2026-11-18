@@ -1,16 +1,23 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: cylake
 name: Cylake
 one_liner: AI-native cybersecurity platform for fully air-gapped sovereign environments
+description: |-
+  Cylake is an AI-native cybersecurity platform that provides visibility, policy and attack prevention in fully air-gapped sovereign environments. It ships rack appliances that run on premises and do not send data out.
+
+  Its site presents CEO Nir Zuk, who founded Palo Alto Networks in 2005, and press reported a $45 million seed round in March 2026.
 category: cybersecurity
 tags:
   - air-gapped
   - sovereign
+founded: 2026
+stage: Undisclosed
 logo:
   file: logos/startups/cylake.svg
   source_url: https://cylake.com/favicon.svg
   retrieved: 2026-11-18
+total_raised_usd_m: 290
 links:
   website: https://cylake.com/
 last_verified: 2026-11-17
@@ -21,13 +28,62 @@ found_via:
     url: https://greylock.com/portfolio/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Sept 2026 round is a convertible note, no lead named, no valuation. Dealroom headline says $250M convertible vs SecurityWeek $245M; SecurityWeek used. (https://news.google.com/rss/search?q=Cylake+raises)"
+  - "note: Founded year not stated; Nir Zuk, Wilson Xu, Udi Shamir named founders. (https://www.securityweek.com/cylake-raises-45-million-to-secure-organizations-barred-from-cloud/)"
+  - "note: Founded year 2026 inferred from site timeline and March 2026 launch coverage; no explicit founding statement seen. Funding figures conflict across headlines ($45M seed vs later $245M convertible note, SecurityWeek / Pulse 2.0). (https://news.google.com/rss/search?q=Cylake+Nir+Zuk+founded)"
+field_sources:
+  total_raised_usd_m: securityweek-2026-09
+  description: cylake-com
+  founded: cylake-com
+people:
+  - person: nir-zuk
+    role: CEO
+    founder: true
+    source: pulse-2-0-via-google-news
+    confidence: medium
+rounds:
+  - round: Other
+    date: 2026-09-08
+    amount_usd_m: 245
+    leads: []
+    investors:
+      - lightspeed-venture-partners
+      - picture-capital
+      - redpoint
+    source: securityweek-2026-09
+    confidence: high
+  - round: Seed
+    date: 2026-03-10
+    amount_usd_m: 45
+    leads:
+      - greylock
+    investors: []
+    source: securityweek-2026-03
+    confidence: high
 sources:
   cylake-com:
     url: https://cylake.com/
     title: Cylake — one-liner source
     publisher: cylake.com
     kind: company
+    retrieved: 2026-11-18
+  securityweek-2026-09:
+    url: https://www.securityweek.com/cylake-raises-245-million-ahead-of-cybersecurity-platform-beta/
+    title: https://www.securityweek.com/cylake-raises-245-million-ahead-of-cybersecurity-platform-beta/
+    publisher: SecurityWeek
+    kind: press
+    published: 2026-09-08
+    retrieved: 2026-11-18
+  securityweek-2026-03:
+    url: https://www.securityweek.com/cylake-raises-45-million-to-secure-organizations-barred-from-cloud/
+    title: https://www.securityweek.com/cylake-raises-45-million-to-secure-organizations-barred-from-cloud/
+    publisher: SecurityWeek
+    kind: press
+    published: 2026-03-10
+    retrieved: 2026-11-18
+  pulse-2-0-via-google-news:
+    url: https://news.google.com/rss/search?q=Cylake+Nir+Zuk+founded
+    title: https://news.google.com/rss/search?q=Cylake+Nir+Zuk+founded
+    publisher: Pulse 2.0 via Google News
+    kind: press
     retrieved: 2026-11-18

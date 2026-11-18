@@ -1,12 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: doppel
 name: Doppel
 one_liner: Digital risk protection, human risk management and email security against social engineer…
+description: |-
+  Doppel is an agentic platform for social engineering defense, covering digital risk protection, executive protection, human risk management, email security and phishing triage.
+
+  Its site says it was founded in 2022; customers named on the site include ARK Invest and REA Group.
 category: cybersecurity
 tags:
   - phishing
   - digital-risk
+founded: 2022
+stage: Series C
 logo:
   file: logos/startups/doppel.png
   source_url: https://www.doppel.com/android-chrome-512x512.png
@@ -28,8 +34,58 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_truncated
-  - needs description
-  - "not promoted: no sourced founding year"
+  - "note: Series B valuation $205M per SiliconANGLE, pre/post not stated, left off. (https://siliconangle.com/2025/05/02/doppel-raises-35m-social-engineering-detection-platform/)"
+  - "note: Series C valuation 'more than $600 million', pre/post not stated, left off. (https://fortune.com/2025/11/19/exclusive-doppel-raises-70-million-series-c-at-more-than-600-million-valuation-to-fight-ai-powered-social-engineering-attacks/)"
+  - "note: Series A leads and investors not stated in headline snippet. (https://news.google.com/rss/search?q=Doppel+raises+Series)"
+field_sources:
+  founded: doppel
+  description: doppel
+people:
+  - person: kevin-tian
+    role: CEO
+    founder: true
+    source: doppel-2
+    confidence: high
+  - person: rahul-madduluri
+    role: CTO
+    founder: true
+    source: doppel-2
+    confidence: high
+rounds:
+  - round: Series C
+    date: 2025-11-19
+    amount_usd_m: 70
+    leads:
+      - bessemer
+    investors:
+      - ntt-docomo-ventures
+      - george-kurtz
+      - andreessen-horowitz
+      - 9yards-capital
+      - script-capital
+      - south-park-commons
+      - sozo-ventures
+      - strategic-cyber-ventures
+      - aurum-partners
+    source: fortune-2025-11
+    confidence: high
+  - round: Series B
+    date: 2025-05-02
+    amount_usd_m: 35
+    leads:
+      - bessemer
+    investors:
+      - 9yards-capital
+      - sozo-ventures
+    source: siliconangle-2025-05
+    confidence: high
+  - round: Series A
+    date: 2024-01-25
+    amount_usd_m: 14
+    leads: []
+    investors: []
+    source: finsmes-via-google-news-rss-2024-01
+    confidence: medium
 programs:
   - program: south-park-commons
     source: south-park-commons
@@ -46,4 +102,37 @@ sources:
     title: South Park Commons portfolio company page
     publisher: South Park Commons
     kind: database
+    retrieved: 2026-11-18
+  doppel:
+    url: https://www.doppel.com/about
+    title: https://www.doppel.com/about
+    publisher: Doppel
+    kind: company
+    retrieved: 2026-11-18
+  finsmes-via-google-news-rss-2024-01:
+    url: https://news.google.com/rss/search?q=Doppel+raises+Series
+    title: https://news.google.com/rss/search?q=Doppel+raises+Series
+    publisher: FinSMEs (via Google News RSS)
+    kind: feed
+    published: 2024-01-25
+    retrieved: 2026-11-18
+  siliconangle-2025-05:
+    url: https://siliconangle.com/2025/05/02/doppel-raises-35m-social-engineering-detection-platform/
+    title: https://siliconangle.com/2025/05/02/doppel-raises-35m-social-engineering-detection-platform/
+    publisher: SiliconANGLE
+    kind: press
+    published: 2025-05-02
+    retrieved: 2026-11-18
+  fortune-2025-11:
+    url: https://fortune.com/2025/11/19/exclusive-doppel-raises-70-million-series-c-at-more-than-600-million-valuation-to-fight-ai-powered-social-engineering-attacks/
+    title: https://fortune.com/2025/11/19/exclusive-doppel-raises-70-million-series-c-at-more-than-600-million-valuation-to-fight-ai-powered-social-engineering-attacks/
+    publisher: Fortune
+    kind: press
+    published: 2025-11-19
+    retrieved: 2026-11-18
+  doppel-2:
+    url: https://www.doppel.com/company/leadership
+    title: https://www.doppel.com/company/leadership
+    publisher: Doppel
+    kind: company
     retrieved: 2026-11-18

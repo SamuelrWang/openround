@@ -1,12 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: crogl
 name: Crogl
 one_liner: Autonomous AI agents that investigate every security alert
+description: |-
+  Crogl builds autonomous AI agents for security operations. Its platform investigates security alerts using a knowledge graph, orchestration and federated search across a customer's own data sources, and runs inside the customer's environment.
+
+  The company's site says it was founded in 2023. Press coverage lists a $25M Series A in March 2025 and a US Air Force cyber defense selection in August 2026.
 category: cybersecurity
 tags:
   - soc
   - ai-agents
+founded: 2023
+stage: Series A
+total_raised_usd_m: 30
 links:
   website: https://www.crogl.com/
 last_verified: 2026-11-17
@@ -17,13 +24,31 @@ found_via:
     url: https://menlovc.com/portfolio/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Press page names Menlo Ventures as lead only; other Series A investors not stated. citybiz headline confirms $25M Series A (Mar 10, 2025), page returned 403. (https://news.google.com/rss/search?q=Crogl+raises)"
+  - "note: No founder named on crogl.com; /about and /about-crogl return 404. Press headlines mention Series A (citybiz 2025-03-10) and Air Force selection (PR Newswire 2026-08-20) via Google News RSS. (https://news.google.com/rss/search?q=Crogl+founder+CEO)"
+field_sources:
+  founded: crogl-com
+  total_raised_usd_m: crogl
+  description: crogl-com
+rounds:
+  - round: Series A
+    date: 2025-03-06
+    amount_usd_m: 25
+    leads:
+      - menlo-ventures
+    investors: []
+    source: crogl
+    confidence: high
 sources:
   crogl-com:
     url: https://www.crogl.com/
     title: Crogl — one-liner source
     publisher: crogl.com
+    kind: company
+    retrieved: 2026-11-18
+  crogl:
+    url: https://www.crogl.com/resources/press
+    title: https://www.crogl.com/resources/press
+    publisher: Crogl
     kind: company
     retrieved: 2026-11-18
