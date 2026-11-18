@@ -1,12 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: delphia
 name: Delphia
 one_liner: Investment app where users contribute their data
+description: |-
+  Delphia is an investment company that says data is people's most important asset in an AI-driven world. It offers investment and data products built on user-contributed data.
+
+  Its timeline says it spun out of Vox Pop Labs in January 2018 and registered as an investment adviser with the SEC in 2019.
 category: fintech
 tags:
   - investing
   - data
+founded: 2018
+stage: Series A
 logo:
   file: logos/startups/delphia.png
   source_url: https://delphia.com/icons/apple-touch-icon.png
@@ -22,13 +28,48 @@ found_via:
     retrieved: 2026-11-17
 review:
   - wikidata_name_match
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founded year not found this session. (https://news.google.com/rss/search?q=Delphia+raises+funding)"
+  - "note: PEI headline dated 2026-11-07 calls same $60M the first funding round; PR Newswire date used (https://news.google.com/rss/search?q=Delphia+raises+funding)"
+  - "note: Founding year 2018 inferred from the company timeline (spin-out from Vox Pop Labs, January 2018); HQ not stated on page. (https://delphia.com/)"
+field_sources:
+  description: delphia-com
+  founded: delphia-com
+people:
+  - person: cliff-van-der-linden
+    role: Cofounder
+    founder: true
+    source: delphia-com
+    confidence: medium
+  - person: andrew-peek
+    role: CEO
+    founder: false
+    source: delphia-com
+    confidence: medium
+  - person: jonathan-briggs
+    role: Chief Investment Officer
+    founder: false
+    source: delphia-com
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2022-06-08
+    amount_usd_m: 60
+    leads:
+      - multicoin-capital
+    investors: []
+    source: pr-newswire-2022-06
+    confidence: medium
 sources:
   delphia-com:
     url: https://delphia.com/
     title: Delphia — one-liner source
     publisher: delphia.com
     kind: company
+    retrieved: 2026-11-18
+  pr-newswire-2022-06:
+    url: https://news.google.com/rss/search?q=Delphia+raises+funding
+    title: Algo-Advisor Delphia Closes $60M Series A Round Led By Multicoin Capital
+    publisher: PR Newswire
+    kind: press
+    published: 2022-06-08
     retrieved: 2026-11-18
