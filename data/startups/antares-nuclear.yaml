@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: antares-nuclear
 name: Antares Nuclear
 one_liner: Factory-produced deployable fission microreactors for mission-critical strategic energy
@@ -8,6 +8,9 @@ category: energy-climate
 tags:
   - nuclear
   - microreactors
+founded: 2023
+hq: Torrance, California
+stage: Series C
 logo:
   file: logos/startups/antares-nuclear.png
   source_url: https://framerusercontent.com/images/RyjTFGoJqs94dyQT1danI7udlA.png
@@ -26,11 +29,19 @@ review:
   - category_unsure
   - "note: Company website branded Antares Industries (antaresindustries.com); Crowell & Moring calls the Series A company 'Antares Industries'. Page states no founding year. (https://news.google.com/rss/search?q=Antares+Nuclear+raised)"
   - "note: No founded year or HQ found on site. (https://antaresindustries.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Law-firm announcement; says total raised over $38M and HQ Redondo Beach, CA. Company branded Antares Industries. (https://crowell.com/en/insights/firm-news/crowell-represents-nuclear-energy-startup-antares-industries-in-dollar30m-series-a)"
+  - "note: $71M equity plus $25M debt per Pulse 2.0; SpaceNexus lists $71M equity. Total raised over $130M. (https://pulse2.com/antares-96-million-funding/)"
+  - "note: $370M equity and $100M debt; valuation not disclosed. (https://thenextweb.com/news/antares-470m-series-c-nuclear-microreactors-military)"
+  - "note: Not in El Segundo; Torrance per search result. Site branded Antares Industries. (https://www.ans.org/news/2025-12-04/article-7594/antares-raises-funds-for-microreactor-development/)"
+  - |-
+    alt: description = Antares builds the R1, a factory-produced fission microreactor rated 100 kWe to 1 MWe for mission-critical power on Earth, in space and underwater. It operates a facility in Torrance, California with offices in Idaho Falls and Aiken.
+
+    The company raised a $96 million Series B in December 2025 and a $470 million Series C in 2026, and reported reaching criticality on June 4. (https://pulse2.com/antares-raises-470-million-series-c-to-deploy-nuclear-microreactors-for-critical-missions/)
 field_sources:
   description: antaresindustries-com
   links.careers: antaresindustries-com
+  founded: the-next-web-2026-07
+  hq: american-nuclear-society
 people:
   - person: jordan-bramble
     role: CEO
@@ -47,26 +58,49 @@ people:
     founder: false
     source: antares-nuclear
     confidence: high
+  - person: julia-dewahl
+    role: Co-founder
+    founder: true
+    source: la-business-journal
+    confidence: medium
 rounds:
   - round: Series C
     date: 2026-07-27
     amount_usd_m: 470
     leads: []
-    investors: []
+    investors:
+      - paradigm
+      - caffeinated-capital
+      - point72-ventures
+      - shine-capital
+      - industrious-ventures
     source: yahoo-finance
     confidence: medium
   - round: Series B
     date: 2025-12-02
     amount_usd_m: 96
     leads: []
-    investors: []
+    investors:
+      - shine-capital
+      - alt-capital
+      - caffeinated-capital
+      - fiftythree-stations
+      - industrious-ventures
     source: business-wire
     confidence: medium
   - round: Series A
     date: 2024-10-30
     amount_usd_m: 30
     leads: []
-    investors: []
+    investors:
+      - alt-capital
+      - caffeinated-capital
+      - rogue-capital
+      - uncommon-capital
+      - shrug-capital
+      - banter-capital
+      - boxgroup
+      - shine-capital
     source: maginative
     confidence: medium
 sources:
@@ -99,4 +133,23 @@ sources:
     title: https://antaresindustries.com/leadership-team
     publisher: Antares Nuclear
     kind: company
+    retrieved: 2026-11-18
+  the-next-web-2026-07:
+    url: https://thenextweb.com/news/antares-470m-series-c-nuclear-microreactors-military
+    title: https://thenextweb.com/news/antares-470m-series-c-nuclear-microreactors-military
+    publisher: The Next Web
+    kind: press
+    published: 2026-07-27
+    retrieved: 2026-11-18
+  american-nuclear-society:
+    url: https://www.ans.org/news/2025-12-04/article-7594/antares-raises-funds-for-microreactor-development/
+    title: https://www.ans.org/news/2025-12-04/article-7594/antares-raises-funds-for-microreactor-development/
+    publisher: American Nuclear Society
+    kind: press
+    retrieved: 2026-11-18
+  la-business-journal:
+    url: https://labusinessjournal.com/featured/l-a-s-nuclear-hat-trick/
+    title: https://labusinessjournal.com/featured/l-a-s-nuclear-hat-trick/
+    publisher: LA Business Journal
+    kind: press
     retrieved: 2026-11-18

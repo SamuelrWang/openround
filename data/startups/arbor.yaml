@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: arbor
 name: Arbor
 one_liner: Carbon capture for fossil power plant exhaust
@@ -7,8 +7,9 @@ description: Arbor builds gas-fired baseload power for data centers that produce
 category: energy-climate
 tags:
   - carbon-capture
-founded: 2021
+founded: 2022
 hq: El Segundo, CA
+stage: Series A
 logo:
   file: logos/startups/arbor.png
   source_url: https://www.google.com/s2/favicons?domain=arbor.co&sz=128
@@ -26,10 +27,12 @@ review:
   - one_liner_from_directory
   - "note: No funding found: Google News RSS returned no items. (https://news.google.com/rss/search?q=Arbor+carbon+capture+Brad+Hartmann+raised)"
   - "note: Website arbor.co returned empty content; confirm website belongs to this company. (https://arbor.co/)"
-  - "not promoted: no sourced round"
+  - "note: Details taken from search-result summary of the Business Wire release; page returned 403 on fetch. Release names Arbor Energy, El Segundo, CEO Brad Hartwig. (https://www.businesswire.com/news/home/20251021233233/en/Arbor-Energy-Raises-$55-Million-Series-A-to-Scale-Abundant-Clean-Power-for-the-AI-Economy)"
+  - "note: Existing record says founded 2021 from Lowercarbon; ESG Today says 2022. Also Series A $55M reported (ESG Today). Existing record spells CEO 'Brad Hartwig'. (https://www.esgtoday.com/clean-energy-startup-arbor-raises-55-million-to-deploy-zero-emission-turbines/)"
+  - "alt: founded = 2021 (https://lowercarbon.com/company/arbor/)"
 field_sources:
   description: lowercarbon-com
-  founded: lowercarbon-com
+  founded: esg-today
   hq: lowercarbon-com
 people:
   - person: brad-hartwig
@@ -42,10 +45,35 @@ people:
     founder: false
     source: lowercarbon-com
     confidence: medium
+rounds:
+  - round: Series A
+    date: 2025-10-21
+    amount_usd_m: 55
+    leads:
+      - lowercarbon-capital
+      - voyager-ventures
+    investors:
+      - gigascale-capital
+      - marathon-petroleum-corporation
+    source: business-wire-2025-10
+    confidence: medium
 sources:
   lowercarbon-com:
     url: https://lowercarbon.com/company/arbor/
     title: Arbor — one-liner source
     publisher: lowercarbon.com
     kind: database
+    retrieved: 2026-11-18
+  esg-today:
+    url: https://www.esgtoday.com/clean-energy-startup-arbor-raises-55-million-to-deploy-zero-emission-turbines/
+    title: https://www.esgtoday.com/clean-energy-startup-arbor-raises-55-million-to-deploy-zero-emission-turbines/
+    publisher: ESG Today
+    kind: press
+    retrieved: 2026-11-18
+  business-wire-2025-10:
+    url: https://www.businesswire.com/news/home/20251021233233/en/Arbor-Energy-Raises-$55-Million-Series-A-to-Scale-Abundant-Clean-Power-for-the-AI-Economy
+    title: Arbor Energy Raises $55 Million Series A to Scale Abundant Clean Power for the AI Economy
+    publisher: Business Wire
+    kind: company
+    published: 2025-10-21
     retrieved: 2026-11-18
