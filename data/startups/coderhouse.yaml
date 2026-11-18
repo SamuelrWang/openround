@@ -1,14 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: tracked
+tier: discovered
 id: coderhouse
 name: Coderhouse
 one_liner: Live online courses in AI engineering and data analytics
+description: |-
+  Coderhouse runs live online tech courses taught by industry practitioners. It describes itself as Latin America's largest live online learning community and uses AI agents to give students feedback and practice.
+
+  It went through Y Combinator in Winter 2021, reports more than 500,000 alumni, and is expanding into the US with courses such as AI Engineering and Data Analytics.
 category: education
 tags:
   - bootcamp
   - ai-engineering
-founded: 2021
-founded_basis: accelerator_batch
+founded: 2014
+hq: Buenos Aires
 stage: Undisclosed
 logo:
   file: logos/startups/coderhouse.png
@@ -24,9 +28,35 @@ found_via:
     url: https://www.ycombinator.com/companies/coderhouse
     retrieved: 2026-11-17
 review:
-  - needs description
+  - "note: YC page states Founded 2019; company about page states 2014 (first digital school in Argentina). Company page used. (https://www.ycombinator.com/companies/coderhouse)"
+  - "note: Company about page also states Series A 2021 $13.5M led by Monashees and Reach Capital. (https://www.coderhouse.com/ar/nosotros)"
+  - "note: YC page states founded 2019; existing record uses batch year 2021. (https://www.ycombinator.com/companies/coderhouse)"
+  - "alt: founded = 2019 (https://www.ycombinator.com/companies/coderhouse)"
+  - "demoted from tracked: pre-2016 (founded 2014)"
+  - "not promoted: pre-2016 (founded 2014)"
 field_sources:
-  founded: y-combinator
+  founded: coderhouse
+  description: y-combinator
+  hq: y-combinator
+people:
+  - person: christian-patin-o
+    role: Founder and CEO
+    founder: true
+    source: y-combinator
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2021-08-05
+    amount_usd_m: 13.5
+    leads:
+      - monashees
+    investors:
+      - reach-capital
+      - david-velez
+      - guillermo-rauch
+      - hugo-barra
+    source: techcrunch-2021-08
+    confidence: medium
 programs:
   - program: y-combinator
     batch: W21
@@ -50,4 +80,17 @@ sources:
     title: Y Combinator company directory (batch Winter 2021)
     publisher: Y Combinator
     kind: database
+    retrieved: 2026-11-18
+  coderhouse:
+    url: https://www.coderhouse.com/ar/nosotros
+    title: https://www.coderhouse.com/ar/nosotros
+    publisher: Coderhouse
+    kind: company
+    retrieved: 2026-11-18
+  techcrunch-2021-08:
+    url: https://techcrunch.com/2021/08/05/as-edtech-evolves-latam-reskilling-platforms-raise-millions-to-bring-outcomes-into-the-mix/
+    title: As edtech evolves, LatAm reskilling platforms raise millions
+    publisher: TechCrunch
+    kind: press
+    published: 2021-08-05
     retrieved: 2026-11-18
