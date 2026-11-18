@@ -195,6 +195,7 @@ for (const s of store.startups) {
   const live = new Set<string>();
   let added = 0;
   for (const j of board.jobs) {
+    if (!j.title) continue; // boards occasionally list untitled postings; schema requires a title
     const id = `${ats.type}:${ats.board}:${j.id}`.toLowerCase();
     live.add(id);
     const old = byId.get(id);
