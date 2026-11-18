@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: catalyst-io
 name: Catalyst
 one_liner: Customer success platform centralizing customer data and tracking account health
@@ -10,6 +10,8 @@ description: |-
 category: enterprise-software
 tags:
   - customer-success
+founded: 2017
+stage: Series B
 logo:
   file: logos/startups/catalyst-io.png
   source_url: https://cdn.prod.website-files.com/61cb60ab7b41408bfa98cabf/61cb60ab7b4140013798cb37_favicon-256x256.png
@@ -27,17 +29,44 @@ review:
   - "note: Status: company site says Catalyst is now a Totango product (merger announced Feb 28, 2024) (https://www.catalyst.io/)"
   - "note: Crunchbase News headline: $125M valuation, basis not stated (https://news.google.com/rss/search?q=Catalyst+Software+customer+success+raises+Accel+Series+B)"
   - "note: Site says Catalyst is now a Totango product (merged); likely not independent, status needs review. No founders or founding year found. (https://www.catalyst.io/)"
-  - "not promoted: no sourced founding year"
+  - "note: $125M valuation reported via unnamed sources, no pre/post basis. (https://news.crunchbase.com/?p=28214)"
+  - "note: Total $45.4M per Crunchbase. Founded 2016 per TechCrunch/Crunchbase vs 2017 per Crunchbase News. (https://techcrunch.com/?p=2671870)"
+  - "note: Merged into Totango (Feb/Mar 2024): no longer independent. (https://catalyst.io/blog/a-merger-for-the-greater-good-of-customer-success-why-catalyst-and-totango-joined-forces)"
+  - "note: Merged with Totango on 2024-02-28; now a Totango product. (https://pulse2.com/why-totango-and-catalyst-are-merging/)"
 field_sources:
   description: catalyst-io
+  founded: crunchbase-news
+people:
+  - person: edward-chiu
+    role: Co-Founder & CEO
+    founder: true
+    source: work-bench
+    confidence: high
+  - person: kevin-chiu
+    role: Co-founder
+    founder: true
+    source: work-bench
+    confidence: high
 rounds:
   - round: Series B
     date: 2020-04-28
     amount_usd_m: 25
     leads:
       - spark-capital
-    investors: []
+    investors:
+      - accel
+      - true-ventures
+      - ludlow-ventures
+      - work-bench
     source: business-wire-crunchbase-news-via-google-news
+    confidence: medium
+  - round: Series A
+    date: 2019-07-30
+    amount_usd_m: 15
+    leads:
+      - accel
+    investors: []
+    source: seedtable-2019-07
     confidence: medium
 sources:
   catalyst-io:
@@ -50,5 +79,24 @@ sources:
     url: https://news.google.com/rss/search?q=Catalyst+Software+customer+success+raises+Accel+Series+B
     title: Catalyst Raises $25MM in Series B Funding led by Spark Capital
     publisher: Business Wire / Crunchbase News (via Google News)
+    kind: press
+    retrieved: 2026-11-18
+  crunchbase-news:
+    url: https://news.crunchbase.com/?p=28214
+    title: https://news.crunchbase.com/?p=28214
+    publisher: Crunchbase News
+    kind: press
+    retrieved: 2026-11-18
+  seedtable-2019-07:
+    url: https://seedtable.com/exits/catalyst-software-company
+    title: Funding history of Catalyst (software company)
+    publisher: Seedtable
+    kind: database
+    published: 2019-07-30
+    retrieved: 2026-11-18
+  work-bench:
+    url: https://www.work-bench.com/post/catalyst-merges-with-totango
+    title: https://www.work-bench.com/post/catalyst-merges-with-totango
+    publisher: Work-Bench
     kind: press
     retrieved: 2026-11-18

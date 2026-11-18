@@ -1,12 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: cdata
 name: Cdata
 one_liner: AI gateway and data connectivity governed from prompt to record
+description: |-
+  CData Software provides data connectivity software that gives organizations live access to data across many on-premises and cloud systems, and also moves replicated data between them, as a foundation for AI, ML and analytics work. It is based in Chapel Hill, North Carolina.
+
+  In June 2024 it announced a $350 million strategic growth funding round led by Warburg Pincus. Its release says over 7,000 organizations use CData, including Office Depot, Holiday Inn and FedEx.
 category: enterprise-software
 tags:
   - data-connectivity
   - ai-gateway
+founded: 2016
+hq: Chapel Hill
+stage: Series D+
 logo:
   file: logos/startups/cdata.png
   source_url: https://www.google.com/s2/favicons?domain=www.cdata.com&sz=128
@@ -23,16 +30,47 @@ found_via:
 review:
   - "note: No founding year found; company page names Amit Sharma as co-founder/CEO (https://www.cdata.com/company/)"
   - "note: cdata.com blocked automated fetch and Wikipedia has no article; nothing sourced found. Search budget spent. (https://www.cdata.com/)"
-  - needs description
-  - "not promoted: no sourced founding year"
+  - "note: Valuation over $800M per unnamed source via VentureBeat, no basis. HQ Chapel Hill, NC. (https://venturebeat.com/business/cdata-scores-350m-as-data-integration-needs-surge-in-the-age-of-ai)"
+  - "note: Founding year conflict: Axios snippet says 2016 (used); CB Insights and Yespress say 2014. (https://www.cbinsights.com/company/cdata-software)"
+field_sources:
+  founded: axios
+  description: cdata
+  hq: cdata
+people:
+  - person: amit-sharma
+    role: Founder and CEO
+    founder: true
+    source: cdata-2
+    confidence: high
+  - person: eric-madariaga
+    role: Senior Advisor and founder
+    founder: true
+    source: cdata-2
+    confidence: high
 rounds:
   - round: Growth
     date: 2024-06-26
     amount_usd_m: 350
     leads:
       - warburg-pincus
-    investors: []
+    investors:
+      - accel
+      - updata-partners
     source: techcrunch-dealroom-via-google-news
+    confidence: medium
+  - round: Series B
+    date: "2021"
+    leads: []
+    investors:
+      - updata-partners
+    source: pulse-2-0
+    confidence: medium
+  - round: Series A
+    date: "2020"
+    leads: []
+    investors:
+      - updata-partners
+    source: pulse-2-0
     confidence: medium
 sources:
   cdata-com:
@@ -46,4 +84,28 @@ sources:
     title: CData raises $350M in growth capital
     publisher: TechCrunch / Dealroom (via Google News)
     kind: press
+    retrieved: 2026-11-18
+  axios:
+    url: https://www.axios.com/local/raleigh/2024/06/26/chapel-hill-software-startup-cdata-raises-350-million-investors
+    title: https://www.axios.com/local/raleigh/2024/06/26/chapel-hill-software-startup-cdata-raises-350-million-investors
+    publisher: Axios
+    kind: press
+    retrieved: 2026-11-18
+  cdata:
+    url: https://www.cdata.com/company/press/cdata-software-secures-350-million-in-strategic-growth-funding/
+    title: https://www.cdata.com/company/press/cdata-software-secures-350-million-in-strategic-growth-funding/
+    publisher: CData
+    kind: company
+    retrieved: 2026-11-18
+  pulse-2-0:
+    url: https://pulse2.com/cdata-software-data-connectivity-platform-company-raises-350-million-in-growth-capital
+    title: CData Software raises $350 Million in growth capital
+    publisher: Pulse 2.0
+    kind: press
+    retrieved: 2026-11-18
+  cdata-2:
+    url: https://www.cdata.com/company/leadership.aspx
+    title: https://www.cdata.com/company/leadership.aspx
+    publisher: CData
+    kind: company
     retrieved: 2026-11-18

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: cents
 name: Cents
 one_liner: Management and point-of-sale software for laundry businesses
@@ -11,7 +11,9 @@ category: enterprise-software
 tags:
   - laundromat
   - pos
+founded: 2021
 hq: New York
+stage: Undisclosed
 logo:
   file: logos/startups/cents.png
   source_url: https://www.trycents.com/hubfs/cents-logo-favicon.png
@@ -31,12 +33,30 @@ review:
   - "note: Google News headlines (AlleyWatch, PR Newswire 2024-08-08) show a $40M Series B in Aug 2024 for Cents; no article link captured so not added as a round. (https://news.google.com/rss/articles/)"
   - "note: Round type not stated in feed headline (Sumeru Equity Partners is growth equity); recorded as Other. (https://news.google.com/rss/articles/)"
   - "note: No founder names or founding year found on company site or news feed (Google News RSS lists only a 2020 Crunchbase entry). (https://news.google.com/rss/search?q=trycents+laundromat+founder+raised)"
-  - "not promoted: no sourced founding year"
+  - "note: Company page: Camber Creek led the Series B (no amount/date). Simplify lists $188.7M total over 4 rounds. (https://simplify.jobs/c/Cents)"
+  - "alt: founded = 2019 (https://simplify.jobs/c/Cents)"
 field_sources:
   description: cents
   hq: cents
   links.careers: cents
   links.linkedin: cents
+  founded: alleywatch
+people:
+  - person: alex-jekowsky
+    role: Cofounder and CEO
+    founder: true
+    source: alleywatch
+    confidence: high
+  - person: pramod-dabir
+    role: Co-founder and CTO
+    founder: true
+    source: yespress
+    confidence: medium
+  - person: gilli-cherrin
+    role: Co-founder
+    founder: true
+    source: yespress
+    confidence: medium
 rounds:
   - round: Other
     date: 2026-03-26
@@ -46,6 +66,15 @@ rounds:
     investors: []
     source: pr-newswire
     confidence: medium
+  - round: Series C
+    date: 2026-03-26
+    amount_usd_m: 140
+    leads:
+      - sumeru-equity-partners
+    investors:
+      - camber-creek
+    source: cents-2026-03
+    confidence: high
 sources:
   trycents-com:
     url: https://www.trycents.com/
@@ -64,4 +93,23 @@ sources:
     title: Cents Raises $140 Million from Sumeru Equity Partners
     publisher: PR Newswire
     kind: press
+    retrieved: 2026-11-18
+  alleywatch:
+    url: https://www.alleywatch.com/2026/04/cents-laundry-tech-vertical-saas-payments-platform-marketing-alex-jekowsky/
+    title: https://www.alleywatch.com/2026/04/cents-laundry-tech-vertical-saas-payments-platform-marketing-alex-jekowsky/
+    publisher: AlleyWatch
+    kind: press
+    retrieved: 2026-11-18
+  cents-2026-03:
+    url: https://www.trycents.com/news/series-c-140-million-sumeru-equity
+    title: "Series C: $140 million, Sumeru Equity"
+    publisher: Cents
+    kind: company
+    published: 2026-03-26
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/cents.md
+    title: https://yespress.io/cents.md
+    publisher: Yespress
+    kind: database
     retrieved: 2026-11-18

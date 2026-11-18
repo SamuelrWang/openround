@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: canals
 name: Canals
 one_liner: AI automating sales order entry and accounts payable for distributors and manufacturers
@@ -11,6 +11,9 @@ category: enterprise-software
 tags:
   - wholesale
   - distribution
+founded: 2022
+hq: Miami
+stage: Undisclosed
 logo:
   file: logos/startups/canals.png
   source_url: https://cdn.prod.website-files.com/66c5a45aa88084518308cfcb/66c728740172a62c7a8365da_Webclip.png
@@ -28,15 +31,24 @@ review:
   - "note: Axios exclusive on May 28, 2026 also reports $35M (https://news.google.com/rss/search?q=Canals+AI+Base10+Series+B)"
   - "note: Round series not stated; Pulse 2.0 says company operated without venture capital before this round (https://pulse2.com/canals-secures-35-million-to-eliminate-friction-from-the-industrial-supply-chain/)"
   - "note: Founding year and HQ not stated on sources opened; a Refresh Miami headline suggests Miami but article not opened. (https://news.google.com/rss/search?q=Canals+AI+wholesale+distribution+Michael+founder)"
-  - "not promoted: no sourced founding year"
+  - "note: MDM labels the round Series A; HQ Miami, Florida per Canals page. (https://mdm.com/news/breaking-news-in-wholesale-distribution/canals-raises-35m-series-a-to-expand-ai-workflow-tools-for-distributors)"
+  - "note: 2022 is the stated launch year (since launching in 2022); no page gives a separate founding year. (https://refreshmiami.com/news/canals-raises-35m-to-make-wholesale-distribution-feel-a-little-less-like-fax-machine-america/)"
+  - "note: Dealroom and Simplify list HQ as Coral Gables, FL. (https://dealroom.co/companies/canals-ai/)"
 field_sources:
   description: pulse-2-0
+  founded: refresh-miami
+  hq: refresh-miami
 people:
   - person: michael-delgado
     role: CEO and Co-Founder
     founder: true
     source: pulse-2-0
     confidence: medium
+  - person: erez-arnon
+    role: Co-Founder & CTO
+    founder: true
+    source: canals
+    confidence: high
 rounds:
   - round: Other
     date: 2026-05-28
@@ -45,6 +57,14 @@ rounds:
       - base10-partners
     investors: []
     source: pulse-2-0
+    confidence: high
+  - round: Series A
+    date: 2026-05-28
+    amount_usd_m: 35
+    leads:
+      - base10-partners
+    investors: []
+    source: canals-2026-05
     confidence: high
 sources:
   canals-ai:
@@ -58,4 +78,23 @@ sources:
     title: https://pulse2.com/canals-secures-35-million-to-eliminate-friction-from-the-industrial-supply-chain/
     publisher: Pulse 2.0
     kind: press
+    retrieved: 2026-11-18
+  refresh-miami:
+    url: https://refreshmiami.com/news/canals-raises-35m-to-make-wholesale-distribution-feel-a-little-less-like-fax-machine-america/
+    title: https://refreshmiami.com/news/canals-raises-35m-to-make-wholesale-distribution-feel-a-little-less-like-fax-machine-america/
+    publisher: Refresh Miami
+    kind: press
+    retrieved: 2026-11-18
+  canals-2026-05:
+    url: https://www.canals.ai/blog/canals-series-a-funding-announcement
+    title: Canals Series A funding announcement
+    publisher: Canals
+    kind: company
+    published: 2026-05-28
+    retrieved: 2026-11-18
+  canals:
+    url: https://www.canals.ai/about
+    title: https://www.canals.ai/about
+    publisher: Canals
+    kind: company
     retrieved: 2026-11-18

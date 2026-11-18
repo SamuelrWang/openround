@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: capmo
 name: Capmo
 one_liner: AI-powered construction project management software using project documents and standards
@@ -12,6 +12,8 @@ tags:
   - construction
   - project-management
 founded: 2018
+hq: Munich
+stage: Series B
 logo:
   file: logos/startups/capmo.png
   source_url: https://cdn.prod.website-files.com/620fb9c4a7a29bb3b2650350/652667d7d817b5862140ee97_Capmo_2310_Webclip.png
@@ -29,16 +31,44 @@ review:
   - category_unsure
   - "note: No funding round found via fetch; Bessemer portfolio listing only (https://www.capmo.com/ueber-uns)"
   - "note: Offices in Munich and Berlin; HQ not stated so not set. Founding year not found. (https://www.capmo.com/presse)"
-  - "not promoted: no sourced round"
+  - "note: Tech.eu: HQ Munich. EUR 25M per Silicon Canals; one listing dates the round Dec 2021, Aug 2021 better supported. (https://siliconcanals.com/news/capmo-secures-25m-series-b-funding/)"
+  - "note: Munich Startup interview (Jan 2020) implies founded about 2019 (vor knapp einem Jahr); other sources say 2018. (https://www.munich-startup.de/news/capmo-interview)"
 field_sources:
   founded: capmo
   description: capmo-2
+  hq: munich-startup
 people:
   - person: florian-biller
     role: Founder and Managing Director
     founder: true
     source: capmo-2
     confidence: medium
+  - person: patrick-christ
+    role: Co-founder and Managing Director
+    founder: true
+    source: gru-nderku-che
+    confidence: medium
+  - person: florian-ettlinger
+    role: Co-founder
+    founder: true
+    source: gru-nderku-che
+    confidence: medium
+  - person: sebastian-schlecht
+    role: Co-founder
+    founder: true
+    source: gru-nderku-che
+    confidence: medium
+rounds:
+  - round: Series B
+    date: 2021-08-24
+    amount_usd_m: 30
+    leads:
+      - bessemer
+    investors:
+      - capnamic-ventures
+      - uvc-partners
+    source: tech-eu-2021-08
+    confidence: high
 sources:
   capmo-com:
     url: https://www.capmo.com/
@@ -57,4 +87,23 @@ sources:
     title: https://www.capmo.com/presse
     publisher: Capmo
     kind: company
+    retrieved: 2026-11-18
+  munich-startup:
+    url: https://www.munich-startup.de/news/capmo-interview
+    title: https://www.munich-startup.de/news/capmo-interview
+    publisher: Munich Startup
+    kind: press
+    retrieved: 2026-11-18
+  tech-eu-2021-08:
+    url: https://tech.eu/2021/08/24/construction-management-platform-capmo-cements-30-million-round/
+    title: Construction management platform Capmo cements $30 million round
+    publisher: Tech.eu
+    kind: press
+    published: 2021-08-24
+    retrieved: 2026-11-18
+  gru-nderku-che:
+    url: https://www.gruenderkueche.de/news/millionenfinanzierung-fuer-effektives-bauen-muenchner-startup-digitalisiert-baustellen/
+    title: https://www.gruenderkueche.de/news/millionenfinanzierung-fuer-effektives-bauen-muenchner-startup-digitalisiert-baustellen/
+    publisher: Gründerküche
+    kind: press
     retrieved: 2026-11-18
