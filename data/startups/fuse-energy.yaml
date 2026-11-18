@@ -1,18 +1,27 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: fuse-energy
 name: Fuse Energy
 one_liner: Consumer renewable energy tariffs with cheaper pricing and better service
+description: |-
+  Fuse Energy is a British energy technology company headquartered in London. It generates renewable power and supplies electricity and natural gas to UK households.
+
+  It initially operated under the name Tesseract and was founded in 2022 by former Revolut executives.
 category: energy-climate
 tags:
   - tariffs
   - retail-energy
+founded: 2022
+hq: London
+stage: Series B
 logo:
   file: logos/startups/fuse-energy.png
   source_url: https://www.google.com/s2/favicons?domain=www.fuseenergy.com&sz=128
   retrieved: 2026-11-18
 links:
   website: https://www.fuseenergy.com/
+  x: https://x.com/fuseenergy
+  linkedin: https://www.linkedin.com/company/fuseenergyhq
 last_verified: 2026-11-17
 source: fuseenergy-com
 confidence: high
@@ -31,13 +40,55 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Valuation $5 billion stated after the round; page does not say pre or post money. (https://datacentrenews.uk/story/fuse-energy-hits-5bn-valuation-plans-international-expansion)"
+  - "note: Mercom (2025-12-22) also reports $70M Series B led by Balderton and Lowercarbon, $5B valuation; 2022 round $78M with Accel, Creandum, Lowercarbon, Ribbit, BoxGroup. (https://www.mercomindia.com/fuse-energy-secures-70-million-in-series-b-funding)"
+  - "note: Dealroom snippet (via Google News) reports a $30M Series B extension led by 20VC and Collaborative Fund, 2026-06-04; page not opened. (https://news.google.com/rss/search?q=Fuse+Energy+raises+series)"
+  - "note: Wikipedia is the only opened source for founders and year; fuseenergy.com home lists no team. Search snippets (not opened) call Orr COO. (https://en.wikipedia.org/wiki/Fuse_Energy)"
+field_sources:
+  founded: datacentrenews-uk-2025-12
+  description: wikipedia
+  hq: wikipedia
+  links.x: fuseenergy-com
+  links.linkedin: fuseenergy-com
+people:
+  - person: alan-chang
+    role: CEO
+    founder: true
+    source: wikipedia
+    confidence: medium
+  - person: charles-orr
+    role: Co-founder
+    founder: true
+    source: wikipedia
+    confidence: medium
+rounds:
+  - round: Series B
+    date: 2025-12-18
+    amount_usd_m: 70
+    leads:
+      - balderton
+      - lowercarbon-capital
+    investors:
+      - quantumlight
+    source: datacentrenews-uk-2025-12
+    confidence: medium
 sources:
   fuseenergy-com:
     url: https://www.fuseenergy.com/
     title: Fuse Energy — one-liner source
     publisher: fuseenergy.com
     kind: company
+    retrieved: 2026-11-18
+  datacentrenews-uk-2025-12:
+    url: https://datacentrenews.uk/story/fuse-energy-hits-5bn-valuation-plans-international-expansion
+    title: https://datacentrenews.uk/story/fuse-energy-hits-5bn-valuation-plans-international-expansion
+    publisher: DataCentreNews UK
+    kind: press
+    published: 2025-12-29
+    retrieved: 2026-11-18
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/Fuse_Energy
+    title: https://en.wikipedia.org/wiki/Fuse_Energy
+    publisher: Wikipedia
+    kind: database
     retrieved: 2026-11-18
