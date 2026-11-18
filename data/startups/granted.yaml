@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: granted
 name: Granted
 one_liner: AI and health advocates that handle your health insurance and medical bills
@@ -11,11 +11,14 @@ category: healthcare
 tags:
   - health-insurance
   - medical-billing
+founded: 2023
 hq: New York
+stage: Series A
 logo:
   file: logos/startups/granted.svg
   source_url: https://framerusercontent.com/images/CXjB0iBYx9WUVc1ZlImLmhhTM.svg
   retrieved: 2026-11-18
+total_raised_usd_m: 16.25
 links:
   website: https://grantedhealth.com/
   linkedin: https://www.linkedin.com/company/granted-health
@@ -30,14 +33,31 @@ found_via:
 review:
   - "note: Forerunner portfolio page lists Granted as invested 2024; no amount or round name stated. Company is a small team in New York. (https://grantedhealth.com/about)"
   - "note: Founders and founding year not stated on grantedhealth.com about/careers pages (https://grantedhealth.com/about)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Round label conflict: CB Insights Series A (2024-07-23) vs PitchBook seed (2024-06-28); company job post says seed-stage with $17M. Used CB Insights. (https://pitchbook.com/profiles/company/772618-06)"
+  - "note: Formerly Medbill AI. Forerunner page lists Seed, Year 2024, Lead Partner Eurie Kim; no amount. (https://www.forerunnerventures.com/explore/forerunner-ventures-granted)"
+  - "note: Formerly Medbill AI; no page seen calling the CEO a founder. (https://www.cbinsights.com/company/medbill-ai)"
 field_sources:
   description: granted
   hq: granted-2
   links.linkedin: granted
   links.youtube: granted
+  founded: cb-insights-search-snippet
+  total_raised_usd_m: cb-insights-search-snippet-2
+people:
+  - person: julien-nakache
+    role: CEO
+    founder: false
+    source: wellfound
+    confidence: medium
 rounds:
+  - round: Series A
+    date: 2024-07-23
+    amount_usd_m: 16.25
+    leads: []
+    investors:
+      - forerunner
+    source: cb-insights-search-snippet-2
+    confidence: medium
   - round: Other
     date: "2024"
     leads: []
@@ -69,4 +89,22 @@ sources:
     title: Forerunner Ventures investments
     publisher: Forerunner Ventures
     kind: press
+    retrieved: 2026-11-18
+  cb-insights-search-snippet:
+    url: https://www.cbinsights.com/company/medbill-ai
+    title: https://www.cbinsights.com/company/medbill-ai
+    publisher: CB Insights (search snippet)
+    kind: database
+    retrieved: 2026-11-18
+  cb-insights-search-snippet-2:
+    url: https://www.cbinsights.com/company/medbill-ai/financials
+    title: https://www.cbinsights.com/company/medbill-ai/financials
+    publisher: CB Insights (search snippet)
+    kind: database
+    retrieved: 2026-11-18
+  wellfound:
+    url: https://wellfound.com/jobs/4492760-product-marketing-manager
+    title: https://wellfound.com/jobs/4492760-product-marketing-manager
+    publisher: Wellfound
+    kind: database
     retrieved: 2026-11-18

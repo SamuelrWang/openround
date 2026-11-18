@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: graph-ai
 name: Graph AI
 one_liner: AI-native pharmacovigilance platform for intake, case processing and aggregate reporting
@@ -11,6 +11,8 @@ category: healthcare
 tags:
   - pharmacovigilance
   - drug-safety
+founded: 2024
+stage: Series A
 logo:
   file: logos/startups/graph-ai.png
   source_url: https://graphsafety.ai/wp-content/uploads/2026/06/favicon.png
@@ -29,10 +31,11 @@ review:
   - category_unsure
   - "note: Exact announcement date not visible on the page; year 2026 inferred from the site's 2026 copyright and 2026 asset uploads. (https://graphsafety.ai/)"
   - "note: Company page lists these four under a FOUNDERS heading; founding year and HQ not stated (https://graphsafety.ai/company/)"
-  - "not promoted: no sourced founding year"
+  - "note: Seed amount ($3M) from Entrackr headline only; Pulse 2.0 says amount undisclosed and seed closed October 2025. (https://pulse2.com/graph-ai-raises-13-3-million-series-a-to-scale-ai-native-patient-safety-platform/)"
 field_sources:
   description: graph-ai
   links.linkedin: graph-ai
+  founded: bessemer-venture-partners
 people:
   - person: raghavendra-parvataraju
     role: CEO
@@ -54,7 +57,21 @@ people:
     founder: true
     source: graph-ai
     confidence: medium
+  - person: raghav-parvataraju
+    role: CEO
+    founder: true
+    source: bessemer-venture-partners
+    confidence: medium
 rounds:
+  - round: Series A
+    date: 2026-09-11
+    amount_usd_m: 13.3
+    leads:
+      - insight-partners
+    investors:
+      - bessemer
+    source: pulse-2-0-2026-09
+    confidence: high
   - round: Series A
     date: "2026"
     amount_usd_m: 13.3
@@ -64,6 +81,14 @@ rounds:
       - bessemer
     source: graphsafety-ai
     confidence: high
+  - round: Seed
+    date: 2025-10
+    amount_usd_m: 3
+    leads:
+      - bessemer
+    investors: []
+    source: entrackr-search-snippet
+    confidence: medium
 sources:
   graphsafety-ai:
     url: https://graphsafety.ai/
@@ -76,4 +101,23 @@ sources:
     title: https://graphsafety.ai/company/
     publisher: Graph AI
     kind: company
+    retrieved: 2026-11-18
+  bessemer-venture-partners:
+    url: https://www.bvp.com/atlas/graph-ai-a-service-firm-turned-ai-native-solution-for-pharma-and-life-sciences
+    title: https://www.bvp.com/atlas/graph-ai-a-service-firm-turned-ai-native-solution-for-pharma-and-life-sciences
+    publisher: Bessemer Venture Partners
+    kind: press
+    retrieved: 2026-11-18
+  pulse-2-0-2026-09:
+    url: https://pulse2.com/graph-ai-raises-13-3-million-series-a-to-scale-ai-native-patient-safety-platform/
+    title: Graph AI Raises $13.3 Million Series A
+    publisher: Pulse 2.0
+    kind: press
+    published: 2026-09-11
+    retrieved: 2026-11-18
+  entrackr-search-snippet:
+    url: https://entrackr.com/snippets/graph-ai-raises-3-mn-in-seed-round-from-bessemer-venture-partners-10566895
+    title: Graph AI raises $3 Mn in seed round from Bessemer Venture Partners
+    publisher: Entrackr (search snippet)
+    kind: press
     retrieved: 2026-11-18

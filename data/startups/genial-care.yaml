@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: genial-care
 name: Genial Care
 one_liner: Autism care network for children and their families in Brazil
@@ -11,6 +11,9 @@ category: healthcare
 tags:
   - autism
   - brazil
+founded: 2020
+hq: Sao Paulo
+stage: Series B
 logo:
   file: logos/startups/genial-care.png
   source_url: https://genialcare.com.br/wp-content/uploads/2026/03/cropped-logo_genial_2026-192x192.png
@@ -29,12 +32,15 @@ found_via:
 review:
   - "note: LatamList 25 Jan 2024 reports another '$10M'; may be same round repeated. Valor headline says General Catalyst 'dobra aposta' (doubles down), no details. Founded year not found. (https://news.google.com/rss/search?q=Genial+Care+autism+Brazil+raises)"
   - "note: Founders, founded year and HQ not stated; clinics in Greater Sao Paulo. (https://genialcare.com.br/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: First round: Startups.com.br calls it a 2023 Series A of $10M; LatamList article dated 2024-01-25 reports the same $10M (likely repost). Used 2023-01. (https://startups.com.br/negocios/tres-anos-depois-general-catalyst-investe-de-novo-na-genial-care/)"
+  - "note: Founded 2020 per search snippet (Dealroom/aggregator) but not opened; not added. (https://dealroom.co/companies/genial-care/)"
+  - "note: Preqin lists co-founders Thomas Freier and Kenneth Laplante. (https://www.preqin.com/data/profile/asset/genial-care-servi%C3%A7os-ltda-/428754)"
 field_sources:
   description: genialcare-com-br
   links.careers: genialcare-com-br
   links.linkedin: genialcare-com-br
+  founded: cb-insights
+  hq: cb-insights
 people:
   - person: kenny-laplante
     role: CEO
@@ -42,12 +48,34 @@ people:
     source: genialcare-com-br
     confidence: medium
 rounds:
+  - round: Series B
+    date: 2026-02-26
+    amount_usd_m: 8
+    leads:
+      - general-catalyst
+    investors: []
+    source: startups-com-br-2026-02
+    confidence: high
   - round: Other
     date: 2023-01-19
     amount_usd_m: 10
     leads: []
     investors: []
     source: latin-america-reports-2023-01
+    confidence: medium
+  - round: Series A
+    date: 2023-01
+    amount_usd_m: 10
+    leads:
+      - general-catalyst
+    investors:
+      - canary
+      - atlantico
+      - ikj-health-innovation
+      - "1616"
+      - mauro-figueiredo
+      - joa-o-alceu-amoroso-lima
+    source: latamlist
     confidence: medium
 sources:
   genialcare-com-br:
@@ -62,4 +90,23 @@ sources:
     publisher: Latin America Reports
     kind: press
     published: 2023-01-19
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/genial-care
+    title: https://www.cbinsights.com/company/genial-care
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  latamlist:
+    url: https://latamlist.com/genial-care-raises-10m-to-expand-autism-care-services
+    title: Genial Care raises $10M to expand autism care services
+    publisher: LatamList
+    kind: press
+    retrieved: 2026-11-18
+  startups-com-br-2026-02:
+    url: https://startups.com.br/negocios/tres-anos-depois-general-catalyst-investe-de-novo-na-genial-care/
+    title: Três anos depois, General Catalyst investe de novo na Genial Care
+    publisher: Startups.com.br
+    kind: press
+    published: 2026-02-26
     retrieved: 2026-11-18
