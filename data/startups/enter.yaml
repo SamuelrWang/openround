@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: enter
 name: Enter
 one_liner: Compare and plan heat pumps and photovoltaics with installation by vetted firms
@@ -11,7 +11,9 @@ category: energy-climate
 tags:
   - heat-pumps
   - solar
+founded: 2020
 hq: Berlin, Germany
+stage: Series B
 logo:
   file: logos/startups/enter.png
   source_url: https://cdn.prod.website-files.com/633489d6a0b87a5312e54dcb/64382486f6d8befc861f277d_favicon256.png
@@ -33,17 +35,79 @@ review:
   - wikidata_name_match_would_drop_defunct
   - "note: No funding items found in Google News feed for Enter (enter.de) on 2026-11-18; nothing taken. (https://news.google.com/rss/search?q=Enter.de+heat+pump+raises)"
   - "note: No founders or founded year on site. Site is live and mentions no insolvency/acquisition on 2026-11-18, though review list had wikidata_name_match_would_drop_defunct (likely a different company). (https://www.enter.de/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founders Max Schroeren, Justus Menten, Alex Mueller per search summary. Company operated as baupal. (https://techcrunch.com/2023/04/21/home-energy-assessment-startup-enter-raises-e19-4m-series-a-to-expand-in-germany-and-beyond)"
+  - "note: EUR 19.4M; no USD figure stated."
+  - "note: EUR 20M, no USD figure. Dealroom reports EUR 16M Series B April 2025."
+  - "note: Founders and 2020 founding year per Enter's own ai-instructions page (via search snippet); Startbase also dates it to 2020 and lists baupal GmbH as former name. HQ Schlesische Straße 26, 10997 Berlin. (https://www.enter.de/ai-instructions)"
 field_sources:
   description: enter-de
   hq: enter-de
   links.careers: enter-de
   links.linkedin: enter-de
+  founded: techcrunch
+people:
+  - person: justus-menten
+    role: Co-founder, Geschäftsführer
+    founder: true
+    source: enter
+    confidence: medium
+  - person: max-schroeren
+    role: Co-founder, Geschäftsführer
+    founder: true
+    source: enter
+    confidence: medium
+  - person: alexander-mu-ller
+    role: Co-founder
+    founder: true
+    source: enter
+    confidence: medium
+rounds:
+  - round: Series B
+    date: 2025-06-24
+    leads:
+      - coatue
+      - target-global
+      - noa
+      - partech
+      - foundamental
+    investors:
+      - se-ventures
+    source: bebeez-2025-06
+    confidence: medium
+  - round: Series A
+    date: 2023-04-21
+    leads:
+      - target-global
+    investors:
+      - coatue
+      - foundamental
+      - a-o-proptech
+      - partech
+    source: techcrunch
+    confidence: medium
 sources:
   enter-de:
     url: https://www.enter.de/
     title: Enter — one-liner source
     publisher: enter.de
+    kind: company
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2023/04/21/home-energy-assessment-startup-enter-raises-e19-4m-series-a-to-expand-in-germany-and-beyond
+    title: https://techcrunch.com/2023/04/21/home-energy-assessment-startup-enter-raises-e19-4m-series-a-to-expand-in-germany-and-beyond
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-18
+  bebeez-2025-06:
+    url: https://bebeez.eu/2025/06/24/enter-secures-e20-million-for-energy-efficiency-in-the-real-estate-sector/
+    title: Enter secures EUR 20 million for energy efficiency in the real estate sector
+    publisher: BeBeez
+    kind: press
+    published: 2025-06-24
+    retrieved: 2026-11-18
+  enter:
+    url: https://www.enter.de/ai-instructions
+    title: https://www.enter.de/ai-instructions
+    publisher: Enter
     kind: company
     retrieved: 2026-11-18

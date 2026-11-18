@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: evoloh
 name: EvolOH
 one_liner: Low-cost AEM electrolyzer stacks for electrolytic hydrogen projects
@@ -11,7 +11,9 @@ category: energy-climate
 tags:
   - electrolyzers
   - hydrogen
+founded: 2020
 hq: Santa Clara, CA
+stage: Undisclosed
 logo:
   file: logos/startups/evoloh.svg
   source_url: https://evoloh.com/dist/favicon.svg
@@ -30,13 +32,26 @@ found_via:
 review:
   - "note: Amount and round label not stated in feed. (https://news.google.com/rss/search?q=EvolOH+funding)"
   - "note: No founders or founded year on site or Google News RSS (TechCrunch 2024-03-26 article not opened). (https://news.google.com/rss/search?q=EVOLOH+electrolyzer+founder+raised)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Founded year not found; CB Insights profile (origen-2) says 2020 but may be a different entity; not recorded. Newswire release: EVOLOH secures $20M. (https://www.newswire.com/news/evoloh-secures-20m-to-transform-electrolyzer-manufacturing-and-make-22276844)"
+  - "note: Founded year conflict: most sources 2020; a 2022 SBIR profile lists 2019. Formerly Origen Hydrogen. (https://inknowvation.com/node/191079)"
+  - "note: Taylor Huff listed as co-founder by one aggregator only; not recorded. (https://yespress.io/evoloh.md)"
 field_sources:
   description: evoloh-com
   hq: evoloh-com
   links.careers: evoloh
   links.linkedin: evoloh-com
+  founded: dealroom
+people:
+  - person: jimmy-rojas
+    role: Founder and CEO
+    founder: true
+    source: newswire
+    confidence: medium
+  - person: scott-blanchet
+    role: Chief Operating Officer
+    founder: false
+    source: newswire
+    confidence: medium
 rounds:
   - round: Other
     date: 2024-03-28
@@ -44,6 +59,16 @@ rounds:
     investors:
       - 3m
     source: renewableenergymagazine-com
+    confidence: medium
+  - round: Series A
+    date: 2024-03-26
+    amount_usd_m: 20
+    leads:
+      - the-engine-ventures
+    investors:
+      - 3m-ventures
+      - nextera-energy
+    source: techcrunch-2024-03
     confidence: medium
 sources:
   evoloh-com:
@@ -63,4 +88,23 @@ sources:
     title: 3M Invests in Hydrogen Electrolyzer Manufacturer EvolOH
     publisher: renewableenergymagazine.com
     kind: feed
+    retrieved: 2026-11-18
+  dealroom:
+    url: https://dealroom.co/companies/evoloh/
+    title: https://dealroom.co/companies/evoloh/
+    publisher: Dealroom
+    kind: database
+    retrieved: 2026-11-18
+  techcrunch-2024-03:
+    url: https://techcrunch.com/2024/03/26/evoloh-series-a-funding
+    title: EVOLOH Series A funding
+    publisher: TechCrunch
+    kind: press
+    published: 2024-03-26
+    retrieved: 2026-11-18
+  newswire:
+    url: https://www.newswire.com/news/evoloh-occupies-new-headquarters-with-expanded-r-d-and-commercial-22219461
+    title: https://www.newswire.com/news/evoloh-occupies-new-headquarters-with-expanded-r-d-and-commercial-22219461
+    publisher: Newswire
+    kind: press
     retrieved: 2026-11-18
