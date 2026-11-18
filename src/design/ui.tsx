@@ -59,7 +59,7 @@ type ButtonVariant = "primary" | "accent" | "secondary" | "ghost" | "onInk";
 const BTN: Record<ButtonVariant, string | undefined> = { primary: b.btnPrimary, accent: b.btnAccent, secondary: undefined, ghost: b.btnGhost, onInk: b.btnOnInk };
 
 /** A pill button. `href` makes it a link; external URLs open in a new tab; `download` links straight to a file. */
-export function Button({ variant = "secondary", size = "md", icon: Icon, iconEnd: IconEnd, href, download, children }: { variant?: ButtonVariant; size?: "sm" | "md" | "lg"; icon?: LucideIcon; iconEnd?: LucideIcon; href?: string; download?: boolean; children: ReactNode }) {
+export function Button({ variant = "secondary", size = "md", icon: Icon, iconEnd: IconEnd, href, download, onClick, children }: { variant?: ButtonVariant; size?: "sm" | "md" | "lg"; icon?: LucideIcon; iconEnd?: LucideIcon; href?: string; download?: boolean; onClick?: () => void; children: ReactNode }) {
   const className = cx(b.btn, BTN[variant], size === "sm" && b.btnSm, size === "lg" && b.btnLg);
   const body = (
     <>
@@ -85,7 +85,7 @@ export function Button({ variant = "secondary", size = "md", icon: Icon, iconEnd
       {body}
     </Link>
   ) : (
-    <button type="button" className={className}>
+    <button type="button" className={className} onClick={onClick}>
       {body}
     </button>
   );

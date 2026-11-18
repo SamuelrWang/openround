@@ -99,7 +99,7 @@ async function DossierContent({ params }: { params: PageProps<"/s/[startup]">["p
           <Card>
             <CardHead title="Open roles" sub={s.roles.length ? `${s.roles.length} open${s.closedRoles ? ` · ${s.closedRoles} closed since tracking began` : ""}` : undefined} end={s.links.careers ? <Button href={s.links.careers} size="sm" iconEnd={ExternalLink}>Careers</Button> : undefined} />
             {s.roles.length ? (
-              <RoleTracker roles={s.roles.map((r) => ({ title: r.title, team: r.team.replace(/ Department$/, ""), location: r.location, remote: r.remote, url: r.url, seen: month(r.firstSeen) }))} teams={teams} careersUrl={s.links.careers || undefined} />
+              <RoleTracker roles={s.roles.map((r) => ({ title: r.title, team: r.team.replace(/ Department$/, ""), location: r.location, remote: r.remote, url: r.url, seen: month(r.firstSeen) }))} teams={teams} />
             ) : (
               <EmptyState icon={Briefcase} title="No open roles tracked" />
             )}

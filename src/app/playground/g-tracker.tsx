@@ -1,7 +1,9 @@
 import { ExternalLink, Inbox } from "lucide-react";
 import { getCategories, getInvestor, getPerson, getStartup, getStartups, startupsIn, summarize } from "@/data";
 import { SearchBox } from "@/design/search";
-import { PortfolioTable, StartupTable } from "@/design/tracker-table";
+import { Suspense } from "react";
+import { CategoryExplorer, PortfolioTable, StartupTable } from "@/design/tracker-table";
+import { REGIONS, regionOf } from "@/data/regions";
 import { ArticleList, CategoryCard, day, EntityList, ExperienceList, FundingTimeline, HeadcountView, InvestorLegend, money, month, RoleTracker, SourceList } from "@/design/ui-blocks";
 import { DotBurst } from "@/design/ui-data";
 import { Card, CardHead, ChipLinks, Crumbs, ExternalLinks, Facts, Hero, PageHead } from "@/design/ui-page";
@@ -13,6 +15,7 @@ export async function Tracker() {
   const tracked = categories.map((c) => summarize(c, all)).filter((c) => c.count > 0);
   if (!s || !accel || !brett) return null;
   const rows = (await startupsIn(s.category.slug)).active;
+  const neuro = (await startupsIn("neurotech")).active;
   return (
     <Group id="tracker" index="09" title="Tracker pages">
       <Specimen name="Hero · SearchBox lg · ChipLinks onInk · DotBurst">
@@ -59,6 +62,13 @@ export async function Tracker() {
             <CategoryCard key={c.category.slug} name={c.category.name} label={c.category.label} href={`/c/${c.category.slug}`} count={c.count} raised={c.raised} mix={c.mix} top={c.top.map((x) => ({ name: x.name, hue: x.hue, logo: x.logo }))} />
           ))}
         </Grid>
+      </Specimen>
+      <Specimen name="CategoryExplorer · ToggleChips · FilterField · rows per page (state in the URL)">
+        <Card flush>
+          <Suspense fallback={null}>
+            <CategoryExplorer label="Neurotech startups" stages={["Pre-seed", "Seed", "Series A", "Series B", "Series C", "Series D+", "Undisclosed"]} regions={REGIONS} rows={neuro.map((x) => ({ id: x.slug, name: x.name, hue: x.hue, logo: x.logo, hq: x.hq, region: regionOf(x.hq), tags: x.tags.join(" "), oneLiner: x.oneLiner, tier: x.tier, stage: x.stage, valuation: x.valuation, raised: x.raised, href: `/s/${x.slug}` }))} />
+          </Suspense>
+        </Card>
       </Specimen>
       <Specimen name="StartupTable · EmptyState">
         <Grid min="lg">
@@ -109,13 +119,13 @@ export async function Tracker() {
         <Specimen name="RoleTracker">
           <Card>
             <CardHead title="Open roles" sub={`${s.roles.length} open`} />
-            <RoleTracker limit={5} roles={s.roles.map((r) => ({ title: r.title, team: r.team.replace(/ Department$/, ""), location: r.location, remote: r.remote, url: r.url, seen: month(r.firstSeen) }))} teams={[{ label: "Engineering", value: 30 }, { label: "GTM", value: 14 }, { label: "Operations", value: 7 }]} />
+            <RoleTracker pageSize={4} roles={s.roles.map((r) => ({ title: r.title, team: r.team.replace(/ Department$/, ""), location: r.location, remote: r.remote, url: r.url, seen: month(r.firstSeen) }))} teams={[{ label: "Engineering", value: 30 }, { label: "GTM", value: 14 }, { label: "Operations", value: 7 }]} />
           </Card>
         </Specimen>
         <Specimen name="ArticleList · news and media">
           <Card>
             <CardHead title="News" />
-            <ArticleList limit={4} items={s.news.map((a) => ({ ...a, date: day(a.date) }))} />
+            <ArticleList pageSize={4} items={s.news.map((a) => ({ ...a, date: day(a.date) }))} />
             <ArticleList showType items={s.media.map((a) => ({ ...a, date: day(a.date) }))} />
           </Card>
         </Specimen>

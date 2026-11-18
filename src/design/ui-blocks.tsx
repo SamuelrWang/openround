@@ -4,10 +4,10 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import b from "./base.module.css";
 import s from "./surfaces.module.css";
-import { StarToggle } from "./interactive";
+import { PagedList, StarToggle } from "./interactive";
 import { Barcode, Figure, LineChart, Meter, ShareBars, Sparkline } from "./ui-data";
 import { Card, List, ListRow, ValueCol } from "./ui-page";
-import { AvatarStack, Button, cx, Delta, Identity, Logo, Pill, PillLink, StageBadge, Text, type Hue, type PillTone, type Stage } from "./ui";
+import { AvatarStack, cx, Delta, Identity, Logo, Pill, PillLink, StageBadge, Text, type Hue, type PillTone, type Stage } from "./ui";
 
 export interface Company {
   id: string;
@@ -285,13 +285,15 @@ export function FundingTimeline({ rounds }: { rounds: TimelineRound[] }) {
   );
 }
 
-/** Open roles: where hiring concentrates, then the newest postings. Links out to each posting. */
-export function RoleTracker({ roles, teams, careersUrl, limit = 8 }: { roles: { title: string; team: string; location: string; remote: boolean; url: string; seen: string }[]; teams: { label: string; value: number }[]; careersUrl?: string; limit?: number }) {
+/** Open roles: where hiring concentrates, then every posting in a fixed-height list paged in place. Links out to each posting. */
+export function RoleTracker({ roles, teams, pageSize = 6 }: { roles: { title: string; team: string; location: string; remote: boolean; url: string; seen: string }[]; teams: { label: string; value: number }[]; pageSize?: number }) {
   return (
     <div className={cx(b.stack, b.g5)}>
       {teams.length > 1 && <ShareBars data={teams.map((t, i) => ({ ...t, accent: i === 0 }))} />}
-      <List>
-        {roles.slice(0, limit).map((r) => (
+      <PagedList
+        label="roles"
+        pageSize={pageSize}
+        rows={roles.map((r) => (
           <a key={r.url} href={r.url} target="_blank" rel="noreferrer" className={cx(s.listRow, s.listRowTight)}>
             <div className={b.grow}>
               <div className={b.stack}>
@@ -306,26 +308,23 @@ export function RoleTracker({ roles, teams, careersUrl, limit = 8 }: { roles: { 
             </div>
           </a>
         ))}
-      </List>
-      {careersUrl && roles.length > limit && (
-        <div>
-          <Button href={careersUrl} iconEnd={ArrowUpRight} size="sm">{`All ${roles.length} roles`}</Button>
-        </div>
-      )}
+      />
     </div>
   );
 }
 
-/** Articles, newest first. Media rows carry their type. */
-export function ArticleList({ items, showType, limit = 8 }: { items: { headline: string; url: string; outlet: string; date: string; type?: string }[]; showType?: boolean; limit?: number }) {
+/** Articles, newest first, in a fixed-height list paged in place. Media rows carry their type. */
+export function ArticleList({ items, showType, pageSize = 6 }: { items: { headline: string; url: string; outlet: string; date: string; type?: string }[]; showType?: boolean; pageSize?: number }) {
   return (
-    <List>
-      {items.slice(0, limit).map((a) => (
+    <PagedList
+      label="articles"
+      pageSize={pageSize}
+      rows={items.map((a) => (
         <a key={a.url} href={a.url} target="_blank" rel="noreferrer" className={cx(s.listRow, s.listRowTight)}>
           <div className={b.grow}>
             <div className={cx(b.stack, b.g0)}>
-              <Text weight="medium">{a.headline}</Text>
-              <Text size="small" tone="muted">{[a.outlet, a.date].filter(Boolean).join(" · ")}</Text>
+              <Text weight="medium" truncate>{a.headline}</Text>
+              <Text size="small" tone="muted" truncate>{[a.outlet, a.date].filter(Boolean).join(" · ")}</Text>
             </div>
           </div>
           <div className={s.end}>
@@ -334,7 +333,7 @@ export function ArticleList({ items, showType, limit = 8 }: { items: { headline:
           </div>
         </a>
       ))}
-    </List>
+    />
   );
 }
 

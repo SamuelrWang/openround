@@ -1,7 +1,7 @@
 "use client";
 
 /** Stateful controls. Choices of eight or fewer are visible buttons, never a dropdown. */
-import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, ChevronsUpDown, Star } from "lucide-react";
+import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, ChevronsUpDown, Search, Star, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useMemo, useState, type ReactNode } from "react";
 import b from "./base.module.css";
@@ -107,12 +107,17 @@ export interface Column<R> {
   render: (row: R) => ReactNode;
 }
 
-/** `pageSize` pages long tables: sorting applies to every row, then the current page is shown. */
-export function DataTable<R extends { id: string }>({ columns, rows, initialSort, free, label, rowHref, pageSize }: { columns: Column<R>[]; rows: R[]; initialSort?: { key: string; dir: "asc" | "desc" }; free?: boolean; label: string; rowHref?: (row: R) => string; pageSize?: number }) {
+/**
+ * Uncontrolled: sorts and (with `pageSize`) pages its own rows. Controlled (`sort` + `onSort`, `manual`):
+ * the caller has already filtered, sorted and sliced the rows, and `footer` carries its pager.
+ */
+export function DataTable<R extends { id: string }>({ columns, rows, initialSort, free, label, rowHref, pageSize, sort: controlledSort, onSort, manual, footer, empty }: { columns: Column<R>[]; rows: R[]; initialSort?: { key: string; dir: "asc" | "desc" }; free?: boolean; label: string; rowHref?: (row: R) => string; pageSize?: number; sort?: { key: string; dir: "asc" | "desc" } | null; onSort?: (s: { key: string; dir: "asc" | "desc" }) => void; manual?: boolean; footer?: ReactNode; empty?: ReactNode }) {
   const router = useRouter();
-  const [sort, setSort] = useState(initialSort);
+  const [ownSort, setOwnSort] = useState(initialSort);
+  const sort = controlledSort === undefined ? ownSort : controlledSort ?? undefined;
   const [page, setPage] = useState(1);
   const sorted = useMemo(() => {
+    if (manual) return rows;
     const col = columns.find((c) => c.key === sort?.key);
     if (!col?.sort || !sort) return rows;
     const by = col.sort;
@@ -122,7 +127,8 @@ export function DataTable<R extends { id: string }>({ columns, rows, initialSort
       const n = typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y));
       return sort.dir === "asc" ? n : -n;
     });
-  }, [rows, columns, sort]);
+  }, [rows, columns, sort, manual]);
+  const visible = !manual && pageSize ? sorted.slice((page - 1) * pageSize, page * pageSize) : sorted;
 
   return (
     <div className={cx(d.tableWrap, free && d.tableWrapFree)}>
@@ -132,10 +138,19 @@ export function DataTable<R extends { id: string }>({ columns, rows, initialSort
             {columns.map((c) => {
               const on = sort?.key === c.key;
               const Icon = on ? (sort?.dir === "asc" ? ArrowUp : ArrowDown) : ChevronsUpDown;
+              const next = { key: c.key, dir: on && sort?.dir === "desc" ? ("asc" as const) : ("desc" as const) };
               return (
                 <th key={c.key} scope="col" className={cx(d.th, c.numeric && d.thNum)} aria-sort={on ? (sort?.dir === "asc" ? "ascending" : "descending") : undefined}>
                   {c.sort ? (
-                    <button type="button" className={cx(d.sortBtn, on && d.sortOn)} onClick={() => { setSort({ key: c.key, dir: on && sort?.dir === "desc" ? "asc" : "desc" }); setPage(1); }}>
+                    <button
+                      type="button"
+                      className={cx(d.sortBtn, on && d.sortOn)}
+                      onClick={() => {
+                        if (onSort) onSort(next);
+                        else setOwnSort(next);
+                        setPage(1);
+                      }}
+                    >
                       {c.label}
                       <Icon className={b.iconSm} />
                     </button>
@@ -148,7 +163,7 @@ export function DataTable<R extends { id: string }>({ columns, rows, initialSort
           </tr>
         </thead>
         <tbody>
-          {(pageSize ? sorted.slice((page - 1) * pageSize, page * pageSize) : sorted).map((r) => (
+          {visible.map((r) => (
             <tr key={r.id} className={cx(d.tr, rowHref && d.trLink)} onClick={rowHref ? (e) => !(e.target as HTMLElement).closest("a,button") && router.push(rowHref(r)) : undefined}>
               {columns.map((c) => (
                 <td key={c.key} className={cx(d.td, c.numeric && d.tdNum, c.muted && d.tdMuted, c.strong && d.tdStrong, c.clip && d.tdClip)}>
@@ -159,10 +174,84 @@ export function DataTable<R extends { id: string }>({ columns, rows, initialSort
           ))}
         </tbody>
       </table>
-      {pageSize && rows.length > pageSize && (
+      {visible.length === 0 && empty}
+      {footer}
+      {!manual && pageSize && rows.length > pageSize && (
         <div className={d.tablePager}>
           <span className={cx(b.small, b.toneMuted)}>{`${(page - 1) * pageSize + 1}–${Math.min(page * pageSize, rows.length)} of ${rows.length.toLocaleString("en-US")}`}</span>
           <Pagination pages={Math.ceil(rows.length / pageSize)} page={page} onChange={setPage} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Multi-select filter chips with counts. "All" clears. Controlled; options with no rows are hidden by the caller. */
+export function ToggleChips({ options, selected, onChange, label }: { options: { value: string; label: string; count?: number }[]; selected: string[]; onChange: (next: string[]) => void; label: string }) {
+  return (
+    <div role="group" aria-label={label} className={cx(b.row, b.g1, b.wrap)}>
+      <span className={cx(b.small, b.toneMuted, b.chipLabel)}>{label}</span>
+      <button type="button" aria-pressed={selected.length === 0} className={cx(b.chip, selected.length === 0 && b.chipOn)} onClick={() => onChange([])}>
+        All
+      </button>
+      {options.map((o) => {
+        const on = selected.includes(o.value);
+        return (
+          <button key={o.value} type="button" aria-pressed={on} className={cx(b.chip, on && b.chipOn)} onClick={() => onChange(on ? selected.filter((x) => x !== o.value) : [...selected, o.value])}>
+            {o.label}
+            {o.count !== undefined && <span className={b.chipCount}>{o.count.toLocaleString("en-US")}</span>}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/** A compact, controlled search field for filtering a list in place. */
+export function FilterField({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder: string }) {
+  return (
+    <label className={cx(b.search, b.searchCompact)}>
+      <Search className={b.iconSm} />
+      <input className={b.searchInput} value={value} placeholder={placeholder} aria-label={placeholder} onChange={(e) => onChange(e.target.value)} type="search" />
+      {value && (
+        <button type="button" className={b.clearBtn} aria-label="Clear" onClick={() => onChange("")}>
+          <X className={b.iconSm} />
+        </button>
+      )}
+    </label>
+  );
+}
+
+/**
+ * A fixed-height list paged in place: the same number of row slots on every page (short pages are padded),
+ * so nothing below moves. The ‹ › pager sits bottom-right and hides when everything fits on one page.
+ */
+export function PagedList({ rows, pageSize, label }: { rows: ReactNode[]; pageSize: number; label: string }) {
+  const [page, setPage] = useState(1);
+  const pages = Math.max(1, Math.ceil(rows.length / pageSize));
+  const shown = rows.slice((page - 1) * pageSize, page * pageSize);
+  const pad = pages > 1 ? pageSize - shown.length : 0;
+  return (
+    <div className={b.paged} aria-label={label}>
+      <div className={b.pagedRows}>
+        {shown.map((r, i) => (
+          <div key={i} className={b.pagedRow}>
+            {r}
+          </div>
+        ))}
+        {Array.from({ length: pad }, (_, i) => (
+          <div key={`pad-${i}`} className={b.pagedRow} aria-hidden />
+        ))}
+      </div>
+      {pages > 1 && (
+        <div className={b.pagedPager}>
+          <span className={cx(b.small, b.toneMuted)}>{`${page} / ${pages}`}</span>
+          <button type="button" className={b.pageBtn} aria-label={`Previous ${label}`} disabled={page === 1} onClick={() => setPage(page - 1)}>
+            <ChevronLeft className={b.iconSm} />
+          </button>
+          <button type="button" className={b.pageBtn} aria-label={`Next ${label}`} disabled={page === pages} onClick={() => setPage(page + 1)}>
+            <ChevronRight className={b.iconSm} />
+          </button>
         </div>
       )}
     </div>

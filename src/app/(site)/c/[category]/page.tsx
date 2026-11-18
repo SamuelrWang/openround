@@ -4,10 +4,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { issueUrl } from "@/config";
 import { getCategories, getCategory, getStartups, startupsIn, summarize } from "@/data";
-import { StartupTable } from "@/design/tracker-table";
+import { CategoryExplorer } from "@/design/tracker-table";
+import { REGIONS, regionOf } from "@/data/regions";
 import { EntityList, money, month } from "@/design/ui-blocks";
 import { Card, CardHead, ChipLinks, Crumbs, PageHead, PageLoading } from "@/design/ui-page";
 import { Button, EmptyState, Page, StageBadge } from "@/design/ui";
+
+const EXPLORER_STAGES = ["Pre-seed", "Seed", "Series A", "Series B", "Series C", "Series D+", "Undisclosed"] as const;
 
 export async function generateStaticParams() {
   return (await getCategories()).map((c) => ({ category: c.slug }));
@@ -42,9 +45,11 @@ async function CategoryPageContent({ params }: { params: PageProps<"/c/[category
       <ChipLinks label="Categories" items={tracked.map((c) => ({ label: c.category.name, href: `/c/${c.category.slug}`, on: c.category.slug === slug, count: c.count }))} />
       <Card flush>
         {list.length ? (
-          <StartupTable
+          <CategoryExplorer
             label={`${category.name} startups`}
-            rows={list.map((s) => ({ id: s.slug, name: s.name, hue: s.hue, logo: s.logo, hq: s.hq, oneLiner: s.oneLiner, tier: s.tier, stage: s.stage, valuation: s.valuation, raised: s.raised, href: `/s/${s.slug}` }))}
+            stages={EXPLORER_STAGES}
+            regions={REGIONS}
+            rows={list.map((s) => ({ id: s.slug, name: s.name, hue: s.hue, logo: s.logo, hq: s.hq, region: regionOf(s.hq), tags: s.tags.join(" "), oneLiner: s.oneLiner, tier: s.tier, stage: s.stage, valuation: s.valuation, raised: s.raised, href: `/s/${s.slug}` }))}
           />
         ) : (
           <EmptyState icon={Inbox} title={`No ${category.name.toLowerCase()} startups yet`} action={<Button href={issueUrl("new-startup.yml", { category: category.name })} variant="primary" size="sm" icon={Plus}>Suggest one</Button>} />
