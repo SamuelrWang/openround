@@ -1,18 +1,25 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: zebec
 name: Zebec
 one_liner: Real-time crypto payroll, payments and multi-chain debit cards
+description: |-
+  Zebec builds payments and payroll infrastructure for crypto, including real-time stablecoin payroll, Zebec Cards for spending crypto, a consumer Super App in early access and ZBCN token staking and governance products.
+
+  Its site says it has been building decentralized infrastructure since 2021 and claims about $500M in annual payroll volume, 250+ enterprise clients and integrations with 20+ chains.
 category: crypto
 tags:
   - payroll
   - payments
+founded: 2021
+stage: Series A
 logo:
   file: logos/startups/zebec.png
   source_url: https://cdn.prod.website-files.com/68caaf537569afdf5b2312c1/68d63af08b5cfcfd77ce6c6a_webclip.webp
   retrieved: 2026-11-18
 links:
   website: https://zebec.io/
+  x: https://x.com/Zebec_HQ
 last_verified: 2026-11-17
 source: zebec-io
 confidence: high
@@ -21,13 +28,50 @@ found_via:
     url: https://lsvp.com/companies/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Series A label and investors Solana Ventures, Coinbase from Business Insider headline (2022-02-22); amount from separate CryptoNinjas headline, not confirmed same round. Blockworks 2026-03-05 $15M headline does not name Zebec; ignored. (https://news.google.com/rss/search?q=Zebec+raised+funding)"
+  - "note: HQ not stated on zebec.io; no LinkedIn/GitHub/careers links found on the site. (https://zebec.io/)"
+field_sources:
+  description: zebec-io
+  founded: zebec-io
+  links.x: zebec-io
+people:
+  - person: simon-babakhani
+    role: CEO and co-founder
+    founder: true
+    source: zebec
+    confidence: high
+  - person: ashish-shrestha
+    role: Web3 Product Lead
+    founder: false
+    source: zebec
+    confidence: high
+rounds:
+  - round: Series A
+    date: 2022-02-22
+    amount_usd_m: 15
+    leads: []
+    investors:
+      - solana-ventures
+      - coinbase-ventures
+    source: cryptoninjas-2022-02
+    confidence: medium
 sources:
   zebec-io:
     url: https://zebec.io/
     title: Zebec — one-liner source
     publisher: zebec.io
+    kind: company
+    retrieved: 2026-11-18
+  cryptoninjas-2022-02:
+    url: https://news.google.com/rss/search?q=Zebec+raised+funding
+    title: Zebec raises $15M to push development of its Solana-built money stream protocol
+    publisher: CryptoNinjas
+    kind: press
+    published: 2022-02-22
+    retrieved: 2026-11-18
+  zebec:
+    url: https://zebec.io/team
+    title: https://zebec.io/team
+    publisher: Zebec
     kind: company
     retrieved: 2026-11-18
