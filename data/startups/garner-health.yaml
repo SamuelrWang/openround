@@ -1,18 +1,26 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: garner-health
 name: Garner Health
 one_liner: Doctor quality analytics bringing value-based care into employer benefits
+description: |-
+  Garner Health helps employers and members find high-quality in-network doctors and lower the total cost of care.
+
+  Press reported a $12.5M Series A (Feb 2021), a $45M Series B (Dec 2021) and a $118M Series D at a $1.35B valuation (Feb 2026).
 category: healthcare
 tags:
   - doctor-quality
   - benefits
+founded: 2019
+stage: Series D+
 logo:
   file: logos/startups/garner-health.png
   source_url: https://cdn.prod.website-files.com/6994c8f92ae6b0d756f5e541/69b1632501c39c64dedeed60_Logo_Mist-256x256.png
   retrieved: 2026-11-18
 links:
   website: https://garnerhealth.com/
+  x: https://x.com/getgarner
+  linkedin: https://www.linkedin.com/company/getgarner
 last_verified: 2026-11-17
 source: garnerhealth-com
 confidence: high
@@ -36,13 +44,70 @@ found_via:
     url: https://www.redpoint.com/companies/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Valuations $2.74B (Series E) and $1.35B (Series D) in headlines, pre/post not stated. Leads for D/E not named in feed. Founder Nick Reber. (https://news.google.com/rss/search?q=Garner+Health+raises)"
+  - "note: HQ not confirmed; New York-focused press suggests NYC but no value recorded. (https://news.google.com/rss/search?q=Garner+Health+Nick+Reber+founded)"
+field_sources:
+  founded: garnerhealth-com
+  description: garnerhealth-com
+  links.x: garnerhealth-com
+  links.linkedin: garnerhealth-com
+people:
+  - person: nick-reber
+    role: Founder
+    founder: true
+    source: garnerhealth-com
+    confidence: medium
+rounds:
+  - round: Series E
+    date: 2026-05-28
+    amount_usd_m: 100
+    leads: []
+    investors: []
+    source: pr-newswire-2026-05
+    confidence: medium
+  - round: Series D
+    date: 2026-02-10
+    amount_usd_m: 118
+    leads: []
+    investors: []
+    source: pr-newswire-2026-05
+    confidence: medium
+  - round: Series B
+    date: 2021-12-14
+    amount_usd_m: 45
+    leads:
+      - redpoint
+    investors:
+      - founders-fund
+      - thrive-capital
+      - optum-ventures
+    source: techcrunch-2021-12
+    confidence: high
+  - round: Series A
+    date: 2021-02-03
+    amount_usd_m: 12.5
+    leads: []
+    investors: []
+    source: pr-newswire-2026-05
+    confidence: medium
 sources:
   garnerhealth-com:
     url: https://garnerhealth.com/
     title: Garner Health — one-liner source
     publisher: garnerhealth.com
     kind: company
+    retrieved: 2026-11-18
+  pr-newswire-2026-05:
+    url: https://news.google.com/rss/search?q=Garner+Health+raises
+    title: Garner Health Closes $100 Million Series E at a $2.74B Valuation
+    publisher: PR Newswire
+    kind: press
+    published: 2026-05-28
+    retrieved: 2026-11-18
+  techcrunch-2021-12:
+    url: https://techcrunch.com/2021/12/14/garner-health-raises-45m-series-b-for-totally-objective-doctor-review-service/
+    title: Garner Health raises $45M Series B
+    publisher: TechCrunch
+    kind: press
+    published: 2021-12-14
     retrieved: 2026-11-18
