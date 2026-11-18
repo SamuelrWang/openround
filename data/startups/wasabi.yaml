@@ -1,13 +1,23 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: wasabi
 name: Wasabi
 one_liner: Cloud object storage priced only on stored data with no egress fees
+description: |-
+  Wasabi is an American object storage service provider whose core product is hot cloud storage fully compatible with the Amazon S3 API.
+
+  It was co-founded by David Friend and Jeff Flowers; Friend is CEO.
 category: developer-tools
 tags:
   - object-storage
+founded: 2017
+hq: Boston, Massachusetts
+stage: Undisclosed
 links:
   website: https://wasabi.com/
+  x: https://twitter.com/wasabi_cloud
+  linkedin: https://www.linkedin.com/company/wasabitechnologies/
+  youtube: https://www.youtube.com/channel/UCk1kPOsTFVXpiftTdqiQEhA
 last_verified: 2026-11-17
 source: wasabi-com
 confidence: high
@@ -17,13 +27,68 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Wikipedia body says co-founded September 2015, infobox says founded June 1, 2017; recorded 2017. (https://en.wikipedia.org/wiki/Wasabi_Technologies)"
+  - "note: Other rounds seen as headlines only: $32.5M (2025-10-06, Blocks & Files), $250M debt (2026-04-21, Business Journals; Wikipedia calls it a credit facility), $112M (2021-04-29), $30M (2020-08). (https://news.google.com/rss/search?q=Wasabi+Technologies+raises)"
+  - "note: Tech Funding News headline gives $1.8B valuation for this round; pre/post not stated, so left off the round. (https://news.google.com/rss/search?q=Wasabi+Technologies+raises)"
+  - "note: Headline seen only in Google News RSS (TechCrunch, 2022-09-27); Wikipedia says valuation approx $1.1B, basis not stated. Source URL is the RSS listing; article not opened. (https://news.google.com/rss/search?q=Wasabi+Technologies+raises)"
+  - "note: Wikipedia infobox gives founded 2017-06-01 while article body says co-founded September 2015; infobox used. (https://en.wikipedia.org/wiki/Wasabi_Technologies)"
+field_sources:
+  founded: wikipedia
+  description: wikipedia
+  hq: wikipedia
+  links.x: wasabi
+  links.linkedin: wasabi
+  links.youtube: wasabi
+people:
+  - person: david-friend
+    role: CEO & Co-founder
+    founder: true
+    source: wasabi
+    confidence: high
+  - person: jeff-flowers
+    role: Chief Architect & Co-founder
+    founder: true
+    source: wasabi
+    confidence: high
+rounds:
+  - round: Other
+    date: 2026-01-13
+    amount_usd_m: 70
+    leads:
+      - l2-point-management
+    investors: []
+    source: wikipedia
+    confidence: medium
+  - round: Other
+    date: 2022-09-27
+    amount_usd_m: 250
+    leads: []
+    investors: []
+    source: techcrunch-2022-09
+    confidence: medium
 sources:
   wasabi-com:
     url: https://wasabi.com/
     title: Wasabi — one-liner source
     publisher: wasabi.com
     kind: company
+    retrieved: 2026-11-18
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/Wasabi_Technologies
+    title: Wasabi Technologies - Wikipedia
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-18
+  wasabi:
+    url: https://wasabi.com/company/leadership
+    title: https://wasabi.com/company/leadership
+    publisher: Wasabi
+    kind: company
+    retrieved: 2026-11-18
+  techcrunch-2022-09:
+    url: https://news.google.com/rss/search?q=Wasabi+Technologies+raises
+    title: Cloud storage startup Wasabi raises $250M to reach unicorn status
+    publisher: TechCrunch
+    kind: press
+    published: 2022-09-27
     retrieved: 2026-11-18
