@@ -1,14 +1,15 @@
 import { Suspense } from "react";
-import { Briefcase, ExternalLink, Flag, Newspaper, Pencil } from "lucide-react";
+import { Briefcase, ExternalLink, Flag, Globe, Newspaper, Pencil } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { editUrl, issueUrl } from "@/config";
 import { getStartup, getStartups, INVESTOR_LABEL, related } from "@/data";
+import { shotOf } from "@/data/shots";
 import { ArticleList, day, FundingTimeline, HeadcountView, InvestorLegend, money, month, SourceList } from "@/design/ui-blocks";
 import { RoleTracker } from "@/design/role-tracker";
 import { Figure } from "@/design/ui-data";
-import { Card, CardHead, Crumbs, ExternalLinks, Facts, InkPanel, List, ListRow, PageHead, PageLoading } from "@/design/ui-page";
-import { Button, EmptyState, Identity, Logo, Page, Pill, PillLink, ProfileLinks, Prose, Row, Split, Stack, StageBadge, Text, TierBadge } from "@/design/ui";
+import { Card, CardHead, Crumbs, ExternalLinks, Facts, InkPanel, List, ListRow, PageHead, PageLoading, SiteShot } from "@/design/ui-page";
+import { Button, EmptyState, GitHubMark, Identity, InstagramMark, LinkedInMark, Logo, Page, Pill, PillLink, ProfileLinks, Prose, Row, Split, Stack, StageBadge, Text, TierBadge, XMark, YouTubeMark } from "@/design/ui";
 
 /** Tracked dossiers are prerendered; discovered ones (thousands, light) render on demand from the same data. */
 export async function generateStaticParams() {
@@ -18,6 +19,14 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/s/[startup]">): Promise<Metadata> {
   const s = await getStartup((await params).startup);
   return s ? { title: `${s.name} · Atlas`, description: s.oneLiner } : { title: "Not found" };
+}
+
+const hostOf = (u: string) => new URL(u).host.replace(/^www\./, "");
+
+/** The homepage capture, if collect:shots stored one. */
+function Shot({ slug, website }: { slug: string; website: string }) {
+  const shot = shotOf(slug);
+  return shot ? <SiteShot src={shot.src} href={website} host={hostOf(website)} captured={month(shot.retrieved)} /> : null;
 }
 
 const valuationNote = (v: number | null, basis: string) => (v === null ? null : `${money(v)} ${basis === "pre" ? "pre-money" : "post-money"}`);
@@ -47,7 +56,7 @@ async function DossierContent({ params }: { params: PageProps<"/s/[startup]">["p
   return (
     <Page>
       <Crumbs items={[{ label: "Categories", href: "/#categories" }, { label: s.category.name, href: `/c/${s.category.slug}` }, { label: s.name }]} />
-      <PageHead lead={<Logo name={s.name} hue={s.hue} size="lg" src={s.logo} />} title={s.name} sub={s.oneLiner} end={<Button href={s.links.website} icon={ExternalLink}>{new URL(s.links.website).host.replace(/^www\./, "")}</Button>} />
+      <PageHead lead={<Logo name={s.name} hue={s.hue} size="lg" src={s.logo} />} title={s.name} sub={s.oneLiner} />
       <Row gap={2} wrap>
         <StageBadge stage={s.stage} />
         <PillLink href={`/c/${s.category.slug}`} tone="ink">{s.category.name}</PillLink>
@@ -60,19 +69,22 @@ async function DossierContent({ params }: { params: PageProps<"/s/[startup]">["p
       </Row>
       <ExternalLinks
         label="Links"
+        tiles
         links={[
-          { label: "Careers", href: s.links.careers },
-          { label: "X", href: s.links.x },
-          { label: "LinkedIn", href: s.links.linkedin },
-          { label: "Instagram", href: s.links.instagram },
-          { label: "GitHub", href: s.links.github },
-          { label: "YouTube", href: s.links.youtube },
-          ...s.links.other.map((u) => ({ label: new URL(u).host.replace(/^www\./, ""), href: u })),
+          { label: hostOf(s.links.website), href: s.links.website, icon: Globe },
+          { label: "Careers", href: s.links.careers, icon: Briefcase },
+          { label: "X", href: s.links.x, icon: XMark },
+          { label: "LinkedIn", href: s.links.linkedin, icon: LinkedInMark },
+          { label: "GitHub", href: s.links.github, icon: GitHubMark },
+          { label: "Instagram", href: s.links.instagram, icon: InstagramMark },
+          { label: "YouTube", href: s.links.youtube, icon: YouTubeMark },
+          ...s.links.other.map((u) => ({ label: hostOf(u), href: u })),
         ]}
       />
 
       <Split asideFirst>
         <Stack gap={4}>
+          <Shot slug={s.slug} website={s.links.website} />
           <Card>
             <CardHead title="About" />
             <Prose paragraphs={s.description} />
@@ -202,7 +214,7 @@ async function Discovered({ s }: { s: NonNullable<Awaited<ReturnType<typeof getS
   return (
     <Page>
       <Crumbs items={[{ label: "Categories", href: "/#categories" }, { label: s.category.name, href: `/c/${s.category.slug}` }, { label: s.name }]} />
-      <PageHead lead={<Logo name={s.name} hue={s.hue} size="lg" src={s.logo} />} title={s.name} sub={s.oneLiner} end={<Button href={s.links.website} icon={ExternalLink}>{new URL(s.links.website).host.replace(/^www\./, "")}</Button>} />
+      <PageHead lead={<Logo name={s.name} hue={s.hue} size="lg" src={s.logo} />} title={s.name} sub={s.oneLiner} end={<Button href={s.links.website} icon={ExternalLink}>{hostOf(s.links.website)}</Button>} />
       <Row gap={2} wrap>
         <TierBadge tier={s.tier} />
         <PillLink href={`/c/${s.category.slug}`} tone="ink">{s.category.name}</PillLink>
@@ -212,10 +224,13 @@ async function Discovered({ s }: { s: NonNullable<Awaited<ReturnType<typeof getS
         ))}
       </Row>
       <Split asideFirst>
-        <Card>
-          <CardHead title="Found via" sub={`${s.foundVia.length}`} />
-          <SourceList items={s.foundVia.map((v) => ({ title: v.label, url: v.url, meta: `retrieved ${day(v.retrieved)}` }))} />
-        </Card>
+        <Stack gap={4}>
+          <Shot slug={s.slug} website={s.links.website} />
+          <Card>
+            <CardHead title="Found via" sub={`${s.foundVia.length}`} />
+            <SourceList items={s.foundVia.map((v) => ({ title: v.label, url: v.url, meta: `retrieved ${day(v.retrieved)}` }))} />
+          </Card>
+        </Stack>
         <Stack gap={4}>
           <Card size="sm">
             <CardHead title="Sources" sub={`${s.sources.length}`} />

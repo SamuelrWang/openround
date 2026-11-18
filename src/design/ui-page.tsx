@@ -1,7 +1,7 @@
 /** Page parts and surfaces: nav, cards, wells, the ink panel, lists. Compose these; never restyle them. */
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Link2 } from "lucide-react";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { ComponentType, ReactNode } from "react";
 import b from "./base.module.css";
 import s from "./surfaces.module.css";
 import { cx, Skeleton, Text } from "./ui";
@@ -214,18 +214,43 @@ export function Facts({ items }: { items: { label: string; value: ReactNode; lon
 }
 
 /** Outbound links (website, socials, careers) as hugging chips. Blank hrefs are skipped. */
-export function ExternalLinks({ links, label }: { links: { label: string; href: string }[]; label: string }) {
-  const shown = links.filter((l) => l.href);
+/** Outbound links. `tiles`: each link's mark above its label (dossier header); default: chips with an arrow. */
+export function ExternalLinks({ links, label, tiles }: { links: { label: string; href?: string; icon?: ComponentType<{ className?: string }> }[]; label: string; tiles?: boolean }) {
+  const shown = links.filter((l): l is typeof l & { href: string } => !!l.href);
   if (!shown.length) return null;
   return (
-    <nav aria-label={label} className={cx(b.row, b.g1, b.wrap)}>
-      {shown.map((l) => (
-        <a key={l.label + l.href} href={l.href} target="_blank" rel="noreferrer" className={b.chip}>
-          {l.label}
-          <ArrowUpRight className={b.iconSm} />
-        </a>
-      ))}
+    <nav aria-label={label} className={cx(b.row, tiles ? b.g2 : b.g1, b.wrap)}>
+      {shown.map((l) => {
+        const Mark = l.icon ?? Link2;
+        return tiles ? (
+          <a key={l.label + l.href} href={l.href} target="_blank" rel="noreferrer" className={b.linkTile}>
+            <Mark className={b.linkTileMark} />
+            {l.label}
+          </a>
+        ) : (
+          <a key={l.label + l.href} href={l.href} target="_blank" rel="noreferrer" className={b.chip}>
+            {l.label}
+            <ArrowUpRight className={b.iconSm} />
+          </a>
+        );
+      })}
     </nav>
+  );
+}
+
+/** The top of a company's homepage (stored by collect:shots), linking to the site. No capture, no box. */
+export function SiteShot({ src, href, host, captured }: { src?: string | null; href: string; host: string; captured?: string }) {
+  if (!src) return null;
+  return (
+    <a href={href} target="_blank" rel="noreferrer" className={s.shot} aria-label={`Open ${host}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- static capture from public/shots, already sized */}
+      <img src={src} alt={`${host} homepage`} width={720} height={360} decoding="async" />
+      <span className={s.shotTag}>
+        {host}
+        {captured && <span className={s.shotDate}>{captured}</span>}
+        <ArrowUpRight className={b.iconSm} />
+      </span>
+    </a>
   );
 }
 

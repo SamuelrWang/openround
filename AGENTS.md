@@ -76,7 +76,8 @@ Agent rules for every run:
 
 ## Research
 Method: `docs/RESEARCH.md`. Free primary sources first: company site/press, SEC EDGAR Form D, YC directory JSON, accelerator portfolios, Greenhouse/Lever/Ashby job APIs, Google News RSS. LinkedIn headcount = manual only. NO scraping LinkedIn / X (ToS). Generic user agent, never personal email.
-Collectors: `npm run collect:{roles,news,formd,yc,logos}`. Idempotent, rate-limited.
+Collectors: `npm run collect:{roles,news,formd,yc,logos,shots}`. Idempotent, rate-limited.
+Shots: `collect:shots` = headless Chromium capture of company homepage top → `public/shots/<id>.webp` (720×360, ~15–25 KB) + manifest `public/shots/index.json` (url + date). Default tier tracked. Error status / bot wall / blank → no shot, dossier render nothing. Banners hidden by CSS, never clicked.
 Logos: fetched from company own site → stored `public/logos/`. No hotlink. Monogram fallback. Logos = trademarks, excluded from CC BY.
 People privacy: public professional facts only. No personal contact, address, family, photos. Removal request form exists.
 
@@ -97,7 +98,8 @@ Samuel design rules — break = he angry:
 - Critique like Linear/Stripe before showing.
 
 ## Working rules
-- Gates at END of big change only: `npm run data:check`, `npm run build`, `npx tsc --noEmit`. Not per tweak.
+- NEVER RUN `npm run build` / `next build` (Samuel rule 2026-11-18: crashes his computer, happened twice). Dev server rebuilds on reload; Samuel checks there.
+- Gates at END of big change only: `npm run data:check`, `npx tsc --noEmit`, eslint on changed files. Not per tweak.
 - Commit local. NO push, NO GitHub repo/remote create without Samuel yes. Repo URL placeholder in `src/config.ts`.
 - No open browser panes / apps for Samuel. Headless render for own check OK. Samuel review live himself.
 - Dev server Samuel use: :3020. Never kill it.

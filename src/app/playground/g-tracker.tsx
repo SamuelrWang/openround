@@ -1,4 +1,4 @@
-import { ExternalLink, Inbox } from "lucide-react";
+import { Briefcase, ExternalLink, Globe, Inbox } from "lucide-react";
 import { getCategories, getInvestor, getPerson, getStartup, getStartups, startupsIn, summarize } from "@/data";
 import { SearchBox } from "@/design/search";
 import { ConnectCard, CopyCode } from "@/design/connect";
@@ -9,14 +9,16 @@ import { REGIONS, regionOf } from "@/data/regions";
 import { ArticleList, CategoryCard, day, EntityList, ExperienceList, FundingTimeline, HeadcountView, InvestorLegend, money, month, SourceList } from "@/design/ui-blocks";
 import { RoleItem, RoleTracker } from "@/design/role-tracker";
 import { DotBurst } from "@/design/ui-data";
-import { Card, CardHead, ChipLinks, Crumbs, ExternalLinks, Facts, Hero, List, PageHead } from "@/design/ui-page";
-import { Button, EmptyState, FirmTier, Grid, Logo, Pill, Prose, Row, Stack, Text, TierBadge } from "@/design/ui";
+import { Card, CardHead, ChipLinks, Crumbs, ExternalLinks, Facts, Hero, List, PageHead, SiteShot } from "@/design/ui-page";
+import { shotOf } from "@/data/shots";
+import { Button, EmptyState, FirmTier, GitHubMark, Grid, InstagramMark, LinkedInMark, Logo, Pill, Prose, Row, Stack, Text, TierBadge, XMark, YouTubeMark } from "@/design/ui";
 import { Group, Specimen } from "./specimen";
 
 export async function Tracker() {
   const [categories, all, s, accel, brett, wide] = await Promise.all([getCategories(), getStartups(), getStartup("modal"), getInvestor("accel"), getPerson("brett-adcock"), getStartup("anduril")]);
   const tracked = categories.map((c) => summarize(c, all)).filter((c) => c.count > 0);
   if (!s || !accel || !brett) return null;
+  const shot = shotOf(s.slug);
   const rows = (await startupsIn(s.category.slug)).active;
   const neuro = (await startupsIn("neurotech")).active;
   return (
@@ -68,10 +70,31 @@ export async function Tracker() {
         <Specimen name="SearchBox md · nav">
           <SearchBox placeholder="Search startups, investors, people" />
         </Specimen>
-        <Specimen name="ExternalLinks">
+        <Specimen name="ExternalLinks · chips">
           <ExternalLinks label="Links" links={[{ label: "Careers", href: s.links.careers }, { label: "X", href: s.links.x }, { label: "LinkedIn", href: s.links.linkedin }, { label: "GitHub", href: s.links.github }, { label: "YouTube", href: s.links.youtube }]} />
         </Specimen>
       </Grid>
+      <Specimen name="ExternalLinks tiles · mark above label (dossier) · missing URLs drop out">
+        <ExternalLinks
+          label="Links"
+          tiles
+          links={[
+            { label: "modal.com", href: s.links.website, icon: Globe },
+            { label: "Careers", href: s.links.careers, icon: Briefcase },
+            { label: "X", href: s.links.x, icon: XMark },
+            { label: "LinkedIn", href: s.links.linkedin, icon: LinkedInMark },
+            { label: "GitHub", href: s.links.github, icon: GitHubMark },
+            { label: "Instagram", href: "https://www.instagram.com/", icon: InstagramMark },
+            { label: "YouTube", href: s.links.youtube, icon: YouTubeMark },
+            { label: "blog.example.com", href: "https://example.com/" },
+          ]}
+        />
+      </Specimen>
+      <Specimen name="SiteShot · homepage capture (collect:shots) · none stored renders nothing">
+        <Grid min="lg">
+          {shot && <SiteShot src={shot.src} href={s.links.website} host="modal.com" captured={month(shot.retrieved)} />}
+        </Grid>
+      </Specimen>
       <Specimen name="Crumbs · PageHead">
         <Stack gap={4}>
           <Crumbs items={[{ label: "Categories", href: "/#categories" }, { label: s.category.name, href: `/c/${s.category.slug}` }, { label: s.name }]} />
