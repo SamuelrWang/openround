@@ -36,10 +36,12 @@ review:
   - "note: startups.fm says bootstrapped, Berlin, founders Hans Bauer and Marc Laventure; company page names Hans Pagel. Caplight/VCBacked funding figures look like different Scalar companies; ignored. (https://startups.fm/startups/scalar-api)"
   - "note: Database listing conflicts with company page on funding and founder names; low reliability."
   - "note: Company page states no founded year or HQ; search results say 2023 but are directory pages. Not recorded. (https://scalar.com/company)"
-  - "not promoted: no sourced round"
   - "note: No funding items in Google News RSS; nothing new recorded. (https://news.google.com/rss/search?q=Scalar+API+documentation+raises+seed)"
   - "note: Company page lists a General Catalyst MD among investors; no round found. Caplight shows $16M Series A led by BlackRock and Fin Capital for a different Scalar; not used. (https://scalar.com/company)"
   - "note: HQ conflicts: Docsio says Berlin-based team, devtune.ai San Francisco, everydev Palo Alto. Not recorded. (https://docsio.co/blog/scalar-api-documentation)"
+  - "note: Listing gives Seed, 2023, investor Breakers, amount undisclosed; no press release found. Conflicts with startups.fm (bootstrapped). (https://startups.fm/startup/scalar-api)"
+  - "note: HQ unresolved: directory lists Palo Alto (3872 El Camino Real), review site San Francisco; company page states none. Not recorded. (https://www.everydev.ai/developers/api-documentation-inc)"
+  - "not promoted: no inclusion signal"
 field_sources:
   founded: startups-fm
   description: scalar-com
@@ -67,6 +69,14 @@ people:
     founder: false
     source: scalar
     confidence: high
+rounds:
+  - round: Seed
+    date: "2023"
+    leads: []
+    investors:
+      - breakers
+    source: everydev
+    confidence: medium
 sources:
   scalar-com:
     url: https://scalar.com/
@@ -86,3 +96,9 @@ sources:
     publisher: Scalar
     kind: company
     retrieved: 2026-11-17
+  everydev:
+    url: https://www.everydev.ai/developers/api-documentation-inc
+    title: API Documentation Inc (Scalar) - EveryDev
+    publisher: EveryDev
+    kind: database
+    retrieved: 2026-11-18

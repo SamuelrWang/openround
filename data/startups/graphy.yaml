@@ -32,11 +32,14 @@ found_via:
 review:
   - "note: No page opened states funding or founding year. graphy.dev lists Coatue among backers per search summary only; about page gives no year. Related consumer app graphy.app; relationship unverified. (https://graphy.dev/about)"
   - "note: No founder with full name found. graphy.dev/about says Graphy was founded by Roman and Andrey, no surnames given. (https://graphy.dev/about)"
-  - "not promoted: no sourced round"
   - "note: graphy.dev/about states no funding, investors or founding year; founders named only as Roman and Andrey. No round found. (https://graphy.dev/about)"
   - "note: About page says founded by childhood friends Roman and Andrey; no surnames, so no person recorded. No HQ or founded year on page. (https://graphy.dev/about)"
   - "note: graphy.dev lists backers Coatue, Weekend Fund, General Catalyst, Seedcamp, Tiny, Northzone but states no round, amount or date; CB Insights lists a 2019 Weekend Fund seed for a Graphy with no amount, link to graphy.dev unconfirmed. (https://www.cbinsights.com/company/graphy-2/financials)"
   - "note: graphy.dev/about names founders Roman and Andrey (childhood friends), no surnames; Roman not confirmed with a surname. (https://graphy.dev/about)"
+  - "note: graphy.dev use-cases page lists backers Coatue, Weekend Fund, General Catalyst, Seedcamp, Tiny, Northzone; no rounds or amounts stated. (https://graphy.dev/use-cases)"
+  - "note: CB Insights snippet (page 403 on fetch): Seed VC 12 Jul 2019, Weekend Fund, no amount. Weekend Fund also appears in graphy.dev investor list, so identity is likely but not confirmed. (https://graphy.dev/use-cases)"
+  - "note: graphy.dev/about names founders Roman and Andrey without surnames; nothing new found. (https://graphy.dev/about)"
+  - "not promoted: no inclusion signal"
 field_sources:
   description: graphy
   founded: ai-chopping-block
@@ -49,6 +52,14 @@ people:
     role: CEO
     founder: true
     source: turing-fest
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2019-07-12
+    leads: []
+    investors:
+      - weekend-fund
+    source: cb-insights
     confidence: medium
 sources:
   graphy-dev:
@@ -74,4 +85,10 @@ sources:
     title: https://turingfest.com/videos/peldi-guilizzoni-bootstrapping-scaling-b2s7w/
     publisher: Turing Fest
     kind: press
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/graphy-2/financials
+    title: Graphy financials - CB Insights
+    publisher: CB Insights
+    kind: database
     retrieved: 2026-11-18
