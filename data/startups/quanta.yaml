@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: quanta
 name: Quanta
 one_liner: AI-native ERP with a modern general ledger, custom integrations and expert accountants
@@ -11,6 +11,9 @@ category: enterprise-software
 tags:
   - erp
   - accounting
+founded: 2023
+hq: San Francisco
+stage: Series A
 logo:
   file: logos/startups/quanta.png
   source_url: https://framerusercontent.com/images/ldmP2V0PCeolPNDvMeCz9HL0oQ.png
@@ -30,11 +33,28 @@ review:
   - "note: Founder Helen Hastings (ex-Affirm). Founded year not stated. Also an angel list on the site (Naval Ravikant, Claire Hughes Johnson, Immad Akhund, Lenny Rachitsky, Akshay Kothari). (https://www.usequanta.com/about)"
   - "note: TechCrunch headline Feb 27 2025: 'Accounting hasn't fully embraced AI yet — Quanta just raised $4.7M to change that'; no founders or founded year found. (https://news.google.com/rss/search?q=Quanta+AI-native+ERP+founder+raises)"
   - "note: Site says 'SF-based named accountants'; HQ not stated. (https://www.usequanta.com/)"
-  - "not promoted: no sourced founding year"
+  - "note: Series A details from Axios Pro headline and Pulse.bot (https://www.pulse.bot/saas/deals/quanta-secures-15m-series-a-led-by-accel-63547c71-0e7a-4f51-a3a1-cd10333458b7); lower certainty. (https://www.pulse.bot/saas/deals/quanta-secures-15m-series-a-led-by-accel-63547c71-0e7a-4f51-a3a1-cd10333458b7)"
+  - "note: One profile names Theodora Chu as co-founder; co-founder count unsettled. Series A $15M led by Accel reported Dec 2025. (https://www.axios.com/pro/all-deals/2025/12/04/quanta-15m-accounting)"
 field_sources:
   description: usequanta-com
   links.careers: usequanta-com
+  founded: startuphub
+  hq: startuphub
+people:
+  - person: helen-hastings
+    role: Founder and CEO
+    founder: true
+    source: techcrunch
+    confidence: medium
 rounds:
+  - round: Series A
+    date: 2025-12-04
+    amount_usd_m: 15
+    leads:
+      - accel
+    investors: []
+    source: axios-pro
+    confidence: medium
   - round: Seed
     date: 2025-02-27
     amount_usd_m: 4.7
@@ -44,6 +64,8 @@ rounds:
       - basecase
       - comma-capital
       - elad-gil
+      - designer-fund
+      - operator-collective
     source: techcrunch-2025-02
     confidence: high
 sources:
@@ -59,4 +81,22 @@ sources:
     publisher: TechCrunch
     kind: press
     published: 2025-02-27
+    retrieved: 2026-11-18
+  startuphub:
+    url: https://www.startuphub.ai/startups/quanta
+    title: https://www.startuphub.ai/startups/quanta
+    publisher: StartupHub
+    kind: database
+    retrieved: 2026-11-18
+  axios-pro:
+    url: https://www.axios.com/pro/all-deals/2025/12/04/quanta-15m-accounting
+    title: Quanta $15M accounting
+    publisher: Axios Pro
+    kind: press
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2025/02/27/accounting-hasnt-fully-embraced-ai-yet-quanta-just-raised-4-7m-to-change-that
+    title: https://techcrunch.com/2025/02/27/accounting-hasnt-fully-embraced-ai-yet-quanta-just-raised-4-7m-to-change-that
+    publisher: TechCrunch
+    kind: press
     retrieved: 2026-11-18

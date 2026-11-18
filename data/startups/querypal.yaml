@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: querypal
 name: QueryPal
 one_liner: Agentic AI customer service suite cutting resolution times and support costs
@@ -11,6 +11,9 @@ category: enterprise-software
 tags:
   - customer-support
   - agents
+founded: 2020
+hq: San Francisco
+stage: Seed
 logo:
   file: logos/startups/querypal.png
   source_url: https://cdn.prod.website-files.com/68230db25ec7db49300c1430/685559b046f4ae0aaa22c865_logo-256x256.png
@@ -28,17 +31,33 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: No funding or founding source found (only a Pulse 2.0 founder interview, June 2025, CEO Dev Nag). (https://news.google.com/rss/articles/CBMiZEFVX3lxTFBpSmtab0JqNTM2cXJtc1JwTzg3aTN5NE9nV3lkNVg3SGlOcWtiN1FsNi1Vb2lxYzRkTk0wUmZTUEwwREMzQ2E0bndkTDQyeGctNXh4UTZESkc1cENlbDNOeTBEWVDSAWpBVV95cUxQRmx4R2hsUTNHWWJaMjFYVEVDbzdDLVBPZjVfVlNvdDNIT1pCcmR5QkZHaVg0dG0xUk1wUVpXSHlPbmMwUzhta1NnOEdqaHZ6LUstZ1hmQjVVWTBMLUVOT0dTdzBNaUdUU2RB?oc=5)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Formerly CtrlStack. CB Insights labels round Series A 2022-12-15 (https://www.cbinsights.com/company/ctrlstack/financials); Yespress says co-led by Sequoia and Engineering Capital (https://yespress.io/querypal). A later ~$12.9M estimate at https://www.everydev.ai/developers/querypal unverified. (https://www.cbinsights.com/company/ctrlstack/financials)"
+  - "note: Dev Nag is founder and CEO (already recorded); CB Insights entry is under ctrlstack, an earlier name. (https://pulse2.com/querypal-profile-dev-nag-interview/)"
 field_sources:
   description: querypal-com
   links.x: querypal-com
   links.linkedin: querypal-com
+  founded: cb-insights
+  hq: cb-insights
 people:
   - person: dev-nag
     role: CEO
     founder: true
     source: pulse-2-0
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2022-12
+    amount_usd_m: 5.2
+    leads:
+      - sequoia-capital
+    investors:
+      - boxgroup
+      - lightspeed-venture-partners
+      - bossa-invest
+      - mischief
+      - engineering-capital
+    source: sequoia-capital
     confidence: medium
 sources:
   querypal-com:
@@ -52,4 +71,16 @@ sources:
     title: https://news.google.com/rss/search?q=querypal+founder+raised
     publisher: Pulse 2.0
     kind: press
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/ctrlstack
+    title: https://www.cbinsights.com/company/ctrlstack
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  sequoia-capital:
+    url: https://sequoiacap.com/article/partnering-with-querypal-closing-the-gap-between-cause-and-effect
+    title: "Partnering with QueryPal: Closing the Gap Between Cause and Effect"
+    publisher: Sequoia Capital
+    kind: company
     retrieved: 2026-11-18
