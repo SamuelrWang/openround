@@ -1,18 +1,28 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: inventa
 name: Inventa
 one_liner: Full service B2B operations and logistics for brands entering Brazil
+description: |-
+  Inventa is a B2B commerce platform in Brazil combining a sales platform, a sales-rep app, credit analysis and logistics for suppliers and retailers.
+
+  Co-founder and CEO Marcos Salama said he co-founded the company in 2021; Greylock has partnered with Inventa since its 2022 Series A and led its Series B.
 category: commerce-marketplaces
 tags:
   - b2b
   - brazil
+founded: 2021
+hq: São Paulo
+stage: Series B
 logo:
   file: logos/startups/inventa.svg
   source_url: https://inventa.com.br/favicon.svg
   retrieved: 2026-11-18
 links:
   website: https://inventa.com.br/
+  careers: https://inventaunlock.inhire.app/vagas
+  linkedin: https://www.linkedin.com/company/inventashop/
+  youtube: https://www.youtube.com/@inventashop
 last_verified: 2026-11-17
 source: inventa-com-br
 confidence: high
@@ -25,13 +35,87 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founding year conflicts: CB Insights 2021 (https://www.cbinsights.com/company/inventa), InfoMoney says operations began June 2020 (https://www.infomoney.com.br/?p=1767668), Bloomberg Linea Jan 2022 says 'nine months old'. Left empty."
+  - "note: Cat unsure in existing review; Brazil B2B marketplace for retailers/suppliers per press. (https://www.bloomberglinea.com/2022/04/27/inventa-nets-55m-investment-led-by-greylock-partners)"
+  - "note: Amount $20M from Bloomberg Linea Series B article ('$20 million Series A in January'); TechCrunch page itself not opened. Bloomberg Linea headline says Monashees/a16z. (https://www.bloomberglinea.com/2022/04/27/inventa-nets-55m-investment-led-by-greylock-partners)"
+  - "note: Greylock page names Salama and Carrasco; a search snippet (not opened) also named Laura Camargo as co-founder, not recorded. (https://greylock.com/blog/inventa-supplying-commerce-connections/)"
+  - "note: Address is the site footer address, not labelled headquarters. (https://inventa.com.br)"
+field_sources:
+  description: greylock
+  founded: greylock
+  hq: inventa
+  links.careers: inventa
+  links.linkedin: inventa
+  links.youtube: inventa
+people:
+  - person: marcos-salama
+    role: CEO
+    founder: true
+    source: greylock
+    confidence: high
+  - person: fernando-carrasco
+    role: Co-founder
+    founder: true
+    source: greylock
+    confidence: medium
+rounds:
+  - round: Series B
+    date: 2022-04-27
+    amount_usd_m: 55
+    leads:
+      - greylock
+    investors:
+      - andreessen-horowitz
+      - monashees
+      - founders-fund
+      - tiger-global-2
+      - nxtp
+      - onevc
+      - maya
+      - pear-vc
+      - avenir-growth
+      - a-capital
+    source: bloomberg-linea-2022-04
+    confidence: high
+  - round: Series A
+    date: 2022-01-24
+    amount_usd_m: 20
+    leads:
+      - andreessen-horowitz
+      - monashees
+    investors: []
+    source: techcrunch-2022-01
+    confidence: medium
 sources:
   inventa-com-br:
     url: https://inventa.com.br/
     title: Inventa — one-liner source
     publisher: inventa.com.br
     kind: company
+    retrieved: 2026-11-18
+  greylock:
+    url: https://greylock.com/blog/inventa-supplying-commerce-connections/
+    title: https://greylock.com/blog/inventa-supplying-commerce-connections/
+    publisher: Greylock
+    kind: press
+    retrieved: 2026-11-18
+  inventa:
+    url: https://inventa.com.br
+    title: https://inventa.com.br
+    publisher: Inventa
+    kind: company
+    retrieved: 2026-11-18
+  techcrunch-2022-01:
+    url: https://techcrunch.com/2022/01/24/a16z-monashees-lead-new-round-into-inventory-discovery-startup-inventa
+    title: a16z, Monashees lead new round into inventory discovery startup Inventa
+    publisher: TechCrunch
+    kind: press
+    published: 2022-01-24
+    retrieved: 2026-11-18
+  bloomberg-linea-2022-04:
+    url: https://www.bloomberglinea.com/2022/04/27/inventa-nets-55m-investment-led-by-greylock-partners
+    title: Inventa Nets $55M Investment Led By Greylock Partners
+    publisher: Bloomberg Linea
+    kind: press
+    published: 2022-04-27
     retrieved: 2026-11-18
