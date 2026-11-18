@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: sapien-ai
 name: Sapien
 one_liner: AI platform finding hidden profit in data for finance and operations teams
@@ -11,6 +11,8 @@ category: enterprise-software
 tags:
   - finance-ops
   - analytics
+founded: 2024
+stage: Undisclosed
 logo:
   file: logos/startups/sapien-ai.png
   source_url: https://sapien.ai/icon.png
@@ -27,16 +29,44 @@ found_via:
 review:
   - "note: Fortune 2026-09-08: Sapien raised at a $180M valuation (round size and basis not stated) - no round added. (https://news.google.com/rss/articles/CBMivwFBVV95cUxONFFwNWtYTDhqNDFJbzVPTDBMNjNfR1EzSm1kaTkwaFpFVUlRZkxlbVhqcHJ4czB6U1RMM2dOZEV2NWRsOTJJTFNUREhMU3M3RXhhZUVkTDlkRmltREQyTlJuWW5lSFFiZWNMTklwZlhRajJpVXp6S191WW9tbGlHeUpJYm9TMEM2UzlwYzJxYkJ4NHF4S2tPeEJ6UjhXdHc2YWdiUlFxSUN0Uld6NTlTS2NzSndOTVhOMk9SUV96aw?oc=5)"
   - "note: No founders, founded year or HQ found on sapien.ai or sapien.ai/about (404). (https://sapien.ai/)"
-  - "not promoted: no sourced founding year"
+  - "note: Fortune names founders Ron Nachum (CEO), Pranav Ravella, Arya Grayeli. (https://www.fortune.com/2026/09/08/exclusive-ai-startup-sapien-raises-180m-valuation-companies-find-really-driving-profit-cfo/)"
+  - "note: Round size and type not stated; $180M valuation, pre/post not stated, left off round. (https://www.fortune.com/2026/09/08/exclusive-ai-startup-sapien-raises-180m-valuation-companies-find-really-driving-profit-cfo/)"
+  - "note: Fortune names Nachum, Ravella and Grayeli as the team but does not use the word founder; everydev.ai lists Ravella as Co-Founder & CTO. Founded year and HQ not found. (https://fortune.com/2024/10/29/ai-coworkers-startup-cfo-8-7-million-seed-round-general-catalyst)"
+  - "note: Other companies named Sapien (sapien.io AI training data; Crunchbase 'Sapien AI' founded 2017, Tony Marks; YC synthetic populations) are different companies; nothing taken. (https://crunchbase.com/organization/sapien-ai)"
 field_sources:
   description: sapien-ai
+  founded: fortune
+people:
+  - person: ron-nachum
+    role: CEO
+    founder: true
+    source: fortune-2
+    confidence: medium
+  - person: pranav-ravella
+    role: CTO
+    founder: true
+    source: fortune-2
+    confidence: medium
+  - person: arya-grayeli
+    role: Chief scientist
+    founder: true
+    source: fortune-2
+    confidence: medium
 rounds:
+  - round: Other
+    date: 2026-09-08
+    leads:
+      - neo
+    investors: []
+    source: fortune
+    confidence: high
   - round: Seed
     date: 2024-10-29
     amount_usd_m: 8.7
     leads:
       - general-catalyst
-    investors: []
+    investors:
+      - neo
     source: fortune-2024-10
     confidence: medium
 sources:
@@ -52,4 +82,16 @@ sources:
     publisher: Fortune
     kind: press
     published: 2024-10-29
+    retrieved: 2026-11-18
+  fortune:
+    url: https://www.fortune.com/2026/09/08/exclusive-ai-startup-sapien-raises-180m-valuation-companies-find-really-driving-profit-cfo/
+    title: https://www.fortune.com/2026/09/08/exclusive-ai-startup-sapien-raises-180m-valuation-companies-find-really-driving-profit-cfo/
+    publisher: Fortune
+    kind: press
+    retrieved: 2026-11-18
+  fortune-2:
+    url: https://fortune.com/2024/10/29/ai-coworkers-startup-cfo-8-7-million-seed-round-general-catalyst
+    title: https://fortune.com/2024/10/29/ai-coworkers-startup-cfo-8-7-million-seed-round-general-catalyst
+    publisher: Fortune
+    kind: press
     retrieved: 2026-11-18

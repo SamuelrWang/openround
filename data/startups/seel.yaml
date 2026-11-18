@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: seel
 name: Seel
 one_liner: AI workforce for commerce handling returns, support and product protection
@@ -11,10 +11,14 @@ category: enterprise-software
 tags:
   - returns
   - commerce
+founded: 2019
+hq: San Francisco
+stage: Undisclosed
 logo:
   file: logos/startups/seel.svg
   source_url: https://framerusercontent.com/images/f4Vf1FOSmHQbgijv2Kwwqh9KgdM.svg
   retrieved: 2026-11-18
+total_raised_usd_m: 24
 links:
   website: https://www.seel.com/
 last_verified: 2026-11-17
@@ -27,10 +31,24 @@ found_via:
 review:
   - "note: Round label and investors not in headline; Lightspeed portfolio listing is how it was found (https://lsvp.com/companies/)"
   - "note: Founders, founding year, HQ not stated on seel.com; about page returned 404. (https://www.seel.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Total raised $24M (TechCrunch) vs $23.6M (FinTech Global); TechCrunch kept. CB Insights snippet reports a later Series B in May 2025, not opened. (https://www.cbinsights.com/company/koverai/financials)"
+  - "note: Seel about page lists Bill Liu as Chief of Staff; yespress.io calls him co-founder. (https://www.seel.com/about-us)"
 field_sources:
   description: seel-com
+  founded: seel
+  hq: seel
+  total_raised_usd_m: techcrunch
+people:
+  - person: zack-peng
+    role: CEO, Co-Founder
+    founder: true
+    source: seel
+    confidence: high
+  - person: bill-liu
+    role: Chief of Staff; co-founder per yespress.io
+    founder: true
+    source: yespress-io
+    confidence: medium
 rounds:
   - round: Other
     date: 2022-01-13
@@ -39,6 +57,17 @@ rounds:
     investors: []
     source: techcrunch-google-news-feed-headline-2022-01
     confidence: medium
+  - round: Series A
+    date: 2022-01-13
+    amount_usd_m: 17
+    leads:
+      - lightspeed-venture-partners
+    investors:
+      - foundation-capital
+      - afore-capital
+      - west-loop-ventures
+    source: techcrunch
+    confidence: high
 sources:
   seel-com:
     url: https://www.seel.com/
@@ -52,4 +81,22 @@ sources:
     publisher: TechCrunch (Google News feed headline)
     kind: feed
     published: 2022-01-13
+    retrieved: 2026-11-18
+  seel:
+    url: https://www.seel.com/about-us
+    title: https://www.seel.com/about-us
+    publisher: Seel
+    kind: company
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2022/01/13/seel-secures-17m-round-to-infuse-ai-in-customer-product-returns
+    title: https://techcrunch.com/2022/01/13/seel-secures-17m-round-to-infuse-ai-in-customer-product-returns
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-18
+  yespress-io:
+    url: https://yespress.io/seel
+    title: https://yespress.io/seel
+    publisher: yespress.io
+    kind: database
     retrieved: 2026-11-18

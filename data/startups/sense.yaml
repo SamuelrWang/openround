@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: sense
 name: Sense
 one_liner: Talent engagement platform automating candidate outreach and hiring
@@ -11,11 +11,14 @@ category: enterprise-software
 tags:
   - recruiting
   - staffing
+founded: 2016
 hq: San Francisco
+stage: Undisclosed
 logo:
   file: logos/startups/sense.png
   source_url: https://cdn.prod.website-files.com/613f2494a7d5cd1817022b81/6193a3272e0a012eb26f998c_Fav-256.png
   retrieved: 2026-11-18
+total_raised_usd_m: 40
 links:
   website: https://www.sensehq.com/
   linkedin: https://www.linkedin.com/company/sensehq/
@@ -30,11 +33,37 @@ review:
   - wikidata_name_match
   - "note: Business Wire 2022-12-20: 'Sense Demonstrates Record Growth, First Acquisition in 2022' (no round) (https://news.google.com/rss/search?q=Sense+HQ+talent+engagement+raises)"
   - "note: Founders and founding year not stated on sensehq.com. (https://www.sensehq.com/)"
-  - "not promoted: no sourced founding year"
+  - "note: CEO and co-founder Anil Dharni per company release. Company post says $90M total after Series D (search snippet) vs $40M after Series C. (https://www.sensehq.com/blog/sense-secures-16-million-in-new-funding-to-drive-talent-acquisition-as-labor-market-rebounds)"
+  - "note: Company says 'key investors include Avataar'; YourStory headline says led by Avataar. (https://yourstory.com/2021/06/funding-alert-sense-raises-16-m-series-c-funding-r)"
+  - "note: Company post names SoftBank Vision Fund 2 without saying led; Business Standard and Unleash headlines (search) say SoftBank led/raised the Series D. (https://www.business-standard.com/article/companies/ai-powered-talent-firm-sense-raises-50-mn-from-softbank-vision-fund-2-121120600797_1.html)"
+  - "note: MarketScreener and CB Insights give 2015 as founding year; 2016 used (Employbl, Craft, TheCompanyCheck). (https://ca.marketscreener.com/insider/ANIL-DHARNI-A0QH7N/experience)"
 field_sources:
   description: sensehq-com
   hq: sensehq-com
   links.linkedin: sensehq-com
+  founded: simplify
+  total_raised_usd_m: sense
+people:
+  - person: anil-dharni
+    role: Co-founder and CEO
+    founder: true
+    source: yespress-io
+    confidence: medium
+  - person: pankaj-jindal
+    role: Co-founder
+    founder: true
+    source: yespress-io
+    confidence: medium
+  - person: alex-rosen
+    role: Co-founder
+    founder: true
+    source: yespress-io
+    confidence: medium
+  - person: ram-gudavalli
+    role: Co-founder
+    founder: true
+    source: yespress-io
+    confidence: medium
 rounds:
   - round: Other
     date: 2021-12-06
@@ -44,12 +73,23 @@ rounds:
       - softbank-2
     source: livemint-google-news-feed-headline-2021-12
     confidence: medium
+  - round: Series D
+    date: 2021-12-06
+    amount_usd_m: 50
+    leads: []
+    investors:
+      - softbank-vision-fund-2
+    source: sense-2021-12
+    confidence: high
   - round: Series C
     date: 2021-06-17
     amount_usd_m: 16
     leads:
       - avataar-ventures
-    investors: []
+    investors:
+      - avataar-venture-partners
+      - accel
+      - gv
     source: livemint-google-news-feed-headline-2021-12
     confidence: medium
 sources:
@@ -65,4 +105,29 @@ sources:
     publisher: Livemint (Google News feed headline)
     kind: feed
     published: 2021-12-06
+    retrieved: 2026-11-18
+  simplify:
+    url: https://simplify.jobs/c/Sense-Talent-Labs
+    title: https://simplify.jobs/c/Sense-Talent-Labs
+    publisher: Simplify
+    kind: database
+    retrieved: 2026-11-18
+  sense:
+    url: https://www.sensehq.com/blog/sense-secures-16-million-in-new-funding-to-drive-talent-acquisition-as-labor-market-rebounds
+    title: https://www.sensehq.com/blog/sense-secures-16-million-in-new-funding-to-drive-talent-acquisition-as-labor-market-rebounds
+    publisher: Sense
+    kind: company
+    retrieved: 2026-11-18
+  sense-2021-12:
+    url: https://sensehq.com/blog/sense-raises-50-million-to-simplify-and-personalize-hiring-at-scale-series-d
+    title: Sense raises $50 million Series D
+    publisher: Sense
+    kind: company
+    published: 2021-12-06
+    retrieved: 2026-11-18
+  yespress-io:
+    url: https://yespress.io/sense
+    title: https://yespress.io/sense
+    publisher: yespress.io
+    kind: database
     retrieved: 2026-11-18
