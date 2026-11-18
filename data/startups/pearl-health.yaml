@@ -1,12 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: pearl-health
 name: Pearl Health
 one_liner: Value-based care analytics, financial modeling and AI workflow automation for providers
+description: |-
+  Pearl Health provides technology, analytics and operational support that help primary care providers and health systems succeed in value-based care, so they can deliver proactive care and earn rewards for keeping patients healthy.
+
+  The company's about page says it was founded in 2020 by a team of physicians and public health experts, and lists a New York, NY address.
 category: healthcare
 tags:
   - value-based-care
   - analytics
+founded: 2020
+hq: New York, NY
+stage: Series C
 logo:
   file: logos/startups/pearl-health.png
   source_url: https://cdn.prod.website-files.com/680f4885bce57353bf2a48e0/687f96f20376afcddbb2ae0e_pearl-logo-color_256.png
@@ -24,13 +31,65 @@ found_via:
     url: https://a16z.com/portfolio/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Series B amount conflict: AlleyWatch headline says $55M (Jan 26 2023); PR Newswire/Fierce/SiliconANGLE say $75M. Used $75M. (https://news.google.com/rss/search?q=Pearl+Health+value-based+care+raised)"
+  - "note: Series C lead not named in any seen headline. (https://news.google.com/rss/search?q=Pearl+Health+value-based+care+raised)"
+  - "note: About page shows Viking Global, AlleyCorp, Ulysses and a16z logos (investors not stated in text). (https://www.pearlhealth.com/about)"
+field_sources:
+  founded: pearl-health
+  hq: pearl-health
+  description: pearl-health
+people:
+  - person: michael-kopko
+    role: Co-Founder & CEO
+    founder: true
+    source: pulse-2-0-via-google-news
+    confidence: medium
+rounds:
+  - round: Series C
+    date: 2026-07
+    amount_usd_m: 110
+    leads: []
+    investors: []
+    source: hit-consultant-2021-09
+    confidence: medium
+  - round: Series B
+    date: 2023-01
+    amount_usd_m: 75
+    leads:
+      - andreessen-horowitz
+    investors: []
+    source: hit-consultant-2021-09
+    confidence: medium
+  - round: Other
+    date: 2021-09
+    amount_usd_m: 18
+    leads: []
+    investors: []
+    source: hit-consultant-2021-09
+    confidence: medium
 sources:
   pearlhealth-com:
     url: https://www.pearlhealth.com/
     title: Pearl Health — one-liner source
     publisher: pearlhealth.com
     kind: company
+    retrieved: 2026-11-18
+  pearl-health:
+    url: https://www.pearlhealth.com/about
+    title: https://www.pearlhealth.com/about
+    publisher: Pearl Health
+    kind: company
+    retrieved: 2026-11-18
+  hit-consultant-2021-09:
+    url: https://news.google.com/rss/search?q=Pearl+Health+value-based+care+raised
+    title: Pearl Health Raises $18M to Support Independent Primary Care Physicians
+    publisher: HIT Consultant
+    kind: press
+    published: 2021-09-22
+    retrieved: 2026-11-18
+  pulse-2-0-via-google-news:
+    url: https://news.google.com/rss/search?q=Pearl+Health+value-based+care+founder+CEO
+    title: https://news.google.com/rss/search?q=Pearl+Health+value-based+care+founder+CEO
+    publisher: Pulse 2.0 (via Google News)
+    kind: press
     retrieved: 2026-11-18

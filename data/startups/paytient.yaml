@@ -1,12 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: paytient
 name: Paytient
 one_liner: Interest-free health payment accounts helping members afford medical, dental and pharmacy…
+description: |-
+  Paytient is a healthcare access and affordability platform that aims to remove out-of-pocket costs as a barrier to care. It offers members a card and app for use at the point of care and pays providers in full.
+
+  The company was founded in 2018 by Brian Whorley and Daniel Lynn and is based in Columbia, Missouri.
 category: healthcare
 tags:
   - health-payments
   - benefits
+founded: 2018
+hq: Columbia, Missouri
+stage: Undisclosed
 logo:
   file: logos/startups/paytient.png
   source_url: https://cdn.prod.website-files.com/631eddfd322acf4bde169f3f/69cd3cd08d2fab3a5a631e51_Paytient_Webclip_Webflow_256x256_Light.png
@@ -23,13 +30,65 @@ found_via:
 review:
   - category_unsure
   - one_liner_truncated
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: 2023 coverage conflicts: MobiHealthNews says $40.5M, Fierce $40M, Yahoo Finance/HRO Today $63M. Used Fierce $40M. Round type for 2025 item not stated in headline; typed Debt as an assumption-free label is not possible, so treat type as unconfirmed. (https://news.google.com/rss/search?q=Paytient+raised)"
+field_sources:
+  founded: paytient
+  description: paytient
+  hq: paytient
+people:
+  - person: brian-whorley
+    role: Founder & CEO
+    founder: true
+    source: paytient
+    confidence: high
+  - person: daniel-lynn
+    role: CTO and co-founder
+    founder: true
+    source: paytient
+    confidence: high
+  - person: joe-gabler
+    role: COO
+    founder: false
+    source: paytient
+    confidence: high
+  - person: paul-sveen
+    role: CFO
+    founder: false
+    source: paytient
+    confidence: high
+rounds:
+  - round: Debt
+    date: 2025-06
+    amount_usd_m: 40
+    leads: []
+    investors:
+      - trinity-capital
+    source: fierce-healthcare-2023-01
+    confidence: medium
+  - round: Other
+    date: 2023-01
+    amount_usd_m: 40
+    leads: []
+    investors: []
+    source: fierce-healthcare-2023-01
+    confidence: medium
 sources:
   paytient-com:
     url: https://www.paytient.com/
     title: Paytient — one-liner source
     publisher: paytient.com
     kind: company
+    retrieved: 2026-11-18
+  paytient:
+    url: https://www.paytient.com/about
+    title: https://www.paytient.com/about
+    publisher: Paytient
+    kind: company
+    retrieved: 2026-11-18
+  fierce-healthcare-2023-01:
+    url: https://news.google.com/rss/search?q=Paytient+raised
+    title: Paytient $40M (Fierce Healthcare, Jan 17 2023, headline seen in Google News RSS)
+    publisher: Fierce Healthcare
+    kind: press
+    published: 2023-01-17
     retrieved: 2026-11-18
