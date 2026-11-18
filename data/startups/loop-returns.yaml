@@ -1,12 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: loop-returns
 name: Loop Returns
 one_liner: Operations platform for returns, exchanges, tracking and fraud prevention in ecommerce
+description: |-
+  Loop Returns provides a platform for ecommerce returns and exchanges for online brands. It is headquartered in Columbus, Ohio.
+
+  It raised $10M in 2021 and a $65M Series B in July 2021 that included Shopify.
 category: commerce-marketplaces
 tags:
   - returns
   - ecommerce
+founded: 2017
+hq: Columbus, OH
+stage: Undisclosed
 logo:
   file: logos/startups/loop-returns.svg
   source_url: https://www.loopreturns.com/icon0.svg?icon0.0tl1d353-0smk.svg
@@ -24,8 +31,23 @@ review:
   - category_unsure
   - "note: Round name and lead not stated in headline. GetLatka headline (2021-05-16) says $10.5M raised before this round. (https://news.google.com/rss/search?q=Loop+Returns+raises+Series)"
   - "note: Company about page names an 'Alex Babich, Managing Director & Founder' with no stated link to Loop's founding; not used. No founding year or HQ found. (https://www.loopreturns.com/about/)"
-  - needs description
-  - "not promoted: no sourced founding year"
+  - "note: Lead CRV per TechCrunch headline 'locks in $65M Series B led by CRV'; post-money $340M appears only in a search summary. (https://techcrunch.com/2021/07/21/loop-returns-locks-in-65-million-series-b-led-by-crv/)"
+  - "note: PitchBook and Latka list 2016. (https://pitchbook.com/profiles/company/183309-85)"
+field_sources:
+  description: pymnts
+  founded: pymnts
+  hq: pymnts
+people:
+  - person: jonathan-poma
+    role: Co-founder
+    founder: true
+    source: pymnts
+    confidence: medium
+  - person: corbett-morgan
+    role: Co-founder
+    founder: true
+    source: pymnts
+    confidence: medium
 rounds:
   - round: Other
     date: 2021-07-22
@@ -35,6 +57,20 @@ rounds:
       - shopify
     source: the-business-journals-2021-07
     confidence: medium
+  - round: Series B
+    date: 2021-07-21
+    amount_usd_m: 65
+    leads:
+      - crv
+    investors:
+      - shopify
+      - renegade-partners
+      - firstmark-capital
+      - ridge-ventures
+      - peterson-ventures
+      - lerer-hippeau
+    source: loop-returns
+    confidence: high
 sources:
   loopreturns-com:
     url: https://www.loopreturns.com/
@@ -48,4 +84,16 @@ sources:
     publisher: The Business Journals
     kind: press
     published: 2021-07-22
+    retrieved: 2026-11-18
+  pymnts:
+    url: https://www.pymnts.com/?p=732955
+    title: https://www.pymnts.com/?p=732955
+    publisher: PYMNTS
+    kind: press
+    retrieved: 2026-11-18
+  loop-returns:
+    url: https://www.loopreturns.com/blog/loop-raises-65m-series-b/
+    title: Loop raises $65M Series B
+    publisher: Loop Returns
+    kind: company
     retrieved: 2026-11-18
