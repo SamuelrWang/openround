@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: highstock
 name: Highstock
 one_liner: Marketplace where brands sell unsold inventory to vetted global business buyers
@@ -11,7 +11,9 @@ category: commerce-marketplaces
 tags:
   - wholesale
   - overstock
+founded: 2024
 hq: New York, NY
+stage: Series A
 logo:
   file: logos/startups/highstock.png
   source_url: https://www.google.com/s2/favicons?domain=www.highstock.com&sz=128
@@ -31,10 +33,23 @@ found_via:
 review:
   - "note: a16z post 'Investing in Highstock' dated 2026-09-10 exists; page itself not fetched (404 on guessed URL). Founder per BeautyMatter: Camille van Horne. (https://beautymatter.com/articles/b2b-surplus-marketplace-highstock-lands-30-million-in-funding)"
   - "note: Founders and founded year not stated on site. (https://www.highstock.com/)"
-  - "not promoted: no sourced founding year"
+  - "note: Founded 2024 by Camille van Horne and Sean Cashin per Runtime Wire snippet; Fortune 2025 names Ashish Sinha as cofounder. No valuation disclosed. (https://runtimewire.com/article/camille-van-horne-highstock-30m-series-a)"
+  - "note: Founded year not stated; Fortune Feb 2025 describes two Instacart alumni raising $5.5M. a16z post on the Series A. (https://a16z.com/announcement/investing-in-highstock/)"
 field_sources:
   description: highstock-com
   hq: highstock-com
+  founded: runtime-wire
+people:
+  - person: camille-van-horne
+    role: Co-founder and CEO
+    founder: true
+    source: runtime-wire
+    confidence: medium
+  - person: ashish-sinha
+    role: Co-founder and President
+    founder: true
+    source: fortune-2025-02
+    confidence: medium
 rounds:
   - round: Series A
     date: 2026-09-11
@@ -44,6 +59,13 @@ rounds:
     investors:
       - greylock
     source: beautymatter-2026-09
+    confidence: medium
+  - round: Seed
+    date: 2025-02-27
+    amount_usd_m: 5.5
+    leads: []
+    investors: []
+    source: fortune-2025-02
     confidence: medium
   - round: Seed
     date: "2025"
@@ -65,4 +87,17 @@ sources:
     publisher: BeautyMatter
     kind: press
     published: 2026-09-11
+    retrieved: 2026-11-18
+  runtime-wire:
+    url: https://runtimewire.com/article/camille-van-horne-highstock-30m-series-a
+    title: https://runtimewire.com/article/camille-van-horne-highstock-30m-series-a
+    publisher: Runtime Wire
+    kind: press
+    retrieved: 2026-11-18
+  fortune-2025-02:
+    url: https://fortune.com/2025/02/27/exclusive-two-instacart-alumni-raise-5-5-million-to-build-highstock-an-ebay-for-big-brands-with-excess-inventory/
+    title: "Exclusive: Two Instacart alumni raise $5.5 million to build Highstock"
+    publisher: Fortune
+    kind: press
+    published: 2025-02-27
     retrieved: 2026-11-18

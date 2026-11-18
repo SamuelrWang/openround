@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: good-dog
 name: Good Dog
 one_liner: Marketplace connecting adopters with vet-checked puppies from breeders and shelters
@@ -11,6 +11,9 @@ category: commerce-marketplaces
 tags:
   - pets
   - adoption
+founded: 2017
+hq: New York, NY
+stage: Series A
 logo:
   file: logos/startups/good-dog.png
   source_url: https://static.gooddog.com/assets/favicons/apple-touch-icon-b04fa778a6b403a7e81a928e091e0dd9793ee15c6955cf05b2452f7f981c4f94.png
@@ -27,11 +30,15 @@ found_via:
 review:
   - "note: Round label not stated on the page; search snippet calls it a seed round. Aggregators report later ~$12M Series A, unverified. (https://techcrunch.com/2019/04/02/good-dog-raises-6-7-million-to-help-you-find-a-pup)"
   - "note: Founded year not stated; search snippets say 2017 or 2018. HQ not found. (https://yespress.io/good-dog.md)"
-  - "not promoted: no sourced founding year"
   - "note: No new rounds found beyond recorded $6.7M seed. (https://techcrunch.com/2019/04/02/good-dog-raises-6-7-million-to-help-you-find-a-pup)"
   - "note: TechCrunch article does not state founded year or HQ; not found. Site about page 404. (https://techcrunch.com/2019/04/02/good-dog-raises-6-7-million-to-help-you-find-a-pup)"
+  - "note: Founded year conflict: 2017 (Yespress) vs 2018 (CB Insights https://www.cbinsights.com/company/good-dog). CB Insights also lists a Series B 2020-12-10, unverified. (https://yespress.io/good-dog)"
+  - "note: Series A amount/date rest on aggregators only; Dealroom also shows $12.1M Series A (https://app.dealroom.co/companies/good_dog). Caplight shows Series A dated 2019-04-02 (likely mislabel of the seed). (https://www.caplight.com/company/good-dog)"
+  - "note: Later Series A of about $12M (April 2020) appears only on an aggregator profile. (https://www.cbinsights.com/company/good-dog/people)"
 field_sources:
   description: techcrunch
+  founded: yespress
+  hq: business-wire
 people:
   - person: josh-wais
     role: Co-founder
@@ -44,6 +51,16 @@ people:
     source: techcrunch
     confidence: medium
 rounds:
+  - round: Series A
+    date: 2020-04
+    amount_usd_m: 12.14
+    leads: []
+    investors:
+      - felicis
+      - slow-ventures
+      - boxgroup
+    source: yespress-2
+    confidence: medium
   - round: Seed
     date: 2019-04-02
     amount_usd_m: 6.7
@@ -66,4 +83,22 @@ sources:
     title: https://techcrunch.com/2019/04/02/good-dog-raises-6-7-million-to-help-you-find-a-pup
     publisher: TechCrunch
     kind: press
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/good-dog.md
+    title: https://yespress.io/good-dog.md
+    publisher: Yespress
+    kind: press
+    retrieved: 2026-11-18
+  business-wire:
+    url: https://businesswire.com/news/home/20190402005275/en/Good-Dog-Raises-6-7-Million-Launch-Marketplace
+    title: https://businesswire.com/news/home/20190402005275/en/Good-Dog-Raises-6-7-Million-Launch-Marketplace
+    publisher: Business Wire
+    kind: press
+    retrieved: 2026-11-18
+  yespress-2:
+    url: https://yespress.io/good-dog
+    title: Good Dog
+    publisher: Yespress
+    kind: database
     retrieved: 2026-11-18

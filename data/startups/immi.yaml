@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: immi
 name: immi
 one_liner: High-protein plant-based instant ramen with 28g protein per pack
@@ -11,6 +11,9 @@ category: commerce-marketplaces
 tags:
   - food
   - plant-based
+founded: 2019
+hq: San Francisco, CA
+stage: Series A
 logo:
   file: logos/startups/immi.png
   source_url: https://immieats.com/wp-content/themes/wayfx-immieats/apple-touch-icon.png
@@ -28,9 +31,12 @@ review:
   - category_unsure
   - "note: Green Queen: celebrity-backed incl. Naomi Osaka per Vegan Food & Living headline. (https://news.google.com/rss/search?q=immi+ramen+raises+funding)"
   - "note: Founding year and HQ not stated on site. (https://immieats.com/our-story/)"
-  - "not promoted: no sourced founding year"
+  - "note: Total raised: TechCrunch ~ $15M (https://techcrunch.com/2023/03/02/naomi-osaka-usher-immi-instant-ramen-food) vs Tryfundable $13.8M (https://www.tryfundable.ai/company/immi). Existing Series A/seed records retained. (https://techcrunch.com/2023/03/02/naomi-osaka-usher-immi-instant-ramen-food)"
+  - "note: Founders already recorded (Kevin Lee, Kevin Chanthasiriphan); founded year from aggregator only. (https://techcrunch.com/2023/03/02/naomi-osaka-usher-immi-instant-ramen-food)"
 field_sources:
   description: immieats-com
+  founded: cb-insights
+  hq: food-business-news
 people:
   - person: kevin-lee
     role: Co-founder
@@ -47,7 +53,12 @@ rounds:
     date: 2023-03-03
     amount_usd_m: 10
     leads: []
-    investors: []
+    investors:
+      - touch-capital
+      - siddhi-capital
+      - gold-house-ventures
+      - anti-fund
+      - lab-capital-advisors
     source: techcrunch-2021-09
     confidence: medium
   - round: Other
@@ -56,6 +67,14 @@ rounds:
     leads: []
     investors: []
     source: techcrunch-2021-09
+    confidence: medium
+  - round: Seed
+    date: 2021-09-14
+    amount_usd_m: 3.8
+    leads:
+      - siddhi-capital
+    investors: []
+    source: food-business-news-2021-09
     confidence: medium
 sources:
   immieats-com:
@@ -76,4 +95,23 @@ sources:
     title: https://immieats.com/our-story/
     publisher: immi
     kind: company
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/immi-2
+    title: https://www.cbinsights.com/company/immi-2
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  food-business-news:
+    url: https://foodbusinessnews.net/articles/17604-meet-the-novice-noodle-makers-reinventing-instant-ramen
+    title: https://foodbusinessnews.net/articles/17604-meet-the-novice-noodle-makers-reinventing-instant-ramen
+    publisher: Food Business News
+    kind: press
+    retrieved: 2026-11-18
+  food-business-news-2021-09:
+    url: https://www.foodbusinessnews.net/articles/23385-ramen-brand-raises-10-million-in-funding-round
+    title: Ramen brand raises $10 million in funding round
+    publisher: Food Business News
+    kind: press
+    published: 2021-09-14
     retrieved: 2026-11-18

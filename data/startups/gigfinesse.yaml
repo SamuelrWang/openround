@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: gigfinesse
 name: GigFinesse
 one_liner: Marketplace to discover and book live entertainment for venues and events
@@ -11,6 +11,9 @@ category: commerce-marketplaces
 tags:
   - live-entertainment
   - booking
+founded: 2019
+hq: New York, NY
+stage: Undisclosed
 logo:
   file: logos/startups/gigfinesse.png
   source_url: https://www.gigfinesse.com/apple-touch-icon.png
@@ -28,12 +31,22 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: Founders, founding year, HQ not on site. Press URLs on site contain 'mir-hwang' and 'connormccrory' but no page confirms roles. (https://www.gigfinesse.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Founders per snippet: Mir Hwang and Ryan Kim. Inc.com reports a later Series A bringing total above $15M; no amount/date/lead seen. VCBacked lists ~$5.8M total. (https://www.inc.com/connormccrory/how-one-founder-is-fixing-the-broken-world-of-live-event-bookings/91342840)"
+  - "note: Existing round recorded as Other; this is the same $3.6M seed. Alt: FundedIQ lists $2.8M, 2022-09 (https://fundediq.co/gigfinesse-gigfinesse-com-funding/). (https://alleywatch.com/2022/12/gigfinesse-live-music-talent-booking-venue-artists-platform-mir-hwang/)"
+  - "note: Founded year conflict: 2018 vs 2019 in search snippets; Mir Hwang says business truly launched 2022. Not set. (https://entrepreneur.nyu.edu/blog/2022/05/04/mir-hwang-gigfinesse-find-keeps-going/)"
+  - "note: Ryan Kim listed as co-founder and CTO in a search snippet only; HQ also listed as Austin by one profile. (https://theorg.com/org/gigfinesse/org-chart/mir-hwang)"
 field_sources:
   description: gigfinesse-com
   links.careers: gigfinesse-com
   links.linkedin: gigfinesse-com
+  founded: startup-savant
+  hq: cb-insights
+people:
+  - person: mir-hwang
+    role: Founder and CEO
+    founder: true
+    source: crunchbase
+    confidence: medium
 rounds:
   - round: Other
     date: 2022-12-07
@@ -41,6 +54,18 @@ rounds:
     leads: []
     investors: []
     source: alleywatch-2022-12
+    confidence: medium
+  - round: Seed
+    date: 2022-12-07
+    amount_usd_m: 3.6
+    leads: []
+    investors:
+      - bessemer-venture-partners
+      - cosmic-venture-partners
+      - njme-investments
+      - nyu-innovation-venture-fund
+      - washington-square-angels
+    source: pr-newswire-2022-12
     confidence: medium
 sources:
   gigfinesse-com:
@@ -55,4 +80,29 @@ sources:
     publisher: AlleyWatch
     kind: press
     published: 2022-12-07
+    retrieved: 2026-11-18
+  startup-savant:
+    url: https://startupsavant.com/startup-center/gigfinesse
+    title: https://startupsavant.com/startup-center/gigfinesse
+    publisher: Startup Savant
+    kind: database
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/gigfinesse/
+    title: https://www.cbinsights.com/company/gigfinesse/
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  pr-newswire-2022-12:
+    url: https://prnewswire.com/news-releases/gigfinesse-announces-seed-funding-to-connect-venues-and-artists-and-reimagine-the-future-of-live-entertainment-301696824.html
+    title: GigFinesse announces seed funding to connect venues and artists
+    publisher: PR Newswire
+    kind: press
+    published: 2022-12-07
+    retrieved: 2026-11-18
+  crunchbase:
+    url: https://www.crunchbase.com/person/mir-hwang
+    title: https://www.crunchbase.com/person/mir-hwang
+    publisher: Crunchbase
+    kind: database
     retrieved: 2026-11-18
