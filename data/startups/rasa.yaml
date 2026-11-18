@@ -1,18 +1,28 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: rasa
 name: Rasa
 one_liner: Agent platform for product teams building customer-facing AI
+description: |-
+  Rasa is an agent building platform for AI product teams. Its products include CALM, Chat, Enterprise RAG, NLU, Voice and Orchestration, and a free Developer Edition.
+
+  The site lists case studies with Providence Health, N26, Swisscom, Albert Heijn and nib insurance, and names Andreessen Horowitz, PayPal Ventures, Accel, Basis Set Ventures and StepStone Group as investors.
 category: developer-tools
 tags:
   - conversational-ai
   - agents
+founded: 2016
+stage: Series B
 logo:
   file: logos/startups/rasa.png
   source_url: https://cdn.prod.website-files.com/68e69c204ba0666edacc94b1/6abd2eb4e7edd7ec2d21cb68_favicon.png
   retrieved: 2026-11-18
 links:
   website: https://rasa.com/
+  x: https://x.com/Rasa_HQ/
+  linkedin: https://www.linkedin.com/company/rasa
+  github: https://github.com/RasaHQ/
+  youtube: https://www.youtube.com/channel/UCJ0V6493mLvqdiVwOKWBODQ
 last_verified: 2026-11-17
 source: rasa-com
 confidence: high
@@ -25,9 +35,39 @@ found_via:
     retrieved: 2026-11-17
 review:
   - wikidata_ambiguous
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Release says total $40M as of June 2020, including a 2019 Series A. Search results mention a later $30M Series C and Series A led by Accel; those pages were not opened, so not recorded. (https://prnewswire.com/news-releases/rasa-raises-26m-in-series-b-funding-led-by-andreessen-horowitz-301081571.html)"
+  - "note: About page does not state a founding year; it says 'In 2016, we built Rasa NLU to give developers control over their language understanding.' Founded left empty. (https://rasa.com/about)"
+field_sources:
+  founded: rasa-2020-06
+  description: rasa
+  links.x: rasa-com
+  links.linkedin: rasa-com
+  links.github: rasa-com
+  links.youtube: rasa-com
+people:
+  - person: alan-nichol
+    role: Co-Founder & CTO
+    founder: true
+    source: rasa
+    confidence: high
+  - person: melissa-gordon
+    role: Chief Executive Officer
+    founder: false
+    source: rasa
+    confidence: high
+rounds:
+  - round: Series B
+    date: 2020-06-23
+    amount_usd_m: 26
+    leads:
+      - andreessen-horowitz
+    investors:
+      - accel
+      - 468-capital
+      - basis-set-ventures
+      - mango-capital
+    source: rasa-2020-06
+    confidence: high
 sources:
   rasa-com:
     url: https://rasa.com/
@@ -35,3 +75,16 @@ sources:
     publisher: rasa.com
     kind: company
     retrieved: 2026-11-18
+  rasa-2020-06:
+    url: https://prnewswire.com/news-releases/rasa-raises-26m-in-series-b-funding-led-by-andreessen-horowitz-301081571.html
+    title: https://prnewswire.com/news-releases/rasa-raises-26m-in-series-b-funding-led-by-andreessen-horowitz-301081571.html
+    publisher: Rasa
+    kind: company
+    published: 2020-06-23
+    retrieved: 2026-11-17
+  rasa:
+    url: https://rasa.com/about
+    title: https://rasa.com/about
+    publisher: Rasa
+    kind: company
+    retrieved: 2026-11-17

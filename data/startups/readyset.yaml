@@ -3,6 +3,10 @@ tier: discovered
 id: readyset
 name: ReadySet
 one_liner: SQL caching layer for MySQL and PostgreSQL that keeps results in sync
+description: |-
+  Readyset builds database acceleration for AI workloads. It sits between the application and the database, caches frequently run queries at the SQL layer and keeps cached results updated as source data changes, without schema changes or application rewrites.
+
+  The company's site states that Readyset outruns MySQL by 3x and Postgres by 2x on the same hardware, with p95 latency under 2.3 ms. A launch post says it was fueled by $28M from top VCs.
 category: developer-tools
 tags:
   - database
@@ -21,9 +25,24 @@ found_via:
     url: https://www.indexventures.com/companies/
     retrieved: 2026-11-17
 review:
-  - needs description
+  - "note: Founded year not found on an opened page. Search-result summaries say 2020 (one says 2019) from directories; nothing opened, so not recorded."
+  - "note: Nasdaq press release fetch timed out. (https://www.nasdaq.com/press-release/readyset-raises-$29m-for-a-sql-caching-engine-that-empowers-developers-to-build)"
+  - "note: TechCrunch headline says $29M; article body says $24M Series A plus a previously undisclosed $4.9M seed, total $28.9M. Several angels also joined, not named in the fetched text."
+  - "note: No founders, founding year or HQ on the pages opened; the launch post says its author and Jon Gjengset 'decided to start Readyset' but the author is unnamed. (https://readyset.io/blog/introducing-readyset)"
+  - "note: Launch post says $28M while its TechCrunch link refers to $29M. (https://readyset.io/blog/introducing-readyset)"
   - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+field_sources:
+  description: readyset-io
+rounds:
+  - round: Series A
+    date: 2022-04-05
+    amount_usd_m: 24
+    leads:
+      - index-ventures
+    investors:
+      - amplify-partners
+    source: techcrunch-2022-04
+    confidence: high
 sources:
   readyset-io:
     url: https://readyset.io/
@@ -31,3 +50,10 @@ sources:
     publisher: readyset.io
     kind: company
     retrieved: 2026-11-18
+  techcrunch-2022-04:
+    url: https://techcrunch.com/2022/04/05/readyset-raises-29m-to-expedite-access-to-enterprise-scale-app-data
+    title: https://techcrunch.com/2022/04/05/readyset-raises-29m-to-expedite-access-to-enterprise-scale-app-data
+    publisher: TechCrunch
+    kind: press
+    published: 2022-04-05
+    retrieved: 2026-11-17
