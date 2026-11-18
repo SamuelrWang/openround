@@ -24,14 +24,48 @@ found_via:
 review:
   - "note: No funding or founding facts found; RSS search returned only Multicoin/OpenEden pages. (https://news.google.com/rss/search?q=UXD+Protocol+raised)"
   - "note: Homepage fetch returned title only; no founders, year or HQ found. Web search budget exhausted. (https://uxd.fi/)"
+  - "note: Founded year conflicts across search results (2017 vs 2021, founder Kento per Decrypt); none confirmed on an opened page. (https://decrypt.co/80025/solana-stablecoin-uxd-raises-3m-aims-expand-defi-outside-ethereum)"
+  - "note: The Block (2024-08-19): UXD DAO voting on sunsetting the stablecoin; status question. CB Insights lists founded 2017, Dubai (low confidence, not recorded). (https://www.theblock.co/news/markets/2024-08-19-solana-based-uxd-protocols-dao-is-voting-on-whether-to-sunset-its-stablecoin-311950)"
   - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "not promoted: no inclusion signal"
 field_sources:
   description: uxd-fi
+people:
+  - person: kento
+    role: Founder
+    founder: true
+    source: decrypt
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2021-09-02
+    amount_usd_m: 3
+    leads:
+      - multicoin-capital
+    investors:
+      - alameda-research
+      - cms-holdings
+      - defiance-capital
+      - solana-foundation
+    source: coindesk-2021-09
+    confidence: medium
 sources:
   uxd-fi:
     url: https://uxd.fi/
     title: UXD Protocol — one-liner source
     publisher: uxd.fi
     kind: company
+    retrieved: 2026-11-18
+  coindesk-2021-09:
+    url: https://hotfix.coindesk.com/business/2021/09/02/uxd-raises-3m-to-bring-algorithmic-stablecoins-to-solana
+    title: UXD raises $3M to bring algorithmic stablecoins to Solana
+    publisher: CoinDesk
+    kind: press
+    published: 2021-09-02
+    retrieved: 2026-11-18
+  decrypt:
+    url: https://decrypt.co/80025/solana-stablecoin-uxd-raises-3m-aims-expand-defi-outside-ethereum
+    title: https://decrypt.co/80025/solana-stablecoin-uxd-raises-3m-aims-expand-defi-outside-ethereum
+    publisher: Decrypt
+    kind: press
     retrieved: 2026-11-18

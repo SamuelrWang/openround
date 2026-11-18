@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: the-graph
 name: The Graph
 one_liner: Indexing protocol for organizing and querying blockchain data with GraphQL
@@ -11,6 +11,8 @@ category: crypto
 tags:
   - indexing
   - data
+founded: 2018
+stage: Undisclosed
 logo:
   file: logos/startups/the-graph.png
   source_url: https://storage.thegraph.com/favicons/256x256.png
@@ -36,12 +38,53 @@ found_via:
 review:
   - "note: No funding round found in news feed. (https://news.google.com/rss/search?q=%22The+Graph%22+protocol+raised+funding)"
   - "note: No founders, founded year or HQ on thegraph.com; Wikipedia URL 404. (https://thegraph.com/)"
-  - "not promoted: no sourced founding year"
+  - "note: 2020 raise was a SAFT token sale. Co-founders per Wikipedia: Yaniv Tal, Brandon Ramirez, Jannis Pohlmann. (https://en.wikipedia.com/wiki/The_Graph)"
+  - "note: A later $205M ecosystem fund exists (Blockworks); not a company equity round, not recorded. (https://blockworks.co/news/investors-bolster-the-graph-with-205m-ecosystem-fund)"
+  - "note: altFINS lists 2017 and adds Tegan Kline as founder; Wikipedia and Coinranking say 2018. (https://altfins.com/crypto-screener/grt-the_graph)"
 field_sources:
   description: thegraph-com
   links.x: thegraph-com
   links.linkedin: thegraph-com
   links.github: thegraph-com
+  founded: wikipedia
+people:
+  - person: yaniv-tal
+    role: Co-founder
+    founder: true
+    source: wikipedia-2
+    confidence: medium
+  - person: brandon-ramirez
+    role: Co-founder
+    founder: true
+    source: wikipedia-2
+    confidence: medium
+  - person: jannis-pohlmann
+    role: Co-founder
+    founder: true
+    source: wikipedia-2
+    confidence: medium
+rounds:
+  - round: Other
+    date: 2020-06-30
+    amount_usd_m: 5
+    leads: []
+    investors:
+      - framework-ventures
+      - parafi-capital
+      - coinbase-ventures
+      - digital-currency-group
+      - multicoin-capital
+      - dtc-capital
+    source: the-graph-2020-06
+    confidence: high
+  - round: Seed
+    date: 2019-01-28
+    amount_usd_m: 2.5
+    leads:
+      - multicoin-capital
+    investors: []
+    source: coindesk-2019-01
+    confidence: medium
 programs:
   - program: south-park-commons
     source: south-park-commons
@@ -57,5 +100,31 @@ sources:
     url: https://www.southparkcommons.com/companies/the-graph
     title: South Park Commons portfolio company page
     publisher: South Park Commons
+    kind: database
+    retrieved: 2026-11-18
+  wikipedia:
+    url: https://en.wikipedia.com/wiki/The_Graph
+    title: https://en.wikipedia.com/wiki/The_Graph
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-18
+  coindesk-2019-01:
+    url: https://coindesk-coindesk-prod.cdn.arcpublishing.com/markets/2019/01/28/multicoin-capital-leads-25-million-seed-round-for-blockchain-data-index/
+    title: Multicoin Capital Leads $2.5 Million Seed Round for Blockchain Data Index
+    publisher: CoinDesk
+    kind: press
+    published: 2019-01-28
+    retrieved: 2026-11-18
+  the-graph-2020-06:
+    url: https://thegraph.com/blog/funding-announcement
+    title: The Graph Raises $5M From Strategic Supporters to Decentralize the Query Layer of DeFi and Web3
+    publisher: The Graph
+    kind: company
+    published: 2020-06-30
+    retrieved: 2026-11-18
+  wikipedia-2:
+    url: https://en.wikipedia.org/wiki/The_Graph
+    title: https://en.wikipedia.org/wiki/The_Graph
+    publisher: Wikipedia
     kind: database
     retrieved: 2026-11-18

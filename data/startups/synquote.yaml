@@ -28,15 +28,39 @@ found_via:
 review:
   - "note: No funding coverage found for Synquote/synq.xyz; the only feed hit (CryptoRank 'Flood') is a different company. (https://news.google.com/rss/search?q=Synquote+OR+SYNQ+crypto+trading+raised)"
   - "note: No founders, founded year or HQ on synq.xyz; footer 2025 is a copyright, not a founding date. (https://www.synq.xyz/)"
+  - "note: Cross-check: CB Insights lists total $3.05M over 3 rounds; AlphaGrowth lists $5.6M (appears to double-count the seed). Not recorded. (https://www.cbinsights.com/company/synquote/financials)"
+  - "note: Existing record uses website synq.xyz; the CoinDesk article describes Synquote as an options DEX (founder Ahmed Attia per search snippet). Link of synq.xyz to Synquote not confirmed beyond the existing page. (https://ca.finance.yahoo.com/news/crypto-options-trading-startup-synquote-160000630.html)"
+  - "note: No founders, founded year or HQ found. Searches for synq.xyz returned only Synquote seed coverage (CoinDesk 2022-09-13: $2.8M seed from Initialized, Polygon; Seedtable lists Initialized as lead); no page links synq.xyz to the founders. (https://hotfix.coindesk.com/business/2022/09/13/crypto-options-trading-startup-synquote-raises-28m-from-initialized-polygon)"
   - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "not promoted: no inclusion signal"
 field_sources:
   description: synq-xyz
   links.x: synq-xyz
+rounds:
+  - round: Seed
+    date: 2022-09-13
+    amount_usd_m: 2.8
+    leads:
+      - initialized-capital
+    investors:
+      - coinbase-ventures
+      - cmt-digital
+      - polygon-2
+      - ryan-selkis
+      - alliancedao
+    source: coindesk-via-yahoo-finance-2022-09
+    confidence: medium
 sources:
   synq-xyz:
     url: https://www.synq.xyz/
     title: Synquote — one-liner source
     publisher: synq.xyz
     kind: company
+    retrieved: 2026-11-18
+  coindesk-via-yahoo-finance-2022-09:
+    url: https://ca.finance.yahoo.com/news/crypto-options-trading-startup-synquote-160000630.html
+    title: Crypto Options Trading Startup Synquote Raises $2.8M From Initialized, Polygon
+    publisher: CoinDesk (via Yahoo Finance)
+    kind: press
+    published: 2022-09-13
     retrieved: 2026-11-18

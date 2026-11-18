@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: true-markets
 name: True Markets
 one_liner: Tokenized markets for stocks, perpetuals and crypto with self-custody trading
@@ -11,10 +11,13 @@ category: crypto
 tags:
   - tokenized-stocks
   - perps
+founded: 2024
+stage: Undisclosed
 logo:
   file: logos/startups/true-markets.svg
   source_url: https://truemarkets.co/favicon.svg
   retrieved: 2026-11-18
+total_raised_usd_m: 20
 links:
   website: https://truemarkets.co/
 last_verified: 2026-11-17
@@ -30,9 +33,24 @@ review:
   - "note: Round series and investors not stated in feed headline."
   - "note: Token/NFT sale, not equity; headline names Truemarkets, may be earlier incarnation of same company; not confirmed."
   - "note: No founders, founding year or HQ on truemarkets.co; /about returns 404. (https://truemarkets.co/about)"
-  - "not promoted: no sourced founding year"
+  - "note: Earlier seed of $9M (Reciprocal Ventures etc.) mentioned in coverage; date not stated, not recorded as round. (https://finance.yahoo.com/news/true-markets-raises-11m-series-140000346.html)"
+  - "note: Founders per coverage: Vishal Gupta (CEO), Patrick McCreary. (https://fortune.com/crypto/2025/05/20/true-markets-truex-vishal-gupta-crypto-solana-exchange/)"
+  - "note: Founded 2024 comes from a search snippet of coverage of the $11M Series A (May 2025); not fully opened. (https://www.silicon.co.uk/press-release/true-markets-raises-11-million-and-launches-stablecoin-native-defi-trading-app)"
 field_sources:
   description: truemarkets-co
+  total_raised_usd_m: business-wire-2025-05
+  founded: silicon-uk-press-release
+people:
+  - person: vishal-gupta
+    role: Co-founder and CEO
+    founder: true
+    source: fortune
+    confidence: medium
+  - person: patrick-mccreary
+    role: Co-founder
+    founder: true
+    source: business-wire
+    confidence: medium
 rounds:
   - round: Other
     date: 2025-05-20
@@ -41,6 +59,20 @@ rounds:
     investors: []
     source: fortune-2025-05
     confidence: medium
+  - round: Series A
+    date: 2025-05-20
+    amount_usd_m: 11
+    leads:
+      - accomplice
+      - rre-ventures
+    investors:
+      - reciprocal-ventures
+      - variant
+      - paypal-ventures
+      - paxos-ventures
+      - solana-foundation
+    source: business-wire-2025-05
+    confidence: high
   - round: Other
     date: 2024-11-21
     amount_usd_m: 4
@@ -61,4 +93,29 @@ sources:
     publisher: Fortune
     kind: press
     published: 2025-05-20
+    retrieved: 2026-11-18
+  business-wire-2025-05:
+    url: https://www.businesswire.com/news/home/20250519507974/en
+    title: https://www.businesswire.com/news/home/20250519507974/en
+    publisher: Business Wire
+    kind: press
+    published: 2025-05-20
+    retrieved: 2026-11-18
+  silicon-uk-press-release:
+    url: https://www.silicon.co.uk/press-release/true-markets-raises-11-million-and-launches-stablecoin-native-defi-trading-app
+    title: https://www.silicon.co.uk/press-release/true-markets-raises-11-million-and-launches-stablecoin-native-defi-trading-app
+    publisher: Silicon UK press release
+    kind: press
+    retrieved: 2026-11-18
+  fortune:
+    url: https://fortune.com/crypto/2025/05/20/true-markets-truex-vishal-gupta-crypto-solana-exchange/
+    title: https://fortune.com/crypto/2025/05/20/true-markets-truex-vishal-gupta-crypto-solana-exchange/
+    publisher: Fortune
+    kind: press
+    retrieved: 2026-11-18
+  business-wire:
+    url: https://www.businesswire.com/news/home/20250519507974/en/True-Markets-Raises-11-Million-and-Launches-Stablecoin-Native-DeFi-Trading-App/
+    title: https://www.businesswire.com/news/home/20250519507974/en/True-Markets-Raises-11-Million-and-Launches-Stablecoin-Native-DeFi-Trading-App/
+    publisher: Business Wire
+    kind: press
     retrieved: 2026-11-18

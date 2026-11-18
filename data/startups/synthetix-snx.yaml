@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: synthetix-snx
 name: Synthetix (SNX)
 one_liner: Onchain perpetual futures trading protocol on Ethereum
@@ -11,6 +11,8 @@ category: crypto
 tags:
   - perps
   - derivatives
+founded: 2018
+stage: Undisclosed
 logo:
   file: logos/startups/synthetix-snx.svg
   source_url: https://synthetix.io/favicon/favicon.svg
@@ -28,15 +30,62 @@ found_via:
 review:
   - "note: Only a CryptoRank ICO review headline (2020-08-04) found; amount not stated in feed. 'Synthetix Mind' fraud article is a different company. (https://news.google.com/rss/search?q=Synthetix+raised+funding+round)"
   - "note: No founders, founded year or HQ on synthetix.io; Wikipedia article URL 404. (https://synthetix.io/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Both rounds were token (SNX) purchases from the foundation/DAO treasury, not equity; sources differ on mechanism. (https://cryptobriefing.com/synthetix-announced-12-million-funding-top-vcs)"
+  - "note: Aggregator lists a $20M round in March 2023 (DFW Labs); not opened, not recorded. (https://www.vcbacked.co/company/synthetix)"
+  - "note: Search snippet says Warwick set up Havven (later Synthetix) via ICO in February 2018; Warwick told The Defiant it launched April 2018. Year 2018 consistent. (https://thedefiant.io/newsletter/archive/-synthetixs-kain-warwick-what-it)"
 field_sources:
   description: synthetix-io
   links.x: synthetix-io
+  founded: cointelegraph
+people:
+  - person: kain-warwick
+    role: Founder
+    founder: true
+    source: cointelegraph
+    confidence: medium
+rounds:
+  - round: Other
+    date: 2021-02-17
+    amount_usd_m: 12
+    leads:
+      - paradigm
+    investors:
+      - coinbase-ventures
+      - iosg-ventures
+    source: global-venturing-2021-02
+    confidence: medium
+  - round: Other
+    date: 2019-10-29
+    amount_usd_m: 3.8
+    leads:
+      - framework-ventures
+    investors: []
+    source: the-block-2019-10
+    confidence: medium
 sources:
   synthetix-io:
     url: https://synthetix.io/
     title: Synthetix (SNX) — one-liner source
     publisher: synthetix.io
     kind: company
+    retrieved: 2026-11-18
+  cointelegraph:
+    url: https://cointelegraph.com/sponsored/special-projects/top-people-in-crypto-and-blockchain/2022/kain-warwick/
+    title: https://cointelegraph.com/sponsored/special-projects/top-people-in-crypto-and-blockchain/2022/kain-warwick/
+    publisher: Cointelegraph
+    kind: press
+    retrieved: 2026-11-18
+  the-block-2019-10:
+    url: https://www.theblock.co/news/defi/2019-10-29-defi-project-synthetix-raises-3-8m-from-framework-ventures-44994
+    title: DeFi project Synthetix raises $3.8M from Framework Ventures
+    publisher: The Block
+    kind: press
+    published: 2019-10-29
+    retrieved: 2026-11-18
+  global-venturing-2021-02:
+    url: https://globalventuring.com/blog/2021/02/17/synthetix-gets-12m/?format=md
+    title: Synthetix gets $12m
+    publisher: Global Venturing
+    kind: press
+    published: 2021-02-17
     retrieved: 2026-11-18
