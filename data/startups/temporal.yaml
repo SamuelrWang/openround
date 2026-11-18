@@ -22,13 +22,55 @@ logo:
 valuation_usd_m: 5000
 links:
   website: https://temporal.io
+  careers: https://temporal.io/careers
+  github: https://github.com/temporalio/temporal
 ats:
   type: ashby
   board: temporal
 last_verified: 2026-11-17
 source: rd
 confidence: medium
+review:
+  - "note: Series E valuation of $12.55B: page does not say pre- or post-money, so not put on the round; the tracker's recorded $5B valuation (Series D) is now superseded by this. (https://temporal.io/blog/temporal-raises-usd550m-series-e-at-usd12-55b-valuation-ai)"
+  - "note: Co-lead conflict: Temporal blog says co-led by Lightspeed and names Wellington, Goldman Sachs Alternatives Growth Equity, Tiger Global in same sentence without roles; search snippets (not opened) from Unite.ai and SiliconANGLE name Lightspeed and Wellington as co-leads. (https://temporal.io/blog/temporal-raises-usd550m-series-e-at-usd12-55b-valuation-ai)"
+  - "note: GeekWire (search snippet, not opened) says total capital raised is $1.2B after Series E; not recorded as a field. (https://www.geekwire.com/2026/temporal-raises-550m-hits-12-55b-valuation-as-agentic-ai-wave-fuels-massive-growth/)"
+  - "note: Headline-only: $105M secondary led by GIC at $2.5B valuation, 2025-10-01 (Business Wire). Secondary, not recorded as a round. (https://news.google.com/rss/search?q=Temporal+Technologies+founded)"
+  - "note: Founded year not stated on about page or Series E post (post says co-founders left Uber in 2019); existing 2019 unchanged. (https://temporal.io/about)"
+  - "note: About page states no founding year, HQ, X or LinkedIn link; founded 2019 from Madrona article. (https://temporal.io/about)"
+field_sources:
+  links.careers: temporal
+  links.github: temporal
+people:
+  - person: samar-abbas
+    role: CEO
+    founder: true
+    source: temporal
+    confidence: high
+  - person: maxim-fateev
+    role: CTO
+    founder: true
+    source: temporal
+    confidence: high
 rounds:
+  - round: Series E
+    date: 2026-09-14
+    amount_usd_m: 550
+    leads:
+      - lightspeed-venture-partners
+    investors:
+      - wellington-management
+      - growth-equity-at-goldman-sachs-alternatives
+      - tiger-global-2
+      - t-rowe-price
+      - sv-angel
+      - a16z
+      - sequoia
+      - index
+      - gic
+      - sapphire-ventures
+      - amplify
+    source: temporal-2026-09
+    confidence: high
   - round: Series D
     date: 2026-02-17
     amount_usd_m: 300
@@ -42,6 +84,16 @@ rounds:
       - sequoia-capital
     source: rd
     confidence: high
+  - round: Series C
+    date: 2025-03-31
+    amount_usd_m: 146
+    valuation_usd_m: 1720
+    valuation_basis: post
+    leads:
+      - tiger-global-2
+    investors: []
+    source: temporal-2025-03
+    confidence: high
 sources:
   rd:
     url: https://www.businesswire.com/news/home/20260217453156/en
@@ -50,3 +102,23 @@ sources:
     kind: company
     published: 2026-02-17
     retrieved: 2026-11-17
+  temporal:
+    url: https://temporal.io/about
+    title: https://temporal.io/about
+    publisher: Temporal
+    kind: company
+    retrieved: 2026-11-18
+  temporal-2026-09:
+    url: https://temporal.io/blog/temporal-raises-usd550m-series-e-at-usd12-55b-valuation-ai
+    title: Temporal raises $550M at a $12.55B valuation as demand grows for reliable AI infrastructure
+    publisher: Temporal
+    kind: company
+    published: 2026-09-14
+    retrieved: 2026-11-18
+  temporal-2025-03:
+    url: https://temporal.io/blog/temporal-series-c-announcement
+    title: Temporal raises $146M Series C to power the future of durable applications
+    publisher: Temporal
+    kind: company
+    published: 2025-03-31
+    retrieved: 2026-11-18
