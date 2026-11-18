@@ -1,18 +1,29 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: conduktor
 name: Conduktor
 one_liner: Kafka console, GitOps and proxy controls for platform teams
+description: |-
+  Conduktor is a Kafka control plane and data plane for platform teams, sitting in front of existing Kafka infrastructure to add security, governance and cost controls. Its site says it is self-hosted and does not take ownership of customer data.
+
+  The site names customers including Deloitte, IKEA, Honda, Lufthansa, Air France and ING, and lists offices in London and New York.
 category: developer-tools
 tags:
   - kafka
   - streaming
+founded: 2020
+stage: Series B
 logo:
   file: logos/startups/conduktor.png
   source_url: https://www.conduktor.io/assets/icon-512.png
   retrieved: 2026-11-18
 links:
   website: https://www.conduktor.io/
+  careers: https://www.conduktor.io/careers
+  x: https://x.com/getconduktor
+  linkedin: https://www.linkedin.com/company/conduktor/
+  github: https://github.com/conduktor
+  youtube: https://www.youtube.com/channel/UCTr4J1unmW5QKJ14M6aPYdQ
 last_verified: 2026-11-17
 source: conduktor-io
 confidence: high
@@ -21,9 +32,55 @@ found_via:
     url: https://www.accel.com/companies
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Series B blog states no total raised or valuation; Dealroom snippet lists a $120M valuation, not recorded. (https://conduktor.io/blog/conduktor-secures-30-million-series-b-to-lead-the-future-of-streaming-data-management)"
+  - "note: About page names offices in London and New York but no single HQ; hq not recorded. (https://www.conduktor.io/about)"
+  - "note: Accel investment note lists Maarek as CMO; company about page says Chief Evangelist. Third-party profiles say 2019 founding; own page says 2020. (https://accel.com/news/developing-and-managing-kafka-with-confidence-our-investment-in-conduktor)"
+field_sources:
+  founded: conduktor
+  description: conduktor-io
+  links.careers: conduktor-io
+  links.x: conduktor-io
+  links.linkedin: conduktor-io
+  links.github: conduktor-io
+  links.youtube: conduktor-io
+people:
+  - person: nicolas-orban
+    role: CEO
+    founder: true
+    source: conduktor
+    confidence: high
+  - person: ste-phane-derosiaux
+    role: CTO
+    founder: true
+    source: conduktor
+    confidence: high
+  - person: ste-phane-maarek
+    role: Chief Evangelist
+    founder: true
+    source: conduktor
+    confidence: high
+rounds:
+  - round: Series B
+    date: 2024-11-12
+    amount_usd_m: 30
+    leads:
+      - rtp-global
+    investors:
+      - m12-2
+      - ansa
+      - accel
+    source: conduktor-2024-11
+    confidence: high
+  - round: Series A
+    date: 2021-11-22
+    amount_usd_m: 20
+    leads:
+      - accel
+    investors:
+      - frontline-ventures
+      - aglae-ventures
+    source: venturebeat-2021-11
+    confidence: high
 sources:
   conduktor-io:
     url: https://www.conduktor.io/
@@ -31,3 +88,23 @@ sources:
     publisher: conduktor.io
     kind: company
     retrieved: 2026-11-18
+  conduktor:
+    url: https://www.conduktor.io/about
+    title: About Conduktor
+    publisher: Conduktor
+    kind: company
+    retrieved: 2026-11-17
+  venturebeat-2021-11:
+    url: https://venturebeat.com/business/conduktor-which-brings-a-user-friendly-gui-to-apache-kafka-nabs-20m
+    title: Conduktor, which brings a user-friendly GUI to Apache Kafka, nabs $20M
+    publisher: VentureBeat
+    kind: press
+    published: 2021-11-22
+    retrieved: 2026-11-17
+  conduktor-2024-11:
+    url: https://conduktor.io/blog/conduktor-secures-30-million-series-b-to-lead-the-future-of-streaming-data-management
+    title: Conduktor Secures $30 Million Series B
+    publisher: Conduktor
+    kind: company
+    published: 2024-11-12
+    retrieved: 2026-11-17

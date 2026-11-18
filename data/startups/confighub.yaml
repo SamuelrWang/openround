@@ -1,12 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: confighub
 name: ConfigHub
 one_liner: Control system coordinating changes by people and agents to live systems
+description: |-
+  ConfigHub is a SaaS product for managing software configuration data. It initially targets Kubernetes DevOps tools such as Helm, Argo, Flux, Terraform and OpenTofu, keeping configuration data in a single database with a live view of what the system is doing.
+
+  ConfigHub emerged from stealth on March 26, 2025 with $4 million in funding from investors including Crane Venture Partners, Encoded Ventures, Pear VC and Poolside CEO Jason Warner.
 category: developer-tools
 tags:
   - devops
   - agents
+founded: 2024
+stage: Pre-seed
 logo:
   file: logos/startups/confighub.svg
   source_url: https://confighub.com/favicon.svg
@@ -22,9 +28,40 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: TechCrunch names Crane, Encoded, Pear VC and Poolside CEO Jason Warner as investors, no round label; SiliconANGLE says pre-seed. (https://techcrunch.com/2025/03/26/cloud-veterans-launch-confighub-to-fix-configuration-hell)"
+  - "note: Article says the three teamed up to start ConfigHub but does not use the word founder or co-founder for them, so founder set false pending a page that does. (https://techcrunch.com/2025/03/26/cloud-veterans-launch-confighub-to-fix-configuration-hell)"
+  - "note: confighub.com homepage fetch returned only a title (control system for agentic software operations); no team or footer links seen. (https://confighub.com/)"
+field_sources:
+  founded: techcrunch-2025-03
+  description: techcrunch-2025-03
+people:
+  - person: alexis-richardson
+    role: CEO
+    founder: false
+    source: techcrunch-2025-03
+    confidence: medium
+  - person: brian-grant
+    role: CTO
+    founder: false
+    source: techcrunch-2025-03
+    confidence: medium
+  - person: jesper-joergensen
+    role: CPO
+    founder: false
+    source: techcrunch-2025-03
+    confidence: medium
+rounds:
+  - round: Pre-seed
+    date: 2025-03-26
+    amount_usd_m: 4
+    leads: []
+    investors:
+      - crane-venture-partners
+      - pear-vc
+      - encoded-ventures
+      - jason-warner
+    source: siliconangle-2025-03
+    confidence: high
 sources:
   confighub-com:
     url: https://confighub.com/
@@ -32,3 +69,17 @@ sources:
     publisher: confighub.com
     kind: company
     retrieved: 2026-11-18
+  techcrunch-2025-03:
+    url: https://techcrunch.com/2025/03/26/cloud-veterans-launch-confighub-to-fix-configuration-hell
+    title: Cloud veterans launch ConfigHub to fix configuration hell
+    publisher: TechCrunch
+    kind: press
+    published: 2025-03-26
+    retrieved: 2026-11-17
+  siliconangle-2025-03:
+    url: https://siliconangle.com/2025/03/26/confighub-raises-4m-try-bring-order-chaotic-mass-configuration-files-prop-web/
+    title: ConfigHub raises $4M to try to bring order to the chaotic mass of configuration files
+    publisher: SiliconANGLE
+    kind: press
+    published: 2025-03-26
+    retrieved: 2026-11-17
