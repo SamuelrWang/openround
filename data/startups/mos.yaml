@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: mos
 name: Mos
 one_liner: Scholarship search app helping college students find and win financial aid
@@ -12,6 +12,8 @@ tags:
   - scholarships
   - financial-aid
 founded: 2017
+hq: San Francisco, CA
+stage: Series B
 logo:
   file: logos/startups/mos.png
   source_url: https://www.google.com/s2/favicons?domain=mos.com&sz=128
@@ -32,10 +34,56 @@ review:
   - "note: Sequoia company page lists Mos milestones 'Partnered 2020' and 'Acquired 2025', founder Amira Yahyaoui; possible acquisition not confirmed by an acquirer page. (https://www.sequoiacap.com/companies/mos/)"
   - "note: Lux Capital page says Lux invested in Mos in 2020; no amount or round. (https://www.luxcapital.com/companies/mos)"
   - "note: No founders, founded year or HQ on mos.com; about page 404. Search budget exhausted. (https://mos.com/)"
-  - "not promoted: no sourced round"
+  - "note: CB Insights snippet lists total raised $53M; no page states a total, not recorded. (https://www.cbinsights.com/company/mos)"
+  - "note: Sequoia portfolio lists Mos as 'Acquired 2025'; no buyer or press confirmation found (search snippet). (https://sequoiacap.com/?p=474)"
+  - "note: TechCrunch says the round values Mos at $400M; pre/post not stated, so left off the round. (https://techcrunch.com/2022/02/03/amira-yahyaoui-wants-mos-to-be-a-radical-fintech-startup/)"
+  - "note: Sequoia lists Mos as Acquired 2025, acquirer not named; status unconfirmed. (https://sequoiacap.com/companies/mos)"
 field_sources:
   founded: sequoia-capital
   description: mos-com
+  hq: startup-seeker
+people:
+  - person: amira-yahyaoui
+    role: Founder and CEO
+    founder: true
+    source: techcrunch
+    confidence: medium
+rounds:
+  - round: Series B
+    date: 2022-02-03
+    amount_usd_m: 40
+    leads:
+      - tiger-global-2
+    investors:
+      - sequoia-capital
+      - lux-capital
+      - emerson-collective
+      - plural-vc
+    source: techcrunch-2022-02
+    confidence: high
+  - round: Series A
+    date: 2020-05-13
+    amount_usd_m: 13
+    leads:
+      - sequoia
+    investors:
+      - emerson-collective
+      - lux-capital
+      - eric-yuan
+      - stephen-curry
+    source: built-in-sf-2020-05
+    confidence: medium
+  - round: Seed
+    date: 2019-05-07
+    amount_usd_m: 4
+    leads: []
+    investors:
+      - garrett-camp
+      - john-doerr
+      - base-ventures
+      - sweet-capital
+    source: tech-in-africa-2019-05
+    confidence: medium
 sources:
   mos-com:
     url: https://mos.com/
@@ -48,4 +96,37 @@ sources:
     title: https://www.sequoiacap.com/companies/mos/
     publisher: Sequoia Capital
     kind: company
+    retrieved: 2026-11-18
+  startup-seeker:
+    url: https://startup-seeker.com/company/mos~com
+    title: https://startup-seeker.com/company/mos~com
+    publisher: Startup Seeker
+    kind: database
+    retrieved: 2026-11-18
+  tech-in-africa-2019-05:
+    url: https://www.techinafrica.com/edtech-startup-mos-raises-4-million-seed-round/
+    title: Edtech startup mos raises 4 million seed round
+    publisher: Tech in Africa
+    kind: press
+    published: 2019-05-07
+    retrieved: 2026-11-18
+  built-in-sf-2020-05:
+    url: https://www.builtinsf.com/articles/mos-raises-13m-series-a
+    title: Financial Aid Startup Mos Nets $13M From Stephen Curry, Zoom CEO and Others
+    publisher: Built In SF
+    kind: press
+    published: 2020-05-13
+    retrieved: 2026-11-18
+  techcrunch-2022-02:
+    url: https://techcrunch.com/2022/02/03/amira-yahyaoui-wants-mos-to-be-a-radical-fintech-startup/
+    title: Amira Yahyaoui wants Mos to be a 'radical' fintech startup
+    publisher: TechCrunch
+    kind: press
+    published: 2022-02-03
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2019/04/08/human-rights-activist-amira-yahyaoui-is-battling-the-us-college-financial-aid-system
+    title: https://techcrunch.com/2019/04/08/human-rights-activist-amira-yahyaoui-is-battling-the-us-college-financial-aid-system
+    publisher: TechCrunch
+    kind: press
     retrieved: 2026-11-18

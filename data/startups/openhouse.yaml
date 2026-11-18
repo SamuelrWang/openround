@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: openhouse
 name: Openhouse
 one_liner: Preschool, daycare and extracurricular programs in Bangalore and Kolkata
@@ -13,6 +13,7 @@ tags:
   - daycare
 founded: 2018
 hq: Bangalore
+stage: Series A
 logo:
   file: logos/startups/openhouse.png
   source_url: https://framerusercontent.com/images/Ct0TcjYvoik9nxq6hqYTABpKQ.png
@@ -30,14 +31,38 @@ review:
   - "note: Amount INR 431.55M, no USD on page, amount_usd_m left off. Page also says raised Jan 2020; valuation INR 1.50 billion. Uplers snippet (unopened): $11M Series A Dec 2022; conflict unresolved. (https://www.uplers.com/company/openhouse-13752)"
   - "note: openhouse.school lists no founders or founded year. Search snippet (Preqin, not opened) names Akshay Rampuria, Louise Rumball, Yashovardhan Poddar; not recorded. (https://www.preqin.com/data/profile/asset/openhouse-technologies-private-limited/359732)"
   - "note: Site does not state HQ; Bangalore hub address (Indiranagar) listed; Kolkata also. (https://openhouse.school/)"
-  - "not promoted: no inclusion signal"
   - "note: No new page found; Accel and Uplers conflict on Series A remains unresolved. Accel page not found. (https://openhouse.school/)"
   - "note: Company site names no founders, founded year or HQ. Google News RSS lists YourStory (2021-03-14) article on Openhouse; page returned 403, not read. Preqin snippet naming Akshay Rampuria, Louise Rumball, Yashovardhan Poddar remains unopened, so not recorded. (https://www.preqin.com/data/profile/asset/openhouse-technologies-private-limited/359732)"
+  - "note: Conflict: Preqin/Bouncewatch also list an earlier Series A of INR ~431.55M on 2019-12-26 (Accel, Matrix Partners India, QED Innovation Labs, Blue Wolf); existing record keeps that. Total ~$17.07M across 3 rounds per Uplers. (https://www.uplers.com/company/openhouse-13752)"
+  - "note: Asugsv Summit snippet names Yashovardhan Poddar as co-founder with Akshay Rampuria; Preqin says founded in Kolkata, other sources Bengaluru. (https://asugsvsummit.com/speakers/yashovardhan-poddar)"
+  - "note: Preqin also names Louise Rumball as a founder; not recorded. (https://www.preqin.com/data/profile/asset/openhouse-technologies-private-limited/359732)"
+  - "alt: hq = Bangalore, India (https://www.uplers.com/company/openhouse-13752)"
 field_sources:
   founded: preqin
   description: openhouse-school
   hq: openhouse-school
+people:
+  - person: akshay-rampuria
+    role: Co-founder
+    founder: true
+    source: india-education-diary
+    confidence: medium
+  - person: yashovardhan-poddar
+    role: Co-founder
+    founder: true
+    source: india-education-diary
+    confidence: medium
 rounds:
+  - round: Series A
+    date: 2022-12-01
+    amount_usd_m: 11
+    leads: []
+    investors:
+      - gsv-ventures
+      - accel
+      - matrix-partners-india
+    source: bouncewatch-2022-12
+    confidence: medium
   - round: Series A
     date: 2019-12
     leads: []
@@ -60,4 +85,17 @@ sources:
     title: https://www.preqin.com/data/profile/asset/openhouse-technologies-private-limited/359732
     publisher: Preqin
     kind: database
+    retrieved: 2026-11-18
+  bouncewatch-2022-12:
+    url: https://www.bouncewatch.com/explore/startup/openhouse
+    title: Openhouse
+    publisher: Bouncewatch
+    kind: database
+    published: 2022-12-01
+    retrieved: 2026-11-18
+  india-education-diary:
+    url: https://indiaeducationdiary.in/?p=523870
+    title: https://indiaeducationdiary.in/?p=523870
+    publisher: India Education Diary
+    kind: press
     retrieved: 2026-11-18

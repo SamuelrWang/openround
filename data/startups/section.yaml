@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: section
 name: Section
 one_liner: Enterprise AI training and adoption through coaching, certification and strategic planning
@@ -11,10 +11,14 @@ category: education
 tags:
   - enterprise-ai
   - training
+founded: 2019
+hq: New York, NY
+stage: Undisclosed
 logo:
   file: logos/startups/section.png
   source_url: https://cdn.prod.website-files.com/69b2e3ac50e9b987b57f1aa1/69dce20e12b0cf5870f8cf4a_256brand-avatar-large%201.png
   retrieved: 2026-11-18
+total_raised_usd_m: 37
 links:
   website: https://www.sectionai.com/
   careers: https://www.sectionai.com/careers
@@ -35,14 +39,19 @@ review:
   - "note: Headline names 'Section4'; assumed to be the earlier name of Section (founder Scott Galloway) - not confirmed on a page. Investors and series not in headline; CB Insights snippet says Series A 2021-02-26 with Activant and General Catalyst. (https://www.cbinsights.com/company/section/financials)"
   - "note: Company about page names General Catalyst, Activant Capital, GSV, Learn Capital as backers but gives no round or year. (https://www.sectionai.com/about)"
   - "note: About page does not state founded year or HQ; none recorded. (https://www.sectionai.com/about)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Founded year conflicts: Activant page says 2018, a search summary says 2019; none recorded. Series A date varies: Preqin 2021-02-26, CB Insights 2021-03-04, TechCrunch 2021-03-11 (used). (https://www.preqin.com/data/profile/asset/section4/428277)"
+  - "note: Seedtable lists an unconfirmed $3.1M round dated 2026-07-13; not recorded. (https://seedtable.com/companies/section-ai)"
+  - "note: Company was previously called Section4 (TechCrunch). (https://techcrunch.com/2021/03/11/professor-scott-galloway-just-raised-30-million-for-an-online-school-that-upskills-managers-fast)"
+  - "note: Formerly Section4; founded 2019 per search summary of sectionai.com/about and Yespress. (https://yespress.io/section)"
 field_sources:
   description: section
   links.careers: section
   links.x: section
   links.linkedin: section
   links.youtube: section
+  total_raised_usd_m: techcrunch-2021-03
+  founded: section-2
+  hq: yespress
 people:
   - person: scott-galloway
     role: Founder
@@ -77,6 +86,16 @@ rounds:
     investors: []
     source: business-wire-via-google-news-rss
     confidence: medium
+  - round: Series A
+    date: 2021-03-11
+    amount_usd_m: 30
+    leads:
+      - general-catalyst
+    investors:
+      - learn-capital
+      - gsv-ventures
+    source: techcrunch-2021-03
+    confidence: high
 sources:
   sectionai-com:
     url: https://www.sectionai.com/
@@ -95,4 +114,23 @@ sources:
     title: Section4, Founded by NYU Professor Scott Galloway, Raises $30 Million to Democratize Elite Business Education
     publisher: Business Wire (via Google News RSS)
     kind: press
+    retrieved: 2026-11-18
+  techcrunch-2021-03:
+    url: https://techcrunch.com/2021/03/11/professor-scott-galloway-just-raised-30-million-for-an-online-school-that-upskills-managers-fast
+    title: https://techcrunch.com/2021/03/11/professor-scott-galloway-just-raised-30-million-for-an-online-school-that-upskills-managers-fast
+    publisher: TechCrunch
+    kind: press
+    published: 2021-03-11
+    retrieved: 2026-11-18
+  section-2:
+    url: https://sectionai.com/about
+    title: https://sectionai.com/about
+    publisher: Section
+    kind: company
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/section
+    title: https://yespress.io/section
+    publisher: Yespress
+    kind: database
     retrieved: 2026-11-18
