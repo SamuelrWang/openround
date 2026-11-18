@@ -1,12 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: ankorstore
 name: Ankorstore
 one_liner: Wholesale marketplace of independent European brands with extended payment terms
+description: |-
+  Ankorstore is a B2B marketplace that connects independent brands with physical retail stores, giving stores access to products not usually found on large e-commerce sites or in large chains.
+
+  Alven announced a EUR 6 million seed round co-led with other investors for the company in 2019.
 category: commerce-marketplaces
 tags:
   - wholesale
   - retail
+founded: 2019
+stage: Series C
 logo:
   file: logos/startups/ankorstore.svg
   source_url: https://cdn.ankorstore.com/ankorstore/favicon.svg
@@ -24,13 +30,103 @@ found_via:
     url: https://www.indexventures.com/companies/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Google News RSS lists a Mar 2026 CNBC headline about a '$5B startup' not clearly Ankorstore; no 2025-2026 round confirmed. (https://news.google.com/rss/search?q=Ankorstore+raised)"
+  - "note: Amount EUR 25M; page gives no USD figure. Page also shows unrelated dates 11 Dec 2025 / 27 Oct 2026 in metadata. (https://alven.co/news/ankorstore-raises-e25m-in-a-series-a-round-to-boost-independent-retail-across-europe)"
+  - "note: Amount EUR 250M at valuation EUR 1.75bn (basis not stated); no USD on page. Page has no date; month from URL slug (2022-01). TechCrunch headline (Google News feed, 9 Jan 2022) says $2 billion valuation. (https://fashionunited.uk/news/business/ankorstore-raises-250-million-euros-in-series-c-funding-round/2022011060488)"
+  - "note: Founding year not stated on the Alven page; search snippets say 2019 (one says November 2019). Not recorded. ankorstore.com returned HTTP 403."
+field_sources:
+  founded: fashionunited
+  description: alven
+people:
+  - person: nicolas-d-audiffret
+    role: Co-founder and CEO
+    founder: true
+    source: alven
+    confidence: medium
+  - person: nicolas-cohen
+    role: Co-founder
+    founder: true
+    source: alven
+    confidence: medium
+  - person: pierre-louis-lacoste
+    role: Co-founder
+    founder: true
+    source: alven
+    confidence: medium
+  - person: mathieu-alengrin
+    role: Co-founder
+    founder: true
+    source: alven
+    confidence: medium
+rounds:
+  - round: Series C
+    date: 2022-01
+    leads:
+      - bond
+      - tiger-global-2
+    investors:
+      - eurazeo
+      - coatue
+      - index-ventures
+      - bain-capital-ventures
+      - gfc
+      - alven-2
+      - aglae
+    source: fashionunited
+    confidence: medium
+  - round: Series B
+    date: 2021-05-17
+    amount_usd_m: 100
+    leads:
+      - tiger-global-2
+      - bain-capital-ventures
+    investors:
+      - index-ventures
+      - global-founders-capital
+      - alven-2
+      - aglae
+    source: alven-2021-05
+    confidence: high
+  - round: Series A
+    date: 2020-12-01
+    leads:
+      - index-ventures
+    investors:
+      - alven-2
+      - gfc
+      - aglae
+    source: alven-2020-12
+    confidence: high
 sources:
   ankorstore-com:
     url: https://www.ankorstore.com/
     title: Ankorstore — one-liner source
     publisher: ankorstore.com
     kind: company
+    retrieved: 2026-11-18
+  fashionunited:
+    url: https://fashionunited.uk/news/business/ankorstore-raises-250-million-euros-in-series-c-funding-round/2022011060488
+    title: https://fashionunited.uk/news/business/ankorstore-raises-250-million-euros-in-series-c-funding-round/2022011060488
+    publisher: FashionUnited
+    kind: press
+    retrieved: 2026-11-18
+  alven:
+    url: https://alven.co/news/ankorstore-closes-e6m-seed-round-co-led-alven-help-local-shops-reinvent
+    title: https://alven.co/news/ankorstore-closes-e6m-seed-round-co-led-alven-help-local-shops-reinvent
+    publisher: Alven
+    kind: press
+    retrieved: 2026-11-18
+  alven-2020-12:
+    url: https://alven.co/news/ankorstore-raises-e25m-in-a-series-a-round-to-boost-independent-retail-across-europe
+    title: https://alven.co/news/ankorstore-raises-e25m-in-a-series-a-round-to-boost-independent-retail-across-europe
+    publisher: Alven
+    kind: press
+    published: 2020-12-01
+    retrieved: 2026-11-18
+  alven-2021-05:
+    url: https://alven.co/news/ankorstore-raises-100m-in-series-b-funding-to-support-retail-reopening-across-europe
+    title: https://alven.co/news/ankorstore-raises-100m-in-series-b-funding-to-support-retail-reopening-across-europe
+    publisher: Alven
+    kind: press
+    published: 2021-05-17
     retrieved: 2026-11-18
