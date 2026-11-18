@@ -1,18 +1,29 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: cue-labs
 name: CUE Labs
 one_liner: Open source CUE configuration language that checks every change before it ships
+description: |-
+  CUE Labs builds CUE, an open source configuration language and command-line tool, plus commercial products around it: CUE for Enterprises, CUE Hub, Central Registry and Unity. The site says thousands of organizations use CUE to define, check and generate configuration.
+
+  A 30 October 2025 press release says the company emerged from stealth with over $10M in early funding led by Sequoia Capital and OSS Capital.
 category: developer-tools
 tags:
   - configuration
   - open-source
+founded: 2021
+hq: Zug, Switzerland
+stage: Undisclosed
 logo:
   file: logos/startups/cue-labs.png
   source_url: https://cue.dev/favicons/android-chrome-512x512.png
   retrieved: 2026-11-18
 links:
   website: https://cue.dev/
+  x: https://twitter.com/cue_lang
+  linkedin: https://www.linkedin.com/company/cue-dev/
+  github: https://github.com/cue-lang/cue
+  youtube: https://www.youtube.com/@cuelang/videos
 last_verified: 2026-11-17
 source: cue-dev
 confidence: high
@@ -21,9 +32,40 @@ found_via:
     url: https://sequoiacap.com/our-companies
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Press releases give no founding year; only Sequoia page states 2021. Search snippets mention 2022 elsewhere (unopened). (https://webdisclosure.com/press-release/cue-labs-etr-sequoia-backed-cue-labs-the-company-behind-widely-adopted-cue-open-source-project-emerges-from-stealth-to-tackle-multi-billion-dollar-configuration-challenge-o4Hepf3f01w)"
+  - "note: Release says 'over $10M'; amount recorded as 10 (lower bound). Round series not stated."
+  - "note: Press listings found in search (not opened) say 2022; Sequoia page says 2021. Recorded as written. (https://sequoiacap.com/companies/cue-labs)"
+field_sources:
+  founded: sequoia-capital
+  description: cue-dev
+  hq: pr-newswire
+  links.x: cue-dev
+  links.linkedin: cue-dev
+  links.github: cue-dev
+  links.youtube: cue-dev
+people:
+  - person: marcel-van-lohuizen
+    role: Co-founder
+    founder: true
+    source: pr-newswire
+    confidence: medium
+  - person: paul-jolly
+    role: Co-founder
+    founder: true
+    source: pr-newswire
+    confidence: medium
+rounds:
+  - round: Other
+    date: 2025-10-30
+    amount_usd_m: 10
+    leads:
+      - sequoia-capital
+      - oss-capital
+    investors:
+      - founders-fund
+      - dell-technologies-capital
+    source: cue-labs-press-release-2025-10
+    confidence: high
 sources:
   cue-dev:
     url: https://cue.dev/
@@ -31,3 +73,22 @@ sources:
     publisher: cue.dev
     kind: company
     retrieved: 2026-11-18
+  sequoia-capital:
+    url: https://sequoiacap.com/companies/cue-labs
+    title: https://sequoiacap.com/companies/cue-labs
+    publisher: Sequoia Capital
+    kind: company
+    retrieved: 2026-11-17
+  pr-newswire:
+    url: https://www.prnewswire.com/de/news-releases/sequoia-backed-cue-labs-the-company-behind-widely-adopted-cue-open-source-project-emerges-from-stealth-to-tackle-multi-billion-dollar-configuration-challenge-302599637.html
+    title: https://www.prnewswire.com/de/news-releases/sequoia-backed-cue-labs-the-company-behind-widely-adopted-cue-open-source-project-emerges-from-stealth-to-tackle-multi-billion-dollar-configuration-challenge-302599637.html
+    publisher: PR Newswire
+    kind: press
+    retrieved: 2026-11-17
+  cue-labs-press-release-2025-10:
+    url: https://webdisclosure.com/press-release/cue-labs-etr-sequoia-backed-cue-labs-the-company-behind-widely-adopted-cue-open-source-project-emerges-from-stealth-to-tackle-multi-billion-dollar-configuration-challenge-o4Hepf3f01w
+    title: Sequoia-backed CUE Labs emerges from stealth
+    publisher: CUE Labs (press release)
+    kind: company
+    published: 2025-10-30
+    retrieved: 2026-11-17
