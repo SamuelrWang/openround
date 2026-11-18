@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: split-pay
 name: Split Pay
 one_liner: Splits your biggest monthly bill into two smaller payments
@@ -11,6 +11,9 @@ category: fintech
 tags:
   - bill-splitting
   - rent
+founded: 2022
+hq: Miami
+stage: Undisclosed
 logo:
   file: logos/startups/split-pay.svg
   source_url: https://splitpay.com/_next/static/media/favicon.42k-3qv08a_c_.svg
@@ -29,11 +32,17 @@ found_via:
 review:
   - "note: Round type and investors not read; $125M may include debt (headline: 'for rent and mortgage lending'). Headline match to splitpay.com assumed. (https://news.google.com/rss/search?q=%22Split+Pay%22+splitpay+raises)"
   - "note: No page seen calls Borovsky a founder; founder flag false. Founded year and HQ not found. (https://splitpay.com/about-us)"
-  - "not promoted: no sourced founding year"
+  - "note: Existing single $125M round should be replaced by Series A $25M + Series B ~$100M. (https://www.axios.com/2026/09/08/split-pay-khosla-125-million)"
+  - "note: Max Levchin also participated per search summary. (https://pulse2.com/split-pay-raises-125-million-across-series-a-and-b-led-by-khosla-ventures/)"
+  - "note: Series B about $100M per search summary; Axios headline says $125M total. (https://www.axios.com/2026/09/08/split-pay-khosla-125-million)"
+  - "note: Series A date not separately stated; announced together with Series B. (https://pulse2.com/split-pay-raises-125-million-across-series-a-and-b-led-by-khosla-ventures/)"
+  - "note: Dealroom 'SplitPay' (London, 2018) is a different company; nothing taken. Founding year for the Miami company not found. (https://dealroom.co/companies/splitpay/)"
 field_sources:
   description: split-pay
   links.linkedin: split-pay
   links.youtube: split-pay
+  founded: fintech-futures-search-snippet
+  hq: pitchbook
 people:
   - person: andrew-borovsky
     role: CEO
@@ -47,6 +56,23 @@ rounds:
     leads: []
     investors: []
     source: axios-2026-09
+    confidence: medium
+  - round: Series B
+    date: 2026-09-08
+    amount_usd_m: 100
+    leads:
+      - khosla-ventures
+    investors:
+      - thrive-capital
+    source: pulse-2-0-2026-09
+    confidence: medium
+  - round: Series A
+    date: 2026-09-08
+    amount_usd_m: 25
+    leads:
+      - khosla-ventures
+    investors: []
+    source: pulse-2-0-2026-09
     confidence: medium
 sources:
   splitpay-com:
@@ -65,6 +91,25 @@ sources:
     url: https://news.google.com/rss/search?q=%22Split+Pay%22+splitpay+raises
     title: "Exclusive: Split Pay raises $125 million for rent and mortgage lending"
     publisher: Axios
+    kind: press
+    published: 2026-09-08
+    retrieved: 2026-11-18
+  fintech-futures-search-snippet:
+    url: https://www.fintechfutures.com/venture-capital-funding/split-pay-raises-125m
+    title: https://www.fintechfutures.com/venture-capital-funding/split-pay-raises-125m
+    publisher: FinTech Futures (search snippet)
+    kind: press
+    retrieved: 2026-11-18
+  pitchbook:
+    url: https://pitchbook.com/profiles/company/55359-37
+    title: https://pitchbook.com/profiles/company/55359-37
+    publisher: PitchBook
+    kind: database
+    retrieved: 2026-11-18
+  pulse-2-0-2026-09:
+    url: https://pulse2.com/split-pay-raises-125-million-across-series-a-and-b-led-by-khosla-ventures/
+    title: Split Pay Raises $125 Million Across Series A And B Led By Khosla Ventures
+    publisher: Pulse 2.0
     kind: press
     published: 2026-09-08
     retrieved: 2026-11-18

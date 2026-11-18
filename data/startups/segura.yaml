@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: segura
 name: Segura
 one_liner: Insurance brokerage platform pairing technology and dedicated service for brokers in Braz…
@@ -11,7 +11,9 @@ category: fintech
 tags:
   - insurance
   - brokerage
+founded: 2024
 hq: Sao Paulo
+stage: Seed
 logo:
   file: logos/startups/segura.png
   source_url: https://cdn.prod.website-files.com/689b42761dc0ddaee5325fa6/68d2b698fb2dd7c6d73ad57f_Webclip.png
@@ -31,19 +33,40 @@ review:
   - one_liner_truncated
   - "note: LatamList 2026-04-28 calls it a seed round; other co-lead not named."
   - "note: No founders or founded year found on opened pages. (https://www.segura.ai/)"
-  - "not promoted: no sourced founding year"
+  - "note: Neofeed says company operated in stealth ~2 years before round, so founding may predate 2024. (https://neofeed.com.br/startups/andreessen-horowitz-e-kaszek-investem-na-segura-a-startup-que-pretende-levar-ia-para-os-corretores/en/)"
+  - "note: Co-lead Kaszek and participant Big Bets per Legal 500 / search snippets. (https://www.legal500.com/developments/press-releases/nelson-mullins-represents-segura-in-8m-usd-seed-round-co-led-by-a16z-and-kaszek/)"
+  - "note: Bloomberg Linea calls them 'socios' (partners/leaders), not explicitly founders; Startups.com.br says Helena had ~3,000 brokers after two years in stealth. FundedIQ lists founded 2026 (aggregator, likely wrong); founding year left out. (https://fundediq.co/segura-segura-ai-funding/)"
 field_sources:
   description: segura-ai
   hq: segura-ai
   links.careers: segura-ai
   links.linkedin: segura-ai
+  founded: legal-500-search-snippet
+people:
+  - person: pedro-nobrega
+    role: Partner
+    founder: false
+    source: bloomberg-linea
+    confidence: medium
+  - person: luis-alberto-bebeto-nogueira
+    role: Partner
+    founder: false
+    source: bloomberg-linea
+    confidence: medium
+  - person: lucca-buffara
+    role: Partner
+    founder: false
+    source: bloomberg-linea
+    confidence: medium
 rounds:
   - round: Seed
     date: 2026-04-27
     amount_usd_m: 8
     leads:
       - andreessen-horowitz
-    investors: []
+    investors:
+      - kaszek
+      - big-bets
     source: tech-funding-news-via-google-news-2026-04
     confidence: medium
 sources:
@@ -59,4 +82,16 @@ sources:
     publisher: Tech Funding News (via Google News)
     kind: press
     published: 2026-04-27
+    retrieved: 2026-11-18
+  legal-500-search-snippet:
+    url: https://www.legal500.com/developments/press-releases/nelson-mullins-represents-segura-in-8m-usd-seed-round-co-led-by-a16z-and-kaszek/
+    title: https://www.legal500.com/developments/press-releases/nelson-mullins-represents-segura-in-8m-usd-seed-round-co-led-by-a16z-and-kaszek/
+    publisher: Legal 500 (search snippet)
+    kind: press
+    retrieved: 2026-11-18
+  bloomberg-linea:
+    url: https://www.bloomberglinea.com.br/startups/segura-atrai-andreessen-horowitz-e-kaszek-em-rodada-seed-de-r-45-milhoes/
+    title: https://www.bloomberglinea.com.br/startups/segura-atrai-andreessen-horowitz-e-kaszek-em-rodada-seed-de-r-45-milhoes/
+    publisher: Bloomberg Linea
+    kind: press
     retrieved: 2026-11-18

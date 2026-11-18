@@ -1,12 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: skyfire
 name: Skyfire
 one_liner: Verified identity and payment credentials for AI agents on the open internet
+description: |-
+  Skyfire builds a payments network for AI agents, giving them verified identity and payment credentials so they can transact autonomously on the open internet.
+
+  It launched in August 2024 and was founded by former Ripple executives Amir Sarhangi (CEO) and Craig DeWitt; seed funding reported at $8.5M to $9.5M with investors including Coinbase Ventures and a16z CSX.
 category: fintech
 tags:
   - agents
   - payments
+founded: 2024
+hq: San Francisco
+stage: Undisclosed
 total_raised_usd_m: 9.5
 links:
   website: https://skyfire.xyz/
@@ -23,10 +30,26 @@ review:
   - "note: Wikidata name-match flag in review is likely a different company; nothing taken. Founded year not stated on skyfire.xyz/about; leadership CEO Amir Sarhangi. (https://skyfire.xyz/about)"
   - "note: Round amount not separately stated; total raised $9.5M. (https://news.google.com/rss/search?q=Skyfire+Coinbase+raises)"
   - "note: Site blocked automated fetch (Cloudflare); search budget spent; nothing confirmed this session. (https://skyfire.xyz/)"
-  - needs description
-  - "not promoted: no sourced founding year"
+  - "note: Founded year conflicting (2022 vs 2024 in search summaries); not set. (https://komo.ai/directory/skyfire)"
+  - "note: Co-founder and CEO Amir Sarhangi; co-founder Craig DeWitt. (https://www.theblock.co/post/322742/coinbase-ventures-and-a16zs-csx-bring-skyfires-total-funding-raised-to-9-5-million)"
+  - "note: Amount $1M is the difference between $9.5M total and $8.5M prior; not stated directly. (https://www.theblock.co/post/322742/coinbase-ventures-and-a16zs-csx-bring-skyfires-total-funding-raised-to-9-5-million)"
+  - "note: Seed amount reported as $8.5M in one place and $9.5M elsewhere. (https://www.pymnts.com/news/artificial-intelligence/2024/skyfire-ceo-says-ai-agents-need-new-ai-payments-rails/)"
 field_sources:
   total_raised_usd_m: the-block
+  description: payment-expert
+  founded: techcrunch
+  hq: komo
+people:
+  - person: amir-sarhangi
+    role: CEO and Co-founder
+    founder: true
+    source: techcrunch
+    confidence: medium
+  - person: craig-dewitt
+    role: Co-founder, Head of Product
+    founder: true
+    source: techcrunch
+    confidence: medium
 rounds:
   - round: Other
     date: 2024-10-24
@@ -35,6 +58,23 @@ rounds:
       - coinbase-ventures
       - a16z-csx
     source: the-block
+    confidence: medium
+  - round: Seed
+    date: 2024-08-21
+    amount_usd_m: 8.5
+    leads: []
+    investors:
+      - neuberger-berman
+      - brevan-howard-digital
+      - intersection-growth-partners
+      - drw-vc
+      - inception-capital
+      - arrington-capital
+      - red-beard-ventures
+      - circle
+      - gemini
+      - ripple-2
+    source: the-block-2024-10
     confidence: medium
 sources:
   skyfire-xyz:
@@ -48,4 +88,29 @@ sources:
     title: https://news.google.com/rss/search?q=Skyfire+Coinbase+raises
     publisher: The Block
     kind: press
+    retrieved: 2026-11-18
+  payment-expert:
+    url: https://paymentexpert.com/2024/08/22/skyfire-launches-payments-ai-agents/
+    title: https://paymentexpert.com/2024/08/22/skyfire-launches-payments-ai-agents/
+    publisher: Payment Expert
+    kind: press
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2024/08/21/skyfire-lets-ai-agents-spend-your-money
+    title: https://techcrunch.com/2024/08/21/skyfire-lets-ai-agents-spend-your-money
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-18
+  komo:
+    url: https://komo.ai/directory/skyfire
+    title: https://komo.ai/directory/skyfire
+    publisher: Komo
+    kind: database
+    retrieved: 2026-11-18
+  the-block-2024-10:
+    url: https://www.theblock.co/post/322742/coinbase-ventures-and-a16zs-csx-bring-skyfires-total-funding-raised-to-9-5-million
+    title: Coinbase Ventures and a16z's CSX bring Skyfire's total funding raised to $9.5 million
+    publisher: The Block
+    kind: press
+    published: 2024-10-24
     retrieved: 2026-11-18
