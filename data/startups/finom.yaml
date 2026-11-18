@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: finom
 name: Finom
 one_liner: Business account with invoicing and accounting integrations for entrepreneurs
@@ -12,6 +12,8 @@ tags:
   - business-banking
   - invoicing
 founded: 2019
+hq: Amsterdam
+stage: Series C
 logo:
   file: logos/startups/finom.svg
   source_url: https://finom.co/favicon.svg
@@ -32,11 +34,55 @@ review:
   - "note: Founders Andrey Petrov, Oleg Laguta, Konstantin Stiskin, Yakov Novikov per Dealroom (search snippet, not opened); company help page names none. CB Insights gives 2018 and a Swiss address; discounted. (https://dealroom.co/companies/finom-1/)"
   - "note: Amsterdam HQ per several profiles (search snippets). (https://finom.co/en-nl/news/finom-acquires-electronic-money-license/)"
   - "note: finom.co about pages returned 403 to fetcher. (https://finom.co/)"
-  - "not promoted: no inclusion signal"
+  - "note: Valuation undisclosed; co-founder said it is twice the Series B valuation (https://techcrunch.com/2025/06/23/smb-focused-finom-closes-e115m-as-european-fintech-heats-up/)"
+  - "note: May be a separate growth/credit tranche from the June 2025 Series C; headline only (https://news.google.com/rss/search?q=Finom+raises)"
+  - "note: Dealroom says team previously built Modulbank; founded 2019 per Dealroom, matches existing record. (https://dealroom.co/companies/finom-1)"
 field_sources:
   description: finom
   founded: finom
+  hq: dealroom
+people:
+  - person: andrey-petrov
+    role: Co-founder
+    founder: true
+    source: dealroom
+    confidence: medium
+  - person: oleg-laguta
+    role: Co-founder
+    founder: true
+    source: dealroom
+    confidence: medium
+  - person: konstantin-stiskin
+    role: Co-founder
+    founder: true
+    source: eu-startups-via-google-news
+    confidence: medium
+  - person: yakov-novikov
+    role: Co-founder
+    founder: true
+    source: dealroom
+    confidence: medium
 rounds:
+  - round: Series C
+    date: 2025-06-23
+    amount_usd_m: 133
+    leads:
+      - avp
+    investors:
+      - headline-growth
+      - cogito-capital
+      - general-catalyst
+      - northzone
+    source: techcrunch-2025-06
+    confidence: high
+  - round: Growth
+    date: 2025-05-06
+    amount_usd_m: 105
+    leads:
+      - general-catalyst
+    investors: []
+    source: techcrunch-2025-05
+    confidence: medium
   - round: Series B
     date: 2024-02
     leads:
@@ -69,4 +115,30 @@ sources:
     publisher: Finom
     kind: company
     published: 2024-02
+    retrieved: 2026-11-18
+  dealroom:
+    url: https://dealroom.co/companies/finom-1
+    title: https://dealroom.co/companies/finom-1
+    publisher: Dealroom
+    kind: database
+    retrieved: 2026-11-18
+  techcrunch-2025-06:
+    url: https://techcrunch.com/2025/06/23/smb-focused-finom-closes-e115m-as-european-fintech-heats-up/
+    title: SMB-focused Finom closes €115M as European fintech heats up
+    publisher: TechCrunch
+    kind: press
+    published: 2025-06-23
+    retrieved: 2026-11-18
+  techcrunch-2025-05:
+    url: https://news.google.com/rss/search?q=Finom+raises
+    title: "Exclusive: Finom, a challenger bank aimed at SMBs, lands $105M in growth funding from General Catalyst"
+    publisher: TechCrunch
+    kind: press
+    published: 2025-05-06
+    retrieved: 2026-11-18
+  eu-startups-via-google-news:
+    url: https://news.google.com/rss/search?q=finom+founder+co-founder
+    title: https://news.google.com/rss/search?q=finom+founder+co-founder
+    publisher: EU-Startups (via Google News)
+    kind: press
     retrieved: 2026-11-18
