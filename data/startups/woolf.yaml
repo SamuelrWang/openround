@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: woolf
 name: Woolf
 one_liner: Accredited online bachelor's, master's and doctoral degrees recognized in 50+ countries
@@ -11,6 +11,7 @@ category: education
 tags:
   - online-degrees
 founded: 2018
+stage: Seed
 logo:
   file: logos/startups/woolf.png
   source_url: https://woolf.university/students/images/webclip.png
@@ -27,10 +28,28 @@ found_via:
 review:
   - "note: No funding or investors stated on about page. Founder video attributed to Dr. Joshua Broggi, President and Rector. Google News feed returned nothing on Woolf funding (Kibo School item is a different company). (https://woolf.university/about)"
   - "note: Home page names no founders, founding year or HQ; not found in available sources. (https://woolf.university/)"
-  - "not promoted: no sourced round"
+  - "note: Startupintros snippet says seed led by Todd Jackson (First Round Capital). Other investors listed by Boring Business Nerd: Tribe Capital, IOVC, Comcast Ventures, Connect Ventures, Firebolt, Baleen Capital, Oyster, On Deck. Totals conflict: CB Insights $9.56M, Seedtable $2M. (https://boringbusinessnerd.com/startups/woolf)"
+  - "note: Woolf's own press page: Woolf raises $7.5 million (could not fetch; seen in search results). (https://landing.woolf.university/news/woolf-raises-7-5-million-to-make-higher-education-more-accessible-by-building-a-global-collegiate-university)"
+  - "note: HQ conflicts: one profile says San Francisco (licensed in Malta); 2018 press says no campus, possible Malta. Not recorded. (https://yespress.io/woolf.md)"
+  - "note: Times Higher Education calls Broggi Woolf's director, refers to 'its founders'. (https://www.timeshighereducation.com/news/oxford-academics-launch-worlds-first-blockchain-university)"
 field_sources:
   founded: woolf
   description: woolf-university
+people:
+  - person: joshua-broggi
+    role: President and Rector
+    founder: true
+    source: yespress-io
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2021-11-13
+    amount_usd_m: 7.5
+    leads:
+      - first-round-capital
+    investors: []
+    source: startupintros-2021-11
+    confidence: medium
 sources:
   woolf-university:
     url: https://woolf.university/
@@ -43,4 +62,17 @@ sources:
     title: https://woolf.university/about
     publisher: Woolf
     kind: company
+    retrieved: 2026-11-18
+  startupintros-2021-11:
+    url: https://startupintros.com/news/2021-11-13-woolf-seed
+    title: Woolf raises $7.5M Seed round
+    publisher: Startupintros
+    kind: database
+    published: 2021-11-13
+    retrieved: 2026-11-18
+  yespress-io:
+    url: https://yespress.io/woolf
+    title: https://yespress.io/woolf
+    publisher: yespress.io
+    kind: database
     retrieved: 2026-11-18
