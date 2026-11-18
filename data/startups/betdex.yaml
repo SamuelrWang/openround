@@ -1,12 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: betdex
 name: BetDEX
 one_liner: Peer-to-peer betting exchange to back and lay the best odds
+description: |-
+  BetDEX is a peer-to-peer betting exchange for backing and laying odds, built on the Solana blockchain. Its team also built the Monaco Protocol, a shared betting engine.
+
+  The exchange went live on Solana in November 2022, per Solana Compass.
 category: media-gaming
 tags:
   - betting-exchange
   - p2p
+founded: 2021
+stage: Seed
 logo:
   file: logos/startups/betdex.png
   source_url: https://www.betdex.com/apple-touch-icon.png
@@ -27,13 +33,53 @@ found_via:
     url: https://www.paradigm.xyz/portfolio
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founded year not found on any opened page."
+  - "note: Founded 2021 comes from a search snippet of Solana Compass (former FanDuel executives set up the firm in 2021); betdex.com page text only had a title. (https://solanacompass.com/learn/Lightspeed/sports-betting-built-on-solana-nigel-eccles-varun-sudhakar)"
+  - "note: Search snippet: licensing reportedly moved to an Anjouan gaming licence from July 2026; unverified. (https://solanacompass.com/learn/Lightspeed/sports-betting-built-on-solana-nigel-eccles-varun-sudhakar)"
+field_sources:
+  description: solana-compass
+  founded: solana-compass
+people:
+  - person: nigel-eccles
+    role: Co-founder
+    founder: true
+    source: solana-compass
+    confidence: medium
+  - person: varun-sudhakar
+    role: CEO and co-founder
+    founder: true
+    source: solana-compass
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2021-11-17
+    amount_usd_m: 21
+    leads:
+      - ftx
+      - paradigm
+    investors:
+      - lightspeed-venture-partners
+      - sino-global-capital
+      - solana-ventures
+    source: coindesk-2021-11
+    confidence: high
 sources:
   betdex-com:
     url: https://www.betdex.com/
     title: BetDEX — one-liner source
     publisher: betdex.com
     kind: company
+    retrieved: 2026-11-18
+  solana-compass:
+    url: https://solanacompass.com/learn/Lightspeed/sports-betting-built-on-solana-nigel-eccles-varun-sudhakar
+    title: https://solanacompass.com/learn/Lightspeed/sports-betting-built-on-solana-nigel-eccles-varun-sudhakar
+    publisher: Solana Compass
+    kind: press
+    retrieved: 2026-11-18
+  coindesk-2021-11:
+    url: https://www.coindesk.com/business/2021/11/17/solana-based-sports-betting-protocol-betdex-closes-21m-seed-funding-round/
+    title: Solana-Based Sports Betting Protocol BetDEX Closes $21M Seed Funding Round
+    publisher: CoinDesk
+    kind: press
+    published: 2021-11-17
     retrieved: 2026-11-18
