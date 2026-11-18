@@ -1,18 +1,26 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: sabi
 name: Sabi
 one_liner: Neural interface that transforms thoughts into text
+description: |-
+  Sabi is a Palo Alto company building a baseball cap that converts a wearer's internal thoughts into text prompts. It aims to ship a beanie version by the end of 2026, with a baseball-cap form factor to follow.
+
+  The company's site says its product securely and wirelessly understands the wearer's thoughts and what they attempt to speak.
 category: neurotech
 tags:
   - bci
   - non-invasive
+founded: 2024
+hq: Palo Alto
+stage: Seed
 logo:
   file: logos/startups/sabi.png
   source_url: https://sabi.com/icon.png?541ead3cd8bad1fe
   retrieved: 2026-11-18
 links:
   website: https://sabi.com/
+  x: https://x.com/sabi
 last_verified: 2026-11-17
 source: sabi-com
 confidence: high
@@ -24,13 +32,63 @@ found_via:
     url: https://initialized.com/portfolio
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Valuation $600M reported by 36Kr via a person familiar; pre/post not stated, so not set on round. (https://eu.36kr.com/en/p/4042492836844416)"
+  - "note: Founding year not stated on company site or AI Weekly article; left empty. (https://aiweekly.co/alerts/sabi-raises-50m-seed-led-by-khosla-for-brain-reading-cap)"
+  - "note: Headline of a Google News result (not opened) says Sabi raised $50M; funding agent should source it. (https://news.google.com/rss/search?q=Sabi+neural+interface+thoughts+to+text+founder)"
+field_sources:
+  founded: 36kr
+  description: ai-weekly
+  hq: ai-weekly
+  links.x: sabi-com
+people:
+  - person: rahul-chhabra
+    role: CEO
+    founder: true
+    source: ai-weekly
+    confidence: medium
+  - person: atmadeep-banerjee
+    role: CTO
+    founder: true
+    source: ai-weekly
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2026-10-09
+    amount_usd_m: 50
+    leads:
+      - khosla-ventures
+    investors:
+      - accel
+      - initialized-capital
+      - kevin-weil
+      - dst-global
+      - collaborative-fund
+      - ascend-2
+    source: sabi-press-release-2026-10
+    confidence: high
 sources:
   sabi-com:
     url: https://sabi.com/
     title: Sabi — one-liner source
     publisher: sabi.com
     kind: company
+    retrieved: 2026-11-18
+  36kr:
+    url: https://eu.36kr.com/en/p/4042492836844416
+    title: https://eu.36kr.com/en/p/4042492836844416
+    publisher: 36Kr
+    kind: press
+    retrieved: 2026-11-18
+  ai-weekly:
+    url: https://aiweekly.co/alerts/sabi-raises-50m-seed-led-by-khosla-for-brain-reading-cap
+    title: https://aiweekly.co/alerts/sabi-raises-50m-seed-led-by-khosla-for-brain-reading-cap
+    publisher: AI Weekly
+    kind: press
+    retrieved: 2026-11-18
+  sabi-press-release-2026-10:
+    url: https://www.webdisclosure.com/press-release/sabi-raises-50-million-seed-round-led-by-khosla-ventures-to-put-a-brain-ai-interface-inside-a-baseball-cap-OZoCAUXee6B
+    title: Sabi Raises $50 Million Seed Round Led by Khosla Ventures
+    publisher: Sabi (press release)
+    kind: company
+    published: 2026-10-09
     retrieved: 2026-11-18
