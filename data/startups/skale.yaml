@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: skale
 name: SKALE
 one_liner: Layer-2 network for fast, low-cost smart contracts
@@ -7,6 +7,8 @@ category: crypto
 tags:
   - layer-2
   - smart-contracts
+founded: 2017
+stage: Undisclosed
 links:
   website: https://skalelabs.com/
 last_verified: 2026-11-17
@@ -18,13 +20,73 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_from_directory
+  - "note: Founded year: CB Insights says 2018; company blog says 2017. (https://www.cbinsights.com/investor/skale-labs)"
+  - "note: Oct 2019 $17.1M round (Multicoin, ConsenSys Labs, Hashed, Winklevoss Capital etc.) seen in search snippets only; coindesk fetch 404. (https://www.theblock.co/post/41638/ethereum-scaling-network-skale-raises-17-1m-in-new-funding-to-speed-up-its-mainnet-launch)"
+  - "note: Search summary: blog says co-founded 2017; CB Insights/Wellfound say 2018. Page not opened. (https://www.cbinsights.com/investor/skale-labs)"
+  - "note: SAFT: $8.86M plus earlier $785K seed SAFT; fintech.global says seed $765K. (https://fintech.global/2018/10/11/skale-labs-nets-9-65m-in-round-led-by-multicoin-capital/)"
+  - "note: skalelabs.com and skale.space returned HTTP 522/429; names and year come from search snippets only. Snippet: SKALE Labs HQ Foster City, CA. (https://skale.space/team)"
+  - "note: Search snippet only. Another snippet gives 2018 as launch year. (https://skale.space/team)"
   - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+field_sources:
+  founded: skale
+people:
+  - person: jack-o-holleran
+    role: Co-founder and CEO
+    founder: true
+    source: skale-2
+    confidence: medium
+  - person: stan-kladko
+    role: Co-founder and CTO
+    founder: true
+    source: skale-3
+    confidence: medium
+rounds:
+  - round: Other
+    date: 2018-10-04
+    amount_usd_m: 9.65
+    leads:
+      - multicoin-capital
+    investors:
+      - aspect-ventures
+      - blockchange-ventures
+      - boost-vc
+      - canaan-venture-partners
+      - galaxy-digital
+      - floodgate-fund
+      - hack-vc
+      - neo-global-capital
+      - signia-venture-partners
+    source: pr-newswire-2018-10
+    confidence: high
 sources:
   multicoin-capital:
     url: https://multicoin.capital/portfolio/
     title: SKALE — one-liner source
     publisher: multicoin.capital
     kind: database
+    retrieved: 2026-11-18
+  skale:
+    url: https://skale.space/blog/a-look-back-celebrating-skales-2nd-birthday
+    title: https://skale.space/blog/a-look-back-celebrating-skales-2nd-birthday
+    publisher: SKALE
+    kind: company
+    retrieved: 2026-11-18
+  pr-newswire-2018-10:
+    url: https://www.prnewswire.co.uk/news-releases/skale-labs-raises-965m-to-launch-the-skale-network-accelerate-dapp-performance-with-new-blockchain-infrastructure-695133311.html
+    title: SKALE Labs Raises $9.65M to Launch the SKALE Network
+    publisher: PR Newswire
+    kind: company
+    published: 2018-10-04
+    retrieved: 2026-11-18
+  skale-2:
+    url: https://skale.space/blog/crypto-conversations-andy-pickering-chats-with-skale-co-founder-and-ceo-jack-oholleran
+    title: https://skale.space/blog/crypto-conversations-andy-pickering-chats-with-skale-co-founder-and-ceo-jack-oholleran
+    publisher: SKALE
+    kind: company
+    retrieved: 2026-11-18
+  skale-3:
+    url: https://skale.space/team
+    title: https://skale.space/team
+    publisher: SKALE
+    kind: company
     retrieved: 2026-11-18

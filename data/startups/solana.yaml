@@ -1,11 +1,15 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: solana
 name: Solana
 one_liner: High-throughput layer-1 blockchain
+description: Solana is a blockchain platform developed by Solana Labs and the Solana Foundation. Its network launched in March 2020, with the first block created on 16 March 2020.
 category: crypto
 tags:
   - layer-1
+founded: 2018
+hq: San Francisco
+stage: Undisclosed
 logo:
   file: logos/startups/solana.png
   source_url: https://www.google.com/s2/favicons?domain=solana.com&sz=128
@@ -21,13 +25,63 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_from_directory
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Round belongs to Solana Labs (developer company), not the Solana network/foundation; entity mapping needs review. (https://theblock.co/news/ecosystems/2021-06-09-solana-labs-raises-314-million-funding-a16z-polychain-capital-107749)"
+  - "note: Total funding 'more than $335 million' per The Block; SiliconANGLE cites ~$375M per PitchBook. (https://siliconangle.com/?p=549145)"
+  - "note: Search summary: Yahoo says Yakovenko founded Solana Labs in 2018 with Raj Gokal and Greg Fitzgerald; page not opened. (https://blockworks.co/news/solana-network-origins)"
+  - "note: Wikipedia writes 'Toly Yakovenko'; full name Anatoly not stated in what was read, so check person file match. (https://en.wikipedia.org/wiki/Solana_(blockchain_platform))"
+field_sources:
+  founded: yahoo-finance
+  description: wikipedia
+  hq: wikipedia
+people:
+  - person: anatoly-yakovenko
+    role: Co-founder
+    founder: true
+    source: wikipedia
+    confidence: medium
+  - person: raj-gokal
+    role: Co-founder
+    founder: true
+    source: wikipedia
+    confidence: medium
+rounds:
+  - round: Other
+    date: 2021-06-09
+    amount_usd_m: 314.15
+    leads:
+      - andreessen-horowitz
+      - polychain-capital
+    investors:
+      - alameda-research
+      - cms-holdings
+      - coinshares
+      - jump-trading
+      - multicoin-capital
+    source: the-block-2021-06
+    confidence: high
 sources:
   multicoin-capital:
     url: https://multicoin.capital/portfolio/
     title: Solana — one-liner source
     publisher: multicoin.capital
     kind: database
+    retrieved: 2026-11-18
+  yahoo-finance:
+    url: https://finance.yahoo.com/news/anatoly-yakovenko-net-worth-solana-150215965.html
+    title: https://finance.yahoo.com/news/anatoly-yakovenko-net-worth-solana-150215965.html
+    publisher: Yahoo Finance
+    kind: press
+    retrieved: 2026-11-18
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/Solana_(blockchain_platform)
+    title: https://en.wikipedia.org/wiki/Solana_(blockchain_platform)
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-18
+  the-block-2021-06:
+    url: https://theblock.co/news/ecosystems/2021-06-09-solana-labs-raises-314-million-funding-a16z-polychain-capital-107749
+    title: Solana Labs raises $314 million in new funding led by A16z and Polychain Capital
+    publisher: The Block
+    kind: press
+    published: 2021-06-09
     retrieved: 2026-11-18

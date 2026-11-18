@@ -1,18 +1,25 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: metaplex
 name: Metaplex
 one_liner: Tokenization platform on Solana for launching and trading onchain assets
+description: |-
+  Metaplex is a tokenization platform on Solana for launching and trading onchain assets. Its site says it is where assets move from launch to active markets, with issuance and live trading in one platform.
+
+  In January 2022 the Metaplex Foundation raised $46 million, co-led by Multicoin Capital and Jump Crypto, according to Decrypt. The site lists $14B+ cumulative trading volume and 9 project token sales.
 category: crypto
 tags:
   - solana
   - tokenization
+founded: 2021
+stage: Undisclosed
 logo:
   file: logos/startups/metaplex.png
   source_url: https://www.metaplex.com/favicon.png
   retrieved: 2026-11-18
 links:
   website: https://www.metaplex.com/
+  x: https://twitter.com/metaplex
 last_verified: 2026-11-17
 source: metaplex-com
 confidence: high
@@ -21,13 +28,56 @@ found_via:
     url: https://multicoin.capital/portfolio/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Funding round was raised by Metaplex Foundation via SAFT sale; Metaplex protocol later wrapped by Metaplex entities; check entity. (https://www.theblock.co/linked/130607/solana-project-metaplex-foundation-raises-46-million-in-saft-sale)"
+  - "note: Search summary: founded internally at Solana Labs June 2021, transferred to Metaplex Foundation Aug 2021; not opened. (https://www.cbinsights.com/company/metaplex)"
+  - "note: Decrypt article names Hess only as director of the Metaplex Foundation; founder label comes from Blockworks speaker page snippet. Another snippet lists Bartosz Lipinski, Austin Federa, Nikhil Kumar as co-founders; unverified. (https://decrypt.co/90473/michael-jordan-multicoin-solana-nft-metaplex-46m-round)"
+  - "note: Founded year not stated on opened pages. Footer legal entity Metaplex Global Ltd. (https://www.metaplex.com/)"
+field_sources:
+  founded: cb-insights
+  description: metaplex-com
+  links.x: metaplex-com
+people:
+  - person: stephen-hess
+    role: Director, Metaplex Foundation; founder
+    founder: true
+    source: blockworks
+    confidence: medium
+rounds:
+  - round: Other
+    date: 2022-01-18
+    amount_usd_m: 46
+    leads:
+      - multicoin-capital
+      - jump-crypto
+    investors:
+      - solana-ventures
+      - alameda-research
+      - animoca-brands
+    source: the-block-2022-01
+    confidence: high
 sources:
   metaplex-com:
     url: https://www.metaplex.com/
     title: Metaplex — one-liner source
     publisher: metaplex.com
     kind: company
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/metaplex
+    title: https://www.cbinsights.com/company/metaplex
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  the-block-2022-01:
+    url: https://www.theblock.co/linked/130607/solana-project-metaplex-foundation-raises-46-million-in-saft-sale
+    title: Solana project Metaplex Foundation raises $46 million in SAFT sale
+    publisher: The Block
+    kind: press
+    published: 2022-01-18
+    retrieved: 2026-11-18
+  blockworks:
+    url: https://blockworks.co/speaker/stephen-hess
+    title: https://blockworks.co/speaker/stephen-hess
+    publisher: Blockworks
+    kind: press
     retrieved: 2026-11-18

@@ -1,18 +1,26 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: lido-finance
 name: Lido Finance
 one_liner: Liquid staking service securing Ethereum
+description: |-
+  Lido is a liquid staking protocol for Ethereum. Its flagship product, stETH, is described on its site as secure and liquid ETH staking.
+
+  The staking service launched on 19 December 2020, according to ForkLog.
 category: crypto
 tags:
   - liquid-staking
   - ethereum
+founded: 2020
+stage: Undisclosed
 logo:
   file: logos/startups/lido-finance.svg
   source_url: https://lido.fi/favicon.svg
   retrieved: 2026-11-18
 links:
   website: https://lido.fi/
+  x: https://x.com/lidofinance
+  github: https://github.com/lidofinance
 last_verified: 2026-11-17
 source: lido-fi
 confidence: high
@@ -27,13 +35,97 @@ found_via:
     url: https://www.paradigm.xyz/portfolio
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Lido is a DAO; 2026 Lido Ecosystem Grant request of $60M is DAO budget, not a funding round. (https://thedefiant.io/lido-2026-proposal-beyond-staking)"
+  - "note: Company says 'since 2020' (operating period); not an explicit incorporation date. Search snippet from The Block coverage also says 2020. (https://theblock.co/news/ecosystems/2020-12-15-eth2-staking-protocol-lido-raises-2-million-funding-87761)"
+  - "note: Round was a token sale: Paradigm bought $51M of LDO, the rest $22M from other investors. (https://theblock.co/news/ecosystems/2021-05-05-eth2-staking-protocol-lido-raises-73-million-paradigm-103874)"
+  - "note: Cointelegraph does not say a16z led; Coinspeaker headline says 'Funding Round Led by a16z' (not opened). (https://coinspeaker.com/lido-finance-70m-funding-a16z)"
+  - "note: Search snippet also names Jordan Fish (Cobie) as a founder who left around 2021; not on an opened page. (https://forklog.com/en/lido-founders-secretly-back-eigenlayer-rival/)"
+  - "note: Founded year from site wording 'since 2020'; snippets say Oct or Dec 2020. (https://cryptobriefing.com/markets/lido-dao/)"
+field_sources:
+  founded: lido-fi
+  description: forklog
+  links.x: lido-fi
+  links.github: lido-fi
+people:
+  - person: konstantin-lomashuk
+    role: Co-founder
+    founder: true
+    source: forklog
+    confidence: medium
+  - person: vasiliy-shapovalov
+    role: Co-founder
+    founder: true
+    source: forklog
+    confidence: medium
+rounds:
+  - round: Other
+    date: 2022-03-03
+    amount_usd_m: 70
+    leads: []
+    investors:
+      - andreessen-horowitz
+    source: cointelegraph-2022-03
+    confidence: high
+  - round: Other
+    date: 2021-05-05
+    amount_usd_m: 73
+    leads:
+      - paradigm
+    investors:
+      - coinbase-ventures
+      - three-arrows-capital
+      - jump-trading
+      - alameda-research
+      - digital-currency-group
+    source: the-block-2021-05
+    confidence: high
+  - round: Other
+    date: 2020-12-15
+    amount_usd_m: 2
+    leads: []
+    investors:
+      - semantic-ventures
+      - parafi-capital
+      - terra
+      - kr1
+      - stakefish
+      - staking-facilities
+      - rune-christensen
+      - stani-kulechov
+      - kain-warwick
+    source: the-block-2020-12
+    confidence: high
 sources:
   lido-fi:
     url: https://lido.fi/
     title: Lido Finance — one-liner source
     publisher: lido.fi
     kind: company
+    retrieved: 2026-11-18
+  forklog:
+    url: https://forklog.com/en/what-is-lido/
+    title: https://forklog.com/en/what-is-lido/
+    publisher: ForkLog
+    kind: press
+    retrieved: 2026-11-18
+  the-block-2020-12:
+    url: https://theblock.co/news/ecosystems/2020-12-15-eth2-staking-protocol-lido-raises-2-million-funding-87761
+    title: Eth2 staking protocol Lido raises $2 million in new funding
+    publisher: The Block
+    kind: press
+    published: 2020-12-15
+    retrieved: 2026-11-18
+  the-block-2021-05:
+    url: https://theblock.co/news/ecosystems/2021-05-05-eth2-staking-protocol-lido-raises-73-million-paradigm-103874
+    title: Ethereum 2.0 staking project Lido raises $73 million in new funding led by Paradigm
+    publisher: The Block
+    kind: press
+    published: 2021-05-05
+    retrieved: 2026-11-18
+  cointelegraph-2022-03:
+    url: https://cointelegraph.com/news/andreessen-horowitz-invests-70m-in-ethereum-staking-protocol-lido
+    title: Andreessen Horowitz invests $70M in Ethereum staking protocol Lido
+    publisher: Cointelegraph
+    kind: press
+    published: 2022-03-03
     retrieved: 2026-11-18

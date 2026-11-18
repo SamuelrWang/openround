@@ -1,12 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: keep
 name: Keep
 one_liner: Privacy layer for Ethereum
+description: |-
+  Keep is a privacy-focused protocol built on Ethereum. Its network lets private data be used on public protocols without exposing it, through off-chain containers called Keeps.
+
+  Its site states that tBTC is built on top of the Threshold Network, a merger of Keep Network and NuCypher, and a governance proposal titled Keep and NuCypher Hard Merge dated March 8, 2021 is listed.
 category: crypto
 tags:
   - ethereum
   - privacy
+founded: 2017
+stage: Undisclosed
 logo:
   file: logos/startups/keep.png
   source_url: https://keep.network/icons-98657805927f6af6d7d1db786670e508/apple-touch-icon-1024x1024.png
@@ -27,13 +33,67 @@ review:
   - one_liner_from_directory
   - wikidata_name_match
   - wikidata_name_match_would_drop_pre_2016
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Round was raised by Thesis, described as 'the team behind the Keep protocol'; Thesis also raised a $21M Series A (date not seen) co-led by ParaFi and Nascent. (https://www.theblock.co/amp/post/112214/crypto-venture-studio-thesis-21-million-series-a-funding)"
+  - "note: Keep later merged with NuCypher into Threshold Network (2022), per iq.wiki; check whether still independent. (https://iq.wiki/wiki/matt-luongo)"
+  - "note: Thesis press release says Thesis launched Keep Network in 2016 (alternative to 2017). (https://prnewswire.com/news-releases/thesis-creator-of-crypto-technologies-welcomes-carolyn-reckhow-as-head-of-business-strategy-300955637.html)"
+  - "note: Search snippet: wiki says founded 2017; GitHub keep-core repo starts 2017-08-16. Press release says 2016. (https://prnewswire.com/news-releases/thesis-creator-of-crypto-technologies-welcomes-carolyn-reckhow-as-head-of-business-strategy-300955637.html)"
+  - "note: Block quote: 'led by Paradigm Capital', 'firms including Fenbushi Capital and Collaborative Funds'. Sold KEEP tokens per search summary of CoinDesk; other outlets name ParaFi. (https://hotfix.coindesk.com/tech/2020/04/02/makers-of-keep-protocol-raise-77m-to-bring-trustless-btc-to-defi)"
+  - "note: Status: keep.network says Keep Network merged with NuCypher into Threshold Network (Threshold is live; KEEP tokens upgrade to T). Likely no longer independent as Keep. (https://keep.network/)"
+  - "note: Founders and 2017 date come from a search snippet of Coinranking, not an opened page; the snippet also says Keep is a product of Thesis. (https://coinranking.com/coin/dGZPMjeqW+keepnetwork-keep/about)"
+field_sources:
+  founded: iq-wiki
+  description: keep
+people:
+  - person: matt-luongo
+    role: Co-founder; Keep Network project lead
+    founder: true
+    source: coinranking
+    confidence: medium
+  - person: corbin-pon
+    role: Co-founder
+    founder: true
+    source: coinranking
+    confidence: medium
+rounds:
+  - round: Other
+    date: 2020-04-02
+    amount_usd_m: 7.7
+    leads:
+      - paradigm
+    investors:
+      - fenbushi-capital
+      - collaborative-fund
+    source: the-block-2020-04
+    confidence: high
 sources:
   multicoin-capital:
     url: https://multicoin.capital/portfolio/
     title: Keep — one-liner source
     publisher: multicoin.capital
+    kind: database
+    retrieved: 2026-11-18
+  iq-wiki:
+    url: https://www.iq.wiki/en/wiki/keep-network
+    title: https://www.iq.wiki/en/wiki/keep-network
+    publisher: IQ.wiki
+    kind: database
+    retrieved: 2026-11-18
+  keep:
+    url: https://keep.network/
+    title: https://keep.network/
+    publisher: Keep
+    kind: company
+    retrieved: 2026-11-18
+  the-block-2020-04:
+    url: https://www.theblock.co/news/ecosystems/2020-04-02-venture-production-studio-thesis-closes-a-7-7-million-funding-round-as-it-prepares-for-tbtcs-launch-in-april-60745
+    title: Venture production studio Thesis closes a $7.7 million funding round as it prepares for tBTC's launch in April
+    publisher: The Block
+    kind: press
+    published: 2020-04-02
+    retrieved: 2026-11-18
+  coinranking:
+    url: https://coinranking.com/coin/dGZPMjeqW+keepnetwork-keep/about
+    title: https://coinranking.com/coin/dGZPMjeqW+keepnetwork-keep/about
+    publisher: Coinranking
     kind: database
     retrieved: 2026-11-18
