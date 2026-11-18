@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: medallion
 name: Medallion
 legal_name: FirstLayerAI, Inc.
@@ -12,10 +12,14 @@ category: healthcare
 tags:
   - credentialing
   - provider-enrollment
+founded: 2020
+hq: San Francisco, CA
+stage: Undisclosed
 logo:
   file: logos/startups/medallion.png
   source_url: https://www.medallion.co/assets/media/brand/webclip.png
   retrieved: 2026-11-18
+total_raised_usd_m: 130
 links:
   website: https://www.medallion.co/
   x: https://x.com/medallion
@@ -34,13 +38,17 @@ review:
   - "note: Founded year not found on any page seen; Derek Lo listed as Founder & CEO. (https://www.medallion.co/about-medallion)"
   - "note: Founded year and HQ not found on company pages. Funding headlines: MobiHealthNews 2025-08-18 $43M; Forbes 2022-06-23 $35M; Crunchbase News 2021-06-07 $20M. (https://news.google.com/rss/search?q=Medallion+credentialing+founder+CEO+Medallion+raises)"
   - "note: Wikidata name-match flag in record is unresolved; Medallion here is the credentialing company (legal entity FirstLayerAI, Inc. dba Medallion). (https://www.medallion.co/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Only one source (Persana) gives founded 2020; no second source found. Another tracker lists $128M total across 4 rounds. (https://www.preqin.com/data/profile/asset/medallion/434654)"
+  - "note: VCBacked lists the Aug 2025 round stage as unknown; one database calls it Series C. (https://www.vcbacked.co/company/medallion-san-francisco)"
+  - "note: CB Insights gives 2022 and New York; Simplify gives 2019; Built In gives 2020 and San Francisco (used). (https://cbinsights.com/company/medallion/people)"
 field_sources:
   legal_name: medallion-co
   description: medallion-co
   links.x: medallion-co
   links.linkedin: medallion-co
+  founded: persana
+  total_raised_usd_m: medallion-2
+  hq: simplify
 people:
   - person: derek-lo
     role: Founder & CEO
@@ -52,7 +60,13 @@ rounds:
     date: 2025-08
     amount_usd_m: 43
     leads: []
-    investors: []
+    investors:
+      - acrew-capital
+      - washington-harbour-partners
+      - sequoia-capital
+      - gv
+      - spark-capital
+      - nfdg
     source: medallion-2025-08
     confidence: high
   - round: Series C
@@ -95,4 +109,22 @@ sources:
     title: https://www.medallion.co/about-medallion
     publisher: Medallion
     kind: company
+    retrieved: 2026-11-18
+  persana:
+    url: https://insights.persana.ai/Medallion
+    title: https://insights.persana.ai/Medallion
+    publisher: Persana
+    kind: database
+    retrieved: 2026-11-18
+  medallion-2:
+    url: https://www.medallion.co/resources/blog/we-just-raised-43m-to-automate-the-healthcare-back-office
+    title: https://www.medallion.co/resources/blog/we-just-raised-43m-to-automate-the-healthcare-back-office
+    publisher: Medallion
+    kind: company
+    retrieved: 2026-11-18
+  simplify:
+    url: https://simplify.jobs/c/Medallion
+    title: https://simplify.jobs/c/Medallion
+    publisher: Simplify
+    kind: database
     retrieved: 2026-11-18

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: maribel-health
 name: Maribel Health
 one_liner: Automates flows of people, information and assets for healthcare enterprises
@@ -11,6 +11,9 @@ category: healthcare
 tags:
   - care-at-home
   - automation
+founded: 2021
+hq: Hanover, NH
+stage: Undisclosed
 logo:
   file: logos/startups/maribel-health.png
   source_url: https://cdn.prod.website-files.com/67b8d546f688f6b5da2e218e/69e7b9f971e4d4fadfd11ca5_Maribel-Icon-Only-1x1-Black-Inverse.png
@@ -28,11 +31,23 @@ found_via:
 review:
   - "note: Round series, investors and founding year not stated in headline. (https://news.google.com/rss/search?q=Maribel+Health+raised)"
   - "note: No founders, founding year or HQ found. General Catalyst portfolio page says backed since 2019. (https://www.generalcatalyst.com/portfolio/maribel-health)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Founded year 2021 inferred only from snippet 'launched in late 2021 as part of General Catalyst hatch'; GC portfolio says backed since 2019 (conflict). (https://www.generalcatalyst.com/portfolio/maribel-health)"
 field_sources:
   description: maribelhealth-com
   links.linkedin: maribelhealth-com
+  founded: home-care-magazine
+  hq: cb-insights
+people:
+  - person: ronald-paulus
+    role: Co-founder
+    founder: true
+    source: becker-s-hospital-review
+    confidence: medium
+  - person: adam-groff
+    role: Co-founder
+    founder: true
+    source: home-care-magazine
+    confidence: medium
 rounds:
   - round: Other
     date: 2023-03-15
@@ -40,6 +55,14 @@ rounds:
     leads: []
     investors: []
     source: mobihealthnews-2023-03
+    confidence: medium
+  - round: Series A
+    date: 2023-03-15
+    amount_usd_m: 25
+    leads:
+      - general-catalyst
+    investors: []
+    source: hit-consultant-2023-03
     confidence: medium
 sources:
   maribelhealth-com:
@@ -54,4 +77,29 @@ sources:
     publisher: MobiHealthNews
     kind: press
     published: 2023-03-15
+    retrieved: 2026-11-18
+  home-care-magazine:
+    url: https://homecaremag.com/news/maribel-raises-25m-create-future-advanced-care-home
+    title: https://homecaremag.com/news/maribel-raises-25m-create-future-advanced-care-home
+    publisher: Home Care Magazine
+    kind: press
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/maribel-health
+    title: https://www.cbinsights.com/company/maribel-health
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  hit-consultant-2023-03:
+    url: https://hitconsultant.net/2023/03/15/maribel-health-raises-25m-to-create-the-future-of-advanced-care-at-home
+    title: Maribel Health Raises $25M to Create the Future of Advanced Care-at-Home
+    publisher: HIT Consultant
+    kind: press
+    published: 2023-03-15
+    retrieved: 2026-11-18
+  becker-s-hospital-review:
+    url: https://beckershospitalreview.com/innovation/hospital-at-home-company-co-founded-by-former-geisinger-mission-health-exec-gets-25m-led-by-general-catalyst.html
+    title: https://beckershospitalreview.com/innovation/hospital-at-home-company-co-founded-by-former-geisinger-mission-health-exec-gets-25m-led-by-general-catalyst.html
+    publisher: Becker's Hospital Review
+    kind: press
     retrieved: 2026-11-18
