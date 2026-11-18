@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: zed-run
 name: Zed.run
 one_liner: Virtually Human Studio, home of ZED Champions and ZED Picks
@@ -11,6 +11,8 @@ category: media-gaming
 tags:
   - entertainment
   - studio
+founded: 2018
+stage: Undisclosed
 links:
   website: https://vhslab.com/
 last_verified: 2026-11-17
@@ -27,15 +29,39 @@ review:
   - category_unsure
   - "note: a16z participation from Axios headline 'Virtual horse racing startup raises $20 million from TCG, a16z' (2021-07-21). Grit Daily headline dated 2022-11-22 calls a $20M raise a Series A; Stockhead headline says $27m for a Sydney startup; unresolved. Article pages themselves not opened (404/403). (https://news.google.com/rss/search?q=Virtually+Human+Studio+ZED+raised)"
   - "note: No founder, founded year or HQ found on company site; Stockhead headline (22 Jul 2021) pairs 'Sydney startup gets $27m in funding' with Zed.Run, HQ unconfirmed. (https://news.google.com/rss/search?q=Virtually+Human+Studio+ZED+RUN+founder)"
-  - "not promoted: no sourced founding year"
+  - "note: Founded 2018 per The Block/Blockworks; Axios and Marketrealist give 2019. (https://marketrealist.com/p/zed-run-fundraiser-andressen-horowitz)"
+  - "note: Stockhead calls it a $27m raise for a Sydney startup; unresolved. (https://stockhead.com.au/?p=136823)"
+  - "note: Lead TCG per CoinDesk headline 'Round Led by TCG'; Red Beard per search summary of Yahoo/Axios coverage; Dealroom lists Greylock instead. (https://dealroom.co/companies/virtually-human-studio/)"
+  - "note: Dealroom header says 2019 and About says 2018; CB Insights says 2019 (https://www.cbinsights.com/investor/virtually-human-studio). Picked 2018. Dealroom lists Australia, no HQ city. Existing CEO Nir Efrat is CEO since 2024 per theorg (https://theorg.com/org/virtually-human/org-chart/nir-efrat). (https://dealroom.co/companies/virtually-human-studio/)"
 field_sources:
   links.website: vhslab-com
   description: vhslab-com
+  founded: the-block-2021-07
 people:
   - person: nir-efrat
     role: CEO
     founder: false
     source: pulse-2-0-via-google-news
+    confidence: medium
+  - person: chris-laurent
+    role: Co-Founder & CEO
+    founder: true
+    source: dealroom
+    confidence: medium
+  - person: geoff-wellman
+    role: Co-Founder
+    founder: true
+    source: dealroom
+    confidence: medium
+  - person: rob-salha
+    role: Co-Founder
+    founder: true
+    source: dealroom
+    confidence: medium
+  - person: chris-ebeling
+    role: Co-Founder
+    founder: true
+    source: dealroom
     confidence: medium
 rounds:
   - round: Other
@@ -47,6 +73,16 @@ rounds:
       - andreessen-horowitz
     source: coindesk-via-google-news-rss-2021-07
     confidence: medium
+  - round: Series A
+    date: 2021-07-21
+    amount_usd_m: 20
+    leads:
+      - tcg
+    investors:
+      - andreessen-horowitz
+      - red-beard-ventures
+    source: the-block-2021-07
+    confidence: high
 sources:
   vhslab-com:
     url: https://vhslab.com/
@@ -66,4 +102,17 @@ sources:
     title: https://news.google.com/rss/search?q=Virtually+Human+Studio+ZED+RUN+founder
     publisher: Pulse 2.0 (via Google News)
     kind: press
+    retrieved: 2026-11-18
+  the-block-2021-07:
+    url: https://www.theblock.co/news/web3/2021-07-21-a-startup-that-lets-you-race-nft-horses-has-raised-20-million-from-a16z-tcg-112124
+    title: https://www.theblock.co/news/web3/2021-07-21-a-startup-that-lets-you-race-nft-horses-has-raised-20-million-from-a16z-tcg-112124
+    publisher: The Block
+    kind: press
+    published: 2021-07-21
+    retrieved: 2026-11-18
+  dealroom:
+    url: https://dealroom.co/companies/virtually-human-studio/
+    title: https://dealroom.co/companies/virtually-human-studio/
+    publisher: Dealroom
+    kind: database
     retrieved: 2026-11-18
