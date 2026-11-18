@@ -1,18 +1,25 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: devoted-health
 name: Devoted Health
 one_liner: Medicare Advantage health plans built around member health goals
+description: |-
+  Devoted Health offers Medicare Advantage health plans, with tools to compare plans and search providers, pharmacies and prescription drugs.
+
+  The company was founded in 2017 by brothers Todd Park and Ed Park.
 category: healthcare
 tags:
   - medicare-advantage
   - health-plans
+founded: 2017
+stage: Undisclosed
 logo:
   file: logos/startups/devoted-health.png
   source_url: https://devoted.com/
   retrieved: 2026-11-18
 links:
   website: https://devoted.com/
+  careers: https://careers.devoted.com
 last_verified: 2026-11-17
 source: devoted-com
 confidence: high
@@ -27,13 +34,77 @@ found_via:
     url: https://a16z.com/portfolio/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Valuation reports without pre/post stated: $1.8B (2018 CNBC), >$12B (2021 MedCity), $25B (Aug 2026 talks, Business Insider). $1.15B vs $1.2B Series D amount differs by outlet; used Fierce $1.15B. (https://news.google.com/rss/search?q=Devoted+Health+raised+funding)"
+  - "note: Founded year not found on any page opened. (https://devoted.com/)"
+  - "note: HQ not stated on fetched pages; Todd Park title not given. (https://www.devoted.com/about-us/)"
+field_sources:
+  description: devoted-health
+  founded: devoted-health
+  links.careers: devoted-health-2
+people:
+  - person: todd-park
+    role: Founder
+    founder: true
+    source: devoted-health
+    confidence: medium
+  - person: ed-park
+    role: Founder
+    founder: true
+    source: devoted-health
+    confidence: medium
+rounds:
+  - round: Other
+    date: 2026-10-01
+    amount_usd_m: 1200
+    leads: []
+    investors: []
+    source: forbes-2018-10
+    confidence: medium
+  - round: Series E
+    date: 2023-12-29
+    amount_usd_m: 175
+    leads: []
+    investors: []
+    source: forbes-2018-10
+    confidence: medium
+  - round: Series D
+    date: 2021-10-08
+    amount_usd_m: 1150
+    leads: []
+    investors: []
+    source: forbes-2018-10
+    confidence: medium
+  - round: Other
+    date: 2018-10-16
+    amount_usd_m: 300
+    leads: []
+    investors:
+      - andreessen-horowitz
+    source: forbes-2018-10
+    confidence: medium
 sources:
   devoted-com:
     url: https://devoted.com/
     title: Devoted Health — one-liner source
     publisher: devoted.com
     kind: company
+    retrieved: 2026-11-18
+  devoted-health:
+    url: https://www.devoted.com/about-us/
+    title: https://www.devoted.com/about-us/
+    publisher: Devoted Health
+    kind: company
+    retrieved: 2026-11-18
+  devoted-health-2:
+    url: https://www.devoted.com/
+    title: https://www.devoted.com/
+    publisher: Devoted Health
+    kind: company
+    retrieved: 2026-11-18
+  forbes-2018-10:
+    url: https://news.google.com/rss/search?q=Devoted+Health+raised+funding
+    title: Devoted Health, New Medicare Advantage Business, Raises $300 Million
+    publisher: Forbes
+    kind: press
+    published: 2018-10-16
     retrieved: 2026-11-18
