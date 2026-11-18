@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { getCategory, getInvestor, getPerson, getStartup } from "@/data";
+import { getCategory, getInvestor, getPerson, getStartup, redirectFor } from "@/data";
 
 /**
  * Unknown category, startup, investor and person slugs get a real 404 status. Pages also call notFound(), but
@@ -7,6 +7,10 @@ import { getCategory, getInvestor, getPerson, getStartup } from "@/data";
  */
 export async function proxy(request: NextRequest) {
   const [, kind, slug] = request.nextUrl.pathname.split("/");
+  if (kind === "s") {
+    const to = await redirectFor(slug);
+    if (to) return NextResponse.redirect(new URL(`/s/${to}`, request.url), 308);
+  }
   const known = kind === "c" ? await getCategory(slug) : kind === "s" ? await getStartup(slug) : kind === "people" ? await getPerson(slug) : await getInvestor(slug);
   if (!known) return NextResponse.rewrite(new URL("/_not-found", request.url), { status: 404 });
   return NextResponse.next();

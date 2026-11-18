@@ -21,6 +21,8 @@ export interface Store {
   news: NewsDoc[];
   leads: LeadsDoc[];
   candidates: CandidatesDoc[];
+  /** Old startup slug → current slug (data/redirects.yaml). */
+  redirects: Record<string, string>;
 }
 
 export interface Issue {
@@ -63,6 +65,8 @@ export function loadStore(root = process.cwd(), opts: { strict?: boolean } = {})
   const news = many("news", NewsFile);
   const leads = many("leads", LeadsFile);
   const candidates = many("candidates", CandidatesFile);
+  const redirectsPath = join(dir, "redirects.yaml");
+  const redirects: Record<string, string> = existsSync(redirectsPath) ? ((parse(readFileSync(redirectsPath, "utf8")) as Record<string, string> | null) ?? {}) : {};
 
   const err = (file: string, path: string, message: string) => errors.push({ file, path, message });
   const cats = new Set(categories.map((c) => c.id));
@@ -164,6 +168,11 @@ export function loadStore(root = process.cwd(), opts: { strict?: boolean } = {})
     });
   }
 
+  for (const [from, to] of Object.entries(redirects)) {
+    if (!ids.has(String(to))) err(redirectsPath, from, `redirects to "${to}", which has no file in data/startups/`);
+    if (ids.has(String(from))) err(redirectsPath, from, "is a live startup id; a redirect would hide it");
+  }
+
   // Rule Zero: nothing from memory. Every source names a real page; nothing reads as estimated or inferred.
   const strictOr = (f: string, path: string, message: string) => (opts.strict ? err(f, path, message) : warnings.push({ file: f, path, message }));
   const sourceMaps: [string, Record<string, { url: string; title: string; publisher?: string }>][] = [
@@ -193,7 +202,7 @@ export function loadStore(root = process.cwd(), opts: { strict?: boolean } = {})
     }
 
   return {
-    store: { categories, investors: investors.map((x) => x.d), people: people.map((x) => x.d), startups: startups.map((x) => x.d), roles: roles.map((x) => x.d), news: news.map((x) => x.d), leads: leads.map((x) => x.d), candidates: candidates.map((x) => x.d) },
+    store: { categories, investors: investors.map((x) => x.d), people: people.map((x) => x.d), startups: startups.map((x) => x.d), roles: roles.map((x) => x.d), news: news.map((x) => x.d), leads: leads.map((x) => x.d), candidates: candidates.map((x) => x.d), redirects },
     errors,
     warnings,
   };

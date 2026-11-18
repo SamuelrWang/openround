@@ -79,6 +79,18 @@ const firstUrl = (s: string | null) => {
   }
 };
 const year = (v: unknown) => (typeof v === "number" ? v : typeof v === "string" && /^\d{4}/.test(v) ? Number(v.slice(0, 4)) : undefined);
+/**
+ * The URL slug comes from the name. Only a real collision adds a suffix, the shortest that
+ * disambiguates: the domain's TLD, then the category, then both.
+ */
+export function nameSlug(name: string, website: string, category: string, taken: Set<string>) {
+  const base = slug(name) || slug(website.split(".")[0]);
+  const tld = slug(website.split(".").pop() ?? "");
+  for (const c of [base, `${base}-${tld}`, `${base}-${category}`, `${base}-${tld}-${category}`]) if (c && !taken.has(c) && !existsSync(dataPath("startups", `${c}.yaml`))) return c;
+  let n = 2;
+  while (taken.has(`${base}-${n}`) || existsSync(dataPath("startups", `${base}-${n}.yaml`))) n++;
+  return `${base}-${n}`;
+}
 const slug = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
 const { store } = loadStore();
@@ -135,14 +147,8 @@ for (const e of cleaned) {
     continue;
   }
 
-  let id = slug(e.id) || slug(e.name);
-  if (taken.has(id) || existsSync(dataPath("startups", `${id}.yaml`))) {
-    const alt = `${slug(e.name)}-${slug(h.split(".")[0])}`;
-    let next = alt;
-    for (let n = 2; taken.has(next) || existsSync(dataPath("startups", `${next}.yaml`)); n++) next = `${alt}-${n}`;
-    log.collisions.push(`${id} → ${next} (${h})`);
-    id = next;
-  }
+  const id = nameSlug(e.name, h, e.category, taken);
+  if (id !== slug(e.name)) log.collisions.push(`${slug(e.name)} → ${id} (${h})`);
   taken.add(id);
   trackedHosts.add(h);
 

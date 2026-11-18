@@ -3,7 +3,7 @@
  * and joins it into view models. Invalid data throws, so a bad change fails the build and the last
  * good deploy stays up. Pages call these functions only.
  */
-import { existsSync, readdirSync, statSync } from "node:fs";
+import { watch } from "node:fs";
 import { join } from "node:path";
 import { STARTUP_STAGES } from "./schema";
 import { formatIssue, loadStore, type Store } from "./store";
@@ -212,29 +212,36 @@ function build(store: Store): Db {
   return { categories, startups, investors: [...investors.values()], people, investorProfiles, store };
 }
 
-/** In development the data can change under a running server; rebuild when any file in data/ changes. */
-let stamp = "";
-function dataStamp() {
-  if (process.env.NODE_ENV !== "development") return "";
-  const root = join(process.cwd(), "data");
-  let latest = 0;
-  let count = 0;
-  for (const sub of ["", "startups", "people", "investors", "roles", "news", "leads", "candidates"]) {
-    const dir = join(root, sub);
-    if (!existsSync(dir)) continue;
-    for (const f of readdirSync(dir)) {
-      if (!f.endsWith(".yaml")) continue;
-      latest = Math.max(latest, statSync(join(dir, f)).mtimeMs);
-      count++;
+/**
+ * In development the data can change under a running server. One file watcher on data/ marks the parsed
+ * data stale; the next request rebuilds it, at most once every few seconds while files keep changing
+ * (a collector writing thousands of files must not force a rebuild on every request). Production builds
+ * never watch: they read data/ once.
+ */
+const REBUILD_MS = 5000;
+type Watch = { dirty: boolean; builtAt: number };
+const g = globalThis as typeof globalThis & { __dataWatch?: Watch };
+function watcher(): Watch | null {
+  if (process.env.NODE_ENV !== "development") return null;
+  if (!g.__dataWatch) {
+    const state: Watch = { dirty: false, builtAt: Date.now() };
+    try {
+      watch(join(process.cwd(), "data"), { recursive: true }, (_event, file) => {
+        if (file && !String(file).startsWith("_staging")) state.dirty = true;
+      });
+    } catch {
+      // No watcher available: fall back to never invalidating; restart the dev server to reload.
     }
+    g.__dataWatch = state;
   }
-  return `${count}:${latest}`;
+  return g.__dataWatch;
 }
 
 function db(): Promise<Db> {
-  const now = dataStamp();
-  if (now !== stamp) {
-    stamp = now;
+  const w = watcher();
+  if (w?.dirty && Date.now() - w.builtAt > REBUILD_MS) {
+    w.dirty = false;
+    w.builtAt = Date.now();
     cache = null;
   }
   cache ??= Promise.resolve().then(() => {
@@ -262,6 +269,11 @@ export async function getCategory(slug: string) {
 }
 export async function getStartups() {
   return (await db()).startups;
+}
+/** Where an old startup slug now lives, if it was renamed. */
+export async function redirectFor(slug: string) {
+  const to = (await db()).store.redirects[slug];
+  return to === undefined ? undefined : String(to);
 }
 export async function getStartup(slug: string) {
   return (await db()).startups.find((s) => s.slug === slug);
