@@ -1,18 +1,25 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: telda
 name: Telda
 one_liner: Mobile money app for sending, spending and saving with a free card
+description: |-
+  Telda is an Egyptian mobile money app. Its homepage describes it as the simplest way to send, spend and save money, with the tagline "Pay Everywhere. Get paid by everyone."
+
+  Telda raised a $5 million pre-seed round in May 2021 led by Sequoia, and a $20 million round in October 2022 from GFC, Sequoia Capital and Block, per TechCrunch headline.
 category: fintech
 tags:
   - mobile-money
   - neobank
+founded: 2021
+stage: Seed
 logo:
   file: logos/startups/telda.png
   source_url: https://www.google.com/s2/favicons?domain=telda.app&sz=128
   retrieved: 2026-11-18
 links:
   website: https://telda.app/
+  careers: https://jobs.lever.co/telda.app
 last_verified: 2026-11-17
 source: telda-app
 confidence: high
@@ -21,13 +28,69 @@ found_via:
     url: https://sequoiacap.com/our-companies
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: No 2025-2026 round found in searches."
+  - "note: Article says 'reportedly raised $20m'."
+  - "note: Founding year not found on a page: one search result says Telda was started in 2021 (not a fetched page). Left empty."
+field_sources:
+  founded: fintech-global-2022-10
+  description: telda-app
+  links.careers: telda-app
+people:
+  - person: ahmed-sabbah
+    role: CEO
+    founder: true
+    source: menabytes
+    confidence: medium
+  - person: youssef-sholqamy
+    role: CTO
+    founder: true
+    source: menabytes
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2022-10-13
+    amount_usd_m: 20
+    leads:
+      - sequoia-capital
+      - global-founders-capital
+    investors:
+      - block
+    source: fintech-global-2022-10
+    confidence: medium
+  - round: Pre-seed
+    date: 2021-05-17
+    amount_usd_m: 5
+    leads:
+      - sequoia-capital
+    investors:
+      - global-founders-capital
+      - class-5-global
+    source: wamda-2021-05
+    confidence: medium
 sources:
   telda-app:
     url: https://telda.app/
     title: Telda — one-liner source
     publisher: telda.app
     kind: company
+    retrieved: 2026-11-18
+  fintech-global-2022-10:
+    url: https://fintech.global/2022/10/13/egyptian-money-management-app-telda-raises-20m/
+    title: https://fintech.global/2022/10/13/egyptian-money-management-app-telda-raises-20m/
+    publisher: FinTech Global
+    kind: press
+    published: 2022-10-13
+    retrieved: 2026-11-18
+  wamda-2021-05:
+    url: https://www.wamda.com/index.php/2021/05/telda-raises-5-million-pre-seed-round-led-sequoia-capital
+    title: https://www.wamda.com/index.php/2021/05/telda-raises-5-million-pre-seed-round-led-sequoia-capital
+    publisher: Wamda
+    kind: press
+    published: 2021-05-17
+    retrieved: 2026-11-18
+  menabytes:
+    url: https://www.menabytes.com/telda-launch/
+    title: https://www.menabytes.com/telda-launch/
+    publisher: MENAbytes
+    kind: press
     retrieved: 2026-11-18

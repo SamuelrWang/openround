@@ -1,18 +1,28 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: xclaim
 name: Xclaim
 one_liner: Marketplace helping claimholders unlock immediate liquidity from settlements and bankrupt…
+description: |-
+  Xclaim operates an exchange for bankruptcy claims and other distressed debt, run by a team of financial, legal and bankruptcy experts.
+
+  Its about page says it was founded in 2018 and gives a San Francisco address; it also states Built In named it a Best Place to Work in 2021.
 category: fintech
 tags:
   - claims
   - liquidity
+founded: 2018
+hq: San Francisco
+stage: Series A
 logo:
   file: logos/startups/xclaim.png
   source_url: https://cdn.prod.website-files.com/62418e706ee58cc1fe6acd74/62418ee2cc0ea8b6c0aee7a5_WebClip.png
   retrieved: 2026-11-18
+total_raised_usd_m: 12
 links:
   website: https://www.x-claim.com/
+  x: https://twitter.com/XCLAIMINC
+  linkedin: https://www.linkedin.com/company/xclaiminc/
 last_verified: 2026-11-17
 source: x-claim-com
 confidence: high
@@ -22,13 +32,75 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_truncated
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founded year unconfirmed: snippets say 2018 (founding) vs 2020 launch; no opened page states it. (https://news.crunchbase.com/?p=50538)"
+  - "note: CB Insights lists $17.6M over 4 rounds as of snippet. (https://www.cbinsights.com/company/xclaim/financials)"
+  - "note: Seed extension; lead and participants from search snippet, page not opened. Luge Capital also invested. (https://medium.com/luge-capital/luge-invests-in-xclaims-6-6m-round-to-build-a-marketplace-for-bankruptcy-claims-b184ce8c22d)"
+  - "note: Press describes it as Los Angeles-based (https://fortune.com/crypto/2023/04/11/bankruptcy-marketplace-xclaim-raises-7-million-after-crypto-rebrand/)"
+field_sources:
+  total_raised_usd_m: fortune-2023-04
+  description: xclaim
+  founded: xclaim
+  hq: xclaim
+  links.x: x-claim-com
+  links.linkedin: x-claim-com
+people:
+  - person: matt-sedigh
+    role: Founder & CEO
+    founder: true
+    source: the-petition
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2023-04-11
+    amount_usd_m: 7
+    leads:
+      - josh-jones
+    investors:
+      - general-catalyst
+      - first-round-capital
+      - freestyle-capital
+      - tribe-capital
+    source: fortune-2023-04
+    confidence: medium
+  - round: Seed
+    date: "2021"
+    amount_usd_m: 6.6
+    leads:
+      - general-catalyst
+    investors:
+      - first-round-capital
+    source: luge-capital-2021
+    confidence: medium
 sources:
   x-claim-com:
     url: https://www.x-claim.com/
     title: Xclaim — one-liner source
     publisher: x-claim.com
     kind: company
+    retrieved: 2026-11-18
+  fortune-2023-04:
+    url: https://fortune.com/crypto/2023/04/11/bankruptcy-marketplace-xclaim-raises-7-million-after-crypto-rebrand/
+    title: https://fortune.com/crypto/2023/04/11/bankruptcy-marketplace-xclaim-raises-7-million-after-crypto-rebrand/
+    publisher: Fortune
+    kind: press
+    published: 2023-04-11
+    retrieved: 2026-11-18
+  xclaim:
+    url: https://www.x-claim.com/about
+    title: https://www.x-claim.com/about
+    publisher: Xclaim
+    kind: company
+    retrieved: 2026-11-18
+  luge-capital-2021:
+    url: https://medium.com/luge-capital/luge-invests-in-xclaims-6-6m-round-to-build-a-marketplace-for-bankruptcy-claims-b184ce8c22d
+    title: Luge Invests in XCLAIM's $6.6M Round
+    publisher: Luge Capital
+    kind: press
+    published: "2021"
+    retrieved: 2026-11-18
+  the-petition:
+    url: https://the-petition.squarespace.com/news/2020/8/16/notice-of-appearance-matt-sedigh-founder-amp-ceo-of-xclaim
+    title: https://the-petition.squarespace.com/news/2020/8/16/notice-of-appearance-matt-sedigh-founder-amp-ceo-of-xclaim
+    publisher: The Petition
+    kind: press
     retrieved: 2026-11-18

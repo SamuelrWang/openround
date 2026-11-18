@@ -1,18 +1,30 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: vestwell
 name: Vestwell
 one_liner: Workplace retirement and savings platform with 401(k)s and payroll sync
+description: |-
+  Vestwell describes itself as building the backbone of the modern savings economy, with savings products spanning retirement, education, healthcare, emergency savings, student loan repayment and disability savings.
+
+  Its own announcement describes it as a New York City-based fintech company. Search results report it was founded in 2016 by Aaron Schumm.
 category: fintech
 tags:
   - retirement
   - 401k
+founded: 2016
+hq: New York
+stage: Series D+
 logo:
   file: logos/startups/vestwell.png
   source_url: https://www.google.com/s2/favicons?domain=www.vestwell.com&sz=128
   retrieved: 2026-11-18
+valuation_usd_m: 2000
+total_raised_usd_m: 660
 links:
   website: https://www.vestwell.com/
+  careers: https://www.vestwell.com/careers
+  x: https://twitter.com/vestwell
+  linkedin: https://www.linkedin.com/company/vestwell/
 last_verified: 2026-11-17
 source: vestwell-com
 confidence: high
@@ -24,13 +36,98 @@ found_via:
     url: https://lsvp.com/companies/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Vestwell page says round 'doubles valuation' since the 2023 Series D; $2B per The Paypers headline; basis not stated. (https://www.vestwell.com/news/vestwell-raises-385-million-to-power-the-future-of-saving)"
+  - "note: Article says firm 'valued at about $1 billion' (Bloomberg report, basis not stated); total raised $237.5M then. (https://www.investmentnews.com/fintech/news/whats-behind-vestwells-125m-series-d-funding-247422)"
+  - "note: MarketScreener gives January 2016 (https://ca.marketscreener.com/insider/AARON-SCHUMM-A0NMUI/relations)"
+  - "note: CB Insights: formerly Hello401 Holdings (https://www.cbinsights.com/investor/vestwell)"
+field_sources:
+  founded: sacra-2026
+  valuation_usd_m: the-paypers-2026-02
+  total_raised_usd_m: vestwell-2026-02
+  description: vestwell
+  hq: vault
+  links.careers: vestwell
+  links.x: vestwell
+  links.linkedin: vestwell
+people:
+  - person: aaron-schumm
+    role: Founder & CEO
+    founder: true
+    source: vestwell
+    confidence: high
+rounds:
+  - round: Series E
+    date: 2026-02-18
+    amount_usd_m: 385
+    leads:
+      - blue-owl-capital
+      - sixth-street-growth
+    investors:
+      - neuberger-berman
+      - slw
+      - morgan-stanley
+      - franklin-templeton
+      - tiaa-ventures
+      - harbourvest-2
+    source: vestwell-2026-02
+    confidence: high
+  - round: Series D
+    date: 2023-12-21
+    amount_usd_m: 125
+    leads:
+      - lightspeed
+    investors:
+      - fin-capital
+      - primary-venture-partners
+      - fintech-collective
+      - blue-owl
+      - harbourvest-2
+    source: investmentnews-2023-12
+    confidence: medium
 sources:
   vestwell-com:
     url: https://www.vestwell.com/
     title: Vestwell — one-liner source
     publisher: vestwell.com
     kind: company
+    retrieved: 2026-11-18
+  sacra-2026:
+    url: https://www.sacra.com/c/vestwell
+    title: https://www.sacra.com/c/vestwell
+    publisher: Sacra
+    kind: database
+    published: "2026"
+    retrieved: 2026-11-18
+  the-paypers-2026-02:
+    url: https://thepaypers.com/fintech/news/vestwell-secures-usd-385-mln-in-series-e-at-usd-2-bln-valuation
+    title: https://thepaypers.com/fintech/news/vestwell-secures-usd-385-mln-in-series-e-at-usd-2-bln-valuation
+    publisher: The Paypers
+    kind: press
+    published: 2026-02
+    retrieved: 2026-11-18
+  vestwell-2026-02:
+    url: https://www.vestwell.com/news/vestwell-raises-385-million-to-power-the-future-of-saving
+    title: https://www.vestwell.com/news/vestwell-raises-385-million-to-power-the-future-of-saving
+    publisher: Vestwell
+    kind: company
+    published: 2026-02-18
+    retrieved: 2026-11-18
+  vestwell:
+    url: https://www.vestwell.com/about-us
+    title: https://www.vestwell.com/about-us
+    publisher: Vestwell
+    kind: company
+    retrieved: 2026-11-18
+  vault:
+    url: https://berkeley.vault.com/company-profiles/financial-technology/vestwell
+    title: https://berkeley.vault.com/company-profiles/financial-technology/vestwell
+    publisher: Vault
+    kind: database
+    retrieved: 2026-11-18
+  investmentnews-2023-12:
+    url: https://www.investmentnews.com/fintech/news/whats-behind-vestwells-125m-series-d-funding-247422
+    title: What's behind Vestwell's $125M Series D funding?
+    publisher: InvestmentNews
+    kind: press
+    published: 2023-12-21
     retrieved: 2026-11-18
