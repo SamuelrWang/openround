@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: magma
 name: Magma
 one_liner: Integrated industrial solutions provider operating across India
@@ -10,6 +10,9 @@ description: |-
 category: industrial-manufacturing
 tags:
   - industrial-solutions
+founded: 2022
+hq: Ahmedabad, India
+stage: Series A
 logo:
   file: logos/startups/magma.png
   source_url: https://www.google.com/s2/favicons?domain=magmagroup.in&sz=128
@@ -31,18 +34,42 @@ review:
   - "note: Capital. (https://magmagroup.in/)"
   - "note: News feed does not name magmagroup.in; match rests on same name, General Catalyst/Capria on homepage. (https://news.google.com/rss/search?q=Magma+Finance+General+Catalyst+India)"
   - "note: No founders, founding year or HQ stated on the site. Inc42 headline: B2B Manufacturing Startup Magma Bags Additional $3 Mn In Series A (Dec 2025). (https://news.google.com/rss/search?q=magma+group+india+series+A+%248+million+founder)"
-  - "not promoted: no sourced founding year"
+  - "note: Extension of $3M brings Series A to $8M per company homepage and search snippets; GVFL ~$1.3M, Capria+Avinya ~$1.2M. Extension date approximate (search listing showed 8 Oct 2026 page header, not article date); I did not open it. (https://www.entrepreneur.com/en-in/news-and-trends/gvfl-invests-in-magma-as-part-of-extended-series-a-round/494900)"
+  - "note: Founder Neal Thakker per Entrackr. (https://entrackr.com/snippets/magma-raises-5-mn-in-series-a-round-led-by-capria-ventures-8969008)"
 field_sources:
   description: magmagroup-in
   links.x: magma
   links.linkedin: magma
+  founded: entrackr-2025-04
+  hq: indian-startup-news
+people:
+  - person: neal-thakker
+    role: Founder
+    founder: true
+    source: yourstory
+    confidence: medium
 rounds:
+  - round: Series A
+    date: 2025-10
+    amount_usd_m: 3
+    leads: []
+    investors:
+      - gvfl
+      - capria-ventures
+      - avinya-ventures
+    source: venture-intelligence-2025-10
+    confidence: medium
   - round: Series A
     date: 2025-04-17
     amount_usd_m: 5
     leads:
       - capria-ventures
-    investors: []
+    investors:
+      - avinya-ventures
+      - sanjiv-rangrass
+      - general-catalyst
+      - accion-venture-lab
+      - weh-ventures
     source: the-economic-times-via-google-news-rss
     confidence: medium
   - round: Seed
@@ -70,5 +97,31 @@ sources:
     url: https://news.google.com/rss/search?q=Magma+Finance+General+Catalyst+India
     title: B2B manufacturing startup Magma raises $3.3 million in funding led by General Catalyst
     publisher: The Economic Times (via Google News RSS)
+    kind: press
+    retrieved: 2026-11-18
+  entrackr-2025-04:
+    url: https://entrackr.com/snippets/magma-raises-5-mn-in-series-a-round-led-by-capria-ventures-8969008
+    title: https://entrackr.com/snippets/magma-raises-5-mn-in-series-a-round-led-by-capria-ventures-8969008
+    publisher: Entrackr
+    kind: press
+    published: 2025-04-16
+    retrieved: 2026-11-18
+  indian-startup-news:
+    url: https://indianstartupnews.com/funding/ahmedabad-based-b2b-industrial-solutions-provider-magma-raises-5-million-in-funding-8972524
+    title: https://indianstartupnews.com/funding/ahmedabad-based-b2b-industrial-solutions-provider-magma-raises-5-million-in-funding-8972524
+    publisher: Indian Startup News
+    kind: press
+    retrieved: 2026-11-18
+  venture-intelligence-2025-10:
+    url: https://news.ventureintelligence.com/private-equity/b2b-building-materials-marketplace-magma-raises-extended-series-a-round
+    title: Magma raises extended Series A round
+    publisher: Venture Intelligence
+    kind: press
+    published: 2025-10
+    retrieved: 2026-11-18
+  yourstory:
+    url: https://yourstory.com/2025/04/funding-magma-5m-series-a-capria-ventures
+    title: https://yourstory.com/2025/04/funding-magma-5m-series-a-capria-ventures
+    publisher: YourStory
     kind: press
     retrieved: 2026-11-18

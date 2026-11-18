@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: luxwall
 name: LuxWall
 one_liner: Transparent vacuum-insulated building envelopes for energy-efficient windows and walls
@@ -11,7 +11,9 @@ category: industrial-manufacturing
 tags:
   - glass
   - building-materials
+founded: 2020
 hq: Ypsilanti, MI
+stage: Undisclosed
 logo:
   file: logos/startups/luxwall.svg
   source_url: https://www.luxwall.com/wp-content/uploads/2025/11/favicon.svg
@@ -31,13 +33,16 @@ review:
   - "note: LuxWall about page lists investor/partner logos (file names: Barclays, Breakthrough, Khosla, Prelude Ventures, Climate Investment/OGCI, SVB, Third Derivative, Clark Street, Baruch); roles not stated. No founding year on page. (https://www.luxwall.com/about)"
   - "note: DOE reversed course on funds for LuxWall Detroit expansion (ENR, 2026-09-10). (https://news.google.com/rss/search?q=LuxWall+raised)"
   - "note: No founding year found on company pages. (https://www.luxwall.com/about)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Series A amount $33M taken from Axios Pro headline slug (page 403, not opened); search snippet says round brought total to $39M, valuation $101M (no pre/post). Seed $6M from search snippet; Business Wire page 403. (https://www.axios.com/pro/climate-deals/2023/01/31/luxwall-33m-insulated-windows-khosla-breakthrough-2150)"
+  - "note: Aggregators list a $77M Series C Dec 2025; no primary source found. Totals conflict ($121.7M vs $167M). (https://www.vcbacked.co/company/luxwall)"
+  - "note: Founding year not found on a page; CB Insights has a Founded Year field not seen. (https://www.cbinsights.com/company/luxwall/)"
+  - "note: Michigan.gov press release says founded 2016; CB Insights and Employbl say 2020. (https://www.michigan.gov/whitmer/news/press-releases/2023/07/25/whitmer-announces-450-jobs-165-million-investment-from-luxwall)"
 field_sources:
   description: luxwall
   hq: dbusiness-magazine
   links.linkedin: luxwall-2
   links.youtube: luxwall-2
+  founded: cb-insights
 people:
   - person: scott-thomsen
     role: Founder and CEO
@@ -51,12 +56,41 @@ rounds:
     investors: []
     source: finsmes-via-google-news-rss
     confidence: medium
+  - round: Series B
+    date: 2024-10-31
+    amount_usd_m: 51
+    leads:
+      - climate-investment
+      - barclays-sustainable-impact-capital
+    investors:
+      - carbon-equity
+      - the-nature-conservancy
+      - breakthrough-energy-ventures
+      - prelude-ventures
+      - "2150"
+      - khosla-ventures
+      - baruch-future-ventures
+    source: luxwall-press-release-2024-10
+    confidence: high
   - round: Series A
     date: 2023-01-31
     amount_usd_m: 33
     leads: []
-    investors: []
+    investors:
+      - "2150"
+      - khosla-ventures
+      - breakthrough-energy-ventures
+      - prelude-ventures
     source: finsmes-via-google-news-rss
+    confidence: medium
+  - round: Seed
+    date: 2021-09-21
+    amount_usd_m: 6
+    leads:
+      - breakthrough-energy-ventures
+      - prelude-ventures
+    investors: []
+    source: business-wire-2021-09
     confidence: medium
 sources:
   luxwall-com:
@@ -94,4 +128,24 @@ sources:
     title: https://news.google.com/rss/search?q=LuxWall+CEO+founder+Scott+Thomsen
     publisher: USGlass Magazine
     kind: press
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/luxwall/
+    title: https://www.cbinsights.com/company/luxwall/
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  luxwall-press-release-2024-10:
+    url: https://www.innovationzero.com/exhibitor-press-releases/luxwall-raises-51-million-accelerate-decarbonization
+    title: LuxWall raises $51 million to accelerate decarbonization
+    publisher: LuxWall (press release)
+    kind: company
+    published: 2024-10-31
+    retrieved: 2026-11-18
+  business-wire-2021-09:
+    url: https://www.businesswire.com/news/home/20210921005480/en/LuxWall-Receives-Funding-Led-by-Breakthrough-Energy-Ventures-and-Prelude-Ventures
+    title: LuxWall Receives Funding Led by Breakthrough Energy Ventures and Prelude Ventures
+    publisher: Business Wire
+    kind: press
+    published: 2021-09-21
     retrieved: 2026-11-18

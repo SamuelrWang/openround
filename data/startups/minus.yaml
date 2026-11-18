@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: minus
 name: Minus
 one_liner: Coffee made without coffee beans
@@ -13,6 +13,7 @@ tags:
   - food-tech
 founded: 2020
 hq: San Francisco, California
+stage: Undisclosed
 links:
   website: https://drinkminuscoffee.com/
 last_verified: 2026-11-17
@@ -30,13 +31,21 @@ review:
   - "note: Article cites Crunchbase showing Amplifica in a $1.3M investment end of June 2023 but does not clearly tie it to Minus; amount left off. (https://sprudge.com/beanless-rtd-coffee-brand-minus-receives-new-round-of-vc-investment-211483.html)"
   - "note: Founder named only as 'Maricel' (no surname) on the opened page; not recorded as a person. Search results elsewhere name a surname but those pages were not opened. (https://unreasonablegroup.com/ventures/compound-foods)"
   - "note: Year is for Compound Foods, Minus's parent company per this page; the brand's own site was unreachable (drinkminuscoffee.com about page 404). (https://unreasonablegroup.com/ventures/compound-foods)"
-  - "not promoted: no inclusion signal"
   - "note: No new funding found; feed shows only Compound Foods ingredient platform launch 2025-04-23. (https://news.google.com/rss/search?q=Minus+coffee+Compound+Foods+raised)"
   - "note: Founder named only as Maricel (no surname) on the opened page; not recorded. (https://unreasonablegroup.com/ventures/compound-foods)"
+  - "note: Compound Foods (Minus parent) total raised $5.3M after this seed per search snippet (TechCrunch); not recorded as field as page did not state it in the opened article text beyond the fetch summary. (https://thespoon.tech/compound-foods-raises-4-5m-to-make-synthetic-coffee)"
+  - "note: Founder Maricel Saenz per The Spoon (full name now sourced). (https://thespoon.tech/compound-foods-raises-4-5m-to-make-synthetic-coffee)"
+  - "note: Other outlets add One Way Ventures, Ulu Ventures, Magma Partners. (https://greenqueen.com.hk/?p=53877)"
 field_sources:
   founded: green-queen-2021-09
   description: unreasonable-group
   hq: unreasonable-group
+people:
+  - person: maricel-saenz
+    role: Founder, Compound Foods (Minus)
+    founder: true
+    source: sf-standard
+    confidence: medium
 rounds:
   - round: Other
     date: 2023-07-11
@@ -60,6 +69,19 @@ rounds:
       - ulu-ventures
     source: green-queen-2021-09
     confidence: medium
+  - round: Seed
+    date: 2021-08-31
+    amount_usd_m: 4.5
+    leads: []
+    investors:
+      - lowercarbon-capital
+      - svlc
+      - humboldt-fund
+      - collaborative-fund
+      - maple-vc
+      - petri-bio
+    source: the-spoon-2021-08
+    confidence: high
 sources:
   lowercarbon-com:
     url: https://lowercarbon.com/company/minus/
@@ -86,4 +108,17 @@ sources:
     publisher: Sprudge
     kind: press
     published: 2023-07-11
+    retrieved: 2026-11-18
+  the-spoon-2021-08:
+    url: https://thespoon.tech/compound-foods-raises-4-5m-to-make-synthetic-coffee
+    title: Compound Foods Raises $4.5M to Make Synthetic Coffee
+    publisher: The Spoon
+    kind: press
+    published: 2021-08-31
+    retrieved: 2026-11-18
+  sf-standard:
+    url: https://sfstandard.com/arts-culture/no-beans-no-problem-sfsminus-coffee-makes-beanless-cold-brew/
+    title: https://sfstandard.com/arts-culture/no-beans-no-problem-sfsminus-coffee-makes-beanless-cold-brew/
+    publisher: SF Standard
+    kind: press
     retrieved: 2026-11-18
