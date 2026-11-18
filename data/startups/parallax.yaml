@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: parallax
 name: Parallax
 one_liner: The AI energy company, with no product detail on its homepage
@@ -10,11 +10,14 @@ description: |-
 category: energy-climate
 tags:
   - ai-energy
+founded: 2026
 hq: San Francisco, CA
+stage: Undisclosed
 logo:
   file: logos/startups/parallax.svg
   source_url: https://framerusercontent.com/images/auggU0lNblZNg43zDtVETs2yGKY.svg
   retrieved: 2026-11-18
+total_raised_usd_m: 117
 links:
   website: https://parallax.ai/
 last_verified: 2026-11-17
@@ -30,11 +33,13 @@ review:
   - wikidata_name_match_would_drop_defunct
   - "note: Headline does not name the website; match to parallax.ai (Greylock-listed AI energy company) unconfirmed. Investors and series not stated. (https://news.google.com/rss/search?q=Parallax+AI+energy+raises)"
   - "note: Different Parallax (CEO Jeff Eckerle, Twin Cities; Elexon digital platform) appears in news; nothing taken from it."
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: The $117M in the existing record is cumulative: $75M Series A plus $42M seed (Eclipse lead, Lux Capital, Founders Fund, Valor Equity Partners). Seed date not found. Treat existing 'Other $117M' round as this Series A. (https://digg.com/ai/3zqoq6af)"
+  - "note: Dealroom founding year 2026 looks like the stealth-exit year; real incorporation likely earlier. Greylock/General Catalyst led $75M Series A, $117M total. (https://dealroom.co/news/157660-parallax-exits-stealth-with-117m-fundraise-for-data-centre-gas-turbines/)"
 field_sources:
   description: greylock
   hq: greylock
+  total_raised_usd_m: dealroom-2026-09
+  founded: dealroom
 people:
   - person: carl-schoeller
     role: Founder & CEO
@@ -48,6 +53,16 @@ rounds:
     leads: []
     investors: []
     source: wowtale
+    confidence: medium
+  - round: Series A
+    date: 2026-09-29
+    amount_usd_m: 75
+    leads:
+      - greylock
+      - general-catalyst
+    investors:
+      - diffusion
+    source: dealroom-2026-09
     confidence: medium
 sources:
   parallax-ai:
@@ -67,4 +82,17 @@ sources:
     title: Gas-Turbine Startup Parallax Raises $117M, Exits Stealth to Solve AI's Power Problem
     publisher: Wowtale
     kind: feed
+    retrieved: 2026-11-18
+  dealroom-2026-09:
+    url: https://dealroom.co/news/157660-parallax-exits-stealth-with-117m-fundraise-for-data-centre-gas-turbines/
+    title: https://dealroom.co/news/157660-parallax-exits-stealth-with-117m-fundraise-for-data-centre-gas-turbines/
+    publisher: Dealroom
+    kind: database
+    published: 2026-09-29
+    retrieved: 2026-11-18
+  dealroom:
+    url: https://app.dealroom.co/companies/parallax_5
+    title: https://app.dealroom.co/companies/parallax_5
+    publisher: Dealroom
+    kind: database
     retrieved: 2026-11-18

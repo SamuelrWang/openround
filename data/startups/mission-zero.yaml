@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: mission-zero
 name: Mission Zero
 one_liner: Direct air capture technology recovering atmospheric CO2 using off-the-shelf equipment
@@ -13,6 +13,7 @@ tags:
   - carbon-removal
 founded: 2020
 hq: London, UK
+stage: Series A
 logo:
   file: logos/startups/mission-zero.png
   source_url: https://cdn.prod.website-files.com/65b810933000b6b25fd78458/65ee690cbe8ebe269fd69846_clip.png
@@ -32,7 +33,9 @@ review:
   - wikidata_name_match
   - "note: Funding coverage exists but pages blocked (403): Sifted https://sifted.eu/articles/mission-zero-direct-air-capture-raise-news ; Bloomberg 2022-05-12 'Gates-funded startup'. No amounts read. (https://www.missionzero.tech/press)"
   - "note: About page lists these three as the founding team-type roles but page does not use the word founder; flagged false. (https://www.missionzero.tech/about)"
-  - "not promoted: no sourced round"
+  - "note: Round is GBP 21.8M; USD 28M from ESG Today title. Lead and investors per Tech.eu. (https://tech.eu/2024/03/18/mission-zero-technologies-raises-ps218-million-for-innovative-direct-air-capture-tech/)"
+  - "note: Article does not say who led."
+  - "note: About page lists these three under 'Our founders'; Pictet also calls Chadwick co-founder and CEO with Ghosh and Gobaille-Shaw. (https://pictet.com/ch/en/insights/carbon-direct-air-capture)"
 field_sources:
   hq: mission-zero
   description: mission-zero
@@ -55,6 +58,28 @@ people:
     founder: false
     source: mission-zero
     confidence: high
+rounds:
+  - round: Series A
+    date: 2024-03-18
+    amount_usd_m: 28
+    leads:
+      - "2150"
+    investors:
+      - world-fund
+      - fortescue
+      - siemens-financial-services
+      - breakthrough-energy-ventures
+    source: esg-today-2024-03
+    confidence: medium
+  - round: Seed
+    date: 2022-05-12
+    amount_usd_m: 5
+    leads: []
+    investors:
+      - breakthrough-energy-ventures
+      - anglo-american
+    source: carbon-herald-2022-05
+    confidence: high
 sources:
   missionzero-tech:
     url: https://www.missionzero.tech/
@@ -67,4 +92,18 @@ sources:
     title: https://www.missionzero.tech/about
     publisher: Mission Zero
     kind: company
+    retrieved: 2026-11-18
+  esg-today-2024-03:
+    url: https://www.esgtoday.com/?p=15770
+    title: https://www.esgtoday.com/?p=15770
+    publisher: ESG Today
+    kind: press
+    published: 2024-03-18
+    retrieved: 2026-11-18
+  carbon-herald-2022-05:
+    url: https://carbonherald.com/mission-zero-technologies-attracts-5m-in-new-funding-round/
+    title: https://carbonherald.com/mission-zero-technologies-attracts-5m-in-new-funding-round/
+    publisher: Carbon Herald
+    kind: press
+    published: 2022-05-12
     retrieved: 2026-11-18

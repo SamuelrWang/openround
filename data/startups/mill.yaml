@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: mill
 name: Mill
 one_liner: Kitchen bin that turns food waste into feed
@@ -11,6 +11,9 @@ category: energy-climate
 tags:
   - food-waste
   - home-appliance
+founded: 2020
+hq: San Bruno, California
+stage: Series C
 logo:
   file: logos/startups/mill.png
   source_url: https://www.mill.com/android-chrome-512x512.png
@@ -33,23 +36,45 @@ review:
   - "note: Product still on sale on company site; Wikidata defunct flag appears to be a different entity (name match). (https://www.mill.com/)"
   - "note: Axios headline says Mill Industries was raising a $100M Series C (raising, not closed). Business Insider 2023-01-17 headline says Mill used pitch deck to raise $100M 'from Google Ventures and others'; possibly the same or an earlier round. (https://news.google.com/rss/search?q=Mill+food+recycler+raised+funding)"
   - "note: Headlines say Matt Rogers (Nest co-founder) 'Nest and Mill co-founder' (TechCrunch, 24 Jun 2024); founding year and HQ not found. Wikidata name-match drop flag: site is actively selling, no defunct evidence. (https://news.google.com/rss/search?q=Mill+food+waste+founder+Matt+Rogers)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Brand Hopper says total raised about $100-110M by mid-2025 (estimate) and conflicts with its own $26M-by-Apr-2023 figure; no total recorded. (https://thebrandhopper.com/2025/06/26/mill-founders-business-model-funding-competitors/)"
+  - "note: Axios 2023-09-06 reports Mill was raising a $100M Series C and had about $70M so far; existing record had $100M. (https://www.axios.com/pro/retail-deals/2023/09/06/food-recycling-startup-mill-industries-series-c)"
+  - "note: Lowercarbon Capital lists HQ Menlo Park, CA; the-web-radar lists founded 2019. Used company letter and press instead. (https://lowercarboncapital.com/company/mill/)"
+  - "alt: Series C 2023-09-06 amount = 100 (https://news.google.com/rss/search?q=Mill+food+recycler+raised+funding)"
 field_sources:
   description: mill-com
+  founded: mill
+  hq: waste360
 people:
   - person: matt-rogers
     role: Co-founder
     founder: true
     source: google-news-headlines-geekwire-techcrunch-cnbc
     confidence: medium
+  - person: harry-tannenbaum
+    role: Co-founder
+    founder: true
+    source: mill
+    confidence: high
 rounds:
   - round: Series C
     date: 2023-09-06
-    amount_usd_m: 100
+    amount_usd_m: 70
     leads: []
+    investors:
+      - prelude-ventures
+      - breakthrough-energy-ventures
+      - lowercarbon-capital
+      - energy-impact-partners
+      - gv
+    source: the-brand-hopper-2023-09
+    confidence: medium
+  - round: Series B
+    date: 2022-01
+    leads:
+      - breakthrough-energy-ventures
+      - gv
     investors: []
-    source: axios-via-google-news-feed-2023-09
+    source: the-brand-hopper-2023-09
     confidence: medium
 sources:
   mill-com:
@@ -70,4 +95,23 @@ sources:
     title: https://news.google.com/rss/search?q=Mill+food+waste+founder+Matt+Rogers
     publisher: "Google News (headlines: GeekWire, TechCrunch, CNBC)"
     kind: press
+    retrieved: 2026-11-18
+  mill:
+    url: https://mill.com/news/founding-team-letter
+    title: https://mill.com/news/founding-team-letter
+    publisher: Mill
+    kind: company
+    retrieved: 2026-11-18
+  waste360:
+    url: https://www.waste360.com/food-waste/rcity-and-mill-team-bring-new-food-recycling-service-phoenix-metro-area
+    title: https://www.waste360.com/food-waste/rcity-and-mill-team-bring-new-food-recycling-service-phoenix-metro-area
+    publisher: Waste360
+    kind: press
+    retrieved: 2026-11-18
+  the-brand-hopper-2023-09:
+    url: https://thebrandhopper.com/2025/06/26/mill-founders-business-model-funding-competitors/
+    title: Mill funding table
+    publisher: The Brand Hopper
+    kind: press
+    published: 2023-09-06
     retrieved: 2026-11-18

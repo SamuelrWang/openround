@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: omnidian
 name: Omnidian
 one_liner: Performance assurance and operations for distributed solar systems
@@ -11,6 +11,9 @@ category: energy-climate
 tags:
   - solar
   - performance-assurance
+founded: 2016
+hq: Seattle, Washington
+stage: Undisclosed
 logo:
   file: logos/startups/omnidian.png
   source_url: https://www.omnidian.com/wp-content/uploads/2020/07/apple-icon-144x144-1-192x192.png
@@ -31,13 +34,17 @@ review:
   - category_unsure
   - "note: GeekWire same day also $25M. Investors not named in headlines; round type not stated. (https://news.google.com/rss/search?q=Omnidian+raised+funding)"
   - "note: GeekWire 2025-04-23: 'raises $87M'. Business Wire says 'more than $87M'. Investors and round type not named in headlines. (https://news.google.com/rss/search?q=Omnidian+raised+funding)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Founded 2015 per one search-result profile with no page opened; not recorded. Total raised conflicts: GeekWire/ZoomInfo $165M vs VCBacked $87M. (https://zoominfo.com/financial/omnidian-inc/403174675)"
+  - "note: Company announcement dated Apr 21, 2025; Business Wire release Apr 23, 2025. Business Wire says 'more than $87M'. (https://www.businesswire.com/news/home/20250423479966/en)"
+  - "note: Investor list from search snippet; lead not stated."
+  - "note: Solar Impulse and Employbl list founded 2015. (https://solarimpulse.com/companies/omnidian)"
 field_sources:
   description: omnidian-com
   links.careers: omnidian-com
   links.x: omnidian-com
   links.linkedin: omnidian-com
+  founded: cb-insights
+  hq: cb-insights
 people:
   - person: mark-liffmann
     role: Chief Executive Officer
@@ -77,12 +84,44 @@ rounds:
     investors: []
     source: business-wire
     confidence: medium
+  - round: Series C
+    date: 2025-04-23
+    amount_usd_m: 87
+    leads:
+      - b-capital
+    investors:
+      - activate-capital
+      - liberty-mutual-investments
+      - national-grid-partners
+      - wind-ventures
+      - marunouchi-innovation-partners
+      - bnp-paribas-solar-impulse-venture-fund
+      - citi-impact-fund
+      - alumni-ventures
+    source: gunder-2025-04
+    confidence: medium
   - round: Other
     date: 2023-10-26
     amount_usd_m: 25
     leads: []
-    investors: []
+    investors:
+      - activate-capital
+      - wind-ventures
+      - avista-development
+      - evergy-ventures
+      - national-grid-partners
+      - congruent-ventures
+      - blue-bear-capital
+      - hsbc-asset-management
     source: business-wire
+    confidence: medium
+  - round: Series B
+    date: 2021-09-22
+    amount_usd_m: 33
+    leads:
+      - activate-capital
+    investors: []
+    source: business-wire-2021-09
     confidence: medium
 sources:
   omnidian-com:
@@ -102,4 +141,24 @@ sources:
     title: https://www.omnidian.com/about/our-team/
     publisher: Omnidian
     kind: company
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/omnidian
+    title: https://www.cbinsights.com/company/omnidian
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  gunder-2025-04:
+    url: https://www.gunder.com/en/news-insights/client-news/omnidian-announces-dollar87m-series-c-for-renewable-energy-performance
+    title: https://www.gunder.com/en/news-insights/client-news/omnidian-announces-dollar87m-series-c-for-renewable-energy-performance
+    publisher: Gunder
+    kind: press
+    published: 2025-04-23
+    retrieved: 2026-11-18
+  business-wire-2021-09:
+    url: https://www.businesswire.com/news/home/20210922005354/en/Omnidian-Raises-33-Million-in-Series-B-Round
+    title: https://www.businesswire.com/news/home/20210922005354/en/Omnidian-Raises-33-Million-in-Series-B-Round
+    publisher: Business Wire
+    kind: press
+    published: 2021-09-22
     retrieved: 2026-11-18
