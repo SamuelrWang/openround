@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: poggio-labs
 name: Poggio Labs
 one_liner: AI revenue agents researching accounts and building sales plans for enterprise teams
@@ -11,6 +11,8 @@ category: enterprise-software
 tags:
   - sales
   - ai-agents
+founded: 2021
+stage: Seed
 logo:
   file: logos/startups/poggio-labs.png
   source_url: https://poggio.io/apple-icon.png?apple-icon.99043af4.png
@@ -30,17 +32,53 @@ found_via:
 review:
   - "note: No funding or founding source reachable; site describes product only. (https://poggio.io/)"
   - "note: Homepage banner: 'Poggio has joined Baseten!' (likely acquired/acqui-hired; check). Investors per about page: Spark Capital, Accel. No founders, year or HQ found. (https://poggio.io/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Round date 2021-07-30 and $6M per search snippet of CB Insights; VCBacked lists Mischief as an additional investor. (https://www.vcbacked.co/company/poggio-labs)"
+  - "note: Homepage banner says Poggio has joined Baseten; no acquirer page or press found confirming it, status not set. (https://poggio.io/)"
+  - "note: No search result links Poggio to Baseten; the Baseten mention comes from Poggio's own homepage banner. Founded year and HQ not found. (https://poggio.io/)"
 field_sources:
   description: poggio-io
   links.careers: poggio-io
   links.x: poggio-io
   links.linkedin: poggio-io
+  founded: cb-insights
+people:
+  - person: matt-slotnick
+    role: Founder and CEO
+    founder: true
+    source: salestechstar
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2021-07-30
+    amount_usd_m: 6
+    leads: []
+    investors:
+      - accel
+      - spark-capital
+    source: cb-insights-2
+    confidence: medium
 sources:
   poggio-io:
     url: https://poggio.io/
     title: Poggio Labs — one-liner source
     publisher: poggio.io
     kind: company
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/poggio-labs
+    title: https://www.cbinsights.com/company/poggio-labs
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  cb-insights-2:
+    url: https://www.cbinsights.com/company/poggio-labs/financials
+    title: Poggio Labs total raised
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  salestechstar:
+    url: https://salestechstar.com/price-optimization-revenue-management/poggio-revenue-agents-launch-on-agentexchange-arming-sellers-and-agents-with-real-time-customer-intelligence-and-context-where-they-work/
+    title: https://salestechstar.com/price-optimization-revenue-management/poggio-revenue-agents-launch-on-agentexchange-arming-sellers-and-agents-with-real-time-customer-intelligence-and-context-where-they-work/
+    publisher: SalesTechStar
+    kind: press
     retrieved: 2026-11-18

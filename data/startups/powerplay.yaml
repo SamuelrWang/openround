@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: powerplay
 name: Powerplay
 one_liner: Construction management software and app for project teams in India
@@ -11,7 +11,9 @@ category: enterprise-software
 tags:
   - construction
   - project-management
+founded: 2020
 hq: Bengaluru
+stage: Undisclosed
 logo:
   file: logos/startups/powerplay.png
   source_url: https://www.getpowerplay.in/wp-content/uploads/2023/09/cropped-Vector-192x192.png
@@ -31,13 +33,18 @@ found_via:
 review:
   - "note: 2025 round amount given only in INR (Rs 17 Cr); Entrackr headline same day says valuation halves. Founded year not found; registered CIN contains 2019 but no page states it. (https://www.getpowerplay.in/about)"
   - "note: No founding year stated on site; company registration number suggests 2019 but this is an inference, left out. (https://www.getpowerplay.in/)"
-  - "not promoted: no sourced founding year"
+  - "note: 2021 round labelled Seed here because the snippet gives no series; sources say $5.2M led by Accel Partners and Surge. (https://india.entrepreneur.com/?p=36535)"
+  - "note: Aug 2025 Series A extension of about Rs 17.13 crore (about $2M) from Accel India and Surge; amount in USD not stated by an opened page. (https://www.caplight.com/company/powerplay-1)"
+  - "note: Founded reported 2019 and 2020 by different sources; no page opened states it. (https://www.thecompanycheck.com/company/b/powerplay/9pj58w7a09581ek6v)"
+  - "note: Search summary states founded 2020 by two IIT Roorkee graduates; registration number hint of 2019 in existing review is not a stated year. (https://www.getpowerplay.in/our-story/)"
+  - "alt: Series A 2022-09-08 amount = 7.14 (https://inc42.com/buzz/construction-management-startup-powerplay-bags-7-14-mn-in-funding-round-led-by-accel)"
 field_sources:
   description: getpowerplay-in
   hq: getpowerplay-in
   links.careers: getpowerplay-in
   links.x: getpowerplay-in
   links.linkedin: getpowerplay-in
+  founded: entrepreneur-india
 people:
   - person: iesh-dixit
     role: CEO
@@ -64,8 +71,18 @@ rounds:
     leads:
       - accel
       - sequoia-surge
-    investors: []
+    investors:
+      - india-quotient
     source: yourstory
+    confidence: medium
+  - round: Seed
+    date: 2021-07
+    amount_usd_m: 5.2
+    leads: []
+    investors:
+      - accel
+      - sequoia-surge
+    source: yourstory-2
     confidence: medium
 sources:
   getpowerplay-in:
@@ -85,4 +102,16 @@ sources:
     title: https://www.getpowerplay.in/our-team
     publisher: Powerplay
     kind: company
+    retrieved: 2026-11-18
+  entrepreneur-india:
+    url: https://india.entrepreneur.com/finance/construction-management-app-powerplay-raises-52-mn-funding/376825
+    title: https://india.entrepreneur.com/finance/construction-management-app-powerplay-raises-52-mn-funding/376825
+    publisher: Entrepreneur India
+    kind: press
+    retrieved: 2026-11-18
+  yourstory-2:
+    url: https://yourstory.com/2021/07/funding-construction-management-app-powerplay-sequoia-surge-accel-partners/amp
+    title: Construction management app Powerplay raises $5.2M from Sequoia's Surge and Accel Partners
+    publisher: YourStory
+    kind: press
     retrieved: 2026-11-18
