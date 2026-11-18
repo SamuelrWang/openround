@@ -6,7 +6,7 @@
 export const STARTUP_STATUS = ["active", "acquired", "public", "shut-down"] as const;
 export const CANDIDATE_DECISIONS = ["included", "rejected", "deferred"] as const;
 export const STARTUP_STAGES = ["Pre-seed", "Seed", "Series A", "Series B", "Series C", "Series D+", "Public", "Acquired", "Undisclosed"] as const;
-export const ROUND_TYPES = ["Pre-seed", "Seed", "Series A", "Series B", "Series C", "Series D", "Series E", "Series F", "Series G", "Growth", "Debt", "Grant", "Other"] as const;
+export const ROUND_TYPES = ["Pre-seed", "Seed", "Series A", "Series B", "Series C", "Series D", "Series E", "Series F", "Series G", "Series H", "Series I", "Series J", "Series K", "Growth", "IPO", "Debt", "Grant", "Other"] as const;
 /** Investing organisations. Individual angels are people (data/people/), not investors. */
 export const INVESTOR_TYPES = ["vc", "cvc", "accelerator", "incubator", "studio", "family-office", "angel-syndicate", "other"] as const;
 export const CONFIDENCE = ["high", "medium", "low"] as const;

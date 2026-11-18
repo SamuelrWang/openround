@@ -8,14 +8,14 @@ import { hasFunding, MIN_FOUNDED, signals, topPrograms } from "../../src/data/in
 import { insertKey, plain, same } from "./doc";
 
 /**
- * Stage follows from the latest sourced round: Pre-seed / Seed / Series A–C map to themselves, Series D and
- * later and Growth to "Series D+", anything unnamed (Other, Debt, Grant) to "Undisclosed". Never a separate fact.
+ * Stage follows from the latest sourced round: Pre-seed / Seed / Series A–C map to themselves, Series D–K and Growth to "Series D+", anything unnamed (Other, Debt, Grant) to "Undisclosed". Never a separate fact.
  */
 export function stageFromRounds(rounds: { round: string; date: string }[]) {
-  const latest = [...rounds].sort((a, b) => b.date.localeCompare(a.date))[0];
+  // An IPO is an exit (status: public), not a private stage: stage follows the last private round.
+  const latest = rounds.filter((r) => r.round !== "IPO").sort((a, b) => b.date.localeCompare(a.date))[0];
   if (!latest) return undefined;
   if (["Pre-seed", "Seed", "Series A", "Series B", "Series C"].includes(latest.round)) return latest.round as "Pre-seed" | "Seed" | "Series A" | "Series B" | "Series C";
-  if (/^Series [D-G]$|^Growth$/.test(latest.round)) return "Series D+" as const;
+  if (/^Series [D-K]$|^Growth$/.test(latest.round)) return "Series D+" as const;
   return "Undisclosed" as const;
 }
 
