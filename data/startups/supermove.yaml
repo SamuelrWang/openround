@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: supermove
 name: Supermove
 one_liner: Complete software platform for moving companies covering CRM, automation and revenue
@@ -11,6 +11,9 @@ category: enterprise-software
 tags:
   - moving-companies
   - crm
+founded: 2019
+hq: San Francisco
+stage: Series A
 logo:
   file: logos/startups/supermove.png
   source_url: https://cdn.prod.website-files.com/62dd595de724d78358551bd9/6305c7e9965c42254b11ba50_Webclip.png
@@ -27,15 +30,32 @@ found_via:
 review:
   - "note: No funding page found (TechCrunch and Pulse 2.0 searches empty; supermove.com/about 404). Only a16z portfolio listing. (https://a16z.com/portfolio/)"
   - "note: Co-founder Mark (surname not stated). Founded year and HQ not stated on opened pages. (https://www.supermove.com/about-us)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: VCBacked lists a $376K 'Series B' May 2024; conflicts, not used. (https://www.vcbacked.co/company/supermove)"
+  - "note: Founding year 2019 and co-founder Mark Miyashita per search summaries of CB Insights and YesPress; Wonjun Jeong is CEO per https://webflow.supermove.co/blog/meet-wonjun-jeong-supermove (https://Supermove.co/about-us)"
 field_sources:
   description: supermove
+  founded: cb-insights
+  hq: yespress
 people:
   - person: wonjun-jeong
     role: CEO
     founder: true
     source: supermove
+    confidence: high
+  - person: mark-miyashita
+    role: CTO and co-founder
+    founder: true
+    source: yespress
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2022-01-26
+    amount_usd_m: 18
+    leads:
+      - andreessen-horowitz
+    investors:
+      - founders-fund
+    source: supermove-2
     confidence: high
 sources:
   supermove-com:
@@ -47,6 +67,24 @@ sources:
   supermove:
     url: https://www.supermove.com/about-us
     title: https://www.supermove.com/about-us
+    publisher: Supermove
+    kind: company
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/supermove
+    title: https://www.cbinsights.com/company/supermove
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/supermove
+    title: https://yespress.io/supermove
+    publisher: YesPress
+    kind: database
+    retrieved: 2026-11-18
+  supermove-2:
+    url: https://www.supermove.com/blog/seriesa-a16z
+    title: Supermove raises $18M to make moving and storage simple
     publisher: Supermove
     kind: company
     retrieved: 2026-11-18

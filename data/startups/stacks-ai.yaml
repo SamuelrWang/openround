@@ -1,12 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: stacks-ai
 name: Stacks AI
 one_liner: Workspace bringing accounting teams and AI agents together for reconciliation and close
+description: |-
+  Stacks is an agentic AI platform for enterprise finance teams. It connects to finance systems to give a unified data layer and deploys AI agents for accounting workflows such as reconciliation and the month-end close, plus AI Flux Analysis for variance analysis.
+
+  Stacks raised a $23M Series A led by Lightspeed Venture Partners, announced in February 2026.
 category: enterprise-software
 tags:
   - accounting
   - agents
+founded: 2024
+hq: London
+stage: Undisclosed
 logo:
   file: logos/startups/stacks-ai.svg
   source_url: https://framerusercontent.com/images/vJZpo8sdLuHV0eVqGd3osm4sOoI.svg
@@ -28,8 +35,19 @@ review:
   - "note: Page metadata date 2026-11-18 conflicts with announced 2025-02-19."
   - "note: Only listing headline read; series and investors unknown."
   - "note: Company site pages checked do not state founders, founded year or HQ; web search budget exhausted. Needs a later pass. (https://stacks.ai/)"
-  - needs description
-  - "not promoted: no sourced founding year"
+  - "note: Existing record labels the 2026-02-19 $23M round as Other with no investors; press says Series A led by Lightspeed. CB Insights gives founded 2018 (conflicts with 2024 elsewhere). (https://www.cbinsights.com/investor/stacks)"
+  - "note: SiliconANGLE says a $12M seed preceded the round; Dealroom lists $3M pre-seed and $7M seed. (https://siliconangle.com/2026/02/19/agentic-finance-automation-startup-stacks-raises-23m-funding/)"
+  - "note: Founded 2024 and London HQ from search summaries of Axios and Tech.eu; another report says founded in Amsterdam. (https://cbinsights.com/investor/stacks)"
+field_sources:
+  founded: axios-pro
+  description: pulse-2-0
+  hq: tech-eu
+people:
+  - person: albert-malikov
+    role: Founder and CEO
+    founder: true
+    source: pulse-2-0
+    confidence: medium
 rounds:
   - round: Other
     date: 2026-02-19
@@ -37,6 +55,17 @@ rounds:
     leads: []
     investors: []
     source: stacks-2
+    confidence: medium
+  - round: Series A
+    date: 2026-02-19
+    amount_usd_m: 23
+    leads:
+      - lightspeed-venture-partners
+    investors:
+      - eqt-ventures
+      - general-catalyst
+      - s16vc
+    source: tech-eu
     confidence: medium
   - round: Pre-seed
     date: 2025-02-19
@@ -76,4 +105,22 @@ sources:
     title: Stacks Raises $23 Million to Reinvent Finance Operations With Agentic AI
     publisher: Stacks
     kind: company
+    retrieved: 2026-11-18
+  axios-pro:
+    url: https://www.axios.com/pro/fintech-deals/2026/02/19/stacks-23m-series-a-ai-accounting
+    title: https://www.axios.com/pro/fintech-deals/2026/02/19/stacks-23m-series-a-ai-accounting
+    publisher: Axios Pro
+    kind: press
+    retrieved: 2026-11-18
+  pulse-2-0:
+    url: https://pulse2.com/stacks-23-million-series-a-raised-for-agentic-enterprise-finance-platform
+    title: https://pulse2.com/stacks-23-million-series-a-raised-for-agentic-enterprise-finance-platform
+    publisher: Pulse 2.0
+    kind: press
+    retrieved: 2026-11-18
+  tech-eu:
+    url: https://tech.eu/2026/02/19/lightspeed-leads-23m-investment-in-ai-startup-for-accounting-departments-stacks/
+    title: https://tech.eu/2026/02/19/lightspeed-leads-23m-investment-in-ai-startup-for-accounting-departments-stacks/
+    publisher: Tech.eu
+    kind: press
     retrieved: 2026-11-18
