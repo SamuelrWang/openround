@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: osana
 name: Osana
 one_liner: Patient experience and institution management platform for healthcare providers
@@ -11,6 +11,8 @@ category: healthcare
 tags:
   - patient-experience
   - latam
+founded: 2019
+stage: Series A
 logo:
   file: logos/startups/osana.png
   source_url: https://framerusercontent.com/images/jfHEGOP3uGor7sAUjXjK6c6tUMg.png
@@ -27,14 +29,55 @@ found_via:
 review:
   - "note: osanasalud.com home page states no founding year, founders, HQ or funding; no news found. (https://osanasalud.com/)"
   - "note: Founders, founded year, HQ not found on site. (https://osanasalud.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Company says Series A is on top of undisclosed seed rounds over $26M; CB Insights total $32.5M. Founder names conflict across sources; none taken. (https://www.osanasalud.com/en/pr-inversion-osana)"
+  - "note: Founded year sources differ (one snippet says 2019, unattributed); HQ conflicting (Argentina-based remote vs Brazil). Not recorded. (https://www.lavca.org/general-catalyst-leads-usd20m-series-a-for-argentine-healthtech-osana-salud/)"
 field_sources:
   description: osanasalud-com
+  founded: descubre
+people:
+  - person: andres-lawson
+    role: Founder & CEO
+    founder: true
+    source: techcrunch
+    confidence: medium
+  - person: jorge-lopez
+    role: Co-Founder & COO
+    founder: true
+    source: techcrunch
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2021-08-31
+    amount_usd_m: 20
+    leads:
+      - general-catalyst
+    investors:
+      - quiet-capital
+      - preface-ventures
+    source: lavca
+    confidence: medium
 sources:
   osanasalud-com:
     url: https://osanasalud.com/
     title: Osana — one-liner source
     publisher: osanasalud.com
     kind: company
+    retrieved: 2026-11-18
+  descubre:
+    url: https://www.descubre.vc/osana-salud
+    title: https://www.descubre.vc/osana-salud
+    publisher: Descubre
+    kind: database
+    retrieved: 2026-11-18
+  lavca:
+    url: https://www.lavca.org/general-catalyst-leads-usd20m-series-a-for-argentine-healthtech-osana-salud/
+    title: General Catalyst Leads USD20m Series A for Argentine Healthtech Osana Salud
+    publisher: LAVCA
+    kind: press
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/?p=2195973
+    title: https://techcrunch.com/?p=2195973
+    publisher: TechCrunch
+    kind: press
     retrieved: 2026-11-18

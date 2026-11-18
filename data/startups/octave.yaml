@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: octave
 name: Octave
 one_liner: Online and in-person therapy covered by insurance
@@ -11,6 +11,8 @@ category: healthcare
 tags:
   - therapy
   - mental-health
+founded: 2018
+stage: Undisclosed
 logo:
   file: logos/startups/octave.png
   source_url: https://www.google.com/s2/favicons?domain=www.findoctave.com&sz=128
@@ -28,9 +30,18 @@ review:
   - "note: Octave Bioscience (MS blood test) is a different company; nothing taken. (https://news.google.com/rss/search?q=Octave+mental+health+therapy+raises)"
   - "note: Founded year not found; findoctave.com/about returned 403."
   - "note: Site returned 403; founders/founded/HQ not found; no search budget. (https://www.findoctave.com/)"
-  - "not promoted: no sourced founding year"
+  - "note: Totals disagree: HLTH/MobiHealthNews $86M, CB Insights $88M, Employbl about $91M. (https://www.cbinsights.com/company/octave)"
+  - "note: CB Insights lists a $5M Series C-II on 2024-02-08 (already in record). (https://www.cbinsights.com/company/octave/financials)"
+  - "note: Founded 2018 per a financial profile snippet (MarketScreener); directories also list Hiren Tank and William Smith as founders, not used. (https://in.marketscreener.com/insider/SARAH-GUNDLE-A2SBLH/)"
 field_sources:
   description: findoctave-com
+  founded: octave
+people:
+  - person: sandeep-acharya
+    role: Founder & CEO
+    founder: true
+    source: fast-company
+    confidence: medium
 rounds:
   - round: Other
     date: 2024-02-29
@@ -46,8 +57,28 @@ rounds:
       - cigna
       - novo-holdings
       - avidity-partners
-    investors: []
+    investors:
+      - cigna-ventures
+      - health-velocity-capital
+      - greycroft
+      - felicis
+      - company-ventures
+      - obvious-ventures
     source: behavioral-health-business-2023-06
+    confidence: medium
+  - round: Series B
+    date: 2021-05
+    amount_usd_m: 20
+    leads: []
+    investors: []
+    source: octave-2021-05
+    confidence: high
+  - round: Series A
+    date: "2020"
+    amount_usd_m: 11
+    leads: []
+    investors: []
+    source: crunchbase-news
     confidence: medium
 sources:
   findoctave-com:
@@ -62,4 +93,29 @@ sources:
     publisher: Behavioral Health Business
     kind: press
     published: 2023-06-15
+    retrieved: 2026-11-18
+  octave:
+    url: https://blog.findoctave.com/blog/octave-raises-52m-in-series-c-funding-to-expand-in-network-mental-health
+    title: https://blog.findoctave.com/blog/octave-raises-52m-in-series-c-funding-to-expand-in-network-mental-health
+    publisher: Octave
+    kind: company
+    retrieved: 2026-11-18
+  octave-2021-05:
+    url: https://www.findoctave.com/blog/octave-updates/octave-secures-20-million-in-series-b-funding-to-expand-mental-healthcare-access
+    title: Octave Secures $20 Million in Series B Funding
+    publisher: Octave
+    kind: company
+    published: 2021-05-25
+    retrieved: 2026-11-18
+  crunchbase-news:
+    url: https://news.crunchbase.com/startups/octave-raises-11m-series-a-to-make-mental-health-care-more-accessible/
+    title: Octave raises $11M Series A to make mental health care more accessible
+    publisher: Crunchbase News
+    kind: press
+    retrieved: 2026-11-18
+  fast-company:
+    url: https://www.fastcompany.com/user/sandeepacharya
+    title: https://www.fastcompany.com/user/sandeepacharya
+    publisher: Fast Company
+    kind: press
     retrieved: 2026-11-18

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: oula
 name: Oula
 one_liner: Maternity care from midwives and OBGYNs covering prenatal, birth and postpartum
@@ -11,7 +11,9 @@ category: healthcare
 tags:
   - maternity
   - midwives
+founded: 2019
 hq: New York, NY
+stage: Series B
 links:
   website: https://oulahealth.com/
   linkedin: https://www.linkedin.com/company/oula-health
@@ -25,11 +27,12 @@ found_via:
 review:
   - "note: Founding year not found on any opened page; Oula first raise reported Oct 2020. (https://news.google.com/rss/search?q=Oula+Health+raises+midwives)"
   - "note: Founders and founding year not stated on company site; HQ New York inferred from clinic list (Brooklyn/Manhattan), medium. (https://oulahealth.com/leadership/)"
-  - "not promoted: no sourced founding year"
+  - "note: Existing record leads list only Maverick; press release says Revolution Ventures and Maverick co-led. Series A $19M Jan 2023 per search summary, not opened. (https://femtechinsider.com/oula-series-b/)"
 field_sources:
   description: oula
   hq: oula
   links.linkedin: oula
+  founded: female-founders-fund
 people:
   - person: adrianne-nickerson
     role: Chief Executive Officer
@@ -41,13 +44,29 @@ people:
     founder: false
     source: oula-2
     confidence: high
+  - person: elaine-purcell
+    role: Co-Founder
+    founder: true
+    source: female-founders-fund
+    confidence: medium
+  - person: joanne-schneider
+    role: Co-Founder
+    founder: true
+    source: revolution-ventures
+    confidence: medium
 rounds:
   - round: Series B
     date: 2024-02-21
     amount_usd_m: 28
     leads:
       - maverick-ventures
-    investors: []
+    investors:
+      - revolution-ventures
+      - gv
+      - female-founders-fund
+      - 8vc
+      - alumni-ventures
+      - great-oaks-venture-capital
     source: alleywatch-2020-10
     confidence: medium
   - round: Other
@@ -89,4 +108,16 @@ sources:
     title: https://oulahealth.com/leadership/
     publisher: Oula
     kind: company
+    retrieved: 2026-11-18
+  female-founders-fund:
+    url: https://blog.femalefoundersfund.com/rebuilding-maternal-healthcare-from-the-ground-up-an-interview-with-oulas-co-founders-9d1ae8f8209
+    title: https://blog.femalefoundersfund.com/rebuilding-maternal-healthcare-from-the-ground-up-an-interview-with-oulas-co-founders-9d1ae8f8209
+    publisher: Female Founders Fund
+    kind: press
+    retrieved: 2026-11-18
+  revolution-ventures:
+    url: https://blog.revolution.com/revolution-ventures-invests-in-oula-the-maternity-care-startup-combining-the-best-of-obstetrics-412b9ebb23ef
+    title: https://blog.revolution.com/revolution-ventures-invests-in-oula-the-maternity-care-startup-combining-the-best-of-obstetrics-412b9ebb23ef
+    publisher: Revolution Ventures
+    kind: press
     retrieved: 2026-11-18

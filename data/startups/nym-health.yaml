@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: nym-health
 name: Nym Health
 one_liner: AI medical coding automation improving accuracy, compliance and revenue cycle efficiency
@@ -11,6 +11,9 @@ category: healthcare
 tags:
   - medical-coding
   - revenue-cycle
+founded: 2018
+hq: Tel Aviv
+stage: Series D+
 logo:
   file: logos/startups/nym-health.png
   source_url: https://nym.health/wp-content/uploads/2019/01/cropped-fav-1-192x192.png
@@ -27,15 +30,29 @@ found_via:
 review:
   - "note: Founded year and founders not stated on nym.health/about or HIT Consultant; CEO Or Peles. Investors logos: Bessemer, Dynamic Loop Capital, PSG, GV, Addition. (https://nym.health/about)"
   - "note: Founders, founded year and HQ not stated on about page; not found. Google News headline on $16.5M round A led by Google's investment arm (CTech, 2020). (https://news.google.com/rss/search?q=Nym+Health+founded+OR+founder)"
-  - "not promoted: no sourced founding year"
+  - "note: StartupHub says founded 2017; Insurtech Insights and HIT Consultant say 2018. Used 2018. (https://www.startuphub.ai/startups/nym.md)"
+  - "note: StartupIM labels the 2024 round Series C and names founders Amihai Neiderman and Adam Rimon; total $94.5M. (https://startupim.com/company/nym)"
+  - "note: Existing record lists Lori M. Jones as CEO; Lightspeed lists Neiderman as CEO & Co-Founder. Funding totals conflict across databases ($63.5M vs $88.5M). (https://seedtable.com/startups/nym-health)"
 field_sources:
   description: nym-health-2
+  founded: lightspeed
+  hq: lightspeed
 people:
   - person: lori-m-jones
     role: Chief Executive Officer
     founder: false
     source: nym-health-2
     confidence: high
+  - person: amihai-neiderman
+    role: Co-Founder, former CEO
+    founder: true
+    source: lightspeed
+    confidence: medium
+  - person: adam-rimon
+    role: Co-Founder, former CTO
+    founder: true
+    source: lightspeed
+    confidence: medium
 rounds:
   - round: Growth
     date: 2024-10-01
@@ -55,6 +72,14 @@ rounds:
     investors: []
     source: calcalist-2019-06
     confidence: medium
+  - round: Series B
+    date: 2021-07
+    amount_usd_m: 25
+    leads:
+      - addition
+    investors: []
+    source: mercom-capital
+    confidence: medium
   - round: Series A
     date: 2020-10-13
     amount_usd_m: 16.5
@@ -69,6 +94,14 @@ rounds:
     leads: []
     investors: []
     source: calcalist-2019-06
+    confidence: medium
+  - round: Seed
+    date: 2019-06
+    amount_usd_m: 6
+    leads:
+      - bessemer-venture-partners
+    investors: []
+    source: healthcare-it-today
     confidence: medium
 sources:
   nym-health:
@@ -96,4 +129,22 @@ sources:
     publisher: HIT Consultant
     kind: press
     published: 2024-10-01
+    retrieved: 2026-11-18
+  lightspeed:
+    url: https://lsvp.com/company/nym-health
+    title: https://lsvp.com/company/nym-health
+    publisher: Lightspeed
+    kind: press
+    retrieved: 2026-11-18
+  healthcare-it-today:
+    url: https://www.healthcareittoday.com/2019/06/14/nym-creator-of-autonomous-medical-coding-technology-closes-6-million-seed-round-led-by-bessemer-venture-partners/
+    title: Nym closes $6 million seed round led by Bessemer Venture Partners
+    publisher: Healthcare IT Today
+    kind: press
+    retrieved: 2026-11-18
+  mercom-capital:
+    url: https://mercomcapital.com/nym-health-raises-25-million-for-medical-coding-software/
+    title: Nym Health Raises $25 Million for Medical Coding Software
+    publisher: Mercom Capital
+    kind: press
     retrieved: 2026-11-18

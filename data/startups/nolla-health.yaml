@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: nolla-health
 name: Nolla Health
 one_liner: Private AI health assistant backed by licensed U.S. physicians
@@ -11,6 +11,8 @@ category: healthcare
 tags:
   - ai-health-assistant
   - primary-care
+founded: 2024
+stage: Undisclosed
 logo:
   file: logos/startups/nolla-health.png
   source_url: https://www.nollahealth.com/android-chrome-512x512.png
@@ -32,16 +34,17 @@ review:
   - "note: Round label not stated in headline. (https://news.google.com/rss/search?q=Nolla+Health+raises+General+Catalyst)"
   - "note: Site footer reads 'Nolla Health © 2023-2026' (copyright range, not a founded year). Search summary (not opened) lists Sean Geiger as a third founder and Wenus as CEO. (https://www.nollahealth.com/about)"
   - "note: Michael Mina is listed on the site as Medical Advisor, Epidemiologist, not a founder. (https://www.nollahealth.com/about)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
   - "note: Only $4.5M raise (Sep 2025, Athletech/Beauty Independent) found; investors and round label not stated. Already recorded. (https://news.google.com/rss/search?q=Nolla+Health+raises)"
   - "note: Founders, founded year and HQ not found; footer shows 2023-2026 copyright only. (https://www.nollahealth.com/about)"
   - |-
     alt: description = Nolla Health describes itself as offering Personal Doctors For Everyone, with Scandinavian-inspired healthcare. Its products include Nolla Derm, AI-powered care and custom prescriptions for skin, a Health Assistant for symptoms, prescriptions and finding specialists, and Nolla Women, listed as coming soon.
 
     The site says AI prescriptions are live in Utah and that every diagnosis and prescription is guided by a licensed U.S. medical provider. (https://www.nollahealth.com/)
+  - "note: Nolla's own announcement (1 Sep 2025) called the $4.5M pre-seed; General Catalyst calls it seed. Treated as one round. (https://www.generalcatalyst.com/stories/our-investment-in-nolla-health)"
+  - "note: Founded 2024 per a search-snippet trade report (launched in Norway 2024); Crunchbase lists Wenus CEO from May 2024. (https://www.crunchbase.com/person/luis-wenus)"
 field_sources:
   description: nolla-health
+  founded: beauty-independent
 people:
   - person: luis-wenus
     role: Founder
@@ -53,6 +56,16 @@ people:
     founder: true
     source: general-catalyst
     confidence: medium
+  - person: luis-ruben-soenksen
+    role: Co-Founder
+    founder: true
+    source: beauty-independent
+    confidence: medium
+  - person: sean-geiger
+    role: Co-Founder
+    founder: true
+    source: beauty-independent
+    confidence: medium
 rounds:
   - round: Other
     date: 2025-09-26
@@ -60,6 +73,16 @@ rounds:
     leads: []
     investors: []
     source: athletech-news-via-google-news-rss-2025-09
+    confidence: medium
+  - round: Seed
+    date: 2025-09
+    amount_usd_m: 4.5
+    leads:
+      - general-catalyst
+    investors:
+      - sno-ventures-2
+      - diede-van-lamoen
+    source: athletech-news
     confidence: medium
 sources:
   nollahealth-com:
@@ -86,4 +109,16 @@ sources:
     title: https://www.nollahealth.com/about
     publisher: Nolla Health
     kind: company
+    retrieved: 2026-11-18
+  beauty-independent:
+    url: https://www.beautyindependent.com/4-5m-raise-nolla-health-ai-startup-offers-acne-care
+    title: https://www.beautyindependent.com/4-5m-raise-nolla-health-ai-startup-offers-acne-care
+    publisher: Beauty Independent
+    kind: press
+    retrieved: 2026-11-18
+  athletech-news:
+    url: https://athletechnews.com/nolla-health-4-5m-seed-funding-ai-dermatology-care-us-market
+    title: Nolla Health $4.5M seed funding AI dermatology care US market
+    publisher: Athletech News
+    kind: press
     retrieved: 2026-11-18
