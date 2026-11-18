@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: footprint
 name: Footprint
 one_liner: AI agent running KYC, KYB and investigation workflows from your own procedures
@@ -11,6 +11,9 @@ category: fintech
 tags:
   - kyc
   - kyb
+founded: 2022
+hq: New York City
+stage: Series B
 logo:
   file: logos/startups/footprint.svg
   source_url: https://www.onefootprint.com/favicon-light.svg
@@ -28,10 +31,12 @@ found_via:
 review:
   - "note: Founding year not stated on onefootprint.com or Series B post. (https://www.onefootprint.com/blog/series-b)"
   - "note: Founded year and HQ not stated on any opened page; job postings list New York City and San Francisco. (https://www.onefootprint.com/company)"
-  - "not promoted: no sourced founding year"
+  - "note: From search snippet; AlleyWatch says seed closed in February 2022, startupintros dates announcement 2022-08-01. (https://www.indexventures.com/perspectives/footprint-emerges-from-stealth-to-transform-digital-identity/)"
 field_sources:
   description: onefootprint-com
   links.careers: onefootprint-com
+  founded: yespress
+  hq: yespress
 people:
   - person: eli-wachs
     role: Co-founder and CEO
@@ -66,8 +71,23 @@ rounds:
     amount_usd_m: 13
     leads:
       - qed-investors
-    investors: []
+    investors:
+      - index-ventures
+      - lerer-hippeau
     source: business-wire-2024-05
+    confidence: medium
+  - round: Seed
+    date: 2022-08
+    amount_usd_m: 6
+    leads:
+      - index-ventures
+    investors:
+      - boxgroup
+      - operator-partners
+      - lerer-hippeau
+      - not-boring-capital
+      - k5
+    source: prweb-2022-08
     confidence: medium
 sources:
   onefootprint-com:
@@ -95,4 +115,17 @@ sources:
     title: https://www.onefootprint.com/company
     publisher: Footprint
     kind: company
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/footprint
+    title: https://yespress.io/footprint
+    publisher: YesPress
+    kind: database
+    retrieved: 2026-11-18
+  prweb-2022-08:
+    url: https://www.prweb.com/releases/2022/8/prweb18825423.htm
+    title: Company closes $6 million in funding to change the landscape of digital identity
+    publisher: PRWeb
+    kind: press
+    published: 2022-08
     retrieved: 2026-11-18

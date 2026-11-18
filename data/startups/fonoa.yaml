@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: fonoa
 name: Fonoa
 one_liner: Indirect tax automation covering tax ID validation, calculation and e-invoicing
@@ -11,7 +11,9 @@ category: fintech
 tags:
   - indirect-tax
   - e-invoicing
+founded: 2019
 hq: Dublin
+stage: Series C
 logo:
   file: logos/startups/fonoa.png
   source_url: https://cdn.prod.website-files.com/67dae61ad7c745c7a9fd95b9/67dae61ad7c745c7a9fd9698_webclip.jpg
@@ -36,7 +38,8 @@ review:
   - "note: Founded year not stated on pages seen (only 'founded by three former Uber employees'); FinTech Futures item dated Mar 2025 for the $60M round looks like a feed date artifact. (https://pulse2.com/fonoa-raises-110-million-in-series-c-funding-and-buys-pwcs-tax-platform/)"
   - "note: FinTech Futures headline calls it Series B (https://news.google.com/rss/search?q=Fonoa+raises)"
   - "note: Founding year not found on any opened page; left empty. Registered office is Dublin, used as HQ. (https://www.fonoa.com/)"
-  - "not promoted: no sourced founding year"
+  - "note: Search snippet: TechCrunch says $20.5M Series A led by OMERS (early 2022); Irish Times headline says $25M led by Index. Page not opened; date approximate. (https://www.irishtimes.com/business/technology/dublin-headquartered-fonoa-raises-25m-from-backers-1.4735601)"
+  - "alt: founded = 2018 (https://www.heyfuturenexus.com/posts/funded-fonoa-raises-110m-to-build-the-operating-system-for-autonomous-tax)"
 field_sources:
   description: fonoa-com
   hq: fonoa-com
@@ -44,6 +47,7 @@ field_sources:
   links.x: fonoa-com
   links.linkedin: fonoa-com
   links.youtube: fonoa-com
+  founded: arabfounders
 people:
   - person: davor-tremac
     role: Co-founder and CEO
@@ -70,8 +74,21 @@ rounds:
     amount_usd_m: 60
     leads:
       - coatue
-    investors: []
+    investors:
+      - index-ventures
+      - dawn-capital
+      - omers-ventures
+      - fjlabs
+      - moving-capital
     source: business-insider-2022-07
+    confidence: medium
+  - round: Series A
+    date: "2022"
+    amount_usd_m: 20.5
+    leads:
+      - omers-ventures
+    investors: []
+    source: techcrunch
     confidence: medium
   - round: Other
     date: 2021-11-22
@@ -100,4 +117,16 @@ sources:
     publisher: Business Insider
     kind: press
     published: 2022-07-21
+    retrieved: 2026-11-18
+  arabfounders:
+    url: https://arabfounders.net/en/fonoa-series-c-pwc-edge-acquisition-ai-tax-platform/
+    title: https://arabfounders.net/en/fonoa-series-c-pwc-edge-acquisition-ai-tax-platform/
+    publisher: ArabFounders
+    kind: press
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/?p=2237023
+    title: Fonoa raises $25 million
+    publisher: TechCrunch
+    kind: press
     retrieved: 2026-11-18

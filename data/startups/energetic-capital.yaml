@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: energetic-capital
 name: Energetic Capital
 one_liner: Credit enhancement and risk solutions for renewable energy projects
@@ -12,6 +12,8 @@ tags:
   - renewable-energy
   - insurance
 founded: 2016
+hq: Boston
+stage: Series A
 logo:
   file: logos/startups/energetic-capital.png
   source_url: https://cdn.prod.website-files.com/67d04608a8f02771a8e168de/67e96c87c93754c6adf939bf_energetic-logo-256x256.png
@@ -29,11 +31,14 @@ found_via:
 review:
   - "note: Homepage lists backers (Congruent Ventures, MCJ, Clocktower, GreenSoil Ventures, Schneider Electric, MS&AD Ventures, etc.) but no round amounts or dates. (https://www.energeticcapital.com/)"
   - "note: HQ not stated. (https://www.energeticcapital.com/team)"
-  - "not promoted: no sourced round"
+  - "note: Series A release states $12M total financing to date incl. $850K DOE grant; a 2025 release reportedly says $15M raised to date (snippet only). (https://insurancenewsnet.com/oarticle/energetic-insurance-closes-series-a-round-led-by-schneider-electric-ventures-with-participation-from-msad-ventures-to-transform-commercial-financing-for-renewables)"
+  - "note: Page shows no date; 2019 taken from a search-result snippet saying the seed was raised in 2019. (https://coverager.com/energetic-insurance-raises-2-5m/)"
+  - "note: Titles differ by source: StartupIntros lists Bowen as CEO and McAulay as President & COO; 2025 press releases call McAulay CEO. (https://startupintros.com/orgs/energetic-insurance)"
 field_sources:
   founded: energeticcapital-com
   description: energeticcapital-com
   links.linkedin: energeticcapital-com
+  hq: business-wire
 people:
   - person: jeff-mcaulay
     role: Co-Founder and CEO
@@ -45,6 +50,38 @@ people:
     founder: false
     source: energetic-capital
     confidence: high
+  - person: james-bowen
+    role: Co-Founder
+    founder: true
+    source: startupintros
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2021-10-08
+    amount_usd_m: 7
+    leads:
+      - schneider-electric-ventures
+    investors:
+      - ms-ad-ventures
+      - mcj-collective
+      - atlantic-global-risk
+      - congruent-ventures
+      - scor-p-c-ventures
+      - muus-asset-management
+      - powerhouse-ventures
+      - clean-energy-venture-group
+    source: insurancenewsnet-2021-10
+    confidence: high
+  - round: Seed
+    date: "2019"
+    amount_usd_m: 2.5
+    leads:
+      - congruent-ventures
+    investors:
+      - clocktower-technology-ventures
+      - powerhouse-ventures
+    source: coverager
+    confidence: medium
 sources:
   energeticcapital-com:
     url: https://www.energeticcapital.com/
@@ -57,4 +94,29 @@ sources:
     title: https://www.energeticcapital.com/team
     publisher: Energetic Capital
     kind: company
+    retrieved: 2026-11-18
+  business-wire:
+    url: https://www.businesswire.com/news/home/20250109132866/en
+    title: https://www.businesswire.com/news/home/20250109132866/en
+    publisher: Business Wire
+    kind: press
+    retrieved: 2026-11-18
+  coverager:
+    url: https://coverager.com/energetic-insurance-raises-2-5m/
+    title: Energetic Insurance Raises $2.5M
+    publisher: Coverager
+    kind: press
+    retrieved: 2026-11-18
+  insurancenewsnet-2021-10:
+    url: https://insurancenewsnet.com/oarticle/energetic-insurance-closes-series-a-round-led-by-schneider-electric-ventures-with-participation-from-msad-ventures-to-transform-commercial-financing-for-renewables
+    title: Energetic Insurance closes Series A round led by Schneider Electric Ventures
+    publisher: InsuranceNewsNet
+    kind: press
+    published: 2021-10-08
+    retrieved: 2026-11-18
+  startupintros:
+    url: https://startupintros.com/orgs/energetic-insurance
+    title: https://startupintros.com/orgs/energetic-insurance
+    publisher: StartupIntros
+    kind: database
     retrieved: 2026-11-18
