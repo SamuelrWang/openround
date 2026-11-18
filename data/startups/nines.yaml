@@ -3,6 +3,10 @@ tier: discovered
 id: nines
 name: Nines
 one_liner: Cloud-native radiology software unifying reporting, PACS, worklist and AI
+description: |-
+  Nines was a radiology company with AI and teleradiology businesses. On February 18, 2022, Sirona Medical announced it had acquired Nines' AI capabilities, including its clinical data pipeline, machine learning engines, AI-powered workflow tools and two FDA-cleared devices, NinesMeasure and NinesAI Emergent Triage.
+
+  Sirona did not acquire Nines' teleradiology business, Nines Radiology, which Nines retained.
 category: healthcare
 tags:
   - radiology
@@ -23,15 +27,35 @@ found_via:
 review:
   - shared_domain
   - status_note_unverified
-  - needs description
+  - "note: Entity mismatch: record uses sironamedical.com (Sirona Medical). TechCrunch/MobiHealthNews headlines (2022-02-18) say Sirona acquired Nines' AI algorithms/assets and some staff. Sirona raised $42M Series C (2024-11) and $40M Series D (2026-10) per headlines. No facts taken for Nines. (https://news.google.com/rss/search?q=Nines+radiology+Sirona+Medical+raises)"
+  - "note: Record website sironamedical.com is the acquirer's site (page does not mention Nines); it is not Nines' own site. (https://sironamedical.com/)"
+  - "note: Asset acquisition of the AI business only (Feb 2022); teleradiology arm Nines Radiology retained, so status not set to acquired. Whether Nines Radiology still operates is unchecked. (https://sironamedical.com/company/press/acquires-nines)"
   - "not promoted: no sourced founding year"
   - "not promoted: no sourced round"
 field_sources:
   links.website: sironamedical-com
+  description: sirona-medical
+people:
+  - person: david-stavens
+    role: Former CEO
+    founder: false
+    source: sirona-medical
+    confidence: high
+  - person: alexander-kagen
+    role: Co-founder
+    founder: true
+    source: sirona-medical
+    confidence: high
 sources:
   sironamedical-com:
     url: https://sironamedical.com/
     title: Nines — one-liner source
     publisher: sironamedical.com
+    kind: company
+    retrieved: 2026-11-18
+  sirona-medical:
+    url: https://sironamedical.com/company/press/acquires-nines
+    title: https://sironamedical.com/company/press/acquires-nines
+    publisher: Sirona Medical
     kind: company
     retrieved: 2026-11-18
