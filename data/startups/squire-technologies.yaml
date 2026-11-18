@@ -1,14 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: tracked
+tier: discovered
 id: squire-technologies
 name: Squire Technologies
 one_liner: Barbershop management software for scheduling, payments, staff and marketing
+description: |-
+  Squire is a booking and payment platform connecting customers with barbers, and a management platform for barbershops covering bookings, payments, point of sale, inventory and payroll.
+
+  The company, based in New York City, went through Y Combinator in Summer 2016 and lists 150 people on its YC page.
 category: enterprise-software
 tags:
   - barbershops
   - smb-software
-founded: 2016
-founded_basis: accelerator_batch
+founded: 2015
+hq: New York City, NY
 stage: Undisclosed
 logo:
   file: logos/startups/squire-technologies.png
@@ -16,6 +20,7 @@ logo:
   retrieved: 2026-11-18
 links:
   website: https://getsquire.com/
+  linkedin: https://www.linkedin.com/company/squ%C4%ABr-technologies
 last_verified: 2026-11-17
 source: getsquire-com
 confidence: high
@@ -24,9 +29,65 @@ found_via:
     url: https://www.ycombinator.com/companies/squire-technologies
     retrieved: 2026-11-17
 review:
-  - needs description
+  - "note: YC page says founded 2015; TechCrunch 2021 says 2016. Used 2016 (TechCrunch). (https://www.ycombinator.com/companies/squire-technologies)"
+  - "note: Lead per TC Series B article; headline only read for amount. (https://techcrunch.com/2020/06/26/squire-haircuts-coronavirus-crv-34-million-series-b/)"
+  - "note: $59M = $45M equity + $15M debt per article; valuation $250M, pre/post unstated."
+  - "note: Valuation $750M stated, pre/post unstated; series not named."
+  - "note: YC page gives founded 2015 (pre-2016); existing record had 2016 (batch year). Using 2015; fails founded >=2016 inclusion rule. (https://www.ycombinator.com/companies/squire-technologies)"
+  - "alt: founded = 2016 (https://techcrunch.com/2021/07/28/squire-a-barbershop-tech-platform-triples-its-valuation-again-with-tiger-global/)"
+  - "demoted from tracked: pre-2016 (founded 2015)"
+  - "not promoted: pre-2016 (founded 2015)"
 field_sources:
   founded: y-combinator
+  description: y-combinator
+  hq: y-combinator
+  links.linkedin: y-combinator
+people:
+  - person: songe-laron
+    role: Founder/CEO
+    founder: true
+    source: y-combinator
+    confidence: medium
+  - person: dave-salvant
+    role: Founder/President
+    founder: true
+    source: y-combinator
+    confidence: medium
+rounds:
+  - round: Other
+    date: 2021-07-28
+    amount_usd_m: 60
+    leads:
+      - tiger-global-2
+    investors: []
+    source: techcrunch-4
+    confidence: high
+  - round: Series C
+    date: 2020-12-09
+    amount_usd_m: 59
+    leads:
+      - iconiq-capital
+    investors:
+      - tiger-global-2
+      - trinity-ventures
+    source: techcrunch-3
+    confidence: high
+  - round: Series B
+    date: 2020-06-26
+    amount_usd_m: 34
+    leads:
+      - crv
+    investors: []
+    source: techcrunch-2
+    confidence: high
+  - round: Series A
+    date: 2019-06-25
+    amount_usd_m: 8
+    leads:
+      - trinity-ventures
+    investors: []
+    source: techcrunch
+    confidence: medium
 programs:
   - program: y-combinator
     batch: S16
@@ -50,4 +111,28 @@ sources:
     title: Y Combinator company directory (batch Summer 2016)
     publisher: Y Combinator
     kind: database
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2019/06/25/barbershop-management-platform-squire-raises-8-million-series-a-round/
+    title: Barbershop management platform Squire raises $8 million Series A round
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-18
+  techcrunch-2:
+    url: https://techcrunch.com/2020/06/26/squire-haircuts-coronavirus-crv-34-million-series-b/
+    title: Squire balances clean fades with the coronavirus
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-18
+  techcrunch-3:
+    url: https://techcrunch.com/2020/12/09/squire-series-c/
+    title: Squire triples its valuation to $250M in latest round
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-18
+  techcrunch-4:
+    url: https://techcrunch.com/2021/07/28/squire-a-barbershop-tech-platform-triples-its-valuation-again-with-tiger-global/
+    title: Squire triples its valuation (again) with Tiger Global
+    publisher: TechCrunch
+    kind: press
     retrieved: 2026-11-18
