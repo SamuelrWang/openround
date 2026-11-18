@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: kikoff
 name: Kikoff
 one_liner: Credit builder app with plans from $5 per month
@@ -11,10 +11,14 @@ category: fintech
 tags:
   - credit-building
   - consumer-credit
+founded: 2019
+hq: San Francisco, CA
+stage: Series B
 logo:
   file: logos/startups/kikoff.png
   source_url: https://cdn.prod.website-files.com/6917adb812aab3b38f8a8547/69950d47ce5a29f9d71d7671_webclip.png
   retrieved: 2026-11-18
+total_raised_usd_m: 42.5
 links:
   website: https://kikoff.com/
 last_verified: 2026-11-17
@@ -30,15 +34,38 @@ found_via:
 review:
   - "note: Google News RSS lists only a Crunchbase 'Financial Details' page (Jul 2025) with no text; no round amounts or investors readable. Coatue and Abstract Ventures portfolios already recorded. (https://news.google.com/rss/articles/CBMieEFVX3lxTE1vWUQ4TXNCZHZ6cVFPX2pFZ29uRW01bjI2Qks0dlR6d3FJN25CWDM0TklqSXF5Sml4Xzg1UjhTSzBvQklHNW1jMG5TNDlFbzhLUjYwLWpKNWNMazh4MmxTSndFVDVKTnRLT2tKd0U3ZDZKbDRiRkZjVg?oc=5)"
   - "note: Founded year and HQ not found on any opened page (Crunchbase blocked). A PitchBook headline mentions an unnamed co-founder. (https://news.google.com/rss/search?q=Kikoff+founder+founded)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: CB Insights lists an undated-terms Series C dated 2025-01-01; no press confirms it. (https://www.cbinsights.com/company/kikoff/financials)"
+  - "note: Seed and Series A (total $12.5M) led by Lightspeed per TechCrunch; Clay lists $2.5M seed Nov 2019. (https://www.clay.com/dossier/kikoff-funding)"
+  - "note: Silicon Valley Investclub says April 2026 Delaware filings describe Chong as former CTO; unverified. HQ San Francisco per search results only, not confirmed on an opened page. (https://siliconvalleyinvestclub.com/es/companies/kikoff/team/cynthia-chen/)"
+  - "note: MarketScreener pages list January 2018 founding with different founders; conflicts with LSVP 2019, treated as data error. (https://marketscreener.com/insider/CYNTHIA-CHEN-A2OEPB/experience)"
 field_sources:
   description: kikoff
+  founded: lightspeed-venture-partners
+  hq: techcrunch
+  total_raised_usd_m: techcrunch
 people:
   - person: cynthia-chen
     role: CEO & Founder
     founder: true
     source: kikoff
+    confidence: high
+  - person: christophe-chong
+    role: CTO and Co-founder
+    founder: true
+    source: lightspeed-venture-partners
+    confidence: medium
+rounds:
+  - round: Series B
+    date: 2021-06-30
+    amount_usd_m: 30
+    leads:
+      - portage-ventures
+    investors:
+      - lightspeed-venture-partners
+      - ggv-capital
+      - coatue
+      - core-innovation-capital
+    source: techcrunch
     confidence: high
 sources:
   kikoff-com:
@@ -52,4 +79,16 @@ sources:
     title: https://about.kikoff.com/
     publisher: Kikoff
     kind: company
+    retrieved: 2026-11-18
+  lightspeed-venture-partners:
+    url: https://lsvp.com/company/kikoff/
+    title: https://lsvp.com/company/kikoff/
+    publisher: Lightspeed Venture Partners
+    kind: press
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2021/06/30/kikoff-raises-30m-for-its-hybrid-consumer-credit-and-financial-literacy-service
+    title: https://techcrunch.com/2021/06/30/kikoff-raises-30m-for-its-hybrid-consumer-credit-and-financial-literacy-service
+    publisher: TechCrunch
+    kind: press
     retrieved: 2026-11-18

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: lightspark
 name: Lightspark
 one_liner: API primitives to embed accounts, cards and payments across 65+ countries
@@ -12,6 +12,8 @@ tags:
   - payments-api
   - embedded-finance
 founded: 2022
+hq: Los Angeles
+stage: Undisclosed
 logo:
   file: logos/startups/lightspark.png
   source_url: https://www.lightspark.com/favicons/apple-touch-icon.png
@@ -34,19 +36,52 @@ found_via:
 review:
   - "note: No funding facts found in available sources this session (search budget exhausted). (https://news.google.com/rss/search?q=Lightspark+raises+Series)"
   - "note: Founded 2022 inferred from May 2022 launch article and site copyright 2022-2026; HQ not found. (https://www.lightspark.com/about)"
-  - "not promoted: no sourced round"
+  - "note: No 2024-2026 round found. Valuation reports (~$848M Forge, $875M Caplight) are database estimates, not used. (https://forgeglobal.com/lightspark_ipo)"
+  - "note: Amount undisclosed by company; Bloomberg cited roughly $175M from a source (not used as amount). (https://www.bloomberg.com/news/articles/2022-05-12/ex-meta-executive-david-marcus-forms-company-focused-on-bitcoin)"
+  - "note: Round label conflicts: Ledger Insights says Series A, FinTech Futures says seed; recorded as Other. (https://ledgerinsights.com/?p=23016)"
 field_sources:
   description: lightspark
   founded: ledger-insights
   links.careers: lightspark-com
   links.x: lightspark-com
   links.linkedin: lightspark-com
+  hq: lightspark-2
 people:
   - person: david-marcus
     role: Co-Founder and CEO
     founder: true
     source: ledger-insights
     confidence: medium
+  - person: james-everingham
+    role: Co-founder, Senior Vice President of Engineering
+    founder: true
+    source: lightspark-2
+    confidence: high
+  - person: kevin-hurley
+    role: Co-founder, Chief Architect
+    founder: true
+    source: lightspark-2
+    confidence: high
+  - person: christian-catalini
+    role: Co-founder, Chief Strategy Officer
+    founder: true
+    source: lightspark-2
+    confidence: high
+rounds:
+  - round: Other
+    date: 2022-05-12
+    leads:
+      - andreessen-horowitz
+      - paradigm
+    investors:
+      - thrive-capital
+      - coatue
+      - felix-capital
+      - ribbit-capital
+      - matrix-partners
+      - zeev-ventures
+    source: techcrunch-2022-05
+    confidence: high
 sources:
   lightspark-com:
     url: https://www.lightspark.com/
@@ -65,4 +100,17 @@ sources:
     title: https://news.google.com/rss/search?q=Lightspark+founded+David+Marcus
     publisher: Ledger Insights
     kind: press
+    retrieved: 2026-11-18
+  lightspark-2:
+    url: https://www.lightspark.com/news/lightspark/announcing-lightspark
+    title: https://www.lightspark.com/news/lightspark/announcing-lightspark
+    publisher: Lightspark
+    kind: company
+    retrieved: 2026-11-18
+  techcrunch-2022-05:
+    url: https://techcrunch.com/2022/05/12/ex-facebook-crypto-chief-david-marcus-debuts-his-next-play-a-bitcoin-payments-startup-backed-by-a16z-and-paradigm
+    title: Ex-Facebook crypto chief David Marcus debuts his next play, a bitcoin payments startup backed by a16z and Paradigm
+    publisher: TechCrunch
+    kind: press
+    published: 2022-05-12
     retrieved: 2026-11-18
