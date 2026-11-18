@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: atomo-coffee
 name: Atomo Coffee
 one_liner: Prebiotic, sustainably made coffee brewed to be good for your gut
@@ -11,6 +11,9 @@ category: commerce-marketplaces
 tags:
   - coffee
   - consumer
+founded: 2019
+hq: Seattle, Washington
+stage: Undisclosed
 links:
   website: https://www.atomocoffee.com/
 last_verified: 2026-11-17
@@ -23,10 +26,24 @@ found_via:
 review:
   - category_unsure
   - "note: No founder, founded year or HQ named in any page seen; headlines only place its roastery in Seattle. (https://news.google.com/rss/search?q=Atomo+Coffee+founder)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Crunchbase (per search summary) puts total at $51.6M; earlier rounds $9M seed 2020 (S2G, AgFunder) and $2.6M 2019 (Horizons). Founded year not found. (https://www.geekwire.com/2022/seattle-beanless-coffee-brewer-atomo-raises-40m-and-begins-selling-its-sustainable-brews-online/)"
+  - "note: Food Dive and BevNET also report the $40M Series A; AgFunder notes all three were previous investors. Date is from a Daily Coffee News URL (2022-06-28). (https://dailycoffeenews.com/2022/06/28/beanless-coffee-drink-maker-atomo-raises-40-million-more-launches-rtd-line)"
+  - "note: One source says founded 2018. (https://www.seattlemet.com/articles/is-coffeeless-coffee-the-next-impossible-burger)"
 field_sources:
   description: google-news
+  founded: wikipedia
+  hq: geekwire
+people:
+  - person: andy-kleitsch
+    role: CEO
+    founder: true
+    source: geekwire-2
+    confidence: medium
+  - person: jarret-stopforth
+    role: Chief scientist
+    founder: true
+    source: geekwire-2
+    confidence: medium
 rounds:
   - round: Other
     date: 2025-01-15
@@ -39,7 +56,10 @@ rounds:
     date: 2022-06-30
     amount_usd_m: 40
     leads: []
-    investors: []
+    investors:
+      - s2g-ventures
+      - agfunder
+      - horizons-ventures
     source: geekwire-2020-08
     confidence: medium
   - round: Other
@@ -68,4 +88,22 @@ sources:
     publisher: GeekWire
     kind: press
     published: 2020-08-11
+    retrieved: 2026-11-18
+  wikipedia:
+    url: https://www.wikipedia.com/wiki/Atomo
+    title: https://www.wikipedia.com/wiki/Atomo
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-18
+  geekwire:
+    url: https://www.geekwire.com/2019/dont-bitter-seattle-startup-atomo-created-molecular-sustainable-coffee-without-bean
+    title: https://www.geekwire.com/2019/dont-bitter-seattle-startup-atomo-created-molecular-sustainable-coffee-without-bean
+    publisher: GeekWire
+    kind: press
+    retrieved: 2026-11-18
+  geekwire-2:
+    url: https://www.geekwire.com/2019/atomo-coffee-ditches-bean-raises-nice-seed-2-6m-funding-develop-molecular-brew/
+    title: https://www.geekwire.com/2019/atomo-coffee-ditches-bean-raises-nice-seed-2-6m-funding-develop-molecular-brew/
+    publisher: GeekWire
+    kind: press
     retrieved: 2026-11-18

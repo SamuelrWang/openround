@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: astro-id
 name: Astro
 one_liner: Online daily-needs grocery delivery in Indonesia within minutes
@@ -11,7 +11,9 @@ category: commerce-marketplaces
 tags:
   - grocery
   - indonesia
+founded: 2021
 hq: Jakarta
+stage: Undisclosed
 logo:
   file: logos/startups/astro-id.png
   source_url: https://www.astronauts.id/mobile-web-assets/icons/ios/1024.png
@@ -35,13 +37,29 @@ review:
   - wikidata_name_match_would_drop_pre_2016
   - "note: No founder named on astronauts.id. News headlines mention Vincent Tjendra (Prestige Online, BackScoop) without a stated role, and a Tech in Asia headline mentions an ex-Tokopedia exec; not recorded as founder. (https://news.google.com/rss/search?q=Astro+Indonesia+quick+commerce+founder)"
   - "note: HQ set to Jakarta from the site's service-area list (DKI Jakarta); low confidence, not an explicit HQ statement. (https://www.astronauts.id/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Search results also report a $27M Series A (Feb 2022, Accel and Sequoia Capital India) and an unverified Series C (Sept 2025); no page opened for either. (https://dailysocial.id/post/astro-quick-commerce-series-b-funding)"
 field_sources:
   description: astronauts-id
   hq: google-news
   links.linkedin: astronauts-id
   links.youtube: astronauts-id
+  founded: technode-global-2022-05
+people:
+  - person: vincent-tjendra
+    role: Co-founder and CEO
+    founder: true
+    source: cb-insights
+    confidence: medium
+  - person: jessica-jap
+    role: COO
+    founder: true
+    source: dealls
+    confidence: medium
+  - person: marcella-moniaga
+    role: CFO
+    founder: true
+    source: dealls
+    confidence: medium
 rounds:
   - round: Other
     date: 2022-06-01
@@ -50,6 +68,20 @@ rounds:
     investors: []
     source: marketing-interactive-2022-06
     confidence: medium
+  - round: Series B
+    date: 2022-05-30
+    amount_usd_m: 60
+    leads:
+      - accel
+      - citius
+      - tiger-global-2
+    investors:
+      - ac-ventures
+      - global-founders-capital
+      - lightspeed
+      - sequoia-capital-india
+    source: technode-global-2022-05
+    confidence: high
 sources:
   astronauts-id:
     url: https://www.astronauts.id/
@@ -69,4 +101,23 @@ sources:
     publisher: Marketing-Interactive
     kind: press
     published: 2022-06-01
+    retrieved: 2026-11-18
+  technode-global-2022-05:
+    url: https://technode.global/2022/05/30/indonesias-astro-raises-60m-series-b-funding-bringing-the-total-investment-to-more-than-90m/
+    title: https://technode.global/2022/05/30/indonesias-astro-raises-60m-series-b-funding-bringing-the-total-investment-to-more-than-90m/
+    publisher: TechNode Global
+    kind: press
+    published: 2022-05-30
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/astro-indonesia/people
+    title: https://www.cbinsights.com/company/astro-indonesia/people
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  dealls:
+    url: https://dealls.com/karir/astro
+    title: https://dealls.com/karir/astro
+    publisher: Dealls
+    kind: database
     retrieved: 2026-11-18
