@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: aviary-health
 name: Aviary Health
 one_liner: Helps health systems scale virtual cardiac rehab, pulmonary rehab and care management
@@ -11,6 +11,9 @@ category: healthcare
 tags:
   - cardiac-rehab
   - virtual-care
+founded: 2020
+hq: New York
+stage: Series A
 logo:
   file: logos/startups/aviary-health.png
   source_url: https://cdn.prod.website-files.com/699caee0c619d31f3b7ab4ab/69b96e7d5139b7f340f28c68_webclip.png
@@ -28,16 +31,35 @@ review:
   - "note: Aviary Health is Recora rebranded (banner 'Recora is now Aviary Health'). (https://www.aviaryhealth.com/)"
   - "note: Pear VC lists Aviary Health as Series A. (https://pear.vc/companies/)"
   - "note: Legal entity Recora, Inc.; no founders or founding year on site. (https://www.aviaryhealth.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Aviary Health is Recora rebranded. CB Insights lists Series A as Jan 2022 and a different founder name; AlleyWatch names Abhishek Chandra CEO and co-founder. (https://www.cbinsights.com/company/recora-health/financials)"
+  - |-
+    alt: description = Aviary Health is the brand for Recora's care services business, helping health systems scale virtual cardiac rehab, pulmonary rehab and care management.
+
+    Recora announced a $20 million Series A in 2022, and an April 7, 2026 release says its care services business now operates as Aviary Health. (https://www.aviaryhealth.com/resources/recora-launches-aviary-health-as-it-expands-beyond-cardiac-recovery)
 field_sources:
   description: aviaryhealth-com
+  founded: cb-insights
+  hq: alleywatch
+people:
+  - person: abhishek-chandra
+    role: Co-founder and CEO
+    founder: true
+    source: aviary-health
+    confidence: medium
+  - person: ed-wu
+    role: Co-founder and Chief Medical Officer
+    founder: true
+    source: aviary-health
+    confidence: medium
 rounds:
   - round: Series A
     date: 2022-03-21
     amount_usd_m: 20
     leads: []
-    investors: []
+    investors:
+      - signalfire
+      - valor-equity-partners
+      - pear-vc
     source: newswire
     confidence: medium
 sources:
@@ -52,4 +74,22 @@ sources:
     title: Recora Announces $20M in Series A Funding (Newswire via Google News)
     publisher: Newswire
     kind: press
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/recora-health/financials
+    title: https://www.cbinsights.com/company/recora-health/financials
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  alleywatch:
+    url: https://alleywatch.com/2022/03/recora-health-cardiac-care-recovery-digital-platform-rehabilitation-abhishek-chandra/
+    title: https://alleywatch.com/2022/03/recora-health-cardiac-care-recovery-digital-platform-rehabilitation-abhishek-chandra/
+    publisher: AlleyWatch
+    kind: press
+    retrieved: 2026-11-18
+  aviary-health:
+    url: https://www.aviaryhealth.com/resources/recora-launches-aviary-health-as-it-expands-beyond-cardiac-recovery
+    title: https://www.aviaryhealth.com/resources/recora-launches-aviary-health-as-it-expands-beyond-cardiac-recovery
+    publisher: Aviary Health
+    kind: company
     retrieved: 2026-11-18

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: aspen-rxhealth
 name: Aspen RxHealth
 one_liner: Connects health plan members with on-demand pharmacists for medication management
@@ -11,6 +11,9 @@ category: healthcare
 tags:
   - medication-management
   - health-plans
+founded: 2018
+hq: Tampa, Florida
+stage: Series B
 logo:
   file: logos/startups/aspen-rxhealth.png
   source_url: https://aspenrxhealth.com/wp-content/uploads/2020/09/cropped-aspn_col_logo-192x192.png
@@ -28,16 +31,52 @@ found_via:
 review:
   - "note: No funding found; only a 2019 Humana collaboration item. (https://news.google.com/rss/search?q=Aspen+RxHealth+raises+funding)"
   - "note: No founders, founding year or HQ stated on company pages. (https://aspenrxhealth.com/about/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: CB Insights reports $32M across two rounds; Dealroom lists a $9M Series A in 2018. Not recorded as a round (snippet only). (https://www.cbinsights.com/company/aspen-rxhealth/financials)"
+  - "note: Medvedeff title differs: Founder & President on his bio page, co-founder and CEO in company press. (https://aspenrxhealth.com/meet-david-medvedeff/)"
+  - "alt: hq = Tampa (https://www.cbinsights.com/company/aspen-rxhealth)"
+  - |-
+    alt: description = Aspen RxHealth provides pharmacist-led care delivery for health plans and healthcare organizations, with clinical programs covering statin therapy, chronic disease management, medication adherence, medication reconciliation and medication therapy management.
+
+    Its leadership pages describe David Medvedeff as founder and CEO; a directory snippet gives a 2018 founding and Tampa, Florida headquarters. (https://aspenrxhealth.com/meet-david-medvedeff/)
 field_sources:
   description: aspenrxhealth-com
   links.linkedin: aspenrxhealth-com
+  founded: global-venturing
+  hq: aspen-rxhealth-2
 people:
   - person: scott-whitmore
     role: General Manager
     founder: false
     source: aspen-rxhealth
+    confidence: high
+  - person: david-medvedeff
+    role: Founder and CEO
+    founder: true
+    source: aspen-rxhealth-3
+    confidence: medium
+  - person: leah-carden
+    role: CFO and co-founder
+    founder: true
+    source: cb-insights
+    confidence: low
+  - person: wuhong-li
+    role: CTO and co-founder
+    founder: true
+    source: cb-insights
+    confidence: low
+rounds:
+  - round: Series B
+    date: 2021-01-07
+    amount_usd_m: 23
+    leads:
+      - bessemer-venture-partners
+    investors:
+      - takeda-digital-ventures
+      - drx-capital
+      - mckesson-ventures
+      - humana
+      - flare-capital-partners
+    source: aspen-rxhealth-2
     confidence: high
 sources:
   aspenrxhealth-com:
@@ -51,4 +90,28 @@ sources:
     title: https://aspenrxhealth.com/about/
     publisher: Aspen RxHealth
     kind: company
+    retrieved: 2026-11-18
+  global-venturing:
+    url: https://globalventuring.com/aspen-rxhealth-attracts-23m
+    title: https://globalventuring.com/aspen-rxhealth-attracts-23m
+    publisher: Global Venturing
+    kind: press
+    retrieved: 2026-11-18
+  aspen-rxhealth-2:
+    url: https://resources.aspenrxhealth.com/press-releases/aspen-rxhealth-raises-23m-series-b-funding-round-led-by-bessemer-venture-partners
+    title: https://resources.aspenrxhealth.com/press-releases/aspen-rxhealth-raises-23m-series-b-funding-round-led-by-bessemer-venture-partners
+    publisher: Aspen RxHealth
+    kind: company
+    retrieved: 2026-11-18
+  aspen-rxhealth-3:
+    url: https://aspenrxhealth.com/resource/aspen-rxhealth-co-founder-and-ceo-named-to-50-under-50-in-healthcare-list/
+    title: https://aspenrxhealth.com/resource/aspen-rxhealth-co-founder-and-ceo-named-to-50-under-50-in-healthcare-list/
+    publisher: Aspen RxHealth
+    kind: company
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/aspen-rxhealth/people
+    title: https://www.cbinsights.com/company/aspen-rxhealth/people
+    publisher: CB Insights
+    kind: database
     retrieved: 2026-11-18

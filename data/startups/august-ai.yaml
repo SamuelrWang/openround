@@ -1,16 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: august-ai
 name: August AI
 one_liner: AI health companion explaining lab reports, symptoms and medications
 description: |-
-  August AI is a health companion app where users chat with August, see a licensed doctor, and get prescriptions and next-day labs.
+  August is a health AI companion that helps users read prescriptions, interpret lab reports, understand medical terms and make sense of health information between doctor visits. It also offers telehealth services including urgent care, prescriptions, lab tests and doctor visits.
 
-  The company's site lists Dr. Trushar Dungarani as Chief Clinical Officer and says the product is built alongside physicians and researchers.
+  The company launched a $39-a-month August Care membership and was approved to pilot AI-assisted prescription renewals in Utah.
 category: healthcare
 tags:
   - health-ai
   - consumer
+founded: 2022
+hq: Bengaluru
+stage: Undisclosed
 logo:
   file: logos/startups/august-ai.png
   source_url: https://www.meetaugust.ai/icons/android-favicon.png
@@ -31,17 +34,28 @@ review:
   - "note: Different company: August (legal AI) raised $7M Aug 2025 per Business Wire headline; nothing taken. (https://news.google.com/rss/search?q=%22August+AI%22+meetaugust+raised)"
   - "note: Round label not stated in headlines; headline match to health companion not confirmed by feed, but company is Accel portfolio per found_via. (https://news.google.com/rss/search?q=%22August+AI%22+meetaugust+raised)"
   - "note: No founders or founding year stated on site. (https://www.meetaugust.ai/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Founded 2022 by Anuruddh Mishra per search summary; site says idea began in 2022. Talks to raise ~$4M from Peak XV reported, not closed. (https://www.digitalhealthnews.com/ai-healthtech-startup-august-ai-in-talks-to-raise-4-mn-from-peak-xv)"
+  - "note: CB Insights gives 2024 as founded year; site says idea began in 2022. (https://www.cbinsights.com/company/beyond-703)"
+  - |-
+    alt: description = August AI is a health companion app where users chat with August, see a licensed doctor, and get prescriptions and next-day labs.
+
+    The company's site lists Dr. Trushar Dungarani as Chief Clinical Officer and says the product is built alongside physicians and researchers. (https://www.meetaugust.ai/)
 field_sources:
-  description: meetaugust-ai
+  description: august-ai
   links.x: meetaugust-ai
   links.linkedin: meetaugust-ai
+  founded: search-summary-inc42-et-al
+  hq: search-summary-inc42-et-al
 people:
   - person: trushar-dungarani
     role: Chief Clinical Officer
     founder: false
     source: meetaugust-ai
+    confidence: high
+  - person: anuruddh-mishra
+    role: Founder and CEO
+    founder: true
+    source: august-ai
     confidence: high
 rounds:
   - round: Other
@@ -52,6 +66,15 @@ rounds:
       - accel
       - claypond-capital
     source: entrackr
+    confidence: medium
+  - round: Seed
+    date: 2025-10-07
+    amount_usd_m: 3
+    leads: []
+    investors:
+      - accel
+      - claypond-capital
+    source: search-summary-inc42-et-al
     confidence: medium
 sources:
   meetaugust-ai:
@@ -65,4 +88,16 @@ sources:
     title: August AI raises $3 Mn from Accel and Claypond Capital (Entrackr / Economic Times via Google News)
     publisher: Entrackr
     kind: press
+    retrieved: 2026-11-18
+  search-summary-inc42-et-al:
+    url: https://inc42.com/buzz/ai-health-companion-startup-august-ai-nets-3-mn-from-accel-claypond/
+    title: https://inc42.com/buzz/ai-health-companion-startup-august-ai-nets-3-mn-from-accel-claypond/
+    publisher: search summary (Inc42 et al.)
+    kind: press
+    retrieved: 2026-11-18
+  august-ai:
+    url: https://www.meetaugust.ai/about
+    title: https://www.meetaugust.ai/about
+    publisher: August AI
+    kind: company
     retrieved: 2026-11-18
