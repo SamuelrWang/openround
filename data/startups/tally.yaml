@@ -35,6 +35,11 @@ review:
   - "note: Second paragraph from search snippets (parsers.vc), not an opened primary page. (https://parsers.vc/startup/tangibly.com/)"
   - "note: Record is Tangibly (tangibly.com); no new facts added this pass. (https://www.tangibly.com/)"
   - "note: Record id 'tally' points at tangibly.com (Tangibly, trade secrets). Mismatch of name already noted in review; tangibly.com/founders returns 404 and home page names no founders. No new data taken. (https://www.tangibly.com/)"
+  - "note: Record id 'tally' is Tangibly (tangibly.com). Funding below is Tangibly's. (https://www.tangibly.com/)"
+  - "note: One aggregator lists WS Investment Company as seed lead with Madrona participating; LawNext, Pulse 2.0 and press release say Madrona led. (https://parsers.vc/startup/tangibly.com/)"
+  - "note: Pulse 2.0 also states Madrona led, dated 2023-07-21. (https://pulse2.com/tangibly-6-5-million-funding/)"
+  - "note: Search-result title only (page returned 403); LawNext says the prior-year $1.3M pre-seed included Madrona and WS Investment. (https://www.lawnext.com/2023/07/tangibly-raises-6-5m-seed-round-to-further-develop-its-saas-trade-secrets-management-platform.html)"
+  - "note: Record is Tangibly (tangibly.com). Founder status from GeekWire launch coverage (search result); other alternative: pre-seed $1.3M Aug 2022 with Madrona and WS Investment Company. (https://www.builtinseattle.com/articles/tangibly-raises-1m-pre-seed-hiring)"
 field_sources:
   links.website: tangibly-com
   description: tangibly-com
@@ -55,7 +60,23 @@ rounds:
     leads: []
     investors:
       - madrona
+      - spike-ventures
+      - volo-ventures
+      - holt-ventures
+      - mvp-ventures
+      - incisive-ventures
+      - ws-investment-company
+      - dla-piper
     source: cb-insights-2023-07
+    confidence: medium
+  - round: Pre-seed
+    date: 2022-08-18
+    amount_usd_m: 1.3
+    leads: []
+    investors:
+      - madrona
+      - ws-investment-company
+    source: business-wire-2022-08
     confidence: medium
 sources:
   tangibly-com:
@@ -76,4 +97,11 @@ sources:
     publisher: CB Insights
     kind: database
     published: 2023-07
+    retrieved: 2026-11-18
+  business-wire-2022-08:
+    url: https://www.businesswire.com/news/home/20220818005010/en/Tangibly-Announces-%241.3-Million-in-Funding-from-Wilson-Sonsini-and-Madrona-for-Platform-to-Help-Companies-Protect-their-Most-Important-IP-Assets-Trade-Secrets
+    title: Tangibly Announces $1.3 Million in Funding from Wilson Sonsini and Madrona
+    publisher: Business Wire
+    kind: press
+    published: 2022-08-18
     retrieved: 2026-11-18
