@@ -1,16 +1,24 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: formo
 name: Formo
 one_liner: Precision-fermented dairy products
+description: |-
+  Formo makes dairy products without animals, combining synthetic biology with traditional manufacturing processes to produce premium dairy.
+
+  The company is based in Berlin, Germany, and was founded in 2018 according to its Lowercarbon Capital profile.
 category: biotech
 tags:
   - precision-fermentation
   - dairy
+founded: 2019
+hq: Berlin, Germany
+stage: Undisclosed
 logo:
   file: logos/startups/formo.png
   source_url: https://www.google.com/s2/favicons?domain=eatformo.com&sz=128
   retrieved: 2026-11-18
+total_raised_usd_m: 139
 links:
   website: https://eatformo.com/
 last_verified: 2026-11-17
@@ -23,13 +31,96 @@ found_via:
 review:
   - category_unsure
   - one_liner_from_directory
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Lowercarbon page says founded 2018, Berlin; AgFunder says 2019 (as LegenDairy Foods). Chose 2019. (https://www.lowercarbon.com/company/formo/)"
+  - "note: eatformo.com returned empty content to the fetcher; all Formo facts come from the Lowercarbon profile. (https://lowercarbon.com/company/formo/)"
+  - "alt: founded = 2018 (https://lowercarbon.com/company/formo/)"
+field_sources:
+  founded: agfunder-news-2024-09
+  hq: agfunder-news-2024-09
+  total_raised_usd_m: agfunder-news-2025-01
+  description: lowercarbon-com
+people:
+  - person: raffael-wohlgensinger
+    role: CEO & Founder
+    founder: true
+    source: lowercarbon-com
+    confidence: medium
+  - person: roman-plewka
+    role: COO & CFO
+    founder: false
+    source: lowercarbon-com
+    confidence: medium
+rounds:
+  - round: Debt
+    date: 2025-01-14
+    amount_usd_m: 36
+    leads: []
+    investors:
+      - european-investment-bank
+    source: agfunder-news-2025-01
+    confidence: medium
+  - round: Series B
+    date: 2024-09-10
+    amount_usd_m: 61
+    leads: []
+    investors:
+      - foodlabs
+      - eqt-ventures
+      - lowercarbon-capital
+      - happiness-capital
+      - elevat3-capital
+      - m-ventures
+      - grazia-capital
+      - sazaby-league
+      - seven-ventures
+      - woodline-partners
+      - indiposa-investments
+      - the-nature-conservancy
+      - rewe-group
+    source: agfunder-news-2024-09
+    confidence: medium
+  - round: Series A
+    date: 2021-09-13
+    amount_usd_m: 50
+    leads:
+      - eqt-ventures
+    investors:
+      - elevat3-capital
+      - lionheart-ventures
+      - lowercarbon-capital
+      - happiness-capital
+      - agronomics
+      - cpt-capital
+      - good-seed-ventures
+      - grazia-equity
+      - m-ventures
+    source: agfunder-news-2021-09
+    confidence: medium
 sources:
   lowercarbon-com:
     url: https://lowercarbon.com/company/formo/
     title: Formo — one-liner source
     publisher: lowercarbon.com
     kind: database
+    retrieved: 2026-11-18
+  agfunder-news-2024-09:
+    url: https://agfundernews.com/formo-raises-61m-series-b-launches-cheese-alternatives-featuring-koji-we-aim-to-become-a-real-challenger-brand
+    title: https://agfundernews.com/formo-raises-61m-series-b-launches-cheese-alternatives-featuring-koji-we-aim-to-become-a-real-challenger-brand
+    publisher: AgFunder News
+    kind: press
+    published: 2024-09-10
+    retrieved: 2026-11-18
+  agfunder-news-2025-01:
+    url: https://agfundernews.com/formo-secures-36m-in-venture-debt-funding-to-scale-animal-free-fermentation-platform
+    title: https://agfundernews.com/formo-secures-36m-in-venture-debt-funding-to-scale-animal-free-fermentation-platform
+    publisher: AgFunder News
+    kind: press
+    published: 2025-01-14
+    retrieved: 2026-11-18
+  agfunder-news-2021-09:
+    url: https://agfundernews.com/formo-nets-50m-for-animal-free-cheese-fermented-from-microbes
+    title: Formo nets $50m for animal-free cheese fermented from microbes
+    publisher: AgFunder News
+    kind: press
+    published: 2021-09-13
     retrieved: 2026-11-18
