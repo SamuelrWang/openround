@@ -1,18 +1,27 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: airloom
 name: Airloom
 one_liner: Wind turbines using sails driven along wireframe tracks
+description: |-
+  Airloom Energy makes wind turbines, aiming at utility-scale, low-cost, reliable machines that produce more energy per square kilometer. Its site says it engineers next-generation turbines with a simpler structure and mass-manufacturable, smaller parts that are easier to transport and install.
+
+  The company is based in Laramie, Wyoming. A November 2023 Business Wire release announced Neal Rickner as CEO and described a 50-kilowatt test device in operation.
 category: energy-climate
 tags:
   - wind
   - turbines
+founded: 2020
+hq: Laramie, Wyoming
+stage: Seed
 logo:
   file: logos/startups/airloom.png
   source_url: https://www.google.com/s2/favicons?domain=www.airloom.energy&sz=128
   retrieved: 2026-11-18
 links:
   website: https://www.airloom.energy/
+  careers: https://ats.rippling.com/airloom-open-roles/jobs
+  linkedin: https://www.linkedin.com/company/airloom-energy/
 last_verified: 2026-11-17
 source: lowercarbon-com
 confidence: medium
@@ -25,13 +34,85 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_from_directory
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founded 2020 rests on a search snippet of the Business Wire release (page returned 403). Other databases list 2014 (Dealroom, Simplify) or 2019 (Boring Business Nerd). (https://dealroom.co/companies/airloom-energy/)"
+  - "note: Announcement headline total is $13.75M = $7.5M equity + $5M Wyoming Energy Matching Funds + $1.25M US DoD contract (non-dilutive)."
+  - "note: Page returned 403; amount, lead and investors from a search-result summary of this URL."
+  - "note: TechCrunch (2024-05-21) reports a further $12.7M raise per a filing listing 21 unnamed investors; headline says $12M. (https://techcrunch.com/2024/05/21/bill-gates-backed-wind-startup-airloom-is-raising-12m-filings-reveal/)"
+  - "note: Search results described Robert Lumley as co-founder (and listed as CTO on komo.ai); not opened, not recorded as person. Company team page lists Andrew Street as CTO. (https://komo.ai/directory/airloom-energy)"
+  - "note: Search snippet of this release says founded in 2020; I did not open the full release. A job-directory listing gave 2014 instead (employbl.com/companies/airloom-energy), not opened. (https://www.employbl.com/companies/airloom-energy)"
+field_sources:
+  founded: business-wire-airloom-2023-11
+  description: airloom
+  hq: airloom
+  links.careers: airloom
+  links.linkedin: airloom
+people:
+  - person: neal-rickner
+    role: CEO
+    founder: false
+    source: airloom
+    confidence: high
+  - person: andrew-street
+    role: CTO
+    founder: false
+    source: airloom
+    confidence: high
+rounds:
+  - round: Seed
+    date: 2024-10-08
+    amount_usd_m: 7.5
+    leads:
+      - lowercarbon-capital
+    investors:
+      - breakthrough-energy-ventures
+      - wyvc
+      - crosscut-ventures
+      - wovenearth-ventures
+      - adiuvans
+      - kutnick-family-office
+    source: airloom-energy-globenewswire-2024-10
+    confidence: high
+  - round: Seed
+    date: 2023-11
+    amount_usd_m: 4
+    leads:
+      - breakthrough-energy-ventures
+    investors:
+      - lowercarbon-capital
+      - mcj-collective
+    source: finsmes-2023-11
+    confidence: medium
 sources:
   lowercarbon-com:
     url: https://lowercarbon.com/company/airloom/
     title: Airloom — one-liner source
     publisher: lowercarbon.com
     kind: database
+    retrieved: 2026-11-18
+  business-wire-airloom-2023-11:
+    url: https://www.businesswire.com/news/home/20231102638052/en
+    title: Airloom Energy, Inc. Appoints Neal Rickner as Chief Executive Officer
+    publisher: Business Wire (Airloom)
+    kind: company
+    published: 2023-11-02
+    retrieved: 2026-11-18
+  airloom:
+    url: https://www.airloom.energy/
+    title: https://www.airloom.energy/
+    publisher: Airloom
+    kind: company
+    retrieved: 2026-11-18
+  airloom-energy-globenewswire-2024-10:
+    url: https://rss.globenewswire.com/news-release/2024/10/08/2959624/0/en/Airloom-Energy-Announces-13-75M-Financing-to-Accelerate-Development-of-Pilot-in-Wyoming.html
+    title: https://rss.globenewswire.com/news-release/2024/10/08/2959624/0/en/Airloom-Energy-Announces-13-75M-Financing-to-Accelerate-Development-of-Pilot-in-Wyoming.html
+    publisher: Airloom Energy (GlobeNewswire)
+    kind: company
+    published: 2024-10-08
+    retrieved: 2026-11-18
+  finsmes-2023-11:
+    url: https://www.finsmes.com/2023/11/airloom-energy-raises-4m-in-seed-funding.html
+    title: https://www.finsmes.com/2023/11/airloom-energy-raises-4m-in-seed-funding.html
+    publisher: FinSMEs
+    kind: press
+    published: 2023-11
     retrieved: 2026-11-18
