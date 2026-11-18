@@ -16,7 +16,7 @@ import { join } from "node:path";
 import { isMap, isSeq, parseDocument, type Document, YAMLMap, YAMLSeq } from "yaml";
 import { InvestorFile } from "../src/data/files";
 import { get, host, insertKey, normName, plain, replaceBatchFounded, same, slug, sourceKey, type Prov } from "./lib/doc";
-import { promoteDoc } from "./lib/promote";
+import { promoteDoc, recheckTracked } from "./lib/promote";
 import { StagingFile, type StagingDoc } from "../src/data/staging";
 import { loadStore } from "../src/data/store";
 import { dataPath, today } from "./lib/yaml";
@@ -393,7 +393,8 @@ if (discovery.length) {
 }
 
 /* 6c. Promote: a touched discovered startup that now meets the inclusion rules becomes tracked; one that
-   does not stays discovered with the unmet rules in its review list. --no-promote skips this. */
+   does not stays discovered with the unmet rules in its review list. A touched tracked startup that a new
+   fact now disqualifies (pre-2016, no funding, no signal) is demoted to discovered with the reason. --no-promote skips this. */
 if (!process.argv.includes("--no-promote")) {
   const investorsById = new Map(store.investors.map((i) => [i.id, i]));
   for (const [path, d] of open)
@@ -404,6 +405,8 @@ if (!process.argv.includes("--no-promote")) {
   for (const id of touched) {
     const d = open.get(dataPath("startups", `${id}.yaml`));
     if (!d) continue;
+    const t = recheckTracked(d, investorsById);
+    if (t.result === "demoted") promotion.held.push(`${id} (demoted: ${t.unmet.join("; ")})`);
     const r = promoteDoc(d, investorsById);
     if (r.result === "promoted") promotion.promoted.push(id);
     else if (r.result === "held") promotion.held.push(`${id} (${r.unmet.join("; ")})`);

@@ -6,7 +6,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { parseDocument } from "yaml";
 import { loadStore } from "../src/data/store";
-import { promoteDoc } from "./lib/promote";
+import { promoteDoc, recheckTracked } from "./lib/promote";
 import { dataPath } from "./lib/yaml";
 
 const dry = process.argv.includes("--dry");
@@ -15,6 +15,20 @@ const investorsById = new Map(store.investors.map((i) => [i.id, i]));
 const byCategory: Record<string, { promoted: number; held: number }> = {};
 const reasons: Record<string, number> = {};
 let skipped = 0;
+
+// Tracked entries that new facts now disqualify go back to discovered first.
+const demoted: string[] = [];
+for (const s of store.startups.filter((x) => x.tier === "tracked")) {
+  const path = dataPath("startups", `${s.id}.yaml`);
+  const text = readFileSync(path, "utf8");
+  const d = parseDocument(text);
+  if (d.toString({ lineWidth: 0, minContentWidth: 0 }) !== text) continue;
+  const t = recheckTracked(d, investorsById);
+  if (t.result !== "demoted") continue;
+  demoted.push(`${s.id} (${t.unmet.join("; ")})`);
+  if (!dry) writeFileSync(path, d.toString({ lineWidth: 0, minContentWidth: 0 }));
+}
+console.log(`${dry ? "[dry] " : ""}demoted ${demoted.length}${demoted.length ? `: ${demoted.join(", ")}` : ""}`);
 
 for (const s of store.startups.filter((x) => x.tier === "discovered")) {
   const path = dataPath("startups", `${s.id}.yaml`);
