@@ -1,11 +1,13 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: arc
 name: Arc
 one_liner: Electric boats
 category: autonomous-mobility
 tags:
   - electric-boats
+founded: 2021
+stage: Series B
 logo:
   file: logos/startups/arc.png
   source_url: https://www.google.com/s2/favicons?domain=arcboats.com&sz=128
@@ -21,13 +23,35 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_from_directory
+  - "note: Eclipse post is by an investor, not Arc itself; Arc one-liner 'Electric boats' - confirm this is Arc Boats (arcboats.com), not another Arc. (https://eclipse.capital/blog/powering-the-next-wave-of-the-marine-industry-our-series-b-in-arc)"
+  - "note: Arc's own about page returned HTTP 429; founders, year and HQ come from a search snippet only (Wikipedia/Eclipse/TechCrunch listed), not opened. (https://arcboats.com/about)"
   - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+field_sources:
+  founded: eclipse-2023-09
+rounds:
+  - round: Series B
+    date: 2023-09-27
+    amount_usd_m: 70
+    leads:
+      - eclipse-ventures
+    investors:
+      - menlo-ventures
+      - andreessen-horowitz
+      - abstract-ventures
+      - lowercarbon-capital
+    source: eclipse-2023-09
+    confidence: high
 sources:
   lowercarbon-com:
     url: https://lowercarbon.com/company/arc/
     title: Arc — one-liner source
     publisher: lowercarbon.com
     kind: database
+    retrieved: 2026-11-18
+  eclipse-2023-09:
+    url: https://eclipse.capital/blog/powering-the-next-wave-of-the-marine-industry-our-series-b-in-arc
+    title: https://eclipse.capital/blog/powering-the-next-wave-of-the-marine-industry-our-series-b-in-arc
+    publisher: Eclipse
+    kind: company
+    published: 2023-09-27
     retrieved: 2026-11-18
