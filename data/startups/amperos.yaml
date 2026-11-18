@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: amperos
 name: Amperos
 one_liner: AI automation plus RCM specialists to move insurance claims forward
@@ -11,6 +11,9 @@ category: healthcare
 tags:
   - rcm
   - claims
+founded: 2023
+hq: New York, NY
+stage: Series A
 links:
   website: https://www.amperos.com/
   x: https://x.com/amperoshealth
@@ -25,16 +28,29 @@ found_via:
 review:
   - "note: Founding year not found on opened pages. CEO Michal Miernowski. (https://pulse2.com/amperos/)"
   - "note: Founded year and HQ not found on opened pages. (https://news.google.com/rss/search?q=Amperos+Health+founder)"
-  - "not promoted: no sourced founding year"
+  - "note: Seed $4.2M 2025-06 (Uncork, Neo, Nebular); Series A $16M 2026-04 led by Bessemer. (https://pulse2.com/amperos-health-16-million-series-a-funds-ai-driven-denial-management-platform-launch/)"
+  - "note: Founding year, HQ and co-founders from search-result profiles; a different source dates Series A to June 2025, treated as an error. (https://yespress.io/amperos.md)"
 field_sources:
   description: google-news-alleywatch-pulse-2-0
   links.x: amperos-com
   links.linkedin: amperos-com
+  founded: yespress-io-search-snippet
+  hq: yespress-io
 people:
   - person: michal-miernowski
     role: CEO and Co-Founder
     founder: true
     source: pulse-2-0
+    confidence: medium
+  - person: alvin-wu
+    role: Co-founder & CPO
+    founder: true
+    source: yespress-io
+    confidence: medium
+  - person: wilson-wang
+    role: Co-founder & CTO
+    founder: true
+    source: yespress-io
     confidence: medium
 rounds:
   - round: Series A
@@ -72,4 +88,16 @@ sources:
     title: https://pulse2.com/amperos-health-16-million-series-a-funds-ai-driven-denial-management-platform-launch/
     publisher: Pulse 2.0
     kind: press
+    retrieved: 2026-11-18
+  yespress-io-search-snippet:
+    url: https://yespress.io/amperos
+    title: https://yespress.io/amperos
+    publisher: yespress.io (search snippet)
+    kind: database
+    retrieved: 2026-11-18
+  yespress-io:
+    url: https://yespress.io/amperos.md
+    title: https://yespress.io/amperos.md
+    publisher: yespress.io
+    kind: database
     retrieved: 2026-11-18
