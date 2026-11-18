@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: covalent
 name: Covalent
 one_liner: Tools to unify and optimize workforce operations in industrial companies
@@ -13,6 +13,7 @@ tags:
   - operations
 founded: 2016
 hq: Boston, MA
+stage: Seed
 logo:
   file: logos/startups/covalent.png
   source_url: https://cdn.prod.website-files.com/674d59956fb0202f9715cbca/674fefb60666b8dfc3638ad7_Group%202087326591.png
@@ -33,7 +34,8 @@ found_via:
 review:
   - "note: No funding, founders or founded year found on covalentnetworks.com or Google News RSS (only Boeing customer release 2025-02-18). Site footer address Boston MA. (https://www.covalentnetworks.com/)"
   - "note: Page refers only to 'the Covalent founding team' without names; 2016 is research origin, not incorporation year. (https://www.covalentnetworks.com/about)"
-  - "not promoted: no sourced round"
+  - "note: Round labels conflict: CB Insights says Seed $5M 2019-12-18; Caplight dates Series A to Dec 2019 and a seed to Sep 2020; total about $6M (CB Insights/Standout) vs $16.1M (Caplight, may be an unrelated banner). Chose CB Insights. (https://www.caplight.com/company/covalentnetworks)"
+  - "note: Founded 2016 per Notre Dame profile (already recorded); Built In says 2017, CB Insights 2018. (https://www.cbinsights.com/company/covalent-networks)"
 field_sources:
   description: covalent
   founded: covalent
@@ -50,6 +52,20 @@ people:
     founder: false
     source: covalent
     confidence: high
+  - person: matthew-delaney
+    role: Co-founder
+    founder: true
+    source: university-of-notre-dame-idea-center
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2019-12-18
+    amount_usd_m: 5
+    leads:
+      - supply-chain-ventures
+    investors: []
+    source: cb-insights-2019-12
+    confidence: medium
 sources:
   covalentnetworks-com:
     url: https://www.covalentnetworks.com/
@@ -62,4 +78,17 @@ sources:
     title: https://www.covalentnetworks.com/about
     publisher: Covalent
     kind: company
+    retrieved: 2026-11-18
+  cb-insights-2019-12:
+    url: https://www.cbinsights.com/company/covalent-networks
+    title: Covalent Networks
+    publisher: CB Insights
+    kind: database
+    published: 2019-12-18
+    retrieved: 2026-11-18
+  university-of-notre-dame-idea-center:
+    url: https://ideacenter.nd.edu/news-events/news/nd-founders-profile-21-business-with-purpose-this-alum-discovers-it-in-americas-manufacturing-workforce/
+    title: https://ideacenter.nd.edu/news-events/news/nd-founders-profile-21-business-with-purpose-this-alum-discovers-it-in-americas-manufacturing-workforce/
+    publisher: University of Notre Dame IDEA Center
+    kind: press
     retrieved: 2026-11-18

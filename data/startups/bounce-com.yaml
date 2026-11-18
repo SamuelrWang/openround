@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: bounce-com
 name: Bounce
 legal_name: Wickedride Adventure Services Private Limited
@@ -11,7 +11,9 @@ description: |-
 category: industrial-manufacturing
 tags:
   - electric-two-wheelers
+founded: 2018
 hq: Haryana, India
+stage: Series D+
 logo:
   file: logos/startups/bounce-com.png
   source_url: https://www.google.com/s2/favicons?domain=bounceinfinity.com&sz=128
@@ -33,15 +35,42 @@ review:
   - "note: Bar and Bench (2026-03-11) headline says Argus Partners acted on a Bounce Infinity Series F fundraise; no amount or investors seen. (https://news.google.com/rss/articles/CBMiqAFBVV95cUxOTlB4dUJVclF3UUw3b2VDQnd4MjN2bjZTc2hzVmd0QTVaR1dZUDNNcVQ4M2dXbUxkS2xDaXgxcjZGWmR1TjQxZXZDRF81bnF1TE5PZFdGalZoa2lCRnZuT015Tm9Kcko4aXQ4YnNVQW1kYnc5UFNvam5TU1hNMUo0X2J4ZEZXZnVHUkV2OWJoLWt4b2d2SlJ4VHBCWmhxVFFObEhHcW1RSy3SAbYBQVVfeXFMT3ZQcnFaTzhMelJPN21LSk51a3RSQnJ0Y1BXLUJ0d1R3aW1oQ2Y1ZVhfQTVKaW02Yng1RWRKOHZ4WE9zdUFkUVg4bUlDQ1p1VHZISmlhQWs3V1A4VWh0eWV5Nnd6YmJueVphMTdFbXJmUGZMb2FJanNyVDBvUVNPY1hiZjBvM1Y4YW8xOVR4djFTMi1uVEN4Um9zTGJvTUlSTFBrcGNNZFc3VWVBVlBlS2xocVJZUFE?oc=5)"
   - "note: Jan 2023 items: $7M bridge (India Today, 2023-01-07) and $20M from existing investors (Economic Times, 2023-01-30). Founded year not found. (https://news.google.com/rss/search?q=Bounce+Infinity+electric+scooter+raised)"
   - "note: No founders or founded year on site; address labelled as contact, not explicitly HQ. Wikipedia pages tried returned 404. (https://bounceinfinity.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Series F amount: Whalesbook gives INR 36 crore (no USD, part of INR 46 crore effort); YourStory/Entrepreneur say $5M (existing YAML round 2026-03-02); Pulse says ~$3.9M. USD omitted on the Series F round; existing $5M round likely same event. (https://india.entrepreneur.com/?p=94262)"
+  - "note: Founded 2014 per PitchBook search snippet (page returned 403 when fetched); HQ Gurgaon per same snippet vs Haryana in record. (https://pitchbook.com/profiles/company/103763-80)"
+  - "note: Company page says 'Launched in May 2018'; CB Insights gives 2017, StartupTalky gives 2014 (earlier rental venture). (https://startuptalky.com/bounce-bike-rental/)"
+  - "alt: founded = 2014 (https://pitchbook.com/profiles/company/103763-80)"
 field_sources:
   legal_name: bounceinfinity-com
   description: bounceinfinity-com
   hq: bounceinfinity-com
   links.x: bounceinfinity-com
   links.linkedin: bounceinfinity-com
+  founded: bounce-infinity
+people:
+  - person: vivekananda-hallekere
+    role: CEO and co-founder
+    founder: true
+    source: bounce-infinity
+    confidence: medium
+  - person: anil-g
+    role: Co-founder
+    founder: true
+    source: bounce-infinity
+    confidence: medium
+  - person: varun-agni
+    role: CTO and co-founder
+    founder: true
+    source: bounce-infinity
+    confidence: medium
 rounds:
+  - round: Series F
+    date: 2026-03-11
+    leads: []
+    investors:
+      - accel
+      - b-capital
+    source: whalesbook-2026-03
+    confidence: medium
   - round: Other
     date: 2026-03-02
     amount_usd_m: 5
@@ -76,4 +105,17 @@ sources:
     publisher: The Economic Times
     kind: press
     published: 2023-01-30
+    retrieved: 2026-11-18
+  bounce-infinity:
+    url: https://bounceinfinity.com/about.html
+    title: https://bounceinfinity.com/about.html
+    publisher: Bounce Infinity
+    kind: company
+    retrieved: 2026-11-18
+  whalesbook-2026-03:
+    url: https://www.whalesbook.com/news/English/industrial-goodsservices/Bounce-Infinity-Raises-indian-rupee36-Cr-for-Gig-Economy-Delivery-Fleets/69b11a0fb79661f43b4bda95
+    title: Bounce Infinity Raises ₹36 Cr for Gig Economy Delivery Fleets
+    publisher: Whalesbook
+    kind: press
+    published: 2026-03-11
     retrieved: 2026-11-18

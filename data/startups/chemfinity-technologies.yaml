@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: chemfinity-technologies
 name: ChemFinity Technologies
 one_liner: Porous membranes that cut energy for desalination
@@ -11,7 +11,9 @@ category: industrial-manufacturing
 tags:
   - membranes
   - desalination
+founded: 2022
 hq: Brooklyn, New York
+stage: Undisclosed
 logo:
   file: logos/startups/chemfinity-technologies.png
   source_url: https://chemfinitytech.com/wp-content/uploads/fbrfg/android-chrome-512x512.png
@@ -31,13 +33,14 @@ review:
   - one_liner_from_directory
   - "note: Round type and investors not stated in headlines. Site lists investors At One Ventures, Overture, Closed Loop Partners, Woven Earth, Pace Ventures, Climate Capital and US government grants (DOE, EPA, USDA, NIH, NSF) without round attribution. HQ Brooklyn NY. Founded year not found. (https://chemfinitytech.com/)"
   - "note: Founded year not stated on company pages. (https://chemfinitytech.com/team/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Co-leads At One Ventures and Overture per Recycling Today/Dealroom snippets; Startupintros lists individuals as leads (treated as aggregator error). Founded late 2022 (UC Berkeley spin-out) per search snippet only. (https://www.recyclingtoday.com/news/chemfinity-raises-7-million-dollars-for-critical-mineral-recovery-technology)"
+  - "note: Raised $7M seed Aug 2025 per press; Velasquez spelled 'Ever' in a press release. (https://www.nacleanenergy.com/chemfinity-technologies-raises-7m-to-unlock-domestic-critical-mineral-recovery-at-scale)"
 field_sources:
   description: chemfinity-technologies
   hq: chemfinity-technologies
   links.careers: chemfinity-technologies
   links.linkedin: chemfinity-technologies
+  founded: north-american-clean-energy
 people:
   - person: adam-uliana
     role: Co-founder and CEO
@@ -54,6 +57,11 @@ people:
     founder: true
     source: chemfinity-technologies-2
     confidence: high
+  - person: evar-velasquez
+    role: Co-founder
+    founder: true
+    source: uc-berkeley-ipira
+    confidence: medium
 rounds:
   - round: Other
     date: 2025-08-19
@@ -61,6 +69,19 @@ rounds:
     leads: []
     investors: []
     source: pr-newswire-via-google-news-2025-08
+    confidence: medium
+  - round: Seed
+    date: 2025-08-19
+    amount_usd_m: 7
+    leads:
+      - at-one-ventures
+      - overture
+    investors:
+      - closed-loop-partners
+      - pace-ventures
+      - wovenearth-ventures
+      - climate-capital
+    source: pulse-2-0-2025-08
     confidence: medium
 sources:
   breakthroughenergy-org:
@@ -87,4 +108,23 @@ sources:
     title: https://chemfinitytech.com/team/
     publisher: ChemFinity Technologies
     kind: company
+    retrieved: 2026-11-18
+  north-american-clean-energy:
+    url: https://www.nacleanenergy.com/chemfinity-technologies-raises-7m-to-unlock-domestic-critical-mineral-recovery-at-scale
+    title: https://www.nacleanenergy.com/chemfinity-technologies-raises-7m-to-unlock-domestic-critical-mineral-recovery-at-scale
+    publisher: North American Clean Energy
+    kind: press
+    retrieved: 2026-11-18
+  pulse-2-0-2025-08:
+    url: https://pulse2.com/chemfinity-technologies-7-million-secured-for-pursuing-domestic-critical-mineral-recovery-at-scale
+    title: "ChemFinity: $7 Million Secured For Pursuing Domestic Critical Mineral Recovery At Scale"
+    publisher: Pulse 2.0
+    kind: press
+    published: 2025-08-19
+    retrieved: 2026-11-18
+  uc-berkeley-ipira:
+    url: https://ipira.berkeley.edu/node/1033
+    title: https://ipira.berkeley.edu/node/1033
+    publisher: UC Berkeley IPIRA
+    kind: database
     retrieved: 2026-11-18
