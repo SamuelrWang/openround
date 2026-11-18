@@ -395,6 +395,18 @@ if (discovery.length) {
   notes.push(`discovery: ${discovery.length} entries → ${queue.length} unique, ${queued} to enrich (${queue.filter((q) => q.needs_site_check).length} flagged needs_site_check), written to enrich-queue.json`);
 }
 
+/**
+ * Stage follows from the latest sourced round: Pre-seed / Seed / Series A–C map to themselves, Series D and
+ * later and Growth to "Series D+", anything unnamed (Other, Debt, Grant) to "Undisclosed". Never a separate fact.
+ */
+function stageFromRounds(rounds: { round: string; date: string }[]) {
+  const latest = [...rounds].sort((a, b) => b.date.localeCompare(a.date))[0];
+  if (!latest) return undefined;
+  if (["Pre-seed", "Seed", "Series A", "Series B", "Series C"].includes(latest.round)) return latest.round as "Pre-seed" | "Seed" | "Series A" | "Series B" | "Series C";
+  if (/^Series [D-G]$|^Growth$/.test(latest.round)) return "Series D+" as const;
+  return "Undisclosed" as const;
+}
+
 /* 6c. Promote: a touched discovered startup that now meets the inclusion rules becomes tracked; one that
    does not stays discovered with the unmet rules in its review list. --no-promote skips this. */
 if (!process.argv.includes("--no-promote")) {
@@ -416,21 +428,25 @@ if (!process.argv.includes("--no-promote")) {
     }
     const x = parsed.data;
     // Stage follows from the sourced rounds when the run did not state it.
-    const derivedStage = x.stage ?? (x.rounds.some((r) => /^Series [D-G]$|^Growth$/.test(r.round)) ? "Series D+" : (["Series C", "Series B", "Series A", "Seed", "Pre-seed"] as const).find((st) => x.rounds.some((r) => r.round === st)));
+    const derivedStage = x.stage ?? stageFromRounds(x.rounds);
     const unmet: string[] = [];
     if (x.status !== "active") unmet.push(`exited (${x.status})`);
     if (x.founded === undefined) unmet.push("no sourced founding year");
     else if (x.founded < MIN_FOUNDED) unmet.push(`pre-${MIN_FOUNDED} (founded ${x.founded})`);
     if (!x.rounds.length) unmet.push("no sourced round");
     else if (!signals(x, investorsById).length) unmet.push("no inclusion signal");
-    if (!x.description) unmet.push("no description");
-    if (!derivedStage) unmet.push("no stage");
+
     const review = (plain(root.get("review")) as string[] | undefined) ?? [];
-    const kept = review.filter((r) => !r.startsWith("not promoted: "));
+    const kept = review.filter((r) => !r.startsWith("not promoted: ") && r !== "needs description");
+    // A missing description does not block promotion; it is flagged for enrich instead.
+    if (!x.description) kept.push("needs description");
     if (!unmet.length) {
       root.set("tier", "tracked");
       if (!x.stage && derivedStage) insertKey(d, root, "stage", derivedStage);
-      if (kept.length !== review.length) root.set("review", kept);
+      if (!same(kept, review)) {
+        if (root.get("review") === undefined) insertKey(d, root, "review", kept);
+        else root.set("review", kept);
+      }
       promotion.promoted.push(id);
     } else {
       const next = [...kept, ...unmet.map((u) => `not promoted: ${u}`)];

@@ -4,7 +4,7 @@
 Your memory of rounds, amounts, valuations and investors is **untrusted**. Every round and every investor you write must come from a page you opened in this session, with its URL and today's date. If no page states an amount, leave `amount_usd_m` out. Never estimate, sum unreported figures silently, or "fill in" a likely lead. Words like "likely", "estimated", "inferred", "from memory" are forbidden.
 
 ## Job
-For each startup in your batch (ids given to you), find its funding history: every round with date, amount, valuation and who led and joined; plus `total_raised_usd_m`, `valuation_usd_m`, `stage`, `founded` and the company website when a page states them.
+For each startup in your batch (ids given to you), find its funding history (the site derives `stage` from the latest round, so never state it separately): every round with date, amount, valuation and who led and joined; plus `total_raised_usd_m`, `valuation_usd_m`, `stage`, `founded` and the company website when a page states them.
 
 ## Write only
 `data/_staging/<run-id>/enrich-funding-<batch>.json`. Never edit `data/`. `npm run data:merge -- <run-id>` merges, dedupes investors and reports conflicts.

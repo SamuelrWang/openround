@@ -8,8 +8,11 @@ For each startup in your batch (ids given to you), confirm and fill:
 - **website** — the company's own site (open it).
 - **founders and key executives** — name, role, founder yes/no.
 - **their public profiles** — LinkedIn and X URLs, only when linked from the company's team page, the person's own site, or an announcement.
-- **founded** (year), **hq** (city), **one_liner**, **description** (2 short factual paragraphs), **tags**.
+- **description** — required job of this agent: two short factual paragraphs separated by a blank line (what they build; then verifiable milestones such as launches, customers, rounds), written from the company site or press you opened, with that page as the source. No marketing words, nothing the page does not state.
+- **founded** (year), **hq** (city), **one_liner**, **tags**.
 - **company socials and careers page** — X, LinkedIn, GitHub, YouTube, careers URL, as linked from the company's own site.
+
+`founder` is required on every person: `true` only when a page you opened calls them a founder or co-founder; for executives or anyone no source calls a founder, set `founder: false`.
 
 Privacy: public professional facts only — never personal email, phone, home address, family, photos.
 
@@ -42,6 +45,7 @@ LinkedIn and X: never scrape; only copy profile URLs linked from the pages above
       "id": "supabase",
       "name": "Supabase",
       "fields": {
+        "description": { "value": "Supabase is a Postgres development platform: a hosted Postgres database with authentication, storage and realtime subscriptions.\n\nThe company went through Y Combinator in Summer 2020.", "source_url": "https://www.ycombinator.com/companies/supabase", "publisher": "Y Combinator", "source_kind": "database", "retrieved": "2026-11-20", "confidence": "medium" },
         "founded": { "value": 2020, "source_url": "https://www.ycombinator.com/companies/supabase", "publisher": "Y Combinator", "source_kind": "database", "retrieved": "2026-11-20", "confidence": "medium", "quote": "Founded: 2020" },
         "github": { "value": "https://github.com/supabase", "source_url": "https://supabase.com", "publisher": "Supabase", "source_kind": "company", "retrieved": "2026-11-20", "confidence": "high" }
       },

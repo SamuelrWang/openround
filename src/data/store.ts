@@ -148,7 +148,7 @@ export function loadStore(root = process.cwd(), opts: { strict?: boolean } = {})
       if (!d.found_via?.length) err(f, "found_via", "a discovered startup needs at least one found_via page");
       continue;
     }
-    if (!d.description) err(f, "description", "required for tracked startups");
+    if (!d.description) warnings.push({ file: f, path: "description", message: "tracked without a description (needs description)" });
     if (!d.stage) err(f, "stage", "required for tracked startups");
 
     // Inclusion rules (CONTRIBUTING.md › Inclusion)

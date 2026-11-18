@@ -70,7 +70,7 @@ export const StartupFile = z.strictObject({
   name: z.string().min(1),
   legal_name: z.string().optional().describe("As filed with regulators; used for Form D search"),
   one_liner: z.string().min(1).max(90),
-  description: z.string().min(1).optional().describe("Paragraphs separated by a blank line; required for tracked"),
+  description: z.string().min(1).optional().describe("Two short paragraphs separated by a blank line, sourced; flagged \"needs description\" in review when missing"),
   category: slug.describe("Primary category id from data/categories.yaml"),
   tags: z.array(z.string().regex(/^[a-z0-9 &+.-]+$/)).default([]),
   founded: z.number().int().min(1900).max(2100).optional(),

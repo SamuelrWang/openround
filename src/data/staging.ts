@@ -51,7 +51,7 @@ export const StagedRound = z.strictObject({
 export const StagedPerson = z.strictObject({
   name: z.string().min(1),
   role: z.string().min(1),
-  founder: z.boolean(),
+  founder: z.boolean().describe("true only when a page calls them a founder or co-founder; otherwise false"),
   ...Provenance,
   linkedin: fact(url).optional().describe("Only a profile URL linked from a page you opened (company team page, personal site); never guessed"),
   x: fact(url).optional(),
@@ -67,7 +67,7 @@ export const StagedStartup = z.strictObject({
       legal_name: fact(z.string()).optional(),
       website: fact(url).optional(),
       one_liner: fact(z.string().max(90)).optional(),
-      description: fact(z.string()).optional(),
+      description: fact(z.string()).optional().describe("Two short factual paragraphs separated by a blank line: what they build, then verifiable milestones. From the company site or press; no marketing words"),
       category: fact(slug).optional(),
       tags: fact(z.array(z.string())).optional(),
       founded: fact(z.number().int()).optional(),
