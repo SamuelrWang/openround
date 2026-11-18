@@ -222,6 +222,27 @@ for (const [id, e] of staged) {
   }
   touched.add(id);
 
+  // Verify notes (per startup and per fact) → review list. Never rendered.
+  const noteTexts = new Set<string>();
+  const walk = (v: unknown): void => {
+    if (Array.isArray(v)) v.forEach(walk);
+    else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) {
+      if (k === "notes" && Array.isArray(x)) for (const n of x as { text: string; source_url?: string }[]) noteTexts.add(`note: ${n.text}${n.source_url ? ` (${n.source_url})` : ""}`);
+      else walk(x);
+    }
+  };
+  e.s.forEach(walk);
+  if (noteTexts.size) {
+    let review = get(root, "review") as YAMLSeq | undefined;
+    if (!isSeq(review)) {
+      insertKey(d, root, "review", []);
+      review = get(root, "review") as YAMLSeq;
+      review.flow = false;
+    }
+    const have = new Set(review.items.map((it) => String(plain(it))));
+    for (const t of noteTexts) if (!have.has(t)) review.items.push(d.createNode(t));
+  }
+
   for (const s of e.s) {
     // Rounds: match by round + date (or round + month); insert new ones in date order, add missing participants
     let rounds = get(root, "rounds") as YAMLSeq | undefined;

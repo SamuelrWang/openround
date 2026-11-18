@@ -14,8 +14,14 @@ const date = z.string().regex(/^\d{4}(-\d{2}(-\d{2})?)?$/, "YYYY-MM-DD, YYYY-MM 
 const url = z.url({ protocol: /^https?$/ });
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
 
+/** A note for the verify pass (doubt, contradiction, ownership question). Merge appends it to the startup's
+ *  `review` list; it never renders on the site. Never put these in a description, one-liner or quote. */
+export const StagedNote = z.strictObject({ text: z.string().min(1).max(300), source_url: url.optional() });
+const notes = z.array(StagedNote).optional().describe("Verify notes: doubts, contradictions, things to re-check. Go to review, never shown");
+
 /** Where a fact came from: a page the agent opened. */
 export const Provenance = {
+  notes,
   source_url: url.describe("The page you opened that states this fact"),
   source_title: z.string().optional(),
   publisher: z.string().optional().describe("e.g. TechCrunch, Reuters, the company name"),
@@ -62,6 +68,7 @@ export const StagedStartup = z.strictObject({
   /** Existing startup id, or the slug to create. */
   id: slug,
   name: z.string().min(1),
+  notes,
   fields: z
     .strictObject({
       legal_name: fact(z.string()).optional(),

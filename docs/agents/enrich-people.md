@@ -33,6 +33,9 @@ ls data/people/ | grep <surname>      # existing person files
 5. Databases and Wikipedia — `confidence: medium`, last resort.
 LinkedIn and X: never scrape; only copy profile URLs linked from the pages above.
 
+## Notes
+- **Verify notes go in `notes`, never in `description`, `one_liner` or `quote`.** Doubts, contradictions, ownership or status questions: `"notes": [{ "text": "...", "source_url": "..." }]` on the startup or on the fact. Merge puts them in the startup's `review` list; they never show on the site.
+
 ## Output
 ```json
 {
