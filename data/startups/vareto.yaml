@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: vareto
 name: Vareto
 one_liner: Platform for planning, forecasting and reporting for finance teams
@@ -11,10 +11,13 @@ category: fintech
 tags:
   - fp-and-a
   - forecasting
+founded: 2020
+stage: Series A
 logo:
   file: logos/startups/vareto.png
   source_url: https://cdn.prod.website-files.com/63da9f0ba87657a719d36e42/63f7d4d4593db0c36c37e0f1_Webclip%20Favicon.png
   retrieved: 2026-11-18
+total_raised_usd_m: 24
 links:
   website: https://www.vareto.com/
   linkedin: https://www.linkedin.com/company/vareto/
@@ -28,15 +31,67 @@ found_via:
 review:
   - "note: Google News only shows product/hiring press releases (Business Wire 2022-2024); no funding or founding year found. Menlo Ventures portfolio listing is the only investor link. (https://news.google.com/rss/search?q=Vareto+FP%26A+funding)"
   - "note: No founder, founding year or HQ found: vareto.com lists none, /about is 404, news search had no relevant item. (https://www.vareto.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founders Kat Orekhova and Lalit Singh per search summary; HQ Mountain View per most sources (one lists Sunnyvale). Seed ~4.2M per other sources. (https://menlovc.com/perspective/a-new-system-of-record-for-the-enterprise-our-investment-in-vareto/)"
+  - "note: No HQ found on any page. (https://vareto.com/company/about)"
 field_sources:
   description: vareto-com
   links.linkedin: vareto-com
+  founded: vareto
+  total_raised_usd_m: vareto-2022-10
+people:
+  - person: kat-orekhova
+    role: Co-founder and CEO
+    founder: true
+    source: vareto
+    confidence: high
+  - person: lalit-singh
+    role: Co-founder and President
+    founder: true
+    source: vareto
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2021-10-01
+    amount_usd_m: 20
+    leads:
+      - gv
+    investors:
+      - menlo-ventures
+      - fog-ventures
+    source: business-wire-2021-10
+    confidence: high
+  - round: Seed
+    date: "2021"
+    amount_usd_m: 4
+    leads:
+      - menlo-ventures
+    investors: []
+    source: vareto-2022-10
+    confidence: high
 sources:
   vareto-com:
     url: https://www.vareto.com/
     title: Vareto — one-liner source
     publisher: vareto.com
     kind: company
+    retrieved: 2026-11-18
+  vareto:
+    url: https://vareto.com/company/about
+    title: https://vareto.com/company/about
+    publisher: Vareto
+    kind: company
+    retrieved: 2026-11-18
+  vareto-2022-10:
+    url: https://www.vareto.com/blog/vareto-announces-24m-in-seed-and-series-a-funding
+    title: https://www.vareto.com/blog/vareto-announces-24m-in-seed-and-series-a-funding
+    publisher: Vareto
+    kind: company
+    published: 2022-10-01
+    retrieved: 2026-11-18
+  business-wire-2021-10:
+    url: https://www.businesswire.com/news/home/20211001005053/en/Vareto-Comes-out-of-Stealth-Raising-%2424M-in-Funding-From-GV-and-Menlo-Ventures
+    title: Vareto Comes out of Stealth, Raising $24M in Funding From GV and Menlo Ventures
+    publisher: Business Wire
+    kind: company
+    published: 2021-10-01
     retrieved: 2026-11-18

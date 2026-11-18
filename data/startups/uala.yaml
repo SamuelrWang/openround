@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: uala
 name: Ualá
 one_liner: Mexican digital bank and card app with accounts, savings and credit (Ualá)
@@ -8,10 +8,14 @@ description: |-
 
   The site says the bank operates as Ualá, S.A., Institución de Banca Múltiple, and that it acquired the Mexican bank ABC Capital.
 category: fintech
+founded: 2017
+hq: Buenos Aires
+stage: Undisclosed
 logo:
   file: logos/startups/uala.png
   source_url: https://www.google.com/s2/favicons?domain=www.uala.mx&sz=128
   retrieved: 2026-11-18
+valuation_usd_m: 3200
 links:
   website: https://www.uala.mx/
   x: https://x.com/uala_mex
@@ -31,12 +35,18 @@ review:
   - "note: Valuation $3.2B per Retail Banker International headline; pre/post not stated, so not set on the round. (https://news.google.com/rss/search?q=Uala+raises+funding)"
   - "note: Valuation $2.75B; pre/post not stated. (https://news.google.com/rss/search?q=Uala+raises+funding)"
   - "note: Wikipedia describes the Argentine parent (Ualá); founding year and HQ not stated on pages opened. (https://en.wikipedia.org/wiki/Ual%C3%A1)"
-  - "not promoted: no sourced founding year"
+  - "note: Series E extension: $66M March 2025, total Series E $366M (TelevisaUnivision). (https://mexicobusiness.news/finance/news/uala-adds-us66-million-series-e-totaling-us366-million)"
+  - "note: Ualá founded 2017 in Buenos Aires by Pierpaolo Barbieri per search summary; Series E release says 'seven years' (inference). (https://www.preqin.com/data/profile/asset/ual%C3%A1/247826)"
+  - "note: Press release says $197M equity; Forbes Argentina and others say $195M; valuation $3.2B, basis not stated. (https://www.forbesargentina.com/negocios/uala-levanta-us195-millones-redobla-competencia-financiera-america-latina-n87188)"
+  - "note: Founded/HQ are for the Argentine parent; Pierpaolo Barbieri already recorded as founder. (https://en.wikipedia.org/wiki/Ual%C3%A1)"
 field_sources:
   links.website: uala-com-mx
   description: uala-mx
   links.x: uala-mx
   links.linkedin: uala-mx
+  founded: uala-2024-11
+  valuation_usd_m: the-block
+  hq: wikipedia
 people:
   - person: pierpaolo-barbieri
     role: Founder
@@ -49,14 +59,29 @@ rounds:
     amount_usd_m: 195
     leads:
       - allianz-x
-    investors: []
+    investors:
+      - stone-ridge-holdings-group
+      - tencent
+      - soros-fund-management
+      - d1-capital-partners
     source: fintech-global-via-google-news-2026-03
     confidence: medium
   - round: Series E
     date: 2024-11-13
     amount_usd_m: 300
     leads: []
-    investors: []
+    investors:
+      - allianz-x
+      - stone-ridge-holdings-group
+      - tencent
+      - pershing-square-foundation
+      - ribbit-capital
+      - goldman-sachs-asset-management
+      - soros-fund-management
+      - softbank-latin-america-fund
+      - d1-capital-partners
+      - alleycorp
+      - monashees
     source: fintech-global-via-google-news-2026-03
     confidence: medium
 sources:
@@ -84,4 +109,17 @@ sources:
     title: https://en.wikipedia.org/wiki/Ual%C3%A1
     publisher: Wikipedia
     kind: database
+    retrieved: 2026-11-18
+  uala-2024-11:
+    url: https://ua.la/prensa/uala-closes-$300m-in-series-e-funding-led-by-allianz-x
+    title: https://ua.la/prensa/uala-closes-$300m-in-series-e-funding-led-by-allianz-x
+    publisher: Ualá
+    kind: company
+    published: 2024-11-11
+    retrieved: 2026-11-18
+  the-block:
+    url: https://www.theblock.co/post/408604/tether-invests-20-million-in-uala-as-the-fintech-firm-reaches-3-2-billion-valuation
+    title: https://www.theblock.co/post/408604/tether-invests-20-million-in-uala-as-the-fintech-firm-reaches-3-2-billion-valuation
+    publisher: The Block
+    kind: press
     retrieved: 2026-11-18

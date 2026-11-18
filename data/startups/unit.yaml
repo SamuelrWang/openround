@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: unit
 name: Unit
 one_liner: Financial infrastructure to store, move, spend and lend money inside products
@@ -10,6 +10,9 @@ description: |-
 category: fintech
 tags:
   - banking-as-a-service
+founded: 2019
+hq: New York
+stage: Series C
 logo:
   file: logos/startups/unit.svg
   source_url: https://cdn.prod.website-files.com/67ab6f3014e9ebd84ecef25a/67ab6f3014e9ebd84ecef419_favicon.svg
@@ -29,11 +32,16 @@ review:
   - "note: Co-founder and CEO Itai Damti per unit.co/about; founded year not stated. (https://www.unit.co/about)"
   - "note: $1.2B valuation per headline; pre/post not stated. (https://news.google.com/rss/search?q=Unit.co+banking-as-a-service+raises)"
   - "note: Founding year and HQ not found on pages opened. (https://www.unit.co/about)"
-  - "not promoted: no sourced founding year"
+  - "note: Founded end of 2019 by Itai Damti (CEO) and Doron Somech (CTO) per Calcalist; total raised $169.6M or $173.2M (CB Insights) per sources. (https://www.cbinsights.com/company/unitco/financials)"
+  - "note: Valuation $1.2B; page does not say pre/post. (https://www.unit.co/blog/announcing-our-100m-series-c-led-by-insight-partners)"
+  - "note: Dual headquarters Tel Aviv and New York City per TechCrunch. (https://techcrunch.com/2021/06/17/unit-raises-51m-in-accel-led-series-b-to-grow-its-banking-as-a-service-platform)"
+  - "note: Itai Damti already recorded as co-founder and CEO. (https://techcrunch.com/2021/06/17/unit-raises-51m-in-accel-led-series-b-to-grow-its-banking-as-a-service-platform)"
 field_sources:
   description: unit
   links.x: unit
   links.linkedin: unit
+  founded: techcrunch
+  hq: techcrunch
 people:
   - person: itai-damti
     role: Co-founder and CEO
@@ -50,12 +58,23 @@ people:
     founder: false
     source: unit
     confidence: high
+  - person: doron-somech
+    role: Co-founder and CTO
+    founder: true
+    source: techcrunch
+    confidence: medium
 rounds:
   - round: Series C
     date: 2022-05-17
     amount_usd_m: 100
     leads: []
-    investors: []
+    investors:
+      - insight-partners
+      - accel
+      - better-tomorrow-ventures
+      - flourish-ventures
+      - stepstone
+      - moving-capital
     source: calcalist-via-google-news-2022-05
     confidence: medium
   - round: Series B
@@ -85,4 +104,10 @@ sources:
     publisher: Calcalist (via Google News)
     kind: press
     published: 2022-05-17
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2021/06/17/unit-raises-51m-in-accel-led-series-b-to-grow-its-banking-as-a-service-platform
+    title: https://techcrunch.com/2021/06/17/unit-raises-51m-in-accel-led-series-b-to-grow-its-banking-as-a-service-platform
+    publisher: TechCrunch
+    kind: press
     retrieved: 2026-11-18

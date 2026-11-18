@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: teya
 name: Teya
 one_liner: Card machines, business account and flexible funding for local businesses
@@ -11,7 +11,9 @@ category: fintech
 tags:
   - card-machines
   - business-banking
+founded: 2019
 hq: London
+stage: Series C
 logo:
   file: logos/startups/teya.png
   source_url: https://teya-marketing-site.teya.com/apple-touch-icon.png
@@ -34,8 +36,10 @@ review:
   - "note: Founded year not found; company page lists registered office 41 Lothbury London. (https://www.teya.com/about-us)"
   - "note: Company was SaltPay then; rebranded Teya 2023-04 (FF News). Amount from headline. (https://news.google.com/rss/search?q=Teya+payments+raises+funding)"
   - "note: No founders or founding year found on pages opened; London is the registered address, not stated as HQ. (https://www.teya.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Existing 2021-05 $700M round in YAML is from GetLatka; sources differ (VCBacked Series C Nov 2021 $370M; Silicon Valley Investclub lists a $390M Series C-II secondary in 2022). (https://siliconvalleyinvestclub.com/companies/teya/)"
+  - "note: Total raised ranges $760M (SV Investclub) to $870M (Caplight); founded 2019 per CB Insights, StartupHub also 2019 but lists Porto HQ. (https://www.caplight.com/company/saltpay)"
+  - "note: No 2025-2026 financing round found; 2025 news was product/expansion. (https://www.cityam.com/?p=2396777)"
+  - "note: HQ London (20 Old Bailey per search snippets); company page lists 41 Lothbury registered office. (https://craft.co/saltpay)"
 field_sources:
   total_raised_usd_m: getlatka
   description: teya-com
@@ -44,7 +48,26 @@ field_sources:
   links.x: teya-com
   links.linkedin: teya-com
   links.youtube: teya-com
+  founded: cb-insights
+people:
+  - person: eduardo-pontes
+    role: Founder and CEO
+    founder: true
+    source: silicon-valley-investclub
+    confidence: medium
 rounds:
+  - round: Series C
+    date: 2021-11
+    amount_usd_m: 370
+    leads:
+      - accel
+    investors:
+      - baillie-gifford
+      - wellington-management
+      - ip-group
+      - blackrock
+    source: vcbacked
+    confidence: medium
   - round: Other
     date: 2021-05-10
     amount_usd_m: 700
@@ -63,5 +86,23 @@ sources:
     url: https://news.google.com/rss/search?q=Teya+payments+raises+funding
     title: https://news.google.com/rss/search?q=Teya+payments+raises+funding
     publisher: GetLatka
+    kind: database
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/teya
+    title: https://www.cbinsights.com/company/teya
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  vcbacked:
+    url: https://www.vcbacked.co/company/teya
+    title: https://www.vcbacked.co/company/teya
+    publisher: VCBacked
+    kind: database
+    retrieved: 2026-11-18
+  silicon-valley-investclub:
+    url: https://siliconvalleyinvestclub.com/ja/companies/teya/team/eduardo-pontes/
+    title: https://siliconvalleyinvestclub.com/ja/companies/teya/team/eduardo-pontes/
+    publisher: Silicon Valley Investclub
     kind: database
     retrieved: 2026-11-18

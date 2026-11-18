@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: two
 name: Two
 one_liner: B2B payments platform offering instant net terms to improve cash flow
@@ -11,6 +11,9 @@ category: fintech
 tags:
   - b2b-payments
   - net-terms
+founded: 2020
+hq: Oslo
+stage: Undisclosed
 logo:
   file: logos/startups/two.png
   source_url: https://cdn.prod.website-files.com/62820d58c71b801331d1e78b/62820d58c71b80197ed1e802_Icon.png
@@ -30,24 +33,53 @@ review:
   - "note: Founded year not found this session. (https://news.google.com/rss/search?q=two.inc+B2B+payments+raises)"
   - "note: Amount is EUR 13M; page gives no USD figure so amount_usd_m omitted. (https://news.google.com/rss/search?q=two.inc+B2B+payments+raises)"
   - "note: No founders, founding year or HQ found; press describes Two as a Norwegian fintech. (https://news.google.com/rss/search?q=Two.inc+B2B+payments+founder+Oslo)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Founders Andreas Mjelde (CEO) and Joachim Krüger (CPO); total raised above EUR 40M; formerly Tillit. (https://www.two.inc/resources/two-cents-blog/two-raises-eu13m-to-scale-b2b-payments-globally)"
+  - "note: EUR 13M; no USD figure given on page. (https://www.two.inc/resources/two-cents-blog/two-raises-eu13m-to-scale-b2b-payments-globally)"
+  - "note: tech.eu gives founded 2021. (https://tech.eu/2025/07/11/two-raises-eur13m-to-scale-its-b2b-payments-solutions/)"
+  - "alt: hq = Oslo, Norway (https://siliconcanals.com/norwegian-fintech-two-raises-e13m/)"
 field_sources:
   description: two-inc
   links.x: two-inc
   links.linkedin: two-inc
+  founded: two
+  hq: axios
+people:
+  - person: andreas-mjelde
+    role: CEO and Co-founder
+    founder: true
+    source: two
+    confidence: high
+  - person: joachim-kru-ger
+    role: CPO and Co-founder
+    founder: true
+    source: two
+    confidence: high
 rounds:
   - round: Other
     date: 2025-07-11
     leads: []
-    investors: []
+    investors:
+      - ide-kapital
+      - shine
+      - investinor
+      - sequoia-capital
+      - antler
+      - alliance-ventures
+      - arkwright
+      - localglobe
     source: business-insider-via-google-news-2023-03
     confidence: medium
   - round: Series A
     date: 2023-03-21
     amount_usd_m: 19.3
     leads: []
-    investors: []
+    investors:
+      - shine-capital
+      - antler
+      - sequoia-capital
+      - day-one-ventures
+      - alumni-ventures
+      - localglobe
     source: business-insider-via-google-news-2023-03
     confidence: medium
 sources:
@@ -63,4 +95,16 @@ sources:
     publisher: Business Insider (via Google News)
     kind: press
     published: 2023-03-21
+    retrieved: 2026-11-18
+  two:
+    url: https://www.two.inc/company/about
+    title: https://www.two.inc/company/about
+    publisher: Two
+    kind: company
+    retrieved: 2026-11-18
+  axios:
+    url: https://www.axios.com/pro/fintech-deals/2025/07/11/exclusive-oslo-based-two-nabs-13m-to-expand-b2b-payments-in-the-us
+    title: https://www.axios.com/pro/fintech-deals/2025/07/11/exclusive-oslo-based-two-nabs-13m-to-expand-b2b-payments-in-the-us
+    publisher: Axios
+    kind: press
     retrieved: 2026-11-18
