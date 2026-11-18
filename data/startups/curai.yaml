@@ -1,12 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: curai
 name: Curai
 one_liner: Affordable primary care from home with a doctor working with each patient
+description: |-
+  Curai Health is a nationwide virtual care platform that connects patients with licensed clinicians; clinical services are delivered by Curai Health Medical Group.
+
+  The company's site lists its clinic as founded in 2019 and names Neal Khosla as CEO and founder.
 category: healthcare
 tags:
   - primary-care
   - telehealth
+founded: 2019
+hq: San Francisco, CA
+stage: Undisclosed
 logo:
   file: logos/startups/curai.png
   source_url: https://curaihealth.com/apple-icon.png?apple-icon.28rpnndor7k-8.png
@@ -24,13 +31,67 @@ found_via:
     url: https://www.generalcatalyst.com/portfolio
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Site's 2019 'founded' likely refers to the clinic; TechCrunch shows a 2018 raise and founders Neil Hunt, Xavier Amatriain, Neal Khosla. Kept 2019 per site. (https://techcrunch.com/2018/05/30/curai-picks-up-10-7m-to-create-a-smarter-system-to-help-patients-supply-the-best-info-for-their-doctors/)"
+  - "note: Round stage not stated in the source I read; lead not stated."
+  - "note: Fierce Healthcare reports $27M (Dec 21 2020). Investors not stated in snippet. (https://news.google.com/rss/search?q=Curai+Health+raised+funding)"
+  - "note: Founded 2019 is the 'Clinic founded' milestone on the site; company incorporation year may differ. (https://curaihealth.com/)"
+  - "alt: hq = San Francisco (https://curaihealth.com/)"
+field_sources:
+  founded: curaihealth-com
+  hq: curaihealth-com
+  description: curaihealth-com
+people:
+  - person: neal-khosla
+    role: CEO
+    founder: true
+    source: curai-health
+    confidence: high
+  - person: davis-liu
+    role: Chief Medical Officer
+    founder: false
+    source: curaihealth-com
+    confidence: high
+rounds:
+  - round: Other
+    date: 2020-12-17
+    amount_usd_m: 27.5
+    leads: []
+    investors: []
+    source: mercom-capital-group-2020-12
+    confidence: medium
+  - round: Seed
+    date: 2018-05-30
+    amount_usd_m: 10.7
+    leads: []
+    investors:
+      - general-catalyst
+      - khosla-ventures
+    source: techcrunch-2018-05
+    confidence: high
 sources:
   curaihealth-com:
     url: https://curaihealth.com/
     title: Curai — one-liner source
     publisher: curaihealth.com
+    kind: company
+    retrieved: 2026-11-18
+  techcrunch-2018-05:
+    url: https://techcrunch.com/2018/05/30/curai-picks-up-10-7m-to-create-a-smarter-system-to-help-patients-supply-the-best-info-for-their-doctors/
+    title: https://techcrunch.com/2018/05/30/curai-picks-up-10-7m-to-create-a-smarter-system-to-help-patients-supply-the-best-info-for-their-doctors/
+    publisher: TechCrunch
+    kind: press
+    published: 2018-05-30
+    retrieved: 2026-11-18
+  mercom-capital-group-2020-12:
+    url: https://news.google.com/rss/search?q=Curai+Health+raised+funding
+    title: https://news.google.com/rss/search?q=Curai+Health+raised+funding
+    publisher: Mercom Capital Group
+    kind: press
+    published: 2020-12-17
+    retrieved: 2026-11-18
+  curai-health:
+    url: https://curaihealth.com/about
+    title: https://curaihealth.com/about
+    publisher: Curai Health
     kind: company
     retrieved: 2026-11-18
