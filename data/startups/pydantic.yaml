@@ -1,18 +1,27 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: pydantic
 name: Pydantic
 one_liner: AI engineering stack with observability, evals and type-safe agent framework
+description: |-
+  Pydantic is an AI engineering stack for teams building with AI. It includes Logfire for observability, the Pydantic AI agent framework with built-in evals, and the Pydantic data-validation library.
+
+  Pydantic announced a seed round led by Sequoia on 16 February 2023, and in October 2024 announced $12.5 million in Series A funding led by Sequoia.
 category: developer-tools
 tags:
   - observability
   - agents
+founded: 2022
+hq: United Kingdom
+stage: Series A
 logo:
   file: logos/startups/pydantic.svg
   source_url: https://pydantic.dev/favicon/favicon.svg
   retrieved: 2026-11-18
 links:
   website: https://pydantic.dev/
+  careers: https://pydantic.dev/about#join-the-team
+  github: https://github.com/pydantic
 last_verified: 2026-11-17
 source: pydantic-dev
 confidence: high
@@ -21,13 +30,72 @@ found_via:
     url: https://sequoiacap.com/our-companies
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Company founded 2022 per Preqin; the open-source Pydantic library was started in 2017 per TechCrunch. Verify which year the site should use. (https://techcrunch.com/2024/10/01/sequoia-backs-pydantic-to-expand-beyond-its-open-source-data-validation-framework/)"
+  - "note: Founded year varies by source: TechCrunch says commercial entity launched 2022; library dates to 2017; company announcement dated 2023-02-16. (https://techcrunch.com/2024/10/01/sequoia-backs-pydantic-to-expand-beyond-its-open-source-data-validation-framework)"
+  - "note: Site says remote-first; team spread across U.S. and Europe."
+field_sources:
+  founded: preqin
+  description: pydantic-dev
+  hq: techcrunch
+  links.careers: pydantic-dev
+  links.github: pydantic-dev
+people:
+  - person: samuel-colvin
+    role: Founder and CEO
+    founder: true
+    source: techcrunch
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2024-10-01
+    amount_usd_m: 12.5
+    leads:
+      - sequoia-capital
+    investors:
+      - partech
+      - irregular-expression
+      - logan-kilpatrick
+      - jason-liu
+    source: pydantic-2024-10
+    confidence: high
+  - round: Seed
+    date: 2023-02-18
+    amount_usd_m: 4.7
+    leads:
+      - sequoia-capital
+    investors: []
+    source: appmaster-2023-02
+    confidence: medium
 sources:
   pydantic-dev:
     url: https://pydantic.dev/
     title: Pydantic — one-liner source
     publisher: pydantic.dev
     kind: company
+    retrieved: 2026-11-18
+  preqin:
+    url: https://www.preqin.com/data/profile/asset/pydantic/531640
+    title: https://www.preqin.com/data/profile/asset/pydantic/531640
+    publisher: Preqin
+    kind: database
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2024/10/01/sequoia-backs-pydantic-to-expand-beyond-its-open-source-data-validation-framework
+    title: https://techcrunch.com/2024/10/01/sequoia-backs-pydantic-to-expand-beyond-its-open-source-data-validation-framework
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-17
+  appmaster-2023-02:
+    url: https://appmaster.io/news/pydantic-funding-cloud-services
+    title: Pydantic funding news
+    publisher: AppMaster
+    kind: press
+    published: 2023-02-18
+    retrieved: 2026-11-18
+  pydantic-2024-10:
+    url: https://pydantic.dev/articles/logfire-announcement
+    title: "Announcement: Pydantic Logfire launch & Series A Funding"
+    publisher: Pydantic
+    kind: company
+    published: 2024-10-01
     retrieved: 2026-11-18
