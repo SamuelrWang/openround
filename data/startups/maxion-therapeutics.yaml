@@ -1,12 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: maxion-therapeutics
 name: Maxion Therapeutics
 one_liner: Protein therapeutics built on KnotBody technology targeting ion channels and GPCRs
+description: |-
+  Maxion Therapeutics, based in Cambridge UK, develops KnotBody antibodies that combine small proteins called knottins with antibodies to target ion channels and G-protein-coupled receptors. Its lead program MAX001 is preclinical, aimed at inflammatory diseases such as atopic dermatitis and inflammatory bowel disease.
+
+  The company raised a $16 million Series A led by LifeArc Ventures in February 2023, and a $72 million Series A led by General Catalyst in March 2025.
 category: biotech
 tags:
   - protein-therapeutics
   - ion-channels
+founded: 2020
+hq: Cambridge, UK
+stage: Series A
 logo:
   file: logos/startups/maxion-therapeutics.svg
   source_url: https://cdn.prod.website-files.com/61fc684ea6f5f6020b3d2679/621ba6a8b6ee8c1b73161149_Favicon%402x.svg
@@ -21,13 +28,79 @@ found_via:
     url: https://www.generalcatalyst.com/portfolio
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Both the Feb 2023 £13M and Mar 2025 $72M rounds are called Series A in their sources."
+  - "note: Seedtable lists Monograph Capital as lead; company release and General Catalyst say General Catalyst. (https://seedtable.com/companies/maxion-therapeutics/funding-rounds/series-a-2025-03)"
+  - "note: Founded 2020 per search summary; the release itself was fetched but the year was not in extracted text. McCafferty was CEO in 2023; Arndt Schottelius was CEO by March 2025. (https://manilatimes.net/2025/03/17/tmt-newswire/globenewswire/maxion-therapeutics-raises-72-million-58-million-in-an-oversubscribed-series-a-financing-to-advance-its-knotbody-pipeline-and-platform/2074436)"
+  - "note: Company /about page is empty (87 bytes); homepage not read."
+field_sources:
+  founded: maxion-globenewswire-via-manila-times-2025-03
+  description: pr-newswire
+  hq: pr-newswire
+people:
+  - person: john-mccafferty
+    role: Co-founder
+    founder: true
+    source: pr-newswire
+    confidence: high
+  - person: aneesh-karatt-vellatt
+    role: Co-founder, Chief Scientific Officer
+    founder: true
+    source: pr-newswire
+    confidence: high
+  - person: arndt-schottelius
+    role: CEO
+    founder: false
+    source: maxion-globenewswire-via-manila-times-2025-03
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2025-03-17
+    amount_usd_m: 72
+    leads:
+      - general-catalyst
+    investors:
+      - british-patient-capital
+      - solasta-ventures
+      - eli-lilly-and-company
+      - lifearc-ventures
+      - monograph-capital
+      - bgf
+    source: maxion-globenewswire-via-manila-times-2025-03
+    confidence: high
+  - round: Series A
+    date: 2023-02-15
+    amount_usd_m: 16
+    leads:
+      - lifearc-ventures
+    investors:
+      - monograph-capital
+      - bgf
+    source: maxion-via-one-nucleus-2023-02
+    confidence: medium
 sources:
   maxiontherapeutics-com:
     url: https://www.maxiontherapeutics.com/
     title: Maxion Therapeutics — one-liner source
     publisher: maxiontherapeutics.com
     kind: company
+    retrieved: 2026-11-18
+  maxion-globenewswire-via-manila-times-2025-03:
+    url: https://manilatimes.net/2025/03/17/tmt-newswire/globenewswire/maxion-therapeutics-raises-72-million-58-million-in-an-oversubscribed-series-a-financing-to-advance-its-knotbody-pipeline-and-platform/2074436
+    title: Maxion Therapeutics Raises $72 million (£58 million) in an Oversubscribed Series A
+    publisher: Maxion (GlobeNewswire via Manila Times)
+    kind: company
+    published: 2025-03-17
+    retrieved: 2026-11-18
+  pr-newswire:
+    url: https://prnewswire.com/news-releases/lifearc-ventures-invests-in-maxion-therapeutics-to-drive-antibody-development-for-previously-untreatable-ion-channel-and-gpcr-driven-diseases-301746970.html
+    title: https://prnewswire.com/news-releases/lifearc-ventures-invests-in-maxion-therapeutics-to-drive-antibody-development-for-previously-untreatable-ion-channel-and-gpcr-driven-diseases-301746970.html
+    publisher: PR Newswire
+    kind: press
+    retrieved: 2026-11-18
+  maxion-via-one-nucleus-2023-02:
+    url: https://onenucleus.com/node/4974
+    title: Maxion Therapeutics completes Series A
+    publisher: Maxion (via One Nucleus)
+    kind: company
+    published: 2023-02-15
     retrieved: 2026-11-18
