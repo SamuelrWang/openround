@@ -31,18 +31,38 @@ review:
   - one_liner_truncated
   - "note: 2023 round label not stated in headline; recorded as Seed by assumption of size, verify. Investors not seen. (https://news.google.com/rss/search?q=Hoofprint+Biome+raises)"
   - "note: No founder found on site (about page has no team); a TechCrunch exclusive and an iGrow Series A ($15M) headline exist but the articles could not be read. (https://news.google.com/rss/search?q=Hoofprint+Biome+founder)"
+  - "note: Pre-seed total reported variously $4.25M / $3.75M / $2.5M, not recorded. Founders per search snippet: Kathryn Polkoff (CEO), Scott Collins (CSO); SOSV page names Polkoff. Founded year not found. (https://sosv.com/hoofprint-biome-raises-15m-series-a-for-natural-solution-to-cut-methane-and-boost-yield-in-cattle/)"
   - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
 field_sources:
   description: hoofprint-biome
   hq: google-news-business-north-carolina
   links.careers: hoofprintbiome-com
+people:
+  - person: kathryn-polkoff
+    role: Co-founder and CEO
+    founder: true
+    source: techcrunch
+    confidence: medium
+  - person: scott-collins
+    role: Co-founder, Chief Science Officer
+    founder: true
+    source: breakthrough-energy
+    confidence: medium
 rounds:
   - round: Series A
     date: 2025-04-30
     amount_usd_m: 15
     leads: []
-    investors: []
+    investors:
+      - sosv
+      - sosv-fund-v
+      - climate-pledge-fund
+      - breakthrough-energy-fellows
+      - alexandria-venture-investments
+      - agrizeronz
+      - twynam
+      - good-growth-capital
+      - ponderosa-ventures
     source: business-north-carolina-2023-09
     confidence: medium
   - round: Other
@@ -51,6 +71,16 @@ rounds:
     leads: []
     investors: []
     source: business-north-carolina-2023-09
+    confidence: medium
+  - round: Pre-seed
+    date: 2023-09
+    leads:
+      - agrizeronz
+    investors:
+      - ponderosa-ventures
+      - good-growth-capital
+      - twynam-earth-fund
+    source: startupintros-2023-09
     confidence: medium
 sources:
   hoofprintbiome-com:
@@ -77,4 +107,23 @@ sources:
     publisher: Business North Carolina
     kind: feed
     published: 2023-09-15
+    retrieved: 2026-11-18
+  startupintros-2023-09:
+    url: https://startupintros.com/news/2023-09-15-hoofprint-biome-pre-seed
+    title: Hoofprint Biome pre-seed 2023-09
+    publisher: StartupIntros
+    kind: database
+    published: 2023-09-15
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2025/04/29/hoofprint-biome-boosts-cow-nutrition-while-slashing-methane-burps
+    title: https://techcrunch.com/2025/04/29/hoofprint-biome-boosts-cow-nutrition-while-slashing-methane-burps
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-18
+  breakthrough-energy:
+    url: https://www.breakthroughenergy.org/our-work/fellows/lookbook/scott-collins
+    title: https://www.breakthroughenergy.org/our-work/fellows/lookbook/scott-collins
+    publisher: Breakthrough Energy
+    kind: database
     retrieved: 2026-11-18

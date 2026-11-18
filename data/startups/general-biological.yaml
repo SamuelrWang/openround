@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: general-biological
 name: General Biological
 one_liner: Fast-growing engineered organism as a biomanufacturing platform
@@ -13,10 +13,12 @@ tags:
   - organisms
 founded: 2023
 hq: New Haven, CT
+stage: Seed
 logo:
   file: logos/startups/general-biological.png
   source_url: https://generalbiological.com/images/Favicon.png
   retrieved: 2026-11-18
+total_raised_usd_m: 6.63
 links:
   website: https://generalbiological.com/
   careers: https://general-biological.breezy.hr/
@@ -30,12 +32,32 @@ found_via:
 review:
   - "note: No funding round found. Company site describes a Northeast Louisiana facility; lowercarbon page gives New Haven, CT HQ. Radical Numerics 'general biological intelligence' news is a different company, nothing taken. (https://generalbiological.com/)"
   - "note: No founders, founded year or HQ on site; Google News shows only a Forbes item titled 'General Biological' (2025-01-01), possibly a 30 Under 30 listing, not opened. (https://news.google.com/rss/search?q=%22General+Biological%22+founder+Louisiana)"
-  - "not promoted: no sourced round"
+  - "note: Caplight lists per-round amounts behind a paywall; $6.6M total is linked to the Dec 2024 seed. Zerog Talent lists last round as seed Jan 2025 (BoxGroup), dates conflict. Founder per Caplight: David Sozanski, CTO and Founder. (https://www.caplight.com/company/generalbiological)"
+  - "note: Founders not on opened pages; a search summary named Abhi Godavarthi (CEO) and David Sozanski (CTO) but not attributed to an opened page, so left out. Built In lists founded 2023, HQ only 'United States'; other directories say New Haven CT or Waltham MA. (https://builtin.com/company/general-biological)"
 field_sources:
   founded: lowercarbon-capital
   hq: lowercarbon-capital
   description: generalbiological-com
   links.careers: generalbiological-com
+  total_raised_usd_m: caplight
+rounds:
+  - round: Seed
+    date: 2024-12-01
+    leads: []
+    investors:
+      - boxgroup
+      - abstract-ventures
+      - lowercarbon-capital
+      - civ
+    source: caplight
+    confidence: medium
+  - round: Grant
+    date: 2023-03-31
+    leads: []
+    investors:
+      - yale-center-for-business-and-the-environment
+    source: caplight
+    confidence: medium
 sources:
   generalbiological-com:
     url: https://generalbiological.com/
@@ -47,5 +69,11 @@ sources:
     url: https://lowercarbon.com/company/general-biological/
     title: https://lowercarbon.com/company/general-biological/
     publisher: Lowercarbon Capital
+    kind: database
+    retrieved: 2026-11-18
+  caplight:
+    url: https://www.caplight.com/company/generalbiological
+    title: General Biological - Caplight
+    publisher: Caplight
     kind: database
     retrieved: 2026-11-18
