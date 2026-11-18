@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: latitude-media
 name: Latitude Media
 one_liner: B2B news, research and events on the energy transition for investors and utilities
@@ -12,6 +12,7 @@ tags:
   - energy-news
   - research
 founded: 2018
+stage: Undisclosed
 links:
   website: https://www.latitudemedia.com/
   x: https://twitter.com/_LatitudeMedia
@@ -30,7 +31,13 @@ review:
   - "note: Founded year unstated on company pages. Search snippet: Latitude Media is the Oct 2023 rebrand/expansion of Post Script Media (founded 2018, per snippet); Greentown Labs lists 2021. (https://utilitydive.com/press-release/20231016-post-script-media-announces-expansion-and-rebrand-to-latitude-media)"
   - "note: About page lists mailing address 444 Somerville Ave, Somerville MA but does not label it HQ; not recorded as hq. (https://www.latitudemedia.com/about)"
   - "note: Press release says backed by Prelude Ventures; no amount stated. Founded 2018 as Post Script Media (Latitude Media is the 2023 rebrand); Greentown Labs lists 2021 per earlier note. (https://utilitydive.com/press-release/20231016-post-script-media-announces-expansion-and-rebrand-to-latitude-media)"
-  - "not promoted: no sourced round"
+  - "note: Seed $2M led by Prelude Ventures announced June 2022 (Post Script Media, PR Newswire). Axios reports Post Script raised $4M Oct 2023; investors not seen. (https://prnewswire.com/news-releases/post-script-media-launches-new-line-up-and-announces-2m-funding-round-301571717.html)"
+  - "note: Founded 2018 by Stephen Lacey and Scott Clavenna per search summary; rebranded from Post Script Media Oct 2023. (https://utilitydive.com/press-release/20231016-post-script-media-announces-expansion-and-rebrand-to-latitude-media)"
+  - "note: Existing record has founded 2018; the anniversary post dates launch to October 2023. (https://www.latitudemedia.com/one-year-of-latitude-media)"
+  - |-
+    alt: description = Latitude Media provides B2B news, research and events on the commercial side of clean energy and climate tech. It also produces podcasts including Open Circuit.
+
+    The outlet launched in October 2023 as a spin-up of a podcast production company. (https://www.latitudemedia.com/one-year-of-latitude-media)
 field_sources:
   description: latitude-media
   links.x: latitude-media
@@ -63,6 +70,22 @@ people:
     founder: false
     source: latitude-media
     confidence: high
+rounds:
+  - round: Other
+    date: 2023-10-16
+    amount_usd_m: 4
+    leads: []
+    investors: []
+    source: axios-2023-10
+    confidence: medium
+  - round: Seed
+    date: 2022-06
+    amount_usd_m: 2
+    leads:
+      - prelude-ventures
+    investors: []
+    source: pr-newswire-2022-06
+    confidence: medium
 sources:
   latitudemedia-com:
     url: https://www.latitudemedia.com/
@@ -80,6 +103,20 @@ sources:
     url: https://utilitydive.com/press-release/20231016-post-script-media-announces-expansion-and-rebrand-to-latitude-media
     title: Post Script Media announces expansion and rebrand to Latitude Media
     publisher: Utility Dive (press release)
+    kind: press
+    published: 2023-10-16
+    retrieved: 2026-11-18
+  pr-newswire-2022-06:
+    url: https://prnewswire.com/news-releases/post-script-media-launches-new-line-up-and-announces-2m-funding-round-301571717.html
+    title: Post Script Media launches new line up and announces $2M funding round
+    publisher: PR Newswire
+    kind: company
+    published: 2022-06
+    retrieved: 2026-11-18
+  axios-2023-10:
+    url: https://www.axios.com/pro/climate-deals/2023/10/16/post-script-media-raises-4m
+    title: Post Script Media raises $4M
+    publisher: Axios
     kind: press
     published: 2023-10-16
     retrieved: 2026-11-18
