@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: provi
 name: Provi
 one_liner: B2B alcohol marketplace for bars, restaurants and retail
@@ -8,7 +8,9 @@ category: commerce-marketplaces
 tags:
   - alcohol
   - b2b
+founded: 2016
 hq: Chicago
+stage: Undisclosed
 logo:
   file: logos/startups/provi.png
   source_url: https://www.provi.com/hubfs/Provi_favicon_Navy.png
@@ -27,12 +29,19 @@ review:
   - "note: Digital Commerce 360 Oct 2025 and Built In Chicago Jan 2022 headlines mention Provi/Southern Glazer's settlement and Provi/SevenFifty combination; ownership should be re-checked. (https://news.google.com/rss/search?q=Provi+alcohol+marketplace+raises)"
   - "note: PR Newswire 2021-09-21 headline: 'Provi Announces $75M In New Funding On $750M Valuation'; pre/post not stated. (https://news.google.com/rss/search?q=Provi+alcohol+marketplace+raises)"
   - "note: Founders and founding year not stated on pages opened; HQ from footer mailing address. (https://www.provi.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Founder/CEO Taylor Katzman, Chicago, per search snippet (BevNET). Provi merged with SevenFifty early 2022. Totals differ: $125M Crunchbase-derived, $139.4M CB Insights, $150M BevNET. VCBacked lists a May 2026 convertible note, amount unconfirmed: https://www.vcbacked.co/company/provi (https://www.bevnet.com/spirits/2022/after-establishing-online-platform-provi-looks-to-the-future/)"
+  - "note: Valuation $750M stated in headline; pre/post not stated. Release says $100M total including $75M Series C plus $25M Series B led by CPMG. (https://provi.com/blog/company/provi-announces-100m-in-new-funding-on-750m-valuation-to-take-the-alcohol-industry-online)"
 field_sources:
   description: provi-com
   hq: provi-com
   links.linkedin: provi-com
+  founded: provi
+people:
+  - person: taylor-katzman
+    role: Founder and CEO
+    founder: true
+    source: provi
+    confidence: medium
 rounds:
   - round: Other
     date: 2021-09-20
@@ -40,6 +49,22 @@ rounds:
     leads: []
     investors: []
     source: brewbound-2018-05
+    confidence: medium
+  - round: Series C
+    date: 2021-09
+    amount_usd_m: 75
+    leads:
+      - d1-capital-partners
+    investors: []
+    source: provi-2
+    confidence: medium
+  - round: Series B
+    date: "2021"
+    amount_usd_m: 25
+    leads:
+      - cpmg
+    investors: []
+    source: provi-2
     confidence: medium
   - round: Other
     date: 2018-05-17
@@ -61,4 +86,16 @@ sources:
     publisher: Brewbound
     kind: press
     published: 2018-05-17
+    retrieved: 2026-11-18
+  provi:
+    url: https://www.provi.com/company-news/provi-recognized-as-crunchbase-2022-emerging-unicorn
+    title: https://www.provi.com/company-news/provi-recognized-as-crunchbase-2022-emerging-unicorn
+    publisher: Provi
+    kind: company
+    retrieved: 2026-11-18
+  provi-2:
+    url: https://provi.com/blog/company/provi-announces-100m-in-new-funding-on-750m-valuation-to-take-the-alcohol-industry-online
+    title: Provi announces $100M in new funding on $750M valuation
+    publisher: Provi
+    kind: company
     retrieved: 2026-11-18

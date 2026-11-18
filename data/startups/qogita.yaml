@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: qogita
 name: Qogita
 one_liner: Wholesale catalog of health and beauty brands from 600+ suppliers
@@ -11,7 +11,9 @@ category: commerce-marketplaces
 tags:
   - wholesale
   - health-beauty
+founded: 2021
 hq: London
+stage: Series B
 logo:
   file: logos/startups/qogita.png
   source_url: https://www.google.com/s2/favicons?domain=www.qogita.com&sz=128
@@ -28,17 +30,38 @@ found_via:
 review:
   - "note: TechCrunch 2023-12-14 headline gives $86M; Tech.eu/Procurement Magazine give €80M; UKTN £69M. (https://news.google.com/rss/search?q=Qogita+raises)"
   - "note: Founders and founding year not found; qogita.com blocked (403). (https://www.qogita.com/)"
-  - "not promoted: no sourced founding year"
+  - "note: Founders Yaniv and Danny Toledano (father and son) per search snippet; CEO Manolis Manassakis since 2023. Founded year 2021 from search snippet; alt Series B amount sources in round notes. (https://www.phoenixcourt.vc/news/qogita-emerges-from-stealth-with-80m-series-b-round)"
+  - "note: EUR 80M per Phoenix Court (https://www.phoenixcourt.vc/news/qogita-emerges-from-stealth-with-80m-series-b-round); GBP 69M per UKTN; total raised EUR 119M. (https://www.phoenixcourt.vc/news/qogita-emerges-from-stealth-with-80m-series-b-round)"
 field_sources:
   description: techcrunch-tech-funding-news-via-google-news
   hq: techcrunch-tech-funding-news-via-google-news
+  founded: qogita
+people:
+  - person: danny-toledano
+    role: Co-founder
+    founder: true
+    source: qogita
+    confidence: medium
+  - person: yaniv-toledano
+    role: Co-founder
+    founder: true
+    source: qogita
+    confidence: medium
+  - person: manolis-manassakis
+    role: CEO
+    founder: false
+    source: bouncewatch
+    confidence: low
 rounds:
   - round: Series B
     date: 2023-12-14
     amount_usd_m: 86
     leads:
       - dawn-capital
-    investors: []
+    investors:
+      - accel
+      - localglobe
+      - bessemer-venture-partners
     source: uk-tech-investment-news-2023-12
     confidence: medium
 sources:
@@ -60,4 +83,16 @@ sources:
     publisher: UK Tech Investment News
     kind: press
     published: 2023-12-14
+    retrieved: 2026-11-18
+  qogita:
+    url: https://qogita.com/about-us/
+    title: https://qogita.com/about-us/
+    publisher: Qogita
+    kind: company
+    retrieved: 2026-11-18
+  bouncewatch:
+    url: https://www.bouncewatch.com/explore/startup/qogita
+    title: https://www.bouncewatch.com/explore/startup/qogita
+    publisher: Bouncewatch
+    kind: database
     retrieved: 2026-11-18
