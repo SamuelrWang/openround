@@ -1,18 +1,28 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: dragonfly
 name: Dragonfly
 one_liner: High-throughput in-memory data store engineered for extreme scale
+description: |-
+  Dragonfly is in-memory infrastructure for data-intensive caching, feature stores and job queues. It is API compatible with Redis, Valkey and Memcached, and is also offered as Dragonfly Cloud.
+
+  The homepage shows 31.9k GitHub stars and publishes throughput and memory benchmarks comparing Dragonfly with Valkey and Redis.
 category: developer-tools
 tags:
   - database
   - in-memory
+founded: 2022
+stage: Seed
 logo:
   file: logos/startups/dragonfly.svg
   source_url: https://www.dragonflydb.io/favicon.svg
   retrieved: 2026-11-18
+total_raised_usd_m: 21
 links:
   website: https://www.dragonflydb.io/
+  x: https://twitter.com/dragonflydbio
+  linkedin: https://www.linkedin.com/company/dragonflydb/
+  github: https://github.com/dragonflydb/dragonfly
 last_verified: 2026-11-17
 source: dragonflydb-io
 confidence: high
@@ -21,9 +31,55 @@ found_via:
     url: https://www.redpoint.com/companies/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Business Wire release (businesswire.com/news/home/20230321005067/en) returned 403, not opened."
+  - "note: Article gives $21M across two rounds; the split per round is not stated. Figure covers rounds up to Mar 2023 only."
+  - "note: Seed date not stated; date is the article date. Amount not split from the $21M total."
+  - "note: Redpoint post says 'Quiet Capital also joining' and does not name a lead; SiliconANGLE names Quiet as Series A lead. (https://redpoint.com/start/written/fresh-ink-welcoming-dragonflydb-the-modern-in-memory-datastore)"
+  - "note: Amount not split from the $21M total."
+  - "note: Redpoint company page lists founders Oded Poncz, Roman Gershman; tracker tier is discovered and needs a sourced round (TechCrunch 2023-03-21 says $21M from Redpoint and Quiet Capital across seed and Series A). (https://redpoint.com/companies/dragonfly)"
+field_sources:
+  founded: dragonfly
+  total_raised_usd_m: siliconangle-2023-03
+  description: dragonflydb-io
+  links.x: dragonflydb-io
+  links.linkedin: dragonflydb-io
+  links.github: dragonflydb-io
+people:
+  - person: oded-poncz
+    role: Co-Founder & CEO
+    founder: true
+    source: dragonfly-2
+    confidence: high
+  - person: roman-gershman
+    role: Co-Founder
+    founder: true
+    source: dragonfly-2
+    confidence: high
+  - person: nicholas-gottlieb
+    role: VP of Marketing
+    founder: false
+    source: dragonfly-2
+    confidence: high
+  - person: ari-shotland
+    role: VP of Cloud Engineering
+    founder: false
+    source: dragonfly-2
+    confidence: high
+rounds:
+  - round: Seed
+    date: 2023-03-21
+    leads:
+      - redpoint
+    investors: []
+    source: siliconangle-2023-03
+    confidence: medium
+  - round: Series A
+    date: 2023-03-21
+    leads:
+      - quiet-capital
+    investors: []
+    source: siliconangle-2023-03
+    confidence: medium
 sources:
   dragonflydb-io:
     url: https://www.dragonflydb.io/
@@ -31,3 +87,22 @@ sources:
     publisher: dragonflydb.io
     kind: company
     retrieved: 2026-11-18
+  dragonfly:
+    url: https://dragonflydb.io/blog/2022-recap
+    title: https://dragonflydb.io/blog/2022-recap
+    publisher: Dragonfly
+    kind: company
+    retrieved: 2026-11-17
+  siliconangle-2023-03:
+    url: https://siliconangle.com/2023/03/21/dragonflydb-reels-21m-speedy-memory-database
+    title: https://siliconangle.com/2023/03/21/dragonflydb-reels-21m-speedy-memory-database
+    publisher: SiliconANGLE
+    kind: press
+    published: 2023-03-21
+    retrieved: 2026-11-17
+  dragonfly-2:
+    url: https://www.dragonflydb.io/about
+    title: https://www.dragonflydb.io/about
+    publisher: Dragonfly
+    kind: company
+    retrieved: 2026-11-17

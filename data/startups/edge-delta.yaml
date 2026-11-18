@@ -1,18 +1,29 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: edge-delta
 name: Edge Delta
 one_liner: Telemetry-native AI SRE that detects, investigates and remediates incidents
+description: |-
+  Edge Delta builds a telemetry-native AI SRE. Its AI Teammates watch systems around the clock, investigate anomalies using pre-aggregated patterns, identify the root cause and build the fix.
+
+  The company's about page says it was founded in 2018 by Ozan Unlu and Fatih Yildiz and has raised $82 million, with a Series B led by Quiet Capital.
 category: developer-tools
 tags:
   - sre
   - telemetry
+founded: 2018
+hq: Seattle, Washington
+stage: Series B
 logo:
   file: logos/startups/edge-delta.png
   source_url: https://edgedelta.com/apple-touch-icon.png
   retrieved: 2026-11-18
+total_raised_usd_m: 82
 links:
   website: https://edgedelta.com/
+  x: https://x.com/edge_delta
+  linkedin: https://www.linkedin.com/company/edgedelta
+  youtube: https://www.youtube.com/@EdgeDelta
 last_verified: 2026-11-17
 source: edgedelta-com
 confidence: high
@@ -21,9 +32,51 @@ found_via:
     url: https://menlovc.com/portfolio/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Earlier seed and Series A appear only in search snippets (not opened); not recorded."
+  - "note: Page metadata lists May 2, 2022; dateline May 3, 2022."
+  - "note: Tracker tier is discovered with no sourced founding year or round; about page states founded 2018 and $82 million raised (Series B led by Quiet Capital). (https://edgedelta.com/company/about)"
+field_sources:
+  founded: edge-delta
+  total_raised_usd_m: edge-delta
+  description: edge-delta
+  hq: edge-delta
+  links.x: edgedelta-com
+  links.linkedin: edgedelta-com
+  links.youtube: edgedelta-com
+people:
+  - person: ozan-unlu
+    role: Founder & CEO
+    founder: true
+    source: edge-delta
+    confidence: high
+  - person: fatih-yildiz
+    role: Founder & CTO
+    founder: true
+    source: edge-delta
+    confidence: high
+  - person: matt-miller
+    role: Field CTO
+    founder: false
+    source: edge-delta
+    confidence: high
+rounds:
+  - round: Series B
+    date: 2022-05-03
+    amount_usd_m: 63
+    leads:
+      - quiet-capital
+    investors:
+      - bam-elevate
+      - earlybird-digital-east
+      - geodesic-capital
+      - kin-ventures
+      - servicenow-ventures
+      - cisco
+      - menlo-ventures
+      - mac-venture-capital
+      - amity-ventures
+    source: edge-delta-2022-05
+    confidence: high
 sources:
   edgedelta-com:
     url: https://edgedelta.com/
@@ -31,3 +84,16 @@ sources:
     publisher: edgedelta.com
     kind: company
     retrieved: 2026-11-18
+  edge-delta:
+    url: https://edgedelta.com/company/about
+    title: https://edgedelta.com/company/about
+    publisher: Edge Delta
+    kind: company
+    retrieved: 2026-11-17
+  edge-delta-2022-05:
+    url: https://edgedelta.com/company/blog/series-b-announcement
+    title: https://edgedelta.com/company/blog/series-b-announcement
+    publisher: Edge Delta
+    kind: company
+    published: 2022-05-03
+    retrieved: 2026-11-17
