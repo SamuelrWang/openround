@@ -3,10 +3,21 @@ tier: discovered
 id: singlestore
 name: SingleStore
 one_liner: Real-time database for AI, apps and analytics
+description: |-
+  SingleStore is a real-time database for AI, apps and analytics, formerly named MemSQL. Its about page says the first product version became available to customers in 2013.
+
+  The about page lists a Series B investment from Accel Partners in 2014, a unified table for HTAP in 2019, and customers in 50+ countries and 40+ verticals.
 category: developer-tools
 tags:
   - database
   - sql
+founded: 2011
+status: acquired
+exit:
+  date: 2025-09-11
+  note: has agreed on a growth buyout led by Vector Capital
+  source: pulse-2-0-2025-09
+  confidence: medium
 logo:
   file: logos/startups/singlestore.png
   source_url: https://www.singlestore.com/icons/icon-512x512.png?v=277b9cbbe31e8bc416504cf3b902d430
@@ -28,9 +39,49 @@ found_via:
     retrieved: 2026-11-17
 review:
   - wikidata_ambiguous
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founded 2011 (as MemSQL): pre-2016, fails inclusion rule. (https://www.singlestore.com/blog/from-memsql-to-singlestore/)"
+  - "note: Vector Capital growth buyout announced 2025-09-11, terms undisclosed; listed as acquired/PE-owned, review independence. (https://pulse2.com/singlestore-to-be-acquired-in-buyout-led-by-vector-capital)"
+  - "note: Release subtitle: has raised $278M in investments over last 20 months; not a lifetime total. (https://www.singlestore.com/media-hub/releases/singlestore-announces-116m-funding/)"
+  - "note: Series label and valuation not stated in release."
+  - "note: Quotes for singlestore founders are summaries of the page, not verbatim; re-verify. No status change found on the page opened. (https://www.singlestore.com/about/)"
+  - "note: Page says founded 2011 as MemSQL by Nikita Shamgunov, Adam Prout and Erik Frankiel; exact wording not captured. Pre-2016 against inclusion rules; recorded as written."
+  - "not promoted: exited (acquired)"
+  - "not promoted: pre-2016 (founded 2011)"
+field_sources:
+  founded: singlestore
+  status: pulse-2-0-2025-09
+  description: singlestore-2
+people:
+  - person: nikita-shamgunov
+    role: Co-founder
+    founder: true
+    source: singlestore-2
+    confidence: medium
+  - person: adam-prout
+    role: Co-founder
+    founder: true
+    source: singlestore-2
+    confidence: medium
+  - person: erik-frankiel
+    role: Co-founder
+    founder: true
+    source: singlestore-2
+    confidence: medium
+rounds:
+  - round: Other
+    date: 2022-07-12
+    amount_usd_m: 116
+    leads:
+      - goldman-sachs-asset-management
+    investors:
+      - sanabil-investments
+      - dell-technologies-capital
+      - gv
+      - hewlett-packard-enterprise-hpe
+      - ibm-ventures
+      - insight-partners
+    source: singlestore-2022-07
+    confidence: high
 sources:
   singlestore-com:
     url: https://www.singlestore.com/
@@ -38,3 +89,29 @@ sources:
     publisher: singlestore.com
     kind: company
     retrieved: 2026-11-18
+  singlestore:
+    url: https://www.singlestore.com/blog/from-memsql-to-singlestore/
+    title: https://www.singlestore.com/blog/from-memsql-to-singlestore/
+    publisher: SingleStore
+    kind: company
+    retrieved: 2026-11-17
+  pulse-2-0-2025-09:
+    url: https://pulse2.com/singlestore-to-be-acquired-in-buyout-led-by-vector-capital
+    title: https://pulse2.com/singlestore-to-be-acquired-in-buyout-led-by-vector-capital
+    publisher: Pulse 2.0
+    kind: press
+    published: 2025-09-11
+    retrieved: 2026-11-17
+  singlestore-2:
+    url: https://www.singlestore.com/about/
+    title: https://www.singlestore.com/about/
+    publisher: SingleStore
+    kind: company
+    retrieved: 2026-11-17
+  singlestore-2022-07:
+    url: https://www.singlestore.com/media-hub/releases/singlestore-announces-116m-funding/
+    title: https://www.singlestore.com/media-hub/releases/singlestore-announces-116m-funding/
+    publisher: SingleStore
+    kind: company
+    published: 2022-07-12
+    retrieved: 2026-11-17

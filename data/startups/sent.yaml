@@ -1,18 +1,27 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: sent
 name: Sent
 one_liner: One API for SMS, WhatsApp and RCS with routing and compliance handled
+description: |-
+  Sent is a messaging platform that connects a product to SMS, WhatsApp and RCS through one API, handling routing, formatting, compliance, fallback and delivery tracking. It offers Node, Python, Go and Ruby SDKs and an MCP server.
+
+  The about page says the company was founded in December 2023 and lists $15M in funding, 1B+ contacts reached and 20k+ active developers. The homepage names Meta Business Partner and Google RCS Partner status and SOC 2 Type II certification.
 category: developer-tools
 tags:
   - messaging
   - sms
+founded: 2023
+stage: Series A
 logo:
   file: logos/startups/sent.png
   source_url: https://www.sent.dm/apple-touch-icon.png
   retrieved: 2026-11-18
 links:
   website: https://www.sent.dm/
+  x: https://x.com/sentdm
+  linkedin: https://www.linkedin.com/company/sentdm
+  github: https://github.com/sentdm
 last_verified: 2026-11-17
 source: sent-dm
 confidence: high
@@ -21,9 +30,59 @@ found_via:
     url: https://www.bvp.com/portfolio
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: VCA release says total capital 'over $4.22 million since its launch in 2024'; company About page says founded Dec 2023. (https://www.vcaonline.com/news/2025052703/sent-raises-3-55-million-in-series-seed-funding-to-transform-a2p-business-messaging/)"
+  - "note: Angels from Clay, Eleven Labs and Attentive invested at pre-seed; no amount stated. (https://sent.dm/en/company/series-a)"
+  - "note: HQ not stated on site."
+field_sources:
+  founded: sent
+  description: sent-2
+  links.x: sent-dm
+  links.linkedin: sent-dm
+  links.github: sent-dm
+people:
+  - person: daniel-vataj
+    role: CEO & Co-founder
+    founder: true
+    source: sent-2
+    confidence: high
+  - person: betim-drenica
+    role: CTO & Co-founder
+    founder: true
+    source: sent-2
+    confidence: high
+  - person: arbian-shkodra
+    role: VP of Engineering
+    founder: false
+    source: sent-2
+    confidence: high
+  - person: brian-troesch
+    role: VP of Sales
+    founder: false
+    source: sent-2
+    confidence: high
+rounds:
+  - round: Series A
+    date: 2026-07-28
+    amount_usd_m: 12
+    leads:
+      - companyon-ventures
+    investors:
+      - bessemer-venture-partners
+      - uif
+      - cp-overture
+    source: sent-2026-07
+    confidence: high
+  - round: Seed
+    date: 2025-05-27
+    amount_usd_m: 3.55
+    leads:
+      - companyon-ventures
+    investors:
+      - bessemer-venture-partners
+      - urban-innovation-fund
+      - cp-overture
+    source: venture-capital-access-online-2025-05
+    confidence: medium
 sources:
   sent-dm:
     url: https://www.sent.dm/
@@ -31,3 +90,29 @@ sources:
     publisher: sent.dm
     kind: company
     retrieved: 2026-11-18
+  sent:
+    url: https://www.sent.dm/company/about-us
+    title: https://www.sent.dm/company/about-us
+    publisher: Sent
+    kind: company
+    retrieved: 2026-11-17
+  sent-2:
+    url: https://www.sent.dm/about
+    title: https://www.sent.dm/about
+    publisher: Sent
+    kind: company
+    retrieved: 2026-11-17
+  venture-capital-access-online-2025-05:
+    url: https://www.vcaonline.com/news/2025052703/sent-raises-3-55-million-in-series-seed-funding-to-transform-a2p-business-messaging/
+    title: https://www.vcaonline.com/news/2025052703/sent-raises-3-55-million-in-series-seed-funding-to-transform-a2p-business-messaging/
+    publisher: Venture Capital Access Online
+    kind: press
+    published: 2025-05-27
+    retrieved: 2026-11-17
+  sent-2026-07:
+    url: https://sent.dm/en/company/series-a
+    title: https://sent.dm/en/company/series-a
+    publisher: Sent
+    kind: company
+    published: 2026-07-28
+    retrieved: 2026-11-17
