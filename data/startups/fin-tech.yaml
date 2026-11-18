@@ -31,15 +31,53 @@ review:
   - "note: Homepage lists investor logos (Sequoia, Multicoin, Pantera, Circle, Paxos, Solana) with no amounts, rounds or dates; no round recorded. Footer: Tiplink Corp. (d.b.a Fin). (https://www.fin.tech/)"
   - "note: YC page ycombinator.com/companies/fin is a different company (Bud); no facts taken. Fin founders, founded, HQ not found. (https://www.ycombinator.com/companies/fin)"
   - "alt: links.website = https://fin.com/ (https://fin.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
   - "note: No funding facts found beyond investor logos already noted. (https://www.fin.tech/)"
   - "note: Site footer: Tiplink Corp. (d.b.a Fin). No founders, founding year or HQ found. (https://www.fin.tech/)"
+  - "note: Fin formerly TipLink; founders Ian Krotinsky and Aashiq Dheeraj per search summary; founding year not found. (https://fortune.com/2025/12/03/former-citadel-employees-raise-17-million-for-fin/)"
+  - "note: Series A per Pulse 2.0, seed per Crypto Briefing; label unclear, recorded as Seed. Alt: https://pulse2.com/fin-raises-17-million-to-launch-stablecoin-payments-platform-for-high-value-global-transactions (https://cryptobriefing.com/fin-stealth-stablecoin-infrastructure-seed-round/)"
+  - "note: Earlier round under TipLink name, per search summary of cnyes/chaincatcher; Fin formerly TipLink. (https://www.chaincatcher.com/en/article/2232868)"
+  - "note: Alternative founder names: Expa lists Nabeel Alamgir and Mustafa Dar as founders of Fin; a 2026 Fortune piece covers a $20M seed. Search results conflict on whether fin.com and the Citadel-alumni Fin are the same entity. (https://www.expa.com/companies/fin/)"
+  - "note: Search snippet says Fin was formerly TipLink; site footer says Tiplink Corp. (d.b.a Fin). Not confirmed on an opened page. (https://cointelegraph.com/news/fin-capital-stablecoin-payments-app-citadel-team-fortune-reports)"
+  - "not promoted: no sourced founding year"
 field_sources:
   description: fin
   links.x: fin
   links.linkedin: fin
   links.careers: fin-tech
+people:
+  - person: ian-krotinsky
+    role: Co-founder
+    founder: true
+    source: fortune-2025-12
+    confidence: medium
+  - person: aashiq-dheeraj
+    role: Co-founder
+    founder: true
+    source: fortune-2025-12
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2025-12-03
+    amount_usd_m: 17
+    leads:
+      - pantera-capital
+    investors:
+      - sequoia-capital
+      - samsung-next
+    source: fortune-2025-12
+    confidence: medium
+  - round: Seed
+    date: 2023-02
+    amount_usd_m: 6
+    leads:
+      - sequoia-capital
+      - multicoin-capital
+    investors:
+      - solana-ventures
+      - circle-ventures
+      - paxos
+    source: cnyes-2023-02
+    confidence: medium
 sources:
   fin-tech:
     url: https://www.fin.tech/
@@ -52,4 +90,18 @@ sources:
     title: https://fin.com/
     publisher: Fin
     kind: company
+    retrieved: 2026-11-18
+  fortune-2025-12:
+    url: https://fortune.com/2025/12/03/former-citadel-employees-raise-17-million-for-fin/
+    title: Former Citadel employees raise $17 million for Fin
+    publisher: Fortune
+    kind: press
+    published: 2025-12-03
+    retrieved: 2026-11-18
+  cnyes-2023-02:
+    url: https://news.cnyes.com/news/id/6289591
+    title: FIN raises $17M (mentions earlier TipLink $6M seed)
+    publisher: cnyes
+    kind: press
+    published: 2023-02
     retrieved: 2026-11-18

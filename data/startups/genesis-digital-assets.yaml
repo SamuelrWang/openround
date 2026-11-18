@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: genesis-digital-assets
 name: Genesis Digital Assets
 one_liner: Bitcoin mining company
@@ -10,6 +10,9 @@ description: |-
 category: crypto
 tags:
   - bitcoin-mining
+founded: 2021
+hq: Houston
+stage: Undisclosed
 logo:
   file: logos/startups/genesis-digital-assets.png
   source_url: https://genesisdigitalassets.com/wp-content/uploads/2023/01/favicon.png
@@ -27,11 +30,14 @@ found_via:
 review:
   - one_liner_from_directory
   - "note: Renaming to SWI Digital (https://swi-digital.com/); no founder or founded year stated. (https://genesisdigitalassets.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Reuters item via aggregator reports $431M round led by Paradigm in Sept 2021; not opened, not recorded. (https://investing.com/news/cryptocurrency-news/genesis-digital-assets-raises-125m-as-mining-sector-pivots-to-the-west-2571911)"
+  - "note: Founding year conflict: Employbl and Bitcoin Magazine say 2013; Preqin says 2021 (brand announced by Genesis Mining April 2021 with five founders). 2021 used as brand launch. (https://www.newswire.com/view/content/genesis-mining-announces-genesis-digital-assets-an-industrial-scale-21376419)"
+  - "note: HQ conflict: Zonebourse says New York. Preqin snippet says AiOnX acquired a 77% stake in June 2026; unverified. (https://www.preqin.com/data/profile/asset/genesis-digital-assets/437956)"
 field_sources:
   description: genesis-digital-assets
   links.linkedin: genesis-digital-assets
+  founded: preqin
+  hq: employbl
 people:
   - person: andrey-kim
     role: CEO
@@ -48,6 +54,15 @@ people:
     founder: false
     source: genesis-digital-assets-2
     confidence: high
+rounds:
+  - round: Other
+    date: 2021-07-28
+    amount_usd_m: 125
+    leads:
+      - kingsway-capital
+    investors: []
+    source: coindesk-2021-07
+    confidence: medium
 sources:
   paradigm-xyz:
     url: https://www.paradigm.xyz/portfolio
@@ -66,4 +81,23 @@ sources:
     title: https://genesisdigitalassets.com/our-team/
     publisher: Genesis Digital Assets
     kind: company
+    retrieved: 2026-11-18
+  preqin:
+    url: https://www.preqin.com/data/profile/asset/genesis-digital-assets/437956
+    title: https://www.preqin.com/data/profile/asset/genesis-digital-assets/437956
+    publisher: Preqin
+    kind: database
+    retrieved: 2026-11-18
+  employbl:
+    url: https://www.employbl.com/companies/genesis-digital-assets
+    title: https://www.employbl.com/companies/genesis-digital-assets
+    publisher: Employbl
+    kind: database
+    retrieved: 2026-11-18
+  coindesk-2021-07:
+    url: https://coindesk.com/markets/2021/07/28/genesis-digital-assets-raises-125m-to-fuel-us-and-nordic-expansion
+    title: Genesis Digital Assets Raises $125M to Fuel US and Nordic Expansion
+    publisher: CoinDesk
+    kind: press
+    published: 2021-07-28
     retrieved: 2026-11-18
