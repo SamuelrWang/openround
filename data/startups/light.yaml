@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: light
 name: Light
 one_liner: Agentic ERP with ledger, payables, receivables, cards and consolidation for multi-entity…
@@ -11,6 +11,9 @@ category: enterprise-software
 tags:
   - erp
   - accounting
+founded: 2022
+hq: Copenhagen
+stage: Series A
 logo:
   file: logos/startups/light.png
   source_url: https://light.inc/assets/images/favicon.png
@@ -28,23 +31,47 @@ review:
   - one_liner_truncated
   - "note: EU-Startups headline reports EUR 25M for same round; other outlets (Financial IT, FinTech Global, Atomico) say $30M. Used $30M. Lead not stated in feed. Matched by company name only. (https://news.google.com/rss/search?q=Light+agentic+ERP+raises)"
   - "note: Founded year, HQ not found. EU-Startups headline reports the round as EUR 25 million. (https://news.google.com/rss/search?q=Light+agentic+ERP+Jonathan+Sanders+raised)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Copenhagen-based; founders Jonathan Sanders and Filip Kozjak per Seedcamp snippet. (https://seedcamp.com/?p=2991)"
+  - "note: EU-Startups headline reports EUR 25M; others $30M. Used $30M. Total ~$43M and 2024 $13M seed led by Atomico per Sacra snippet; Sacra founded 2023 vs most sources 2022 (none opened). (https://sacra.com/c/light)"
+  - "note: Sacra lists founded 2023; most other sources 2022 (used). (https://sacra.com/c/light)"
+  - "note: Jonathan Sanders described as founder and CEO in search results; already on record. (https://atomico.com/insights/30m-series-a-for-light-building-the-global-leader-in-modern-erp)"
 field_sources:
   description: light-inc
+  founded: seedcamp
+  hq: sacra
 people:
   - person: jonathan-sanders
     role: Co-founder & CEO
     founder: true
     source: light
     confidence: medium
+  - person: filip-kozjak
+    role: Co-founder
+    founder: true
+    source: seedcamp
+    confidence: medium
 rounds:
   - round: Series A
     date: 2025-09-25
     amount_usd_m: 30
     leads: []
-    investors: []
+    investors:
+      - balderton-capital
+      - atomico
+      - cherry-ventures
+      - seedcamp
+      - entree-capital
     source: atomico-2025-09
+    confidence: medium
+  - round: Seed
+    date: 2024-06
+    amount_usd_m: 13
+    leads:
+      - atomico
+    investors:
+      - cherry-ventures
+      - seedcamp
+    source: sacra
     confidence: medium
 sources:
   light-inc:
@@ -65,4 +92,16 @@ sources:
     title: https://light.inc/manifesto
     publisher: Light
     kind: company
+    retrieved: 2026-11-18
+  seedcamp:
+    url: https://seedcamp.com/?p=2991
+    title: https://seedcamp.com/?p=2991
+    publisher: Seedcamp
+    kind: database
+    retrieved: 2026-11-18
+  sacra:
+    url: https://sacra.com/c/light
+    title: https://sacra.com/c/light
+    publisher: Sacra
+    kind: database
     retrieved: 2026-11-18

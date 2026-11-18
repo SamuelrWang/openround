@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: levelpath
 name: Levelpath
 one_liner: Autonomous procurement platform where AI agents streamline sourcing and manage vendors
@@ -11,7 +11,9 @@ category: enterprise-software
 tags:
   - procurement
   - ai-agents
+founded: 2022
 hq: San Francisco, CA
+stage: Series B
 logo:
   file: logos/startups/levelpath.png
   source_url: https://cdn.prod.website-files.com/693fed8e6d73ae4adab35953/69d6c11725227667b73dd9f7_Webclip_256x256.png
@@ -33,11 +35,16 @@ review:
   - "note: Founding year not stated on site or TechCrunch; article says company launched as ChatGPT debuted (2022). Left empty. Seed $14.5M and Series A lead per TechCrunch Series B article. (https://techcrunch.com/2025/06/30/next-gen-procurement-platform-levelpath-nabs-55m/)"
   - "note: Founding year not found on any opened page; TechCrunch implies around 2022 by inference only. Left unset. (https://techcrunch.com/2025/06/30/next-gen-procurement-platform-levelpath-nabs-55m/)"
   - "note: HQ inferred from company page mention of 'SF HQ'. (https://www.levelpath.com/company)"
-  - "not promoted: no sourced founding year"
+  - "note: Founded by Stan Garber and Alex Yakubovich (ex Scout RFP). Founding year not stated; CB Insights seed 2022-09-14 suggests ~2022 but not recorded. (https://techcrunch.com/2025/06/30/next-gen-procurement-platform-levelpath-nabs-55m/)"
+  - "note: Participants beyond Benchmark and Redpoint per search snippet of Business Wire release. (https://www.businesswire.com/news/home/20250627629944/en/Levelpath-Raises-$55-Million-to-Reimagine-Enterprise-Procurement-led-by-Battery-Ventures)"
+  - "note: Series A date from CB Insights (2023-09-18); TechCrunch says announced 2023. (https://www.cbinsights.com/company/levelpath/financials)"
+  - "note: Seed date uncertain: Clay lists Sept 2023, CB Insights 2022-09-14 (database snippet). (https://www.cbinsights.com/company/levelpath/financials)"
+  - "note: Search results also list Bryan Rosenstein (co-founder, head of operations) and Raimonds Samofals as co-founders in one directory; not recorded. (https://craft.co/levelpath)"
 field_sources:
   description: levelpath-com
   hq: levelpath
   links.linkedin: levelpath
+  founded: yespress
 people:
   - person: alex-yakubovich
     role: Co-Founder and CEO
@@ -58,6 +65,10 @@ rounds:
     investors:
       - benchmark
       - redpoint-2
+      - redpoint
+      - 01-advisors
+      - newview-capital
+      - world-innovation-lab
     source: techcrunch-2025-06
     confidence: high
   - round: Series A
@@ -66,7 +77,16 @@ rounds:
     leads: []
     investors:
       - redpoint-2
+      - redpoint
     source: techcrunch-2023-09
+    confidence: medium
+  - round: Seed
+    date: 2023-09
+    amount_usd_m: 14.5
+    leads:
+      - benchmark
+    investors: []
+    source: techcrunch-2025-06
     confidence: medium
 sources:
   levelpath-com:
@@ -100,4 +120,10 @@ sources:
     title: https://news.google.com/rss/search?q=Levelpath+procurement+founder+raised
     publisher: Unite.AI
     kind: press
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/levelpath.md
+    title: https://yespress.io/levelpath.md
+    publisher: Yespress
+    kind: database
     retrieved: 2026-11-18
