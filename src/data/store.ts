@@ -6,7 +6,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join, relative } from "node:path";
 import { parse } from "yaml";
 import type { z } from "zod";
-import { MIN_FOUNDED, signals } from "./inclusion";
+import { hasFunding, isTopAccelerator, MIN_FOUNDED, signals } from "./inclusion";
 import { BANNED, BANNED_PUBLISHER } from "./staging";
 import { CandidatesFile, CategoriesFile, InvestorFile, LeadsFile, NewsFile, PersonFile, RolesFile, StartupFile, type CandidatesDoc, type CategoryDoc, type InvestorDoc, type LeadsDoc, type NewsDoc, type PersonDoc, type RolesDoc, type StartupDoc } from "./files";
 
@@ -72,7 +72,8 @@ export function loadStore(root = process.cwd(), opts: { strict?: boolean } = {})
   const cats = new Set(categories.map((c) => c.id));
   const invById = new Map(investors.map((x) => [x.d.id, x.d]));
   const ids = new Set<string>();
-  const names = new Map<string, { f: string; tier: string }>();
+  const names = new Map<string, { f: string; tier: string; site?: string }>();
+  const webHost = (u?: string) => (u ? u.toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/[/?#].*$/, "") : undefined);
 
   const personById = new Map(people.map((x) => [x.d.id, x.d]));
   /** Every fact's source key must exist; every source should be cited. */
@@ -104,11 +105,13 @@ export function loadStore(root = process.cwd(), opts: { strict?: boolean } = {})
     if (ids.has(d.id)) err(f, "id", `duplicate startup id "${d.id}"`);
     ids.add(d.id);
     const n = d.name.toLowerCase();
+    const site = webHost(d.links.website);
     const other = names.get(n);
-    // Two tracked startups may not share a name; a discovered one may (different companies, same name): flagged for review.
-    if (other && (d.tier === "discovered" || other.tier === "discovered")) warnings.push({ file: f, path: "name", message: `same name as ${other.f}` });
-    else if (other) err(f, "name", `same name as ${other.f}`);
-    names.set(n, { f, tier: d.tier });
+    // Same name + same website = duplicate entry (error). Same name, different websites = different companies
+    // sharing a name (Scout, Vouch…): allowed, flagged for review.
+    if (other && site && other.site === site) err(f, "name", `same name and website as ${other.f}`);
+    else if (other) warnings.push({ file: f, path: "name", message: `same name as ${other.f}` });
+    names.set(n, { f, tier: d.tier, site });
     if (!cats.has(d.category)) err(f, "category", `"${d.category}" is not in data/categories.yaml`);
 
     const used = new Set<string>();
@@ -127,7 +130,7 @@ export function loadStore(root = process.cwd(), opts: { strict?: boolean } = {})
       cite(`programs.${i}.source`, p.source);
       const inv = invById.get(p.program);
       if (!inv) err(f, `programs.${i}.program`, `"${p.program}" has no file in data/investors/`);
-      else if (inv.type !== "accelerator" && inv.type !== "incubator") err(f, `programs.${i}.program`, `${inv.name} is a ${inv.type}, not an accelerator or incubator`);
+      else if (inv.type !== "accelerator" && inv.type !== "incubator" && !isTopAccelerator(inv.id)) err(f, `programs.${i}.program`, `${inv.name} is a ${inv.type}, not an accelerator or incubator`);
     });
     d.headcount.forEach((h, i) => cite(`headcount.${i}.source`, h.source));
     const seenRounds = new Set<string>();
@@ -153,8 +156,8 @@ export function loadStore(root = process.cwd(), opts: { strict?: boolean } = {})
 
     // Inclusion rules (CONTRIBUTING.md › Inclusion)
     if (d.founded !== undefined && d.founded < MIN_FOUNDED) err(f, "founded", `${d.founded} is before ${MIN_FOUNDED}; not eligible`);
-    if (!d.rounds.length) err(f, "rounds", "at least one sourced round is required");
-    if (!signals(d, invById).length) err(f, "rounds", "no inclusion signal: needs ≥ $5M with an institutional investor, a top accelerator plus a later round, or press from a recognised outlet");
+    if (!hasFunding(d)) err(f, "rounds", "at least one sourced round (or a top-accelerator program) is required");
+    if (!signals(d, invById).length) err(f, "rounds", "no inclusion signal: needs ≥ $5M with an institutional investor, a top accelerator, or press from a recognised outlet");
     const exited = d.status !== "active";
     if (exited && !d.exit) err(f, "exit", `status ${d.status} needs exit: { date, note, source }`);
     if (!exited && (d.stage === "Public" || d.stage === "Acquired")) err(f, "status", `stage ${d.stage} but status active`);

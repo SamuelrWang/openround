@@ -34,7 +34,10 @@ Next.js 16 App Router + TypeScript. Plain CSS modules + CSS vars. No Tailwind. N
 
 ## Inclusion rules (Samuel agreed)
 Must ALL: private + independent + operating; founded ≥2016; builds product (not services/agency); ≥1 public source confirm funding.
-Plus ≥1: ≥$5M raised with known institutional investor; OR top accelerator (YC, Techstars, a16z speedrun…) AND raised since; OR real press coverage (TechCrunch, The Information, Bloomberg, Reuters, FT, WSJ, Forbes…). "Widely used" NOT required.
+Plus ≥1: ≥$5M raised with known institutional investor; OR top accelerator; OR real press coverage (TechCrunch, The Information, Bloomberg, Reuters, FT, WSJ, Forbes…). "Widely used" NOT required.
+Accelerator (Samuel ruling 2026-11-18): top accelerator alone (list = `TOP_ACCELERATORS` in `src/data/inclusion.ts`: YC, Techstars, a16z speedrun, SPC, EF, HF0, Antler, Neo) = BOTH funding source AND signal. No later round needed. Source = program page. Show as round ONLY if program page states terms; else dossier shows program, never fake round.
+Founded from batch (Samuel ruling 2026-11-18): no sourced `founded` → top-accelerator batch year counts (YC "Winter 2025" = 2025). Store `founded` + `founded_basis: accelerator_batch`, `field_sources.founded` = program page. Never override direct sourced year. Batch <2016 = pre-2016.
+Scripts: `npm run data:programs` (programs + batch years from found_via + accelerators.json, domain match only) → `npm run data:promote` (re-run promotion over all discovered).
 Exited (acquired / IPO / dead) stay in data, status = exited, hidden from active tables by default.
 Tiers: `tracked` = full entry, inclusion rules enforced. `discovered` = light entry (name, site, category, tags, one-liner, found_via, all sourced), inclusion rules NOT enforced until enrich promote it to tracked. Old "~30 per category" cap = DEAD. Goal = comprehensive.
 

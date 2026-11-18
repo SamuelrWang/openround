@@ -1,0 +1,49 @@
+/** Minimal-diff YAML editing helpers shared by data:merge, data:promote and data:programs. */
+import { isMap, type Document, type YAMLMap } from "yaml";
+import { STARTUP_KEY_ORDER } from "../../src/data/files";
+
+export type Prov = { source_url: string; source_title?: string; publisher?: string; source_kind?: string; published?: string; retrieved: string; confidence: "high" | "medium" | "low"; quote?: string };
+
+export const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+
+/** Insert a key into a map at its schema position, leaving every other key untouched. */
+export function insertKey(d: Document, map: YAMLMap, key: string, value: unknown, order: string[] = STARTUP_KEY_ORDER) {
+  const pair = d.createPair(key, value);
+  const at = order.indexOf(key);
+  const idx = at < 0 ? -1 : map.items.findIndex((p) => order.indexOf(String((p.key as { value?: unknown })?.value ?? p.key)) > at);
+  if (idx < 0) map.items.push(pair);
+  else map.items.splice(idx, 0, pair);
+}
+export const get = (m: YAMLMap, k: string): unknown => m.get(k, true);
+export const plain = (v: unknown) => (v && typeof v === "object" && "toJSON" in (v as object) ? (v as { toJSON(): unknown }).toJSON() : v);
+
+export const slug = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+export const normName = (s: string) => s.toLowerCase().replace(/&/g, "and").replace(/\b(inc|llc|lp|ltd|the)\b\.?/g, "").replace(/[^a-z0-9]/g, "");
+export const host = (u?: string) => {
+  try {
+    return u ? new URL(u).host.replace(/^www\./, "") : "";
+  } catch {
+    return "";
+  }
+};
+
+/** Source key for a fact inside one file's `sources:` map; reuses the key when the URL is already there. */
+export function sourceKey(d: Document, p: Prov) {
+  const root = d.contents as YAMLMap;
+  let map = get(root, "sources") as YAMLMap | undefined;
+  if (!isMap(map)) {
+    insertKey(d, root, "sources", {}, [...STARTUP_KEY_ORDER, "sources"]);
+    map = get(root, "sources") as YAMLMap;
+  }
+  for (const pair of map.items) {
+    const v = plain(pair.value) as { url?: string };
+    if (v?.url === p.source_url) return String((pair.key as { value?: unknown })?.value ?? pair.key);
+  }
+  const base = slug(`${p.publisher || host(p.source_url) || "source"}${p.published ? `-${p.published.slice(0, 7)}` : ""}`) || "source";
+  const keys = new Set(map.items.map((x) => String((x.key as { value?: unknown })?.value ?? x.key)));
+  let k = base;
+  for (let n = 2; keys.has(k); n++) k = `${base}-${n}`;
+  map.items.push(d.createPair(k, Object.fromEntries(Object.entries({ url: p.source_url, title: p.source_title || p.source_url, publisher: p.publisher, kind: p.source_kind ?? (p.publisher && host(p.source_url).includes(slug(p.publisher).split("-")[0]) ? "company" : "press"), published: p.published, retrieved: p.retrieved }).filter(([, v]) => v !== undefined))));
+  return k;
+}
+

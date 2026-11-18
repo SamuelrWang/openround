@@ -14,14 +14,14 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { isMap, isSeq, parseDocument, type Document, YAMLMap, YAMLSeq } from "yaml";
-import { InvestorFile, STARTUP_KEY_ORDER, StartupFile } from "../src/data/files";
-import { MIN_FOUNDED, signals } from "../src/data/inclusion";
+import { InvestorFile } from "../src/data/files";
+import { get, host, insertKey, normName, plain, same, slug, sourceKey, type Prov } from "./lib/doc";
+import { promoteDoc } from "./lib/promote";
 import { StagingFile, type StagingDoc } from "../src/data/staging";
 import { loadStore } from "../src/data/store";
 import { dataPath, today } from "./lib/yaml";
 import { domain, normName as recallName, readCanaries, readDiscovery, recall, recallReport, type DiscoveryEntry } from "./lib/recall";
 
-type Prov = { source_url: string; source_title?: string; publisher?: string; source_kind?: string; published?: string; retrieved: string; confidence: "high" | "medium" | "low"; quote?: string };
 type Party = { name: string; kind: "org" | "person"; type?: string; website?: string; linkedin?: string };
 
 const run = process.argv[2];
@@ -82,47 +82,6 @@ function newDoc(path: string, schema: string, value: Record<string, unknown>) {
   return d;
 }
 
-/** Insert a key into a map at its schema position, leaving every other key untouched. */
-function insertKey(d: Document, map: YAMLMap, key: string, value: unknown, order: string[] = STARTUP_KEY_ORDER) {
-  const pair = d.createPair(key, value);
-  const at = order.indexOf(key);
-  const idx = at < 0 ? -1 : map.items.findIndex((p) => order.indexOf(String((p.key as { value?: unknown })?.value ?? p.key)) > at);
-  if (idx < 0) map.items.push(pair);
-  else map.items.splice(idx, 0, pair);
-}
-const get = (m: YAMLMap, k: string): unknown => m.get(k, true);
-const plain = (v: unknown) => (v && typeof v === "object" && "toJSON" in (v as object) ? (v as { toJSON(): unknown }).toJSON() : v);
-
-const slug = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-const normName = (s: string) => s.toLowerCase().replace(/&/g, "and").replace(/\b(inc|llc|lp|ltd|the)\b\.?/g, "").replace(/[^a-z0-9]/g, "");
-const host = (u?: string) => {
-  try {
-    return u ? new URL(u).host.replace(/^www\./, "") : "";
-  } catch {
-    return "";
-  }
-};
-
-/** Source key for a fact inside one file's `sources:` map; reuses the key when the URL is already there. */
-function sourceKey(d: Document, p: Prov) {
-  const root = d.contents as YAMLMap;
-  let map = get(root, "sources") as YAMLMap | undefined;
-  if (!isMap(map)) {
-    insertKey(d, root, "sources", {}, [...STARTUP_KEY_ORDER, "sources"]);
-    map = get(root, "sources") as YAMLMap;
-  }
-  for (const pair of map.items) {
-    const v = plain(pair.value) as { url?: string };
-    if (v?.url === p.source_url) return String((pair.key as { value?: unknown })?.value ?? pair.key);
-  }
-  const base = slug(`${p.publisher || host(p.source_url) || "source"}${p.published ? `-${p.published.slice(0, 7)}` : ""}`) || "source";
-  const keys = new Set(map.items.map((x) => String((x.key as { value?: unknown })?.value ?? x.key)));
-  let k = base;
-  for (let n = 2; keys.has(k); n++) k = `${base}-${n}`;
-  map.items.push(d.createPair(k, Object.fromEntries(Object.entries({ url: p.source_url, title: p.source_title || p.source_url, publisher: p.publisher, kind: p.source_kind ?? (p.publisher && host(p.source_url).includes(slug(p.publisher).split("-")[0]) ? "company" : "press"), published: p.published, retrieved: p.retrieved }).filter(([, v]) => v !== undefined))));
-  return k;
-}
-
 /* 2. Investor and person resolution */
 const investorBy = { host: new Map<string, string>(), name: new Map<string, string>() };
 for (const i of store.investors) {
@@ -179,7 +138,6 @@ for (const d of docs)
     for (const [k, f] of Object.entries(s.fields)) if (f) e.fields.set(k, [...(e.fields.get(k) ?? []), f as FieldFact]);
     staged.set(s.id, e);
   }
-const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 /** URLs compare after normalising: lower-case host, no default port, no trailing slash; for a website, www. is the bare domain. */
 function normUrl(v: string, website = false) {
   try {
@@ -409,18 +367,6 @@ if (discovery.length) {
   notes.push(`discovery: ${discovery.length} entries → ${queue.length} unique, ${queued} to enrich (${queue.filter((q) => q.needs_site_check).length} flagged needs_site_check), written to enrich-queue.json`);
 }
 
-/**
- * Stage follows from the latest sourced round: Pre-seed / Seed / Series A–C map to themselves, Series D and
- * later and Growth to "Series D+", anything unnamed (Other, Debt, Grant) to "Undisclosed". Never a separate fact.
- */
-function stageFromRounds(rounds: { round: string; date: string }[]) {
-  const latest = [...rounds].sort((a, b) => b.date.localeCompare(a.date))[0];
-  if (!latest) return undefined;
-  if (["Pre-seed", "Seed", "Series A", "Series B", "Series C"].includes(latest.round)) return latest.round as "Pre-seed" | "Seed" | "Series A" | "Series B" | "Series C";
-  if (/^Series [D-G]$|^Growth$/.test(latest.round)) return "Series D+" as const;
-  return "Undisclosed" as const;
-}
-
 /* 6c. Promote: a touched discovered startup that now meets the inclusion rules becomes tracked; one that
    does not stays discovered with the unmet rules in its review list. --no-promote skips this. */
 if (!process.argv.includes("--no-promote")) {
@@ -433,43 +379,10 @@ if (!process.argv.includes("--no-promote")) {
   for (const id of touched) {
     const d = open.get(dataPath("startups", `${id}.yaml`));
     if (!d) continue;
-    const root = d.contents as YAMLMap;
-    if (plain(root.get("tier")) !== "discovered") continue;
-    const parsed = StartupFile.safeParse(d.toJSON());
-    if (!parsed.success) {
-      notes.push(`startups/${id}: not promoted, file does not validate yet (${parsed.error.issues[0]?.path.join(".")}: ${parsed.error.issues[0]?.message})`);
-      continue;
-    }
-    const x = parsed.data;
-    // Stage follows from the sourced rounds when the run did not state it.
-    const derivedStage = x.stage ?? stageFromRounds(x.rounds);
-    const unmet: string[] = [];
-    if (x.status !== "active") unmet.push(`exited (${x.status})`);
-    if (x.founded === undefined) unmet.push("no sourced founding year");
-    else if (x.founded < MIN_FOUNDED) unmet.push(`pre-${MIN_FOUNDED} (founded ${x.founded})`);
-    if (!x.rounds.length) unmet.push("no sourced round");
-    else if (!signals(x, investorsById).length) unmet.push("no inclusion signal");
-
-    const review = (plain(root.get("review")) as string[] | undefined) ?? [];
-    const kept = review.filter((r) => !r.startsWith("not promoted: ") && r !== "needs description");
-    // A missing description does not block promotion; it is flagged for enrich instead.
-    if (!x.description) kept.push("needs description");
-    if (!unmet.length) {
-      root.set("tier", "tracked");
-      if (!x.stage && derivedStage) insertKey(d, root, "stage", derivedStage);
-      if (!same(kept, review)) {
-        if (root.get("review") === undefined) insertKey(d, root, "review", kept);
-        else root.set("review", kept);
-      }
-      promotion.promoted.push(id);
-    } else {
-      const next = [...kept, ...unmet.map((u) => `not promoted: ${u}`)];
-      if (!same(next, review)) {
-        if (root.get("review") === undefined) insertKey(d, root, "review", next);
-        else root.set("review", next);
-      }
-      promotion.held.push(`${id} (${unmet.join("; ")})`);
-    }
+    const r = promoteDoc(d, investorsById);
+    if (r.result === "promoted") promotion.promoted.push(id);
+    else if (r.result === "held") promotion.held.push(`${id} (${r.unmet.join("; ")})`);
+    else if (r.result === "invalid") notes.push(`startups/${id}: not promoted, ${r.note}`);
   }
 }
 

@@ -39,19 +39,19 @@ Editors that support the YAML language server pick up the schema from each file'
 The tracker covers startups people in the industry would want to follow, not every company that exists. A startup is included only if **all** of these hold:
 
 1. **Private, independent and operating.** Companies that are acquired, listed or shut down stay in the data with `status` and `exit`, and drop out of the active tables.
-2. **Founded in 2016 or later.**
+2. **Founded in 2016 or later.** With no sourced founding year, a top-accelerator batch year counts (YC "Winter 2025" = 2025), stored as `founded` with `founded_basis: accelerator_batch` and the program page as its source. It never replaces a directly sourced year; a batch before 2016 means pre-2016.
 3. **Builds a product**, not services, consulting or an agency.
-4. **At least one public source confirms a funding round.**
+4. **At least one public source confirms a funding round**, or a top-accelerator program page lists the company (the program counts as backing).
 
 And at least **one signal**:
 
 - **a.** ≥ $5M raised with a recognised institutional investor (a venture fund or corporate venture arm);
-- **b.** a top accelerator (Y Combinator, Techstars, a16z speedrun, Neo, South Park Commons, Entrepreneur First, HF0…) **and** a round raised since;
+- **b.** a top accelerator (Y Combinator, Techstars, a16z speedrun, Neo, South Park Commons, Entrepreneur First, HF0, Antler; the list is `TOP_ACCELERATORS` in `src/data/inclusion.ts`). No later round needed. The program goes under `programs:`, sourced to the program page; it appears as a round only when that page states the terms;
 - **c.** real press coverage (TechCrunch, The Information, Bloomberg, Reuters, FT, WSJ, Forbes, Fortune, Axios, CNBC…).
 
-A widely used product is **not** required. Each category aims for about 30 startups, ranked by total raised, then by recent momentum (a round in the last 12 months).
+A widely used product is **not** required. Entries start as `tier: discovered` and become `tracked` when the rules pass (`npm run data:programs` records accelerator programs from discovery evidence; `npm run data:promote` re-runs promotion).
 
-`npm run data:check` enforces what it can: the founding year (missing years are flagged as warnings), at least one sourced round, at least one signal (a: raised plus an investor file; b: an accelerator program plus a later round; c: a source whose publisher is on the outlet list in `src/data/inclusion.ts`), and `exit` details for any non-active status. Product-versus-services and independence are judged in review.
+`npm run data:check` enforces what it can: the founding year (missing years are flagged as warnings), at least one sourced round or top-accelerator program, at least one signal (a: raised plus an investor file; b: a top-accelerator program; c: a source whose publisher is on the outlet list in `src/data/inclusion.ts`), and `exit` details for any non-active status. Product-versus-services and independence are judged in review.
 
 Every company considered for a category, included or not, is logged in `data/candidates/<category>.yaml` with the decision and the reason, so nobody researches the same rejection twice.
 

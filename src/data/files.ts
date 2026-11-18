@@ -74,6 +74,7 @@ export const StartupFile = z.strictObject({
   category: slug.describe("Primary category id from data/categories.yaml"),
   tags: z.array(z.string().regex(/^[a-z0-9 &+.-]+$/)).default([]),
   founded: z.number().int().min(1900).max(2100).optional(),
+  founded_basis: z.enum(["accelerator_batch"]).optional().describe("Set when founded is the top-accelerator batch year (Samuel ruling 2026-11-18); its source is the program page in field_sources.founded"),
   hq: z.string().optional(),
   stage: z.enum(STARTUP_STAGES).optional().describe("Required for tracked"),
   logo,
@@ -176,4 +177,4 @@ export type LeadsDoc = z.infer<typeof LeadsFile>;
 export type SourceDoc = z.infer<typeof SourceDef>;
 
 /** Key order for writing files, so diffs stay small and stable. */
-export const STARTUP_KEY_ORDER = ["tier", "id", "name", "legal_name", "one_liner", "description", "category", "tags", "founded", "hq", "stage", "status", "exit", "logo", "valuation_usd_m", "total_raised_usd_m", "links", "ats", "news_query", "last_verified", "source", "confidence", "found_via", "review", "field_sources", "people", "rounds", "programs", "headcount", "press", "sources"];
+export const STARTUP_KEY_ORDER = ["tier", "id", "name", "legal_name", "one_liner", "description", "category", "tags", "founded", "founded_basis", "hq", "stage", "status", "exit", "logo", "valuation_usd_m", "total_raised_usd_m", "links", "ats", "news_query", "last_verified", "source", "confidence", "found_via", "review", "field_sources", "people", "rounds", "programs", "headcount", "press", "sources"];
