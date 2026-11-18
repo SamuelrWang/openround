@@ -50,6 +50,8 @@ review:
   - "alt: Series D 2022-04-26 amount = 165 (https://news.google.com/rss/search?q=Upside+cash+back+app+raises+funding)"
   - "note: No 2025-2026 funding round found; latest is April 2022 $165M (Series D label from database) (https://www.restaurantbusinessonline.com/technology/upside-raises-165m-cash-back-restaurant-app)"
   - "note: Founders not named in sources opened this run; company states founding in 2016. (https://www.upside.com/newsroom/news-coverage/this-cash-back-app-aims-to-save-shoppers-hundreds-of-dollars-a-year-on-gas-groceries-and-eating-out)"
+  - "note: Valuation $1.5B stated without pre/post; omitted. Snippet: $65M equity plus $100M debt financing from General Catalyst, existing investors Bessemer and Builders VC participating. (https://www.upside.com/newsroom/press-releases/upside-rebrands-as-upside-raises-165m-series-d-to-transform-brick-and-mortar-commerce)"
+  - "note: Alt: $35M, Bessemer lead (aggregator profile, unopened); CB Insights dates it 2020-08-28. Amount and lead conflict. (https://www.cbinsights.com/company/getupside/financials)"
 field_sources:
   founded: upside
   description: upside
@@ -68,12 +70,19 @@ people:
     founder: false
     source: technical-ly
     confidence: medium
+  - person: rick-mcphee
+    role: Co-founder and Chief Information Officer
+    founder: true
+    source: upside-2
+    confidence: high
 rounds:
   - round: Series D
     date: 2022-04-26
     amount_usd_m: 65
     leads: []
-    investors: []
+    investors:
+      - bessemer-venture-partners
+      - builders-vc
     source: built-in-2022-04
     confidence: medium
   - round: Debt
@@ -83,6 +92,13 @@ rounds:
     investors:
       - general-catalyst
     source: built-in-2022-04
+    confidence: medium
+  - round: Series C
+    date: 2020-09
+    amount_usd_m: 47.5
+    leads: []
+    investors: []
+    source: forge-global
     confidence: medium
 sources:
   upside-com:
@@ -109,4 +125,16 @@ sources:
     publisher: Built In
     kind: press
     published: 2022-04-27
+    retrieved: 2026-11-18
+  forge-global:
+    url: https://forgeglobal.com/getupside_ipo
+    title: GetUpside IPO
+    publisher: Forge Global
+    kind: database
+    retrieved: 2026-11-18
+  upside-2:
+    url: https://www.upside.com/team
+    title: https://www.upside.com/team
+    publisher: Upside
+    kind: company
     retrieved: 2026-11-18
