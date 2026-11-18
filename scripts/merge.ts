@@ -171,6 +171,11 @@ for (const [id, e] of staged) {
   let d = doc(path);
   if (!d) {
     if (existsSync(path)) continue; // non-canonical, noted above
+    // Archived (the known cut): never re-created silently; restore first if the new facts qualify it.
+    if (existsSync(dataPath("archive", "startups", `${id}.yaml`))) {
+      notes.push(`startups/${id}: archived, not merged; if this run's facts qualify it, npm run data:unarchive ${id} and merge again`);
+      continue;
+    }
     const missing = REQUIRED_NEW.filter((k) => !agreed.has(k));
     if (missing.length) {
       notes.push(`startups/${id}: not created, missing sourced ${missing.join(", ")}`);

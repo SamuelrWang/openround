@@ -31,11 +31,11 @@ export interface Issue {
   message: string;
 }
 
-function files(dir: string) {
+export function files(dir: string) {
   return existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".yaml")).sort().map((f) => join(dir, f)) : [];
 }
 
-function read<T>(file: string, schema: z.ZodType<T>, errors: Issue[]): T | null {
+export function read<T>(file: string, schema: z.ZodType<T>, errors: Issue[]): T | null {
   let raw: unknown;
   try {
     raw = parse(readFileSync(file, "utf8"));
@@ -76,6 +76,7 @@ export function loadStore(root = process.cwd(), opts: { strict?: boolean } = {})
   const webHost = (u?: string) => (u ? u.toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/[/?#].*$/, "") : undefined);
 
   const personById = new Map(people.map((x) => [x.d.id, x.d]));
+  const archivedIds = new Set(files(join(dir, "archive", "startups")).map((f) => basename(f, ".yaml")));
   /** Every fact's source key must exist; every source should be cited. */
   function citations(f: string, sources: Record<string, unknown>, keys: [string, string][]) {
     const used = new Set(keys.map(([, k]) => k));
@@ -167,7 +168,7 @@ export function loadStore(root = process.cwd(), opts: { strict?: boolean } = {})
     if (!cats.has(d.category)) err(f, "category", `"${d.category}" is not in data/categories.yaml`);
     if (basename(f, ".yaml") !== d.category) err(f, "category", "must match the file name");
     d.items.forEach((c, i) => {
-      if (c.decision === "included" && (!c.startup || !ids.has(c.startup))) err(f, `items.${i}.startup`, `included candidate needs a startup id that exists in data/startups/`);
+      if (c.decision === "included" && (!c.startup || !(ids.has(c.startup) || archivedIds.has(c.startup)))) err(f, `items.${i}.startup`, `included candidate needs a startup id that exists in data/startups/`);
     });
   }
 
@@ -212,3 +213,4 @@ export function loadStore(root = process.cwd(), opts: { strict?: boolean } = {})
 }
 
 export const formatIssue = (i: Issue) => `${relative(process.cwd(), i.file)}${i.path ? ` › ${i.path}` : ""}: ${i.message}`;
+

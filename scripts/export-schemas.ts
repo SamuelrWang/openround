@@ -2,7 +2,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { z } from "zod";
 import { StagingFile } from "../src/data/staging";
-import { CandidatesFile, CategoriesFile, InvestorFile, LeadsFile, NewsFile, PersonFile, RolesFile, StartupFile } from "../src/data/files";
+import { ArchivedPersonFile, ArchivedStartupFile, CandidatesFile, CategoriesFile, InvestorFile, LeadsFile, NewsFile, PersonFile, RolesFile, StartupFile } from "../src/data/files";
 
 const out: [string, z.ZodType][] = [
   ["startup", StartupFile],
@@ -14,6 +14,8 @@ const out: [string, z.ZodType][] = [
   ["leads", LeadsFile],
   ["candidates", CandidatesFile],
   ["staging", StagingFile],
+  ["archived-startup", ArchivedStartupFile],
+  ["archived-person", ArchivedPersonFile],
 ];
 mkdirSync("schemas", { recursive: true });
 for (const [name, schema] of out) {

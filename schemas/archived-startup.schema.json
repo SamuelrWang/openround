@@ -1,0 +1,632 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "tier": {
+      "default": "tracked",
+      "description": "tracked: full, sourced profile that meets the inclusion rules · discovered: found and sourced (name, website, one-liner) but not yet enriched",
+      "type": "string",
+      "enum": [
+        "tracked",
+        "discovered"
+      ]
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "URL slug; must match the file name; never changes"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "legal_name": {
+      "description": "As filed with regulators; used for Form D search",
+      "type": "string"
+    },
+    "one_liner": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 90
+    },
+    "description": {
+      "description": "Two short paragraphs separated by a blank line, sourced; flagged \"needs description\" in review when missing",
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Primary category id from data/categories.yaml"
+    },
+    "tags": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9 &+.-]+$"
+      }
+    },
+    "founded": {
+      "type": "integer",
+      "minimum": 1900,
+      "maximum": 2100
+    },
+    "founded_basis": {
+      "description": "Set when founded is the top-accelerator batch year (Samuel ruling 2026-11-18); its source is the program page in field_sources.founded",
+      "type": "string",
+      "enum": [
+        "accelerator_batch"
+      ]
+    },
+    "hq": {
+      "type": "string"
+    },
+    "stage": {
+      "description": "Required for tracked",
+      "type": "string",
+      "enum": [
+        "Pre-seed",
+        "Seed",
+        "Series A",
+        "Series B",
+        "Series C",
+        "Series D+",
+        "Public",
+        "Acquired",
+        "Undisclosed"
+      ]
+    },
+    "logo": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "pattern": "^logos\\/(startups|investors|archive)\\/[a-z0-9-]+\\.(svg|png)$"
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "retrieved": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      },
+      "required": [
+        "file",
+        "source_url",
+        "retrieved"
+      ],
+      "additionalProperties": false
+    },
+    "status": {
+      "default": "active",
+      "description": "Exited companies stay in the data and leave the active tables",
+      "type": "string",
+      "enum": [
+        "active",
+        "acquired",
+        "public",
+        "shut-down"
+      ]
+    },
+    "exit": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "description": "e.g. Acquired by X; Listed on NYSE"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "Key into this file's sources"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        }
+      },
+      "required": [
+        "date",
+        "note",
+        "source",
+        "confidence"
+      ],
+      "additionalProperties": false
+    },
+    "valuation_usd_m": {
+      "description": "Latest post-money, US$ millions",
+      "type": "number",
+      "minimum": 0
+    },
+    "total_raised_usd_m": {
+      "type": "number",
+      "minimum": 0,
+      "description": "US$ millions"
+    },
+    "links": {
+      "type": "object",
+      "properties": {
+        "website": {
+          "type": "string",
+          "format": "uri"
+        },
+        "careers": {
+          "type": "string",
+          "format": "uri"
+        },
+        "x": {
+          "type": "string",
+          "format": "uri"
+        },
+        "linkedin": {
+          "type": "string",
+          "format": "uri"
+        },
+        "instagram": {
+          "type": "string",
+          "format": "uri"
+        },
+        "github": {
+          "type": "string",
+          "format": "uri"
+        },
+        "youtube": {
+          "type": "string",
+          "format": "uri"
+        },
+        "other": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      },
+      "required": [
+        "website"
+      ],
+      "additionalProperties": false
+    },
+    "ats": {
+      "description": "Public job board read by collect:roles",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "greenhouse",
+            "lever",
+            "ashby",
+            "workable",
+            "rippling",
+            "other",
+            "none"
+          ]
+        },
+        "board": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "type",
+        "board"
+      ],
+      "additionalProperties": false
+    },
+    "news_query": {
+      "description": "News search phrase when the name alone is ambiguous",
+      "type": "string"
+    },
+    "last_verified": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "source": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Key into this file's sources"
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "found_via": {
+      "description": "Directories, lists or news where the startup was found",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "retrieved": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "required": [
+          "label",
+          "url",
+          "retrieved"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "review": {
+      "description": "Open questions for a reviewer, e.g. category_unsure, has_parent, conflict",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "field_sources": {
+      "description": "Per-field sources written by data:merge, e.g. founded: crunchbase-2026-01; overrides `source` for that field",
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$",
+        "description": "Key into this file's sources"
+      }
+    },
+    "people": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "person": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "description": "Person id from data/people/"
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "founder": {
+            "type": "boolean"
+          },
+          "from": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+          },
+          "to": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$",
+            "description": "Key into this file's sources"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          }
+        },
+        "required": [
+          "person",
+          "role",
+          "founder",
+          "source",
+          "confidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "rounds": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "round": {
+            "type": "string",
+            "enum": [
+              "Pre-seed",
+              "Seed",
+              "Series A",
+              "Series B",
+              "Series C",
+              "Series D",
+              "Series E",
+              "Series F",
+              "Series G",
+              "Growth",
+              "Debt",
+              "Grant",
+              "Other"
+            ]
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+          },
+          "amount_usd_m": {
+            "type": "number",
+            "minimum": 0,
+            "description": "US$ millions"
+          },
+          "valuation_usd_m": {
+            "type": "number",
+            "minimum": 0,
+            "description": "US$ millions"
+          },
+          "valuation_basis": {
+            "type": "string",
+            "enum": [
+              "post",
+              "pre"
+            ]
+          },
+          "leads": {
+            "default": [],
+            "description": "Ids that led or co-led: investors (data/investors/) or people investing personally (data/people/)",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            }
+          },
+          "investors": {
+            "default": [],
+            "description": "Other participants: investor or person ids",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            }
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$",
+            "description": "Key into this file's sources"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          }
+        },
+        "required": [
+          "round",
+          "date",
+          "source",
+          "confidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "programs": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "program": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "description": "Investor id of an accelerator or incubator"
+          },
+          "batch": {
+            "type": "string"
+          },
+          "year": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$",
+            "description": "Key into this file's sources"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          }
+        },
+        "required": [
+          "program",
+          "source",
+          "confidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "headcount": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+          },
+          "count": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$",
+            "description": "Key into this file's sources"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          }
+        },
+        "required": [
+          "date",
+          "count",
+          "source",
+          "confidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "press": {
+      "default": [],
+      "description": "Company announcements, features, podcasts, videos",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+          },
+          "headline": {
+            "type": "string",
+            "minLength": 1
+          },
+          "outlet": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "news",
+              "press",
+              "podcast",
+              "feature",
+              "video"
+            ]
+          },
+          "retrieved": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "required": [
+          "date",
+          "headline",
+          "url",
+          "type",
+          "retrieved"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "sources": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$",
+        "description": "Key into this file's sources"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "company",
+              "press",
+              "registry",
+              "database",
+              "ats",
+              "feed",
+              "manual"
+            ]
+          },
+          "published": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+          },
+          "retrieved": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "required": [
+          "url",
+          "title",
+          "kind",
+          "retrieved"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "archived_reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "archived_on": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "one_liner",
+    "category",
+    "links",
+    "last_verified",
+    "source",
+    "confidence",
+    "sources",
+    "archived_reason",
+    "archived_on"
+  ],
+  "additionalProperties": false
+}

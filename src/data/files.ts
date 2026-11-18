@@ -14,7 +14,7 @@ const money = z.number().nonnegative().describe("US$ millions");
 const sourceKey = z.string().regex(/^[a-z0-9-]+$/).describe("Key into this file's sources");
 const cited = { source: sourceKey, confidence: z.enum(CONFIDENCE) };
 /** Written by collect:logos. The image is the owner's trademark, stored in public/logos/ (not CC BY). */
-const logo = z.strictObject({ file: z.string().regex(/^logos\/(startups|investors)\/[a-z0-9-]+\.(svg|png)$/), source_url: url, retrieved: day }).optional();
+const logo = z.strictObject({ file: z.string().regex(/^logos\/(startups|investors|archive)\/[a-z0-9-]+\.(svg|png)$/), source_url: url, retrieved: day }).optional();
 
 export const SourceDef = z.strictObject({
   url,
@@ -165,6 +165,12 @@ export const CandidatesFile = z.strictObject({
     }),
   ),
 });
+
+/** data/archive/: startups cut from the site (Samuel ruling 2026-11-18: unknown YC-only companies) and people
+ *  whose only startup was cut. Same file plus why and when; never loaded by the site. */
+const archived = { archived_reason: z.string().min(1), archived_on: day };
+export const ArchivedStartupFile = StartupFile.extend(archived);
+export const ArchivedPersonFile = PersonFile.extend(archived);
 
 export type StartupDoc = z.infer<typeof StartupFile>;
 export type CandidatesDoc = z.infer<typeof CandidatesFile>;
