@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: fin-tech
 name: Fin
 one_liner: Moves money between users, bank accounts and crypto rails
@@ -11,6 +11,9 @@ category: crypto
 tags:
   - stablecoins
   - payments
+founded: 2022
+hq: New York
+stage: Seed
 links:
   website: https://www.fin.tech/
   x: https://x.com/findotcom_
@@ -38,12 +41,15 @@ review:
   - "note: Earlier round under TipLink name, per search summary of cnyes/chaincatcher; Fin formerly TipLink. (https://www.chaincatcher.com/en/article/2232868)"
   - "note: Alternative founder names: Expa lists Nabeel Alamgir and Mustafa Dar as founders of Fin; a 2026 Fortune piece covers a $20M seed. Search results conflict on whether fin.com and the Citadel-alumni Fin are the same entity. (https://www.expa.com/companies/fin/)"
   - "note: Search snippet says Fin was formerly TipLink; site footer says Tiplink Corp. (d.b.a Fin). Not confirmed on an opened page. (https://cointelegraph.com/news/fin-capital-stablecoin-payments-app-citadel-team-fortune-reports)"
-  - "not promoted: no sourced founding year"
+  - "note: Fortune (2025-12-03) reports the $17M; Pulse 2.0 says Series A, Crypto Briefing says seed. Existing record has Seed; label conflicts. Fin formerly TipLink; founders Ian Krotinsky (CEO) and Aashiq Dheeraj per search summary. (https://fortune.com/2025/12/03/former-citadel-employees-raise-17-million-for-fin/)"
+  - "note: Fin is the December 2025 rebrand of TipLink per aggregator coverage; Fortune reports Fin raised $17M led by Pantera. (https://fortune.com/2025/12/03/former-citadel-employees-raise-17-million-for-fin/)"
 field_sources:
   description: fin
   links.x: fin
   links.linkedin: fin
   links.careers: fin-tech
+  founded: cb-insights
+  hq: cb-insights
 people:
   - person: ian-krotinsky
     role: Co-founder
@@ -65,6 +71,16 @@ rounds:
       - sequoia-capital
       - samsung-next
     source: fortune-2025-12
+    confidence: medium
+  - round: Series A
+    date: 2025-12-03
+    amount_usd_m: 17
+    leads:
+      - pantera-capital
+    investors:
+      - sequoia-capital
+      - samsung-next
+    source: fintech-global-2025-12
     confidence: medium
   - round: Seed
     date: 2023-02
@@ -104,4 +120,17 @@ sources:
     publisher: cnyes
     kind: press
     published: 2023-02
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/tiplink
+    title: https://www.cbinsights.com/company/tiplink
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  fintech-global-2025-12:
+    url: https://fintech.global/2025/12/04/stablecoin-payments-firm-fin-secures-17m-funding-round/
+    title: Stablecoin payments firm Fin secures $17m funding round
+    publisher: FinTech Global
+    kind: press
+    published: 2025-12-03
     retrieved: 2026-11-18
