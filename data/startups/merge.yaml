@@ -1,18 +1,27 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: merge
 name: Merge
 one_liner: Universal context platform connecting AI agents to company data and tools
+description: |-
+  Merge describes itself as the leading provider of agentic tools and customer-facing integrations. Its products are Merge Unified, a single API for customer-facing integrations, and Merge Agent Handler, which gives AI agents access to third-party tools.
+
+  The company's about page says Merge began in 2020 and lists a Series B of $55M with Accel, Addition and NEA as backers.
 category: developer-tools
 tags:
   - unified-api
   - integrations
+founded: 2020
+stage: Series B
 logo:
   file: logos/startups/merge.png
   source_url: https://cdn.prod.website-files.com/624b192df0b0151225c10026/67cb6c3945b154c3c4a413d1_Webclip.png
   retrieved: 2026-11-18
+total_raised_usd_m: 74.5
 links:
   website: https://www.merge.dev/
+  x: https://twitter.com/merge_api
+  linkedin: https://www.linkedin.com/company/merge-api/
 last_verified: 2026-11-17
 source: merge-dev
 confidence: high
@@ -21,9 +30,65 @@ found_via:
     url: https://www.accel.com/companies
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Merge blog pages for Series A/B give no date; dates from TechCrunch/PR Newswire listing URLs in search results (Series A 2021-11-03, Series B 2022-10-24). (https://techcrunch.com/2022/10/24/merge-raises-55m-series-b-for-its-unified-api/amp)"
+  - "note: NEA blog says it led the seed 'in 2020'; Merge/TechCrunch date it May 2021. ZoomInfo lists NEA+Addition as Series A leads; company names Addition. (https://www.nea.com/blog/a-unified-api-platform-to-drive-the-future-of-integrations)"
+  - "note: Total as of Oct 2022 Series B announcement; later rounds not found."
+  - "note: About page names Shensi Ding and Gil Feig as founders without titles; role recorded generically. (https://www.merge.dev/about)"
+  - "note: HQ not stated on site (offices in San Francisco, New York, Berlin); hq not recorded. (https://www.merge.dev/about)"
+field_sources:
+  founded: merge
+  total_raised_usd_m: merge-2022-10
+  description: merge
+  links.x: merge
+  links.linkedin: merge
+people:
+  - person: shensi-ding
+    role: Founder
+    founder: true
+    source: merge
+    confidence: high
+  - person: gil-feig
+    role: Founder
+    founder: true
+    source: merge
+    confidence: high
+rounds:
+  - round: Series B
+    date: 2022-10-24
+    amount_usd_m: 55
+    leads:
+      - accel
+    investors:
+      - nea
+      - addition
+    source: merge-2022-10
+    confidence: high
+  - round: Series A
+    date: 2021-11-03
+    amount_usd_m: 15
+    leads:
+      - addition
+    investors:
+      - nea
+      - jean-denis-greze
+      - alex-solomon
+      - harry-stebbings
+      - packy-mccormick
+    source: merge-2021-11
+    confidence: high
+  - round: Seed
+    date: 2021-05-17
+    amount_usd_m: 4.5
+    leads:
+      - nea
+    investors:
+      - greg-schott
+      - matthew-prince
+      - tim-junio
+      - matt-kraning
+      - ben-herman
+    source: techcrunch-2021-05
+    confidence: high
 sources:
   merge-dev:
     url: https://www.merge.dev/
@@ -31,3 +96,30 @@ sources:
     publisher: merge.dev
     kind: company
     retrieved: 2026-11-18
+  merge:
+    url: https://www.merge.dev/about
+    title: https://www.merge.dev/about
+    publisher: Merge
+    kind: company
+    retrieved: 2026-11-17
+  merge-2022-10:
+    url: https://www.merge.dev/blog/announcing-merges-55-million-series-b
+    title: https://www.merge.dev/blog/announcing-merges-55-million-series-b
+    publisher: Merge
+    kind: company
+    published: 2022-10-24
+    retrieved: 2026-11-17
+  techcrunch-2021-05:
+    url: https://techcrunch.com/2021/05/17/merge-raises-4-5m-to-help-b2b-companies-build-customer-facing-integrations
+    title: Merge raises $4.5M to help B2B companies build customer-facing integrations
+    publisher: TechCrunch
+    kind: press
+    published: 2021-05-17
+    retrieved: 2026-11-17
+  merge-2021-11:
+    url: https://www.merge.dev/blog/company/announcing-our-$15-million-series-a-and-expanded-partnerships
+    title: Announcing our $15 million Series A and expanded partnerships
+    publisher: Merge
+    kind: company
+    published: 2021-11-03
+    retrieved: 2026-11-17
