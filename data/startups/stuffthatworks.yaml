@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: stuffthatworks
 name: StuffThatWorks
 one_liner: Community-driven research platform for sharing health experiences
@@ -10,6 +10,9 @@ description: |-
 category: healthcare
 tags:
   - community-research
+founded: 2018
+hq: Tel Aviv, Israel
+stage: Undisclosed
 logo:
   file: logos/startups/stuffthatworks.png
   source_url: https://www.stuffthatworks.health/favicon-512.png
@@ -26,10 +29,27 @@ found_via:
 review:
   - category_unsure
   - "note: Founder names, founded year, HQ not found. Headline from Jerusalem Post says a Waze founding member started the site. (https://news.google.com/rss/search?q=StuffThatWorks+founder+founded)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Founders and HQ rest on directory pages only; current CEO not confirmed on company site. (https://app.fundz.net/companies/stuffthatworks)"
 field_sources:
   description: calcalist-via-google-news
+  founded: parsers-vc-search-snippet
+  hq: fundz
+people:
+  - person: yael-elish
+    role: Founder
+    founder: true
+    source: marketscreener
+    confidence: medium
+  - person: yossi-synett
+    role: Founder
+    founder: true
+    source: marketscreener-2
+    confidence: medium
+  - person: julie-a-ross
+    role: Chief Executive Officer
+    founder: false
+    source: fundz
+    confidence: medium
 rounds:
   - round: Other
     date: 2020-07-23
@@ -37,6 +57,16 @@ rounds:
     leads: []
     investors: []
     source: calcalist-2020-07
+    confidence: medium
+  - round: Seed
+    date: 2020-07-23
+    amount_usd_m: 9
+    leads: []
+    investors:
+      - bessemer-venture-partners
+      - 83north
+      - ofek-ventures
+    source: techcrunch
     confidence: medium
 sources:
   stuffthatworks-health:
@@ -57,4 +87,34 @@ sources:
     publisher: Calcalist
     kind: press
     published: 2020-07-23
+    retrieved: 2026-11-18
+  parsers-vc-search-snippet:
+    url: https://parsers.vc/startup/stuffthatworks.health/
+    title: https://parsers.vc/startup/stuffthatworks.health/
+    publisher: Parsers.vc (search snippet)
+    kind: database
+    retrieved: 2026-11-18
+  fundz:
+    url: https://app.fundz.net/companies/stuffthatworks
+    title: https://app.fundz.net/companies/stuffthatworks
+    publisher: Fundz
+    kind: database
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2020/07/23/stuffthatworks-nabs-9m-for-crowdsourced-insights-on-health-conditions
+    title: StuffThatWorks nabs $9M for crowdsourced insights on health conditions
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-18
+  marketscreener:
+    url: https://uk.marketscreener.com/insider/YAEL-ELISH-A0HXE8/
+    title: https://uk.marketscreener.com/insider/YAEL-ELISH-A0HXE8/
+    publisher: MarketScreener
+    kind: database
+    retrieved: 2026-11-18
+  marketscreener-2:
+    url: https://uk.marketscreener.com/insider/YOSSI-SYNETT-A325M2/
+    title: https://uk.marketscreener.com/insider/YOSSI-SYNETT-A325M2/
+    publisher: MarketScreener
+    kind: database
     retrieved: 2026-11-18

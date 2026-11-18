@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: tomorrow-health
 name: Tomorrow Health
 one_liner: Delivers medical care in patients' homes instead of hospitals
@@ -11,7 +11,9 @@ category: healthcare
 tags:
   - home-care
   - hospital-at-home
+founded: 2018
 hq: New York, NY
+stage: Series B
 logo:
   file: logos/startups/tomorrow-health.png
   source_url: https://cdn.prod.website-files.com/5e7dd8d070cf6c6a828d95b4/5e7dd8d070cf6ca5638d95f5_webclip.png
@@ -33,16 +35,23 @@ review:
   - "note: Founded year not stated on home.tomorrowhealth.com; site appears operating. Investors listed there: Bond, a16z, Obvious, Sound Ventures, Box Group. (https://home.tomorrowhealth.com/)"
   - "note: Lead BOND per Fierce Healthcare headline 2022-07-05. (https://news.google.com/rss/search?q=Tomorrow+Health+raised+Series)"
   - "note: No founded year found. (https://home.tomorrowhealth.com/)"
-  - "not promoted: no sourced founding year"
+  - "note: Dealroom and PitchBook give 2019; CB Insights/SP Edge 2018 used. Series B led by Andreessen Horowitz with Obvious Ventures, BoxGroup. No 2023-2026 round found. (https://www.businesswire.com/news/home/20220629005173/en)"
+  - "note: Daily Dropout profile gives 2017 as founded year. (https://dailydropout.substack.com/p/tomorrow-health-bringing-healthcare)"
 field_sources:
   description: home-tomorrowhealth-com
   hq: home-tomorrowhealth-com
+  founded: cb-insights-search-snippet
 people:
   - person: vijay-kedar
     role: Co-Founder and CEO
     founder: true
     source: home-tomorrowhealth-com
     confidence: high
+  - person: gabe-flateman
+    role: Co-founder
+    founder: true
+    source: coverager
+    confidence: medium
 rounds:
   - round: Series B
     date: 2022-06-29
@@ -71,5 +80,17 @@ sources:
     url: https://news.google.com/rss/search?q=Tomorrow+Health+raised+Series
     title: Tomorrow Health Raises $60 Million Series B to Scale Quality Home-Based Care
     publisher: Business Wire
+    kind: press
+    retrieved: 2026-11-18
+  cb-insights-search-snippet:
+    url: https://www.cbinsights.com/investor/tomorrow-health
+    title: https://www.cbinsights.com/investor/tomorrow-health
+    publisher: CB Insights (search snippet)
+    kind: database
+    retrieved: 2026-11-18
+  coverager:
+    url: https://coverager.com/tomorrow-health-raises-25-million/
+    title: https://coverager.com/tomorrow-health-raises-25-million/
+    publisher: Coverager
     kind: press
     retrieved: 2026-11-18

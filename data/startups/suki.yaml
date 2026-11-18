@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: suki
 name: Suki
 one_liner: Ambient clinical intelligence automating clinical documentation
@@ -11,6 +11,9 @@ category: healthcare
 tags:
   - clinical-documentation
   - ambient-ai
+founded: 2017
+hq: Redwood City, CA
+stage: Series D+
 logo:
   file: logos/startups/suki.svg
   source_url: https://www.suki.ai/icon.svg?suki=ai
@@ -26,11 +29,13 @@ found_via:
     url: https://news.crunchbase.com/venture/biggest-funding-rounds-investors-scaled-back-ai-biotech-modal/
     retrieved: 2026-11-17
 review:
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: ensun.io lists founded 2016; CB Insights 2017 used. One outlet dates Series E 2026-10-12. Total raised stated as 'more than $250M' per search summary of Fierce, not entered. (https://ensun.io/company/suki-649c729498e2d648be04ff3b)"
+  - "note: Co-founder lists vary across directories (Anshu Sharma also named); MarketScreener lists Menlo Park HQ. (https://wellfound.com/company/sukihq)"
 field_sources:
   description: suki
   links.linkedin: suki
+  founded: cb-insights-search-snippet
+  hq: employbl
 people:
   - person: punit-soni
     role: Founder & CEO
@@ -42,12 +47,23 @@ people:
     founder: false
     source: suki
     confidence: high
+  - person: karthik-rajan
+    role: Co-founder
+    founder: true
+    source: wellfound
+    confidence: medium
 rounds:
   - round: Series E
     date: 2026-10-13
     amount_usd_m: 90
     leads: []
-    investors: []
+    investors:
+      - healthier-capital
+      - crosslink-capital
+      - hercules-capital
+      - zoom-ventures
+      - philips-ventures
+      - venrock
     source: healthcare-dive-2026-10
     confidence: medium
   - round: Series D
@@ -90,4 +106,22 @@ sources:
     publisher: Healthcare Dive
     kind: press
     published: 2026-10-13
+    retrieved: 2026-11-18
+  cb-insights-search-snippet:
+    url: https://www.cbinsights.com/company/robin2
+    title: https://www.cbinsights.com/company/robin2
+    publisher: CB Insights (search snippet)
+    kind: database
+    retrieved: 2026-11-18
+  employbl:
+    url: https://employbl.com/companies/Suki
+    title: https://employbl.com/companies/Suki
+    publisher: Employbl
+    kind: database
+    retrieved: 2026-11-18
+  wellfound:
+    url: https://wellfound.com/company/sukihq
+    title: https://wellfound.com/company/sukihq
+    publisher: Wellfound
+    kind: database
     retrieved: 2026-11-18

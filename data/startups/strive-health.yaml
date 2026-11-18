@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: strive-health
 name: Strive Health
 one_liner: Value-based kidney care delivery for CKD and ESRD patients
@@ -11,7 +11,9 @@ category: healthcare
 tags:
   - kidney-care
   - value-based
+founded: 2018
 hq: Denver, CO
+stage: Series D+
 logo:
   file: logos/startups/strive-health.png
   source_url: https://strivehealth.com/wp-content/themes/bigdrop-theme/dist/images/favicons/apple-icon.png
@@ -30,12 +32,14 @@ found_via:
 review:
   - "note: Headline gives $1.8B valuation, pre/post not stated. Healthcare IT Today (2025-10-13) labels it Series D. (https://news.google.com/rss/search?q=Strive+Health+kidney+raises)"
   - "note: citybiz 2021-03-17: 'Strive Health Raises $140 Million'. (https://news.google.com/rss/search?q=Strive+Health+kidney+raises)"
-  - "not promoted: no sourced founding year"
+  - "note: Series D $550M = $300M equity + $250M debt per search summary; existing record amount kept. Totals differ: CB Insights $936M, Bouncewatch $386M. (https://pulse2.com/strive-health-550-million-raised-for-expanding-value-based-kidney-care-nationwide)"
+  - "note: Directory listing giving 2026 as founded year ignored as auto-generated. (https://www.startuphub.ai/startups/strivehealth.md)"
 field_sources:
   description: strive-health
   hq: strivehealth-com
   links.careers: strivehealth-com
   links.linkedin: strivehealth-com
+  founded: strive-health-search-snippet
 people:
   - person: chris-riopelle
     role: Co-Founder and CEO
@@ -47,6 +51,11 @@ people:
     founder: true
     source: strive-health
     confidence: high
+  - person: bob-badal
+    role: Co-founder; Chief Revenue Officer at founding
+    founder: true
+    source: redpoint
+    confidence: medium
 rounds:
   - round: Series D
     date: 2025-09-09
@@ -54,6 +63,15 @@ rounds:
     leads: []
     investors: []
     source: modern-healthcare-2025-09
+    confidence: medium
+  - round: Series C
+    date: 2023-05
+    amount_usd_m: 166
+    leads:
+      - nea
+    investors:
+      - cvs-health-ventures
+    source: mobihealthnews
     confidence: medium
   - round: Series B
     date: 2021-03-12
@@ -82,4 +100,22 @@ sources:
     publisher: Modern Healthcare
     kind: press
     published: 2025-09-09
+    retrieved: 2026-11-18
+  strive-health-search-snippet:
+    url: https://strivehealth.com/news/strive-health-turns-seven-our-journey-to-transform-kidney-care-continues/
+    title: https://strivehealth.com/news/strive-health-turns-seven-our-journey-to-transform-kidney-care-continues/
+    publisher: Strive Health (search snippet)
+    kind: company
+    retrieved: 2026-11-18
+  mobihealthnews:
+    url: https://mobihealthnews.com/node/153131
+    title: Strive Health scores $166M to scale value-based kidney care
+    publisher: MobiHealthNews
+    kind: press
+    retrieved: 2026-11-18
+  redpoint:
+    url: https://redpoint.com/companies/strive-health
+    title: https://redpoint.com/companies/strive-health
+    publisher: Redpoint
+    kind: database
     retrieved: 2026-11-18
