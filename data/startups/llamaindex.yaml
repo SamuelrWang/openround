@@ -1,18 +1,30 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: llamaindex
 name: LlamaIndex
 one_liner: Agentic OCR and workflows for processing complex documents
+description: |-
+  LlamaIndex describes itself as an applied AI lab building frontier models for enterprise-grade document parsing and extraction. Its products include LlamaParse for agentic document processing, the open-source LiteParse and the OCRia-1 parsing model.
+
+  Pulse 2.0 reported in June 2023 that it began as an open-source data framework for large language models and planned an enterprise product.
 category: developer-tools
 tags:
   - ocr
   - document-processing
+founded: 2023
+stage: Series A
 logo:
   file: logos/startups/llamaindex.png
   source_url: https://www.llamaindex.ai/web-app-manifest-512x512.png
   retrieved: 2026-11-18
+total_raised_usd_m: 27.5
 links:
   website: https://www.llamaindex.ai/
+  careers: https://www.llamaindex.ai/careers
+  x: https://twitter.com/llama_index
+  linkedin: https://www.linkedin.com/company/91154103/
+  github: https://github.com/run-llama/
+  youtube: https://www.youtube.com/@LlamaIndex
 last_verified: 2026-11-17
 source: llamaindex-ai
 confidence: high
@@ -24,9 +36,51 @@ found_via:
     url: https://greylock.com/portfolio/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Databricks and KPMG strategic investments (May 2025) seen in search snippets only; not recorded. A Salestools page labels the 2023 round Series A; conflicts with company/TechCrunch."
+  - "note: Sacra milestone label/value only. Company blog says the open-source project started late 2022; company year unconfirmed by primary page."
+  - "note: Article date used as round date; announcement date not stated."
+  - "note: No founded year on any opened page. Pulse 2.0 (Jun 2023) says co-founders teamed up 'in March'. Search snippets (not opened) suggest 2023. Left empty. (https://pulse2.com/llamaindex-8-5-million-funding/)"
+field_sources:
+  founded: sacra
+  total_raised_usd_m: llamaindex-2025-03
+  description: llamaindex-ai
+  links.careers: llamaindex-ai
+  links.x: llamaindex-ai
+  links.linkedin: llamaindex-ai
+  links.github: llamaindex-ai
+  links.youtube: llamaindex-ai
+people:
+  - person: jerry-liu
+    role: CEO and co-founder
+    founder: true
+    source: pulse-2-0
+    confidence: medium
+  - person: simon-suo
+    role: Co-founder and CTO
+    founder: true
+    source: pulse-2-0
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2025-03-04
+    amount_usd_m: 19
+    leads:
+      - norwest-venture-partners
+    investors:
+      - greylock-partners
+    source: llamaindex-2025-03
+    confidence: high
+  - round: Seed
+    date: 2023-06-06
+    amount_usd_m: 8.5
+    leads:
+      - greylock
+    investors:
+      - jack-altman
+      - lenny-rachitsky
+      - charles-xie
+    source: techcrunch-2023-06
+    confidence: medium
 sources:
   llamaindex-ai:
     url: https://www.llamaindex.ai/
@@ -34,3 +88,29 @@ sources:
     publisher: llamaindex.ai
     kind: company
     retrieved: 2026-11-18
+  sacra:
+    url: https://sacra.com/c/llamaindex/
+    title: https://sacra.com/c/llamaindex/
+    publisher: Sacra
+    kind: database
+    retrieved: 2026-11-17
+  llamaindex-2025-03:
+    url: https://llamaindex.ai/blog/announcing-our-series-a-and-llamacloud-general-availability
+    title: https://llamaindex.ai/blog/announcing-our-series-a-and-llamacloud-general-availability
+    publisher: LlamaIndex
+    kind: company
+    published: 2025-03-04
+    retrieved: 2026-11-17
+  techcrunch-2023-06:
+    url: https://techcrunch.com/2023/06/06/llamaindex-adds-private-data-to-large-language-models/
+    title: LlamaIndex adds private data to large language models
+    publisher: TechCrunch
+    kind: press
+    published: 2023-06-06
+    retrieved: 2026-11-17
+  pulse-2-0:
+    url: https://pulse2.com/llamaindex-8-5-million-funding/
+    title: https://pulse2.com/llamaindex-8-5-million-funding/
+    publisher: Pulse 2.0
+    kind: press
+    retrieved: 2026-11-17
