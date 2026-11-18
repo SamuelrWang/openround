@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: vertice
 name: Vertice
 one_liner: AI procurement platform with agentic workflows and expert buyers
@@ -11,6 +11,9 @@ category: enterprise-software
 tags:
   - procurement
   - ai
+founded: 2021
+hq: London
+stage: Series C
 logo:
   file: logos/startups/vertice.png
   source_url: https://cdn.prod.website-files.com/66150678cd4993ceaf346c7e/6628fc08bb66cd23452e115d_2.png
@@ -32,13 +35,15 @@ review:
   - "note: Series A $26M reported May 2022 (FF News / GetLatka headlines); founding year not found on any opened page. (https://news.google.com/rss/search?q=Vertice+procurement+raises)"
   - "note: Same round also reported as EUR 47.9M by EU-Startups and TechCrunch headline 'Vertice bags $50M'; headlines only, lead investors not read. (https://news.google.com/rss/search?q=Vertice+procurement+raises)"
   - "note: No founding year or founder status stated on company pages; about page lists Eldar Tuvey and Roy Tuvey both as CEO. (https://www.vertice.one/about-us)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Series A: TechCrunch says 83North and Bessemer co-led; Startupim lists 83North alone. Series B also reported as EUR 23M; USD 25M used. Databases report ~$101M total. (https://startupim.com/company/vertice-technology-inc)"
+  - "note: A job listing says Eldar co-founded Vertice in 2022; others say 2021. (https://app.welcometothejungle.com/companies/Vertice)"
 field_sources:
   description: vertice-one
   links.careers: vertice-one
   links.x: vertice-one
   links.linkedin: vertice-one
+  founded: cb-insights
+  hq: procurement-magazine
 people:
   - person: eldar-tuvey
     role: CEO
@@ -55,8 +60,28 @@ rounds:
     date: 2025-01-22
     amount_usd_m: 50
     leads: []
-    investors: []
+    investors:
+      - 83north
+      - lakestar
+      - bessemer-venture-partners
     source: pr-newswire-via-google-news-headline-list
+    confidence: medium
+  - round: Series B
+    date: 2024-01
+    amount_usd_m: 25
+    leads:
+      - 83north
+      - bessemer-venture-partners
+    investors: []
+    source: vertice-2024-01
+    confidence: high
+  - round: Series A
+    date: 2022-05
+    amount_usd_m: 26
+    leads:
+      - 83north
+    investors: []
+    source: techcrunch-2024-01
     confidence: medium
 sources:
   vertice-one:
@@ -76,4 +101,30 @@ sources:
     title: https://www.vertice.one/about-us
     publisher: Vertice
     kind: company
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/vertice
+    title: https://www.cbinsights.com/company/vertice
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  procurement-magazine:
+    url: https://procurementmag.com/company-reports/how-vertice-is-simplifying-procurement
+    title: https://procurementmag.com/company-reports/how-vertice-is-simplifying-procurement
+    publisher: Procurement Magazine
+    kind: press
+    retrieved: 2026-11-18
+  techcrunch-2024-01:
+    url: https://techcrunch.com/?p=2652950
+    title: Vertice Series B coverage (TechCrunch, cites prior $26M round)
+    publisher: TechCrunch
+    kind: press
+    published: 2024-01
+    retrieved: 2026-11-18
+  vertice-2024-01:
+    url: https://www.vertice.one/inside-saas/vertice-series-b-funding
+    title: Announcing our Series B funding
+    publisher: Vertice
+    kind: company
+    published: 2024-01
     retrieved: 2026-11-18

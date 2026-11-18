@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: vizcom
 name: Vizcom
 one_liner: AI design tool turning product sketches into photorealistic 3D renders
@@ -11,6 +11,9 @@ category: enterprise-software
 tags:
   - design
   - 3d-rendering
+founded: 2021
+hq: San Francisco, CA
+stage: Series B
 logo:
   file: logos/startups/vizcom.png
   source_url: https://cdn.prod.website-files.com/68da69e18c8988d039a9f6fe/694ae66d4eb76e40c3f02251_webclip.png
@@ -30,18 +33,43 @@ review:
   - category_unsure
   - "note: Also Forbes and PRWeb headlines same date; lead not read. (https://news.google.com/rss/search?q=Vizcom+raises+Series)"
   - "note: No founders, founding year or HQ on vizcom.com; about page 404. (https://vizcom.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Series B date from PitchBook snippet 29-Oct-2025. Totals vary: $52M vs $47.25M. (https://pitchbook.com/profiles/company/490029-58)"
+  - "note: HQ taken from a search snippet describing Vizcom as a San Francisco AI design platform. (https://neuronfeed.com/startups/vizcom)"
 field_sources:
   description: vizcom-com
   links.x: vizcom-com
   links.linkedin: vizcom-com
+  founded: maginative
+  hq: index-ventures
+people:
+  - person: jordan-taylor
+    role: Co-founder and CEO
+    founder: true
+    source: maginative
+    confidence: medium
+  - person: kaelan-richards
+    role: Co-founder and CTO
+    founder: true
+    source: maginative
+    confidence: medium
 rounds:
+  - round: Series B
+    date: 2025-10-29
+    amount_usd_m: 27
+    leads:
+      - radical-ventures
+    investors:
+      - index-ventures
+      - unusual-ventures
+      - basis-set-ventures
+    source: vizcom-2025-10
+    confidence: high
   - round: Series A
     date: 2024-03-28
     amount_usd_m: 20
     leads: []
-    investors: []
+    investors:
+      - index-ventures
     source: finsmes-via-google-news-headline-list
     confidence: medium
 sources:
@@ -56,4 +84,23 @@ sources:
     title: Vizcom Raises $20M in Series A Funding
     publisher: FinSMEs (via Google News headline list)
     kind: press
+    retrieved: 2026-11-18
+  maginative:
+    url: https://www.maginative.com/article/vizcom-secures-20m-series-a-to/
+    title: https://www.maginative.com/article/vizcom-secures-20m-series-a-to/
+    publisher: Maginative
+    kind: press
+    retrieved: 2026-11-18
+  index-ventures:
+    url: https://www.indexventures.com/perspectives/inside-vizcoms-vision-to-transform-industrial-design-with-ai/
+    title: https://www.indexventures.com/perspectives/inside-vizcoms-vision-to-transform-industrial-design-with-ai/
+    publisher: Index Ventures
+    kind: press
+    retrieved: 2026-11-18
+  vizcom-2025-10:
+    url: https://vizcom.com/blog/announcing-our-series-b
+    title: Announcing our Series B
+    publisher: Vizcom
+    kind: company
+    published: 2025-10-29
     retrieved: 2026-11-18

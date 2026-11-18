@@ -1,12 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: vantaca
 name: Vantaca
 one_liner: AI-first HOA management software for community association management companies
+description: |-
+  Vantaca sells software for community association (HOA) management companies, covering accounting, communications and workflow for managing associations.
+
+  CB Insights lists a $300M round on 2025-10-15, and the company is based in Wilmington, North Carolina.
 category: enterprise-software
 tags:
   - hoa
   - property-management
+founded: 2016
+hq: Wilmington, NC
+stage: Series D+
 logo:
   file: logos/startups/vantaca.png
   source_url: https://www.vantaca.com/hubfs/VantacaLogo-New-Final_Mark.png
@@ -24,17 +31,31 @@ found_via:
 review:
   - "note: Valuation basis (pre/post) not stated; investors not named in snippet. William Blair headline mentions Cove Hill Partners transaction, role unclear. (https://news.google.com/rss/articles/CMigwFBVV95cUxNX240Yy1wSGV0b0dhUFVvYW5SMnZDazdPNjNsbEJuZ05PYU83SjJUcWRVcTBjcTJndGhFSWhzenh3alM0WHBUVkdNYzhwS1REenFhd1lGUjBDb2J4NlBVSjFqOVVHN21mVDlPWWhwc0dGUkJVUWpURVc3MFdnaXdKOFZxcw?oc=5)"
   - "note: vantaca.com about page 404; no founder, founded or HQ found this session. (https://www.vantaca.com/about)"
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Valuation $1.25B, pre/post not stated. Founded ~2018 per a CEO interview mentioned in search snippet, unconfirmed on a page (https://founderpath.com/resources/ben-currin-vantaca-hoa-software-500-customers). Cove Hill Partners described as Boston private equity firm. (https://www.hypepotamus.com/vantaca-north-carolina-unicorn-2025/)"
 field_sources:
   valuation_usd_m: pr-newswire
+  description: cb-insights
+  founded: cb-insights
+  hq: wilmingtonbiz
+people:
+  - person: dave-sweyer
+    role: Founder
+    founder: true
+    source: vantaca
+    confidence: medium
+  - person: ben-currin
+    role: CEO
+    founder: false
+    source: founderpath
+    confidence: medium
 rounds:
   - round: Growth
     date: 2025-10-15
     amount_usd_m: 300
     leads: []
-    investors: []
+    investors:
+      - cove-hill-partners
+      - jmi-equity
     source: pr-newswire
     confidence: medium
 sources:
@@ -49,4 +70,28 @@ sources:
     title: https://news.google.com/rss/articles/CMi5AFBVV95cUxNQ3RZYjBNd2VHR3FkRFo0cWViQ3BIVkt4OEpxM0lmWFI4bGJwcnB4LTVCbDhNbjBfNmpWZnZZVU4zZzQzN1JPQ1Ewbk8yelA4bG1kOU5ETHBmaWpDYklDYnd3OVVETXRHcldMQllPT3RxUThNWVhiWFZkcXhReVBpejJzaGtNNjh2VVM0Y1BFUkJseHhGc045RGo5RVJnd2FkOERlbkZndXdpX2xBTUxCa3V0TkpWclQ5dXlJZWtMZWc2NlE0cXE1R2JENW5SU3JJTl9pdjZ3MzhmUTRYTXpvZEl1VTQ?oc=5
     publisher: PR Newswire
     kind: company
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/vantaca/people
+    title: https://www.cbinsights.com/company/vantaca/people
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  wilmingtonbiz:
+    url: https://www.wilmingtonbiz.com/technology/2019/12/20/vantaca_logs_into_growth/19791
+    title: https://www.wilmingtonbiz.com/technology/2019/12/20/vantaca_logs_into_growth/19791
+    publisher: WilmingtonBiz
+    kind: press
+    retrieved: 2026-11-18
+  vantaca:
+    url: https://www.vantaca.com/leadership
+    title: https://www.vantaca.com/leadership
+    publisher: Vantaca
+    kind: company
+    retrieved: 2026-11-18
+  founderpath:
+    url: https://founderpath.com/resources/ben-currin-vantaca-hoa-software-500-customers
+    title: https://founderpath.com/resources/ben-currin-vantaca-hoa-software-500-customers
+    publisher: Founderpath
+    kind: press
     retrieved: 2026-11-18

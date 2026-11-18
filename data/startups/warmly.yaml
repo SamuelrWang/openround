@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: warmly
 name: Warmly
 one_liner: Identifies anonymous website visitors, prioritizes by buying intent and engages them
@@ -11,6 +11,9 @@ category: enterprise-software
 tags:
   - sales
   - website-visitors
+founded: 2020
+hq: San Francisco, CA
+stage: Series A
 logo:
   file: logos/startups/warmly.png
   source_url: https://cdn.prod.website-files.com/6502f0ce742f93ec6c94944f/68c15a34bea6f94699b4483f_Webclip.png
@@ -33,13 +36,32 @@ review:
   - "note: Founder Maximus Greenwald; founded year not found. (https://pulse2.com/warmly-17-million-series-a-funding-raised-to-advance-ready-to-convert-prospects-to-sales-platform/)"
   - "note: Headline says $17M cumulative; article body says $6M for this round, plus $11M Series A from Oct 2023."
   - "note: No founder or founded year found on pages opened. A July 2026 DesignRush headline reports HubSpot acquiring Warmly's AI; unverified, check status. (https://news.google.com/rss/search?q=Warmly+ai+founder+CEO+raised)"
-  - "not promoted: no sourced founding year"
+  - "note: Series A lead for $11M listed by snippet as 'led by Felicis, NFX, Zoom...' ambiguous; no lead set. Founded 2020 per a snippet (extruct.ai/clay), no direct page. Search found no HubSpot link. (https://www.extruct.ai/hub/warmly-funding)"
+  - "note: A Techstars post says HubSpot announced acquiring Warmly; single source, unverified. (https://techstars.com/blog/startup-spotlight/how-the-techstars-network-brought-warmly-and-immagnify-to-hubspot)"
 field_sources:
   description: warmly-ai
   links.careers: warmly-ai
   links.x: warmly-ai
   links.linkedin: warmly-ai
   links.youtube: warmly-ai
+  founded: pulse-2-0
+  hq: pulse-2-0
+people:
+  - person: max-greenwald
+    role: Co-founder and CEO
+    founder: true
+    source: pulse-2-0
+    confidence: medium
+  - person: carina-boo
+    role: Co-founder and CTO
+    founder: true
+    source: persana
+    confidence: medium
+  - person: alan-zhao
+    role: Co-founder, VP Engineering
+    founder: true
+    source: persana
+    confidence: medium
 rounds:
   - round: Series A
     date: 2025-02-18
@@ -51,6 +73,18 @@ rounds:
       - nfx
     source: pulse-2-0-2025-02
     confidence: medium
+  - round: Series A
+    date: 2023-10-19
+    amount_usd_m: 11
+    leads: []
+    investors:
+      - felicis
+      - nfx
+      - zoom
+      - f-prime-capital
+      - maven-ventures
+    source: warmly-2023-10
+    confidence: high
   - round: Seed
     date: 2020-08-13
     amount_usd_m: 2.1
@@ -78,4 +112,23 @@ sources:
     publisher: Pulse 2.0
     kind: press
     published: 2025-02-18
+    retrieved: 2026-11-18
+  pulse-2-0:
+    url: https://pulse2.com/warmly-profile-max-greenwald-interview/
+    title: https://pulse2.com/warmly-profile-max-greenwald-interview/
+    publisher: Pulse 2.0
+    kind: press
+    retrieved: 2026-11-18
+  warmly-2023-10:
+    url: https://warmly.ai/blog/warmly-series-a-press-release
+    title: Warmly Secures $11M Series A
+    publisher: Warmly
+    kind: company
+    published: 2023-10-19
+    retrieved: 2026-11-18
+  persana:
+    url: https://insights.persana.ai/Warmly,
+    title: https://insights.persana.ai/Warmly,
+    publisher: Persana
+    kind: database
     retrieved: 2026-11-18

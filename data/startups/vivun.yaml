@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: vivun
 name: Vivun
 one_liner: AI teammates built by codifying expert knowledge into structured systems
@@ -11,6 +11,9 @@ category: enterprise-software
 tags:
   - ai-teammates
   - reasoning
+founded: 2019
+hq: Oakland, CA
+stage: Series C
 logo:
   file: logos/startups/vivun.png
   source_url: https://cdn.prod.website-files.com/68424a45023d688185720fd0/69bd55750bda8d37d34b6a23_Untitled%20design%20(20).png
@@ -31,11 +34,13 @@ found_via:
 review:
   - "note: About page lists investors Menlo Ventures, Salesforce Ventures, Tiger Global, Unusual Ventures, Atlassian Ventures, Accel; no rounds, amounts or founding year. (https://www.vivun.com/about)"
   - "note: About page refers to a founding team without naming founders; founding year and HQ not stated. (https://www.vivun.com/about)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: MediaPost headline says $75M; amount left off since not read on page. Total $131M per a third-party snippet. (https://www.mediapost.com/publications/article/374023/b2b-salestech-platform-vivun-raises-75-million-in.html)"
+  - "note: Some profiles give founded 2018. (https://simplify.jobs/c/Vivun)"
 field_sources:
   description: vivun
   links.linkedin: vivun-com
+  founded: cb-insights
+  hq: zoominfo
 people:
   - person: matt-darrow
     role: CEO
@@ -46,6 +51,27 @@ people:
     role: CTO
     founder: false
     source: vivun
+    confidence: high
+rounds:
+  - round: Series C
+    date: 2022-05
+    leads:
+      - salesforce-ventures
+    investors:
+      - tiger-global-2
+    source: mediapost
+    confidence: medium
+  - round: Series B
+    date: 2021-02-10
+    amount_usd_m: 35
+    leads:
+      - menlo-ventures
+    investors:
+      - salesforce-ventures
+      - atlassian-ventures-2
+      - accel
+      - unusual-ventures
+    source: vivun-2021-02
     confidence: high
 sources:
   vivun-com:
@@ -59,4 +85,29 @@ sources:
     title: https://www.vivun.com/about
     publisher: Vivun
     kind: company
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/vivun
+    title: https://www.cbinsights.com/company/vivun
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  zoominfo:
+    url: https://www.zoominfo.com/c/vivun/464686093
+    title: https://www.zoominfo.com/c/vivun/464686093
+    publisher: ZoomInfo
+    kind: database
+    retrieved: 2026-11-18
+  vivun-2021-02:
+    url: https://www.vivun.com/vivun-announces-series-b-led-by-menlo-ventures-with-strategic-investment-from-salesforce-and-atlassian
+    title: Vivun Announces Series B Led by Menlo Ventures
+    publisher: Vivun
+    kind: company
+    published: 2021-02-10
+    retrieved: 2026-11-18
+  mediapost:
+    url: https://www.mediapost.com/publications/article/374023/b2b-salestech-platform-vivun-raises-75-million-in.html
+    title: B2B SalesTech Platform Vivun Raises $75 Million In New Funding
+    publisher: MediaPost
+    kind: press
     retrieved: 2026-11-18

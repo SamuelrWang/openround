@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: visor
 name: Visor
 one_liner: Bi-directional Jira integration with custom views for team alignment
@@ -11,6 +11,9 @@ category: enterprise-software
 tags:
   - jira
   - integration
+founded: 2016
+hq: New York, NY
+stage: Seed
 logo:
   file: logos/startups/visor.png
   source_url: https://visor.us/wp-content/themes/avenue/assets/images/appicons/appstore.png
@@ -32,13 +35,15 @@ review:
   - wikidata_name_match_would_drop_pre_2016
   - "note: Nothing found; visor.us/about 404. Wikidata name-match flag unresolved. (https://visor.us/)"
   - "note: Founding year and HQ not stated on site. (https://visor.us/team/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: HQ disagrees: CB Insights Wilmington, VCBacked New York. CB Insights dates a later round 2022-08-01 (https://www.cbinsights.com/company/visor-3/financials), unverified. Wikidata name match is a different entity likely; company says founded 2016 per Enterprise Times. (https://www.cbinsights.com/company/visor-3)"
+  - "note: CB Insights lists Wilmington, Delaware (likely registered-agent address). (https://www.cbinsights.com/company/visor-3)"
 field_sources:
   description: visor-us
   links.careers: visor-us
   links.x: visor-us
   links.linkedin: visor-us
+  founded: visor-2
+  hq: visor-2
 people:
   - person: michael-yaroshefsky
     role: Founder & CEO
@@ -49,6 +54,19 @@ people:
     role: Head of Engineering
     founder: false
     source: visor
+    confidence: high
+rounds:
+  - round: Seed
+    date: 2021-09-29
+    amount_usd_m: 5
+    leads:
+      - general-catalyst
+    investors:
+      - bessemer-venture-partners
+      - craft-ventures
+      - converge-venture-partners
+      - m13-ventures
+    source: visor-2021-09
     confidence: high
 sources:
   visor-us:
@@ -62,4 +80,17 @@ sources:
     title: https://visor.us/team/
     publisher: Visor
     kind: company
+    retrieved: 2026-11-18
+  visor-2:
+    url: https://partners.visor.us/messaging-communications
+    title: https://partners.visor.us/messaging-communications
+    publisher: Visor
+    kind: company
+    retrieved: 2026-11-18
+  visor-2021-09:
+    url: https://visor.us/visor-announces-5-million-of-seed-funding-and-the-launch-of-the-worlds-most-connected-spreadsheet-to-democratize-internal-application-building
+    title: Visor announces $5 million of seed funding
+    publisher: Visor
+    kind: company
+    published: 2021-09-29
     retrieved: 2026-11-18

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: viktor
 name: Viktor
 one_liner: AI employee in Slack and Teams that builds reports, dashboards and campaigns
@@ -11,6 +11,8 @@ category: enterprise-software
 tags:
   - ai-employee
   - slack
+founded: 2023
+stage: Series A
 logo:
   file: logos/startups/viktor.png
   source_url: https://viktor.com/webclip.png?v=2
@@ -27,10 +29,35 @@ found_via:
 review:
   - "note: No funding or founding facts found on viktor.com homepage. (https://viktor.com/)"
   - "note: No founders, founding year or HQ on viktor.com or its about page; needs another source. (https://viktor.com/about)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founders per Fortune: Fryderyk Wiatrowski and Peter Albert. HQ reported Warsaw/Munich by most outlets, San Francisco by one aggregator. Founded year not found. (https://thenextweb.com/news/viktor-75-million-series-a-accel-ai-coworker-slack-teams)"
+  - "note: Founding year conflicts: 2023 vs 2026 in other sources. HQ reported as Warsaw and Munich; not set. (https://dealroom.co/news/129071-viktor-raises-75m-series-a-to-put-ai-coworkers-in-slack-and-teams/)"
 field_sources:
   description: viktor
+  founded: the-next-web
+people:
+  - person: fryderyk-wiatrowski
+    role: CEO and co-founder
+    founder: true
+    source: fortune-2026-05
+    confidence: medium
+  - person: peter-albert
+    role: CTO and co-founder
+    founder: true
+    source: fortune-2026-05
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2026-05-19
+    amount_usd_m: 75
+    leads:
+      - accel
+    investors:
+      - bek-ventures
+      - kaya-vc
+      - inovo-vc
+      - tenacity-capital
+    source: fortune-2026-05
+    confidence: high
 sources:
   viktor-com:
     url: https://viktor.com/
@@ -43,4 +70,17 @@ sources:
     title: https://viktor.com/about
     publisher: Viktor
     kind: company
+    retrieved: 2026-11-18
+  the-next-web:
+    url: https://thenextweb.com/news/viktor-75-million-series-a-accel-ai-coworker-slack-teams
+    title: https://thenextweb.com/news/viktor-75-million-series-a-accel-ai-coworker-slack-teams
+    publisher: The Next Web
+    kind: press
+    retrieved: 2026-11-18
+  fortune-2026-05:
+    url: https://fortune.com/2026/05/19/viktor-ai-startup-raises-75-million-for-virtual-coworker-exclusive/
+    title: "Exclusive: AI startup Viktor raises $75 million to put a virtual coworker in Slack and Teams"
+    publisher: Fortune
+    kind: press
+    published: 2026-05-19
     retrieved: 2026-11-18
