@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: lumen
 name: Lumen
 one_liner: Solar and battery broker turning unused commercial building space into revenue
@@ -11,6 +11,9 @@ category: energy-climate
 tags:
   - solar
   - commercial-real-estate
+founded: 2021
+hq: San Francisco, California
+stage: Series A
 logo:
   file: logos/startups/lumen.png
   source_url: https://cdn.prod.website-files.com/69ce56f183ed2e53dada70ed/69d9493a9960666a925e7b5b_Black%20-%20256x256.png
@@ -30,19 +33,34 @@ found_via:
 review:
   - "note: Site shows 'Backed by' logos: Lowercarbon Capital, Designer Fund, Moxxie; no amounts or rounds found. (https://www.getlumen.com/about)"
   - "note: No founder named on getlumen.com; founding year, HQ not stated. (https://www.getlumen.com/about)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founded 2021 per Caplight; job aggregator says 2019 (https://rejobs.org/en/renewable-energy-jobs/employer/lumen-energy). (https://www.caplight.com/company/getlumen)"
+  - "note: Caplight lists a Series A extension 2026-02-17 and total $19.93M (amounts gated); Climatetech List says $15M total. Round date July 2024 from a job-site snippet. (https://www.climatetechlist.com/company/lumen-energy)"
 field_sources:
   description: lumen-energy
   links.careers: getlumen-com
   links.linkedin: getlumen-com
   links.youtube: getlumen-com
+  founded: caplight
+  hq: caplight
 people:
   - person: peter-light
     role: CEO
     founder: false
     source: lumen-energy
     confidence: high
+rounds:
+  - round: Series A
+    date: 2024-07
+    amount_usd_m: 11
+    leads:
+      - lowercarbon-capital
+    investors:
+      - ajax-strategies
+      - designer-fund
+      - nuveen
+      - bridge-investment-group
+    source: facilities-dive
+    confidence: medium
 sources:
   getlumen-com:
     url: https://www.getlumen.com/
@@ -55,4 +73,16 @@ sources:
     title: https://www.getlumen.com/about
     publisher: Lumen Energy
     kind: company
+    retrieved: 2026-11-18
+  caplight:
+    url: https://www.caplight.com/company/getlumen
+    title: https://www.caplight.com/company/getlumen
+    publisher: Caplight
+    kind: database
+    retrieved: 2026-11-18
+  facilities-dive:
+    url: https://www.facilitiesdive.com/news/lumen-energy-series-a-solar-power-purchase-agreement-tool/693142/
+    title: https://www.facilitiesdive.com/news/lumen-energy-series-a-solar-power-purchase-agreement-tool/693142/
+    publisher: Facilities Dive
+    kind: press
     retrieved: 2026-11-18

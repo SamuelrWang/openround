@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: kettle
 name: Kettle
 one_liner: Wildfire risk modeling and underwriting platform for insurers
@@ -11,6 +11,9 @@ category: energy-climate
 tags:
   - wildfire
   - insurance
+founded: 2020
+hq: San Francisco, California
+stage: Series A
 logo:
   file: logos/startups/kettle.svg
   source_url: https://ourkettle.com/favicon.svg?_cchid=b26268c577ff7e2f417e988489eebe41
@@ -32,10 +35,14 @@ review:
   - category_unsure
   - "note: Founded year not stated on pages opened; left empty. Founders named: Andrew Engler, Nathaniel Manning. (https://www.artemis.bm/news/wildfire-reinsurance-insurtech-kettle-raises-25m-series-a/)"
   - "note: Team page lists no founders; founded year and HQ not stated. (https://ourkettle.com/company/)"
-  - "not promoted: no sourced founding year"
+  - "note: Founded year not stated on any page seen. (https://techcrunch.com/2021/11/19/kettle-books-25m-for-its-reinsurance-platform-against-fire-and-other-catastrophes)"
+  - "note: No round after Series A found in 2025-2026 search."
+  - "note: Founding year 2020 (early 2020) per search summary; another source says 2019. (https://thefuturestate.substack.com/p/kettle-wildfire-reinsurance)"
 field_sources:
   description: ourkettle-com
   links.careers: ourkettle-com
+  founded: coverager
+  hq: coverager
 people:
   - person: isaac-espinoza
     role: Chief Executive Officer
@@ -47,6 +54,16 @@ people:
     founder: false
     source: kettle
     confidence: high
+  - person: andrew-engler
+    role: Co-founder and CEO
+    founder: true
+    source: coverager
+    confidence: medium
+  - person: nathaniel-manning
+    role: Co-founder and COO
+    founder: true
+    source: coverager
+    confidence: medium
 rounds:
   - round: Series A
     date: 2021-11-19
@@ -60,8 +77,21 @@ rounds:
       - valor-equity-partners
       - dcvc
       - lowercarbon-capital
+      - valor
     source: artemis-2021-11
     confidence: high
+  - round: Seed
+    date: 2020-10
+    amount_usd_m: 4.71
+    leads:
+      - true-ventures
+    investors:
+      - acrew-capital
+      - homebrew
+      - anthemis
+      - inspired-capital
+    source: bermuda-reinsurance-magazine
+    confidence: medium
 sources:
   ourkettle-com:
     url: https://ourkettle.com/
@@ -81,4 +111,16 @@ sources:
     title: https://ourkettle.com/company/
     publisher: Kettle
     kind: company
+    retrieved: 2026-11-18
+  coverager:
+    url: https://coverager.com/kettle-raises-25-million/
+    title: https://coverager.com/kettle-raises-25-million/
+    publisher: Coverager
+    kind: press
+    retrieved: 2026-11-18
+  bermuda-reinsurance-magazine:
+    url: https://www.bermudareinsurancemagazine.com/news/insurtech-startup-kettle-secures-seed-funding-sets-sights-on-wildfire-reinsurance-6228
+    title: https://www.bermudareinsurancemagazine.com/news/insurtech-startup-kettle-secures-seed-funding-sets-sights-on-wildfire-reinsurance-6228
+    publisher: Bermuda Reinsurance Magazine
+    kind: press
     retrieved: 2026-11-18

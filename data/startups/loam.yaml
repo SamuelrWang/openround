@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: loam
 name: Loam
 one_liner: Farmer-focused carbon projects building stable soil carbon in cropping and mixed farming
@@ -11,6 +11,9 @@ category: energy-climate
 tags:
   - soil-carbon
   - agriculture
+founded: 2019
+hq: Orange, New South Wales
+stage: Series B
 logo:
   file: logos/startups/loam.png
   source_url: https://www.loambio.com/app/themes/loam-website/public/dist/img/favicons/apple-touch-icon.png?id=7b4831a463c8c37c9c94176689b6eea8
@@ -33,12 +36,15 @@ review:
   - "note: Co-lead per TNGlobal headline 'co-led by Lowercarbon Capital and Wollemi Capital'; CEFC headline says A$105M Series B. (https://news.google.com/rss/search?q=Loam+Bio+raises+Series)"
   - "note: Also reported as A$40M (Startup Daily, CEFC). (https://news.google.com/rss/search?q=Loam+Bio+raises+Series)"
   - "note: Founding year and HQ not stated on loambio.com. (https://www.loambio.com/about-us/)"
-  - "not promoted: no sourced founding year"
+  - "note: Series B is A$105M (USD 73M per AVCJ). Series A was A$40M late 2021 led by Time Ventures; USD 30M figure from a profile snippet. (https://www.cefc.com.au/media/media-release/cefc-increases-investment-in-loam-bio-though-a-105-million-series-b-round/)"
+  - "note: Co-founder lists vary; Frank Oly is named in some sources. (https://theorg.com/org/loam-bio/teams/founding-team)"
 field_sources:
   description: loambio-com
   links.careers: loambio-com
   links.x: loambio-com
   links.linkedin: loambio-com
+  founded: cefc-search-snippet
+  hq: business-news-australia
 people:
   - person: guy-webb
     role: Chief Agronomy Officer & Co-founder
@@ -55,6 +61,21 @@ people:
     founder: false
     source: loam-bio
     confidence: high
+  - person: guy-hudson
+    role: Co-founder, executive chairman (formerly CEO)
+    founder: true
+    source: business-news-australia-2
+    confidence: medium
+  - person: tegan-nock
+    role: Co-founder
+    founder: true
+    source: yespress
+    confidence: medium
+  - person: mick-wettenhall
+    role: Co-founder
+    founder: true
+    source: yespress
+    confidence: medium
 rounds:
   - round: Series B
     date: 2023-02-13
@@ -62,14 +83,17 @@ rounds:
     leads:
       - lowercarbon-capital
       - wollemi-capital
-    investors: []
+    investors:
+      - cefc
+      - grok-ventures
     source: agfundernews
     confidence: medium
   - round: Series A
     date: 2021-10-28
     amount_usd_m: 30
     leads: []
-    investors: []
+    investors:
+      - time-ventures
     source: agfundernews
     confidence: medium
 sources:
@@ -90,4 +114,28 @@ sources:
     title: https://www.loambio.com/about-us/
     publisher: Loam Bio
     kind: company
+    retrieved: 2026-11-18
+  cefc-search-snippet:
+    url: https://www.cefc.com.au/media/media-release/cefc-increases-investment-in-loam-bio-though-a-105-million-series-b-round/
+    title: https://www.cefc.com.au/media/media-release/cefc-increases-investment-in-loam-bio-though-a-105-million-series-b-round/
+    publisher: CEFC / search snippet
+    kind: press
+    retrieved: 2026-11-18
+  business-news-australia:
+    url: https://www.businessnewsaustralia.com/articles/loam-bio-feature.html
+    title: https://www.businessnewsaustralia.com/articles/loam-bio-feature.html
+    publisher: Business News Australia
+    kind: press
+    retrieved: 2026-11-18
+  business-news-australia-2:
+    url: https://www.businessnewsaustralia.com/amp-html/articles/loam-bio-appoints-us-based-ag-tech-veteran-rob-hranac-as-ceo-in-global-scaling-push.html
+    title: https://www.businessnewsaustralia.com/amp-html/articles/loam-bio-appoints-us-based-ag-tech-veteran-rob-hranac-as-ceo-in-global-scaling-push.html
+    publisher: Business News Australia
+    kind: press
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/loam-bio
+    title: https://yespress.io/loam-bio
+    publisher: Yespress
+    kind: database
     retrieved: 2026-11-18

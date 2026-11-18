@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: malta
 name: Malta
 one_liner: Steam-based high-temperature heat pump delivering industrial process heat
@@ -11,7 +11,9 @@ category: energy-climate
 tags:
   - heat-pump
   - industrial-heat
+founded: 2018
 hq: Cambridge, Massachusetts
+stage: Undisclosed
 logo:
   file: logos/startups/malta.png
   source_url: https://maltainc.com/wp-content/uploads/2025/09/cropped-malta-1-192x192.png
@@ -31,12 +33,20 @@ review:
   - "note: Strategic investment by Kobe Steel, amount and round not disclosed. Page also lists Cox Energy, Breakthrough Energy Ventures, X (Alphabet), Siemens Energy Ventures, Alfa Laval, Proman and Chevron Technology Ventures as backers (not stated as participants in this round). (https://maltainc.com/2026/09/14/industrial-heat-pump-malta-kobe-steel/)"
   - "note: Headline only: funding close to deploy long-duration energy storage; amount and investors not in feed. Business Wire page returned 403. (https://news.google.com/rss/search?q=Malta+Inc+heat+pump+raised)"
   - "note: No founders, founding year or HQ stated on the home page or reachable subpages; none recorded. (https://maltainc.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Series A $26M (2018, led by Breakthrough Energy Ventures) per search snippet; date not stated, not recorded. (https://www.windtech-international.com/company-news/malta-raises-funding-to-commercialise-its-energy-storage-system)"
+  - "note: Totals vary: $133M, $142.2M, $167.61M across aggregators. (https://multiples.vc/private-comps/malta)"
+  - "note: Formed as independent company outside Alphabet in December 2018; Swaminathan led the spinout from X and has been CEO since founding, but no page calls her founder. (https://www.energy-storage.news/long-duration-pumped-heat-energy-storage-startup-malta-raises-us50-million-in-series-b-round)"
 field_sources:
   hq: malta-inc-2026-09
   description: maltainc-com
   links.linkedin: maltainc-com
+  founded: malta
+people:
+  - person: ramya-swaminathan
+    role: CEO
+    founder: false
+    source: c3e
+    confidence: medium
 rounds:
   - round: Other
     date: 2026-09-14
@@ -50,6 +60,25 @@ rounds:
     leads: []
     investors: []
     source: business-wire-via-google-news-feed-2023-11
+    confidence: medium
+  - round: Series B
+    date: 2021-08-25
+    leads: []
+    investors:
+      - chevron-technology-ventures
+      - piva-capital
+    source: business-wire-2021-08
+    confidence: medium
+  - round: Series B
+    date: 2021-02
+    amount_usd_m: 50
+    leads:
+      - proman
+    investors:
+      - alfa-laval
+      - breakthrough-energy-ventures
+      - dustin-moskovitz
+    source: finsmes
     confidence: medium
 sources:
   maltainc-com:
@@ -71,4 +100,29 @@ sources:
     publisher: Business Wire (via Google News feed)
     kind: feed
     published: 2023-11-29
+    retrieved: 2026-11-18
+  malta:
+    url: https://maltainc.com/company
+    title: https://maltainc.com/company
+    publisher: Malta
+    kind: company
+    retrieved: 2026-11-18
+  finsmes:
+    url: https://finsmes.com/2021/02/malta-raises-50m-in-series-b-funding.html
+    title: https://finsmes.com/2021/02/malta-raises-50m-in-series-b-funding.html
+    publisher: FinSMEs
+    kind: press
+    retrieved: 2026-11-18
+  business-wire-2021-08:
+    url: https://www.businesswire.com/news/home/20210825005523/en/Chevron-Technology-Ventures-and-Piva-Capital-Back-Malta-to-Meet-the-Growing-Demand-for-Long-Duration-Energy-Storage
+    title: Chevron Technology Ventures and Piva Capital Back Malta
+    publisher: Business Wire
+    kind: company
+    published: 2021-08-25
+    retrieved: 2026-11-18
+  c3e:
+    url: https://www.c3e.org/ramya-swaminathan
+    title: https://www.c3e.org/ramya-swaminathan
+    publisher: C3E
+    kind: press
     retrieved: 2026-11-18
