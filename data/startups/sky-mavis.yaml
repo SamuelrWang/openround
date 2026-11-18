@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: sky-mavis
 name: Sky Mavis
 one_liner: Blockchain games with player-owned economies and practical crypto applications
@@ -10,6 +10,8 @@ description: |-
 category: media-gaming
 tags:
   - blockchain-games
+founded: 2018
+stage: Undisclosed
 logo:
   file: logos/startups/sky-mavis.png
   source_url: https://www.google.com/s2/favicons?domain=skymavis.com&sz=128
@@ -36,18 +38,35 @@ found_via:
 review:
   - "note: Wikipedia gives no founding year for Sky Mavis (Axie Infinity development began 2017). The $150M April 2022 round is from a headline only; no lead named. (https://en.wikipedia.org/wiki/Axie_Infinity)"
   - "note: Founded year and HQ not stated on opened pages; footer shows legal entity Sky Mavis Pte Ltd, Singapore registration 201913227N. (https://skymavis.com/)"
-  - "not promoted: no sourced founding year"
+  - "note: The Information reported ~$3B valuation but pre/post not stated; headline 150M vs announced 152M. (https://frontofficesports.com/andreessen-horowitz-150m-round-axie-infinity)"
+  - "note: GamesBeat gives 2017 as founding year; most sources say 2018. Picked 2018. (https://gamesbeat.com/?p=203761)"
 field_sources:
   description: wikipedia
   links.careers: skymavis-com
   links.x: skymavis-com
   links.linkedin: skymavis-com
   links.youtube: skymavis-com
+  founded: binance-square
 people:
   - person: nguyen-thanh-trung
     role: CEO
     founder: true
     source: wikipedia
+    confidence: medium
+  - person: trung-nguyen
+    role: CEO and co-founder
+    founder: true
+    source: e27
+    confidence: medium
+  - person: aleksander-larsen
+    role: Co-founder
+    founder: true
+    source: fortune
+    confidence: medium
+  - person: jeffrey-zirlin
+    role: Co-founder
+    founder: true
+    source: binance-square
     confidence: medium
 rounds:
   - round: Other
@@ -62,7 +81,10 @@ rounds:
     amount_usd_m: 152
     leads:
       - andreessen-horowitz
-    investors: []
+    investors:
+      - accel
+      - paradigm
+      - samsung-next
     source: the-block-2021-10
     confidence: medium
   - round: Seed
@@ -72,6 +94,13 @@ rounds:
     investors:
       - mark-cuban
     source: wikipedia
+    confidence: medium
+  - round: Series A
+    date: 2021-05
+    amount_usd_m: 7.5
+    leads: []
+    investors: []
+    source: the-block-2021-10-2
     confidence: medium
 sources:
   skymavis-com:
@@ -99,4 +128,29 @@ sources:
     publisher: TechCrunch
     kind: press
     published: 2022-04-06
+    retrieved: 2026-11-18
+  binance-square:
+    url: https://www.binance.com/bg/square/post/476698
+    title: https://www.binance.com/bg/square/post/476698
+    publisher: Binance Square
+    kind: press
+    retrieved: 2026-11-18
+  the-block-2021-10-2:
+    url: https://www.theblock.co/post/119521/axie-infinity-maker-sky-mavis-raises-150-million-in-round-led-by-a16z
+    title: Series B article citing Crunchbase for $7.5M Series A (search snippet)
+    publisher: The Block
+    kind: press
+    published: 2021-10-05
+    retrieved: 2026-11-18
+  e27:
+    url: https://e27.co/a16z-leads-axie-infinity-parent-sky-maviss-us152m-series-b-round-20211005/
+    title: https://e27.co/a16z-leads-axie-infinity-parent-sky-maviss-us152m-series-b-round-20211005/
+    publisher: e27
+    kind: press
+    retrieved: 2026-11-18
+  fortune:
+    url: https://fortune.com/crypto/2022/10/06/axie-infinity-flamed-out-can-parent-company-sky-mavis-make-the-most-of-a-second-chance/
+    title: https://fortune.com/crypto/2022/10/06/axie-infinity-flamed-out-can-parent-company-sky-mavis-make-the-most-of-a-second-chance/
+    publisher: Fortune
+    kind: press
     retrieved: 2026-11-18
