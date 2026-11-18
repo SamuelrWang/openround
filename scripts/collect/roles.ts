@@ -131,6 +131,8 @@ function insertAts(id: string, type: string, board: string) {
 const only = arg("only");
 // --core: only the startups in data/core.yaml (npm run data:core)
 const coreIds = process.argv.includes("--core") ? new Set(readFileSync("data/core.yaml", "utf8").match(/^    - (\S+)$/gm)?.map((l) => l.trim().slice(2)) ?? []) : null;
+// --from <id>: resume an interrupted run (skip ids sorting before <id>)
+const fromId = process.argv.includes("--from") ? process.argv[process.argv.indexOf("--from") + 1] : null;
 const detect = !process.argv.includes("--no-detect");
 const { store, errors } = loadStore();
 if (errors.length) console.warn(`data/ has ${errors.length} errors; continuing for roles only`);
@@ -140,6 +142,7 @@ const report = { boards: 0, detectedLink: 0, detectedProbe: 0, unsupported: [] a
 for (const s of store.startups) {
   if (only && s.id !== only) continue;
   if (coreIds && !coreIds.has(s.id)) continue;
+  if (fromId && s.id < fromId) continue;
   let ats = s.ats ? { type: s.ats.type as string, board: s.ats.board } : null;
   let board: Board | null = null;
 

@@ -13,6 +13,8 @@ import { today, writeNews } from "../lib/yaml";
 const only = arg("only");
 // --core: only the startups in data/core.yaml (npm run data:core)
 const coreIds = process.argv.includes("--core") ? new Set(readFileSync("data/core.yaml", "utf8").match(/^    - (\S+)$/gm)?.map((l) => l.trim().slice(2)) ?? []) : null;
+// --from <id>: resume an interrupted run (skip ids sorting before <id>)
+const fromId = process.argv.includes("--from") ? process.argv[process.argv.indexOf("--from") + 1] : null;
 const days = Number(arg("days") ?? 90);
 
 const { store, errors } = loadStore();
@@ -22,6 +24,7 @@ const now = today();
 for (const s of store.startups) {
   if (only && s.id !== only) continue;
   if (coreIds && !coreIds.has(s.id)) continue;
+  if (fromId && s.id < fromId) continue;
   const feed = await fetchNews(s, days, now);
   if (!feed) {
     console.warn(`${s.id}: feed failed`);
