@@ -1,12 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: our-place
 name: Our Place
 one_liner: Non-toxic nonstick cookware and kitchen essentials sold direct to consumers
+description: |-
+  Our Place sells non-toxic cookware and kitchen essentials, including cookware, bakeware, appliances, tableware and kitchen tools, through its own website.
+
+  Shiza Shahid is described by Elle Decoration as a co-founder of the brand, which dates from 2019.
 category: commerce-marketplaces
 tags:
   - cookware
   - kitchen
+founded: 2019
+stage: Undisclosed
 logo:
   file: logos/startups/our-place.png
   source_url: https://www.google.com/s2/favicons?domain=fromourplace.com&sz=128
@@ -23,13 +29,57 @@ found_via:
 review:
   - wikidata_name_match
   - wikidata_name_match_would_drop_pre_2016
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founded year conflicts: CB Insights/search snippets say 2018; TechCrunch Nov 2019 does not state it. Not recorded. (https://www.cbinsights.com/company/our-place)"
+  - "note: CB Insights snippet lists Series A $7.55M on 2020-07-22 (Marcy Venture Partners); VCBacked lists Series B June 2022 undisclosed. No primary source opened; not recorded. No 2025-2026 round found. (https://www.vcbacked.co/company/our-place)"
+  - "note: Round name not stated in article; recorded as Other. Investors named: the venture arm of FabFitFun and Will Smith's Dreamers VC."
+  - "note: Elle Decoration calls Zach Rosner a business partner who helped Shahid start the company; no page opened calls him a founder. (https://www.elledecoration.co.uk/design/a60564037/our-place-shiza-shahid/)"
+field_sources:
+  description: fromourplace-com
+  founded: who-what-wear
+people:
+  - person: shiza-shahid
+    role: Co-founder
+    founder: true
+    source: who-what-wear
+    confidence: medium
+  - person: zach-rosner
+    role: Business partner who helped start the company
+    founder: false
+    source: elle-decoration
+    confidence: medium
+rounds:
+  - round: Other
+    date: 2019-11-01
+    amount_usd_m: 2.35
+    leads: []
+    investors:
+      - fabfitfun-2
+      - dreamers-vc
+    source: techcrunch-2019-11
+    confidence: medium
 sources:
   fromourplace-com:
     url: https://fromourplace.com/
     title: Our Place — one-liner source
     publisher: fromourplace.com
     kind: company
+    retrieved: 2026-11-18
+  who-what-wear:
+    url: https://www.whowhatwear.com/second-life-podcast-shiza-sahid
+    title: https://www.whowhatwear.com/second-life-podcast-shiza-sahid
+    publisher: Who What Wear
+    kind: press
+    retrieved: 2026-11-18
+  techcrunch-2019-11:
+    url: https://techcrunch.com/2019/11/01/backed-by-will-smith-and-fabfitfun-ourplace-brings-cookware-and-dinnerware-direct-to-consumers
+    title: https://techcrunch.com/2019/11/01/backed-by-will-smith-and-fabfitfun-ourplace-brings-cookware-and-dinnerware-direct-to-consumers
+    publisher: TechCrunch
+    kind: press
+    published: 2019-11-01
+    retrieved: 2026-11-18
+  elle-decoration:
+    url: https://www.elledecoration.co.uk/design/a60564037/our-place-shiza-shahid/
+    title: https://www.elledecoration.co.uk/design/a60564037/our-place-shiza-shahid/
+    publisher: Elle Decoration
+    kind: press
     retrieved: 2026-11-18

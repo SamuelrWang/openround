@@ -1,12 +1,19 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: quince
 name: Quince
 one_liner: Clothing, home goods, bags and beauty products sold at low prices
+description: |-
+  Quince is an e-commerce company selling apparel, accessories, jewelry, home goods and beauty products at lower prices than luxury brands. It uses a manufacturer-to-consumer model in which partner factories ship to customers.
+
+  It beta-tested as Last Brand for a year before its formal launch as Quince in October 2020.
 category: commerce-marketplaces
 tags:
   - apparel
   - direct-to-consumer
+founded: 2018
+hq: San Francisco
+stage: Series D+
 links:
   website: https://www.quince.com/
 last_verified: 2026-11-17
@@ -24,13 +31,113 @@ found_via:
     retrieved: 2026-11-17
 review:
   - wikidata_name_match
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founded year: Crunchbase News says 2018; search snippets give 2019/2020 launch or seed dates. Quince about page does not state it. (https://news.crunchbase.com/e-commerce/iconiq-investment-doubles-quince-valuation/)"
+  - "note: Crunchbase News (2025-07-29) cites $461.5M total raised before the Series E; not recorded as total (stale). (https://news.crunchbase.com/e-commerce/iconiq-investment-doubles-quince-valuation/)"
+  - "note: Valuation 'more than $4.5 billion' (Bloomberg via Crunchbase News), basis not stated, so omitted. Iconiq 'reportedly led'. Page does not label the round Series D; label comes from search snippets."
+  - "note: Article text has no date; month taken from search snippets (Jan 2025); URL path suggests 2025-02-04. A tear sheet gives ~$2B valuation, unconfirmed."
+  - "note: Wikipedia also lists Zunu Mittal as co-founder; other search results list Swagat Tripathy. Not confirmed on a primary page. (https://en.wikipedia.org/wiki/Quince_(company))"
+  - "note: Wikipedia infobox says 2018; its History section says founded 2019 as Last Brand, renamed Quince June 2020. (https://en.wikipedia.org/wiki/Quince_(company))"
+field_sources:
+  founded: crunchbase-news-2025-07
+  description: quince
+  hq: wikipedia
+people:
+  - person: sid-gupta
+    role: Co-founder, CEO
+    founder: true
+    source: techcrunch
+    confidence: medium
+  - person: sourabh-mahajan
+    role: Co-founder, CTO
+    founder: true
+    source: wikipedia
+    confidence: medium
+  - person: becky-mortimer
+    role: Co-founder
+    founder: true
+    source: techcrunch
+    confidence: medium
+rounds:
+  - round: Series E
+    date: 2026-03-11
+    amount_usd_m: 500
+    valuation_usd_m: 10100
+    valuation_basis: post
+    leads:
+      - iconiq
+    investors:
+      - basis-set-ventures
+      - wellington-management
+      - wndrco
+      - marcy-venture-partners
+      - baillie-gifford
+      - notable-capital
+      - dst-global
+    source: pulse-2-0-2026-03
+    confidence: medium
+  - round: Series D
+    date: 2025-07-28
+    amount_usd_m: 200
+    leads:
+      - iconiq
+    investors: []
+    source: crunchbase-news-2025-07
+    confidence: medium
+  - round: Series C
+    date: 2025-01
+    amount_usd_m: 120
+    leads:
+      - notable-capital
+      - wellington-management
+    investors:
+      - dst-global
+      - basis-set-ventures
+      - 8vc
+    source: fashionunited-2025-02
+    confidence: medium
 sources:
   quince-com:
     url: https://www.quince.com/
     title: Quince — one-liner source
     publisher: quince.com
     kind: company
+    retrieved: 2026-11-18
+  crunchbase-news-2025-07:
+    url: https://news.crunchbase.com/e-commerce/iconiq-investment-doubles-quince-valuation/
+    title: https://news.crunchbase.com/e-commerce/iconiq-investment-doubles-quince-valuation/
+    publisher: Crunchbase News
+    kind: press
+    published: 2025-07-29
+    retrieved: 2026-11-18
+  quince:
+    url: https://www.quince.com/about-us
+    title: https://www.quince.com/about-us
+    publisher: Quince
+    kind: company
+    retrieved: 2026-11-18
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/Quince_(company)
+    title: https://en.wikipedia.org/wiki/Quince_(company)
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-18
+  pulse-2-0-2026-03:
+    url: https://pulse2.com/quince-500-million-at-10-1-billion-valuation-raised-for-manufacturer-to-consumer-retail-platform
+    title: https://pulse2.com/quince-500-million-at-10-1-billion-valuation-raised-for-manufacturer-to-consumer-retail-platform
+    publisher: Pulse 2.0
+    kind: press
+    published: 2026-03-11
+    retrieved: 2026-11-18
+  fashionunited-2025-02:
+    url: https://fashionunited.uk/news/business/quince-secures-120-million-us-dollars-in-funding/2025020479973
+    title: https://fashionunited.uk/news/business/quince-secures-120-million-us-dollars-in-funding/2025020479973
+    publisher: FashionUnited
+    kind: press
+    published: 2025-02-04
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2020/10/12/quince-launches-out-of-beta-with-new-manufacturer-to-customer-model
+    title: https://techcrunch.com/2020/10/12/quince-launches-out-of-beta-with-new-manufacturer-to-customer-model
+    publisher: TechCrunch
+    kind: press
     retrieved: 2026-11-18

@@ -1,12 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: pintarnya
 name: Pintarnya
 one_liner: Indonesian job board listing vacancies for candidates from elementary school to bachelor'…
+description: |-
+  Pintarnya is an Indonesian tech startup connecting job seekers with job and side-income opportunities. Its app includes verified job postings and financial services such as loans for blue-collar workers.
+
+  It focuses on food and beverage, hotel, retail and logistics, and says it is registered with the Ministry of Manpower (KEMNAKER) and supervised by KOMDIGI.
 category: commerce-marketplaces
 tags:
   - jobs
   - indonesia
+founded: 2022
+stage: Series A
 logo:
   file: logos/startups/pintarnya.png
   source_url: https://www.google.com/s2/favicons?domain=pintarnya.com&sz=128
@@ -23,13 +29,56 @@ found_via:
 review:
   - category_unsure
   - one_liner_truncated
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Google News feed lists a US$14M credit facility (Business Times, 2026-01-07) and a $6.3M Sequoia-backed round (Tech in Asia, 2022-05-19) but no readable article was opened; not recorded. (https://news.google.com/rss/search?q=Pintarnya+raises+funding)"
+  - "note: Participants per Vertex release: existing investors Vertex Ventures Southeast Asia & India and East Ventures. Vertex is an investor so this is a lead-investor-side source."
+  - "note: Article dated 2022-05-18 says the app was launched that May; founding year inferred from launch, not stated outright. (https://techcrunch.com/2022/05/18/pintarnya-is-building-a-super-app-for-indonesias-blue-collar-workers/)"
+field_sources:
+  founded: techcrunch
+  description: pintarnya-com
+people:
+  - person: nelly-nurmalasari
+    role: Co-founder
+    founder: true
+    source: techcrunch
+    confidence: medium
+  - person: henry-hendrawan
+    role: Co-founder
+    founder: true
+    source: techcrunch
+    confidence: medium
+  - person: ghirish-pokardas
+    role: Co-founder
+    founder: true
+    source: techcrunch
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2025-08-25
+    amount_usd_m: 16.7
+    leads:
+      - square-peg
+    investors:
+      - vertex-ventures-southeast-asia-india
+      - east-ventures
+    source: vertex-ventures-2025-08
+    confidence: high
 sources:
   pintarnya-com:
     url: https://pintarnya.com/
     title: Pintarnya — one-liner source
     publisher: pintarnya.com
     kind: company
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2022/05/18/pintarnya-is-building-a-super-app-for-indonesias-blue-collar-workers/
+    title: https://techcrunch.com/2022/05/18/pintarnya-is-building-a-super-app-for-indonesias-blue-collar-workers/
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-18
+  vertex-ventures-2025-08:
+    url: https://www.vertexventures.sg/news/pintarnya-secures-us-16-7m-series-a-to-expand-indonesia-s-leading-employment-and-financial-services-platform/
+    title: https://www.vertexventures.sg/news/pintarnya-secures-us-16-7m-series-a-to-expand-indonesia-s-leading-employment-and-financial-services-platform/
+    publisher: Vertex Ventures
+    kind: press
+    published: 2025-08-25
     retrieved: 2026-11-18
