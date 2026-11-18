@@ -1,18 +1,29 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: openrouter
 name: OpenRouter
 one_liner: Unified interface for finding and calling every AI model
+description: |-
+  OpenRouter is an AI gateway and LLM marketplace that gives access to many models and providers through one interface. The about page cites 600+ models, 80+ providers, 10M+ global users and 800T+ monthly tokens.
+
+  The about page says it started in early 2023 as the first LLM marketplace, and links to press coverage of a $113 million raise (The New York Times) and a $40 million raise (The Wall Street Journal).
 category: developer-tools
 tags:
   - llm-gateway
   - models
+founded: 2023
+stage: Undisclosed
 logo:
   file: logos/startups/openrouter.png
   source_url: https://openrouter.ai/icon-pwa-512.png
   retrieved: 2026-11-18
 links:
   website: https://openrouter.ai/
+  careers: https://openrouter.ai/careers
+  x: https://twitter.com/openrouter
+  linkedin: https://www.linkedin.com/company/104068329
+  github: https://github.com/OpenRouterTeam
+  youtube: https://www.youtube.com/@OpenRouterAI
 last_verified: 2026-11-17
 source: openrouter-ai
 confidence: high
@@ -22,9 +33,44 @@ found_via:
     retrieved: 2026-11-17
 review:
   - has_parent
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: $40M is combined seed and Series A per Orrick/The Block. The Block reports a $500M valuation citing WSJ and a person familiar; not recorded as fact. (https://theblock.co/news/deals/2025-06-27-opensea-co-founder-alex-atallah-raises-40-million-for-ai-startup-openrouter-360093)"
+  - "note: Search results mention a later Series B (CapitalG, $113M, May 2026) from a Sacra snippet; page not opened, not recorded."
+  - "note: STATUS CHECK: Stripe newsroom dated 2026-08-19 says it has agreed to acquire OpenRouter (quote: today announced that it has agreed to acquire OpenRouter). Not stated on openrouter.ai itself; closing not confirmed. Check exit status at verify. (https://stripe.com/newsroom/news/stripe-agrees-to-acquire-openrouter)"
+field_sources:
+  founded: openrouter
+  description: openrouter
+  links.careers: openrouter
+  links.x: openrouter
+  links.linkedin: openrouter
+  links.github: openrouter
+  links.youtube: openrouter
+people:
+  - person: alex-atallah
+    role: Co-founder and CEO
+    founder: true
+    source: the-block-2025-06
+    confidence: medium
+  - person: louis-vichy
+    role: Co-founder
+    founder: true
+    source: the-block-2025-06
+    confidence: medium
+  - person: chris-clark
+    role: Co-founder
+    founder: true
+    source: capitalg
+    confidence: medium
+rounds:
+  - round: Other
+    date: 2025-06-27
+    amount_usd_m: 40
+    leads:
+      - andreessen-horowitz
+      - menlo-ventures
+    investors:
+      - sequoia
+    source: the-block-2025-06
+    confidence: medium
 sources:
   openrouter-ai:
     url: https://openrouter.ai/
@@ -32,3 +78,22 @@ sources:
     publisher: openrouter.ai
     kind: company
     retrieved: 2026-11-18
+  openrouter:
+    url: https://openrouter.ai/about
+    title: https://openrouter.ai/about
+    publisher: OpenRouter
+    kind: company
+    retrieved: 2026-11-17
+  the-block-2025-06:
+    url: https://theblock.co/news/deals/2025-06-27-opensea-co-founder-alex-atallah-raises-40-million-for-ai-startup-openrouter-360093
+    title: https://theblock.co/news/deals/2025-06-27-opensea-co-founder-alex-atallah-raises-40-million-for-ai-startup-openrouter-360093
+    publisher: The Block
+    kind: press
+    published: 2025-06-27
+    retrieved: 2026-11-17
+  capitalg:
+    url: https://www.capitalg.com/insights/Leading-OpenRouters-Series-B
+    title: https://www.capitalg.com/insights/Leading-OpenRouters-Series-B
+    publisher: CapitalG
+    kind: press
+    retrieved: 2026-11-17

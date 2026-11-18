@@ -1,18 +1,28 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: openhands
 name: OpenHands
 one_liner: Open source platform to build and run AI coding agents with any model
+description: |-
+  OpenHands is an open source platform for software engineering agents, with a GUI, a CLI, an SDK and an enterprise control plane for running coding agents.
+
+  A company blog post dated 2024-07-15 introduces All Hands AI as a new company founded by Robert Brennan, Xingyao Wang and Graham Neubig. The about page lists Brennan as CEO, Neubig as Chief Scientist and Wang as Chief AI Officer.
 category: developer-tools
 tags:
   - coding-agents
   - open-source
+founded: 2024
+stage: Series A
 logo:
   file: logos/startups/openhands.svg
   source_url: https://www.openhands.dev/favicon.svg
   retrieved: 2026-11-18
 links:
   website: https://www.openhands.dev/
+  careers: https://jobs.ashbyhq.com/OpenHands
+  x: https://x.com/OpenHandsDev
+  linkedin: https://www.linkedin.com/company/103318432/
+  github: https://github.com/OpenHands/OpenHands
 last_verified: 2026-11-17
 source: openhands-dev
 confidence: high
@@ -24,9 +34,60 @@ found_via:
     url: https://menlovc.com/portfolio/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Seed lead not stated on Pillar page; other sources name Menlo as lead, not opened. (https://pillar.vc/venture-capital/investing-in-all-hands-ai)"
+  - "note: Company is named All Hands AI in the blog post; OpenHands is the product/brand on openhands.dev. (https://openhands.dev/blog/introducing-all-hands-ai)"
+  - "note: Company blog introducing All Hands AI is dated 2024-07-15; project earlier launched as OpenDevin in 2024. (https://openhands.dev/blog/introducing-all-hands-ai)"
+field_sources:
+  description: openhands-dev
+  founded: menlo-ventures
+  links.careers: openhands
+  links.x: openhands
+  links.linkedin: openhands
+  links.github: openhands
+people:
+  - person: robert-brennan
+    role: CEO
+    founder: true
+    source: openhands-2
+    confidence: high
+  - person: graham-neubig
+    role: Chief Scientist
+    founder: true
+    source: openhands-2
+    confidence: high
+  - person: xingyao-wang
+    role: Chief AI Officer
+    founder: true
+    source: openhands-2
+    confidence: high
+  - person: chuck-butkus
+    role: Principal Engineer
+    founder: false
+    source: openhands
+    confidence: high
+rounds:
+  - round: Series A
+    date: 2025-11-18
+    amount_usd_m: 18.8
+    leads:
+      - madrona
+    investors:
+      - menlo-ventures
+      - pillar-vc
+      - obvious-ventures
+      - fujitsu-ventures
+      - alumni-ventures
+    source: openhands-2025-11
+    confidence: high
+  - round: Seed
+    date: 2024-09-06
+    amount_usd_m: 5
+    leads: []
+    investors:
+      - menlo-ventures
+      - pillar-vc
+    source: pillar-vc-2024-09
+    confidence: high
 sources:
   openhands-dev:
     url: https://www.openhands.dev/
@@ -34,3 +95,35 @@ sources:
     publisher: openhands.dev
     kind: company
     retrieved: 2026-11-18
+  menlo-ventures:
+    url: https://menlovc.com/portfolio/all-hands-ai/
+    title: https://menlovc.com/portfolio/all-hands-ai/
+    publisher: Menlo Ventures
+    kind: database
+    retrieved: 2026-11-17
+  openhands:
+    url: https://www.openhands.dev/about
+    title: https://www.openhands.dev/about
+    publisher: OpenHands
+    kind: company
+    retrieved: 2026-11-17
+  pillar-vc-2024-09:
+    url: https://pillar.vc/venture-capital/investing-in-all-hands-ai
+    title: https://pillar.vc/venture-capital/investing-in-all-hands-ai
+    publisher: Pillar VC
+    kind: company
+    published: 2024-09-06
+    retrieved: 2026-11-17
+  openhands-2025-11:
+    url: https://openhands.dev/blog/weve-just-raised-18-8m-to-build-the-open-standard-for-autonomous-software-development
+    title: https://openhands.dev/blog/weve-just-raised-18-8m-to-build-the-open-standard-for-autonomous-software-development
+    publisher: OpenHands
+    kind: company
+    published: 2025-11-18
+    retrieved: 2026-11-17
+  openhands-2:
+    url: https://openhands.dev/blog/introducing-all-hands-ai
+    title: https://openhands.dev/blog/introducing-all-hands-ai
+    publisher: OpenHands
+    kind: company
+    retrieved: 2026-11-17
