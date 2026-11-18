@@ -1,18 +1,28 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: whop
 name: Whop
 one_liner: Platform to create, run and get paid for online businesses
+description: |-
+  Whop is a platform for creating and running online businesses; its site lists payments, ads, trading, accounts, cards and communication tools, plus a CLI and APIs. TechCrunch described it in 2023 as a marketplace for people to sell access to digital products.
+
+  In July 2023 Whop raised a $17 million Series A with investors including Insight Partners, The Chainsmokers and Peter Thiel.
 category: commerce-marketplaces
 tags:
   - creators
   - digital-products
+founded: 2021
+stage: Series D+
 logo:
   file: logos/startups/whop.png
   source_url: https://whop.com/_static/maskable_icon.png
   retrieved: 2026-11-18
 links:
   website: https://whop.com/
+  careers: https://whop.com/careers/
+  x: https://x.com/whop
+  linkedin: https://linkedin.com/company/whop-io
+  youtube: https://youtube.com/@WhopIO
 last_verified: 2026-11-17
 source: whop-com
 confidence: high
@@ -27,13 +37,116 @@ found_via:
     url: https://sequoiacap.com/our-companies
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Valuation $5.1B stated; pre/post not stated. Page dated 2026-10-27 on PYMNTS; announcement 2026-10-21 per search results. Bloomberg reportedly $205M (Wikipedia says $205M); Forge Global lists $180M. (https://en.wikipedia.org/wiki/Whop.com)"
+  - "note: Strategic investment of $200M by Tether; valuation $1.6B (pre/post not stated); page not opened, only title seen in search. Some outlets label it Series C at $1.7B. (https://thedefiant.io/news/tradfi-and-fintech/tether-invests-usd200-million-in-whop-to-expand-stablecoin-payments)"
+  - "note: Valuation $800M, basis not stated. Sacra says July 2024, 'more than $50M'; Forge Global tranches ~$56M dated 2024-07-24. (https://sacra.com/c/whop/)"
+  - "note: Wikipedia says Series A was led by Insight Partners; TechCrunch says only participation. Dealroom feed headline mislabels $17M round as Series B at $1.6B (June 2026) - not used. (https://en.wikipedia.org/wiki/Whop.com)"
+  - "note: Fortune says platform launched in 2021; no company page states founding year. Recorded as medium. Aggregators give inconsistent later-round valuations; not recorded. (https://fortune.com/2024/06/09/steven-schwartz-whop-peter-thiel/)"
+  - "note: Fortune refers to a Brooklyn HQ; whop.com/about shows Norrkoping SE only for a community creator. HQ left empty. (https://fortune.com/2024/06/09/steven-schwartz-whop-peter-thiel/)"
+field_sources:
+  founded: fortune
+  description: techcrunch
+  links.careers: whop-com
+  links.x: whop-com
+  links.linkedin: whop-com
+  links.youtube: whop-com
+people:
+  - person: steven-schwartz
+    role: CEO
+    founder: true
+    source: fortune
+    confidence: high
+  - person: cameron-zoub
+    role: Co-founder
+    founder: true
+    source: fortune
+    confidence: high
+  - person: jack-sharkey
+    role: Co-founder
+    founder: true
+    source: fortune
+    confidence: high
+rounds:
+  - round: Series D
+    date: 2026-10-21
+    amount_usd_m: 200
+    leads:
+      - sequoia-capital
+      - shopify-ventures
+    investors: []
+    source: pymnts-press-release-2026-10
+    confidence: high
+  - round: Other
+    date: 2026-02-25
+    amount_usd_m: 200
+    leads: []
+    investors:
+      - tether
+    source: pymnts-2026-02
+    confidence: medium
+  - round: Series B
+    date: 2024-06
+    amount_usd_m: 50
+    leads:
+      - bain-capital-ventures
+    investors:
+      - insight-partners
+    source: wikipedia-2024-06
+    confidence: medium
+  - round: Series A
+    date: 2023-07-20
+    amount_usd_m: 17
+    leads: []
+    investors:
+      - insight-partners
+      - the-chainsmokers
+      - peter-thiel
+    source: techcrunch-2023-07
+    confidence: high
 sources:
   whop-com:
     url: https://whop.com/
     title: Whop — one-liner source
     publisher: whop.com
     kind: company
+    retrieved: 2026-11-18
+  fortune:
+    url: https://fortune.com/2024/06/09/steven-schwartz-whop-peter-thiel/
+    title: https://fortune.com/2024/06/09/steven-schwartz-whop-peter-thiel/
+    publisher: Fortune
+    kind: press
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2023/07/20/whop-an-online-marketplace-for-digital-goods-raises-17m
+    title: https://techcrunch.com/2023/07/20/whop-an-online-marketplace-for-digital-goods-raises-17m
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-18
+  pymnts-press-release-2026-10:
+    url: https://www.pymnts.com/newswire-announcements/whop-announces-funding-round-at-5-1b-valuation-led-by-sequoia-and-shopify-ventures/
+    title: Whop Announces Funding Round at $5.1B Valuation, Led by Sequoia and Shopify Ventures
+    publisher: PYMNTS (press release)
+    kind: company
+    published: 2026-10-21
+    retrieved: 2026-11-18
+  pymnts-2026-02:
+    url: https://pymnts.com/news/investment-tracker/2026/tether-investment-values-whop-at-1-6-billion-as-stablecoins-go-mainstream
+    title: Tether Investment Values Whop at $1.6 Billion as Stablecoins Go Mainstream
+    publisher: PYMNTS
+    kind: press
+    published: 2026-02-25
+    retrieved: 2026-11-18
+  wikipedia-2024-06:
+    url: https://en.wikipedia.org/wiki/Whop.com
+    title: Whop.com
+    publisher: Wikipedia
+    kind: database
+    published: 2024-06
+    retrieved: 2026-11-18
+  techcrunch-2023-07:
+    url: https://techcrunch.com/2023/07/20/whop-an-online-marketplace-for-digital-goods-raises-17m/
+    title: Whop, an online marketplace for digital goods, raises $17M
+    publisher: TechCrunch
+    kind: press
+    published: 2023-07-20
     retrieved: 2026-11-18
