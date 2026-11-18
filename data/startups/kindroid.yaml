@@ -31,10 +31,12 @@ review:
   - category_unsure
   - "note: Pear VC portfolio page tags Kindroid Pre-seed then Seed, no amount or date. StartupHub states total funding $1M (Pre-Seed); Caplight snippet says $2M. No primary announcement found. (https://pear.vc/companies/)"
   - "note: kindroid.ai does not name founders, founded year or HQ; no X or LinkedIn link on the site. (https://kindroid.ai/)"
-  - "not promoted: no sourced round"
   - "note: StartupHub snippet: $1M Pre-Seed backed by Pear VC, no date; no round recorded (date required). (https://www.startuphub.ai/startups/kindroid)"
   - "note: Directory gives founding May 2023 in Los Angeles by Jerry Meng (Beautifully Incorporated dba Kindroid) (https://www.jenova.ai/en/resources/kindroid)"
   - "note: CB Insights people page lists Jerry Meng as founder/CEO (https://www.cbinsights.com/company/kindroid/people)"
+  - "note: StartupHub: total raised $1M, latest round Pre-Seed, investor Pear VC; no amount per round. Recorded seed date from Caplight snippet only. (https://www.startuphub.ai/startups/kindroid)"
+  - "note: Caplight snippet lists a seed dated Jul 1, 2024 with Pear VC and no amount; StartupHub calls the latest round Pre-Seed ($1M total). (https://www.startuphub.ai/startups/kindroid)"
+  - "not promoted: no inclusion signal"
 field_sources:
   founded: startuphub
   description: startuphub
@@ -45,6 +47,14 @@ people:
     role: Founder
     founder: true
     source: startuphub
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2024-07
+    leads: []
+    investors:
+      - pear
+    source: caplight-2024-07
     confidence: medium
 sources:
   kindroid-ai:
@@ -58,4 +68,11 @@ sources:
     title: https://www.startuphub.ai/startups/kindroid
     publisher: StartupHub
     kind: database
+    retrieved: 2026-11-18
+  caplight-2024-07:
+    url: https://www.caplight.com/company/kindroid
+    title: Kindroid on Caplight
+    publisher: Caplight
+    kind: database
+    published: 2024-07
     retrieved: 2026-11-18
