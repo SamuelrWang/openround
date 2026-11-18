@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: trustlayer
 name: TrustLayer
 one_liner: Platform automating verification of insurance, licenses and compliance documents
@@ -11,6 +11,9 @@ category: enterprise-software
 tags:
   - risk
   - compliance
+founded: 2018
+hq: Tampa, Florida
+stage: Series A
 logo:
   file: logos/startups/trustlayer.png
   source_url: https://cdn.prod.website-files.com/678566a8829b6b898d295f35/67d2fa098b41dd2cfb5eeb85_webclip.png
@@ -30,17 +33,84 @@ found_via:
 review:
   - "note: No round, founding year or investors found; site says 'Backed by Tier 1 VCs' without names. (https://www.trustlayer.io/)"
   - "note: No founders, founded year or HQ found; search budget exhausted. (https://www.trustlayer.io/about)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founded year not stated; release said the company had operated 'two years' as of 2021 (inference only, not recorded). Founders John Fohr and Vincenzo Acinapura. (https://trustlayer.io/trustlayer-raises-15m-to-build-the-future-of-insurance-verification/)"
+  - "note: HQ conflict: CB Insights lists Brandon, Florida; LinkedIn/Preqin list San Francisco (likely outdated). (https://www.cbinsights.com/company/trustlayer)"
 field_sources:
   description: trustlayer-io
   links.x: trustlayer-io
   links.linkedin: trustlayer-io
   links.youtube: trustlayer-io
+  founded: st-pete-catalyst
+  hq: st-pete-catalyst
+people:
+  - person: john-fohr
+    role: Co-founder and CEO
+    founder: true
+    source: cb-insights
+    confidence: medium
+  - person: vincenzo-acinapura
+    role: Co-founder
+    founder: true
+    source: cb-insights
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2021-08-18
+    amount_usd_m: 15.1
+    leads:
+      - craft-ventures
+    investors:
+      - abstract-ventures
+      - boxgroup
+      - propel-venture-partners
+      - nfp-ventures
+      - sure-ventures
+      - pruven-capital
+      - nine-four-ventures
+    source: trustlayer-2021-08
+    confidence: high
+  - round: Seed
+    date: 2021-02-02
+    amount_usd_m: 6.6
+    leads:
+      - abstract-ventures
+    investors:
+      - propel-venture-partners
+      - nfp-ventures
+      - boxgroup
+      - precursor-ventures
+    source: pr-newswire-2021-02
+    confidence: high
 sources:
   trustlayer-io:
     url: https://www.trustlayer.io/
     title: TrustLayer — one-liner source
     publisher: trustlayer.io
     kind: company
+    retrieved: 2026-11-18
+  st-pete-catalyst:
+    url: https://stpetecatalyst.com/insurtech-firm-draws-investment-from-jeff-vinik-as-it-relocates-to-tampa/
+    title: https://stpetecatalyst.com/insurtech-firm-draws-investment-from-jeff-vinik-as-it-relocates-to-tampa/
+    publisher: St. Pete Catalyst
+    kind: press
+    retrieved: 2026-11-18
+  pr-newswire-2021-02:
+    url: https://prnewswire.com/news-releases/trustlayer-raises-6-6-million-in-seed-financing-to-expand-its-insurance-verification-and-compliance-platform-301219570.html
+    title: TrustLayer Raises $6.6 Million in Seed Financing
+    publisher: PR Newswire
+    kind: press
+    published: 2021-02-02
+    retrieved: 2026-11-18
+  trustlayer-2021-08:
+    url: https://trustlayer.io/trustlayer-raises-15m-to-build-the-future-of-insurance-verification/
+    title: TrustLayer Raises $15M to Build the Future of Insurance Verification
+    publisher: TrustLayer
+    kind: company
+    published: 2021-08-18
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/trustlayer/people
+    title: https://www.cbinsights.com/company/trustlayer/people
+    publisher: CB Insights
+    kind: database
     retrieved: 2026-11-18

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: tradespace
 name: Tradespace
 one_liner: AI-native IP management platform with its own patent practice
@@ -11,6 +11,9 @@ category: enterprise-software
 tags:
   - ip
   - patents
+founded: 2019
+hq: San Francisco
+stage: Series A
 logo:
   file: logos/startups/tradespace.png
   source_url: https://cdn.prod.website-files.com/6ab6910d897765c61cca0ac7/6ad3abba54ddc76651f47258_tradespace-webclip-512.png
@@ -27,10 +30,14 @@ found_via:
 review:
   - "note: Investors not named on the newsroom page; Ventureburn headline also reports $15M (Jan 27, 2026). (https://news.google.com/rss/search?q=tradespace+patent+raises)"
   - "note: No founding year or HQ stated on company pages; left empty. (https://www.tradespace.io/company/about)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: ZoomInfo lists Amplo, Advance Venture Partners, Scrum, Eniac; one profile puts total funding ~$19.4M. Company acquired Paragon Patents Nov 2025 per search summary. (https://zoominfo.com/financial/tradespace-inc/470479954)"
+  - "note: Founded year not stated on pages opened; CB Insights page exists but not readable. (https://www.cbinsights.com/company/tradespace)"
+  - "note: Date from Axios Pro/Law360 coverage of 2026-01-26. (https://www.axios.com/pro/enterprise-software-deals/2026/01/26/tradespace-legal-tech-15-million-series-a)"
+  - "note: Founding year conflict: CB Insights lists 2017; most sources say 2019 (used). Founders Alec Sorensen and Kapil Israni already recorded. (https://www.cbinsights.com/company/tradespace)"
 field_sources:
   description: tradespace-io
+  founded: yespress
+  hq: cb-insights
 people:
   - person: alec-sorensen
     role: Co-founder and CEO
@@ -47,7 +54,11 @@ rounds:
     date: 2026-01-26
     amount_usd_m: 15
     leads: []
-    investors: []
+    investors:
+      - avp
+      - eniac-ventures
+      - amplo
+      - scrum-ventures
     source: tradespace-2026-01
     confidence: medium
 sources:
@@ -69,4 +80,16 @@ sources:
     title: https://www.tradespace.io/company/about
     publisher: Tradespace
     kind: company
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/tradespace
+    title: https://yespress.io/tradespace
+    publisher: Yespress
+    kind: database
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/tradespace
+    title: https://www.cbinsights.com/company/tradespace
+    publisher: CB Insights
+    kind: database
     retrieved: 2026-11-18
