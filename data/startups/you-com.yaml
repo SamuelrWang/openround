@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: you-com
 name: You.com
 one_liner: Search and inference APIs for AI developers and enterprises
@@ -11,6 +11,9 @@ category: ai-infrastructure
 tags:
   - search
   - inference
+founded: 2020
+hq: Palo Alto, CA
+stage: Series C
 logo:
   file: logos/startups/you-com.svg
   source_url: https://you.com/icon.svg?icon.1r1kw8cf43bjt.svg
@@ -30,13 +33,16 @@ found_via:
     retrieved: 2026-11-17
 review:
   - has_parent
-  - "not promoted: no sourced founding year"
+  - "note: Reference title cites $25M; amount not stated in article body. (https://en.wikipedia.org/wiki/You.com)"
+  - "note: Reference title cites $50M; amount not stated in article body. (https://en.wikipedia.org/wiki/You.com)"
 field_sources:
   valuation_usd_m: pulse-2-0-2025-09
   description: you-com-2
   links.x: you-com-2
   links.linkedin: you-com-2
   links.github: you-com-2
+  founded: wikipedia
+  hq: wikipedia
 people:
   - person: richard-socher
     role: CEO
@@ -63,6 +69,11 @@ people:
     founder: false
     source: you-com-2
     confidence: high
+  - person: bryan-mccann
+    role: Co-founder
+    founder: true
+    source: wikipedia
+    confidence: medium
 rounds:
   - round: Series C
     date: 2025-09-11
@@ -76,6 +87,24 @@ rounds:
       - salesforce-ventures
       - norwest
     source: pulse-2-0-2025-09
+    confidence: medium
+  - round: Series B
+    date: 2024-09
+    leads:
+      - georgian
+    investors: []
+    source: wikipedia
+    confidence: medium
+  - round: Series A
+    date: 2022-07
+    leads:
+      - radical-ventures
+    investors:
+      - time-ventures
+      - breyer-capital
+      - norwest-venture-partners
+      - day-one-ventures
+    source: wikipedia
     confidence: medium
 sources:
   you-com:
@@ -97,3 +126,9 @@ sources:
     publisher: You.com
     kind: company
     retrieved: 2026-11-17
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/You.com
+    title: https://en.wikipedia.org/wiki/You.com
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-18
