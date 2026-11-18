@@ -1,14 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: tracked
+tier: discovered
 id: validere
 name: Validere
 one_liner: Environmental operations software helping energy operators manage EHS programs
+description: |-
+  Validere is a measurement, reporting and verification (MRV) SaaS company that helps energy organizations turn fragmented data into financial and environmental opportunities. It describes itself as the enterprise intelligence platform for the energy industry.
+
+  The company went through Y Combinator in Summer 2016 and lists offices in Toronto, Houston and Calgary.
 category: energy-climate
 tags:
   - ehs
   - emissions
-founded: 2016
-founded_basis: accelerator_batch
+founded: 2015
+hq: Toronto, Canada
 stage: Undisclosed
 logo:
   file: logos/startups/validere.png
@@ -16,6 +20,8 @@ logo:
   retrieved: 2026-11-18
 links:
   website: https://www.validere.com/
+  careers: https://www.validere.com/careers
+  linkedin: https://www.linkedin.com/company/validere/
 last_verified: 2026-11-17
 source: validere-com
 confidence: high
@@ -27,9 +33,48 @@ found_via:
     url: https://greylock.com/portfolio/
     retrieved: 2026-11-17
 review:
-  - needs description
+  - "note: Direct sourced year 2015 (pre-2016) conflicts with YC S16 batch-year 2016 currently recorded; direct year overrides batch. (https://www.ycombinator.com/companies/validere)"
+  - "note: BetaKit: $55 million CAD ($43 million USD); StartupIntros names BlackRock alone as lead. (https://startupintros.com/news/validere-series-b-2022-03-15)"
+  - "note: YC page gives founded 2015; record already uses 2016 from the YC batch (accelerator_batch). Direct sourced year 2015 supersedes. (https://www.ycombinator.com/companies/validere)"
+  - "demoted from tracked: pre-2016 (founded 2015)"
+  - "not promoted: pre-2016 (founded 2015)"
 field_sources:
   founded: y-combinator
+  description: y-combinator
+  hq: y-combinator
+  links.careers: validere
+  links.linkedin: validere
+people:
+  - person: nouman-ahmad
+    role: Co-Founder & CEO
+    founder: true
+    source: validere
+    confidence: high
+  - person: caelum-kamps
+    role: COO
+    founder: false
+    source: validere
+    confidence: high
+  - person: craig-walker
+    role: Engineering Lead
+    founder: false
+    source: validere
+    confidence: high
+rounds:
+  - round: Series B
+    date: 2022-03-15
+    amount_usd_m: 43
+    leads:
+      - mercuria-energy
+      - blackrock
+    investors:
+      - pioneer-fund
+      - nova-fleet
+      - ngif-cleantech-ventures
+      - wing-vc
+      - greylock-partners
+    source: betakit-2022-03
+    confidence: medium
 programs:
   - program: y-combinator
     batch: S16
@@ -48,4 +93,17 @@ sources:
     title: Y Combinator company directory (batch Summer 2016)
     publisher: Y Combinator
     kind: database
+    retrieved: 2026-11-18
+  validere:
+    url: https://www.validere.com/about
+    title: https://www.validere.com/about
+    publisher: Validere
+    kind: company
+    retrieved: 2026-11-18
+  betakit-2022-03:
+    url: https://betakit.com/?p=324864
+    title: Oil and gas tech startup Validere closes $55 million CAD with BlackRock backing
+    publisher: BetaKit
+    kind: press
+    published: 2022-03-15
     retrieved: 2026-11-18
