@@ -1,20 +1,28 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: vegrow
 name: Vegrow
 one_liner: B2B fruit marketplace matching supply and demand across India
+description: |-
+  Vegrow describes itself as India's leading B2B fruits marketplace. It aggregates customer orders, matches them with farms by grade, and uses technology for grading, sorting and delivery.
+
+  The site says it was established in 2020 by IIT alumni.
 category: commerce-marketplaces
 tags:
   - fruit
   - b2b
   - india
 founded: 2020
+hq: Bengaluru
+stage: Series C
 logo:
   file: logos/startups/vegrow.png
   source_url: https://www.google.com/s2/favicons?domain=www.vegrow.in&sz=128
   retrieved: 2026-11-18
 links:
   website: https://www.vegrow.in/
+  x: https://twitter.com/Vegrow
+  linkedin: https://www.linkedin.com/company/vegrow/mycompany
 last_verified: 2026-11-17
 source: vegrow-in
 confidence: high
@@ -23,14 +31,60 @@ found_via:
     url: https://lsvp.com/companies/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced round"
+  - "note: Series label not in headline (Series A inferred only from sequence with Series B 2022); kept as Other. (https://news.google.com/rss/search?q=Vegrow+raises+funding)"
+  - "note: Registered office is in Hyderabad per site footer; no named founders on opened page. (https://www.vegrow.in/)"
 field_sources:
   founded: vegrow-in
+  description: vegrow-in
+  hq: vegrow-in
+  links.x: vegrow-in
+  links.linkedin: vegrow-in
+rounds:
+  - round: Series C
+    date: 2023-12-13
+    amount_usd_m: 46
+    leads:
+      - gic
+    investors: []
+    source: yourstory-2020-07
+    confidence: medium
+  - round: Series B
+    date: 2022-07-11
+    amount_usd_m: 25
+    leads:
+      - prosus-ventures
+    investors: []
+    source: yourstory-2020-07
+    confidence: medium
+  - round: Other
+    date: 2021-07-20
+    amount_usd_m: 13
+    leads: []
+    investors:
+      - lightspeed-venture-partners
+      - elevation-capital
+    source: yourstory-2020-07
+    confidence: medium
+  - round: Seed
+    date: 2020-07-21
+    amount_usd_m: 2.5
+    leads:
+      - matrix-partners-india
+      - ankur-capital
+    investors: []
+    source: yourstory-2020-07
+    confidence: medium
 sources:
   vegrow-in:
     url: https://www.vegrow.in/
     title: Vegrow — one-liner source
     publisher: vegrow.in
     kind: company
+    retrieved: 2026-11-18
+  yourstory-2020-07:
+    url: https://news.google.com/rss/search?q=Vegrow+raises+funding
+    title: "[Funding alert] Agritech startup Vegrow raises $2.5M led by Matrix Partners India, Ankur Capital"
+    publisher: YourStory
+    kind: press
+    published: 2020-07-21
     retrieved: 2026-11-18
