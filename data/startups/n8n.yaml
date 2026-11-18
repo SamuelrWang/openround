@@ -1,18 +1,30 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: n8n
 name: n8n
 one_liner: Workflow automation platform combining AI, code and no-code for technical teams
+description: |-
+  n8n is a workflow automation platform; its site describes it as a platform for agents and workflows you can follow, with a GitHub repository for the open-source code.
+
+  Wikipedia states that n8n raised a $180 million Series C in October 2025 at a $2.5 billion valuation.
 category: developer-tools
 tags:
   - workflow-automation
   - ai
+founded: 2019
+hq: Berlin
+stage: Series C
 logo:
   file: logos/startups/n8n.png
   source_url: https://www.google.com/s2/favicons?domain=n8n.io&sz=128
   retrieved: 2026-11-18
+total_raised_usd_m: 240
 links:
   website: https://n8n.io/
+  x: https://x.com/n8n_io
+  linkedin: https://www.linkedin.com/company/n8n/
+  github: https://github.com/n8n-io/n8n
+  youtube: https://www.youtube.com/c/n8n-io
 last_verified: 2026-11-17
 source: n8n-io
 confidence: high
@@ -28,9 +40,42 @@ found_via:
     retrieved: 2026-11-17
 review:
   - wikidata_ambiguous
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Page says round is 'valuing the company at $2.5 billion' without pre/post; valuation not recorded on round. (https://pulse2.com/n8n-180-million-series-c-at-2-5-billion-valuation-raised-for-expanding-ai-orchestration-platform)"
+  - "note: Sources differ on prior valuation ($355M Sifted vs $350M other). (https://sifted.eu/articles/n8n-hits-2-5bn-valuation)"
+field_sources:
+  founded: pulse-2-0-2025-10
+  total_raised_usd_m: pulse-2-0-2025-10
+  description: wikipedia
+  hq: wikipedia
+  links.x: n8n-io
+  links.linkedin: n8n-io
+  links.github: n8n-io
+  links.youtube: n8n-io
+people:
+  - person: jan-oberhauser
+    role: Founder
+    founder: true
+    source: wikipedia
+    confidence: medium
+rounds:
+  - round: Series C
+    date: 2025-10-09
+    amount_usd_m: 180
+    leads:
+      - accel
+    investors:
+      - meritech
+      - redpoint-2
+      - evantic
+      - visionaries-club
+      - nventures
+      - t-capital
+      - felicis-ventures
+      - sequoia
+      - highland-europe
+      - hv-capital
+    source: pulse-2-0-2025-10
+    confidence: medium
 sources:
   n8n-io:
     url: https://n8n.io/
@@ -38,3 +83,16 @@ sources:
     publisher: n8n.io
     kind: company
     retrieved: 2026-11-18
+  pulse-2-0-2025-10:
+    url: https://pulse2.com/n8n-180-million-series-c-at-2-5-billion-valuation-raised-for-expanding-ai-orchestration-platform
+    title: https://pulse2.com/n8n-180-million-series-c-at-2-5-billion-valuation-raised-for-expanding-ai-orchestration-platform
+    publisher: Pulse 2.0
+    kind: press
+    published: 2025-10-09
+    retrieved: 2026-11-17
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/N8n
+    title: https://en.wikipedia.org/wiki/N8n
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-17
