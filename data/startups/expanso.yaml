@@ -1,14 +1,26 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: expanso
 name: Expanso
+legal_name: Expanso, Inc.
 one_liner: Filters and governs telemetry before it reaches Snowflake or Splunk
+description: |-
+  Expanso builds data processing software that runs where data is created. Its site says "Process, govern, and route your data where it's created before it reaches the cloud," and that pipeline data never touches Expanso's servers. The product is available on the AWS, Microsoft Azure and Google Cloud marketplaces.
+
+  Its about page lists Array VC, General Catalyst, Hetz Ventures, Protocol Labs and Samsung NEXT as backers.
 category: developer-tools
 tags:
   - telemetry
   - data-pipelines
+founded: 2023
+hq: Seattle, WA
+stage: Seed
 links:
   website: https://expanso.io/
+  x: https://x.com/ExpansoIO
+  linkedin: https://www.linkedin.com/company/expanso-io/
+  github: https://github.com/expanso-io
+  youtube: https://www.youtube.com/@ExpansoIO
 last_verified: 2026-11-17
 source: expanso-io
 confidence: high
@@ -18,9 +30,46 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: No founding year found on a page I opened (Expanso about page and VentureBeat state none). Search summaries (unopened pages) say 2022 or 2023. (https://www.expanso.io/about)"
+  - "note: Expanso's about page lists backers Array VC, General Catalyst, Hetz Ventures, Protocol Labs and Samsung NEXT; no rounds attached to Protocol Labs/Samsung NEXT on that page. (https://www.expanso.io/about)"
+  - "note: Year comes from the page's structured data foundingDate."
+  - "note: From structured data address, not visible page text."
+field_sources:
+  legal_name: expanso-io
+  description: expanso
+  founded: expanso-io
+  hq: expanso-io
+  links.x: expanso-io
+  links.linkedin: expanso-io
+  links.github: expanso-io
+  links.youtube: expanso-io
+people:
+  - person: david-aronchick
+    role: CEO & Co-Founder
+    founder: true
+    source: expanso
+    confidence: high
+  - person: walid-baruni
+    role: CTO & Co-Founder
+    founder: true
+    source: expanso
+    confidence: high
+  - person: tony-evans
+    role: Chief Operating Officer
+    founder: false
+    source: expanso
+    confidence: high
+rounds:
+  - round: Seed
+    date: 2023-11-21
+    amount_usd_m: 7.5
+    leads:
+      - general-catalyst
+      - hetz-ventures
+    investors:
+      - array-ventures
+    source: venturebeat-2023-11
+    confidence: medium
 sources:
   expanso-io:
     url: https://expanso.io/
@@ -28,3 +77,16 @@ sources:
     publisher: expanso.io
     kind: company
     retrieved: 2026-11-18
+  expanso:
+    url: https://expanso.io/about-us/
+    title: https://expanso.io/about-us/
+    publisher: Expanso
+    kind: company
+    retrieved: 2026-11-17
+  venturebeat-2023-11:
+    url: https://venturebeat.com/business/expanso-lands-7-5m-seed-investment-led-by-general-catalyst-and-hetz-ventures-to-revolutionize-distributed-data-processing
+    title: Expanso lands $7.5M seed investment led by General Catalyst and Hetz Ventures
+    publisher: VentureBeat
+    kind: press
+    published: 2023-11-21
+    retrieved: 2026-11-17

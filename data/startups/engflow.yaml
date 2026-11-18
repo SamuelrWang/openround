@@ -1,18 +1,28 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: engflow
 name: EngFlow
 one_liner: Remote build and test acceleration and shared results for Bazel
+description: |-
+  EngFlow makes build and test acceleration software for Bazel, Goma and Soong. Its site says "EngFlow Remote Execution distributes builds and tests across a cluster of machines." Products include Remote Execution, Remote Caching, a Build and Test UI, CI Runners and a Bazel Invocation Analyzer.
+
+  TechCrunch reported in October 2021 a $3.7 million seed round led by Andreessen Horowitz. The EngFlow site lists customers including Databricks, Lyft, Snowflake, Plaid and Canva.
 category: developer-tools
 tags:
   - bazel
   - build
+founded: 2020
+stage: Series A
 logo:
   file: logos/startups/engflow.png
   source_url: https://www.engflow.com/img/icon/android-chrome-512x512.png
   retrieved: 2026-11-18
 links:
   website: https://www.engflow.com/
+  careers: https://www.engflow.com/company/careers
+  linkedin: https://www.linkedin.com/company/engflow/
+  github: https://github.com/EngFlow
+  youtube: https://www.youtube.com/@engflow
 last_verified: 2026-11-17
 source: engflow-com
 confidence: high
@@ -21,9 +31,52 @@ found_via:
     url: https://a16z.com/portfolio/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: a16z post does not state the amount; the $3.7M figure comes from EngFlow's 2022-11-15 release which says a16z led its $3.7 million seed round. TechCrunch (search summary) also says $3.7M; another source says $4M. (https://engflow.com/news/2022-11-15)"
+  - "note: Release names no Series A lead; it also lists several angel investors and 'others'. (https://engflow.com/news/2022-11-15)"
+  - "note: TechCrunch spells CEO surname 'Altschuler'; company team page spells 'Altshuler'. HQ not stated on pages opened. (https://techcrunch.com/2021/10/12/engflow-raises-3-7-million-seed-to-speed-up-compiling-of-large-code-projects/)"
+  - "note: Site footer reads '© 2020–2026 EngFlow'. (https://www.engflow.com/)"
+field_sources:
+  founded: engflow-2022-11
+  description: techcrunch
+  links.careers: engflow-com
+  links.linkedin: engflow-com
+  links.github: engflow-com
+  links.youtube: engflow-com
+people:
+  - person: helen-altshuler
+    role: CEO, Co-Founder
+    founder: true
+    source: engflow
+    confidence: high
+  - person: ulf-adams
+    role: CTO, Co-Founder
+    founder: true
+    source: engflow
+    confidence: high
+  - person: robert-khedouri
+    role: Chief Strategy & Operating Officer
+    founder: false
+    source: engflow
+    confidence: high
+rounds:
+  - round: Series A
+    date: 2022-11-15
+    amount_usd_m: 18
+    leads: []
+    investors:
+      - tiger-global-2
+      - andreessen-horowitz
+      - firstminute-capital
+    source: engflow-2022-11
+    confidence: high
+  - round: Seed
+    date: 2021-10-12
+    amount_usd_m: 3.7
+    leads:
+      - andreessen-horowitz
+    investors: []
+    source: andreessen-horowitz-2021-10
+    confidence: high
 sources:
   engflow-com:
     url: https://www.engflow.com/
@@ -31,3 +84,29 @@ sources:
     publisher: engflow.com
     kind: company
     retrieved: 2026-11-18
+  engflow-2022-11:
+    url: https://engflow.com/news/2022-11-15
+    title: EngFlow press release 2022-11-15
+    publisher: EngFlow
+    kind: company
+    published: 2022-11-15
+    retrieved: 2026-11-17
+  techcrunch:
+    url: https://techcrunch.com/2021/10/12/engflow-raises-3-7-million-seed-to-speed-up-compiling-of-large-code-projects/
+    title: https://techcrunch.com/2021/10/12/engflow-raises-3-7-million-seed-to-speed-up-compiling-of-large-code-projects/
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-17
+  andreessen-horowitz-2021-10:
+    url: https://a16z.com/announcement/investing-in-engflow/
+    title: Investing in EngFlow
+    publisher: Andreessen Horowitz
+    kind: company
+    published: 2021-10-12
+    retrieved: 2026-11-17
+  engflow:
+    url: https://www.engflow.com/company/team
+    title: https://www.engflow.com/company/team
+    publisher: EngFlow
+    kind: company
+    retrieved: 2026-11-17

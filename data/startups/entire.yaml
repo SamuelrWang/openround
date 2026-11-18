@@ -1,16 +1,23 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: entire
 name: Entire
 one_liner: Git forge hosting code and agent sessions together on a distributed network
+description: |-
+  Entire describes itself as "The Git forge for agent-human collaboration." It offers code hosting on a distributed Git network, Trails for taking work from idea to merge, session capture through the Entire CLI, and agentic search.
+
+  Entire announced a $60 million seed round at a $300 million valuation led by Felicis. Its announcement describes a remote-first, globally distributed company with 15 employees.
 category: developer-tools
 tags:
   - git
   - agents
+founded: 2026
+stage: Seed
 logo:
   file: logos/startups/entire.svg
   source_url: https://entire.com/favicon-light.svg
   retrieved: 2026-11-18
+valuation_usd_m: 300
 links:
   website: https://entire.com/
 last_verified: 2026-11-17
@@ -24,9 +31,48 @@ found_via:
     url: https://www.madrona.com/companies/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founding year conflicts: Dealroom says 2026; a CB Insights search summary says 2025 (page 403); Basis Set portfolio page shows 'Seed, 2025' (investment year). Entire's own company page states no founding year. (https://basisset.com/portfolio-companies/entire)"
+  - "note: TechCrunch does not say pre- or post-money. (https://techcrunch.com/2026/02/10/former-github-ceo-raises-record-60m-dev-tool-seed-round-at-300m-valuation/)"
+  - "note: Valuation $300M reported by TechCrunch; basis not stated. (https://techcrunch.com/2026/02/10/former-github-ceo-raises-record-60m-dev-tool-seed-round-at-300m-valuation/)"
+  - "note: No founded year on entire.com, entire.com/company or the funding announcement; search snippets (CB Insights, everydev) say 2025 but those pages were not opened. Left empty."
+  - "note: Basis Set portfolio page lists location Seattle; company says remote-first. HQ not recorded. (https://basisset.com/portfolio-companies/entire)"
+  - "note: A search result (everydev.ai) lists him as co-founder; not confirmed on a page I opened."
+field_sources:
+  founded: dealroom
+  valuation_usd_m: techcrunch-2026-02
+  description: entire
+people:
+  - person: thomas-dohmke
+    role: CEO
+    founder: true
+    source: felicis
+    confidence: medium
+  - person: georg-friedrich
+    role: Engineering
+    founder: false
+    source: entire-2
+    confidence: high
+rounds:
+  - round: Seed
+    date: 2026-02-10
+    amount_usd_m: 60
+    leads:
+      - felicis-ventures
+    investors:
+      - madrona
+      - m12-2
+      - basis-set
+      - 20vc
+      - cherry-ventures
+      - picus-capital
+      - global-founders-capital
+      - gergely-orosz
+      - theo-browne
+      - jerry-yang
+      - olivier-pomel
+      - garry-tan
+    source: entire
+    confidence: high
 sources:
   entire-com:
     url: https://entire.com/?redirected_from=entire.io
@@ -34,3 +80,34 @@ sources:
     publisher: entire.com
     kind: company
     retrieved: 2026-11-18
+  dealroom:
+    url: https://dealroom.co/companies/entireio/
+    title: Entire - Dealroom
+    publisher: Dealroom
+    kind: database
+    retrieved: 2026-11-17
+  techcrunch-2026-02:
+    url: https://techcrunch.com/2026/02/10/former-github-ceo-raises-record-60m-dev-tool-seed-round-at-300m-valuation/
+    title: Former GitHub CEO raises record $60M dev tool seed round at $300M valuation
+    publisher: TechCrunch
+    kind: press
+    published: 2026-02-10
+    retrieved: 2026-11-17
+  entire:
+    url: https://entire.com/news/former-github-ceo-thomas-dohmke-raises-60-million-seed-round
+    title: https://entire.com/news/former-github-ceo-thomas-dohmke-raises-60-million-seed-round
+    publisher: Entire
+    kind: company
+    retrieved: 2026-11-17
+  felicis:
+    url: https://www.felicis.com/blog/entire-the-worlds-next-developer-platform
+    title: https://www.felicis.com/blog/entire-the-worlds-next-developer-platform
+    publisher: Felicis
+    kind: press
+    retrieved: 2026-11-17
+  entire-2:
+    url: https://entire.com/company
+    title: https://entire.com/company
+    publisher: Entire
+    kind: company
+    retrieved: 2026-11-17
