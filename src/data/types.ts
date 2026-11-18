@@ -166,6 +166,10 @@ export interface Startup {
   hq: string;
   stage: Stage;
   status: "active" | "acquired" | "public" | "shut-down";
+  /** tracked: full sourced profile · discovered: found and sourced (website, one-liner), not yet enriched. */
+  tier: "tracked" | "discovered";
+  foundVia: { label: string; url: string; retrieved: string }[];
+  review: string[];
   /** Public path of the stored logo, e.g. /logos/startups/modal.svg */
   logo: string | null;
   exit: { date: string; note: string; source: Source } | null;
@@ -193,8 +197,8 @@ export interface SearchItem {
   title: string;
   sub: string;
   href: string;
-  /** Lower-case text matched against the query. */
-  terms: string;
+  /** Lower-case text matched against the query; when absent the search box uses title + sub. */
+  terms?: string;
   hue?: Hue;
   logo?: string;
 }

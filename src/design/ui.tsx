@@ -173,6 +173,11 @@ export function StageBadge({ stage }: { stage: Stage | string }) {
   return <Pill tone={STAGE_TONE[stage] ?? (/^Series [D-Z]$|^Growth$/.test(stage) ? "accent" : "well")}>{stage}</Pill>;
 }
 
+/** Marks a discovered (not yet enriched) startup. Renders nothing for tracked ones. */
+export function TierBadge({ tier }: { tier: "tracked" | "discovered" }) {
+  return tier === "discovered" ? <Pill tone="outline">Unverified</Pill> : null;
+}
+
 /** A pill that navigates. */
 export function PillLink({ href, tone = "well", strong, children }: { href: string; tone?: PillTone; strong?: boolean; children: ReactNode }) {
   return (

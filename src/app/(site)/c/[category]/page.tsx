@@ -28,13 +28,13 @@ export default async function CategoryPage({ params }: PageProps<"/c/[category]"
   return (
     <Page>
       <Crumbs items={[{ label: "Categories", href: "/#categories" }, { label: category.name }]} />
-      <PageHead title={category.name} sub={list.length ? `${category.label} · ${list.length} tracked · ${money(raised)} raised` : category.label} end={<Button href={issueUrl("new-startup.yml", { category: category.name })} icon={Plus} size="sm">Suggest a startup</Button>} />
+      <PageHead title={category.name} sub={list.length ? `${category.label} · ${list.length.toLocaleString("en-US")} startups · ${list.filter((s) => s.tier === "tracked").length} tracked · ${money(raised)} raised` : category.label} end={<Button href={issueUrl("new-startup.yml", { category: category.name })} icon={Plus} size="sm">Suggest a startup</Button>} />
       <ChipLinks label="Categories" items={tracked.map((c) => ({ label: c.category.name, href: `/c/${c.category.slug}`, on: c.category.slug === slug, count: c.count }))} />
       <Card flush>
         {list.length ? (
           <StartupTable
             label={`${category.name} startups`}
-            rows={list.map((s) => ({ id: s.slug, name: s.name, hue: s.hue, logo: s.logo, hq: s.hq, oneLiner: s.oneLiner, stage: s.stage, valuation: s.valuation, raised: s.raised ?? 0, href: `/s/${s.slug}` }))}
+            rows={list.map((s) => ({ id: s.slug, name: s.name, hue: s.hue, logo: s.logo, hq: s.hq, oneLiner: s.oneLiner, tier: s.tier, stage: s.stage, valuation: s.valuation, raised: s.raised, href: `/s/${s.slug}` }))}
           />
         ) : (
           <EmptyState icon={Inbox} title={`No ${category.name.toLowerCase()} startups yet`} action={<Button href={issueUrl("new-startup.yml", { category: category.name })} variant="primary" size="sm" icon={Plus}>Suggest one</Button>} />

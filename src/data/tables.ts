@@ -27,8 +27,8 @@ export function toTables(store: Store): Tables {
     const src = (k: string) => `${d.id}:${k}`;
     for (const [k, v] of Object.entries(d.sources)) addSource(src(k), v);
     t.Startups.push({
-      id: d.id, name: d.name, legal_name: s(d.legal_name), one_liner: d.one_liner, description: d.description, primary_category: d.category, tags: d.tags.join(", "),
-      founded: s(d.founded), hq: s(d.hq), stage: d.stage, valuation_usd_m: s(d.valuation_usd_m), total_raised_usd_m: s(d.total_raised_usd_m),
+      id: d.id, tier: d.tier, name: d.name, legal_name: s(d.legal_name), one_liner: d.one_liner, description: s(d.description), primary_category: d.category, tags: d.tags.join(", "),
+      founded: s(d.founded), hq: s(d.hq), stage: s(d.stage), valuation_usd_m: s(d.valuation_usd_m), total_raised_usd_m: s(d.total_raised_usd_m),
       website: d.links.website, x: s(d.links.x), linkedin: s(d.links.linkedin), instagram: s(d.links.instagram), github: s(d.links.github), youtube: s(d.links.youtube),
       other_socials: (d.links.other ?? []).join(", "), careers_url: s(d.links.careers), ats_type: s(d.ats?.type), ats_board: s(d.ats?.board), news_query: s(d.news_query),
       last_verified: d.last_verified, source_id: src(d.source), confidence: d.confidence,

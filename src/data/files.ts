@@ -65,16 +65,17 @@ export const PersonFile = z.strictObject({
 });
 
 export const StartupFile = z.strictObject({
+  tier: z.enum(["tracked", "discovered"]).default("tracked").describe("tracked: full, sourced profile that meets the inclusion rules · discovered: found and sourced (name, website, one-liner) but not yet enriched"),
   id: slug.describe("URL slug; must match the file name; never changes"),
   name: z.string().min(1),
   legal_name: z.string().optional().describe("As filed with regulators; used for Form D search"),
   one_liner: z.string().min(1).max(90),
-  description: z.string().min(1).describe("Paragraphs separated by a blank line"),
+  description: z.string().min(1).optional().describe("Paragraphs separated by a blank line; required for tracked"),
   category: slug.describe("Primary category id from data/categories.yaml"),
   tags: z.array(z.string().regex(/^[a-z0-9 &+.-]+$/)).default([]),
   founded: z.number().int().min(1900).max(2100).optional(),
   hq: z.string().optional(),
-  stage: z.enum(STARTUP_STAGES),
+  stage: z.enum(STARTUP_STAGES).optional().describe("Required for tracked"),
   logo,
   status: z.enum(STARTUP_STATUS).default("active").describe("Exited companies stay in the data and leave the active tables"),
   exit: z.strictObject({ date, note: z.string().min(1).describe("e.g. Acquired by X; Listed on NYSE"), source: sourceKey, confidence: z.enum(CONFIDENCE) }).optional(),
@@ -94,6 +95,8 @@ export const StartupFile = z.strictObject({
   news_query: z.string().optional().describe("News search phrase when the name alone is ambiguous"),
   last_verified: day,
   ...cited,
+  found_via: z.array(z.strictObject({ label: z.string().min(1), url, retrieved: day })).optional().describe("Directories, lists or news where the startup was found"),
+  review: z.array(z.string()).optional().describe("Open questions for a reviewer, e.g. category_unsure, has_parent, conflict"),
   field_sources: z.record(z.string(), sourceKey).optional().describe("Per-field sources written by data:merge, e.g. founded: crunchbase-2026-01; overrides `source` for that field"),
   people: z.array(z.strictObject({ person: slug.describe("Person id from data/people/"), role: z.string().min(1), founder: z.boolean(), from: date.optional(), to: date.optional(), ...cited })).default([]),
   rounds: z
@@ -173,4 +176,4 @@ export type LeadsDoc = z.infer<typeof LeadsFile>;
 export type SourceDoc = z.infer<typeof SourceDef>;
 
 /** Key order for writing files, so diffs stay small and stable. */
-export const STARTUP_KEY_ORDER = ["id", "name", "legal_name", "one_liner", "description", "category", "tags", "founded", "hq", "stage", "status", "exit", "logo", "valuation_usd_m", "total_raised_usd_m", "links", "ats", "news_query", "last_verified", "source", "confidence", "field_sources", "people", "rounds", "programs", "headcount", "press", "sources"];
+export const STARTUP_KEY_ORDER = ["tier", "id", "name", "legal_name", "one_liner", "description", "category", "tags", "founded", "hq", "stage", "status", "exit", "logo", "valuation_usd_m", "total_raised_usd_m", "links", "ats", "news_query", "last_verified", "source", "confidence", "found_via", "review", "field_sources", "people", "rounds", "programs", "headcount", "press", "sources"];

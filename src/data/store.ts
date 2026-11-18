@@ -68,7 +68,7 @@ export function loadStore(root = process.cwd(), opts: { strict?: boolean } = {})
   const cats = new Set(categories.map((c) => c.id));
   const invById = new Map(investors.map((x) => [x.d.id, x.d]));
   const ids = new Set<string>();
-  const names = new Map<string, string>();
+  const names = new Map<string, { f: string; tier: string }>();
 
   const personById = new Map(people.map((x) => [x.d.id, x.d]));
   /** Every fact's source key must exist; every source should be cited. */
@@ -100,8 +100,11 @@ export function loadStore(root = process.cwd(), opts: { strict?: boolean } = {})
     if (ids.has(d.id)) err(f, "id", `duplicate startup id "${d.id}"`);
     ids.add(d.id);
     const n = d.name.toLowerCase();
-    if (names.has(n)) err(f, "name", `same name as ${names.get(n)}`);
-    names.set(n, f);
+    const other = names.get(n);
+    // Two tracked startups may not share a name; a discovered one may (different companies, same name): flagged for review.
+    if (other && (d.tier === "discovered" || other.tier === "discovered")) warnings.push({ file: f, path: "name", message: `same name as ${other.f}` });
+    else if (other) err(f, "name", `same name as ${other.f}`);
+    names.set(n, { f, tier: d.tier });
     if (!cats.has(d.category)) err(f, "category", `"${d.category}" is not in data/categories.yaml`);
 
     const used = new Set<string>();
@@ -135,7 +138,14 @@ export function loadStore(root = process.cwd(), opts: { strict?: boolean } = {})
       if (r.valuation_usd_m !== undefined && !r.valuation_basis) err(f, `rounds.${i}.valuation_basis`, "say pre or post");
     });
     for (const k of Object.keys(d.sources)) if (!used.has(k)) warnings.push({ file: f, path: `sources.${k}`, message: "not cited by any fact" });
-    if (!d.people.some((p) => p.founder)) warnings.push({ file: f, path: "people", message: "no founder listed" });
+    if (d.tier !== "discovered" && !d.people.some((p) => p.founder)) warnings.push({ file: f, path: "people", message: "no founder listed" });
+
+    if (d.tier === "discovered") {
+      if (!d.found_via?.length) err(f, "found_via", "a discovered startup needs at least one found_via page");
+      continue;
+    }
+    if (!d.description) err(f, "description", "required for tracked startups");
+    if (!d.stage) err(f, "stage", "required for tracked startups");
 
     // Inclusion rules (CONTRIBUTING.md › Inclusion)
     if (d.founded !== undefined && d.founded < MIN_FOUNDED) err(f, "founded", `${d.founded} is before ${MIN_FOUNDED}; not eligible`);
@@ -166,7 +176,7 @@ export function loadStore(root = process.cwd(), opts: { strict?: boolean } = {})
       if (s.publisher && BANNED_PUBLISHER.test(s.publisher.trim())) err(f, `sources.${k}.publisher`, `"${s.publisher}" is not a page; Rule Zero needs the page the fact came from`);
       if (BANNED.test(s.title)) strictOr(f, `sources.${k}.title`, `"${s.title}" reads as not sourced from a page (Rule Zero)`);
     }
-  for (const { f, d } of startups) {
+  for (const { f, d } of startups.filter((x) => x.d.tier !== "discovered")) {
     if (d.founded === undefined) strictOr(f, "founded", "no sourced founding year (Rule Zero: leave empty and log deferred if no page states it)");
     if (d.confidence === "low") strictOr(f, "confidence", "low-confidence profile; verify against a page");
   }

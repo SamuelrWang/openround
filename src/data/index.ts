@@ -57,6 +57,10 @@ function build(store: Store): Db {
   const investors = new Map<string, Investor>(store.investors.map((r) => [r.id, { slug: r.id, name: r.name, type: r.type as InvestorType, hue: hueOf(r.id), href: `/investors/${r.id}`, logo: r.logo ? `/${r.logo.file}` : null }]));
   const personRefs = new Map<string, Investor>(store.people.map((r) => [r.id, { slug: r.id, name: r.name, type: "person" as const, hue: hueOf(r.id), href: `/people/${r.id}`, logo: null }]));
   const participant = (id: string) => investors.get(id) ?? personRefs.get(id)!;
+  // Lookups by id, built once: the data has thousands of startups, so nothing below may scan it per item.
+  const personDocs = new Map(store.people.map((p) => [p.id, p]));
+  const roleFiles = new Map(store.roles.map((r) => [r.startup, r]));
+  const newsFiles = new Map(store.news.map((n) => [n.startup, n]));
 
   const startups = store.startups.map((d): Startup => {
     const source = toSource(d.id, d.sources);
@@ -85,8 +89,8 @@ function build(store: Store): Db {
     const programs = d.programs.map((p) => ({ investor: investors.get(p.program)!, batch: p.batch ?? "", year: p.year ? String(p.year) : "" }));
     for (const p of programs) if (!inv.has(p.investor.slug)) inv.set(p.investor.slug, { investor: p.investor, rounds: 0, led: [] });
 
-    const roleFile = store.roles.find((r) => r.startup === d.id);
-    const newsFile = store.news.find((n) => n.startup === d.id);
+    const roleFile = roleFiles.get(d.id);
+    const newsFile = newsFiles.get(d.id);
     const news: Article[] = (newsFile?.items ?? []).map((n) => ({ date: n.date, headline: n.headline, outlet: n.outlet ?? "", url: n.url, type: "news" as const })).sort((a, b) => b.date.localeCompare(a.date));
     const media: Article[] = d.press.map((n) => ({ date: n.date, headline: n.headline, outlet: n.outlet ?? "", url: n.url, type: n.type })).sort((a, b) => b.date.localeCompare(a.date));
 
@@ -97,12 +101,15 @@ function build(store: Store): Db {
       name: d.name,
       hue: hueOf(d.id),
       oneLiner: d.one_liner,
-      description: d.description.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean),
+      description: (d.description ?? "").split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean),
       category: categories.find((c) => c.slug === d.category)!,
       tags: d.tags,
       founded: d.founded ? String(d.founded) : "",
       hq: d.hq ?? "",
-      stage: d.stage as Stage,
+      stage: (d.stage ?? "Undisclosed") as Stage,
+      tier: d.tier,
+      foundVia: (d.found_via ?? []).map((v) => ({ label: v.label, url: v.url, retrieved: v.retrieved })),
+      review: d.review ?? [],
       status: d.status,
       logo: d.logo ? `/${d.logo.file}` : null,
       exit: d.exit ? { date: d.exit.date, note: d.exit.note, source: source(d.exit.source) } : null,
@@ -112,7 +119,7 @@ function build(store: Store): Db {
       rounds,
       investors: [...inv.values()].sort((a, b) => b.led.length - a.led.length || b.rounds - a.rounds || a.investor.name.localeCompare(b.investor.name)),
       people: d.people.map((p) => {
-        const doc = store.people.find((x) => x.id === p.person);
+        const doc = personDocs.get(p.person);
         return { slug: p.person, name: personRefs.get(p.person)!.name, role: p.role, founder: p.founder, hue: personRefs.get(p.person)!.hue, x: doc?.links.x ?? "", linkedin: doc?.links.linkedin ?? "" };
       }).sort((a, b) => Number(b.founder) - Number(a.founder)),
       programs,
@@ -129,19 +136,29 @@ function build(store: Store): Db {
     };
   });
 
-  const dealsOf = (id: string): Deal[] =>
-    startups
-      .flatMap((s) => s.rounds.map((round) => ({ startup: s, round, lead: round.participants.find((p) => p.investor.slug === id)?.lead })))
-      .filter((d): d is Deal => d.lead !== undefined)
-      .sort((a, b) => b.round.date.localeCompare(a.round.date));
+  const dealIndex = new Map<string, Deal[]>();
+  for (const s of startups)
+    for (const round of s.rounds)
+      for (const p of round.participants) {
+        const list = dealIndex.get(p.investor.slug) ?? [];
+        if (!list.some((x) => x.round === round)) list.push({ startup: s, round, lead: p.lead });
+        dealIndex.set(p.investor.slug, list);
+      }
+  for (const list of dealIndex.values()) list.sort((a, b) => b.round.date.localeCompare(a.round.date));
+  const dealsOf = (id: string): Deal[] => dealIndex.get(id) ?? [];
+  const membership = new Map<string, { startup: Startup; role: string; founder: boolean; from: string; to: string }[]>();
+  const viewById = new Map(startups.map((s) => [s.slug, s]));
+  for (const doc of store.startups)
+    for (const p of doc.people) membership.set(p.person, [...(membership.get(p.person) ?? []), { startup: viewById.get(doc.id)!, role: p.role, founder: p.founder, from: p.from ?? "", to: p.to ?? "" }]);
+  const alumniIndex = new Map<string, { startup: Startup; batch: string; year: string }[]>();
+  for (const s of startups) for (const p of s.programs) alumniIndex.set(p.investor.slug, [...(alumniIndex.get(p.investor.slug) ?? []), { startup: s, batch: p.batch, year: p.year }]);
+  const teamIndex = new Map<string, { person: Investor; role: string }[]>();
+  for (const p of store.people) for (const a of p.affiliations) teamIndex.set(a.investor, [...(teamIndex.get(a.investor) ?? []), { person: personRefs.get(p.id)!, role: a.role }]);
   const mediaOf = (m: { date: string; title: string; outlet?: string; url: string; type: string }[]): MediaItem[] => m.map((x) => ({ date: x.date, title: x.title, outlet: x.outlet ?? "", url: x.url, type: x.type })).sort((a, b) => b.date.localeCompare(a.date));
 
   const people: PersonProfile[] = store.people.map((d) => {
     const src = toSource(`person:${d.id}`, d.sources);
-    const companies = startups.flatMap((s) => {
-      const doc = store.startups.find((x) => x.id === s.slug)!;
-      return doc.people.filter((p) => p.person === d.id).map((p) => ({ startup: s, role: p.role, founder: p.founder, from: p.from ?? "", to: p.to ?? "" }));
-    });
+    const companies = membership.get(d.id) ?? [];
     const deals = dealsOf(d.id);
     const cofounders = companies.flatMap((c) => c.startup.people.filter((p) => p.slug !== d.id && p.founder).map((p) => ({ person: personRefs.get(p.slug)!, startup: c.startup })));
     return {
@@ -167,7 +184,7 @@ function build(store: Store): Db {
     const src = toSource(`investor:${d.id}`, d.sources);
     const deals = dealsOf(d.id);
     const backed = [...new Map(deals.map((x) => [x.startup.slug, x.startup])).values()];
-    const alumni = startups.flatMap((s) => s.programs.filter((p) => p.investor.slug === d.id).map((p) => ({ startup: s, batch: p.batch, year: p.year })));
+    const alumni = alumniIndex.get(d.id) ?? [];
     const mixMap = new Map<string, number>();
     for (const s of [...backed, ...alumni.map((a) => a.startup)].filter((x, i, a) => a.indexOf(x) === i)) mixMap.set(s.category.slug, (mixMap.get(s.category.slug) ?? 0) + 1);
     return {
@@ -181,7 +198,7 @@ function build(store: Store): Db {
       funds: d.funds.map((f) => ({ name: f.name, vintage: f.vintage ? String(f.vintage) : "", size: f.size_usd_m ?? null })).sort((a, b) => b.vintage.localeCompare(a.vintage)),
       program: d.program ? { terms: d.program.terms, applicationUrl: d.program.application_url ?? "", nextDeadline: d.program.next_deadline ?? "" } : null,
       batches: d.batches.map((b) => ({ name: b.name, start: b.start ?? "", end: b.end ?? "", size: b.size ?? null })),
-      team: store.people.flatMap((p) => p.affiliations.filter((a) => a.investor === d.id).map((a) => ({ person: personRefs.get(p.id)!, role: a.role }))),
+      team: teamIndex.get(d.id) ?? [],
       deals,
       alumni,
       coinvestors: coCount(deals, d.id),
@@ -251,7 +268,11 @@ export async function getStartup(slug: string) {
 }
 /** Rank: total raised, then the most recent round. */
 const raisedOf = (s: Startup) => s.raised ?? s.rounds.reduce((t, r) => t + (r.amount ?? 0), 0);
-export const byRank = (a: Startup, b: Startup) => raisedOf(b) - raisedOf(a) || (b.rounds[0]?.date ?? "").localeCompare(a.rounds[0]?.date ?? "");
+/** Tracked before discovered; tracked by total raised then latest round; discovered by name. */
+export const byRank = (a: Startup, b: Startup) =>
+  (a.tier === b.tier ? 0 : a.tier === "tracked" ? -1 : 1) ||
+  (a.tier === "discovered" ? a.name.localeCompare(b.name) : 0) ||
+  raisedOf(b) - raisedOf(a) || (b.rounds[0]?.date ?? "").localeCompare(a.rounds[0]?.date ?? "");
 
 /** A category's startups, ranked. Exited companies are returned separately. */
 export async function startupsIn(category: string) {
@@ -276,7 +297,9 @@ export interface CategorySummary {
   count: number;
   /** $M */
   raised: number;
+  /** Stage mix of tracked startups only. */
   mix: { early: number; growth: number; late: number };
+  tracked: number;
   top: Startup[];
 }
 export function summarize(category: Category, all: Startup[]): CategorySummary {
@@ -286,7 +309,11 @@ export function summarize(category: Category, all: Startup[]): CategorySummary {
     category,
     count: inCat.length,
     raised: inCat.reduce((a, c) => a + raisedOf(c), 0),
-    mix: { early: inCat.filter((s) => tier(s) <= 1).length, growth: inCat.filter((s) => tier(s) >= 2 && tier(s) <= 3).length, late: inCat.filter((s) => tier(s) >= 4).length },
+    mix: (() => {
+      const t = inCat.filter((s) => s.tier === "tracked");
+      return { early: t.filter((s) => tier(s) <= 1).length, growth: t.filter((s) => tier(s) >= 2 && tier(s) <= 3).length, late: t.filter((s) => tier(s) >= 4 && tier(s) <= 7).length };
+    })(),
+    tracked: inCat.filter((s) => s.tier === "tracked").length,
     top: inCat.slice(0, 5),
   };
 }
@@ -299,7 +326,7 @@ export async function latestRounds(n: number) {
 }
 
 export async function related(s: Startup, n: number) {
-  return (await db()).startups.filter((x) => x.slug !== s.slug && (x.category.slug === s.category.slug || x.tags.some((t) => s.tags.includes(t)))).slice(0, n);
+  return (await db()).startups.filter((x) => x.slug !== s.slug && (x.category.slug === s.category.slug || x.tags.some((t) => s.tags.includes(t)))).sort(byRank).slice(0, n);
 }
 
 /** Everything the search box can find. Served at /search-index.json (src/app/search-index.json/route.ts). */
@@ -307,7 +334,9 @@ export async function searchIndex(): Promise<SearchItem[]> {
   const d = await db();
   const items: SearchItem[] = [];
   for (const s of d.startups) {
-    items.push({ type: "startup", title: s.name, sub: s.oneLiner, href: `/s/${s.slug}`, terms: [s.name, s.oneLiner, s.category.name, ...s.tags].join(" ").toLowerCase(), hue: s.hue, logo: s.logo ?? undefined });
+    // Discovered entries stay light (name, one-liner, link): the browser builds their search terms.
+    if (s.tier === "discovered") items.push({ type: "startup", title: s.name, sub: s.oneLiner, href: `/s/${s.slug}` });
+    else items.push({ type: "startup", title: s.name, sub: s.oneLiner, href: `/s/${s.slug}`, terms: [s.name, s.oneLiner, s.category.name, ...s.tags].join(" ").toLowerCase(), hue: s.hue, logo: s.logo ?? undefined });
   }
   for (const p of d.people) items.push({ type: "person", title: p.name, sub: p.headline, href: `/people/${p.slug}`, terms: [p.name, p.headline, ...p.companies.map((c) => c.startup.name)].join(" ").toLowerCase(), hue: p.hue });
   const counts = new Map(d.categories.map((c) => [c.slug, d.startups.filter((s) => s.category.slug === c.slug).length]));

@@ -10,6 +10,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { cx, Logo, type Hue } from "./ui";
+import { decodeIndex } from "./search-index";
 import s from "./search.module.css";
 
 export interface SearchEntry {
@@ -17,7 +18,7 @@ export interface SearchEntry {
   title: string;
   sub: string;
   href: string;
-  terms: string;
+  terms?: string;
   hue?: Hue;
   logo?: string;
 }
@@ -35,6 +36,7 @@ let indexPromise: Promise<SearchEntry[]> | null = null;
 function loadIndex(url: string) {
   indexPromise ??= fetch(url)
     .then((r) => (r.ok ? r.json() : []))
+    .then(decodeIndex)
     .catch(() => {
       indexPromise = null;
       return [];
@@ -48,7 +50,8 @@ export function rank(entries: SearchEntry[], query: string): { type: SearchEntry
   const words = q.split(/\s+/);
   const scored: { e: SearchEntry; score: number }[] = [];
   for (const e of entries) {
-    if (!words.every((w) => e.terms.includes(w))) continue;
+    const terms = e.terms ?? `${e.title} ${e.sub}`.toLowerCase();
+    if (!words.every((w) => terms.includes(w))) continue;
     const title = e.title.toLowerCase();
     const score = title === q ? 4 : title.startsWith(q) ? 3 : title.split(/\s+/).some((w) => w.startsWith(words[0])) ? 2 : 1;
     scored.push({ e, score });

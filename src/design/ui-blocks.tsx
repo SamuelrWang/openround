@@ -184,7 +184,7 @@ export const month = (iso: string) => (iso.length >= 7 ? `${MONTHS[Number(iso.sl
 export const day = (iso: string) => (iso.length === 10 ? `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${Number(iso.slice(8, 10))}, ${iso.slice(0, 4)}` : month(iso));
 
 /** A category at a glance: what it is, capital, stage mix, who leads it. Opens the category. */
-export function CategoryCard({ name, label, href, count, raised, mix, top }: { name: string; label: string; href: string; count: number; raised: number; mix: { early: number; growth: number; late: number }; top: { name: string; hue: Hue; logo?: string | null }[] }) {
+export function CategoryCard({ name, label, href, count, tracked, raised, mix, top }: { name: string; label: string; href: string; count: number; tracked?: number; raised: number; mix: { early: number; growth: number; late: number }; top: { name: string; hue: Hue; logo?: string | null }[] }) {
   return (
     <Card size="sm" href={href}>
       <div className={b.between}>
@@ -194,7 +194,7 @@ export function CategoryCard({ name, label, href, count, raised, mix, top }: { n
         </div>
         <AvatarStack people={top} max={3} square />
       </div>
-      <Figure value={money(raised)} label={`Raised across ${count} ${count === 1 ? "startup" : "startups"}`} size="lead" />
+      <Figure value={money(raised)} label={tracked !== undefined ? `Raised · ${tracked} tracked of ${count.toLocaleString("en-US")}` : `Raised across ${count} ${count === 1 ? "startup" : "startups"}`} size="lead" />
       <div className={cx(b.stack, b.g2)}>
         <Meter parts={[{ label: "Early", value: mix.early, tone: "well" }, { label: "Growth", value: mix.growth, tone: "ink" }, { label: "Late", value: mix.late, tone: "accent" }]} />
         <Text size="micro" tone="muted">{`${mix.early} early · ${mix.growth} growth · ${mix.late} late`}</Text>

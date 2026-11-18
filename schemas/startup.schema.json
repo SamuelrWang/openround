@@ -2,6 +2,15 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "properties": {
+    "tier": {
+      "default": "tracked",
+      "description": "tracked: full, sourced profile that meets the inclusion rules · discovered: found and sourced (name, website, one-liner) but not yet enriched",
+      "type": "string",
+      "enum": [
+        "tracked",
+        "discovered"
+      ]
+    },
     "id": {
       "type": "string",
       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
@@ -21,9 +30,9 @@
       "maxLength": 90
     },
     "description": {
+      "description": "Paragraphs separated by a blank line; required for tracked",
       "type": "string",
-      "minLength": 1,
-      "description": "Paragraphs separated by a blank line"
+      "minLength": 1
     },
     "category": {
       "type": "string",
@@ -47,6 +56,7 @@
       "type": "string"
     },
     "stage": {
+      "description": "Required for tracked",
       "type": "string",
       "enum": [
         "Pre-seed",
@@ -229,6 +239,40 @@
         "medium",
         "low"
       ]
+    },
+    "found_via": {
+      "description": "Directories, lists or news where the startup was found",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "retrieved": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "required": [
+          "label",
+          "url",
+          "retrieved"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "review": {
+      "description": "Open questions for a reviewer, e.g. category_unsure, has_parent, conflict",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
     },
     "field_sources": {
       "description": "Per-field sources written by data:merge, e.g. founded: crunchbase-2026-01; overrides `source` for that field",
@@ -560,9 +604,7 @@
     "id",
     "name",
     "one_liner",
-    "description",
     "category",
-    "stage",
     "links",
     "last_verified",
     "source",

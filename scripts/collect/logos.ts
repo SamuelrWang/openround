@@ -1,5 +1,5 @@
 /**
- * npm run collect:logos [-- --only <id>] [--refresh] [--kind startups|investors]
+ * npm run collect:logos [-- --only <id>] [--refresh] [--kind startups|investors] [--tier discovered] [--concurrency 6]
  * Fetches each startup's and investor's logo from its own website and stores it in the repo
  * (public/logos/<kind>/<id>.svg|png), recording the source URL and date in its YAML. Order:
  *   1. a linked SVG icon (<link rel=icon type=image/svg+xml>), not a monochrome mask-icon
@@ -11,12 +11,12 @@
  * handlers, foreignObject or external references) and capped at 60 KB. Logos are trademarks of
  * their owners and are not covered by the data licence.
  */
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
 import { loadStore } from "../../src/data/store";
 import { arg, politeFetch } from "../lib/http";
-import { clean, today, writeInvestor, writeStartup } from "../lib/yaml";
+import { dataPath, today } from "../lib/yaml";
 
 const SIZE = 128;
 const MIN = 48;
@@ -24,6 +24,8 @@ const MAX_SVG = 60_000;
 const only = arg("only");
 const kindArg = arg("kind");
 const refresh = process.argv.includes("--refresh");
+const tierArg = arg("tier");
+const concurrency = Number(arg("concurrency") ?? 6);
 
 type Found = { url: string; ext: "svg" | "png"; data: Buffer };
 
@@ -92,7 +94,8 @@ async function findLogo(website: string): Promise<Found | null> {
   for (const a of svgIcons) {
     const r = await get(abs(a.href));
     const clean = r && sanitizeSvg(r.buf.toString("utf8"));
-    if (clean) return { url: abs(a.href), ext: "svg", data: Buffer.from(clean) };
+    // An inline data: icon came from the page itself, so the page is its source.
+    if (clean) return { url: a.href.startsWith("data:") ? base : abs(a.href), ext: "svg", data: Buffer.from(clean) };
   }
 
   const rasters: { href: string; size: number }[] = [];
@@ -111,7 +114,7 @@ async function findLogo(website: string): Promise<Found | null> {
     if (!r.href) continue;
     const got = await get(r.href);
     const png = got && (await toSquarePng(got.buf));
-    if (png) return { url: r.href, ext: "png", data: png };
+    if (png) return { url: r.href.startsWith("data:") ? base : r.href, ext: "png", data: png };
   }
 
   const host = new URL(website).host;
@@ -126,35 +129,58 @@ if (errors.length) throw new Error("data/ has errors; run npm run data:check fir
 const now = today();
 const stats = { found: 0, skipped: 0, missing: [] as string[], bySource: { svg: 0, png: 0, s2: 0 } };
 
-async function run<T extends { id: string; logo?: { file: string; source_url: string; retrieved: string } }>(kind: "startups" | "investors", docs: T[], site: (d: T) => string | undefined, write: (d: T) => void) {
-  if (kindArg && kindArg !== kind) return;
-  mkdirSync(join("public", "logos", kind), { recursive: true });
-  for (const d of docs) {
-    if (only && d.id !== only) continue;
-    const website = site(d);
-    if (!website) continue;
-    if (d.logo && existsSync(join("public", d.logo.file)) && !refresh) {
-      stats.skipped++;
-      continue;
-    }
-    const found = await findLogo(website);
-    if (!found) {
-      stats.missing.push(`${kind}/${d.id}`);
-      console.log(`${kind}/${d.id}: no usable logo`);
-      continue;
-    }
-    const file = `logos/${kind}/${d.id}.${found.ext}`;
-    writeFileSync(join("public", file), found.data);
-    d.logo = { file, source_url: found.url, retrieved: now };
-    write(clean(d));
-    stats.found++;
-    if (found.url.includes("google.com/s2")) stats.bySource.s2++;
-    else stats.bySource[found.ext]++;
-    console.log(`${kind}/${d.id}: ${found.ext} from ${found.url}`);
-  }
+/**
+ * Record the logo in the YAML with a minimal text edit (insert or replace the `logo:` block only), so
+ * hand-written files are never reformatted.
+ */
+function recordLogo(kind: "startups" | "investors", id: string, logo: { file: string; source_url: string; retrieved: string }) {
+  const path = dataPath(kind, `${id}.yaml`);
+  const text = readFileSync(path, "utf8");
+  const block = `logo:\n  file: ${logo.file}\n  source_url: ${logo.source_url}\n  retrieved: ${logo.retrieved}\n`;
+  const existing = text.match(/^logo:\n(?:  .*\n)+/m);
+  if (existing) return writeFileSync(path, text.replace(existing[0], block));
+  const anchors = kind === "startups" ? /^(valuation_usd_m|total_raised_usd_m|links|ats|news_query|last_verified):/m : /^(links|source):/m;
+  const at = text.search(anchors);
+  if (at >= 0) writeFileSync(path, text.slice(0, at) + block + text.slice(at));
 }
 
-await run("startups", store.startups, (d) => d.links.website, (d) => writeStartup(d));
-await run("investors", store.investors, (d) => d.links.website, (d) => writeInvestor(d));
+async function run<T extends { id: string; logo?: { file: string; source_url: string; retrieved: string }; tier?: string }>(kind: "startups" | "investors", docs: T[], site: (d: T) => string | undefined) {
+  if (kindArg && kindArg !== kind) return;
+  mkdirSync(join("public", "logos", kind), { recursive: true });
+  const queue = docs.filter((d) => (!only || d.id === only) && (!tierArg || d.tier === tierArg) && site(d));
+  let next = 0;
+  async function worker() {
+    while (next < queue.length) {
+      const d = queue[next++];
+      const website = site(d)!;
+      if (d.logo && existsSync(join("public", d.logo.file)) && !refresh) {
+        stats.skipped++;
+        continue;
+      }
+      let found: Found | null = null;
+      try {
+        found = await findLogo(website);
+      } catch {
+        found = null;
+      }
+      if (!found) {
+        stats.missing.push(`${kind}/${d.id}`);
+        continue;
+      }
+      const file = `logos/${kind}/${d.id}.${found.ext}`;
+      writeFileSync(join("public", file), found.data);
+      recordLogo(kind, d.id, { file, source_url: found.url, retrieved: now });
+      stats.found++;
+      if (found.url.includes("google.com/s2")) stats.bySource.s2++;
+      else stats.bySource[found.ext]++;
+      if (stats.found % 100 === 0) console.log(`${stats.found} logos so far (${next}/${queue.length})`);
+    }
+  }
+  // Different sites in parallel; politeFetch still spaces requests to any one host.
+  await Promise.all(Array.from({ length: concurrency }, worker));
+}
+
+await run("startups", store.startups, (d) => d.links.website);
+await run("investors", store.investors, (d) => d.links.website);
 console.log(`logos: ${stats.found} new, ${stats.skipped} kept, ${stats.missing.length} missing (svg ${stats.bySource.svg}, png ${stats.bySource.png}, google ${stats.bySource.s2})`);
-if (stats.missing.length) console.log(`missing: ${stats.missing.join(", ")}`);
+if (stats.missing.length) console.log(`missing: ${stats.missing.slice(0, 200).join(", ")}${stats.missing.length > 200 ? " …" : ""}`);

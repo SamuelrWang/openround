@@ -5,7 +5,7 @@ import { PortfolioTable, StartupTable } from "@/design/tracker-table";
 import { ArticleList, CategoryCard, day, EntityList, ExperienceList, FundingTimeline, HeadcountView, InvestorLegend, money, month, RoleTracker, SourceList } from "@/design/ui-blocks";
 import { DotBurst } from "@/design/ui-data";
 import { Card, CardHead, ChipLinks, Crumbs, ExternalLinks, Facts, Hero, PageHead } from "@/design/ui-page";
-import { Button, EmptyState, Grid, Logo, Pill, Prose, Row, Stack } from "@/design/ui";
+import { Button, EmptyState, Grid, Logo, Pill, Prose, Row, Stack, Text, TierBadge } from "@/design/ui";
 import { Group, Specimen } from "./specimen";
 
 export async function Tracker() {
@@ -23,6 +23,12 @@ export async function Tracker() {
           chips={<ChipLinks onInk label="Tracked" items={tracked.map((c) => ({ label: c.category.name, href: `/c/${c.category.slug}`, count: c.count }))} />}
           art={<DotBurst values={[2, 1, 3, 1, 2, 4, 1, 2, 5, 3, 1, 2, 3, 6, 2, 1, 4, 2, 3, 5, 2, 4, 3, 6]} />}
         />
+      </Specimen>
+      <Specimen name="TierBadge · discovered startups">
+        <Row gap={2}>
+          <TierBadge tier="discovered" />
+          <Text size="micro" tone="muted">tracked renders nothing</Text>
+        </Row>
       </Specimen>
       <Specimen name="Logo · stored image, monogram fallback">
         <Row gap={3}>
@@ -57,7 +63,7 @@ export async function Tracker() {
       <Specimen name="StartupTable · EmptyState">
         <Grid min="lg">
           <Card flush>
-            <StartupTable label="Startups" rows={rows.map((x) => ({ id: x.slug, name: x.name, hue: x.hue, logo: x.logo, hq: x.hq, oneLiner: x.oneLiner, stage: x.stage, valuation: x.valuation, raised: x.raised ?? 0, href: `/s/${x.slug}` }))} />
+            <StartupTable label="Startups" rows={rows.slice(0, 12).map((x) => ({ id: x.slug, name: x.name, hue: x.hue, logo: x.logo, hq: x.hq, oneLiner: x.oneLiner, tier: x.tier, stage: x.stage, valuation: x.valuation, raised: x.raised, href: `/s/${x.slug}` }))} />
           </Card>
           <Card>
             <EmptyState icon={Inbox} title="No quantum computing startups yet" action={<Button size="sm" variant="primary">Suggest one</Button>} />

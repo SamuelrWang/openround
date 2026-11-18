@@ -6,10 +6,11 @@ import { getStartup, getStartups, INVESTOR_LABEL, related } from "@/data";
 import { ArticleList, day, FundingTimeline, HeadcountView, InvestorLegend, money, month, RoleTracker, SourceList } from "@/design/ui-blocks";
 import { Figure } from "@/design/ui-data";
 import { Card, CardHead, Crumbs, ExternalLinks, Facts, InkPanel, List, ListRow, PageHead } from "@/design/ui-page";
-import { Button, EmptyState, Identity, Logo, Page, Pill, PillLink, ProfileLinks, Prose, Row, Split, Stack, StageBadge, Text } from "@/design/ui";
+import { Button, EmptyState, Identity, Logo, Page, Pill, PillLink, ProfileLinks, Prose, Row, Split, Stack, StageBadge, Text, TierBadge } from "@/design/ui";
 
+/** Tracked dossiers are prerendered; discovered ones (thousands, light) render on demand from the same data. */
 export async function generateStaticParams() {
-  return (await getStartups()).map((s) => ({ startup: s.slug }));
+  return (await getStartups()).filter((s) => s.tier === "tracked").map((s) => ({ startup: s.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/s/[startup]">): Promise<Metadata> {
@@ -22,6 +23,7 @@ const valuationNote = (v: number | null, basis: string) => (v === null ? null : 
 export default async function Dossier({ params }: PageProps<"/s/[startup]">) {
   const s = await getStartup((await params).startup);
   if (!s) notFound();
+  if (s.tier === "discovered") return <Discovered s={s} />;
   const latest = s.rounds[0];
   const priced = s.rounds.find((r) => r.valuation !== null);
   const teams = Object.entries(s.roles.reduce<Record<string, number>>((a, r) => ((a[r.team || "Other"] = (a[r.team || "Other"] ?? 0) + 1), a), {}))
@@ -160,7 +162,7 @@ export default async function Dossier({ params }: PageProps<"/s/[startup]">) {
               <CardHead title="Related" />
               <List>
                 {nearby.map((r) => (
-                  <ListRow key={r.slug} tight href={`/s/${r.slug}`} end={<StageBadge stage={r.stage} />}>
+                  <ListRow key={r.slug} tight href={`/s/${r.slug}`} end={r.tier === "tracked" ? <StageBadge stage={r.stage} /> : <TierBadge tier={r.tier} />}>
                     <Identity name={r.name} hue={r.hue} logo={r.logo} sub={r.oneLiner} size="sm" />
                   </ListRow>
                 ))}
@@ -176,6 +178,54 @@ export default async function Dossier({ params }: PageProps<"/s/[startup]">) {
               <Button href={issueUrl("correction.yml", { title: `Correction: ${s.name}`, page: `/s/${s.slug}` })} size="sm" variant="ghost" icon={Flag}>Report an issue</Button>
             </Row>
           </Card>
+        </Stack>
+      </Split>
+    </Page>
+  );
+}
+
+/** A discovered startup: only what the discovery pass sourced. No empty sections. */
+async function Discovered({ s }: { s: NonNullable<Awaited<ReturnType<typeof getStartup>>> }) {
+  const file = `data/startups/${s.slug}.yaml`;
+  const nearby = await related(s, 5);
+  return (
+    <Page>
+      <Crumbs items={[{ label: "Categories", href: "/#categories" }, { label: s.category.name, href: `/c/${s.category.slug}` }, { label: s.name }]} />
+      <PageHead lead={<Logo name={s.name} hue={s.hue} size="lg" src={s.logo} />} title={s.name} sub={s.oneLiner} end={<Button href={s.links.website} icon={ExternalLink}>{new URL(s.links.website).host.replace(/^www\./, "")}</Button>} />
+      <Row gap={2} wrap>
+        <TierBadge tier={s.tier} />
+        <PillLink href={`/c/${s.category.slug}`} tone="ink">{s.category.name}</PillLink>
+        {s.founded && <Pill tone="outline">{`Founded ${s.founded}`}</Pill>}
+        {s.tags.map((t) => (
+          <Pill key={t} tone="outline">{t}</Pill>
+        ))}
+      </Row>
+      <Split asideFirst>
+        <Card>
+          <CardHead title="Found via" sub={`${s.foundVia.length}`} />
+          <SourceList items={s.foundVia.map((v) => ({ title: v.label, url: v.url, meta: `retrieved ${day(v.retrieved)}` }))} />
+        </Card>
+        <Stack gap={4}>
+          <Card size="sm">
+            <CardHead title="Sources" sub={`${s.sources.length}`} />
+            <SourceList items={s.sources.map((x) => ({ title: x.title, url: x.url, meta: [x.publisher, `retrieved ${day(x.retrieved)}`].filter(Boolean).join(" · ") }))} />
+            <Row gap={2} wrap>
+              <Button href={editUrl(file)} size="sm" icon={Pencil}>Suggest an edit</Button>
+              <Button href={issueUrl("correction.yml", { title: `Correction: ${s.name}`, page: `/s/${s.slug}` })} size="sm" variant="ghost" icon={Flag}>Report an issue</Button>
+            </Row>
+          </Card>
+          {nearby.length > 0 && (
+            <Card size="sm">
+              <CardHead title="Related" />
+              <List>
+                {nearby.map((r) => (
+                  <ListRow key={r.slug} tight href={`/s/${r.slug}`} end={r.tier === "tracked" ? <StageBadge stage={r.stage} /> : <TierBadge tier={r.tier} />}>
+                    <Identity name={r.name} hue={r.hue} logo={r.logo} sub={r.oneLiner} size="sm" />
+                  </ListRow>
+                ))}
+              </List>
+            </Card>
+          )}
         </Stack>
       </Split>
     </Page>

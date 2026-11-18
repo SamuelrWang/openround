@@ -62,8 +62,14 @@ export function StarToggle({ initial = false, name }: { initial?: boolean; name:
   );
 }
 
-export function Pagination({ pages, initial = 1 }: { pages: number; initial?: number }) {
-  const [page, setPage] = useState(initial);
+/** Page buttons. Uncontrolled by default; pass `page` and `onChange` to drive it from a table. */
+export function Pagination({ pages, initial = 1, page: controlled, onChange }: { pages: number; initial?: number; page?: number; onChange?: (p: number) => void }) {
+  const [own, setOwn] = useState(initial);
+  const page = controlled ?? own;
+  const setPage = (p: number) => {
+    setOwn(p);
+    onChange?.(p);
+  };
   const shown = useMemo(() => {
     const set = new Set([1, pages, page - 1, page, page + 1].filter((p) => p >= 1 && p <= pages));
     return [...set].sort((a, c) => a - c);
@@ -101,9 +107,11 @@ export interface Column<R> {
   render: (row: R) => ReactNode;
 }
 
-export function DataTable<R extends { id: string }>({ columns, rows, initialSort, free, label, rowHref }: { columns: Column<R>[]; rows: R[]; initialSort?: { key: string; dir: "asc" | "desc" }; free?: boolean; label: string; rowHref?: (row: R) => string }) {
+/** `pageSize` pages long tables: sorting applies to every row, then the current page is shown. */
+export function DataTable<R extends { id: string }>({ columns, rows, initialSort, free, label, rowHref, pageSize }: { columns: Column<R>[]; rows: R[]; initialSort?: { key: string; dir: "asc" | "desc" }; free?: boolean; label: string; rowHref?: (row: R) => string; pageSize?: number }) {
   const router = useRouter();
   const [sort, setSort] = useState(initialSort);
+  const [page, setPage] = useState(1);
   const sorted = useMemo(() => {
     const col = columns.find((c) => c.key === sort?.key);
     if (!col?.sort || !sort) return rows;
@@ -127,7 +135,7 @@ export function DataTable<R extends { id: string }>({ columns, rows, initialSort
               return (
                 <th key={c.key} scope="col" className={cx(d.th, c.numeric && d.thNum)} aria-sort={on ? (sort?.dir === "asc" ? "ascending" : "descending") : undefined}>
                   {c.sort ? (
-                    <button type="button" className={cx(d.sortBtn, on && d.sortOn)} onClick={() => setSort({ key: c.key, dir: on && sort?.dir === "desc" ? "asc" : "desc" })}>
+                    <button type="button" className={cx(d.sortBtn, on && d.sortOn)} onClick={() => { setSort({ key: c.key, dir: on && sort?.dir === "desc" ? "asc" : "desc" }); setPage(1); }}>
                       {c.label}
                       <Icon className={b.iconSm} />
                     </button>
@@ -140,7 +148,7 @@ export function DataTable<R extends { id: string }>({ columns, rows, initialSort
           </tr>
         </thead>
         <tbody>
-          {sorted.map((r) => (
+          {(pageSize ? sorted.slice((page - 1) * pageSize, page * pageSize) : sorted).map((r) => (
             <tr key={r.id} className={cx(d.tr, rowHref && d.trLink)} onClick={rowHref ? (e) => !(e.target as HTMLElement).closest("a,button") && router.push(rowHref(r)) : undefined}>
               {columns.map((c) => (
                 <td key={c.key} className={cx(d.td, c.numeric && d.tdNum, c.muted && d.tdMuted, c.strong && d.tdStrong, c.clip && d.tdClip)}>
@@ -151,6 +159,12 @@ export function DataTable<R extends { id: string }>({ columns, rows, initialSort
           ))}
         </tbody>
       </table>
+      {pageSize && rows.length > pageSize && (
+        <div className={d.tablePager}>
+          <span className={cx(b.small, b.toneMuted)}>{`${(page - 1) * pageSize + 1}–${Math.min(page * pageSize, rows.length)} of ${rows.length.toLocaleString("en-US")}`}</span>
+          <Pagination pages={Math.ceil(rows.length / pageSize)} page={page} onChange={setPage} />
+        </div>
+      )}
     </div>
   );
 }
