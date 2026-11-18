@@ -1,18 +1,28 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: jetify
 name: Jetify
 one_liner: AI agent that creates, maintains and executes end-to-end tests automatically
+description: |-
+  Jetify is an AI testing company. Its site describes Jetify TestPilot as an AI agent that performs resilient end-to-end tests for web and desktop apps, with no setup or coding required. The site also lists Devbox, an open source tool for reproducible developer environments, and Nixhub.
+
+  The company launched as Jetpack.io and announced the rename to Jetify on 9 April 2024. Its site footer says Jetify Inc. was formerly Jetpack Technologies Inc.
 category: developer-tools
 tags:
   - testing
   - e2e
+founded: 2020
+stage: Seed
 logo:
   file: logos/startups/jetify.png
   source_url: https://www.google.com/s2/favicons?domain=www.jetify.com&sz=128
   retrieved: 2026-11-18
 links:
   website: https://www.jetify.com/
+  x: https://twitter.com/jetify_com
+  linkedin: https://www.linkedin.com/company/74745032/
+  github: https://github.com/jetify-com
+  youtube: https://www.youtube.com/channel/UC7FwfJZbunZR2s-jG79vuTQ
 last_verified: 2026-11-17
 source: jetify-com
 confidence: high
@@ -22,9 +32,34 @@ found_via:
     retrieved: 2026-11-17
 review:
   - shared_domain
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: jetify.com blog says jetpack.io is now Jetify (2024-04-09) and footer says formerly Jetpack Technologies Inc.; round attributed on that basis. (https://jetify.com/blog/jetpack-is-now-jetify)"
+  - "note: A search result (trysignalbase) claims Jetify acquired by GC AI, undated, not opened; status not recorded. (https://www.trysignalbase.com/news/acquisitions/jetify-acquired-by-gc-ai-acquisition)"
+  - "note: Search snippet only: CB Insights says jetpack.io founded 2020 (Jetify = jetpack.io renamed). Page not opened directly."
+  - "note: Page body shows date June 26, 2026; URL path of the other copy and search listings say 2023-02-01. Date 2023-02 taken from URL path/listing. (https://homebrew.co/blog/2023/02/01/jetpack-io-raises-usd10-million-to-make-cloud-deployment-easier-than-you-can-imagine)"
+  - "note: Snippet-only source; Jetify's own pages do not state a founding year."
+field_sources:
+  founded: cb-insights
+  description: jetify
+  links.x: jetify-com
+  links.linkedin: jetify-com
+  links.github: jetify-com
+  links.youtube: jetify-com
+people:
+  - person: daniel-loreto
+    role: CEO
+    founder: true
+    source: jetify
+    confidence: high
+rounds:
+  - round: Seed
+    date: 2023-02
+    amount_usd_m: 10
+    leads:
+      - google-ventures
+      - coatue
+    investors: []
+    source: homebrew
+    confidence: medium
 sources:
   jetify-com:
     url: https://www.jetify.com/
@@ -32,3 +67,21 @@ sources:
     publisher: jetify.com
     kind: company
     retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/jetpackio/customers
+    title: https://www.cbinsights.com/company/jetpackio/customers
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-17
+  jetify:
+    url: https://jetify.com/blog/jetpack-is-now-jetify
+    title: https://jetify.com/blog/jetpack-is-now-jetify
+    publisher: Jetify
+    kind: company
+    retrieved: 2026-11-17
+  homebrew:
+    url: https://www.homebrew.co/blog-posts/jetpack-io-raises-usd10-million-to-make-cloud-deployment-easier-than-you-can-imagine
+    title: Jetpack.io Raises $10 million to Make Cloud Deployment Easier Than You Can Imagine
+    publisher: Homebrew
+    kind: press
+    retrieved: 2026-11-17

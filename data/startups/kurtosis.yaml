@@ -1,18 +1,27 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: kurtosis
 name: Kurtosis
 one_liner: Open source dev environment engine for blockchain infrastructure
+description: |-
+  Kurtosis describes itself as the open source dev environment engine for blockchain infra, likened to Docker Compose for blockchain infra. Its site says it was originally developed by Kurtosis Technologies and open-sourced in June 2024 under the Apache 2.0 License.
+
+  TechCrunch reported in August 2022 a $20 million Series A led by Coatue, and a $2.5 million seed round led by Signalfire in August 2021.
 category: developer-tools
 tags:
   - blockchain
   - dev-environments
+founded: 2020
+stage: Series A
 logo:
   file: logos/startups/kurtosis.png
   source_url: https://www.kurtosis.com/kurtosis-logo-green.png
   retrieved: 2026-11-18
+total_raised_usd_m: 22.5
 links:
   website: https://www.kurtosis.com/
+  x: https://x.com/Kurtosistech
+  github: https://github.com/kurtosis-tech/kurtosis/
 last_verified: 2026-11-17
 source: kurtosis-com
 confidence: high
@@ -22,9 +31,52 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: TechCrunch says seed August 2021; SiliconANGLE says August 2020. (https://siliconangle.com/2022/08/04/kurtosis-raises-20m-change-web3-developers-build-dapps/)"
+  - "note: Source writes the names 'Signalfire' and 'Hustlefund'."
+  - "note: Kurtosis site says project is maintained by a small group of contributors incl. one full-time maintainer; check current operating status. (https://www.kurtosis.com/)"
+  - "note: TechCrunch (Aug 2022) says about two years before; Kurtosis site states no year."
+field_sources:
+  founded: siliconangle-2022-08
+  total_raised_usd_m: siliconangle-2022-08
+  description: kurtosis-com
+  links.x: kurtosis-com
+  links.github: kurtosis-com
+people:
+  - person: galen-marchetti
+    role: Co-founder
+    founder: true
+    source: techcrunch-2022-08
+    confidence: medium
+  - person: kevin-today
+    role: Co-founder
+    founder: true
+    source: techcrunch-2022-08
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2022-08-04
+    amount_usd_m: 20
+    leads:
+      - coatue
+    investors:
+      - coinbase-ventures
+      - crosstimbers-ventures
+      - mantis-vc
+      - olivier-pomel
+    source: siliconangle-2022-08
+    confidence: medium
+  - round: Seed
+    date: 2021-08
+    amount_usd_m: 2.5
+    leads:
+      - signalfire
+    investors:
+      - hustle-fund
+      - alchemy-ventures
+      - figment
+      - illia-polosukhin
+    source: techcrunch-2022-08
+    confidence: medium
 sources:
   kurtosis-com:
     url: https://www.kurtosis.com/
@@ -32,3 +84,17 @@ sources:
     publisher: kurtosis.com
     kind: company
     retrieved: 2026-11-18
+  siliconangle-2022-08:
+    url: https://siliconangle.com/2022/08/04/kurtosis-raises-20m-change-web3-developers-build-dapps/
+    title: https://siliconangle.com/2022/08/04/kurtosis-raises-20m-change-web3-developers-build-dapps/
+    publisher: SiliconANGLE
+    kind: press
+    published: 2022-08-04
+    retrieved: 2026-11-17
+  techcrunch-2022-08:
+    url: https://techcrunch.com/2022/08/04/former-palantir-engineers-raise-20m-to-simplify-web3-tooling/
+    title: Former Palantir engineers raise $20M to simplify web3 tooling
+    publisher: TechCrunch
+    kind: press
+    published: 2022-08-04
+    retrieved: 2026-11-17
