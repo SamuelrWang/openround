@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: blackbird-xyz
 name: Blackbird.xyz
 one_liner: App to earn status, perks and points at restaurants
@@ -11,6 +11,8 @@ category: commerce-marketplaces
 tags:
   - loyalty
   - restaurants
+founded: 2022
+stage: Undisclosed
 links:
   website: https://www.blackbird.xyz/
 last_verified: 2026-11-17
@@ -26,16 +28,41 @@ found_via:
 review:
   - "note: Site footer shows Blackbird Labs, Inc.; no funding or founded year seen on the page. (https://www.blackbird.xyz/)"
   - "note: Founder role rests on press headlines (Inc.: 'Resy and Eater Founder Ben Leventhal ...'; CoinDesk 2022 'Restaurant Industry Veteran Ben Leventhal Raises $11M for Web3 Startup Blackbird'). Founding year and HQ not stated on site. (https://news.google.com/rss/search?q=Blackbird+Ben+Leventhal+founded)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founded conflict: Simplify Jobs lists 2017 (https://simplify.jobs/c/Blackbird-Labs); Dealroom 2022 used. (https://app.dealroom.co/companies/blackbirdlab)"
+  - "note: Series B per Chaincatcher/Startupintros snippets; TechCrunch does not name the round. PitchBook valuation ~$124M after 2023 round (not pre/post). (https://techcrunch.com/2025/04/08/blackbird-gobbles-up-50m-for-its-blockchain-based-payment-loyalty-app-for-restaurants)"
 field_sources:
   description: blackbird
+  founded: dealroom
 people:
   - person: ben-leventhal
     role: Founder
     founder: true
     source: google-news-fortune-headline
     confidence: medium
+rounds:
+  - round: Other
+    date: 2025-04-08
+    amount_usd_m: 50
+    leads:
+      - spark-capital
+    investors:
+      - coinbase-ventures
+      - amex-ventures
+      - andreessen-horowitz
+    source: techcrunch-2025-04
+    confidence: high
+  - round: Series A
+    date: 2023-10-04
+    amount_usd_m: 24
+    leads:
+      - andreessen-horowitz
+    investors:
+      - qed-investors
+      - union-square-ventures
+      - shine
+      - variant
+    source: techcrunch-2023-10
+    confidence: high
 sources:
   blackbird-xyz:
     url: https://www.blackbird.xyz/
@@ -54,4 +81,24 @@ sources:
     title: https://news.google.com/rss/search?q=Blackbird+Ben+Leventhal+founded
     publisher: Google News (Fortune headline)
     kind: feed
+    retrieved: 2026-11-18
+  dealroom:
+    url: https://app.dealroom.co/companies/blackbirdlab
+    title: https://app.dealroom.co/companies/blackbirdlab
+    publisher: Dealroom
+    kind: database
+    retrieved: 2026-11-18
+  techcrunch-2023-10:
+    url: https://techcrunch.com/2023/10/04/resy-and-eater-co-founder-raises-24m-for-blackbird-a-restaurant-loyalty-platform
+    title: Resy and Eater co-founder raises $24M for Blackbird, a restaurant loyalty platform
+    publisher: TechCrunch
+    kind: press
+    published: 2023-10-04
+    retrieved: 2026-11-18
+  techcrunch-2025-04:
+    url: https://techcrunch.com/2025/04/08/blackbird-gobbles-up-50m-for-its-blockchain-based-payment-loyalty-app-for-restaurants
+    title: Blackbird gobbles up $50M for its blockchain-based payment loyalty app for restaurants
+    publisher: TechCrunch
+    kind: press
+    published: 2025-04-08
     retrieved: 2026-11-18
