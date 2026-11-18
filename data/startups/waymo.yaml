@@ -1,18 +1,30 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: waymo
 name: Waymo
 one_liner: Autonomous vehicles for ride-hail and transport of people and goods
+description: |-
+  Waymo is a self-driving technology company whose stated mission is to be the world's most trusted driver. It is a subsidiary of Alphabet.
+
+  Its company page dates its establishment as an independent company under Alphabet to 2016; co-CEOs are Tekedra Mawakana and Dmitri Dolgov.
 category: autonomous-mobility
 tags:
   - ride-hail
   - self-driving
+founded: 2016
+hq: Mountain View
+stage: Undisclosed
+status: active
 logo:
   file: logos/startups/waymo.png
   source_url: https://waymo.com/favicon.png
   retrieved: 2026-11-18
 links:
   website: https://waymo.com/
+  careers: https://careers.withwaymo.com
+  x: https://twitter.com/waymo
+  linkedin: https://linkedin.com/company/waymo
+  youtube: https://youtube.com/waymo
 last_verified: 2026-11-17
 source: waymo-com
 confidence: high
@@ -28,13 +40,111 @@ found_via:
     retrieved: 2026-11-17
 review:
   - has_parent
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Wikipedia infobox also lists 2009 (Google Self-Driving Car Project) and 2004 (Stanford team) as earlier origins; 2016 is the Waymo-name date. (https://en.wikipedia.org/wiki/Waymo)"
+  - "note: Waymo is listed as a subsidiary of Alphabet Inc.; check independence rule. (https://en.wikipedia.org/wiki/Waymo)"
+  - "note: Page says $126 billion valuation, does not state pre- or post-money. Series label not stated. FT (headline) reported $110 billion for the same $16B round. (https://electrek.co/2026/02/02/waymo-raises-16-billion-round-at-126-billion-valuation-plans-expansion/)"
+  - "note: PIMCO, Blackstone, Sixth Street named as leading lenders; Goldman Sachs sole lead bookrunner. Reuters earlier (2026-09-02) reported $3B debt talks. (https://techcrunch.com/2026/10/08/waymo-locks-in-5b-loan-from-blackstone-pimco-to-fuel-robotaxi-expansion/)"
+  - "note: Wikipedia: began as Stanford Self-Driving Car Team 2004, Google project Jan 2009, renamed Waymo Dec 2016; subsidiary of Alphabet (not independent). (https://en.wikipedia.org/wiki/Waymo)"
+  - "note: Subsidiary of Alphabet Inc.; independence inclusion rule likely fails. (https://en.wikipedia.org/wiki/Waymo)"
+field_sources:
+  founded: waymo
+  description: waymo
+  hq: wikipedia
+  status: waymo
+  links.careers: waymo
+  links.x: waymo
+  links.linkedin: waymo
+  links.youtube: waymo
+people:
+  - person: tekedra-mawakana
+    role: Co-Chief Executive Officer
+    founder: false
+    source: waymo
+    confidence: high
+  - person: dmitri-dolgov
+    role: Co-Chief Executive Officer
+    founder: false
+    source: waymo
+    confidence: high
+  - person: sebastian-thrun
+    role: Founder (per Wikipedia)
+    founder: true
+    source: wikipedia
+    confidence: medium
+  - person: anthony-levandowski
+    role: Founder (per Wikipedia)
+    founder: true
+    source: wikipedia
+    confidence: medium
+rounds:
+  - round: Debt
+    date: 2026-10-08
+    amount_usd_m: 5000
+    leads:
+      - pimco
+      - blackstone
+      - sixth-street
+    investors:
+      - capital-group
+      - loomis-sayles
+      - t-rowe-price
+      - apollo-2
+      - blue-owl
+      - diameter-capital-partners
+      - franklin-templeton
+      - fidelity-management-research-company
+      - hps-investment-partners
+      - oaktree
+    source: techcrunch-2026-10
+    confidence: high
+  - round: Other
+    date: 2026-02-02
+    amount_usd_m: 16000
+    leads:
+      - dragoneer
+      - dst-global
+      - sequoia-capital
+    investors:
+      - alphabet
+      - andreessen-horowitz
+      - mubadala-capital
+      - bessemer-venture-partners
+      - silver-lake
+      - tiger-global-2
+      - t-rowe-price
+      - fidelity
+    source: electrek-2026-02
+    confidence: medium
 sources:
   waymo-com:
     url: https://waymo.com/
     title: Waymo — one-liner source
     publisher: waymo.com
     kind: company
+    retrieved: 2026-11-18
+  waymo:
+    url: https://waymo.com/company/
+    title: https://waymo.com/company/
+    publisher: Waymo
+    kind: company
+    retrieved: 2026-11-18
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/Waymo
+    title: https://en.wikipedia.org/wiki/Waymo
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-18
+  electrek-2026-02:
+    url: https://electrek.co/2026/02/02/waymo-raises-16-billion-round-at-126-billion-valuation-plans-expansion/
+    title: Waymo raises $16 billion round at $126 billion valuation
+    publisher: Electrek
+    kind: press
+    published: 2026-02-02
+    retrieved: 2026-11-18
+  techcrunch-2026-10:
+    url: https://techcrunch.com/2026/10/08/waymo-locks-in-5b-loan-from-blackstone-pimco-to-fuel-robotaxi-expansion/
+    title: https://techcrunch.com/2026/10/08/waymo-locks-in-5b-loan-from-blackstone-pimco-to-fuel-robotaxi-expansion/
+    publisher: TechCrunch
+    kind: press
+    published: 2026-10-08
     retrieved: 2026-11-18

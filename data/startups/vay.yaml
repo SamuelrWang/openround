@@ -1,18 +1,27 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: vay
 name: Vay
 one_liner: Rent cars by the minute, delivered and parked driverless
+description: |-
+  Vay offers on-demand rental cars that are driven remotely to the customer and parked without a driver on board; customers can also pick up a car and unlock it with the app. The operating entity is Vay Technology GmbH.
+
+  Wikipedia says the cars are remotely driven by humans from driving stations, and that the company has offices in Berlin and Portland, Oregon.
 category: autonomous-mobility
 tags:
   - car-rental
   - driverless
+founded: 2018
+hq: Berlin
+stage: Undisclosed
 logo:
   file: logos/startups/vay.png
   source_url: https://vay.io/wp-content/smush-webp/2025/07/vay-icon.png.webp
   retrieved: 2026-11-18
 links:
   website: https://vay.io/
+  careers: https://vay.io/careers
+  linkedin: https://www.linkedin.com/company/vaytechnology
 last_verified: 2026-11-17
 source: vay-io
 confidence: high
@@ -21,13 +30,89 @@ found_via:
     url: https://www.coatue.com/portfolio
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Company about page milestones date founding to September 2018. (https://vay.io/about)"
+  - "note: Seedtable lists a Nov 2025 $60M 'Other' round (Grab strategic investment); not verified from a primary page. (https://seedtable.com/companies/vay/funding-rounds/other-2025-11)"
+  - "note: Tech.eu names no lead; search snippet of another outlet says Atomico led (page not opened). (https://tech.eu/2021/12/14/berlins-vay-raises-95-million-aims-to-launch-fleet-of-teledriven-cars-in-hamburg-in-2022/)"
+  - "note: EUR 34 million loan; page gives no USD figure, so amount_usd_m left off. (https://tech.eu/2024/10/17/eib-invests-eur34m-in-vays-teledriving-tech-expansion-in-europe/)"
+field_sources:
+  founded: vay-2026
+  description: vay-io
+  hq: wikipedia
+  links.careers: vay-io
+  links.linkedin: vay-io
+people:
+  - person: thomas-von-der-ohe
+    role: Co-founder and CEO
+    founder: true
+    source: wikipedia
+    confidence: medium
+  - person: fabrizio-scelsi
+    role: Co-founder and CTO
+    founder: true
+    source: wikipedia
+    confidence: medium
+  - person: bogdan-djukic
+    role: Co-founder
+    founder: true
+    source: wikipedia
+    confidence: medium
+rounds:
+  - round: Debt
+    date: 2024-10-17
+    leads:
+      - european-investment-bank
+    investors: []
+    source: tech-eu-2024-10
+    confidence: medium
+  - round: Series B
+    date: 2021-12-14
+    amount_usd_m: 95
+    leads: []
+    investors:
+      - atomico
+      - kinnevik
+      - coatue
+      - eurazeo
+      - la-famiglia
+      - creandum
+      - project-a
+      - visionaries-club
+      - signals-venture-capital
+      - patrick-pichette
+      - cristina-stenbeck
+    source: tech-eu-2021-12
+    confidence: medium
 sources:
   vay-io:
     url: https://vay.io/
     title: Vay — one-liner source
     publisher: vay.io
     kind: company
+    retrieved: 2026-11-18
+  vay-2026:
+    url: https://vay.io/about
+    title: https://vay.io/about
+    publisher: Vay
+    kind: company
+    published: "2026"
+    retrieved: 2026-11-18
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/Vay_(company)
+    title: https://en.wikipedia.org/wiki/Vay_(company)
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-18
+  tech-eu-2021-12:
+    url: https://tech.eu/2021/12/14/berlins-vay-raises-95-million-aims-to-launch-fleet-of-teledriven-cars-in-hamburg-in-2022/
+    title: https://tech.eu/2021/12/14/berlins-vay-raises-95-million-aims-to-launch-fleet-of-teledriven-cars-in-hamburg-in-2022/
+    publisher: Tech.eu
+    kind: press
+    published: 2021-12-14
+    retrieved: 2026-11-18
+  tech-eu-2024-10:
+    url: https://tech.eu/2024/10/17/eib-invests-eur34m-in-vays-teledriving-tech-expansion-in-europe/
+    title: https://tech.eu/2024/10/17/eib-invests-eur34m-in-vays-teledriving-tech-expansion-in-europe/
+    publisher: Tech.eu
+    kind: press
+    published: 2024-10-17
     retrieved: 2026-11-18
