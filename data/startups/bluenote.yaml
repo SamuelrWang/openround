@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: bluenote
 name: Bluenote
 one_liner: AI agents accelerating regulatory submissions for pharma, devices and diagnostics compani…
@@ -11,6 +11,9 @@ category: biotech
 tags:
   - regulatory
   - ai-agents
+founded: 2024
+hq: San Francisco
+stage: Undisclosed
 logo:
   file: logos/startups/bluenote.png
   source_url: https://www.bluenote.ai/android-chrome-512x512.png
@@ -30,9 +33,28 @@ review:
   - "note: Founding year conflicts: simplify.jobs and Tryfundable snippets say 2022; Menlo portfolio page lists 2024. Not recorded. (https://menlovc.com/portfolio/bluenote/)"
   - "note: Pulse 2.0 does not name the round; Caplight lists it as Seed dated 2024-12-20. (https://www.caplight.com/company/bluenote)"
   - "note: No founder names on bluenote.ai; press headline (Endpoints, 2024-12-19) says 'Color Health alums raise $10M', names not retrieved. HQ and founding year not stated on site. (https://news.google.com/rss/search?q=Bluenote+AI+regulatory+raises+founder)"
-  - "not promoted: no sourced founding year"
+  - "note: Founders Fatima Sabar (CEO) and Katsuya Noguchi (CTO) per Endpoints/Pulse 2.0. Founded 2022 per Simplify snippet; Menlo portfolio lists 2024. (https://menlovc.com/portfolio/bluenote/)"
+  - "note: Founding year conflict: Menlo portfolio lists 2024 (used); simplify.jobs lists 2022. (https://simplify.jobs/c/Bluenote)"
+  - "alt: founded = 2022 (https://simplify.jobs/c/Bluenote)"
+  - |-
+    alt: description = Bluenote builds AI agents for regulatory and quality documentation at life-science companies, such as regulatory filings, technical reports, protocols, SOPs and validation reports. It reports 15+ applications deployed.
+
+    It raised a $10M seed in December 2024 led by Lux Capital, and announced a CMIC partnership on clinical trial documentation in March 2026. (https://pulse2.com/bluenote-ai-based-life-sciences-company-raises-10-million/)
 field_sources:
   description: bluenote-ai
+  founded: menlo-ventures
+  hq: pulse-2-0-2024-12
+people:
+  - person: fatima-sabar
+    role: CEO
+    founder: true
+    source: endpoints-news
+    confidence: medium
+  - person: katsuya-noguchi
+    role: CTO
+    founder: true
+    source: endpoints-news
+    confidence: medium
 rounds:
   - round: Other
     date: 2024-12-26
@@ -47,6 +69,9 @@ rounds:
       - electric-capital
       - moxxie-ventures
       - carbon-silicon-ventures
+      - elad-gil-2
+      - othman-laraki
+      - fidji-simo
     source: pulse-2-0-2024-12
     confidence: high
 sources:
@@ -62,4 +87,16 @@ sources:
     publisher: Pulse 2.0
     kind: press
     published: 2024-12-26
+    retrieved: 2026-11-18
+  menlo-ventures:
+    url: https://menlovc.com/portfolio/bluenote/
+    title: https://menlovc.com/portfolio/bluenote/
+    publisher: Menlo Ventures
+    kind: company
+    retrieved: 2026-11-18
+  endpoints-news:
+    url: https://endpts.com/ex-color-health-execs-raise-10m-to-bring-ai-to-pharma
+    title: https://endpts.com/ex-color-health-execs-raise-10m-to-bring-ai-to-pharma
+    publisher: Endpoints News
+    kind: press
     retrieved: 2026-11-18

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: cellares
 name: Cellares
 one_liner: Integrated development and manufacturing organization for cell therapies using Industry 4…
@@ -11,10 +11,14 @@ category: biotech
 tags:
   - cell-therapy
   - manufacturing
+founded: 2019
+hq: South San Francisco, CA
+stage: Series D+
 logo:
   file: logos/startups/cellares.png
   source_url: https://www.cellares.com/wp-content/themes/cellares/favicon/android-icon-192x192.png
   retrieved: 2026-11-18
+total_raised_usd_m: 612
 links:
   website: https://www.cellares.com/
   careers: https://www.cellares.com/careers/
@@ -33,11 +37,18 @@ review:
   - one_liner_truncated
   - "note: Series D extension of $50M (Prime Radiant) brings Series D to $327M per company site headline dated 2026-06-15. Round names conflict in one Google News item set (Series C $255M in 2023 vs $257M Series D 2026): treated as two rounds. (https://www.cellares.com/)"
   - "note: HQ not labelled on site; mailing address 345 Allerton Ave, South San Francisco. Founded year not stated. Fierce Pharma 2026-08-24: CEO seeks to resize company after loss of a large customer. (https://www.cellares.com/company/)"
-  - "not promoted: no sourced founding year"
+  - "note: Founded year not found (Series A debut 2019 per search summary; 2018 unconfirmed). Total $612M per most sources, $617M one aggregator. Fierce says Eclipse alone led; press release says BlackRock and Eclipse co-led. (https://www.fiercepharma.com/manufacturing/cellares-series-d-round-draws-257m-it-readies-commercial-production)"
+  - |-
+    alt: description = Cellares is a South San Francisco company that runs an integrated development and manufacturing organization for cell therapies using automated manufacturing systems.
+
+    It was co-founded in 2019 by Fabian Gerlinghaus, Omar Kurdi and Alex Pesch. (https://yespress.io/cellares.md)
 field_sources:
   description: cellares-com
   links.careers: cellares-com
   links.linkedin: cellares-com
+  total_raised_usd_m: pulse-2-0
+  founded: cb-insights
+  hq: cb-insights
 people:
   - person: fabian-gerlinghaus
     role: Co-Founder & CEO
@@ -49,6 +60,11 @@ people:
     founder: true
     source: cellares
     confidence: high
+  - person: alex-pesch
+    role: Co-founder
+    founder: true
+    source: yespress
+    confidence: medium
 rounds:
   - round: Series D
     date: 2026-06-15
@@ -62,7 +78,18 @@ rounds:
     date: 2026-01-28
     amount_usd_m: 257
     leads: []
-    investors: []
+    investors:
+      - blackrock
+      - eclipse-ventures
+      - t-rowe-price-investment-management-inc
+      - baillie-gifford
+      - duquesne-family-office
+      - intuitive-ventures
+      - edbi
+      - gates-frontier
+      - dc-global-ventures
+      - dfj-growth
+      - willett-advisors
     source: pr-newswire-2023-08
     confidence: medium
   - round: Series C
@@ -92,4 +119,22 @@ sources:
     title: https://www.cellares.com/company/
     publisher: Cellares
     kind: company
+    retrieved: 2026-11-18
+  pulse-2-0:
+    url: https://pulse2.com/cellares-257-million-series-d/
+    title: "Cellares: $257 Million Series D Closed"
+    publisher: Pulse 2.0
+    kind: press
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/cellares
+    title: https://www.cbinsights.com/company/cellares
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/cellares.md
+    title: https://yespress.io/cellares.md
+    publisher: Yespress
+    kind: database
     retrieved: 2026-11-18

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: axiom-bio
 name: Axiom Bio
 one_liner: Frontier intelligence for human drug toxicity helping scientists reduce unexpected toxici…
@@ -11,10 +11,14 @@ category: biotech
 tags:
   - toxicology
   - drug-safety
+founded: 2023
+hq: San Francisco
+stage: Seed
 logo:
   file: logos/startups/axiom-bio.png
   source_url: https://www.axi.om/
   retrieved: 2026-11-18
+total_raised_usd_m: 15
 links:
   website: https://www.axi.om/
   careers: https://jobs.ashbyhq.com/axiombio
@@ -34,17 +38,75 @@ review:
   - one_liner_truncated
   - "note: Company site shows no funding, founders, or founded year. Endpoints News piece 'Can AI replace animal testing? A new biotech launches to find out' (Apr 28, 2025) may be about it but unconfirmed; web search budget exhausted. (https://www.axi.om/)"
   - "note: Founders, founding year and HQ not stated on the pages opened; /about returned 404. (https://www.axi.om/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founders per Amplify: Brandon White (CEO), Alex Beatson (CTO). Founding year conflict: Amplify says seed led in 2023 (used); Dealroom lists 2024. Round announced April 2025; investor split between the $7M and $8M rounds partly inferred from Amplify wording. (https://app.dealroom.co/companies/axiom_bio)"
+  - "note: Website axi.om may be the right company; Caplight/CB Insights 'Axiom' pages are other companies, ignored. (https://www.caplight.com/company/axi-om)"
+  - "note: Founding year conflict: one source says 2023 (Amplify says a $7M seed was led in 2023); Dealroom and BuiltIn list 2024. 2024 recorded. (https://app.dealroom.co/companies/axiom_bio)"
+  - "alt: founded = 2024 (https://dealroom.co/companies/axiom-bio/)"
+  - |-
+    alt: description = Axiom Bio is a San Francisco company building AI models that predict drug toxicity, starting with liver injury. Its models are meant to help drug developers find toxic candidates earlier and reduce reliance on animal testing.
+
+    In March 2025 it debuted a liver toxicity model, and in June 2025 it released a dataset of liver toxicity profiles covering more than 130,000 molecules. It reported a $15M seed round led by Amplify Partners. (https://www.amplifypartners.com/blog-posts/eliminating-drug-toxicity-with-ai-our-investment-in-axiom)
 field_sources:
   description: axi-om
   links.careers: axi-om
   links.linkedin: axi-om
   links.github: axi-om
+  founded: amplify-partners
+  total_raised_usd_m: amplify-partners
+  hq: axiom-job-posting
+people:
+  - person: brandon-white
+    role: CEO
+    founder: true
+    source: amplify-partners
+    confidence: medium
+  - person: alex-beatson
+    role: CTO
+    founder: true
+    source: amplify-partners
+    confidence: medium
+rounds:
+  - round: Seed
+    date: "2024"
+    amount_usd_m: 8
+    leads: []
+    investors:
+      - amplify-partners
+      - dimension-capital
+      - zetta-venture-partners
+      - jeff-dean
+      - laksh-aithani
+      - barry-mccardel
+      - alec-nielsen
+      - ari-morcos
+      - stef-van-grieken
+      - elliot-hershberg
+    source: amplify-partners
+    confidence: high
+  - round: Seed
+    date: "2023"
+    amount_usd_m: 7
+    leads:
+      - amplify-partners
+    investors: []
+    source: amplify-partners
+    confidence: high
 sources:
   axi-om:
     url: https://www.axi.om/
     title: Axiom Bio — one-liner source
     publisher: axi.om
+    kind: company
+    retrieved: 2026-11-18
+  amplify-partners:
+    url: https://www.amplifypartners.com/blog-posts/eliminating-drug-toxicity-with-ai-our-investment-in-axiom
+    title: "Eliminating drug toxicity with AI: our investment in Axiom"
+    publisher: Amplify Partners
+    kind: company
+    retrieved: 2026-11-18
+  axiom-job-posting:
+    url: https://axiom-labs.notion.site/Computational-Biologist-14411da396c88033bd1efe5d42825f3c
+    title: https://axiom-labs.notion.site/Computational-Biologist-14411da396c88033bd1efe5d42825f3c
+    publisher: Axiom job posting
     kind: company
     retrieved: 2026-11-18

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: biostate-ai
 name: Biostate AI
 one_liner: Connects samples, data and decisions to redefine precision health
@@ -10,7 +10,9 @@ description: |-
 category: biotech
 tags:
   - precision-health
+founded: 2023
 hq: Houston, TX
+stage: Series A
 logo:
   file: logos/startups/biostate-ai.png
   source_url: https://www.google.com/s2/favicons?domain=www.biostate.ai&sz=128
@@ -30,13 +32,17 @@ review:
   - "note: InnovationMap Jul 10, 2024 headline: health generative AI company emerging from stealth with Houston office and $4M; not confirmed to be Biostate AI. (https://news.google.com/rss/search?q=Biostate+AI+raises)"
   - "note: Company site: HQ 7001 Burkett St, Houston, TX; no funding or founding year stated. (https://www.biostate.ai/)"
   - "note: Founding year not stated. (https://www.biostate.ai/about-us)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Founded 2023 by David Zhang and Ashwin Gopinath per search summary; not stated in the Pulse 2.0 article. Co-located Houston and Palo Alto. The 2024 InnovationMap $4M item is this company (Matter-led seed), resolving the earlier review note. Amodei attributed to seed by Pulse 2.0; one other source... (https://houston.innovationmap.com/biostate-ai-david-zhang-biotech-2668723816.html)"
+  - |-
+    alt: description = Biostate AI is a Houston-based company that sells RNA sequencing and builds generative AI models on RNA data to predict disease evolution and drug response. It also has offices in Palo Alto, Bangalore and Shanghai.
+
+    It completed a $12M Series A led by Accel in May 2025 and announced a collaboration with Weill Cornell Medicine on AI models for leukemia care. (https://yourstory.com/ai-story/rna-sequencing-startup-biostate-ai-raises-12-million-series-a-funding-accel)
 field_sources:
   description: biostate-ai
   hq: biostate-ai
   links.x: biostate-ai
   links.linkedin: biostate-ai
+  founded: yourstory
 people:
   - person: david-zhang
     role: Co-founder and CEO
@@ -48,6 +54,40 @@ people:
     founder: false
     source: biostate-ai-2
     confidence: high
+  - person: ashwin-gopinath
+    role: Co-founder and CTO
+    founder: true
+    source: yourstory
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2025-05-26
+    amount_usd_m: 12
+    leads:
+      - accel
+    investors:
+      - gaingels
+      - mana-ventures
+      - info-edge-ventures
+      - matter-venture-partners
+      - vision-plus-capital
+      - catapult-ventures
+    source: pulse-2-0-2025-05
+    confidence: high
+  - round: Seed
+    date: 2024-07-08
+    amount_usd_m: 4
+    leads:
+      - matter-venture-partners
+    investors:
+      - vision-plus-capital
+      - catapult-vc
+      - caltech-seed-fund
+      - dario-amodei
+      - mike-schnall-levin
+      - emily-leproust
+    source: business-wire-2024-07
+    confidence: medium
 sources:
   biostate-ai:
     url: https://www.biostate.ai/
@@ -60,4 +100,24 @@ sources:
     title: https://www.biostate.ai/about-us
     publisher: Biostate AI
     kind: company
+    retrieved: 2026-11-18
+  yourstory:
+    url: https://yourstory.com/ai-story/rna-sequencing-startup-biostate-ai-raises-12-million-series-a-funding-accel
+    title: Biostate AI raises $12M Series A led by Accel
+    publisher: YourStory
+    kind: press
+    retrieved: 2026-11-18
+  pulse-2-0-2025-05:
+    url: https://pulse2.com/biostate-ai-12-million-raised-for-ai-and-rna-sequencing-platform
+    title: "Biostate AI: $12 Million Raised For AI And RNA Sequencing Platform"
+    publisher: Pulse 2.0
+    kind: press
+    published: 2025-05-26
+    retrieved: 2026-11-18
+  business-wire-2024-07:
+    url: https://www.businesswire.com/news/home/20240708652997/en
+    title: Biostate AI launch (Business Wire)
+    publisher: Business Wire
+    kind: press
+    published: 2024-07-08
     retrieved: 2026-11-18
