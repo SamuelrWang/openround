@@ -1,16 +1,23 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: datafy
 name: Datafy
 one_liner: Auto-scales EBS storage to cut cloud storage costs up to 50%
+description: |-
+  Datafy is a cloud storage tool that automatically grows and shrinks AWS EBS volumes to match actual usage so customers pay only for the capacity they use. Its products are Sensor, a free read-only agent that monitors EBS utilization, and AutoScaler, which adds volume management and works without application, code or filesystem changes.
+
+  The site claims savings of up to 50% and shows customer case studies including NoTraffic and H2O.ai, with Checkmarx among the logos.
 category: ai-infrastructure
 tags:
   - cloud-costs
   - storage
+founded: 2023
+stage: Undisclosed
 logo:
   file: logos/startups/datafy.png
   source_url: https://datafy.io/wp-content/uploads/2025/05/Datafy-Fav-300x300.png
   retrieved: 2026-11-18
+total_raised_usd_m: 20
 links:
   website: https://datafy.io/
 last_verified: 2026-11-17
@@ -22,6 +29,43 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+field_sources:
+  total_raised_usd_m: pulse-2-0-2025-07
+  description: datafy-io
+  founded: blocks-files
+people:
+  - person: zivan-ori
+    role: CEO
+    founder: true
+    source: insight-partners-2024-04
+    confidence: medium
+  - person: ziv-serlin
+    role: Founder
+    founder: true
+    source: blocks-files
+    confidence: medium
+  - person: yoav-ilovich
+    role: Chief Product Officer
+    founder: true
+    source: blocks-files
+    confidence: medium
+rounds:
+  - round: Other
+    date: 2025-07-13
+    leads:
+      - bessemer-venture-partners
+    investors:
+      - insight-partners
+    source: pulse-2-0-2025-07
+    confidence: medium
+  - round: Seed
+    date: 2024-04-10
+    amount_usd_m: 6
+    leads:
+      - insight-partners
+    investors: []
+    source: insight-partners-2024-04
+    confidence: high
 sources:
   datafy-io:
     url: https://datafy.io/
@@ -29,3 +73,23 @@ sources:
     publisher: datafy.io
     kind: company
     retrieved: 2026-11-18
+  pulse-2-0-2025-07:
+    url: https://pulse2.com/datafy-20-million-funding-raised-for-autonomous-storage-optimization
+    title: https://pulse2.com/datafy-20-million-funding-raised-for-autonomous-storage-optimization
+    publisher: Pulse 2.0
+    kind: press
+    published: 2025-07-13
+    retrieved: 2026-11-17
+  blocks-files:
+    url: https://blocksandfiles.com/2025/07/10/datafy-aws-block-cost-cutters-get-funding
+    title: https://blocksandfiles.com/2025/07/10/datafy-aws-block-cost-cutters-get-funding
+    publisher: Blocks & Files
+    kind: press
+    retrieved: 2026-11-17
+  insight-partners-2024-04:
+    url: https://www.insightpartners.com/ideas/datafy-raises-6m-in-funding-to-revolutionize-cloud-storage-management-for-the-age-of-ai/
+    title: https://www.insightpartners.com/ideas/datafy-raises-6m-in-funding-to-revolutionize-cloud-storage-management-for-the-age-of-ai/
+    publisher: Insight Partners
+    kind: company
+    published: 2024-04-10
+    retrieved: 2026-11-17
