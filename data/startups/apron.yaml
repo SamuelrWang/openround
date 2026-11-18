@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: apron
 name: Apron
 one_liner: Payments, expenses and accounting platform for business owners and accountants
@@ -11,7 +11,9 @@ category: fintech
 tags:
   - payments
   - accounting
+founded: 2022
 hq: London, UK
+stage: Series B
 logo:
   file: logos/startups/apron.svg
   source_url: https://getapron.com/favicon.svg
@@ -32,11 +34,21 @@ found_via:
 review:
   - "note: City AM/Forbes (Sep 2024) also report a $30M round; may be the same as the Nov 2025 Series B headline or a separate round; unresolved. Founded year not found. (https://news.google.com/rss/search?q=Apron+payments+startup+founded+funding)"
   - "note: Founder not named in sources seen; UKTN describes Apron as from an ex-Revolut product lead. (https://news.google.com/rss/search?q=Apron+payments+London+founder)"
-  - "not promoted: no sourced founding year"
+  - "note: Series B was announced Sept 2024 (tech.eu, 2024-09-25), not 2025-11-18 as in the existing record; the 2025-11-18 date looks wrong. (https://tech.eu/2024/09/25/apron-raises-30-million-series-b-to-help-more-small-business-owners-take-the-pain-out-of-payments/)"
+  - "note: startupintros lists $29M and Guillaume Pousaz as lead; press release says $30M led by Zinal Growth (used). (https://startupintros.com/news/apron-series-b-2024-09)"
+  - "note: Founded year conflict: Simplify Jobs gives 2022. (https://simplify.jobs/c/Apron)"
+  - "alt: founded = 2021 (https://www.preqin.com/data/profile/asset/apron-payments-ltd/550224)"
 field_sources:
   description: apron
   hq: city-am-business-insider-via-google-news
   links.linkedin: getapron-com
+  founded: simplify
+people:
+  - person: bogdan-uzbekov
+    role: Founder & CEO
+    founder: true
+    source: techcrunch
+    confidence: medium
 rounds:
   - round: Series B
     date: 2025-11-18
@@ -44,6 +56,18 @@ rounds:
     leads: []
     investors: []
     source: accountancy-age-2025-11
+    confidence: medium
+  - round: Series B
+    date: 2024-09-25
+    amount_usd_m: 30
+    leads:
+      - zinal-growth
+    investors:
+      - index-ventures
+      - bessemer-venture-partners
+      - visionaries-club
+      - tony-fadell
+    source: tech-eu-2024-09
     confidence: medium
   - round: Series A
     date: 2023-09-28
@@ -87,4 +111,23 @@ sources:
     publisher: Accountancy Age
     kind: feed
     published: 2025-11-18
+    retrieved: 2026-11-18
+  simplify:
+    url: https://simplify.jobs/c/Apron
+    title: https://simplify.jobs/c/Apron
+    publisher: Simplify
+    kind: database
+    retrieved: 2026-11-18
+  tech-eu-2024-09:
+    url: https://tech.eu/2024/09/25/apron-raises-30-million-series-b-to-help-more-small-business-owners-take-the-pain-out-of-payments/
+    title: APRON raises $30M Series B for SMB payments tech
+    publisher: Tech.eu
+    kind: press
+    published: 2024-09-25
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2023/09/28/apron-grabs-15-million-to-simplify-invoice-processing
+    title: https://techcrunch.com/2023/09/28/apron-grabs-15-million-to-simplify-invoice-processing
+    publisher: TechCrunch
+    kind: press
     retrieved: 2026-11-18

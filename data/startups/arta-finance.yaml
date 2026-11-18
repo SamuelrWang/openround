@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: arta-finance
 name: Arta Finance
 one_liner: Modern wealth platform for individuals and institutions
@@ -10,6 +10,9 @@ description: |-
 category: fintech
 tags:
   - wealth-management
+founded: 2021
+hq: Mountain View, California
+stage: Series B
 logo:
   file: logos/startups/arta-finance.svg
   source_url: https://artafinance.com/favicon.svg?v=3ec5aebee25a3495eeef41e5021e8d83
@@ -27,9 +30,14 @@ review:
   - category_unsure
   - "note: No founding year found; founder Caesar Sengupta left Google in 2021 per TechCrunch. (https://techcrunch.com/2022/11/02/eric-schmidt-backs-former-google-execs-digital-family-office-platform-in-90-million-funding/)"
   - "note: Founded year and HQ not stated; Singapore and US presence both indicated. (https://news.google.com/rss/search?q=Arta+Finance+founder+Caesar+Sengupta)"
-  - "not promoted: no sourced founding year"
+  - "note: Axios calls the Nov 2022 $90M round Series A; startupintros calls it Seed. (https://www.axios.com/pro/fintech-deals/2022/11/02/former-google-pay-head-raises-90-million-fintech)"
+  - "note: Search results with 'Series B' mostly concern Arthan Finance, a different company; nothing taken from them. (https://indianstartupnews.com/funding/nbfc-firm-arthan-finance-raises-rs-50cr-in-a-series-b-round-4753581)"
+  - "note: Amount blank on CB Insights; EDBI investment in Series B reported by Fintech News Singapore. (https://fintechnews.sg/101228/wealthtech/arta-finance-secure-funding-edbi/)"
+  - "note: Single source for founding year; Singapore is regional hub. (https://fintechnews.sg/102257/ai/arta-finance-global-launch/)"
 field_sources:
   description: yourstory-wealth-briefing-asia-via-google-news
+  founded: cb-insights
+  hq: private-law-wiki
 people:
   - person: caesar-sengupta
     role: Founder
@@ -37,6 +45,13 @@ people:
     source: yourstory-wealth-briefing-asia-via-google-news
     confidence: medium
 rounds:
+  - round: Series B
+    date: 2024-09-11
+    leads: []
+    investors:
+      - edbi
+    source: cb-insights-2024-09
+    confidence: medium
   - round: Series A
     date: 2022-11-02
     amount_usd_m: 90
@@ -66,4 +81,23 @@ sources:
     publisher: TechCrunch
     kind: press
     published: 2022-11-02
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/arta-finance
+    title: https://www.cbinsights.com/company/arta-finance
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  private-law-wiki:
+    url: https://wiki.private.law/en/arta-finance
+    title: https://wiki.private.law/en/arta-finance
+    publisher: private.law wiki
+    kind: database
+    retrieved: 2026-11-18
+  cb-insights-2024-09:
+    url: https://www.cbinsights.com/company/arta-finance/financials
+    title: Arta Finance financials
+    publisher: CB Insights
+    kind: database
+    published: 2024-09-11
     retrieved: 2026-11-18

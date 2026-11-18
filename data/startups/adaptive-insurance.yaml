@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: adaptive-insurance
 name: Adaptive Insurance
 one_liner: Specialty insurance for wind, hail, flood and power outage risks
@@ -11,6 +11,9 @@ category: fintech
 tags:
   - parametric-insurance
   - climate
+founded: 2024
+hq: Austin, Texas
+stage: Undisclosed
 logo:
   file: logos/startups/adaptive-insurance.svg
   source_url: https://cdn.prod.website-files.com/660ca8f281e9a5dfc19bc069/67190ebfbdd7ffc32579f220_favicon.svg
@@ -31,11 +34,15 @@ review:
   - "note: Described as an additional $5M; series name not stated. Congruent and Seraphim are existing backers. (https://www.artemis.bm/news/parametric-specialist-adaptive-eyes-specialty-product-growth-following-5m-funding/)"
   - "note: Founded year and HQ not found on opened pages; left empty. (https://www.adaptiveinsurance.com/about)"
   - "note: Google News RSS lists $5M additional raise Jul 2026 (Coverager, Artemis, Pulse 2.0). (https://news.google.com/rss/search?q=Adaptive+Insurance+founder+raised)"
-  - "not promoted: no sourced founding year"
+  - "note: VCBacked lists only the $5M Feb 2025 seed; July 2026 coverage reports $10M total. (https://www.vcbacked.co/company/adaptive-insurance)"
+  - "note: Dealroom calls it a Series A; existing record labels it Other; lead not stated. (https://dealroom.co/news/137415-adaptive-insurance-raises-5m-series-a-to-expand-climate-coverage/)"
+  - "note: Timeline varies: emerged 2024 from Montauk Climate venture studio; founders recruited late 2023. (https://montaukclimate.substack.com/p/adaptive-insurance-pioneering-a-new)"
 field_sources:
   total_raised_usd_m: artemis-2026-07
   description: adaptiveinsurance-com
   links.linkedin: adaptiveinsurance-com
+  founded: pulse-2-0
+  hq: yespress
 people:
   - person: mike-gulla
     role: CEO and Co-Founder
@@ -61,6 +68,29 @@ rounds:
       - seraphim-space
     source: artemis-2026-07
     confidence: high
+  - round: Series A
+    date: 2026-07-07
+    amount_usd_m: 5
+    leads: []
+    investors:
+      - iag-firemark-ventures
+      - sunna-ventures
+      - room-pillar
+      - connecticut-innovations
+      - congruent-ventures
+      - seraphim-space
+    source: pulse-2-0
+    confidence: medium
+  - round: Seed
+    date: 2025-02-25
+    amount_usd_m: 5
+    leads:
+      - congruent-ventures
+    investors:
+      - montauk-climate
+      - generation-space
+    source: latham-watkins-2025-02
+    confidence: medium
 sources:
   adaptiveinsurance-com:
     url: https://www.adaptiveinsurance.com/
@@ -80,4 +110,23 @@ sources:
     title: https://www.adaptiveinsurance.com/about
     publisher: Adaptive Insurance
     kind: company
+    retrieved: 2026-11-18
+  pulse-2-0:
+    url: https://pulse2.com/adaptive-insurance-raises-additional-5-million-to-scale-ai-driven-specialty-climate-products-and-invoice-financing-capacity/
+    title: https://pulse2.com/adaptive-insurance-raises-additional-5-million-to-scale-ai-driven-specialty-climate-products-and-invoice-financing-capacity/
+    publisher: Pulse 2.0
+    kind: press
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/adaptive-insurance.md
+    title: https://yespress.io/adaptive-insurance.md
+    publisher: YesPress
+    kind: database
+    retrieved: 2026-11-18
+  latham-watkins-2025-02:
+    url: https://www.lw.com/en/news/latham-watkins-represents-adaptive-insurance-in-us5-million-seed-financing
+    title: Latham & Watkins represents Adaptive Insurance in US$5 million seed financing
+    publisher: Latham & Watkins
+    kind: press
+    published: 2025-02-25
     retrieved: 2026-11-18

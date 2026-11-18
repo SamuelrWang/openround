@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: assured
 name: Assured
 one_liner: AI for property and casualty insurance claims from first notice to settlement
@@ -11,6 +11,9 @@ category: fintech
 tags:
   - insurance
   - claims
+founded: 2019
+hq: Palo Alto, California
+stage: Series B
 logo:
   file: logos/startups/assured.png
   source_url: https://www.assured.com/webclip.png
@@ -26,10 +29,15 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: Funding search found only 'Assured Health' (provider onboarding AI, $19M Series A led by Insight Partners, Jul 2026) and 'Assured Allies' (aging insurtech): different companies from assured.com P&C claims AI; nothing taken. (https://news.google.com/rss/search?q=Assured+insurance+claims+AI+raises)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Several companies named Assured. This one is Assured Insurance Technologies (AI claims). Bloomberg: Iconiq and Kleiner Perkins backed it at about $1B valuation (Iconiq called report inaccurate). Founding 2019 per websets.exa.ai; unconfirmed. (https://news.bloomberglaw.com/insurance/iconiq-kleiner-perkins-back-assured-at-1-billion-valuation)"
+  - "note: Another listing shows Series B $42.5M 2023-03-07 and Series A $18.3M 2021-07-07, conflicting with CB Insights Series B $23M 2025-03-05. (https://websets.exa.ai/websets/directory/assured-funding)"
+  - "note: withassured.com (healthcare credentialing, $19M Series A July 2026) is a different company; nothing taken. (https://www.withassured.com/blog/we-raised-19m-series-a)"
+  - "note: Bloomberg (2025-03-04) says equity round at about $1B valuation per people familiar; pre/post and amount not stated, so valuation not set. (https://news.bloomberglaw.com/insurance/iconiq-kleiner-perkins-back-assured-at-1-billion-valuation)"
+  - "note: Bloomberg reports round at ~$1B valuation; CB Insights total raised $23.04M. (https://news.bloombergtax.com/private-equity/iconiq-kleiner-perkins-back-assured-at-1-billion-valuation)"
 field_sources:
   description: assured-com
+  founded: wellfound
+  hq: wellfound
 people:
   - person: justin-lewis-weber
     role: CEO
@@ -41,6 +49,16 @@ people:
     founder: true
     source: assured
     confidence: high
+rounds:
+  - round: Series B
+    date: 2025-03-05
+    amount_usd_m: 23
+    leads: []
+    investors:
+      - iconiq-capital
+      - kleiner-perkins
+    source: cb-insights-2025-03
+    confidence: medium
 sources:
   assured-com:
     url: https://www.assured.com/
@@ -53,4 +71,17 @@ sources:
     title: https://www.assured.com/about
     publisher: Assured
     kind: company
+    retrieved: 2026-11-18
+  wellfound:
+    url: https://wellfound.com/company/assured-claims
+    title: https://wellfound.com/company/assured-claims
+    publisher: Wellfound
+    kind: database
+    retrieved: 2026-11-18
+  cb-insights-2025-03:
+    url: https://www.cbinsights.com/company/assured/financials
+    title: Assured financials
+    publisher: CB Insights
+    kind: database
+    published: 2025-03-05
     retrieved: 2026-11-18
