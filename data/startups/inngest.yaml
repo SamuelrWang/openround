@@ -1,18 +1,29 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: inngest
 name: Inngest
 one_liner: Durable workflow and background job platform for AI agents and apps
+description: |-
+  Inngest is a platform for orchestrating async code: developers wrap functions in steps to handle events at any scale. Its site says it is SOC 2 Type II compliant.
+
+  Its site lists customers including Replit, ElevenLabs, Cohere and Tripadvisor, and claims 100K+ executions per second. The About page lists Andreessen Horowitz, Kleiner Perkins, Altimeter Capital and others as investors.
 category: developer-tools
 tags:
   - workflows
   - background-jobs
+founded: 2021
+hq: San Francisco
+stage: Series A
 logo:
   file: logos/startups/inngest.svg
   source_url: https://www.inngest.com/favicon-june-2025-light.svg
   retrieved: 2026-11-18
 links:
   website: https://www.inngest.com/
+  careers: https://jobs.ashbyhq.com/inngest
+  x: https://x.com/inngest
+  linkedin: https://www.linkedin.com/company/inngest-inc/
+  github: https://github.com/inngest/inngest
 last_verified: 2026-11-17
 source: inngest-com
 confidence: high
@@ -21,9 +32,63 @@ found_via:
     url: https://a16z.com/portfolio/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: No opened page states a founding year (inngest.com/about, startuphub.ai silent; YC, CB Insights and yespress pages not reachable). Search summaries claimed 2021; not recorded. (https://www.inngest.com/about)"
+  - "note: Seed post names Guillermo Rauch and Tom Preston-Werner in the lead-in sentence; their role (participant vs lead) is unclear, not recorded as investors. (https://www.inngest.com/blog/announcing-inngest-seed-financing)"
+  - "note: Page does not state the series; labelled Other. Lead named as Martin Casado and Yoko Li from a16z. (https://www.inngest.com/blog/announcing-funding-from-a16z)"
+  - "note: Product Hunt profile reportedly says 2022; inngest.com/about says it released its approach in 2022 and gives no founding year. (https://www.inngest.com/about)"
+field_sources:
+  description: inngest-com
+  founded: sacra
+  hq: sacra
+  links.careers: inngest-com
+  links.x: inngest-com
+  links.linkedin: inngest-com
+  links.github: inngest-com
+people:
+  - person: tony-holdstock-brown
+    role: CEO & Founder
+    founder: true
+    source: inngest
+    confidence: high
+  - person: dan-farrelly
+    role: CTO & Founder
+    founder: true
+    source: inngest
+    confidence: high
+rounds:
+  - round: Series A
+    date: 2025-09-16
+    amount_usd_m: 21
+    leads:
+      - altimeter-capital
+    investors:
+      - andreessen-horowitz
+      - notable-capital
+      - afore-capital
+      - guillermo-rauch
+    source: inngest-2025-09
+    confidence: high
+  - round: Other
+    date: 2024-01-30
+    amount_usd_m: 6.1
+    leads:
+      - andreessen-horowitz
+    investors:
+      - ggv-capital
+      - afore-capital
+      - guillermo-rauch
+    source: inngest-2024-01
+    confidence: high
+  - round: Seed
+    date: 2023-07-12
+    amount_usd_m: 3
+    leads:
+      - ggv-capital
+    investors:
+      - afore-capital
+      - comma-capital
+    source: inngest-2023-07
+    confidence: high
 sources:
   inngest-com:
     url: https://www.inngest.com/
@@ -31,3 +96,36 @@ sources:
     publisher: inngest.com
     kind: company
     retrieved: 2026-11-18
+  sacra:
+    url: https://sacra.com/c/inngest/
+    title: https://sacra.com/c/inngest/
+    publisher: Sacra
+    kind: database
+    retrieved: 2026-11-17
+  inngest-2023-07:
+    url: https://www.inngest.com/blog/announcing-inngest-seed-financing
+    title: Inngest raises $3M from GGV to build the reliable workflow platform for every developer
+    publisher: Inngest
+    kind: company
+    published: 2023-07-12
+    retrieved: 2026-11-18
+  inngest-2024-01:
+    url: https://www.inngest.com/blog/announcing-funding-from-a16z
+    title: Announcing funding from a16z
+    publisher: Inngest
+    kind: company
+    published: 2024-01-30
+    retrieved: 2026-11-18
+  inngest-2025-09:
+    url: https://inngest.com/blog/announcing-inngest-series-a
+    title: Announcing Inngest Series A
+    publisher: Inngest
+    kind: company
+    published: 2025-09-16
+    retrieved: 2026-11-18
+  inngest:
+    url: https://www.inngest.com/about
+    title: https://www.inngest.com/about
+    publisher: Inngest
+    kind: company
+    retrieved: 2026-11-17
