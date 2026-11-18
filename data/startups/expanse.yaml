@@ -1,18 +1,28 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: expanse
 name: Expanse
 one_liner: Predicts job needs so your cluster does more work with owned GPUs
+description: |-
+  Expanse is a compute-planning platform for teams that run their own clusters. It predicts GPU, memory, runtime and completion probability before a job runs, and works with SLURM and Kubernetes. Its products are expanse analyse, which predicts each job's memory, runtime and failure risk, and expanse diagnose, which finds the root cause of failed jobs from code, logs and metrics.
+
+  The software runs alongside the scheduler rather than replacing it, and targets HPC and simulation, training, and inference workloads. The company publishes documentation, a trust centre and an OS wastage scanner.
 category: ai-infrastructure
 tags:
   - gpu
   - scheduling
+founded: 2025
+hq: London
+stage: Seed
 logo:
   file: logos/startups/expanse.png
   source_url: https://www.google.com/s2/favicons?domain=expanse.sh&sz=128
   retrieved: 2026-11-18
 links:
   website: https://expanse.sh/
+  x: https://x.com/ExpanseCompute
+  linkedin: https://linkedin.com/company/expanse-compute
+  github: https://github.com/expanse-labs
 last_verified: 2026-11-17
 source: expanse-sh
 confidence: high
@@ -20,6 +30,52 @@ found_via:
   - label: Y Combinator company directory (batch Spring 2026)
     url: https://www.ycombinator.com/companies/expanse
     retrieved: 2026-11-17
+field_sources:
+  founded: y-combinator
+  description: expanse-sh
+  hq: y-combinator
+  links.x: expanse-sh
+  links.linkedin: expanse-sh
+  links.github: y-combinator
+people:
+  - person: ismaeel-bashir
+    role: CEO
+    founder: true
+    source: y-combinator
+    confidence: medium
+  - person: nikodem-bieniek
+    role: CTO
+    founder: true
+    source: y-combinator
+    confidence: medium
+  - person: yafet-melake
+    role: COO
+    founder: true
+    source: y-combinator
+    confidence: medium
+  - person: eren-mendi
+    role: CPO
+    founder: true
+    source: y-combinator
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2026-09-18
+    amount_usd_m: 5.3
+    leads:
+      - crane-venture-partners
+    investors:
+      - pxn-group
+      - y-combinator
+      - standard-capital
+      - scribble-ventures
+      - aip-seed
+      - general-advance
+      - ritual-capital
+      - robinhood-ventures
+      - twenty-two-ventures
+    source: pulse-2-0-2026-09
+    confidence: medium
 sources:
   expanse-sh:
     url: https://expanse.sh/
@@ -27,3 +83,16 @@ sources:
     publisher: expanse.sh
     kind: company
     retrieved: 2026-11-18
+  y-combinator:
+    url: https://www.ycombinator.com/companies/expanse
+    title: expanse | Y Combinator
+    publisher: Y Combinator
+    kind: database
+    retrieved: 2026-11-17
+  pulse-2-0-2026-09:
+    url: https://pulse2.com/expanse-raises-5-3-million-seed-round-to-improve-infrastructure-utilization/
+    title: Expanse Raises $5.3 Million Seed Round To Improve Infrastructure Utilization
+    publisher: Pulse 2.0
+    kind: press
+    published: 2026-09-18
+    retrieved: 2026-11-17
