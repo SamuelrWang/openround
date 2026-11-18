@@ -1,13 +1,24 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: gem
 name: Gem
 one_liner: All-in-one recruiting platform for hiring teams
+description: |-
+  Gem is an AI recruiting platform for talent acquisition teams. Its products include an AI Sourcing Agent, AI Application Review Agent, AI Fraud Detection Agent, CRM, ATS, scheduling and analytics.
+
+  Steve Bartel is CEO and co-founder; Emil Ibrishimov is CTO.
 category: enterprise-software
 tags:
   - recruiting
+founded: 2017
+stage: Series C
+valuation_usd_m: 1200
+total_raised_usd_m: 148
 links:
   website: https://www.gem.com/
+  careers: https://www.gem.com/company/careers
+  linkedin: https://www.linkedin.com/company/gem-recruiting-software
+  youtube: https://www.youtube.com/@Gem-Software
 last_verified: 2026-11-17
 source: gem-com
 confidence: high
@@ -20,13 +31,78 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_from_directory
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: YC page lists Gem as 'Acquired' without naming an acquirer; no acquisition found in Google News RSS. Treat as active until verified. (https://www.ycombinator.com/companies/gem)"
+  - "note: Valuation $1.2B stated without pre/post; recorded as post."
+  - "note: Founding year and HQ not stated on company pages; careers page lists a San Francisco role. (https://www.gem.com/company/careers)"
+field_sources:
+  founded: techcrunch
+  valuation_usd_m: techcrunch
+  total_raised_usd_m: techcrunch
+  description: gem
+  links.careers: gem-2
+  links.linkedin: gem
+  links.youtube: gem
+people:
+  - person: steve-bartel
+    role: CEO and Co-Founder
+    founder: true
+    source: gem
+    confidence: high
+  - person: emil-ibrishimov
+    role: CTO
+    founder: false
+    source: gem
+    confidence: high
+rounds:
+  - round: Series C
+    date: 2021-09-28
+    amount_usd_m: 100
+    valuation_usd_m: 1200
+    valuation_basis: post
+    leads:
+      - iconiq
+    investors:
+      - greylock
+      - accel
+      - sapphire-ventures
+      - meritech-capital
+    source: techcrunch
+    confidence: medium
+  - round: Series B
+    date: 2020-07-17
+    amount_usd_m: 37
+    leads: []
+    investors: []
+    source: forbes
+    confidence: medium
 sources:
   gem-com:
     url: https://gem.com/
     title: Gem — one-liner source
     publisher: gem.com
     kind: company
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2021/09/28/recruiting-platform-gem-gains-unicorn-status-with-100m-raise-to-change-the-way-companies-hire/
+    title: https://techcrunch.com/2021/09/28/recruiting-platform-gem-gains-unicorn-status-with-100m-raise-to-change-the-way-companies-hire/
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-18
+  gem:
+    url: https://www.gem.com/about
+    title: https://www.gem.com/about
+    publisher: Gem
+    kind: company
+    retrieved: 2026-11-18
+  gem-2:
+    url: https://www.gem.com/company/careers
+    title: https://www.gem.com/company/careers
+    publisher: Gem
+    kind: company
+    retrieved: 2026-11-18
+  forbes:
+    url: https://news.google.com/rss/search?q=Gem+Steve+Bartel+funding
+    title: Gem Raises $37 Million In Effort To Become The Middleman Between LinkedIn And Workday
+    publisher: Forbes
+    kind: feed
     retrieved: 2026-11-18
