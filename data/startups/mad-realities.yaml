@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: mad-realities
 name: Mad Realities
 one_liner: Original shows with creators, plus casting calls and in-person events
@@ -11,6 +11,9 @@ category: media-gaming
 tags:
   - creators
   - original-shows
+founded: 2021
+hq: New York
+stage: Undisclosed
 logo:
   file: logos/startups/mad-realities.png
   source_url: https://www.google.com/s2/favicons?domain=www.madrealities.tv&sz=128
@@ -29,12 +32,24 @@ found_via:
 review:
   - "note: Series and investors not named in headlines (Fortune mentions Paris Hilton 'help' only). (https://news.google.com/rss/search?q=Mad+Realities+raises)"
   - "note: No founder, founded year or HQ found on opened pages; Crunchbase returned 403; web search budget spent. (https://www.madrealities.tv/mission)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Fortune 2022 called Alice Ma co-founder and CTO; later profile says co-founder, CEO and Creative Director. (https://fortune.com/2022/04/25/crypto-dating-show-mad-realities-fundraise-paris-hilton/)"
 field_sources:
   description: madrealities-tv
   links.x: madrealities-tv
   links.linkedin: madrealities-tv
+  founded: the-block
+  hq: yespress
+people:
+  - person: alice-ma
+    role: Co-founder
+    founder: true
+    source: fortune
+    confidence: medium
+  - person: devin-lewtan
+    role: Co-founder and CEO
+    founder: true
+    source: cb-insights
+    confidence: medium
 rounds:
   - round: Other
     date: 2022-04-25
@@ -43,6 +58,17 @@ rounds:
     investors: []
     source: the-block-fortune-via-google-news-2022-04
     confidence: medium
+  - round: Seed
+    date: 2022-04-25
+    amount_usd_m: 6
+    leads:
+      - paradigm
+    investors:
+      - maveron
+      - long-journey-ventures
+      - 11-11-media
+    source: mad-realities-2022-04
+    confidence: high
 sources:
   madrealities-tv:
     url: https://www.madrealities.tv/
@@ -56,4 +82,35 @@ sources:
     publisher: The Block / Fortune (via Google News)
     kind: feed
     published: 2022-04-25
+    retrieved: 2026-11-18
+  the-block:
+    url: https://www.theblock.co/news/deals/2022-04-25-entertainment-company-mad-realities-raises-6-million-to-create-decentralized-media
+    title: https://www.theblock.co/news/deals/2022-04-25-entertainment-company-mad-realities-raises-6-million-to-create-decentralized-media
+    publisher: The Block
+    kind: press
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/mad-realities
+    title: https://yespress.io/mad-realities
+    publisher: YesPress
+    kind: press
+    retrieved: 2026-11-18
+  mad-realities-2022-04:
+    url: https://madrealities.mirror.xyz/XyXIK6NqSp2nx5ITpQGJ1OQOJhJJfNLuxhyAPrcjmtQ
+    title: Mad Realities Raises $6m Seed Led By Paradigm
+    publisher: Mad Realities
+    kind: company
+    published: 2022-04-25
+    retrieved: 2026-11-18
+  fortune:
+    url: https://fortune.com/2022/04/25/crypto-dating-show-mad-realities-fundraise-paris-hilton/
+    title: https://fortune.com/2022/04/25/crypto-dating-show-mad-realities-fundraise-paris-hilton/
+    publisher: Fortune
+    kind: press
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/mad-realities-1/people
+    title: https://www.cbinsights.com/company/mad-realities-1/people
+    publisher: CB Insights
+    kind: database
     retrieved: 2026-11-18

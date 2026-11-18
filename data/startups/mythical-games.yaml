@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: mythical-games
 name: Mythical Games
 one_liner: Game technology company building games with player-owned digital assets and economies
@@ -11,6 +11,9 @@ category: media-gaming
 tags:
   - nft
   - game-studio
+founded: 2018
+hq: Los Angeles
+stage: Undisclosed
 logo:
   file: logos/startups/mythical-games.png
   source_url: https://cdn.mythical.market/mythical-games/v2.12.2/assets/android-chrome-512x512.png
@@ -34,10 +37,13 @@ review:
   - "note: Amount not stated; BlockchainGamerBiz (2025-10-16) links a new funding round to Worldcoin identity tech. (https://news.google.com/rss/search?q=Mythical+Games+Series+C+Series+D+led+by)"
   - "note: Headline-only; unclear if distinct from 2021 $150M round; no valuation figure stated. (https://news.google.com/rss/search?q=Mythical+Games+raised)"
   - "note: Founded year and HQ not stated on about page. (https://mythicalgames.com/about)"
-  - "not promoted: no sourced founding year"
+  - "note: Search for a March 2026 $150M round found only the Nov 2021 Series C; existing 2026-03-19 round in data not re-verified. Valuation basis (pre/post) not confirmed from snippet. (https://www.coindesk.com/business/2021/11/04/a16z-leads-150m-round-for-nft-game-platform-mythical-games-at-125b-valuation/)"
+  - "note: Founder lists differ by source (also Cameron Thacker, Chris Downs per Patsnap). HQ: Employbl says Thousand Oaks, VCBacked Sherman Oaks; CB Insights and BuiltIn Los Angeles used. (https://discovery.patsnap.com/company/mythical-games/)"
 field_sources:
   total_raised_usd_m: getlatka-via-google-news-2025-09
   description: mythical-games
+  founded: cb-insights
+  hq: cb-insights
 people:
   - person: john-linden
     role: Founder and CEO
@@ -49,6 +55,16 @@ people:
     founder: false
     source: mythical-games
     confidence: high
+  - person: jamie-jackson
+    role: Co-founder
+    founder: true
+    source: hackernoon
+    confidence: medium
+  - person: rudy-koch
+    role: Co-founder
+    founder: true
+    source: hackernoon
+    confidence: medium
 rounds:
   - round: Other
     date: 2026-03-19
@@ -78,6 +94,21 @@ rounds:
     investors: []
     source: getlatka-via-google-news-2025-09
     confidence: medium
+  - round: Series C
+    date: 2021-11-04
+    amount_usd_m: 150
+    valuation_usd_m: 1250
+    valuation_basis: post
+    leads:
+      - andreessen-horowitz
+    investors:
+      - binance-labs
+      - ftx-ventures
+      - d1-capital
+      - redbird-capital
+      - the-raine-group
+    source: business-wire-2021-11
+    confidence: high
   - round: Other
     date: 2021-06-09
     amount_usd_m: 75
@@ -120,4 +151,23 @@ sources:
     publisher: PR Newswire (via Google News)
     kind: feed
     published: 2025-10-13
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/mythical-games
+    title: https://www.cbinsights.com/company/mythical-games
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  business-wire-2021-11:
+    url: https://www.businesswire.com/news/home/20211104005468/en/Mythical-Games-Raises-150M-in-Series-C-Funding-Led-by-Andreessen-Horowitz-at-1.25B-Valuation
+    title: Mythical Games Raises $150M in Series C Funding Led by Andreessen Horowitz at $1.25B Valuation
+    publisher: Business Wire
+    kind: company
+    published: 2021-11-04
+    retrieved: 2026-11-18
+  hackernoon:
+    url: https://hackernoon.com/company/mythical-games/about
+    title: https://hackernoon.com/company/mythical-games/about
+    publisher: HackerNoon
+    kind: database
     retrieved: 2026-11-18

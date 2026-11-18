@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: mainframe-industries
 name: Mainframe Industries
 one_liner: Game studio building a persistent living world
@@ -11,6 +11,8 @@ category: media-gaming
 tags:
   - game-studio
 founded: 2019
+hq: Helsinki
+stage: Undisclosed
 logo:
   file: logos/startups/mainframe-industries.png
   source_url: https://themainframe.com/favicon-512.png
@@ -29,10 +31,29 @@ review:
   - "note: Amount EUR 7.6M; no USD figure stated. Investors not named. (https://news.google.com/rss/search?q=Mainframe+Industries+raised)"
   - "note: Amount EUR 20M; no USD figure stated. Series label not stated. Investors not named. (https://news.google.com/rss/search?q=Mainframe+Industries+raised)"
   - "note: Founded 2019 inferred from formation headline dated 1 Oct 2019; founders not named on opened pages. Homepage is JS-only and about page 404. (https://themainframe.com/)"
-  - "not promoted: no inclusion signal"
+  - "note: Amount stated as EUR 2 million; USD figure not stated on page, so amount_usd_m not asserted. (https://tech.eu/brief/new-pan-nordic-venture-mainframe-industries-joins-the-game-with-e2-million-seed/)"
+  - "note: Sifted reports a different total (EUR 20.3m) incl. EUR 3m Business Finland loan. (https://sifted.eu/articles/a16z-mmo-gaming-mainframe)"
+  - "note: HQ conflict: Craft lists Helsinki; a MarketScreener entry places it in Reykjavik (studios in both). MarketScreener also says founded October 2014; 2019 kept. (https://uk.marketscreener.com/insider/REYNIR-HARDARSON-A0MPRD/experience)"
 field_sources:
   description: google-news-rss-gamesindustry-biz-headlines
   founded: google-news-rss-gamesindustry-biz-headlines
+  hq: craft
+people:
+  - person: thor-gunnarsson
+    role: Co-founder and CEO
+    founder: true
+    source: gamesbeat
+    confidence: medium
+  - person: kjartan-pierre-emilsson
+    role: Co-founder, Chief Financial & Technology Officer
+    founder: true
+    source: marketscreener
+    confidence: medium
+  - person: reynir-hardarson
+    role: Co-founder, Design Director
+    founder: true
+    source: crunchbase
+    confidence: medium
 rounds:
   - round: Other
     date: 2021-11-30
@@ -40,16 +61,40 @@ rounds:
     investors: []
     source: tech-eu-via-google-news-2019-10
     confidence: medium
+  - round: Series B
+    date: 2021-11-30
+    amount_usd_m: 19.5
+    leads:
+      - andreessen-horowitz
+    investors: []
+    source: bnn-bloomberg-2021-11
+    confidence: medium
   - round: Other
     date: 2020-03-19
     leads: []
     investors: []
     source: tech-eu-via-google-news-2019-10
     confidence: medium
+  - round: Series A
+    date: 2020-03-19
+    leads:
+      - andreessen-horowitz
+    investors:
+      - riot-games
+      - maki-vc
+      - play-ventures
+      - sisu-game-ventures
+      - crowberry-capital
+    source: tech-eu-2020-03
+    confidence: medium
   - round: Seed
     date: 2019-10-01
     leads: []
-    investors: []
+    investors:
+      - maki-vc
+      - play-ventures
+      - sisu-game-ventures
+      - crowberry-capital
     source: tech-eu-via-google-news-2019-10
     confidence: medium
 sources:
@@ -71,4 +116,42 @@ sources:
     publisher: Tech.eu (via Google News)
     kind: feed
     published: 2019-10-01
+    retrieved: 2026-11-18
+  craft:
+    url: https://craft.co/mainframe-industries
+    title: https://craft.co/mainframe-industries
+    publisher: Craft
+    kind: database
+    retrieved: 2026-11-18
+  tech-eu-2020-03:
+    url: https://tech.eu/2020/03/19/mainframe-series-a/
+    title: Nordic gaming studio Mainframe raises EUR 7.6 million Series A for cloud-native MMO
+    publisher: Tech.eu
+    kind: press
+    published: 2020-03-19
+    retrieved: 2026-11-18
+  bnn-bloomberg-2021-11:
+    url: https://www.bnnbloomberg.ca/andreessen-horowitz-leads-mainframe-s-19-5-million-funding-1.1688806
+    title: Andreessen Horowitz leads Mainframe's $19.5 million funding
+    publisher: BNN Bloomberg
+    kind: press
+    published: 2021-11-30
+    retrieved: 2026-11-18
+  gamesbeat:
+    url: https://gamesbeat.com/new-mmo-studio-from-ccp-and-remedy-vets-will-use-cloud-gaming/
+    title: https://gamesbeat.com/new-mmo-studio-from-ccp-and-remedy-vets-will-use-cloud-gaming/
+    publisher: GamesBeat
+    kind: press
+    retrieved: 2026-11-18
+  marketscreener:
+    url: https://it.marketscreener.com/insider/KJARTAN-PIERRE-EMILSSON-A0WBU6
+    title: https://it.marketscreener.com/insider/KJARTAN-PIERRE-EMILSSON-A0WBU6
+    publisher: MarketScreener
+    kind: database
+    retrieved: 2026-11-18
+  crunchbase:
+    url: https://www.crunchbase.com/person/reynir-hardarson
+    title: https://www.crunchbase.com/person/reynir-hardarson
+    publisher: Crunchbase
+    kind: database
     retrieved: 2026-11-18

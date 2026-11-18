@@ -1,12 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: match-day
 name: Match Day
 one_liner: Free mobile game for collecting licensed football player cards and building squads
+description: |-
+  Matchday is a Web3 football game startup building games for football fans with officially licensed players, in partnership with FIFA and FIFPRO. Its card game Matchday Champions is in early access on iOS and Android.
+
+  It raised a $21 million seed round in early 2023 with backing from Lionel Messi's Play Time, Greylock and Courtside Ventures.
 category: media-gaming
 tags:
   - card-game
   - football
+founded: 2021
+stage: Seed
 logo:
   file: logos/startups/match-day.png
   source_url: https://matchday.com/apple-touch-icon.png
@@ -23,15 +29,29 @@ found_via:
 review:
   - "note: Headline-only; investors not named; confirm headline refers to the football card game company at matchday.com. (https://news.google.com/rss/search?q=Matchday+football+card+game+raises)"
   - "note: Homepage text returned only a title; no founder, founded year or HQ found on opened pages. (https://matchday.com/)"
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: ZoomInfo gives founding 2022; chose Dealroom 2021. (https://www.zoominfo.com/financial/matchday/566143441)"
+  - "note: Search snippet; an investor Medium post names a further co-founder, Razmig; founded year and HQ not found. Could not confirm matchday.com is the same company beyond the seed headline. (https://medium.com/leadership-prevails/taking-soccer-gaming-into-the-future-why-we-invested-in-matchday-ba8787dd5e71)"
+field_sources:
+  founded: dealroom
+  description: pocketgamer-biz
+people:
+  - person: derrick-ko
+    role: CEO
+    founder: true
+    source: decrypt
+    confidence: medium
 rounds:
   - round: Seed
     date: 2023-03-08
     amount_usd_m: 21
     leads: []
-    investors: []
+    investors:
+      - play-time
+      - courtside-ventures
+      - greylock
+      - hack-vc
+      - capricorn-investment-group
+      - horizons-ventures
     source: citybiz-via-google-news-2023-03
     confidence: medium
 sources:
@@ -47,4 +67,22 @@ sources:
     publisher: citybiz (via Google News)
     kind: feed
     published: 2023-03-08
+    retrieved: 2026-11-18
+  dealroom:
+    url: https://app.dealroom.co/companies/matchday_2
+    title: https://app.dealroom.co/companies/matchday_2
+    publisher: Dealroom
+    kind: database
+    retrieved: 2026-11-18
+  pocketgamer-biz:
+    url: https://www.pocketgamer.biz/matchday-secures-21-million-in-seed-funding
+    title: https://www.pocketgamer.biz/matchday-secures-21-million-in-seed-funding
+    publisher: PocketGamer.biz
+    kind: press
+    retrieved: 2026-11-18
+  decrypt:
+    url: https://decrypt.co/123002/lionel-messi-backs-web3-soccer-game-startup-matchday-in-21m-round
+    title: https://decrypt.co/123002/lionel-messi-backs-web3-soccer-game-startup-matchday-in-21m-round
+    publisher: Decrypt
+    kind: press
     retrieved: 2026-11-18
