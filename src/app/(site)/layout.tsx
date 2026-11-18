@@ -1,4 +1,4 @@
-import { REPO_URL, SITE_NAME } from "@/config";
+import { SITE_NAME } from "@/config";
 import { SearchBox } from "@/design/search";
 import { TopNav } from "@/design/ui-page";
 
@@ -11,7 +11,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
           { label: "Categories", href: "/#categories" },
           { label: "Investors", href: "/investors" },
           { label: "Data", href: "/data" },
-          { label: "Contribute", href: REPO_URL },
+          { label: "Contribute", href: "/contribute" },
         ]}
         search={<SearchBox placeholder="Search startups, investors, people" />}
       />

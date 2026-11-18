@@ -200,17 +200,22 @@ export function initialsOf(name: string) {
   return (words.length > 1 ? words[0][0] + words[1][0] : name.slice(0, 2)).toUpperCase();
 }
 
-/** Company mark: rounded square. People: `face`, a circle. `src` shows the stored logo; the monogram is the fallback. */
-export function Logo({ name, hue = "ink", size = "md", face, src }: { name: string; hue?: Hue; size?: "sm" | "md" | "lg"; face?: boolean; src?: string | null }) {
+const LOGO_SIZE = { sm: b.logoSm, md: undefined, lg: b.logoLg, xl: b.logoXl } as const;
+
+/**
+ * Company mark: rounded square. People: `face`, a circle. `src` shows the stored logo (or, for a
+ * contributor, their GitHub avatar, cropped to fill the circle); the monogram is the fallback.
+ */
+export function Logo({ name, hue = "ink", size = "md", face, src }: { name: string; hue?: Hue; size?: "sm" | "md" | "lg" | "xl"; face?: boolean; src?: string | null }) {
   if (src)
     return (
-      <span className={cx(b.logo, b.logoImg, size === "sm" && b.logoSm, size === "lg" && b.logoLg, face && b.face)} aria-hidden>
-        {/* eslint-disable-next-line @next/next/no-img-element -- small static files from public/logos */}
+      <span className={cx(b.logo, b.logoImg, LOGO_SIZE[size], face && b.face)} aria-hidden>
+        {/* eslint-disable-next-line @next/next/no-img-element -- small static files from public/logos, or a GitHub avatar */}
         <img src={src} alt="" loading="lazy" decoding="async" />
       </span>
     );
   return (
-    <span className={cx(b.logo, HUE[hue], size === "sm" && b.logoSm, size === "lg" && b.logoLg, face && b.face)} aria-hidden>
+    <span className={cx(b.logo, HUE[hue], LOGO_SIZE[size], face && b.face)} aria-hidden>
       {face && size === "sm" ? name[0].toUpperCase() : initialsOf(name)}
     </span>
   );

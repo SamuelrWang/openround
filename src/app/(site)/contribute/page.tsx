@@ -1,0 +1,105 @@
+import { Flag, GitPullRequest, Pencil, Plus, UserX } from "lucide-react";
+import type { Metadata } from "next";
+import { fileUrl, issueUrl, REPO_BRANCH, REPO_URL, SITE_NAME } from "@/config";
+import { SCORE_FORMULA } from "@/data/contributors";
+import { getLeaderboard } from "@/data/contributors-source";
+import { ContributorBoard } from "@/design/contributors";
+import { Card, CardHead, ExternalLinks, Facts, PageHead, SectionHead, Steps } from "@/design/ui-page";
+import { Button, Grid, Page, Pill, Row, Split, Stack } from "@/design/ui";
+
+export const metadata: Metadata = { title: `Contribute · ${SITE_NAME}` };
+
+const WAYS = [
+  { title: "Fix a fact", sub: "Edit button on every startup", icon: Pencil, href: "/#categories", cta: "Find a startup" },
+  { title: "Add a startup", sub: "Name, site, one source", icon: Plus, href: issueUrl("new-startup.yml"), cta: "Suggest" },
+  { title: "Report an error", sub: "Wrong fact, dead link", icon: Flag, href: issueUrl("correction.yml"), cta: "Report" },
+  { title: "Request removal", sub: "Your own people page", icon: UserX, href: issueUrl("removal.yml"), cta: "Request" },
+] as const;
+
+const SOURCE_SUB = { github: "Merged PRs · updated hourly", git: "Data commits · until the repo is public", none: undefined, demo: "Preview · fictional, dev only" } as const;
+
+const pills = (items: string[]) => (
+  <Row gap={1} wrap>
+    {items.map((t) => (
+      <Pill key={t}>{t}</Pill>
+    ))}
+  </Row>
+);
+
+export default async function ContributePage() {
+  const board = await getLeaderboard();
+  return (
+    <Page>
+      <PageHead title="Contribute" sub="Fix a fact, add a startup, get on the board" end={<Button href={REPO_URL} variant="primary" icon={GitPullRequest}>GitHub</Button>} />
+      <Grid min="md">
+        {WAYS.map((w) => (
+          <Card key={w.title} size="sm">
+            <CardHead title={w.title} sub={w.sub} />
+            <Row>
+              <Button href={w.href} size="sm" icon={w.icon}>{w.cta}</Button>
+            </Row>
+          </Card>
+        ))}
+      </Grid>
+      <Split>
+        <Card flush>
+          <ContributorBoard
+            boards={board.boards}
+            formula={SCORE_FORMULA}
+            sub={SOURCE_SUB[board.source]}
+            unit={board.source === "git" ? "commit" : "PR"}
+            empty={<Button href={issueUrl("new-startup.yml")} variant="primary" icon={Plus}>Suggest a startup</Button>}
+          />
+        </Card>
+        <Stack gap={4}>
+          <Card>
+            <CardHead title="How an edit lands" />
+            <Steps
+              items={[
+                { title: "Find a source", sub: "Public page, URL + date read" },
+                { title: "Edit the YAML", sub: "GitHub web editor, no install" },
+                { title: "Checks run", sub: "Schema, sources, references" },
+                { title: "Review + merge", sub: "A maintainer approves" },
+                { title: "You rank", sub: "Board updates hourly" },
+              ]}
+            />
+          </Card>
+          <Card>
+            <CardHead title="Rule zero" sub="Nothing from memory" />
+            <Facts
+              items={[
+                { label: "Every fact", value: "Source URL + date" },
+                { label: "Best source", value: "Company, filing, press" },
+                { label: "Paywalled, leaked", value: "Never" },
+                { label: "LinkedIn, X scraping", value: "Never" },
+              ]}
+            />
+          </Card>
+          <Card>
+            <CardHead title="Who gets in" />
+            <Facts
+              items={[
+                { label: "All of", value: pills(["Private", "Independent", "Founded 2016+", "Builds a product", "Funding sourced"]), long: true },
+                { label: "Plus one", value: pills(["$5M+ institutional", "Top accelerator", "Real press"]), long: true },
+              ]}
+            />
+          </Card>
+          <Stack gap={2}>
+            <SectionHead title="Links" />
+            <ExternalLinks
+              label="Contributor links"
+              links={[
+                { label: "Repository", href: REPO_URL },
+                { label: "Contributing guide", href: fileUrl("CONTRIBUTING.md") },
+                { label: "Research method", href: fileUrl("docs/RESEARCH.md") },
+                { label: "Startup files", href: `${REPO_URL}/tree/${REPO_BRANCH}/data/startups` },
+                { label: "Open issues", href: `${REPO_URL}/issues` },
+                { label: "Pull requests", href: `${REPO_URL}/pulls` },
+              ]}
+            />
+          </Stack>
+        </Stack>
+      </Split>
+    </Page>
+  );
+}

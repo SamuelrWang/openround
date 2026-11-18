@@ -1,6 +1,6 @@
 import { Download, FileSpreadsheet, Flag, GitPullRequest, Plus } from "lucide-react";
 import type { Metadata } from "next";
-import { fileUrl, issueUrl, REPO_URL } from "@/config";
+import { issueUrl, REPO_URL } from "@/config";
 import { getInvestors, getStartups } from "@/data";
 import { Card, CardBar, CardHead, List, ListRow, PageHead } from "@/design/ui-page";
 import { Button, Page, Row, Split, Stack, Text } from "@/design/ui";
@@ -42,8 +42,7 @@ export default async function DataPage() {
           <Stack gap={2}>
             <Button href={issueUrl("new-startup.yml")} icon={Plus}>Suggest a startup</Button>
             <Button href={issueUrl("correction.yml")} icon={Flag}>Report a correction</Button>
-            <Button href={fileUrl("CONTRIBUTING.md")} variant="ghost">Contributing guide</Button>
-            <Button href={fileUrl("docs/RESEARCH.md")} variant="ghost">Research method</Button>
+            <Button href="/contribute" variant="ghost">How to contribute</Button>
           </Stack>
         </Card>
       </Split>
