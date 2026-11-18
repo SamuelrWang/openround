@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: ava-labs
 name: Ava Labs
 one_liner: Tools to deploy high-performance blockchain solutions on the Avalanche network
@@ -11,6 +11,9 @@ category: crypto
 tags:
   - blockchains
   - avalanche
+founded: 2018
+hq: Brooklyn, New York
+stage: Undisclosed
 logo:
   file: logos/startups/ava-labs.svg
   source_url: https://www.avalabs.org/favicon.svg
@@ -33,12 +36,15 @@ review:
   - "note: Wikipedia attributes this private AVAX sale to the Avalanche Foundation, not Ava Labs; reported as led by Polychain Capital and Three Arrows Capital. Also a July 2020 public sale of $42M. (https://en.wikipedia.org/wiki/Avalanche_(blockchain_platform))"
   - "note: Founding year and HQ not stated on opened pages (Wikipedia: no founding year; says AVAX protocol first described May 2018). (https://en.wikipedia.org/wiki/Ava_Labs)"
   - "note: Wikipedia: two unnamed doctoral students co-founded with Sirer; not named on opened pages. (https://en.wikipedia.org/wiki/Ava_Labs)"
-  - "not promoted: no sourced founding year"
+  - "note: Founded 2018 and ~$290M total per a Crunchbase-derived listing; Welcome to the Jungle lists $586M; unresolved. (https://sp-edge.com/companies/760053)"
+  - "note: A directory lists a Manhattan address (New York, NY 10036); Brooklyn per a 2020 CoinDesk-syndicated article. (https://www.realworkfromanywhere.com/company/Ava%20Labs)"
 field_sources:
   valuation_usd_m: coinmarketcap-via-google-news-rss
   description: wikipedia
   links.x: avalabs-org
   links.linkedin: avalabs-org
+  founded: the-cornell-daily-sun
+  hq: coindesk-syndicated
 people:
   - person: emin-gu-n-sirer
     role: CEO
@@ -55,6 +61,16 @@ people:
     founder: false
     source: ava-labs
     confidence: high
+  - person: kevin-sekniqi
+    role: Co-founder
+    founder: true
+    source: the-cornell-daily-sun
+    confidence: medium
+  - person: maofan-yin
+    role: Co-founder
+    founder: true
+    source: the-cornell-daily-sun
+    confidence: medium
 rounds:
   - round: Other
     date: 2022-04
@@ -71,6 +87,13 @@ rounds:
       - three-arrows-capital
     investors: []
     source: wikipedia-2021-09
+    confidence: medium
+  - round: Series A
+    date: 2019-01
+    amount_usd_m: 6
+    leads: []
+    investors: []
+    source: startupintros
     confidence: medium
 sources:
   avalabs-org:
@@ -103,4 +126,22 @@ sources:
     title: https://www.avalabs.org/team
     publisher: Ava Labs
     kind: company
+    retrieved: 2026-11-18
+  the-cornell-daily-sun:
+    url: https://cornellsun.com/2021/02/09/startup-spotlight-cornell-professor-founds-crypto-startup-with-two-graduate-students/
+    title: https://cornellsun.com/2021/02/09/startup-spotlight-cornell-professor-founds-crypto-startup-with-two-graduate-students/
+    publisher: The Cornell Daily Sun
+    kind: press
+    retrieved: 2026-11-18
+  coindesk-syndicated:
+    url: https://irishnews.pages.dev/crypto-news-coindesk.com/tr/tech/2020/04/24/ava-labs-will-splash-millions-to-brain-merge-defi-and-traditional-finance
+    title: https://irishnews.pages.dev/crypto-news-coindesk.com/tr/tech/2020/04/24/ava-labs-will-splash-millions-to-brain-merge-defi-and-traditional-finance
+    publisher: CoinDesk (syndicated)
+    kind: press
+    retrieved: 2026-11-18
+  startupintros:
+    url: https://startupintros.com/news/ava-labs-series-a-2019-01
+    title: Series A funding round for Ava Labs raising $6M in January 2019
+    publisher: startupintros
+    kind: database
     retrieved: 2026-11-18
