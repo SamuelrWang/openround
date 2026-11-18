@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: dashbot
 name: Dashbot
 one_liner: AI analytics agent reading customer conversations, reviews and surveys
@@ -11,7 +11,9 @@ category: enterprise-software
 tags:
   - customer-analytics
   - ai
+founded: 2016
 hq: San Francisco, CA
+stage: Series A
 logo:
   file: logos/startups/dashbot.svg
   source_url: https://www.dimensionlabs.io/favicon.svg
@@ -30,13 +32,27 @@ review:
   - status_note_unverified
   - "note: dashbot.io redirects to Dimension Labs (dimensionlabs.io); no founding year or funding found. Voicebot 2017 interview names Arte Merritt as Dashbot.io co-founder/CEO (headline only), suggesting pre-2016 or ~2016 origin unverified. (https://dimensionlabs.io/)"
   - "note: https://www.dashbot.io/ returns 301 to dimensionlabs.io, so Dashbot and Dimension Labs are treated as the same company. No founders or year found. (https://www.dashbot.io/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Dashbot is now Dimension Labs; CB Insights lists total $12.9M over 8 rounds, Dealroom over $15M. (https://www.cbinsights.com/company/dashbot/financials)"
+  - "note: Unrelated: 'Dimension' TikTok-shop seller tools raised $1.65M seed July 2026; not this company. (https://pulse2.com/dimension-raises-1-65-million-seed-round-to-expand-seller-os-for-social-commerce/)"
+  - "note: Founding year conflict: startup-seeker says 2021. Founders per Hired page are Arte, Jesse and Dennis (first names only); another snippet names Andrew Hong as CEO. Not added as people. (https://hired.com/company/dashbot)"
+  - "note: Dimension Labs is former/current name of Dashbot per search snippet. (https://dealroom.co/companies/dimension-labs/)"
 field_sources:
   links.website: dashbot-io
   description: dimensionlabs-io
   hq: dimensionlabs-io
   links.linkedin: dimensionlabs-io
+  founded: cb-insights
+rounds:
+  - round: Series A
+    date: 2023-03-30
+    amount_usd_m: 6
+    leads: []
+    investors:
+      - bessemer
+      - ff-venture-capital
+      - florida-funders
+    source: startupintros
+    confidence: medium
 sources:
   dimensionlabs-io:
     url: https://www.dimensionlabs.io/
@@ -48,5 +64,17 @@ sources:
     url: https://www.dashbot.io/
     title: Dashbot — website
     publisher: dashbot.io
+    kind: database
+    retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/dashbot
+    title: https://www.cbinsights.com/company/dashbot
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-18
+  startupintros:
+    url: https://startupintros.com/news/2023-03-30-dashbot-series-a
+    title: Dashbot Series A
+    publisher: StartupIntros
     kind: database
     retrieved: 2026-11-18

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: defcon-ai
 name: DEFCON AI
 one_liner: AI solutions powered by advanced optimization across industries
@@ -11,7 +11,9 @@ category: enterprise-software
 tags:
   - optimization
   - ai
+founded: 2022
 hq: McLean
+stage: Seed
 logo:
   file: logos/startups/defcon-ai.png
   source_url: https://www.google.com/s2/favicons?domain=www.defconai.com&sz=128
@@ -31,19 +33,39 @@ review:
   - category_unsure
   - "note: Investors not read; HQ McLean VA; footer names parent 'A Red Cell Company'. Sep 2026 Business Journals headline: new CEO Margo de Naray. (https://www.defconai.com/)"
   - "note: No founders or founding year on the site. (https://www.defconai.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Red Cell Partners incorporated DEFCON AI Sept 2022; footer says 'A Red Cell Company'. Founders per TechCrunch: Yisroel Brumer, Grant Verstandig. (https://techcrunch.com/2024/08/20/defcon-ai-raises-44m-seed-to-help-solve-military-logistics)"
+  - "note: Single source says Margo de Naray named CEO 2026-09-29; unconfirmed. (https://yespress.io/grant-verstandig.md)"
 field_sources:
   description: defconai-com
   hq: defconai-com
   links.careers: defconai-com
   links.linkedin: defconai-com
+  founded: techcrunch
+people:
+  - person: yisroel-brumer
+    role: Co-founder and CEO (as of 2024)
+    founder: true
+    source: business-wire
+    confidence: medium
+  - person: paul-selva
+    role: Co-founder and Chief Strategy Officer
+    founder: true
+    source: business-wire
+    confidence: medium
+  - person: grant-verstandig
+    role: Co-founder and Executive Chairman
+    founder: true
+    source: yespress
+    confidence: medium
 rounds:
   - round: Seed
     date: 2024-08-20
     amount_usd_m: 44
     leads: []
-    investors: []
+    investors:
+      - bessemer
+      - fifth-growth-fund
+      - red-cell-partners
     source: techcrunch-business-wire-via-google-news-rss
     confidence: medium
 sources:
@@ -58,4 +80,22 @@ sources:
     title: Defense Tech Startup DEFCON AI Raises $44M in Seed Financing
     publisher: TechCrunch / Business Wire (via Google News RSS)
     kind: press
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2024/08/20/defcon-ai-raises-44m-seed-to-help-solve-military-logistics
+    title: https://techcrunch.com/2024/08/20/defcon-ai-raises-44m-seed-to-help-solve-military-logistics
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-18
+  business-wire:
+    url: https://www.businesswire.com/news/home/20240820394556/en/Defense-Tech-Startup-DEFCON-AI-Raises-44M-in-Seed-Financing
+    title: https://www.businesswire.com/news/home/20240820394556/en/Defense-Tech-Startup-DEFCON-AI-Raises-44M-in-Seed-Financing
+    publisher: Business Wire
+    kind: press
+    retrieved: 2026-11-18
+  yespress:
+    url: https://yespress.io/grant-verstandig.md
+    title: https://yespress.io/grant-verstandig.md
+    publisher: YesPress
+    kind: database
     retrieved: 2026-11-18

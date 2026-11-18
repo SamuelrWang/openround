@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: demostack
 name: Demostack
 one_liner: Demo experience platform for spinning up sales demo environments in minutes
@@ -11,6 +11,9 @@ category: enterprise-software
 tags:
   - demos
   - sales
+founded: 2020
+hq: San Francisco, CA
+stage: Undisclosed
 logo:
   file: logos/startups/demostack.svg
   source_url: https://www.demostack.com/favicon.svg
@@ -31,14 +34,33 @@ found_via:
 review:
   - "note: Site lists backers Tiger Global, Bessemer, Amiti, Operator Collective, Cerca Partners, GTM Fund; round not tied to them. Round label and founding year not stated. (https://www.demostack.com/about)"
   - "note: No founders, founding year or HQ found on site. (https://www.demostack.com/about)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: HQ conflict: TechCrunch San Francisco, Startupim Tel Aviv. (https://startupim.com/company/demostack)"
+  - "note: Series A $13.5M Apr 2021 and seed $4M Dec 2020 per Jewish Business News summary; total ~$51.5M. (https://jewishbusinessnews.com/2022/04/19/product-demo-startup-demostack-raises-34-million)"
+  - "note: CB Insights lists Gordon Hempton as founder/CEO; conflicts with other sources. (https://www.cbinsights.com/company/demostack/people)"
 field_sources:
   description: demostack-com
   links.careers: demostack-com
   links.x: demostack-com
   links.linkedin: demostack-com
   links.youtube: demostack-com
+  founded: jewish-business-news
+  hq: pitchbook
+people:
+  - person: jonathan-friedman
+    role: Co-founder and CEO
+    founder: true
+    source: demostack
+    confidence: medium
+  - person: aaron-hakim
+    role: Co-founder and CTO
+    founder: true
+    source: techcrunch
+    confidence: medium
+  - person: gilad-avidan
+    role: Co-founder
+    founder: true
+    source: techcrunch
+    confidence: medium
 rounds:
   - round: Other
     date: 2022-04-19
@@ -46,6 +68,33 @@ rounds:
     leads: []
     investors: []
     source: globes-via-google-news-rss
+    confidence: medium
+  - round: Series B
+    date: 2022-04-19
+    amount_usd_m: 34
+    leads:
+      - tiger-global
+    investors:
+      - bessemer
+      - amiti-ventures
+      - gtmfund
+      - operator-collective
+      - stepstone
+    source: techcrunch-2022-04
+    confidence: medium
+  - round: Series A
+    date: 2021-04
+    amount_usd_m: 13.5
+    leads: []
+    investors: []
+    source: jewish-business-news
+    confidence: medium
+  - round: Seed
+    date: 2020-12
+    amount_usd_m: 4
+    leads: []
+    investors: []
+    source: jewish-business-news
     confidence: medium
 sources:
   demostack-com:
@@ -58,5 +107,36 @@ sources:
     url: https://news.google.com/rss/search?q=Demostack+raises
     title: Israeli product demo platform Demostack raises $34m
     publisher: Globes (via Google News RSS)
+    kind: press
+    retrieved: 2026-11-18
+  jewish-business-news:
+    url: https://jewishbusinessnews.com/2022/04/19/product-demo-startup-demostack-raises-34-million
+    title: https://jewishbusinessnews.com/2022/04/19/product-demo-startup-demostack-raises-34-million
+    publisher: Jewish Business News
+    kind: press
+    retrieved: 2026-11-18
+  pitchbook:
+    url: https://pitchbook.com/profiles/company/459839-98
+    title: https://pitchbook.com/profiles/company/459839-98
+    publisher: PitchBook
+    kind: database
+    retrieved: 2026-11-18
+  techcrunch-2022-04:
+    url: https://techcrunch.com/2022/04/19/saas-demo-platform-demostack-raises-34m-to-expand-to-new-markets
+    title: SaaS demo platform Demostack raises $34M to expand to new markets
+    publisher: TechCrunch
+    kind: press
+    published: 2022-04-19
+    retrieved: 2026-11-18
+  demostack:
+    url: https://www.demostack.com/author/jonathan-friedman
+    title: https://www.demostack.com/author/jonathan-friedman
+    publisher: Demostack
+    kind: company
+    retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2021/03/09/demostack-announces-17-3m-investment-for-demo-building-platform
+    title: https://techcrunch.com/2021/03/09/demostack-announces-17-3m-investment-for-demo-building-platform
+    publisher: TechCrunch
     kind: press
     retrieved: 2026-11-18

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: dealops
 name: Dealops
 one_liner: CPQ software to model and quote complex usage and credit pricing
@@ -11,6 +11,9 @@ category: enterprise-software
 tags:
   - cpq
   - pricing
+founded: 2023
+hq: San Francisco, CA
+stage: Undisclosed
 logo:
   file: logos/startups/dealops.png
   source_url: https://cdn.prod.website-files.com/6932e33700f5127296776d2b/6932f1a49a8daeb213f96210_wc.png
@@ -29,11 +32,21 @@ found_via:
 review:
   - "note: Round label not stated (press release says 'fundraise'). Founder/CEO Spyri Karasavva; San Francisco dateline. Founded year not stated. (https://www.prnewswire.com/news-releases/dealops-raises-7-million-to-power-pricing-in-the-ai-era-302527349.html)"
   - "note: Founders, founding year and HQ not found on site or news feed (about page 404, PR Newswire link 404). (https://dealops.com/)"
-  - "not promoted: no sourced founding year"
+  - "note: Founding year: ai-market-watch says 2023; parsers.vc lists 2015 (looks like data error). No primary source. (https://parsers.vc/startup/dealops.com)"
+  - "note: Round labelled seed/pre-seed by StartupIntros; press release says 'fundraise'. (https://startupintros.com/news/2025-08-12-dealops-seed)"
+  - "note: SeedTable calls it Brooklyn-based; most sources say San Francisco. (https://seedtable.com/person/Fay_Wu-YZMZE3A)"
 field_sources:
   description: dealops-com
   links.careers: dealops-com
   links.linkedin: dealops-com
+  founded: ai-market-watch
+  hq: standout
+people:
+  - person: spyri-karasavva
+    role: Founder and CEO
+    founder: true
+    source: parsers-vc
+    confidence: medium
 rounds:
   - round: Other
     date: 2025-08-12
@@ -50,6 +63,19 @@ rounds:
       - allison-pickens
     source: pr-newswire
     confidence: high
+  - round: Seed
+    date: 2025-08-12
+    amount_usd_m: 7
+    leads:
+      - pear
+      - general-catalyst
+    investors:
+      - depth-capital
+      - elsa-ventures
+      - weekend-fund
+      - flex-capital
+    source: pulse-2-0
+    confidence: medium
 sources:
   dealops-com:
     url: https://dealops.com/
@@ -62,4 +88,28 @@ sources:
     title: Dealops Raises $7 Million to Power Pricing in the AI Era
     publisher: PR Newswire
     kind: company
+    retrieved: 2026-11-18
+  ai-market-watch:
+    url: https://www.ai-market-watch.com/company/dealops
+    title: https://www.ai-market-watch.com/company/dealops
+    publisher: AI Market Watch
+    kind: database
+    retrieved: 2026-11-18
+  standout:
+    url: https://standout.work/companies/dealops
+    title: https://standout.work/companies/dealops
+    publisher: Standout
+    kind: database
+    retrieved: 2026-11-18
+  pulse-2-0:
+    url: https://pulse2.com/dealops-7-million-raised-to-develop-effective-tools-for-quoting/
+    title: "Dealops: $7 Million Raised To Develop Effective Tools For Quoting"
+    publisher: Pulse 2.0
+    kind: press
+    retrieved: 2026-11-18
+  parsers-vc:
+    url: https://parsers.vc/news/250815-dealops-secures-7m--ai-powers-next-gen-deal/
+    title: https://parsers.vc/news/250815-dealops-secures-7m--ai-powers-next-gen-deal/
+    publisher: Parsers.vc
+    kind: press
     retrieved: 2026-11-18

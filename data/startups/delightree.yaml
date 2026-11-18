@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: delightree
 name: Delightree
 one_liner: AI franchise operations platform for launching locations and training teams
@@ -11,7 +11,9 @@ category: enterprise-software
 tags:
   - franchise
   - operations
+founded: 2019
 hq: Denver
+stage: Undisclosed
 logo:
   file: logos/startups/delightree.svg
   source_url: https://www.delightree.com/assets/brand/delightree-favicon.svg
@@ -34,14 +36,29 @@ review:
   - "note: Round label not stated by this source; TAMradar calls it Series B. Press release date may be Aug 4, 2026 per search snippet. (https://www.tamradar.com/funding-rounds/delightree-series-b-25m)"
   - "note: Founding year conflict: YourStory says 2019, Delightree site/Uplers say 2020; neither opened. Founders per search: Tushar Mishra and Madhulika Mukherjee (needs fetched source). (https://yourstory.com/2020/08/funding-alert-workflow-automation-app-delightree-accel-emergent-ventures-axilor)"
   - "note: Taken from footer address. (https://delightree.com/about)"
-  - "not promoted: no sourced founding year"
   - "note: Co-founder Madhulika Mukherjee quoted on TAMradar; 2020 seed not verified (YourStory page returned 403). (https://www.tamradar.com/funding-rounds/delightree-series-b-25m)"
   - "note: Page metadata date Aug 14, 2026; byline Aug 6. Parsers.vc reportedly says Accel led. (https://www.tamradar.com/funding-rounds/delightree-series-b-25m)"
   - "note: Founders (per prior search notes, Tushar Mishra and Madhulika Mukherjee) and year (2019 vs 2020) not confirmed: YourStory returned 403. (https://yourstory.com/2020/08/funding-alert-workflow-automation-startup-delightree-raises-3-million-accel-emergent-ventures)"
+  - "note: Series B lead conflict: TAMradar/Signalbase say Innovius led; Ventureburn/Parsers.vc say Accel led; Raising.fi says no lead disclosed. Left lead off. (https://www.tamradar.com/funding-rounds/delightree-series-b-25m)"
+  - "note: Founding year conflict: YourStory/TheOrg say 2019; Indian Startup Times, Prospeo, Silicon Review say 2020. Chose 2019 (YourStory, Accel says ~6 months old in March 2020). HQ per most sources San Francisco; site says Denver. (https://yourstory.com/2020/08/funding-alert-workflow-automation-app-delightree-accel-emergent-ventures-axilor)"
+  - "note: Timber Grove says it backed Delightree at seed in summer 2024 (possible extra round). (https://timbergrovevc.substack.com/p/delightree-raises-25m-agentic-os-franchises)"
+  - "note: Founded year conflict: 2020 per other listings (CB Insights). (https://www.cbinsights.com/company/delightree)"
 field_sources:
   description: delightree
   hq: delightree
   links.careers: delightree-2
+  founded: accel
+people:
+  - person: tushar-mishra
+    role: Co-founder and CEO
+    founder: true
+    source: accel
+    confidence: medium
+  - person: madhulika-mukherjee
+    role: Co-founder and CTO
+    founder: true
+    source: accel
+    confidence: medium
 rounds:
   - round: Other
     date: 2026-08-14
@@ -63,7 +80,18 @@ rounds:
       - accel
       - timber-grove-ventures
       - emergent-2
+      - emergent-ventures
     source: tamradar
+    confidence: medium
+  - round: Seed
+    date: 2020-08
+    amount_usd_m: 3
+    leads: []
+    investors:
+      - accel
+      - emergent-ventures
+      - axilor-ventures
+    source: yourstory
     confidence: medium
 sources:
   delightree-com:
@@ -96,4 +124,16 @@ sources:
     title: https://www.tamradar.com/funding-rounds/delightree-series-b-25m
     publisher: TAMradar
     kind: database
+    retrieved: 2026-11-18
+  accel:
+    url: https://accel.com/news/delighted-to-announce-our-seed-investment-in-delightree
+    title: https://accel.com/news/delighted-to-announce-our-seed-investment-in-delightree
+    publisher: Accel
+    kind: press
+    retrieved: 2026-11-18
+  yourstory:
+    url: https://yourstory.com/2020/08/funding-alert-workflow-automation-app-delightree-accel-emergent-ventures-axilor
+    title: Workflow automation app Delightree raises $3M in seed round
+    publisher: YourStory
+    kind: press
     retrieved: 2026-11-18
