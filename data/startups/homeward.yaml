@@ -1,18 +1,26 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: homeward
 name: Homeward
 one_liner: Cash offers letting homeowners buy a new home before selling their old one
+description: |-
+  Homeward describes itself as a finance company for home buying, with products to sell to Homeward, buy before you sell, and make a cash offer. It says it helps buyers waive a home sale contingency and access equity to win a home.
+
+  Crunchbase News reported a $120M Series D in October 2026 and Built In Austin reported a $25M round in July 2019.
 category: fintech
 tags:
   - home-buying
   - cash-offers
+founded: 2018
+stage: Series D+
 logo:
   file: logos/startups/homeward.png
   source_url: https://cdn.prod.website-files.com/5e54498bcb076d7ffdd32285/5e54498bcb076de9c6d322ab_Mark%20dark%20256.png
   retrieved: 2026-11-18
 links:
   website: https://www.homeward.com/
+  x: https://twitter.com/thehomewardway
+  linkedin: https://www.linkedin.com/company/thehomewardway
 last_verified: 2026-11-17
 source: homeward-com
 confidence: high
@@ -21,13 +29,68 @@ found_via:
     url: https://news.crunchbase.com/venture/biggest-funding-rounds-ai-cyber-real-estate-instinct/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Crunchbase News calls it an 8-year-old company; homeward.com/about-us states 2018 (used)"
+  - "note: Asset-backed debt announced alongside the $120M Series D, $450M total, PR Newswire 2026-10-01 (https://www.prnewswire.com/news/homeward/)"
+  - "note: Forbes headline says raise above $800M valuation, basis (pre/post) not stated; round type unknown"
+field_sources:
+  founded: homeward
+  description: homeward-com
+  links.x: homeward-com
+  links.linkedin: homeward-com
+rounds:
+  - round: Series D
+    date: 2026-10-01
+    amount_usd_m: 120
+    leads:
+      - saluda-grade
+    investors: []
+    source: crunchbase-news-2026-10
+    confidence: medium
+  - round: Debt
+    date: 2026-10-01
+    amount_usd_m: 330
+    leads: []
+    investors: []
+    source: pr-newswire-2026-10
+    confidence: medium
+  - round: Other
+    date: 2021-05-27
+    amount_usd_m: 371
+    leads: []
+    investors: []
+    source: forbes-2021-05
+    confidence: medium
 sources:
   homeward-com:
     url: https://www.homeward.com/
     title: Homeward — one-liner source
     publisher: homeward.com
     kind: company
+    retrieved: 2026-11-18
+  homeward:
+    url: https://www.homeward.com/about-us
+    title: About | Homeward
+    publisher: Homeward
+    kind: company
+    retrieved: 2026-11-18
+  crunchbase-news-2026-10:
+    url: https://news.crunchbase.com/venture/biggest-funding-rounds-ai-cyber-real-estate-instinct/
+    title: The Week's 10 Biggest Funding Rounds
+    publisher: Crunchbase News
+    kind: press
+    published: 2026-10-02
+    retrieved: 2026-11-18
+  pr-newswire-2026-10:
+    url: https://www.prnewswire.com/news/homeward/
+    title: Homeward announces $120M equity financing and $330M asset-backed debt
+    publisher: PR Newswire
+    kind: press
+    published: 2026-10-01
+    retrieved: 2026-11-18
+  forbes-2021-05:
+    url: https://news.google.com/rss/search?q=Homeward+homeward.com+raised
+    title: Homeward raises $371M (Forbes, 2021-05-27)
+    publisher: Forbes
+    kind: press
+    published: 2021-05-27
     retrieved: 2026-11-18
