@@ -1,18 +1,29 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: aidoc
 name: Aidoc
 one_liner: Clinical AI delivering faster, more accurate decision support for healthcare providers
+description: |-
+  Aidoc is a healthcare AI company building clinical AI tools for care teams. Its aiOS platform analyzes and aggregates medical data, and its imaging AI received an FDA Breakthrough Device Designation in September 2025 per Calcalist.
+
+  The company says four founders were officers in the Israeli Defense Forces intelligence unit Talpiot. It raised $110M in June 2022.
 category: healthcare
 tags:
   - clinical-ai
   - imaging
+founded: 2016
+hq: Tel Aviv, Israel
+stage: Series D+
 logo:
   file: logos/startups/aidoc.png
   source_url: https://www.aidoc.com/wp-content/uploads/Aidoc-Site-Favicon@2x.png
   retrieved: 2026-11-18
+total_raised_usd_m: 500
 links:
   website: https://www.aidoc.com/
+  careers: https://www.aidoc.com/about/careers/
+  x: https://twitter.com/aidocmed
+  linkedin: https://www.linkedin.com/company/aidoc/
 last_verified: 2026-11-17
 source: aidoc-com
 confidence: high
@@ -21,13 +32,121 @@ found_via:
     url: https://www.generalcatalyst.com/portfolio
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Wikipedia says total investment $370M as of July 2025; company 2026 release says over $500M (used). Round names for 2019-2022 and 2025 rounds not stated in sources seen. (https://en.wikipedia.org/wiki/Aidoc)"
+  - "note: Founder status of Walach and Braginsky inferred: page says four founders from Talpiot but does not name them; leadership page lists them as CEO and CTO. HQ not stated (https://www.aidoc.com/about/leadership/)"
+field_sources:
+  founded: aidoc
+  hq: wikipedia
+  total_raised_usd_m: aidoc-2026-04
+  description: aidoc
+  links.careers: aidoc
+  links.x: aidoc
+  links.linkedin: aidoc
+people:
+  - person: elad-walach
+    role: Chief Executive Officer
+    founder: true
+    source: aidoc-2
+    confidence: medium
+  - person: michael-braginsky
+    role: Chief Technology Officer
+    founder: true
+    source: aidoc-2
+    confidence: medium
+rounds:
+  - round: Series E
+    date: 2026-04-29
+    amount_usd_m: 150
+    leads:
+      - goldman-sachs-alternatives
+    investors:
+      - general-catalyst
+      - softbank-vision-fund-2
+      - nventures
+    source: aidoc-2026-04
+    confidence: high
+  - round: Other
+    date: 2025-07-23
+    amount_usd_m: 150
+    leads: []
+    investors:
+      - general-catalyst
+      - nventures
+    source: fierce-healthcare-2025-07
+    confidence: medium
+  - round: Other
+    date: 2022-06-16
+    amount_usd_m: 110
+    leads: []
+    investors: []
+    source: fierce-healthcare-2025-07
+    confidence: medium
+  - round: Other
+    date: 2021-07-14
+    amount_usd_m: 66
+    leads: []
+    investors: []
+    source: fierce-healthcare-2025-07
+    confidence: medium
+  - round: Series B
+    date: 2020-09-16
+    amount_usd_m: 20
+    leads: []
+    investors: []
+    source: fierce-healthcare-2025-07
+    confidence: medium
+  - round: Other
+    date: 2019-04-17
+    amount_usd_m: 27
+    leads:
+      - square-peg-capital
+    investors: []
+    source: wikipedia
+    confidence: medium
+  - round: Other
+    date: 2017-04
+    amount_usd_m: 7
+    leads:
+      - tlv-partners
+    investors: []
+    source: wikipedia
+    confidence: medium
 sources:
   aidoc-com:
     url: https://www.aidoc.com/
     title: Aidoc — one-liner source
     publisher: aidoc.com
+    kind: company
+    retrieved: 2026-11-18
+  aidoc:
+    url: https://www.aidoc.com/about/
+    title: https://www.aidoc.com/about/
+    publisher: Aidoc
+    kind: company
+    retrieved: 2026-11-18
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/Aidoc
+    title: Headquarters Tel Aviv, Israel; release datelined New York
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-18
+  aidoc-2026-04:
+    url: https://www.aidoc.com/about/news/aidoc-raises-150-million-series-e-led-by-goldman-sachs-to-scale-clinical-ai-for-earlier-safer-diagnoses/
+    title: https://www.aidoc.com/about/news/aidoc-raises-150-million-series-e-led-by-goldman-sachs-to-scale-clinical-ai-for-earlier-safer-diagnoses/
+    publisher: Aidoc
+    kind: company
+    published: 2026-04-29
+    retrieved: 2026-11-18
+  fierce-healthcare-2025-07:
+    url: https://news.google.com/rss/search?q=Aidoc+raises+funding
+    title: Clinical AI company Aidoc lands $150M backed by General Catalyst, Nvidia's venture arm
+    publisher: Fierce Healthcare
+    kind: press
+    published: 2025-07-23
+    retrieved: 2026-11-18
+  aidoc-2:
+    url: https://www.aidoc.com/about/leadership/
+    title: https://www.aidoc.com/about/leadership/
+    publisher: Aidoc
     kind: company
     retrieved: 2026-11-18
