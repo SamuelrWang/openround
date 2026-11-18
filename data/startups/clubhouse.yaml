@@ -1,12 +1,18 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: clubhouse
 name: Clubhouse
 one_liner: Live voice chat app for joining audio conversations
+description: |-
+  Clubhouse is a social audio app for iOS and Android in which users join virtual rooms for real-time audio-only communication, built by Alpha Exploration Co.
+
+  It launched in March 2020 and took a $12 million Series A from Andreessen Horowitz in May 2020; it was reported at about a $4 billion valuation in April 2021 and cut about half its staff in April 2023.
 category: social-platforms
 tags:
   - audio
   - voice-chat
+founded: 2019
+stage: Series C
 logo:
   file: logos/startups/clubhouse.png
   source_url: https://static-assets.clubhouseapi.com/static/android-chrome-512x512.png
@@ -24,13 +30,76 @@ found_via:
     url: https://a16z.com/portfolio/
     retrieved: 2026-11-17
 review:
-  - needs description
-  - "not promoted: no sourced founding year"
-  - "not promoted: no sourced round"
+  - "note: Series A reported as $12M at $100M valuation (basis unstated); Forbes via search summary: $10M primary plus at least $2M secondary. (https://siliconangle.com/2021/01/24/audio-based-social-app-clubhouse-raises-funding-a16z/)"
+  - "note: Founded: Wikipedia says fall 2019; parent Alpha Exploration Co incorporated Feb 2020 per search summary. (https://en.wikipedia.org/wiki/Clubhouse_(app))"
+  - "note: Series B Jan 2021 amount undisclosed (Axios source ~$100M per SiliconAngle), valuation ~ $1B basis unstated. (https://siliconangle.com/2021/01/24/audio-based-social-app-clubhouse-raises-funding-a16z/)"
+  - "note: Series C Apr 2021 amount undisclosed, valuation ~$4B per Bloomberg sources, basis unstated. (https://www.bloomberg.com/news/articles/2021-04-17/andreessen-horowitz-takes-part-in-clubhouse-funding-informatio)"
+  - "note: Founded 2019/2020 per sources: began fall 2019, launched March 2020. Used 2020 launch. Wikipedia gives no HQ. (https://en.wikipedia.org/wiki/Clubhouse_(app))"
+  - "alt: founded = 2020 (https://en.wikipedia.org/wiki/Clubhouse_(app))"
+field_sources:
+  founded: wikipedia
+  description: wikipedia
+people:
+  - person: paul-davison
+    role: CEO
+    founder: true
+    source: wikipedia
+    confidence: medium
+  - person: rohan-seth
+    role: CTO
+    founder: true
+    source: wikipedia
+    confidence: medium
+rounds:
+  - round: Series C
+    date: 2021-04
+    leads:
+      - andreessen-horowitz
+    investors:
+      - dst-global
+      - tiger-global-2
+      - elad-gil
+    source: bloomberg-2021-04
+    confidence: medium
+  - round: Series B
+    date: 2021-01
+    leads:
+      - andreessen-horowitz
+    investors: []
+    source: siliconangle-2021-01
+    confidence: medium
+  - round: Series A
+    date: 2020-05
+    amount_usd_m: 12
+    leads:
+      - andreessen-horowitz
+    investors: []
+    source: wikipedia
+    confidence: medium
 sources:
   clubhouse-com:
     url: https://www.clubhouse.com/
     title: Clubhouse — one-liner source
     publisher: clubhouse.com
     kind: company
+    retrieved: 2026-11-18
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/Clubhouse_(app)
+    title: https://en.wikipedia.org/wiki/Clubhouse_(app)
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-18
+  siliconangle-2021-01:
+    url: https://siliconangle.com/2021/01/24/audio-based-social-app-clubhouse-raises-funding-a16z/
+    title: Audio-based social app Clubhouse raises funding from a16z
+    publisher: SiliconAngle
+    kind: press
+    published: 2021-01-24
+    retrieved: 2026-11-18
+  bloomberg-2021-04:
+    url: https://www.bloomberg.com/news/articles/2021-04-17/andreessen-horowitz-takes-part-in-clubhouse-funding-informatio
+    title: Andreessen Horowitz takes part in Clubhouse funding
+    publisher: Bloomberg
+    kind: press
+    published: 2021-04-17
     retrieved: 2026-11-18
