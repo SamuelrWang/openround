@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: orca-security
 name: Orca Security
 one_liner: Multi-cloud security platform with agentless CNAPP from build to runtime
@@ -11,6 +11,8 @@ category: cybersecurity
 tags:
   - cloud-security
   - cnapp
+founded: 2019
+stage: Series C
 logo:
   file: logos/startups/orca-security.svg
   source_url: https://orca.security/wp-content/themes/orca-2023/assets/images/favicon/favicon.svg
@@ -34,13 +36,18 @@ review:
   - "note: Headline says 'raising'; may be part of the $210M round. Unclear. (https://news.google.com/rss/search?q=%22Orca+Security%22+raised+OR+acquired)"
   - "note: $1.8B valuation stated without pre/post; left off round. SecurityWeek same date headline says $550M extended Series C; used $340M additional. (https://news.google.com/rss/search?q=%22Orca+Security%22+raised+OR+acquired)"
   - "note: Founded year and HQ not stated; page lists offices in London, Tel Aviv and Portland. (https://orca.security/about/)"
-  - "not promoted: no sourced founding year"
+  - "note: Valuation $1.2B (Mar 2021) and $1.8B (Oct 2021, $340M extension per Calcalist) stated without pre/post; left off rounds. (https://www.calcalistech.com/articles/0,7340,L-3919056,00.html)"
+  - "note: Series C lead conflict: CapitalG alone (Times of Israel, SiliconANGLE) vs CapitalG and Redpoint (Globes, Pulse2, Crunchbase). CapitalG used. (https://en.globes.co.il/en/article-1001365119)"
+  - "note: Total raised: $632M (CB Insights, existing) vs ~$640M (Calcalist) vs $285M-$300M at Series C time. No 2025-2026 round found. (https://www.cbinsights.com/company/orca-security/financials)"
+  - "note: Other sources also name Liran Antebi and Matan Ben Gur as founders. (https://www.cnbc.com/id/107211633)"
+  - "note: HQ varies by source: Portland, OR or Tel Aviv. (https://research.contrary.com/company/orca-security)"
 field_sources:
   total_raised_usd_m: getlatka
   description: orca-security-2
   links.careers: orca-security-2
   links.x: orca-security-2
   links.linkedin: orca-security-2
+  founded: orca-security-3
 people:
   - person: gil-geron
     role: CEO & Co-Founder
@@ -75,12 +82,29 @@ rounds:
     investors: []
     source: getlatka
     confidence: medium
+  - round: Series C
+    date: 2021-03-23
+    amount_usd_m: 210
+    leads:
+      - capitalg
+    investors:
+      - ggv-capital
+      - iconiq-growth
+    source: business-wire-2021-03
+    confidence: high
   - round: Other
     date: 2020-12-08
     amount_usd_m: 55
     leads: []
     investors: []
     source: getlatka
+    confidence: medium
+  - round: Series B
+    date: 2020-12
+    amount_usd_m: 55
+    leads: []
+    investors: []
+    source: calcalist-2020-12
     confidence: medium
   - round: Series A
     date: 2020-05-05
@@ -107,4 +131,24 @@ sources:
     title: https://orca.security/about/
     publisher: Orca Security
     kind: company
+    retrieved: 2026-11-18
+  orca-security-3:
+    url: https://orca.security/?p=218
+    title: https://orca.security/?p=218
+    publisher: Orca Security
+    kind: company
+    retrieved: 2026-11-18
+  business-wire-2021-03:
+    url: https://www.businesswire.com/news/home/20210323005438/en/Orca-Security-Lands-210-Million-Series-C-at-1.2-Billion-Valuation-by-Creating-a-Cloud-Security-Solution-that-Actually-Works
+    title: https://www.businesswire.com/news/home/20210323005438/en/Orca-Security-Lands-210-Million-Series-C-at-1.2-Billion-Valuation-by-Creating-a-Cloud-Security-Solution-that-Actually-Works
+    publisher: Business Wire
+    kind: company
+    published: 2021-03-23
+    retrieved: 2026-11-18
+  calcalist-2020-12:
+    url: https://www.calcalistech.com/ctech/articles/0,7340,L-3880114,00.html
+    title: https://www.calcalistech.com/ctech/articles/0,7340,L-3880114,00.html
+    publisher: Calcalist
+    kind: press
+    published: 2020-12
     retrieved: 2026-11-18
