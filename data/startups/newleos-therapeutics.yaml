@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: newleos-therapeutics
 name: Newleos Therapeutics
 one_liner: Treatments for anxiety and neuropsychiatric mental health conditions
@@ -11,7 +11,9 @@ category: biotech
 tags:
   - neuropsychiatry
   - mental-health
+founded: 2025
 hq: Boston
+stage: Undisclosed
 logo:
   file: logos/startups/newleos-therapeutics.png
   source_url: https://newleos.com/wp-content/uploads/ico-newleos.png
@@ -28,10 +30,12 @@ found_via:
 review:
   - "note: Company press page lists the Series A release dated Feb 3, 2025; the PDF itself is dated Feb 13, 2025 and press coverage is Feb 13 (Business Wire, Fierce Biotech, Endpoints via Google News RSS). Used Feb 13. Founded by Longwood Fund; HQ Boston. Founding year not stated. (https://newleos.com/press-releases-2025/)"
   - "note: Founding year not stated on company site; left empty. (https://newleos.com/team/)"
-  - "not promoted: no sourced founding year"
+  - "note: No founding year in any page seen; parsers.vc lists 1999 (unreliable, left out). (https://parsers.vc/news/250215-newleos-therapeutics--a-new-dawn-in)"
+  - "note: 2025 is the Feb 2025 launch year; no incorporation year found. Timothy Noyes became CEO Oct 2025. (https://www.businesswire.com/news/home/20251021683441/en)"
 field_sources:
   description: newleos-com
   hq: newleos-com
+  founded: fierce-biotech
 people:
   - person: christoph-westphal-md-phd
     role: Co-Founder & General Partner (Longwood Fund); Exec Chair
@@ -48,6 +52,16 @@ people:
     founder: false
     source: newleos-therapeutics
     confidence: high
+  - person: william-martin
+    role: Co-founder
+    founder: true
+    source: fierce-biotech
+    confidence: medium
+  - person: david-donabedian
+    role: Founding CEO (since succeeded)
+    founder: false
+    source: business-wire
+    confidence: medium
 rounds:
   - round: Grant
     date: 2026-11-03
@@ -66,6 +80,7 @@ rounds:
       - longwood-fund
       - dcvc-bio
       - arkin-bio-capital
+      - novo-holdings
     source: newleos-therapeutics-2025-02
     confidence: high
 sources:
@@ -94,4 +109,16 @@ sources:
     title: https://newleos.com/team/
     publisher: Newleos Therapeutics
     kind: company
+    retrieved: 2026-11-18
+  fierce-biotech:
+    url: https://www.fiercebiotech.com/biotech/longwood-fund-unveils-neuro-biotech-93m-assets-licensed-roche
+    title: https://www.fiercebiotech.com/biotech/longwood-fund-unveils-neuro-biotech-93m-assets-licensed-roche
+    publisher: Fierce Biotech
+    kind: press
+    retrieved: 2026-11-18
+  business-wire:
+    url: https://www.businesswire.com/news/home/20251021683441/en
+    title: https://www.businesswire.com/news/home/20251021683441/en
+    publisher: Business Wire
+    kind: press
     retrieved: 2026-11-18

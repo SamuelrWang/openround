@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: oorja-bio
 name: Oorja Bio
 one_liner: Therapies for cardiopulmonary and fibrotic disorders targeting underlying disease pathoph…
@@ -11,7 +11,9 @@ category: biotech
 tags:
   - fibrosis
   - cardiopulmonary
+founded: 2023
 hq: Houston, TX
+stage: Undisclosed
 links:
   website: https://oorjabio.com/
   linkedin: http://linkedin.com/company/oorja-bio
@@ -29,18 +31,24 @@ review:
   - one_liner_truncated
   - "note: Company site investors section shows logos for Westlake Bio and Andreessen Horowitz (a16z); not confirmed as participants of the $30M launch round. (https://oorjabio.com/)"
   - "note: InnovationMap 2026-06-09 headline 'New Houston biotech co. lands $30M for pulmonary fibrosis drug' does not name Oorja in the feed; unconfirmed link. (https://news.google.com/rss/search?q=Oorja+Bio+raised)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Some outlets name the investor 'Westlake Village BioPartners'. Co-founders reported as Sujay Kango and Janethe Pena. Company site also shows a16z logo, not tied to the round. (https://pulse2.com/oorja-bio-30-million-series-a-raised-to-advance-ipf-and-fibrotic-disease-therapies/)"
+  - "note: Founding year 2023 from aggregators (Preqin, Medical Startups) only; launch announced May 2026. (https://www.medicalstartups.org/startup/oorjabio/)"
 field_sources:
   description: oorjabio-com
   hq: oorjabio-com
   links.linkedin: oorjabio-com
+  founded: preqin
 people:
   - person: sujay-kango
     role: Chief Executive Officer & Founder
     founder: true
     source: oorjabio-com
     confidence: high
+  - person: janethe-pena
+    role: Co-founder and CMO
+    founder: true
+    source: innovationmap
+    confidence: medium
 rounds:
   - round: Other
     date: 2026-05-20
@@ -48,6 +56,14 @@ rounds:
     leads: []
     investors: []
     source: fierce-biotech-2026-05
+    confidence: medium
+  - round: Series A
+    date: 2026-05-19
+    amount_usd_m: 30
+    leads:
+      - westlake-biopartners
+    investors: []
+    source: biospace-globenewswire-2026-05
     confidence: medium
 sources:
   oorjabio-com:
@@ -62,4 +78,23 @@ sources:
     publisher: Fierce Biotech
     kind: press
     published: 2026-05-20
+    retrieved: 2026-11-18
+  preqin:
+    url: https://www.preqin.com/data/profile/asset/oorja-bio--incorporated/801792
+    title: https://www.preqin.com/data/profile/asset/oorja-bio--incorporated/801792
+    publisher: Preqin
+    kind: database
+    retrieved: 2026-11-18
+  biospace-globenewswire-2026-05:
+    url: https://www.biospace.com/press-releases/oorja-bio-launches-as-a-clinical-stage-company-to-develop-groundbreaking-therapies-for-idiopathic-pulmonary-fibrosis-ipf-and-other-fibrotic-diseases
+    title: Oorja Bio launches as a clinical stage company
+    publisher: BioSpace (GlobeNewswire)
+    kind: press
+    published: 2026-05-19
+    retrieved: 2026-11-18
+  innovationmap:
+    url: https://houston.innovationmap.com/oorja-bio-series-a-fda-launch-2677012937.html
+    title: https://houston.innovationmap.com/oorja-bio-series-a-fda-launch-2677012937.html
+    publisher: InnovationMap
+    kind: press
     retrieved: 2026-11-18

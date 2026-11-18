@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: ollin-bio
 name: Ollin Bio
 one_liner: Medicines for ophthalmology led by a program for AMD and DME
@@ -11,6 +11,9 @@ category: biotech
 tags:
   - ophthalmology
   - amd
+founded: 2023
+hq: Austin
+stage: Series B
 logo:
   file: logos/startups/ollin-bio.png
   source_url: https://ollin.bio/wp-content/themes/ollin/favicon.png?v=1
@@ -29,24 +32,41 @@ found_via:
 review:
   - "note: Investors/leads not stated in headlines seen. Feed also notes 16 Nov 2026 reports of a possible J&J acquisition (headline-level only, unconfirmed). Company legal name per press: Ollin Biosciences. Founded year not found. (https://news.google.com/rss/search?q=Ollin+Biosciences+raised)"
   - "note: Johnson & Johnson announced Nov 16 2026 it will acquire Ollin: $2.2B upfront, up to ~$1.125B milestones, close expected before end of 2026. Status should be re-checked. (https://www.jnj.com/media-center/press-releases/johnson-johnson-to-acquire-ollin-biosciences-and-late-stage-bispecific-antibody-with-best-in-class-potential-in-ophthalmology)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Business Wire release dated 2026-06-23; Reuters reported 2026-06-24 (used). No valuation disclosed. J&J acquisition announced 2026-11-16. (https://www.jnj.com/media-center/press-releases/johnson-johnson-to-acquire-ollin-biosciences-and-late-stage-bispecific-antibody-with-best-in-class-potential-in-ophthalmology)"
+  - "note: Salestools gives 2022 as founding year. J&J acquisition announced 2026-11-16 per existing record. (https://salestools.io/report/ollin-biosciences-raises-100m-series-a)"
 field_sources:
   description: johnson-johnson
   links.x: ollin-bio
   links.linkedin: ollin-bio
+  founded: dealroom
+  hq: dealroom
 people:
   - person: jason-ehrlich
     role: CEO
     founder: true
     source: ollin-bio
     confidence: high
+  - person: atul-dandekar
+    role: Co-founder
+    founder: true
+    source: yespress-io
+    confidence: medium
 rounds:
   - round: Series B
     date: 2026-06-24
     amount_usd_m: 330
     leads: []
-    investors: []
+    investors:
+      - tcgx
+      - arch-venture-partners
+      - a16z-bio-health
+      - blackstone-multi-asset-investing
+      - t-rowe-price-investment-management-inc
+      - mubadala-capital
+      - monograph-capital
+      - commodore-capital
+      - cpp-investments
+      - ra-capital-management
     source: eyewire-2025-09
     confidence: medium
   - round: Other
@@ -75,4 +95,16 @@ sources:
     publisher: Eyewire+
     kind: press
     published: 2025-09-17
+    retrieved: 2026-11-18
+  dealroom:
+    url: https://dealroom.co/companies/ollin-biosciences/
+    title: https://dealroom.co/companies/ollin-biosciences/
+    publisher: Dealroom
+    kind: database
+    retrieved: 2026-11-18
+  yespress-io:
+    url: https://yespress.io/ollin-biosciences.md
+    title: https://yespress.io/ollin-biosciences.md
+    publisher: yespress.io
+    kind: database
     retrieved: 2026-11-18

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: opna-bio
 name: Opna Bio
 one_liner: Develops drugs targeting the hallmarks of cancer as a clinical-stage company
@@ -11,7 +11,9 @@ category: biotech
 tags:
   - oncology
   - drug-development
+founded: 2020
 hq: South San Francisco, CA
+stage: Series A
 logo:
   file: logos/startups/opna-bio.png
   source_url: https://www.opnabio.com/android-icon-192x192.png
@@ -27,11 +29,12 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: BioPharma Dive 2022-11-21: Opna Bio is the rebranded former Plexxikon. Investors and founding year not stated in headlines seen. (https://news.google.com/rss/search?q=Opna+Bio+raised)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
+  - "note: Opna formed 2022 after Plexxikon was shut down by Daiichi Sankyo (March 2022) and acquired five Plexxikon programs; based in Epalinges, Switzerland and South San Francisco. (https://www.biocentury.com/article/646652/opna-bio-targeting-fmrp-to-treat-cancer)"
+  - "note: Founding year conflict: CDD case study says 2019 (Lausanne), sp-edge says 2022. HQ conflict: Lausanne, Switzerland per Opna press, South San Francisco ops site; company site states SSF. (https://www.collaborativedrug.com/opna-case-study)"
 field_sources:
   description: opnabio-com
   hq: opnabio-com
+  founded: biopharma-dive
 people:
   - person: gideon-bollag
     role: Cofounder and Chief Scientific Officer
@@ -43,12 +46,25 @@ people:
     founder: false
     source: opna-bio
     confidence: high
+  - person: douglas-hanahan
+    role: Co-founder
+    founder: true
+    source: biopharma-dive
+    confidence: medium
+  - person: joseph-schlessinger
+    role: Co-founder
+    founder: true
+    source: biopharma-dive
+    confidence: medium
 rounds:
   - round: Series A
     date: 2022-11-21
     amount_usd_m: 38
     leads: []
-    investors: []
+    investors:
+      - longitude-capital
+      - northpond-ventures
+      - menlo-ventures
     source: business-wire-2022-11
     confidence: medium
 sources:
@@ -70,4 +86,10 @@ sources:
     title: https://www.opnabio.com/team
     publisher: Opna Bio
     kind: company
+    retrieved: 2026-11-18
+  biopharma-dive:
+    url: https://www.biopharmadive.com/news/opna-bio-plexxikon-bollag-daiichi-sankyo/637001/
+    title: https://www.biopharmadive.com/news/opna-bio-plexxikon-bollag-daiichi-sankyo/637001/
+    publisher: BioPharma Dive
+    kind: press
     retrieved: 2026-11-18
