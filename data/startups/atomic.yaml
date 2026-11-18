@@ -30,10 +30,28 @@ found_via:
 review:
   - wikidata_name_match
   - "note: Founders Jordan Wright, Andrea Martone, Scott Weinert. (https://atomic.financial/about)"
+  - "note: Series A of $22M announced October 2021 per Silicon Slopes headline; not fetched, so not added as a round. (https://newsroom.siliconslopes.com/fintech-atomic-hits-the-accelerator-with-40-million-in-new-funding-just-5-months-after-raising-22-million-in-october)"
+  - "note: Utah Business reports total funding of about $78.6M vs recorded 72.4M. (https://www.utahbusiness.com/?p=74987)"
 field_sources:
   founded: atomic
   total_raised_usd_m: atomic
   description: atomic-financial
+people:
+  - person: jordan-wright
+    role: CEO & Co-founder
+    founder: true
+    source: atomic
+    confidence: high
+  - person: andrea-martone
+    role: CPO & Co-founder
+    founder: true
+    source: atomic
+    confidence: high
+  - person: scott-weinert
+    role: CTO & Co-founder
+    founder: true
+    source: atomic
+    confidence: high
 rounds:
   - round: Other
     date: 2025-04-01
@@ -45,6 +63,18 @@ rounds:
       - f-n-b-corporation
     source: nasdaq-2025-04
     confidence: medium
+  - round: Series B
+    date: 2022-03-03
+    amount_usd_m: 40
+    leads:
+      - mercato-partners
+      - greylock
+    investors:
+      - core-innovation-capital
+      - portage
+      - atx-venture-partners
+    source: techcrunch-2022-03
+    confidence: high
 sources:
   atomic-financial:
     url: https://atomic.financial/
@@ -64,4 +94,11 @@ sources:
     publisher: Nasdaq
     kind: feed
     published: 2025-04-01
+    retrieved: 2026-11-18
+  techcrunch-2022-03:
+    url: https://techcrunch.com/?p=2279164
+    title: Atomic lands $40M in funding, just five months after its Series A
+    publisher: TechCrunch
+    kind: press
+    published: 2022-03-03
     retrieved: 2026-11-18
