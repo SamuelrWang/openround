@@ -2,16 +2,61 @@
 id: psg-equity
 name: PSG
 type: vc
+one_liner: Growth equity investor in growth-stage software and tech-enabled businesses, with offices in the US and Europe.
+description: |-
+  PSG (PSG Equity) invests in growth-stage software businesses and works with founders and management teams through sourcing, investing and operations teams. Its Value Creation Initiatives are a set of best practices shared across portfolio companies.
+
+  Founded in 2014, it has offices in Boston, Kansas City, London, Paris, Madrid and Tel Aviv; its European team was set up in 2019.
+hq: Boston, MA
+offices:
+  - Kansas City, MO
+  - London
+  - Paris
+  - Madrid
+  - Tel Aviv
+  - West Palm Beach, FL
+founded: 2014
 logo:
   file: logos/investors/psg-equity.png
   source_url: https://www.google.com/s2/favicons?domain=www.psgequity.com&sz=128
   retrieved: 2026-11-17
 links:
   website: https://www.psgequity.com
+  x: https://twitter.com/psg_equity
+  linkedin: https://www.linkedin.com/company/psgequity/
 source: first-seen
 confidence: medium
+field_sources:
+  one_liner: psg
+  description: psg
+  hq: psg-2
+  offices: psg-2
+  founded: bloomberg-reprint-hosted-by-psg-2026-09
+  links.x: psg-3
+  links.linkedin: psg-3
+  portfolio_url: psg-3
 review:
   - 'merged duplicate investors/psg-equity-2.yaml ("PSG Equity"): same website psgequity.com; first seen in https://mistral.ai/news/mistral-makes-sovereign-open-weight-ai-to-frontier/'
+  - "note: Merged duplicate 'PSG Equity' (same site). Team page loads its people list dynamically and returned no names to automated fetch, so team left empty. (https://psgequity.com/team)"
+  - "note: PSG is a growth equity firm (software buyouts and growth investments) rather than a classic VC; type left as recorded. No founder programs found. (https://psgequity.com/about)"
+  - "note: Contact page lists Boston first but does not label an HQ."
+  - "note: West Palm Beach appears only as a location filter on the team page. (https://psgequity.com/team)"
+thesis:
+  stages:
+    - Growth
+  sectors:
+    - software
+    - ai-native software
+  source: psg
+  confidence: high
+funds:
+  - name: PSG Europe III
+    vintage: 2026
+    size_usd_m: 5100
+    focus: European software and technology companies
+    source: bloomberg-reprint-hosted-by-psg-2026-09
+    confidence: high
+portfolio_url: https://psgequity.com/portfolio
 reputation_tier: 3
 tier_reason: "computed from data/startups: led 1 rounds, in 3; no ranking, no fund ≥ $100M"
 sources:
@@ -29,3 +74,28 @@ sources:
     kind: company
     published: 2026-09-08
     retrieved: 2026-11-17
+  psg:
+    url: https://psgequity.com/about
+    title: https://psgequity.com/about
+    publisher: PSG
+    kind: company
+    retrieved: 2026-11-19
+  psg-2:
+    url: https://psgequity.com/contact
+    title: https://psgequity.com/contact
+    publisher: PSG
+    kind: company
+    retrieved: 2026-11-19
+  bloomberg-reprint-hosted-by-psg-2026-09:
+    url: https://s3.us-east-2.amazonaws.com/psgequity-com-assets/production/assets/images/Bloomberg_PSG_EIII_Article_9.14.pdf
+    title: https://s3.us-east-2.amazonaws.com/psgequity-com-assets/production/assets/images/Bloomberg_PSG_EIII_Article_9.14.pdf
+    publisher: Bloomberg (reprint hosted by PSG)
+    kind: press
+    published: 2026-09-14
+    retrieved: 2026-11-19
+  psg-3:
+    url: https://psgequity.com/
+    title: https://psgequity.com/
+    publisher: PSG
+    kind: company
+    retrieved: 2026-11-19
