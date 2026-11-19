@@ -1,7 +1,14 @@
 # yaml-language-server: $schema=../../schemas/investor.schema.json
 id: rebel-fund
 name: Rebel Fund
-type: other
+type: vc
+one_liner: Seed-stage venture fund that invests only in Y Combinator startups.
+description: |-
+  Rebel Fund invests exclusively in seed-stage Y Combinator startups. It aims to back the top 10% of YC startups and uses a machine-learning model it calls Rebel Theorem 5.0 to screen deals, typically before Demo Day.
+
+  The site lists a San Francisco base, a team led by Jared Heyman, and a portfolio of 342 companies.
+hq: San Francisco, CA
+founded: 2019
 logo:
   file: logos/investors/rebel-fund.png
   source_url: https://www.rebelfund.vc/apple-touch-icon.png
@@ -10,6 +17,28 @@ links:
   website: https://www.rebelfund.vc/
 source: vcbacked
 confidence: medium
+field_sources:
+  type: rebel-fund
+  one_liner: rebel-fund
+  description: rebel-fund
+  hq: rebel-fund
+  founded: incubatorlist
+  portfolio_url: rebel-fund
+review:
+  - "alt: type = other (https://www.vcbacked.co/company/kugelaudio)"
+  - "note: No fund size, check size or programs stated on rebelfund.vc home page; blog pages /blog-posts/... returned 404 when opened. Crunchbase/search snippets mention ~$200M committed and $500K minimum for LPs, not opened, not staged. (https://www.rebelfund.vc/)"
+  - "note: Existing file type was 'other'; own site describes a venture fund investing only in YC seed-stage startups, so staged type vc. (https://www.rebelfund.vc/)"
+thesis:
+  stages:
+    - Seed
+  source: rebel-fund
+  confidence: high
+pitch:
+  how: Does not respond to unsolicited offers; invests only in YC-backed startups (apply to YC)
+  url: https://www.ycombinator.com/apply/
+  source: rebel-fund
+  confidence: high
+portfolio_url: https://www.rebelfund.vc/#section-portfolio
 reputation_tier: 3
 tier_reason: "computed from data/startups: led 0 rounds, in 4; no ranking, no fund ≥ $100M"
 sources:
@@ -19,3 +48,15 @@ sources:
     publisher: VCBacked
     kind: database
     retrieved: 2026-11-17
+  rebel-fund:
+    url: https://www.rebelfund.vc/
+    title: https://www.rebelfund.vc/
+    publisher: Rebel Fund
+    kind: company
+    retrieved: 2026-11-19
+  incubatorlist:
+    url: https://incubatorlist.com/rebel-fund
+    title: https://incubatorlist.com/rebel-fund
+    publisher: IncubatorList
+    kind: database
+    retrieved: 2026-11-19
