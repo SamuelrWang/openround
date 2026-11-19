@@ -1,9 +1,76 @@
 # yaml-language-server: $schema=../../schemas/investor.schema.json
 id: summa-equity
 name: Summa Equity
-type: vc
+type: other
+one_liner: Nordic thematic private equity firm buying mid-market companies in circularity, food, energy and resilience.
+description: |-
+  Summa Equity is a mid-market private equity firm running a thematic buyout strategy around four themes: Circularity, Sustainable Food, Energy Transition and Tech-Enabled Resilience. It has about 80 employees and roughly 35 investments, and reports c. EUR 4 billion in total funds raised across Fund I, II, III and the Summa Circular continuation fund.
+
+  The firm was established in 2016, with offices in Stockholm, Oslo and Munich.
+offices:
+  - Stockholm
+  - Oslo
+  - Munich
+founded: 2016
+links:
+  website: https://www.summaequity.com/
+  linkedin: https://linkedin.com/company/summa-equity
 source: wikipedia-2020-12
 confidence: medium
+field_sources:
+  links.website: summa-equity
+  type: summa-equity
+  one_liner: summa-equity
+  description: summa-equity-2
+  offices: summa-equity-3
+  founded: summa-equity-2
+  links.linkedin: summa-equity
+  portfolio_url: summa-equity
+review:
+  - "alt: type = vc (https://en.wikipedia.org/wiki/ZeroAvia)"
+  - "note: Mid-market thematic buyout private equity firm, not venture; type set to other. (https://www.summaequity.com/)"
+  - "note: HQ not stated on contact page; Stockholm (Summa Equity AB) listed first, Oslo and Munich also listed. hq left empty, offices staged. (https://www.summaequity.com/company/contact/)"
+  - "note: Team page content did not render in fetch; only the founder is named on the about page. (https://www.summaequity.com/company/team/)"
+  - "note: No accelerator/fellowship/scout program found (search returned only unrelated results; site lists none). (https://www.summaequity.com/)"
+  - "note: Ticket EUR 80m-150m per investment; EUR so check fields left out. Fund sizes in SEK/EUR left out. (https://www.summaequity.com/for-companies/)"
+  - "note: Same name appears as Wikipedia ZeroAvia first-seen source (investor of ZeroAvia); matches Summa Equity (ZeroAvia round participant). (https://en.wikipedia.org/wiki/ZeroAvia)"
+thesis:
+  sweet_spot: EUR 80m to 150m investment range
+  sectors:
+    - circularity
+    - sustainable food
+    - energy transition
+    - tech-enabled resilience
+  geography: Nordics and Northern Europe (Fund III)
+  source: summaequity-com
+  confidence: high
+pitch:
+  how: Company submission form on the For companies page (asks revenue and EBITDA)
+  url: https://www.summaequity.com/for-companies/
+  source: summaequity-com
+  confidence: high
+funds:
+  - name: Summa Equity Fund I
+    vintage: 2017
+    focus: Nordic buyout (c. SEK 4.7 bn)
+    source: summa-equity-2
+    confidence: high
+  - name: Summa Equity Fund II
+    vintage: 2019
+    focus: Nordic buyout (c. SEK 6.8 bn)
+    source: summa-equity-2
+    confidence: high
+  - name: Summa Equity Fund III
+    vintage: 2022
+    focus: Buyout and growth, Nordics and Northern Europe (c. EUR 2.3 bn)
+    source: summa-equity-2
+    confidence: high
+  - name: Summa Circular
+    vintage: 2023
+    focus: Continuation fund for NG Group (c. EUR 550 m)
+    source: summa-equity-2
+    confidence: high
+portfolio_url: https://summaequity.com/investments/
 sources:
   wikipedia-2020-12:
     url: https://en.wikipedia.org/wiki/ZeroAvia
@@ -12,3 +79,26 @@ sources:
     kind: database
     published: 2020-12-16
     retrieved: 2026-11-18
+  summa-equity:
+    url: https://www.summaequity.com/
+    title: https://www.summaequity.com/
+    publisher: Summa Equity
+    kind: company
+    retrieved: 2026-11-19
+  summa-equity-2:
+    url: https://www.summaequity.com/about-us
+    title: https://www.summaequity.com/about-us
+    publisher: Summa Equity
+    kind: company
+    retrieved: 2026-11-19
+  summa-equity-3:
+    url: https://www.summaequity.com/company/contact/
+    title: https://www.summaequity.com/company/contact/
+    publisher: Summa Equity
+    kind: company
+    retrieved: 2026-11-19
+  summaequity-com:
+    url: https://www.summaequity.com/for-companies/
+    title: https://www.summaequity.com/for-companies/
+    kind: company
+    retrieved: 2026-11-19

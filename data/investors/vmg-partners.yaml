@@ -1,9 +1,59 @@
 # yaml-language-server: $schema=../../schemas/investor.schema.json
 id: vmg-partners
 name: VMG Partners
-type: vc
+type: other
+one_liner: Consumer and technology investment firm backing consumer brands and the software behind them.
+description: |-
+  VMG Partners runs two strategies: VMG Consumer, which backs brands that shape everyday life, and VMG Technology, which invests in technology that helps consumer experiences scale. Its portfolio page lists about 90 companies, mostly consumer brands plus software and marketplaces.
+
+  In 2011 it described itself as a private equity investor in lower middle market consumer brands; a $1 billion raise was reported in May 2025.
+hq: San Francisco, CA
+offices:
+  - Los Angeles, CA
+founded: 2005
+links:
+  website: https://www.vmgpartners.com
+  linkedin: https://linkedin.com/company/vmg-partners
 source: foodnavigator-2018-11
 confidence: high
+field_sources:
+  links.website: vmg-partners
+  type: vmg-partners
+  one_liner: vmg-partners
+  description: vmg-partners-2
+  hq: pr-newswire
+  offices: pr-newswire
+  founded: pr-newswire
+  links.linkedin: vmg-partners-3
+  portfolio_url: vmg-partners-2
+review:
+  - "alt: type = vc (https://www.foodnavigator.com/Article/2018/11/02/Organic-baby-food-firm-secures-investment/)"
+  - "note: Private equity / growth equity consumer and technology investor, not early-stage VC; type set to other. (https://www.vmgpartners.com)"
+  - "note: HQ San Francisco with second office Los Angeles: stated in 2011 Fund II press release only; VMG's own pages list no offices. HQ staged from PR Newswire (medium). (https://prnewswire.com/news-releases/vmg-partners-announces-successful-completion-of-fund-ii-124276164.html)"
+  - "note: Founded 2005 per PR Newswire Fund II release; vmgpartners.com states no founding year. (https://prnewswire.com/news-releases/vmg-partners-announces-successful-completion-of-fund-ii-124276164.html)"
+  - "note: May 2025 $1 billion raise: VMG news page headline links to WSJ; page does not name the fund (search snippets call it Consumer Fund VI, not opened). Staged unnamed-by-source. (https://www.vmgpartners.com/news)"
+  - "note: AUM not stated on opened pages. Fund I, Catalyst ($250M 2019) and others: sources returned 403, not staged. (https://www.vmgpartners.com)"
+  - "note: No accelerator/fellowship/scout program on opened pages; news page mentions a 'VMG Parity Collective' and a 'Newness Summit' with no details. (https://www.vmgpartners.com/news)"
+thesis:
+  sectors:
+    - consumer brands
+    - consumer technology
+  source: vmg-partners
+  confidence: high
+funds:
+  - name: VMG Partners II
+    vintage: 2011
+    size_usd_m: 375
+    focus: Consumer brands, lower middle market
+    source: pr-newswire
+    confidence: high
+  - name: VMG consumer fund (raise announced May 2025)
+    vintage: 2025
+    size_usd_m: 1000
+    focus: High-growth consumer investments
+    source: vmgpartners-com
+    confidence: medium
+portfolio_url: https://www.vmgpartners.com/companies
 sources:
   foodnavigator-2018-11:
     url: https://www.foodnavigator.com/Article/2018/11/02/Organic-baby-food-firm-secures-investment/
@@ -12,3 +62,32 @@ sources:
     kind: press
     published: 2018-11-02
     retrieved: 2026-11-18
+  vmg-partners:
+    url: https://www.vmgpartners.com
+    title: https://www.vmgpartners.com
+    publisher: VMG Partners
+    kind: company
+    retrieved: 2026-11-19
+  vmg-partners-2:
+    url: https://www.vmgpartners.com/companies
+    title: https://www.vmgpartners.com/companies
+    publisher: VMG Partners
+    kind: company
+    retrieved: 2026-11-19
+  pr-newswire:
+    url: https://prnewswire.com/news-releases/vmg-partners-announces-successful-completion-of-fund-ii-124276164.html
+    title: https://prnewswire.com/news-releases/vmg-partners-announces-successful-completion-of-fund-ii-124276164.html
+    publisher: PR Newswire
+    kind: press
+    retrieved: 2026-11-19
+  vmg-partners-3:
+    url: https://www.vmgpartners.com/contact
+    title: https://www.vmgpartners.com/contact
+    publisher: VMG Partners
+    kind: company
+    retrieved: 2026-11-19
+  vmgpartners-com:
+    url: https://www.vmgpartners.com/news
+    title: https://www.vmgpartners.com/news
+    kind: company
+    retrieved: 2026-11-19
