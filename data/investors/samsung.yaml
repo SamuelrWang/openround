@@ -2,6 +2,11 @@
 id: samsung
 name: Samsung
 type: cvc
+one_liner: Samsung's corporate venture activity, run through Samsung Catalyst Fund, Samsung NEXT and Samsung Ventures.
+description: |-
+  Samsung invests in startups through corporate venture arms of Samsung Electronics. Samsung Catalyst Fund is an evergreen multi-stage venture fund investing globally in strategic ideas for Samsung's mobile, device and consumer electronics groups. Samsung NEXT builds and scales software and services and runs a fund for early-stage software and services startups. Samsung Ventures makes early-to-late-stage investments relevant to Samsung's current and next-generation products.
+
+  The arms are tracked as separate investors in this repo; this record stands for the Samsung parent as named in funding announcements.
 logo:
   file: logos/investors/samsung.png
   source_url: https://www.samsung.com/etc.clientlibs/samsung/clientlibs/consumer/global/clientlib-common/resources/pwa/icon/pwa_icon_192x192.png
@@ -10,8 +15,16 @@ links:
   website: https://www.samsung.com/us/
 source: pulse-2-0-2026-10
 confidence: medium
+field_sources:
+  one_liner: samsung-newsroom
+  description: samsung-newsroom
 review:
   - 'merged duplicate investors/samsung-electronics.yaml ("Samsung Electronics"): same website samsung.com; first seen in https://mistral.ai/news/mistral-makes-sovereign-open-weight-ai-to-frontier/'
+  - "note: Parent company record. Arms are separate files: samsung-catalyst-fund, samsung-next, samsung-ventures (see data/investors). (https://news.samsung.com/global/samsung-electronics-recognized-as-champion-of-young-companies-by-the-european-commission)"
+  - "note: Dec 2018 newsroom article states Samsung NEXT operates a $150M fund; stated for that arm, not the parent, so not staged here as a fund. (https://news.samsung.com/global/samsung-electronics-recognized-as-champion-of-young-companies-by-the-european-commission)"
+  - "note: samsung.com/us is Samsung Electronics America's consumer shopping/support site and does not mention its venture arms; no team, pitch, thesis or programs stated at parent level. (https://www.samsung.com/us/)"
+  - "note: Samsung Electronics 'was founded in 1969' per its about page; that is the operating company, not the investing activity, so founded not staged. (https://www.samsung.com/us/about-us/)"
+  - "note: Samsung Catalyst Fund's own site (https://samsungcatalyst.com/) says it is fully owned by Samsung Electronics, with offices in San Jose, Seoul, Tel Aviv and pitch via catalyst@samsung.com; belongs on investors/samsung-catalyst-fund.yaml. (https://samsungcatalyst.com/)"
 reputation_tier: 3
 tier_reason: "computed from data/startups: led 0 rounds, in 2; no ranking, no fund ≥ $100M"
 sources:
@@ -29,3 +42,9 @@ sources:
     kind: company
     published: 2026-09-08
     retrieved: 2026-11-17
+  samsung-newsroom:
+    url: https://news.samsung.com/global/samsung-electronics-recognized-as-champion-of-young-companies-by-the-european-commission
+    title: https://news.samsung.com/global/samsung-electronics-recognized-as-champion-of-young-companies-by-the-european-commission
+    publisher: Samsung Newsroom
+    kind: company
+    retrieved: 2026-11-19
