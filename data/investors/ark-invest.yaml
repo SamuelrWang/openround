@@ -2,8 +2,30 @@
 id: ark-invest
 name: ARK Invest
 type: other
+one_liner: Investment manager founded by Cathie Wood that runs ETFs and the ARK Venture Fund.
+description: |-
+  ARK Invest is an investment management firm founded in 2014 by Cathie Wood, who is also its CEO. It is based in St. Petersburg, Florida, with a UK/EU base in London.
+
+  In September 2022 it launched the ARK Venture Fund (ticker ARKVX), a closed-end interval fund that invests in both public and private companies, separate from ARK's ETFs.
+hq: St. Petersburg, FL
+founded: 2014
+aum_usd_m: 30000
 source: first-seen
 confidence: high
+field_sources:
+  one_liner: wikipedia
+  description: wikipedia
+  hq: wikipedia
+  founded: wikipedia
+  aum_usd_m: wikipedia
+review:
+  - "note: ark-invest.com returned HTTP 403 to every fetch (home, about-ark, ark-venture-fund), so all facts rest on Wikipedia only (medium). Asset manager with an ETF business, not a classic VC; type left as other. No team, pitch, programs or social links verified. (https://en.wikipedia.org/wiki/ARK_Invest)"
+funds:
+  - name: ARK Venture Fund (ARKVX)
+    vintage: 2022
+    focus: Closed-end interval fund investing in public and private companies
+    source: wikipedia
+    confidence: medium
 reputation_tier: 3
 tier_reason: "computed from data/startups: led 0 rounds, in 6; no ranking, no fund ≥ $100M"
 sources:
@@ -14,3 +36,9 @@ sources:
     kind: press
     published: 2024-02-29
     retrieved: 2026-11-17
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/ARK_Invest
+    title: https://en.wikipedia.org/wiki/ARK_Invest
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-19
