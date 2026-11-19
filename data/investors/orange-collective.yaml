@@ -1,7 +1,12 @@
 # yaml-language-server: $schema=../../schemas/investor.schema.json
 id: orange-collective
 name: Orange Collective
-type: other
+type: vc
+one_liner: Venture fund investing in AI companies from Y Combinator, backed by YC alumni as LPs.
+description: |-
+  Orange Collective is a venture fund that invests in AI companies from Y Combinator batches, including AI infrastructure and applied AI. Its homepage lists portfolio companies such as Starcloud, Corgi Insurance, Mastra, Browser Use and Halluminate.
+
+  Per a Teten article, the fund is backed by a sovereign wealth fund, growth-stage VCs, family offices and more than 150 YC graduates who act as LPs and can co-invest in deals.
 logo:
   file: logos/investors/orange-collective.png
   source_url: https://www.orangecollective.vc/apple-icon.png?apple-icon.0ir2ettcxl9t8.png
@@ -10,6 +15,22 @@ links:
   website: https://www.orangecollective.vc
 source: fortune-2026-10
 confidence: high
+field_sources:
+  type: orange-collective
+  one_liner: orange-collective
+  description: orange-collective
+review:
+  - "alt: type = other (https://fortune.com/2026/10/01/halluminate-raises-30-million-series-a-oakhc-ft/)"
+  - "note: orangecollective.vc is a JavaScript app; about/team/contact paths returned only 'Portal', so about, team and pitch text could not be read (https://www.orangecollective.vc/about)"
+  - "note: TechCrunch Jan 2022 covers 'Orange DAO' and its Orange Fund (led by Ben Huh); that article does not use the name Orange Collective, so not merged here (https://techcrunch.com/2022/01/24/hundreds-of-y-combinator-alumni-join-crypto-collective-to-back-web3-startups)"
+  - "note: fund size, check sizes and stages not stated on pages opened (https://teten.com/the-ai-native-platform-behind-orange-collective-investing-in-y-combinator-companies/)"
+thesis:
+  sectors:
+    - ai infrastructure
+    - applied ai
+  geography: Y Combinator companies
+  source: orange-collective
+  confidence: high
 reputation_tier: 3
 tier_reason: "computed from data/startups: led 0 rounds, in 4; no ranking, no fund ≥ $100M"
 sources:
@@ -20,3 +41,9 @@ sources:
     kind: press
     published: 2026-10-01
     retrieved: 2026-11-17
+  orange-collective:
+    url: https://www.orangecollective.vc
+    title: https://www.orangecollective.vc
+    publisher: Orange Collective
+    kind: company
+    retrieved: 2026-11-19
