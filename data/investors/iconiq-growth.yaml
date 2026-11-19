@@ -2,14 +2,54 @@
 id: iconiq-growth
 name: ICONIQ Growth
 type: vc
+one_liner: Growth-stage technology investor, the venture and growth arm of ICONIQ Capital.
+description: |-
+  ICONIQ Growth is the Venture & Growth effort of ICONIQ Capital, a tech-focused direct investment group. Its portfolio page tags companies as AI, Consumer, Enterprise, Fintech, Frontier or Healthcare, and its approach page stresses support such as customer introductions, executive hiring, strategic advisors and benchmarking data.
+
+  In July 2024 it announced its seventh flagship fund at $5.75 billion in committed capital, with an emphasis on AI, and said total commitments since inception reached $21 billion.
 logo:
   file: logos/investors/iconiq-growth.png
   source_url: https://www.google.com/s2/favicons?domain=www.iconiqgrowth.com&sz=128
   retrieved: 2026-11-18
 links:
-  website: https://www.iconiqgrowth.com/
+  website: https://www.iconiq.com/growth
+  x: https://x.com/ICONIQCapital
+  linkedin: https://www.linkedin.com/company/iconiq-capital-llc/
 source: dbt-labs-2022-02
 confidence: high
+field_sources:
+  links.website: iconiq
+  one_liner: iconiq-2
+  description: iconiq-2
+  links.x: iconiq
+  links.linkedin: iconiq
+  portfolio_url: iconiq
+review:
+  - "alt: links.website = https://www.iconiqgrowth.com/ (https://getdbt.com/blog/dbt-labs-raises-222m-in-series-d-funding-at-4-2b-valuation-led-by-altimeter-with-participation-from-databricks-and-snowflake)"
+  - "note: The file's website (iconiqgrowth.com) did not load (connection reset) when opened; the Venture & Growth pages live at iconiq.com/growth, staged as website. LinkedIn and X are the ICONIQ Capital parent accounts. (https://www.iconiq.com/growth)"
+  - "note: HQ and offices not stated on opened pages (careers page names ICONIQ Partners (UK) LLP and ICONIQ Capital (Singapore) Pte. Ltd. as regulated entities only). No check-size, stage list or pitch process on site. (https://www.iconiq.com/careers)"
+  - "note: Fund VII size: ICONIQ says $5.75B; TechCrunch (May 2024 snippet) cited SEC filings of $5.21B across two funds, not opened. (https://www.iconiq.com/growth/insights/iconiq-growth-raises-5-75b-to-support-the-next-generation-of-exceptional-founders)"
+  - "note: Fortune says ICONIQ Capital was founded in 2011 by Divesh Makan and manages about $80B; this is the parent, not the growth arm, so not staged. (https://fortune.com/2024/07/23/inside-look-iconiq-capital-silicon-valleys-most-mysterious-venture-fund/)"
+thesis:
+  stages:
+    - Growth
+  sectors:
+    - ai
+    - consumer
+    - enterprise
+    - fintech
+    - frontier
+    - healthcare
+  source: iconiq-2
+  confidence: high
+funds:
+  - name: ICONIQ Growth Seventh Flagship Fund
+    vintage: 2024
+    size_usd_m: 5750
+    focus: Growth-stage technology companies with an emphasis on AI
+    source: iconiq-2
+    confidence: high
+portfolio_url: https://www.iconiq.com/growth/companies
 reputation_tier: 3
 tier_reason: "computed from data/startups: led 0 rounds, in 3; no ranking, no fund ≥ $100M"
 sources:
@@ -20,3 +60,15 @@ sources:
     kind: company
     published: 2022-02-24
     retrieved: 2026-11-17
+  iconiq:
+    url: https://www.iconiq.com/growth
+    title: https://www.iconiq.com/growth
+    publisher: ICONIQ
+    kind: company
+    retrieved: 2026-11-19
+  iconiq-2:
+    url: https://www.iconiq.com/growth/insights/iconiq-growth-raises-5-75b-to-support-the-next-generation-of-exceptional-founders
+    title: https://www.iconiq.com/growth/insights/iconiq-growth-raises-5-75b-to-support-the-next-generation-of-exceptional-founders
+    publisher: ICONIQ
+    kind: company
+    retrieved: 2026-11-19
