@@ -7,7 +7,9 @@ description: |-
   Polychain's site describes it as an investment firm committed to exceptional returns for investors through actively managed portfolios of blockchain-based digital assets.
 
   Press describes it as a blockchain-focused venture firm founded in 2016 by Olaf Carlson-Wee. It raised $175 million for its first venture fund in 2018, and in July 2023 Fortune reported a $200 million first close of its fourth fund against a $400 million plan.
+hq: San Francisco, CA
 founded: 2016
+aum_usd_m: 5000
 links:
   website: https://polychain.capital/
 source: first-seen
@@ -17,10 +19,17 @@ field_sources:
   one_liner: polychain
   description: coindesk
   founded: coindesk
+  hq: wikipedia
+  aum_usd_m: wikipedia
 review:
   - "alt: links.website = https://dfinity.org (https://fortune.com/crypto/2024/12/10/ai-company-hyperbolic-raises-12-million-series-a-funding/)"
   - "note: File website https://dfinity.org belongs to a portfolio company, not Polychain; real site is polychain.capital (https://polychain.capital/)"
   - "note: Site has only a single page (no about/team/portfolio pages: those 404); firm details come from press (https://polychain.capital/about)"
+  - 'merged duplicate investors/polychain.yaml ("Polychain"): same firm per https://polychain.capital/; first seen in https://vana.org/posts/vana-raises-funding-to-build-user-owned-ai-and-overcome-the-data-wall'
+  - "note: Same firm as investors/polychain-capital.yaml (same website polychain.capital). (https://polychain.capital/)"
+  - "note: AUM conflict: Wikipedia says $5B (2024, Form ADV); Fortune via CoinDesk says ~$2.6B (PitchBook, 2023). Staged the newer figure, medium. (https://www.coindesk.com/business/2023/07/18/crypto-vc-firm-polychain-capital-raises-200m-for-fourth-fund-fortune)"
+  - "note: Site's 'Portfolio' link points to jobs.polychain.capital (careers board), so no portfolio_url staged. No team page on site. (https://polychain.capital/)"
+  - "note: Fourth fund: $200M initial close reported July 2023, $400M target; no final close found. (https://www.coindesk.com/business/2023/07/18/crypto-vc-firm-polychain-capital-raises-200m-for-fourth-fund-fortune)"
 pitch:
   how: Contact email listed on the website homepage
   url: https://polychain.capital/
@@ -38,8 +47,19 @@ funds:
     focus: Crypto venture; $400M total planned
     source: coindesk
     confidence: high
+  - name: Polychain Ventures IV
+    vintage: 2023
+    size_usd_m: 200
+    focus: Crypto venture (initial close; $400M target)
+    source: coindesk
+    confidence: high
+  - name: Polyventures II
+    vintage: 2019
+    size_usd_m: 300
+    source: wikipedia
+    confidence: medium
 reputation_tier: 2
-tier_reason: "computed from data/startups: led 12 rounds, in 26"
+tier_reason: "computed from data/startups: led 13 rounds, in 31"
 sources:
   first-seen:
     url: https://fortune.com/crypto/2024/12/10/ai-company-hyperbolic-raises-12-million-series-a-funding/
@@ -65,3 +85,16 @@ sources:
     publisher: The Block
     kind: press
     retrieved: 2026-11-19
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/Polychain_Capital
+    title: https://en.wikipedia.org/wiki/Polychain_Capital
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-19
+  vana-2024-09:
+    url: https://vana.org/posts/vana-raises-funding-to-build-user-owned-ai-and-overcome-the-data-wall
+    title: Vana raises funding to build user-owned AI and overcome the data wall
+    publisher: Vana
+    kind: company
+    published: 2024-09-18
+    retrieved: 2026-11-17

@@ -24,9 +24,13 @@ field_sources:
   founded: uncork-capital
   links.x: uncork-capital-2
   links.linkedin: uncork-capital-2
+  portfolio_url: uncork-capital-3
 review:
   - "note: Firm site lists no office or HQ; hq left empty. Wikipedia/search snippets say it was formerly SoftTech VC (not opened). (https://www.uncorkcapital.com/approach)"
   - "note: Pulse 2.0 (May 2025) says Plus IV is a $75M growth fund; the firm's own approach page lists 'Uncork Plus III: $200M opportunity fund (current)'. Staged the funds the Pulse article and site each state. (https://pulse2.com/uncork-capital-300-million-raised-for-investing-in-category-defining-companies)"
+  - 'merged duplicate investors/softtech-vc.yaml ("SoftTech VC"): same firm per https://en.wikipedia.org/wiki/SoftTech_VC; first seen in https://en.wikipedia.org/wiki/List_of_venture_capital_firms'
+  - "note: SoftTech VC renamed Uncork Capital in 2017; same firm, current site uncorkcapital.com (softtechvc.com redirects there). Wikipedia infobox says HQ San Francisco while a category tag says Palo Alto; HQ left out. (https://en.wikipedia.org/wiki/Uncork_Capital)"
+  - 'alt: thesis = {"stages":["Seed"],"check_min_usd_m":3,"check_max_usd_m":5,"sweet_spot":"about $3-5M as lead in seed rounds","lead_style":"leads","sectors":["b2b applications","developer tooling, infrastructure & security","consumer & marketplaces","frontier tech/hardware"]} (https://uncorkcapital.com/approach)'
 thesis:
   stages:
     - Seed
@@ -63,8 +67,15 @@ funds:
     focus: Opportunity fund
     source: uncork-capital
     confidence: high
-reputation_tier: 2
-tier_reason: "computed from data/startups: led 3 rounds, in 23"
+  - name: Uncork VII
+    vintage: 2023
+    size_usd_m: 200
+    source: en-wikipedia-org
+    confidence: medium
+portfolio_url: https://uncorkcapital.com/companies
+reputation_tier: 1
+tier_reason: "on Wikipedia List of venture capital firms"
+tier_source: wikipedia-list-of-venture-capital-firms
 sources:
   first-seen:
     url: https://coder.com/blog/90m-series-c-led-by-kkr-to-advance-secure-enterprise-ai-development
@@ -95,3 +106,20 @@ sources:
     title: https://pulse2.com/uncork-capital-300-million-raised-for-investing-in-category-defining-companies
     kind: press
     retrieved: 2026-11-19
+  uncork-capital-3:
+    url: https://uncorkcapital.com/
+    title: https://uncorkcapital.com/
+    publisher: Uncork Capital
+    kind: company
+    retrieved: 2026-11-19
+  en-wikipedia-org:
+    url: https://en.wikipedia.org/wiki/Uncork_Capital
+    title: https://en.wikipedia.org/wiki/Uncork_Capital
+    kind: database
+    retrieved: 2026-11-19
+  wikipedia-list-of-venture-capital-firms:
+    url: https://en.wikipedia.org/wiki/List_of_venture_capital_firms
+    title: Wikipedia List of venture capital firms
+    publisher: Wikipedia List of venture capital firms
+    kind: database
+    retrieved: 2026-11-18

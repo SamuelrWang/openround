@@ -26,6 +26,10 @@ field_sources:
 review:
   - "note: Site is dragonfly.com (dragonfly.xyz redirects there); firm now brands as Dragonfly. Site shows no fund sizes; fund facts from TechCrunch/press. Fourth fund ($650M) reported by search results but no article opened, so not staged. (https://dragonfly.com/)"
   - "note: Site lists offices in New York City and Singapore; contact page lists none; HQ not stated, so left unset. (https://dragonfly.com/)"
+  - 'merged duplicate investors/dragonfly-2.yaml ("Dragonfly"): same firm per https://dragonfly.com/; first seen in https://news.google.com/rss/search?q=Agora+AUSD+stablecoin+raised'
+  - "note: same firm as investors/dragonfly-capital.yaml (same website dragonfly.com) (https://dragonfly.com/)"
+  - "note: Identity: first-seen source says Agora's $12M seed was led by \"Dragonfly\"; The Block repeats it without describing the firm. Treated as the crypto firm at dragonfly.com because it is the Dragonfly that leads crypto rounds and the existing dragonfly-capital record matches. (https://www.theblock.co/post/286125/dragonfly-leads-12-million-seed-round-for-stablecoin-issuer-agora-report)"
+  - "note: Team page (dragonfly.com Team menu) is client-rendered; no partner names could be read, so team not staged. HQ not stated; site lists offices only. (https://dragonfly.com/)"
 thesis:
   stages:
     - Seed
@@ -55,8 +59,14 @@ funds:
     focus: Blockchain and crypto-native companies, protocols and tokens across all stages
     source: techcrunch-com
     confidence: high
+  - name: Dragonfly third venture fund
+    vintage: 2022
+    size_usd_m: 650
+    focus: Crypto ventures
+    source: techcrunch-com
+    confidence: high
 reputation_tier: 2
-tier_reason: "computed from data/startups: led 7 rounds, in 17"
+tier_reason: "computed from data/startups: led 13 rounds, in 25"
 sources:
   first-seen:
     url: https://www.rain.xyz/resources/why-we-raised-scale-globally-with-rain
@@ -80,3 +90,10 @@ sources:
     title: https://techcrunch.com/2022/04/27/crypto-focused-dragonfly-capital-launches-650m-third-fund/
     kind: press
     retrieved: 2026-11-19
+  pr-newswire-2024-04:
+    url: https://news.google.com/rss/search?q=Agora+AUSD+stablecoin+raised
+    title: Agora has raised a $12M Seed round led by Dragonfly
+    publisher: PR Newswire
+    kind: press
+    published: 2024-04-02
+    retrieved: 2026-11-18

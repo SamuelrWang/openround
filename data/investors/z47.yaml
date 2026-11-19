@@ -32,11 +32,15 @@ field_sources:
   aum_usd_m: z47
   links.x: z47
   links.linkedin: z47
+  portfolio_url: z47-3
 review:
   - "note: Z47 is the new name of Matrix Partners India (rebrand effective July 1, 2024); separate investor file data/investors/matrix-partners-india.yaml likely refers to the same firm. (https://z47.com/news/z47)"
   - "note: Investment count differs on the site: 100+ in one section, 150+ in another. (https://www.z47.com)"
   - "note: Team page lists some people (Rahul Mathur, Sanchie Shroff, Sandeep Singh Kohli) in only one version of the page; omitted. DeVC arm has its own file data/investors/devc.yaml. (https://www.z47.com/team)"
   - "note: No accelerator/fellowship/scout program found on site or in search. (https://www.z47.com)"
+  - 'merged duplicate investors/matrix-partners-india.yaml ("Matrix Partners India"): same firm per https://z47.com/news/z47; first seen in https://www.dezerv.in/blog/letter-from-the-ceo'
+  - "note: Firm now trades as Z47 (z47.com hosts the Matrix Partners India fund posts; the site never states a rename explicitly). Fund sizes not staged: the firm is Indian and the pages say '$' without a currency note (Fund IV over $550M, Fund III over $300M). (https://z47.com/news/matrix-partners-india-announces-fund-iv)"
+  - "note: HQ and founding year not stated on opened pages; the home page only shows 'Since 2006' as a track-record stat. (https://z47.com)"
 thesis:
   stages:
     - Seed
@@ -71,8 +75,18 @@ funds:
     focus: India early stage
     source: z47-com-2
     confidence: high
+  - name: Matrix Partners India Fund IV
+    vintage: 2023
+    focus: Seed, early and early growth stages
+    source: z47-com
+    confidence: high
+  - name: Matrix Partners India Fund III
+    vintage: 2019
+    source: z47-com-2
+    confidence: high
+portfolio_url: https://www.z47.com/portfolio
 reputation_tier: 2
-tier_reason: "computed from data/startups: led 3 rounds, in 8"
+tier_reason: "computed from data/startups: led 8 rounds, in 18"
 sources:
   entrackr-2026-02:
     url: https://entrackr.com/news/gen-ai-startup-neysa-turns-unicorn-after-blackstone-led-12-bn-funding-11109995
@@ -103,3 +117,16 @@ sources:
     title: https://z47.com/news/matrix-partners-india-raises-third-fund-of-300m
     kind: company
     retrieved: 2026-11-19
+  z47-3:
+    url: https://z47.com/portfolio
+    title: https://z47.com/portfolio
+    publisher: Z47
+    kind: company
+    retrieved: 2026-11-19
+  dezerv-2024-07:
+    url: https://www.dezerv.in/blog/letter-from-the-ceo
+    title: Dezerv raises INR 265 Crores led by Premji Invest
+    publisher: Dezerv
+    kind: company
+    published: 2024-07-09
+    retrieved: 2026-11-18
