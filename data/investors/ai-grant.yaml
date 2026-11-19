@@ -1,11 +1,61 @@
 # yaml-language-server: $schema=../../schemas/investor.schema.json
 id: ai-grant
 name: AI Grant
-type: other
+type: accelerator
+one_liner: Seed-stage AI startup accelerator and open source grant program backed by Nat Friedman and Daniel Gross
+description: |-
+  AI Grant is an accelerator for pre-seed and seed-stage AI startups. Accepted companies receive $250,000 on an uncapped SAFE with no discount, plus cloud and partner credits, and attend a summit in San Francisco and a Demo Day for invited investors. Four batches have run, with Batch 4 the latest; applications for it are closed.
+
+  It was established in 2017 by Nat Friedman and Daniel Gross, who have put $10M into the program, and is run by Hersh Desai and Lenny Bogdonoff. A separate program at aigrant.org gives $5,000 to $50,000 in grants, in cash or compute, to open source projects.
+founded: 2017
 links:
-  website: https://aigrant.org/
+  website: https://aigrant.com/
 source: hamming-ai-2024-12
 confidence: high
+field_sources:
+  links.website: ai-grant
+  type: ai-grant
+  one_liner: ai-grant
+  description: ai-grant
+  founded: ai-grant-2
+review:
+  - "alt: links.website = https://aigrant.org/ (https://hamming.ai/blog/hamming-ai-seed-funding-to-make-voice-agents-more-reliable)"
+  - "alt: type = other (https://hamming.ai/blog/hamming-ai-seed-funding-to-make-voice-agents-more-reliable)"
+  - "note: File website was https://aigrant.org/ (open source grant program page). accelerator site is https://aigrant.com/. Staged aigrant.com as website. both are the firm's own. Investments are made by AI Grant LLC per a search summary (not opened). (https://aigrant.org/)"
+  - "note: Nat Friedman and Daniel Gross are founders, not staged as team because the sites describe them as backers. aigrant.com/faq returned 404. No X/LinkedIn for the firm linked on its pages. (https://aigrant.org/)"
+thesis:
+  stages:
+    - Pre-seed
+    - Seed
+  check_min_usd_m: 0.25
+  check_max_usd_m: 0.25
+  sweet_spot: $250K on an uncapped SAFE
+  sectors:
+    - ai
+  source: ai-grant
+  confidence: high
+pitch:
+  how: Apply to a batch on aigrant.com when open (Batch 4 closed, no next date listed); anyone can apply
+  url: https://aigrant.com/
+  source: ai-grant
+  confidence: high
+programs:
+  - name: AI Grant accelerator
+    kind: accelerator
+    about: Accelerator for pre-seed and seed AI startups giving $250K on an uncapped SAFE plus credits and a summit and Demo Day.
+    terms: $250K uncapped SAFE, no discount
+    cohort: Batch 4 (latest, closed)
+    deadline: No next batch date listed
+    url: https://aigrant.com/
+    source: ai-grant
+    confidence: high
+  - name: AI Grant open source grants
+    kind: grant
+    about: Grants of $5,000 to $50,000, in cash or compute, for open source projects.
+    terms: No strings attached
+    url: https://aigrant.org/
+    source: ai-grant-2
+    confidence: high
 reputation_tier: 3
 tier_reason: "computed from data/startups: led 0 rounds, in 1; no ranking, no fund ≥ $100M"
 sources:
@@ -16,3 +66,15 @@ sources:
     kind: company
     published: 2024-12-18
     retrieved: 2026-11-17
+  ai-grant:
+    url: https://aigrant.com/
+    title: https://aigrant.com/
+    publisher: AI Grant
+    kind: company
+    retrieved: 2026-11-19
+  ai-grant-2:
+    url: https://aigrant.org/
+    title: https://aigrant.org/
+    publisher: AI Grant
+    kind: company
+    retrieved: 2026-11-19
