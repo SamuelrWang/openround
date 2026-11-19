@@ -1,9 +1,37 @@
 # yaml-language-server: $schema=../../schemas/investor.schema.json
 id: wisconsin-investment-partners
 name: Wisconsin Investment Partners
-type: vc
+type: angel-syndicate
+one_liner: Madison, Wisconsin angel investment group of accredited investors backing startups.
+description: |-
+  Wisconsin Investment Partners is an angel investment group and business incubator based in Madison, Wisconsin, and a member of the Angel Capital Association. Entrepreneurs apply through Venture360, then may present at a monthly screening meeting and to the full membership at a general meeting.
+
+  Members are accredited investors who decide individually whether to invest; there is no minimum, and rounds typically range from $5,000 to over $100,000 per investment. Each investment is made through an LLC set up for that company.
+hq: Madison, WI
+founded: 2000
+links:
+  website: https://www.wisinvpartners.com/
 source: first-seen
 confidence: medium
+field_sources:
+  links.website: wisconsin-investment-partners
+  type: wisconsin-investment-partners
+  one_liner: wisconsin-investment-partners
+  description: wisconsin-investment-partners-2
+  hq: wisconsin-investment-partners
+  founded: wikipedia
+  portfolio_url: wisconsin-investment-partners
+review:
+  - "alt: type = vc (https://en.wikipedia.org/wiki/List_of_venture_capital_firms)"
+  - "note: Founding year conflicts on Wikipedia: lead says 1999, infobox says 2000; CB Insights (search summary) says 2000. The firm's own site does not state it. Recorded 2000. (https://en.wikipedia.org/wiki/Wisconsin_Investment_Partners)"
+  - "note: Not the same as WISC Partners (Wisconsin Investment and Strategic Capital Partners), a separate Madison venture group; not mixed. (https://www.wisinvpartners.com/)"
+  - "note: Existing type vc changed to angel-syndicate: the site calls it an angel investment group; each investment is made through a per-company LLC. (https://www.wisinvpartners.com/member/)"
+pitch:
+  how: Apply through the Venture360 portal for initial screening, then present live at a monthly screening meeting
+  url: https://wip.venture360.co/apply
+  source: wisinvpartners-com
+  confidence: high
+portfolio_url: https://www.wisinvpartners.com/portfolio/
 reputation_tier: 1
 tier_reason: on Wikipedia List of venture capital firms
 tier_source: first-seen
@@ -14,3 +42,26 @@ sources:
     publisher: Wikipedia List of venture capital firms
     kind: database
     retrieved: 2026-11-18
+  wisconsin-investment-partners:
+    url: https://www.wisinvpartners.com/
+    title: https://www.wisinvpartners.com/
+    publisher: Wisconsin Investment Partners
+    kind: company
+    retrieved: 2026-11-19
+  wisconsin-investment-partners-2:
+    url: https://www.wisinvpartners.com/member/
+    title: https://www.wisinvpartners.com/member/
+    publisher: Wisconsin Investment Partners
+    kind: company
+    retrieved: 2026-11-19
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/Wisconsin_Investment_Partners
+    title: https://en.wikipedia.org/wiki/Wisconsin_Investment_Partners
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-19
+  wisinvpartners-com:
+    url: https://www.wisinvpartners.com/entrepreneur/
+    title: https://www.wisinvpartners.com/entrepreneur/
+    kind: company
+    retrieved: 2026-11-19
