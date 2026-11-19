@@ -16,6 +16,16 @@ For each firm in your batch (investor ids given to you), fill what founders need
 - **programs** — accelerators, fellowships, scout programs, courses, residencies, grants the firm runs: `name`, `kind` (accelerator · fellowship · scout · course · residency · grant · studio · other), `about` (one plain sentence ≤ 160 chars: who it is for, what it gives), `terms` (money/equity as written; "No investment" when stated), `length`, `cohort`, `deadline` (next date or cadence as written: "Rolling"), `url` (apply or program page).
 - **team** — investing partners from the firm's own team page: `name`, `role` (as written: General Partner, Partner, Principal…), `focus` (areas the page states), `linkedin`/`x` only if that page links them. Partners and above first; skip operations, finance, admin staff. Cap 12 per firm.
 
+### Minimum work per firm (do every step; skipping is the most common failure)
+1. Open the home page **and** the about / approach / "what we do" page. Write `one_liner` and `description` from them. Both are required whenever the site describes the firm at all.
+2. Open the team page. Record partners (roles as written).
+3. Open the contact / "pitch us" / FAQ page for `pitch` and stage/check language for `thesis`.
+4. Search `"<firm name>" fund OR "closes" OR "raises" million` and open the firm's own fund posts or press for each fund in the last ~10 years (`funds`). Search `"<firm name>" founded` for `founded` (firm's about page first; Wikipedia only as medium).
+5. Search `"<firm name>" accelerator OR fellowship OR scout OR program` and check the firm's site for programs.
+Budget about 8–12 page opens per firm. If a step finds nothing, move on: an empty field is fine, a skipped step is not.
+
+`one_liner` is **our** plain sentence ("Early-stage VC firm investing in enterprise software and consumer startups"), never the firm's tagline in quotes.
+
 Privacy: public professional facts only. Never personal email, phone, home address, family, photos.
 
 ## Write only

@@ -460,7 +460,8 @@ for (const doc0 of docs)
     const body = (o: Record<string, unknown>) => strip(Object.fromEntries(Object.entries(o).filter(([k]) => !provKeys.includes(k))));
     if (f.thesis) {
       if (get(root, "thesis") === undefined) {
-        insertKey(d, root, "thesis", { ...body(f.thesis), source: sourceKey(d, f.thesis), confidence: f.thesis.confidence }, INVESTOR_KEY_ORDER);
+        const sectors = [...new Set(f.thesis.sectors.map((x) => x.toLowerCase().replace(/[^a-z0-9 &+.-]+/g, " ").replace(/\s+/g, " ").trim()).filter(Boolean))];
+        insertKey(d, root, "thesis", { ...body({ ...f.thesis, sectors }), source: sourceKey(d, f.thesis), confidence: f.thesis.confidence }, INVESTOR_KEY_ORDER);
         firmStats.thesis++;
       } else alts.push(altLine("thesis", body(f.thesis), f.thesis.source_url));
     }
