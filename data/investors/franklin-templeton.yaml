@@ -1,11 +1,27 @@
 # yaml-language-server: $schema=../../schemas/investor.schema.json
 id: franklin-templeton
 name: Franklin Templeton
-type: vc
+type: other
+one_liner: Global asset manager with equity, fixed income, multi-asset, digital assets and private markets strategies.
+description: |-
+  Franklin Templeton describes itself as an asset manager with more than 75 years of experience, 1,500+ investment professionals and clients in 150 countries. Its about page says total assets under management were $1.8tn as of 9/30/2026.
+
+  Its affiliated managers cover private equity, private debt, real estate, hedge funds and venture, alongside traditional equity and fixed income.
+founded: 1947
+aum_usd_m: 1800000
 links:
   website: https://www.franklintempleton.com/
 source: venturebeat-2021-07
 confidence: high
+field_sources:
+  type: franklin-templeton
+  one_liner: franklin-templeton
+  description: franklin-templeton
+  founded: franklin-templeton
+  aum_usd_m: franklin-templeton
+review:
+  - "alt: type = vc (https://venturebeat.com/ai/enterprise-ai-development-platform-datarobot-raises-270m-acquires-algorithmia)"
+  - "note: Asset manager, not a venture firm; file type vc changed to other. Appears in startups data as an investor in a DataRobot round (https://www.franklintempleton.com/about-us)"
 reputation_tier: 3
 tier_reason: "computed from data/startups: led 0 rounds, in 2; no ranking, no fund ≥ $100M"
 sources:
@@ -16,3 +32,9 @@ sources:
     kind: press
     published: 2021-07-27
     retrieved: 2026-11-17
+  franklin-templeton:
+    url: https://www.franklintempleton.com/about-us
+    title: https://www.franklintempleton.com/about-us
+    publisher: Franklin Templeton
+    kind: company
+    retrieved: 2026-11-19

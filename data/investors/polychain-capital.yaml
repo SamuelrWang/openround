@@ -2,10 +2,42 @@
 id: polychain-capital
 name: Polychain Capital
 type: vc
+one_liner: Investment firm running actively managed portfolios of blockchain-based digital assets, plus venture funds.
+description: |-
+  Polychain's site describes it as an investment firm committed to exceptional returns for investors through actively managed portfolios of blockchain-based digital assets.
+
+  Press describes it as a blockchain-focused venture firm founded in 2016 by Olaf Carlson-Wee. It raised $175 million for its first venture fund in 2018, and in July 2023 Fortune reported a $200 million first close of its fourth fund against a $400 million plan.
+founded: 2016
 links:
-  website: https://dfinity.org
+  website: https://polychain.capital/
 source: first-seen
 confidence: medium
+field_sources:
+  links.website: polychain
+  one_liner: polychain
+  description: coindesk
+  founded: coindesk
+review:
+  - "alt: links.website = https://dfinity.org (https://fortune.com/crypto/2024/12/10/ai-company-hyperbolic-raises-12-million-series-a-funding/)"
+  - "note: File website https://dfinity.org belongs to a portfolio company, not Polychain; real site is polychain.capital (https://polychain.capital/)"
+  - "note: Site has only a single page (no about/team/portfolio pages: those 404); firm details come from press (https://polychain.capital/about)"
+pitch:
+  how: Contact email listed on the website homepage
+  url: https://polychain.capital/
+  source: polychain
+  confidence: high
+funds:
+  - name: Polychain first venture fund
+    vintage: 2018
+    size_usd_m: 175
+    source: the-block
+    confidence: high
+  - name: Polychain fourth venture fund (first close)
+    vintage: 2023
+    size_usd_m: 200
+    focus: Crypto venture; $400M total planned
+    source: coindesk
+    confidence: high
 reputation_tier: 3
 tier_reason: "computed from data/startups: led 1 rounds, in 1; no ranking, no fund ≥ $100M"
 sources:
@@ -15,3 +47,21 @@ sources:
     publisher: Fortune
     kind: press
     retrieved: 2026-11-17
+  polychain:
+    url: https://polychain.capital/
+    title: https://polychain.capital/
+    publisher: Polychain
+    kind: company
+    retrieved: 2026-11-19
+  coindesk:
+    url: https://www.coindesk.com/business/2023/07/18/crypto-vc-firm-polychain-capital-raises-200m-for-fourth-fund-fortune
+    title: https://www.coindesk.com/business/2023/07/18/crypto-vc-firm-polychain-capital-raises-200m-for-fourth-fund-fortune
+    publisher: CoinDesk
+    kind: press
+    retrieved: 2026-11-19
+  the-block:
+    url: https://www.theblock.co/linked/5512/polychain-capital-raises-175-million-for-venture-fund-round-amid-bear-market
+    title: https://www.theblock.co/linked/5512/polychain-capital-raises-175-million-for-venture-fund-round-amid-bear-market
+    publisher: The Block
+    kind: press
+    retrieved: 2026-11-19
