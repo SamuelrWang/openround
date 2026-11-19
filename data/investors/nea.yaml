@@ -2,20 +2,70 @@
 id: nea
 name: NEA
 type: vc
+one_liner: Venture firm partnering with founders in technology and healthcare at every stage.
 logo:
   file: logos/investors/nea.svg
   source_url: https://statamic.nea.com/assets/favicons/nea_favicon_16x16px.svg
   retrieved: 2026-11-17
 links:
   website: https://www.nea.com
+  x: https://twitter.com/NEA
+  linkedin: https://www.linkedin.com/company/new-enterprise-associates
 source: first-seen
 confidence: medium
-reputation_tier: 2
-tier_reason: "computed from data/startups: led 9 rounds, in 25"
+field_sources:
+  one_liner: nea
+  portfolio_url: nea
+  links.x: nea
+  links.linkedin: nea
+review:
+  - 'merged duplicate investors/new-enterprise-associates.yaml ("New Enterprise Associates"): same website nea.com; first seen in https://siliconangle.com/2023/06/08/granica-launches-stealth-ai-efficiency-platform-45m-funding/'
+  - "note: Homepage states no HQ, founded year, AUM or fund names; left out. (https://www.nea.com/)"
+thesis:
+  stages:
+    - Seed
+    - Series A
+    - Series B
+    - Series C
+    - Series D
+  sectors:
+    - technology
+    - healthcare
+  geography: US, UK, China
+  source: nea-com
+  confidence: high
+portfolio_url: https://www.nea.com/portfolio
+reputation_tier: 1
+tier_reason: "on Wikipedia List of venture capital firms"
+tier_source: wikipedia-list-of-venture-capital-firms
 sources:
   first-seen:
     url: https://tech.eu/2023/04/21/weaviate-raises-50-million-for-its-ai-native-vector-database-and-cloud-service/
     title: Weaviate raises $50 million
     publisher: Tech.eu
     kind: press
+    retrieved: 2026-11-17
+  nea:
+    url: https://www.nea.com/
+    title: https://www.nea.com/
+    publisher: NEA
+    kind: company
+    retrieved: 2026-11-19
+  nea-com:
+    url: https://www.nea.com/team
+    title: https://www.nea.com/team
+    kind: company
+    retrieved: 2026-11-19
+  wikipedia-list-of-venture-capital-firms:
+    url: https://en.wikipedia.org/wiki/List_of_venture_capital_firms
+    title: Wikipedia List of venture capital firms
+    publisher: Wikipedia List of venture capital firms
+    kind: press
+    retrieved: 2026-11-18
+  siliconangle-2023-06:
+    url: https://siliconangle.com/2023/06/08/granica-launches-stealth-ai-efficiency-platform-45m-funding/
+    title: Granica launches from stealth with AI efficiency platform and $45M in funding
+    publisher: SiliconANGLE
+    kind: press
+    published: 2023-06-08
     retrieved: 2026-11-17
