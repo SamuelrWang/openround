@@ -2,6 +2,11 @@
 id: openai
 name: OpenAI
 type: cvc
+one_liner: Early-stage fund backing AI startups, with a $175M fund.
+description: |-
+  The OpenAI Startup Fund invests in early-stage startups in fields where AI can have a transformative effect, such as healthcare, law, education, energy and infrastructure, and the sciences.
+
+  It is run by a dedicated team with expertise in investing, ML, engineering, talent and operations. Its investors include Microsoft and other OpenAI partners; the page states OpenAI itself is not an investor. It has also run the Converge program, giving participants $1 million investments.
 logo:
   file: logos/investors/openai.svg
   source_url: https://openai.fund/favicon.svg
@@ -10,6 +15,43 @@ links:
   website: https://openai.fund/
 source: first-seen
 confidence: medium
+field_sources:
+  one_liner: openai-startup-fund
+  description: openai-startup-fund
+review:
+  - "note: Same firm as investors/openai-startup-fund.yaml (same website openai.fund). The file is named OpenAI but the website is the OpenAI Startup Fund; fund page says OpenAI itself is not an investor in the fund. (https://openai.fund/about)"
+  - "note: Fund size $175M is stated without a vintage year on the page; press coverage of Converge describes the second cohort as announced Dec 2023. (https://techcrunch.com/2023/12/13/openai-launches-second-converge-startup-cohort)"
+thesis:
+  sectors:
+    - healthcare
+    - law
+    - education
+    - energy and infrastructure
+    - sciences
+  source: openai-startup-fund
+  confidence: high
+pitch:
+  how: Email hello@openai.fund if your startup plans to push the boundaries of AI
+  url: https://openai.fund/
+  source: openai-startup-fund
+  confidence: high
+funds:
+  - name: OpenAI Startup Fund
+    size_usd_m: 175
+    focus: Early-stage AI startups
+    source: openai-startup-fund
+    confidence: high
+programs:
+  - name: Converge 2
+    kind: accelerator
+    about: Six-week program for founders building with AI; 10-15 companies, no prior AI experience required.
+    terms: $1 million investment from the OpenAI Startup Fund
+    length: 6 weeks (March 11 to April 19, 2024)
+    cohort: 10-15 companies
+    deadline: Closed (was January 26, 2024)
+    url: https://openai.fund/news/converge-2
+    source: openai-fund
+    confidence: high
 reputation_tier: 3
 tier_reason: "computed from data/startups: led 1 rounds, in 5; no ranking, no fund ≥ $100M"
 sources:
@@ -19,3 +61,14 @@ sources:
     publisher: TechCrunch
     kind: press
     retrieved: 2026-11-17
+  openai-startup-fund:
+    url: https://openai.fund/about
+    title: https://openai.fund/about
+    publisher: OpenAI Startup Fund
+    kind: company
+    retrieved: 2026-11-19
+  openai-fund:
+    url: https://openai.fund/news/converge-2
+    title: https://openai.fund/news/converge-2
+    kind: company
+    retrieved: 2026-11-19
