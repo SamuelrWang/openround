@@ -24,8 +24,28 @@
       ],
       "description": "vc · cvc (corporate or corporate venture arm) · accelerator · incubator · studio · family-office · angel-syndicate · other (asset manager, sovereign fund, bank)"
     },
+    "one_liner": {
+      "description": "What the firm is, in a few plain words, from its own site; sourced in field_sources",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "description": {
+      "description": "One or two short factual paragraphs separated by a blank line; no marketing words; sourced in field_sources",
+      "type": "string",
+      "minLength": 1
+    },
     "hq": {
       "type": "string"
+    },
+    "offices": {
+      "default": [],
+      "description": "Other office cities, as the firm lists them",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
     },
     "founded": {
       "type": "integer",
@@ -100,6 +120,26 @@
         "low"
       ]
     },
+    "field_sources": {
+      "description": "Per-field sources written by data:merge",
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$",
+        "description": "Key into this file's sources"
+      }
+    },
+    "review": {
+      "default": [],
+      "description": "Notes for a maintainer (alt: values, doubts). Never shown on the site",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "thesis": {
       "description": "Stated focus; the site also computes the actual mix from rounds",
       "type": "object",
@@ -137,6 +177,19 @@
         "check_max_usd_m": {
           "type": "number"
         },
+        "sweet_spot": {
+          "description": "Typical check as the firm states it, e.g. \"$1–3M at seed\"",
+          "type": "string"
+        },
+        "lead_style": {
+          "type": "string",
+          "enum": [
+            "leads",
+            "co-leads",
+            "follows",
+            "leads-or-follows"
+          ]
+        },
         "categories": {
           "default": [],
           "type": "array",
@@ -144,6 +197,18 @@
             "type": "string",
             "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
           }
+        },
+        "sectors": {
+          "default": [],
+          "description": "Stated focus areas, lower-case, as the firm words them",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9 &+.-]+$"
+          }
+        },
+        "geography": {
+          "type": "string"
         },
         "source": {
           "type": "string",
@@ -160,6 +225,39 @@
         }
       },
       "required": [
+        "source",
+        "confidence"
+      ],
+      "additionalProperties": false
+    },
+    "pitch": {
+      "type": "object",
+      "properties": {
+        "how": {
+          "type": "string",
+          "minLength": 1,
+          "description": "How founders reach the firm, as its site says (form, email intro, warm intro only)"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "Key into this file's sources"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        }
+      },
+      "required": [
+        "how",
         "source",
         "confidence"
       ],
@@ -182,6 +280,9 @@
           },
           "size_usd_m": {
             "type": "number"
+          },
+          "focus": {
+            "type": "string"
           },
           "source": {
             "type": "string",
@@ -241,6 +342,78 @@
         "confidence"
       ],
       "additionalProperties": false
+    },
+    "programs": {
+      "default": [],
+      "description": "Programs the firm runs: accelerators, fellowships, scout programs, courses",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "accelerator",
+              "fellowship",
+              "scout",
+              "course",
+              "residency",
+              "grant",
+              "studio",
+              "other"
+            ]
+          },
+          "about": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "One plain sentence: who it is for and what it gives"
+          },
+          "terms": {
+            "description": "Money and equity as written, e.g. \"$500K for 7%\"; \"No investment\" when stated",
+            "type": "string"
+          },
+          "length": {
+            "type": "string"
+          },
+          "cohort": {
+            "type": "string"
+          },
+          "deadline": {
+            "description": "Next deadline or cadence as written (\"Rolling\", \"2027-02-10\")",
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$",
+            "description": "Key into this file's sources"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "kind",
+          "about",
+          "source",
+          "confidence"
+        ],
+        "additionalProperties": false
+      }
     },
     "batches": {
       "default": [],

@@ -14,7 +14,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { isMap, isSeq, parseDocument, type Document, YAMLMap, YAMLSeq } from "yaml";
-import { InvestorFile } from "../src/data/files";
+import { INVESTOR_KEY_ORDER, InvestorFile } from "../src/data/files";
 import { get, host, insertKey, normName, plain, replaceBatchFounded, same, slug, sourceKey, type Prov } from "./lib/doc";
 import { altLine, beats, pickBest, provOf, type PickCtx } from "./lib/pick";
 import { promoteDoc, recheckTracked } from "./lib/promote";
@@ -57,6 +57,7 @@ const conflicts: string[] = [];
 const notes: string[] = [];
 const verify: string[] = [];
 const created = { startups: 0, investors: 0, people: 0 };
+const firmStats = { firms: 0, fields: 0, funds: 0, programs: 0, team: 0, thesis: 0, pitch: 0 };
 const inserted = { fields: 0, rounds: 0, participants: 0, people: 0, programs: 0, candidates: 0 };
 const touched = new Set<string>();
 const promotion = { promoted: [] as string[], held: [] as string[] };
@@ -393,6 +394,162 @@ for (const [id, e] of staged) {
   }
 }
 
+/* 4b. Firms (job enrich-firm): facts into existing data/investors files. Insert missing, never reformat; a differing
+   value is replaced only when the run's source is strictly better, the loser goes to the firm's review list. */
+const FIRM_LINKS = new Set(["website", "x", "linkedin"]);
+for (const doc0 of docs)
+  for (const f of doc0.firms) {
+    const path = dataPath("investors", `${f.id}.yaml`);
+    const d = doc(path);
+    if (!d) {
+      notes.push(`investors/${f.id}: ${existsSync(path) ? "not canonical, skipped" : "no such investor file, skipped (firm runs only enrich existing files)"}`);
+      continue;
+    }
+    firmStats.firms++;
+    const root = d.contents as YAMLMap;
+    const alts: string[] = [];
+    const firmCtx: PickCtx = { website: (plain((get(root, "links") as YAMLMap | undefined)?.get?.("website")) as string | undefined) ?? (f.fields.website?.value as string | undefined), investorHosts: new Set() };
+    const srcMap = () => plain(get(root, "sources")) as Record<string, { url: string; kind?: string; publisher?: string }>;
+    const fieldSources = () => {
+      let m = get(root, "field_sources") as YAMLMap | undefined;
+      if (!isMap(m)) {
+        insertKey(d, root, "field_sources", {}, INVESTOR_KEY_ORDER);
+        m = get(root, "field_sources") as YAMLMap;
+      }
+      return m;
+    };
+    for (const [k, fact] of Object.entries(f.fields)) {
+      if (!fact) continue;
+      const inLinks = FIRM_LINKS.has(k);
+      let target = root;
+      if (inLinks) {
+        let links = get(root, "links") as YAMLMap | undefined;
+        if (!isMap(links)) {
+          insertKey(d, root, "links", {}, INVESTOR_KEY_ORDER);
+          links = get(root, "links") as YAMLMap;
+        }
+        target = links;
+      }
+      const field = inLinks ? `links.${k}` : k;
+      const existing = plain(target.get(k, true));
+      const empty = existing === undefined || (Array.isArray(existing) && existing.length === 0);
+      if (!empty) {
+        if (sameValue(existing, fact.value, k === "website")) {
+          // Same value: record the better source when the file had none for this field.
+          if (!plain((get(root, "field_sources") as YAMLMap | undefined)?.get?.(field))) fieldSources().set(field, sourceKey(d, fact));
+          continue;
+        }
+        const fsKey = plain((get(root, "field_sources") as YAMLMap | undefined)?.get?.(field)) as string | undefined;
+        // type: the file's type came from the first article that named the firm; the firm's own site wins.
+        const cur = provOf(srcMap(), fsKey ?? (k === "type" ? (plain(get(root, "source")) as string) : undefined));
+        if (cur && beats(fact, cur, firmCtx)) {
+          target.set(k, fact.value);
+          fieldSources().set(field, sourceKey(d, fact));
+          alts.push(altLine(field, existing, cur.source_url));
+          firmStats.fields++;
+        } else alts.push(altLine(field, fact.value, fact.source_url));
+        continue;
+      }
+      if (inLinks) target.set(k, fact.value);
+      else insertKey(d, root, k, fact.value, INVESTOR_KEY_ORDER);
+      fieldSources().set(field, sourceKey(d, fact));
+      firmStats.fields++;
+    }
+    const strip = <T extends Record<string, unknown>>(o: T) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && !(Array.isArray(v) && v.length === 0)));
+    const provKeys = ["notes", "source_url", "source_title", "publisher", "source_kind", "published", "retrieved", "confidence", "quote"];
+    const body = (o: Record<string, unknown>) => strip(Object.fromEntries(Object.entries(o).filter(([k]) => !provKeys.includes(k))));
+    if (f.thesis) {
+      if (get(root, "thesis") === undefined) {
+        insertKey(d, root, "thesis", { ...body(f.thesis), source: sourceKey(d, f.thesis), confidence: f.thesis.confidence }, INVESTOR_KEY_ORDER);
+        firmStats.thesis++;
+      } else alts.push(altLine("thesis", body(f.thesis), f.thesis.source_url));
+    }
+    if (f.pitch) {
+      if (get(root, "pitch") === undefined) {
+        insertKey(d, root, "pitch", { ...body(f.pitch), source: sourceKey(d, f.pitch), confidence: f.pitch.confidence }, INVESTOR_KEY_ORDER);
+        firmStats.pitch++;
+      } else alts.push(altLine("pitch", body(f.pitch), f.pitch.source_url));
+    }
+    const seq = (key: string) => {
+      let s = get(root, key) as YAMLSeq | undefined;
+      if (!isSeq(s)) {
+        insertKey(d, root, key, [], INVESTOR_KEY_ORDER);
+        s = get(root, key) as YAMLSeq;
+      }
+      s.flow = false;
+      return s;
+    };
+    for (const fund of f.funds) {
+      const list = get(root, "funds") as YAMLSeq | undefined;
+      const hit = isSeq(list) ? (list.items.find((it) => normName((plain(it) as { name: string }).name) === normName(fund.name)) as YAMLMap | undefined) : undefined;
+      if (hit) {
+        const v = plain(hit) as { size_usd_m?: number; vintage?: number };
+        if (fund.size_usd_m !== undefined && v.size_usd_m !== undefined && v.size_usd_m !== fund.size_usd_m) alts.push(altLine(`funds.${fund.name}.size_usd_m`, fund.size_usd_m, fund.source_url));
+        continue;
+      }
+      seq("funds").items.push(d.createNode({ ...body(fund), source: sourceKey(d, fund), confidence: fund.confidence }));
+      firmStats.funds++;
+    }
+    for (const pr of f.programs) {
+      const list = get(root, "programs") as YAMLSeq | undefined;
+      if (isSeq(list) && list.items.some((it) => normName((plain(it) as { name: string }).name) === normName(pr.name))) continue;
+      seq("programs").items.push(d.createNode({ ...body(pr), source: sourceKey(d, pr), confidence: pr.confidence }));
+      firmStats.programs++;
+    }
+    for (const t of f.team) {
+      const firmName = String(plain(get(root, "name")));
+      const pid = resolvePerson(t.name, t.linkedin?.value, `${t.role}, ${firmName}`, t);
+      const pd = doc(dataPath("people", `${pid}.yaml`));
+      if (!pd) continue;
+      const proot = pd.contents as YAMLMap;
+      let aff = proot.get("affiliations", true) as unknown as YAMLSeq | undefined;
+      if (isSeq(aff) && aff.items.some((it) => (plain(it) as { investor: string }).investor === f.id)) continue;
+      if (!isSeq(aff)) {
+        insertKey(pd, proot, "affiliations", [], PERSON_ORDER);
+        aff = proot.get("affiliations", true) as unknown as YAMLSeq;
+      }
+      aff.flow = false;
+      aff.items.push(pd.createNode(strip({ investor: f.id, role: t.role, focus: t.focus, source: sourceKey(pd, t), confidence: t.confidence })));
+      for (const [k, lf] of [["linkedin", t.linkedin], ["x", t.x]] as const) {
+        if (!lf) continue;
+        let links = proot.get("links", true) as unknown as YAMLMap | undefined;
+        if (!isMap(links)) {
+          insertKey(pd, proot, "links", {}, PERSON_ORDER);
+          links = proot.get("links", true) as unknown as YAMLMap;
+        }
+        if (plain(links.get(k, true))) continue;
+        links.set(k, lf.value);
+        let fs = proot.get("field_sources", true) as unknown as YAMLMap | undefined;
+        if (!isMap(fs)) {
+          insertKey(pd, proot, "field_sources", {}, PERSON_ORDER);
+          fs = proot.get("field_sources", true) as unknown as YAMLMap;
+        }
+        fs.set(`links.${k}`, sourceKey(pd, lf));
+      }
+      firmStats.team++;
+    }
+    // Notes and alt: lines → the firm's review list (never shown).
+    const lines = new Set<string>(alts);
+    const walk = (v: unknown): void => {
+      if (Array.isArray(v)) v.forEach(walk);
+      else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) {
+        if (k === "notes" && Array.isArray(x)) for (const n of x as { text: string; source_url?: string }[]) lines.add(`note: ${n.text}${n.source_url ? ` (${n.source_url})` : ""}`);
+        else walk(x);
+      }
+    };
+    walk(f);
+    if (lines.size) {
+      let review = get(root, "review") as YAMLSeq | undefined;
+      if (!isSeq(review)) {
+        insertKey(d, root, "review", [], INVESTOR_KEY_ORDER);
+        review = get(root, "review") as YAMLSeq;
+      }
+      review.flow = false;
+      const have = new Set(review.items.map((it) => String(plain(it))));
+      for (const t of lines) if (!have.has(t)) review.items.push(d.createNode(t));
+    }
+  }
+
 /* 5. Candidates */
 for (const d of docs) {
   if (!d.candidates.length) continue;
@@ -476,6 +633,7 @@ const summary = [
   "",
   `Staging files: ${docs.length}. Created: ${created.startups} startups, ${created.investors} investors, ${created.people} people.`,
   `Inserted: ${inserted.fields} fields, ${inserted.rounds} rounds, ${inserted.participants} participants, ${inserted.people} people links, ${inserted.programs} programs, ${inserted.candidates} candidates.`,
+  `Firms enriched: ${firmStats.firms} (${firmStats.fields} fields, ${firmStats.thesis} theses, ${firmStats.pitch} pitch, ${firmStats.funds} funds, ${firmStats.programs} programs, ${firmStats.team} team links).`,
   `Promoted to tracked: ${promotion.promoted.length}. Still discovered: ${promotion.held.length}.`,
   `Conflicts: ${conflicts.length} (see conflicts.md). Notes: ${notes.length}. Verify checks: ${verify.length}.`,
   "",

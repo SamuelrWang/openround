@@ -8,6 +8,21 @@ import b from "./base.module.css";
 import d from "./data.module.css";
 import { cx } from "./ui";
 
+/** Switches one view at a time under a Segmented bar (e.g. Overview · Portfolio). Every panel is rendered by the
+ *  server; only the chosen one is shown, so a long table never stretches the page next to a short one. */
+export function Tabs({ tabs, label }: { tabs: { label: string; content: ReactNode }[]; label: string }) {
+  const shown = tabs.filter((t) => t.content);
+  const [on, setOn] = useState(shown[0]?.label ?? "");
+  if (!shown.length) return null;
+  const current = shown.find((t) => t.label === on) ?? shown[0];
+  return (
+    <div className={cx(b.stack, b.g4)}>
+      {shown.length > 1 && <Segmented label={label} options={shown.map((t) => t.label)} value={current.label} onChange={setOn} size="md" />}
+      {current.content}
+    </div>
+  );
+}
+
 export function Segmented<T extends string>({ options, value, onChange, size = "sm", tone = "light", label }: { options: readonly T[]; value?: T; onChange?: (v: T) => void; size?: "sm" | "md"; tone?: "light" | "ink" | "accent"; label: string }) {
   const [own, setOwn] = useState<T>(value ?? options[0]);
   const current = value ?? own;

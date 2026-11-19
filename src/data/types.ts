@@ -103,11 +103,17 @@ export interface InvestorProfile {
   /** Reputation tier (data:firm-tiers); null until tiered. */
   tier: 1 | 2 | 3 | null;
   links: { website: string; x: string; linkedin: string; github: string; youtube: string };
-  thesis: { stages: string[]; checkMin: number | null; checkMax: number | null; categories: Category[] } | null;
-  funds: { name: string; vintage: string; size: number | null }[];
+  oneLiner: string;
+  /** Paragraphs. */
+  description: string[];
+  offices: string[];
+  thesis: { stages: string[]; checkMin: number | null; checkMax: number | null; sweetSpot: string; leadStyle: string; sectors: string[]; geography: string; categories: Category[] } | null;
+  pitch: { how: string; url: string } | null;
+  funds: { name: string; vintage: string; size: number | null; focus: string }[];
   program: { terms: string; applicationUrl: string; nextDeadline: string } | null;
+  programs: { name: string; kind: string; about: string; terms: string; length: string; cohort: string; deadline: string; url: string }[];
   batches: { name: string; start: string; end: string; size: number | null }[];
-  team: { person: Investor; role: string }[];
+  team: { person: Investor; role: string; focus: string }[];
   deals: Deal[];
   alumni: { startup: Startup; batch: string; year: string }[];
   coinvestors: { investor: Investor; count: number }[];

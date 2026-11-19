@@ -31,19 +31,49 @@ export const CategoriesFile = z.array(z.strictObject({ id: slug, name: z.string(
 const socials = z.strictObject({ website: url.optional(), x: url.optional(), linkedin: url.optional(), github: url.optional(), youtube: url.optional() });
 const media = z.array(z.strictObject({ date, title: z.string().min(1), outlet: z.string().optional(), url, type: z.enum(["press", "feature", "podcast", "video", "talk", "news"]), retrieved: day })).default([]);
 
+export const LEAD_STYLES = ["leads", "co-leads", "follows", "leads-or-follows"] as const;
+export const PROGRAM_KINDS = ["accelerator", "fellowship", "scout", "course", "residency", "grant", "studio", "other"] as const;
+
 export const InvestorFile = z.strictObject({
   id: slug,
   name: z.string().min(1),
   type: z.enum(INVESTOR_TYPES).describe("vc · cvc (corporate or corporate venture arm) · accelerator · incubator · studio · family-office · angel-syndicate · other (asset manager, sovereign fund, bank)"),
+  one_liner: z.string().min(1).max(120).optional().describe("What the firm is, in a few plain words, from its own site; sourced in field_sources"),
+  description: z.string().min(1).optional().describe("One or two short factual paragraphs separated by a blank line; no marketing words; sourced in field_sources"),
   hq: z.string().optional(),
+  offices: z.array(z.string().min(1)).default([]).describe("Other office cities, as the firm lists them"),
   founded: z.number().int().optional(),
   aum_usd_m: z.number().nonnegative().optional().describe("Assets under management, US$ millions"),
   logo,
   links: socials.default({}),
   ...cited,
-  thesis: z.strictObject({ stages: z.array(z.enum(ROUND_TYPES)).default([]), check_min_usd_m: z.number().optional(), check_max_usd_m: z.number().optional(), categories: z.array(slug).default([]), ...cited }).optional().describe("Stated focus; the site also computes the actual mix from rounds"),
-  funds: z.array(z.strictObject({ name: z.string().min(1), vintage: z.number().int().optional(), size_usd_m: z.number().optional(), ...cited })).default([]),
+  field_sources: z.record(z.string(), sourceKey).optional().describe("Per-field sources written by data:merge"),
+  review: z.array(z.string()).default([]).describe("Notes for a maintainer (alt: values, doubts). Never shown on the site"),
+  thesis: z.strictObject({
+    stages: z.array(z.enum(ROUND_TYPES)).default([]),
+    check_min_usd_m: z.number().optional(),
+    check_max_usd_m: z.number().optional(),
+    sweet_spot: z.string().optional().describe("Typical check as the firm states it, e.g. \"$1–3M at seed\""),
+    lead_style: z.enum(LEAD_STYLES).optional(),
+    categories: z.array(slug).default([]),
+    sectors: z.array(z.string().regex(/^[a-z0-9 &+.-]+$/)).default([]).describe("Stated focus areas, lower-case, as the firm words them"),
+    geography: z.string().optional(),
+    ...cited,
+  }).optional().describe("Stated focus; the site also computes the actual mix from rounds"),
+  pitch: z.strictObject({ how: z.string().min(1).describe("How founders reach the firm, as its site says (form, email intro, warm intro only)"), url: url.optional(), ...cited }).optional(),
+  funds: z.array(z.strictObject({ name: z.string().min(1), vintage: z.number().int().optional(), size_usd_m: z.number().optional(), focus: z.string().optional(), ...cited })).default([]),
   program: z.strictObject({ terms: z.string().min(1), application_url: url.optional(), next_deadline: day.optional(), ...cited }).optional().describe("Accelerators and incubators: the standard deal"),
+  programs: z.array(z.strictObject({
+    name: z.string().min(1),
+    kind: z.enum(PROGRAM_KINDS),
+    about: z.string().min(1).max(160).describe("One plain sentence: who it is for and what it gives"),
+    terms: z.string().optional().describe("Money and equity as written, e.g. \"$500K for 7%\"; \"No investment\" when stated"),
+    length: z.string().optional(),
+    cohort: z.string().optional(),
+    deadline: z.string().optional().describe("Next deadline or cadence as written (\"Rolling\", \"2027-02-10\")"),
+    url: url.optional(),
+    ...cited,
+  })).default([]).describe("Programs the firm runs: accelerators, fellowships, scout programs, courses"),
   batches: z.array(z.strictObject({ name: z.string().min(1), start: date.optional(), end: date.optional(), size: z.number().int().optional(), ...cited })).default([]),
   portfolio_url: url.optional().describe("The firm's own portfolio page"),
   reputation_tier: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional().describe("npm run data:firm-tiers. 1 = on a curated ranking (data/firm-rankings.yaml); 2 = led ≥3 or in ≥8 tracked rounds, or a sourced fund/AUM ≥ $100M; 3 = the rest"),
@@ -52,6 +82,9 @@ export const InvestorFile = z.strictObject({
   press: media,
   sources: z.record(sourceKey, SourceDef),
 });
+
+/** Key order for writing investor files, so diffs stay small and stable. */
+export const INVESTOR_KEY_ORDER = ["id", "name", "type", "one_liner", "description", "hq", "offices", "founded", "aum_usd_m", "logo", "links", "source", "confidence", "field_sources", "review", "thesis", "pitch", "funds", "program", "programs", "batches", "portfolio_url", "reputation_tier", "tier_reason", "tier_source", "press", "sources"];
 
 export const PersonFile = z.strictObject({
   id: slug,
@@ -64,7 +97,7 @@ export const PersonFile = z.strictObject({
   /** Untracked companies only; roles at tracked startups come from each startup's people list. */
   experience: z.array(z.strictObject({ org: z.string().min(1), role: z.string().min(1), from: date.optional(), to: date.optional(), outcome: z.string().optional().describe("e.g. Acquired by X, 2018"), ...cited })).default([]),
   education: z.array(z.strictObject({ school: z.string().min(1), degree: z.string().optional(), year: z.number().int().optional(), ...cited })).default([]),
-  affiliations: z.array(z.strictObject({ investor: slug, role: z.string().min(1), from: date.optional(), to: date.optional(), ...cited })).default([]).describe("Partner, GP or scout roles at investors in data/investors/"),
+  affiliations: z.array(z.strictObject({ investor: slug, role: z.string().min(1), focus: z.string().optional().describe("Areas they cover, as the firm states"), from: date.optional(), to: date.optional(), ...cited })).default([]).describe("Partner, GP or scout roles at investors in data/investors/"),
   media: media.describe("Talks, podcasts, interviews, press"),
   sources: z.record(sourceKey, SourceDef),
 });

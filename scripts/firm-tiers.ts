@@ -14,6 +14,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse, parseDocument, type YAMLMap } from "yaml";
+import { INVESTOR_KEY_ORDER } from "../src/data/files";
 import { loadStore } from "../src/data/store";
 import { host, insertKey, normName, plain, slug, sourceKey } from "./lib/doc";
 import { arg } from "./lib/http";
@@ -21,7 +22,7 @@ import { dataPath, today, writeInvestor } from "./lib/yaml";
 
 const dry = process.argv.includes("--dry");
 const stagingDir = arg("staging") ?? dataPath("_staging", "firms");
-const ORDER = ["id", "name", "type", "hq", "founded", "aum_usd_m", "logo", "links", "source", "confidence", "thesis", "funds", "program", "batches", "portfolio_url", "reputation_tier", "tier_reason", "tier_source", "press", "sources"];
+const ORDER = INVESTOR_KEY_ORDER;
 const TYPES = new Set(["vc", "cvc", "accelerator", "incubator", "studio", "family-office", "angel-syndicate", "other"]);
 
 type Via = { source: string; url: string; retrieved: string };

@@ -153,8 +153,8 @@ function build(store: Store): Db {
     for (const p of doc.people) membership.set(p.person, [...(membership.get(p.person) ?? []), { startup: viewById.get(doc.id)!, role: p.role, founder: p.founder, from: p.from ?? "", to: p.to ?? "" }]);
   const alumniIndex = new Map<string, { startup: Startup; batch: string; year: string }[]>();
   for (const s of startups) for (const p of s.programs) alumniIndex.set(p.investor.slug, [...(alumniIndex.get(p.investor.slug) ?? []), { startup: s, batch: p.batch, year: p.year }]);
-  const teamIndex = new Map<string, { person: Investor; role: string }[]>();
-  for (const p of store.people) for (const a of p.affiliations) teamIndex.set(a.investor, [...(teamIndex.get(a.investor) ?? []), { person: personRefs.get(p.id)!, role: a.role }]);
+  const teamIndex = new Map<string, { person: Investor; role: string; focus: string }[]>();
+  for (const p of store.people) for (const a of p.affiliations) teamIndex.set(a.investor, [...(teamIndex.get(a.investor) ?? []), { person: personRefs.get(p.id)!, role: a.role, focus: a.focus ?? "" }]);
   const mediaOf = (m: { date: string; title: string; outlet?: string; url: string; type: string }[]): MediaItem[] => m.map((x) => ({ date: x.date, title: x.title, outlet: x.outlet ?? "", url: x.url, type: x.type })).sort((a, b) => b.date.localeCompare(a.date));
 
   const people: PersonProfile[] = store.people.map((d) => {
@@ -196,9 +196,14 @@ function build(store: Store): Db {
       aum: d.aum_usd_m ?? null,
       tier: d.reputation_tier ?? null,
       links: linksOf(d.links),
-      thesis: d.thesis ? { stages: d.thesis.stages, checkMin: d.thesis.check_min_usd_m ?? null, checkMax: d.thesis.check_max_usd_m ?? null, categories: d.thesis.categories.map((c) => categories.find((x) => x.slug === c)!) } : null,
-      funds: d.funds.map((f) => ({ name: f.name, vintage: f.vintage ? String(f.vintage) : "", size: f.size_usd_m ?? null })).sort((a, b) => b.vintage.localeCompare(a.vintage)),
+      oneLiner: d.one_liner ?? "",
+      description: (d.description ?? "").split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean),
+      offices: d.offices,
+      thesis: d.thesis ? { stages: d.thesis.stages, checkMin: d.thesis.check_min_usd_m ?? null, checkMax: d.thesis.check_max_usd_m ?? null, sweetSpot: d.thesis.sweet_spot ?? "", leadStyle: d.thesis.lead_style ?? "", sectors: d.thesis.sectors, geography: d.thesis.geography ?? "", categories: d.thesis.categories.map((c) => categories.find((x) => x.slug === c)!) } : null,
+      pitch: d.pitch ? { how: d.pitch.how, url: d.pitch.url ?? "" } : null,
+      funds: d.funds.map((f) => ({ name: f.name, vintage: f.vintage ? String(f.vintage) : "", size: f.size_usd_m ?? null, focus: f.focus ?? "" })).sort((a, b) => b.vintage.localeCompare(a.vintage)),
       program: d.program ? { terms: d.program.terms, applicationUrl: d.program.application_url ?? "", nextDeadline: d.program.next_deadline ?? "" } : null,
+      programs: d.programs.map((x) => ({ name: x.name, kind: x.kind, about: x.about, terms: x.terms ?? "", length: x.length ?? "", cohort: x.cohort ?? "", deadline: x.deadline ?? "", url: x.url ?? "" })),
       batches: d.batches.map((b) => ({ name: b.name, start: b.start ?? "", end: b.end ?? "", size: b.size ?? null })),
       team: teamIndex.get(d.id) ?? [],
       deals,

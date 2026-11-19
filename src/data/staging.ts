@@ -7,6 +7,7 @@
  * Jobs: discover (candidates for a category), enrich-funding, enrich-people, verify.
  */
 import { z } from "zod";
+import { LEAD_STYLES, PROGRAM_KINDS } from "./files";
 import { CANDIDATE_DECISIONS, CONFIDENCE, INVESTOR_TYPES, ROUND_TYPES, SOURCE_KINDS, STARTUP_STAGES, STARTUP_STATUS, VALUATION_BASIS } from "./schema";
 
 const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "YYYY-MM-DD");
@@ -95,6 +96,49 @@ export const StagedStartup = z.strictObject({
   programs: z.array(z.strictObject({ program: PartyRef, batch: z.string().optional(), year: z.number().int().optional(), ...Provenance })).default([]),
 });
 
+/** One firm (VC, CVC, accelerator…) in data/investors, enriched by job enrich-firm. `id` must be an existing investor id. */
+export const StagedFirm = z.strictObject({
+  id: slug,
+  name: z.string().min(1),
+  notes,
+  fields: z
+    .strictObject({
+      website: fact(url).optional(),
+      type: fact(z.enum(INVESTOR_TYPES)).optional(),
+      one_liner: fact(z.string().max(120)).optional(),
+      description: fact(z.string()).optional().describe("One or two short factual paragraphs separated by a blank line, from the firm's site; no marketing words"),
+      hq: fact(z.string()).optional(),
+      offices: fact(z.array(z.string())).optional(),
+      founded: fact(z.number().int()).optional(),
+      aum_usd_m: fact(z.number().nonnegative()).optional(),
+      x: fact(url).optional(),
+      linkedin: fact(url).optional(),
+      portfolio_url: fact(url).optional(),
+    })
+    .default({}),
+  thesis: z
+    .strictObject({
+      stages: z.array(z.enum(ROUND_TYPES)).default([]),
+      check_min_usd_m: z.number().nonnegative().optional(),
+      check_max_usd_m: z.number().nonnegative().optional(),
+      sweet_spot: z.string().optional(),
+      lead_style: z.enum(LEAD_STYLES).optional(),
+      sectors: z.array(z.string()).default([]),
+      geography: z.string().optional(),
+      ...Provenance,
+    })
+    .optional(),
+  pitch: z.strictObject({ how: z.string().min(1), url: url.optional(), ...Provenance }).optional(),
+  funds: z.array(z.strictObject({ name: z.string().min(1), vintage: z.number().int().optional(), size_usd_m: z.number().nonnegative().optional(), focus: z.string().optional(), ...Provenance })).default([]),
+  programs: z
+    .array(z.strictObject({ name: z.string().min(1), kind: z.enum(PROGRAM_KINDS), about: z.string().min(1).max(160), terms: z.string().optional(), length: z.string().optional(), cohort: z.string().optional(), deadline: z.string().optional(), url: url.optional(), ...Provenance }))
+    .default([]),
+  team: z
+    .array(z.strictObject({ name: z.string().min(1), role: z.string().min(1), focus: z.string().optional(), ...Provenance, linkedin: fact(url).optional(), x: fact(url).optional() }))
+    .default([])
+    .describe("Partners and investing team as the firm's own team page lists them"),
+});
+
 export const StagedCandidate = z.strictObject({
   name: z.string().min(1),
   website: url.optional(),
@@ -114,12 +158,13 @@ export const StagedCheck = z.strictObject({
 export const StagingFile = z.strictObject({
   run: z.string().regex(/^[a-z0-9-]+$/),
   agent: z.string().min(1),
-  job: z.enum(["discover", "enrich-funding", "enrich-people", "verify"]),
+  job: z.enum(["discover", "enrich-funding", "enrich-people", "enrich-firm", "verify"]),
   category: slug.optional(),
   created: day,
   candidates: z.array(StagedCandidate).default([]),
   startups: z.array(StagedStartup).default([]),
   checks: z.array(StagedCheck).default([]),
+  firms: z.array(StagedFirm).default([]),
 });
 
 export type StagingDoc = z.infer<typeof StagingFile>;

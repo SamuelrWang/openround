@@ -16,6 +16,7 @@
         "discover",
         "enrich-funding",
         "enrich-people",
+        "enrich-firm",
         "verify"
       ]
     },
@@ -2484,6 +2485,1741 @@
           "source_url",
           "retrieved",
           "confidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "firms": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "notes": {
+            "description": "Verify notes: doubts, contradictions, things to re-check. Go to review, never shown",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                },
+                "source_url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "fields": {
+            "default": {},
+            "type": "object",
+            "properties": {
+              "website": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "notes": {
+                    "description": "Verify notes: doubts, contradictions, things to re-check. Go to review, never shown",
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "text": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 300
+                        },
+                        "source_url": {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      },
+                      "required": [
+                        "text"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "source_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "The page you opened that states this fact"
+                  },
+                  "source_title": {
+                    "type": "string"
+                  },
+                  "publisher": {
+                    "description": "e.g. TechCrunch, Reuters, the company name",
+                    "type": "string"
+                  },
+                  "source_kind": {
+                    "description": "company (its own site/blog) · press · registry (SEC) · database (YC, Crunchbase) · manual",
+                    "type": "string",
+                    "enum": [
+                      "company",
+                      "press",
+                      "registry",
+                      "database",
+                      "ats",
+                      "feed",
+                      "manual"
+                    ]
+                  },
+                  "published": {
+                    "type": "string",
+                    "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+                  },
+                  "retrieved": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "description": "The day you opened the page"
+                  },
+                  "confidence": {
+                    "type": "string",
+                    "enum": [
+                      "high",
+                      "medium",
+                      "low"
+                    ],
+                    "description": "high: company, lead investor or filing states it · medium: one press article, database or search snippet · low: not allowed in staging"
+                  },
+                  "quote": {
+                    "description": "The sentence on the page that states the fact",
+                    "type": "string",
+                    "maxLength": 400
+                  }
+                },
+                "required": [
+                  "value",
+                  "source_url",
+                  "retrieved",
+                  "confidence"
+                ],
+                "additionalProperties": false
+              },
+              "type": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "enum": [
+                      "vc",
+                      "cvc",
+                      "accelerator",
+                      "incubator",
+                      "studio",
+                      "family-office",
+                      "angel-syndicate",
+                      "other"
+                    ]
+                  },
+                  "notes": {
+                    "description": "Verify notes: doubts, contradictions, things to re-check. Go to review, never shown",
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "text": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 300
+                        },
+                        "source_url": {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      },
+                      "required": [
+                        "text"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "source_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "The page you opened that states this fact"
+                  },
+                  "source_title": {
+                    "type": "string"
+                  },
+                  "publisher": {
+                    "description": "e.g. TechCrunch, Reuters, the company name",
+                    "type": "string"
+                  },
+                  "source_kind": {
+                    "description": "company (its own site/blog) · press · registry (SEC) · database (YC, Crunchbase) · manual",
+                    "type": "string",
+                    "enum": [
+                      "company",
+                      "press",
+                      "registry",
+                      "database",
+                      "ats",
+                      "feed",
+                      "manual"
+                    ]
+                  },
+                  "published": {
+                    "type": "string",
+                    "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+                  },
+                  "retrieved": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "description": "The day you opened the page"
+                  },
+                  "confidence": {
+                    "type": "string",
+                    "enum": [
+                      "high",
+                      "medium",
+                      "low"
+                    ],
+                    "description": "high: company, lead investor or filing states it · medium: one press article, database or search snippet · low: not allowed in staging"
+                  },
+                  "quote": {
+                    "description": "The sentence on the page that states the fact",
+                    "type": "string",
+                    "maxLength": 400
+                  }
+                },
+                "required": [
+                  "value",
+                  "source_url",
+                  "retrieved",
+                  "confidence"
+                ],
+                "additionalProperties": false
+              },
+              "one_liner": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "maxLength": 120
+                  },
+                  "notes": {
+                    "description": "Verify notes: doubts, contradictions, things to re-check. Go to review, never shown",
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "text": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 300
+                        },
+                        "source_url": {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      },
+                      "required": [
+                        "text"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "source_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "The page you opened that states this fact"
+                  },
+                  "source_title": {
+                    "type": "string"
+                  },
+                  "publisher": {
+                    "description": "e.g. TechCrunch, Reuters, the company name",
+                    "type": "string"
+                  },
+                  "source_kind": {
+                    "description": "company (its own site/blog) · press · registry (SEC) · database (YC, Crunchbase) · manual",
+                    "type": "string",
+                    "enum": [
+                      "company",
+                      "press",
+                      "registry",
+                      "database",
+                      "ats",
+                      "feed",
+                      "manual"
+                    ]
+                  },
+                  "published": {
+                    "type": "string",
+                    "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+                  },
+                  "retrieved": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "description": "The day you opened the page"
+                  },
+                  "confidence": {
+                    "type": "string",
+                    "enum": [
+                      "high",
+                      "medium",
+                      "low"
+                    ],
+                    "description": "high: company, lead investor or filing states it · medium: one press article, database or search snippet · low: not allowed in staging"
+                  },
+                  "quote": {
+                    "description": "The sentence on the page that states the fact",
+                    "type": "string",
+                    "maxLength": 400
+                  }
+                },
+                "required": [
+                  "value",
+                  "source_url",
+                  "retrieved",
+                  "confidence"
+                ],
+                "additionalProperties": false
+              },
+              "description": {
+                "description": "One or two short factual paragraphs separated by a blank line, from the firm's site; no marketing words",
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  },
+                  "notes": {
+                    "description": "Verify notes: doubts, contradictions, things to re-check. Go to review, never shown",
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "text": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 300
+                        },
+                        "source_url": {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      },
+                      "required": [
+                        "text"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "source_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "The page you opened that states this fact"
+                  },
+                  "source_title": {
+                    "type": "string"
+                  },
+                  "publisher": {
+                    "description": "e.g. TechCrunch, Reuters, the company name",
+                    "type": "string"
+                  },
+                  "source_kind": {
+                    "description": "company (its own site/blog) · press · registry (SEC) · database (YC, Crunchbase) · manual",
+                    "type": "string",
+                    "enum": [
+                      "company",
+                      "press",
+                      "registry",
+                      "database",
+                      "ats",
+                      "feed",
+                      "manual"
+                    ]
+                  },
+                  "published": {
+                    "type": "string",
+                    "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+                  },
+                  "retrieved": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "description": "The day you opened the page"
+                  },
+                  "confidence": {
+                    "type": "string",
+                    "enum": [
+                      "high",
+                      "medium",
+                      "low"
+                    ],
+                    "description": "high: company, lead investor or filing states it · medium: one press article, database or search snippet · low: not allowed in staging"
+                  },
+                  "quote": {
+                    "description": "The sentence on the page that states the fact",
+                    "type": "string",
+                    "maxLength": 400
+                  }
+                },
+                "required": [
+                  "value",
+                  "source_url",
+                  "retrieved",
+                  "confidence"
+                ],
+                "additionalProperties": false
+              },
+              "hq": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  },
+                  "notes": {
+                    "description": "Verify notes: doubts, contradictions, things to re-check. Go to review, never shown",
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "text": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 300
+                        },
+                        "source_url": {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      },
+                      "required": [
+                        "text"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "source_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "The page you opened that states this fact"
+                  },
+                  "source_title": {
+                    "type": "string"
+                  },
+                  "publisher": {
+                    "description": "e.g. TechCrunch, Reuters, the company name",
+                    "type": "string"
+                  },
+                  "source_kind": {
+                    "description": "company (its own site/blog) · press · registry (SEC) · database (YC, Crunchbase) · manual",
+                    "type": "string",
+                    "enum": [
+                      "company",
+                      "press",
+                      "registry",
+                      "database",
+                      "ats",
+                      "feed",
+                      "manual"
+                    ]
+                  },
+                  "published": {
+                    "type": "string",
+                    "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+                  },
+                  "retrieved": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "description": "The day you opened the page"
+                  },
+                  "confidence": {
+                    "type": "string",
+                    "enum": [
+                      "high",
+                      "medium",
+                      "low"
+                    ],
+                    "description": "high: company, lead investor or filing states it · medium: one press article, database or search snippet · low: not allowed in staging"
+                  },
+                  "quote": {
+                    "description": "The sentence on the page that states the fact",
+                    "type": "string",
+                    "maxLength": 400
+                  }
+                },
+                "required": [
+                  "value",
+                  "source_url",
+                  "retrieved",
+                  "confidence"
+                ],
+                "additionalProperties": false
+              },
+              "offices": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "notes": {
+                    "description": "Verify notes: doubts, contradictions, things to re-check. Go to review, never shown",
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "text": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 300
+                        },
+                        "source_url": {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      },
+                      "required": [
+                        "text"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "source_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "The page you opened that states this fact"
+                  },
+                  "source_title": {
+                    "type": "string"
+                  },
+                  "publisher": {
+                    "description": "e.g. TechCrunch, Reuters, the company name",
+                    "type": "string"
+                  },
+                  "source_kind": {
+                    "description": "company (its own site/blog) · press · registry (SEC) · database (YC, Crunchbase) · manual",
+                    "type": "string",
+                    "enum": [
+                      "company",
+                      "press",
+                      "registry",
+                      "database",
+                      "ats",
+                      "feed",
+                      "manual"
+                    ]
+                  },
+                  "published": {
+                    "type": "string",
+                    "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+                  },
+                  "retrieved": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "description": "The day you opened the page"
+                  },
+                  "confidence": {
+                    "type": "string",
+                    "enum": [
+                      "high",
+                      "medium",
+                      "low"
+                    ],
+                    "description": "high: company, lead investor or filing states it · medium: one press article, database or search snippet · low: not allowed in staging"
+                  },
+                  "quote": {
+                    "description": "The sentence on the page that states the fact",
+                    "type": "string",
+                    "maxLength": 400
+                  }
+                },
+                "required": [
+                  "value",
+                  "source_url",
+                  "retrieved",
+                  "confidence"
+                ],
+                "additionalProperties": false
+              },
+              "founded": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "notes": {
+                    "description": "Verify notes: doubts, contradictions, things to re-check. Go to review, never shown",
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "text": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 300
+                        },
+                        "source_url": {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      },
+                      "required": [
+                        "text"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "source_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "The page you opened that states this fact"
+                  },
+                  "source_title": {
+                    "type": "string"
+                  },
+                  "publisher": {
+                    "description": "e.g. TechCrunch, Reuters, the company name",
+                    "type": "string"
+                  },
+                  "source_kind": {
+                    "description": "company (its own site/blog) · press · registry (SEC) · database (YC, Crunchbase) · manual",
+                    "type": "string",
+                    "enum": [
+                      "company",
+                      "press",
+                      "registry",
+                      "database",
+                      "ats",
+                      "feed",
+                      "manual"
+                    ]
+                  },
+                  "published": {
+                    "type": "string",
+                    "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+                  },
+                  "retrieved": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "description": "The day you opened the page"
+                  },
+                  "confidence": {
+                    "type": "string",
+                    "enum": [
+                      "high",
+                      "medium",
+                      "low"
+                    ],
+                    "description": "high: company, lead investor or filing states it · medium: one press article, database or search snippet · low: not allowed in staging"
+                  },
+                  "quote": {
+                    "description": "The sentence on the page that states the fact",
+                    "type": "string",
+                    "maxLength": 400
+                  }
+                },
+                "required": [
+                  "value",
+                  "source_url",
+                  "retrieved",
+                  "confidence"
+                ],
+                "additionalProperties": false
+              },
+              "aum_usd_m": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "notes": {
+                    "description": "Verify notes: doubts, contradictions, things to re-check. Go to review, never shown",
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "text": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 300
+                        },
+                        "source_url": {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      },
+                      "required": [
+                        "text"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "source_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "The page you opened that states this fact"
+                  },
+                  "source_title": {
+                    "type": "string"
+                  },
+                  "publisher": {
+                    "description": "e.g. TechCrunch, Reuters, the company name",
+                    "type": "string"
+                  },
+                  "source_kind": {
+                    "description": "company (its own site/blog) · press · registry (SEC) · database (YC, Crunchbase) · manual",
+                    "type": "string",
+                    "enum": [
+                      "company",
+                      "press",
+                      "registry",
+                      "database",
+                      "ats",
+                      "feed",
+                      "manual"
+                    ]
+                  },
+                  "published": {
+                    "type": "string",
+                    "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+                  },
+                  "retrieved": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "description": "The day you opened the page"
+                  },
+                  "confidence": {
+                    "type": "string",
+                    "enum": [
+                      "high",
+                      "medium",
+                      "low"
+                    ],
+                    "description": "high: company, lead investor or filing states it · medium: one press article, database or search snippet · low: not allowed in staging"
+                  },
+                  "quote": {
+                    "description": "The sentence on the page that states the fact",
+                    "type": "string",
+                    "maxLength": 400
+                  }
+                },
+                "required": [
+                  "value",
+                  "source_url",
+                  "retrieved",
+                  "confidence"
+                ],
+                "additionalProperties": false
+              },
+              "x": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "notes": {
+                    "description": "Verify notes: doubts, contradictions, things to re-check. Go to review, never shown",
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "text": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 300
+                        },
+                        "source_url": {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      },
+                      "required": [
+                        "text"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "source_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "The page you opened that states this fact"
+                  },
+                  "source_title": {
+                    "type": "string"
+                  },
+                  "publisher": {
+                    "description": "e.g. TechCrunch, Reuters, the company name",
+                    "type": "string"
+                  },
+                  "source_kind": {
+                    "description": "company (its own site/blog) · press · registry (SEC) · database (YC, Crunchbase) · manual",
+                    "type": "string",
+                    "enum": [
+                      "company",
+                      "press",
+                      "registry",
+                      "database",
+                      "ats",
+                      "feed",
+                      "manual"
+                    ]
+                  },
+                  "published": {
+                    "type": "string",
+                    "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+                  },
+                  "retrieved": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "description": "The day you opened the page"
+                  },
+                  "confidence": {
+                    "type": "string",
+                    "enum": [
+                      "high",
+                      "medium",
+                      "low"
+                    ],
+                    "description": "high: company, lead investor or filing states it · medium: one press article, database or search snippet · low: not allowed in staging"
+                  },
+                  "quote": {
+                    "description": "The sentence on the page that states the fact",
+                    "type": "string",
+                    "maxLength": 400
+                  }
+                },
+                "required": [
+                  "value",
+                  "source_url",
+                  "retrieved",
+                  "confidence"
+                ],
+                "additionalProperties": false
+              },
+              "linkedin": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "notes": {
+                    "description": "Verify notes: doubts, contradictions, things to re-check. Go to review, never shown",
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "text": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 300
+                        },
+                        "source_url": {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      },
+                      "required": [
+                        "text"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "source_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "The page you opened that states this fact"
+                  },
+                  "source_title": {
+                    "type": "string"
+                  },
+                  "publisher": {
+                    "description": "e.g. TechCrunch, Reuters, the company name",
+                    "type": "string"
+                  },
+                  "source_kind": {
+                    "description": "company (its own site/blog) · press · registry (SEC) · database (YC, Crunchbase) · manual",
+                    "type": "string",
+                    "enum": [
+                      "company",
+                      "press",
+                      "registry",
+                      "database",
+                      "ats",
+                      "feed",
+                      "manual"
+                    ]
+                  },
+                  "published": {
+                    "type": "string",
+                    "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+                  },
+                  "retrieved": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "description": "The day you opened the page"
+                  },
+                  "confidence": {
+                    "type": "string",
+                    "enum": [
+                      "high",
+                      "medium",
+                      "low"
+                    ],
+                    "description": "high: company, lead investor or filing states it · medium: one press article, database or search snippet · low: not allowed in staging"
+                  },
+                  "quote": {
+                    "description": "The sentence on the page that states the fact",
+                    "type": "string",
+                    "maxLength": 400
+                  }
+                },
+                "required": [
+                  "value",
+                  "source_url",
+                  "retrieved",
+                  "confidence"
+                ],
+                "additionalProperties": false
+              },
+              "portfolio_url": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "notes": {
+                    "description": "Verify notes: doubts, contradictions, things to re-check. Go to review, never shown",
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "text": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 300
+                        },
+                        "source_url": {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      },
+                      "required": [
+                        "text"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "source_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "The page you opened that states this fact"
+                  },
+                  "source_title": {
+                    "type": "string"
+                  },
+                  "publisher": {
+                    "description": "e.g. TechCrunch, Reuters, the company name",
+                    "type": "string"
+                  },
+                  "source_kind": {
+                    "description": "company (its own site/blog) · press · registry (SEC) · database (YC, Crunchbase) · manual",
+                    "type": "string",
+                    "enum": [
+                      "company",
+                      "press",
+                      "registry",
+                      "database",
+                      "ats",
+                      "feed",
+                      "manual"
+                    ]
+                  },
+                  "published": {
+                    "type": "string",
+                    "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+                  },
+                  "retrieved": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "description": "The day you opened the page"
+                  },
+                  "confidence": {
+                    "type": "string",
+                    "enum": [
+                      "high",
+                      "medium",
+                      "low"
+                    ],
+                    "description": "high: company, lead investor or filing states it · medium: one press article, database or search snippet · low: not allowed in staging"
+                  },
+                  "quote": {
+                    "description": "The sentence on the page that states the fact",
+                    "type": "string",
+                    "maxLength": 400
+                  }
+                },
+                "required": [
+                  "value",
+                  "source_url",
+                  "retrieved",
+                  "confidence"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          "thesis": {
+            "type": "object",
+            "properties": {
+              "stages": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "Pre-seed",
+                    "Seed",
+                    "Series A",
+                    "Series B",
+                    "Series C",
+                    "Series D",
+                    "Series E",
+                    "Series F",
+                    "Series G",
+                    "Series H",
+                    "Series I",
+                    "Series J",
+                    "Series K",
+                    "Growth",
+                    "IPO",
+                    "Debt",
+                    "Grant",
+                    "Other"
+                  ]
+                }
+              },
+              "check_min_usd_m": {
+                "type": "number",
+                "minimum": 0
+              },
+              "check_max_usd_m": {
+                "type": "number",
+                "minimum": 0
+              },
+              "sweet_spot": {
+                "type": "string"
+              },
+              "lead_style": {
+                "type": "string",
+                "enum": [
+                  "leads",
+                  "co-leads",
+                  "follows",
+                  "leads-or-follows"
+                ]
+              },
+              "sectors": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "geography": {
+                "type": "string"
+              },
+              "notes": {
+                "description": "Verify notes: doubts, contradictions, things to re-check. Go to review, never shown",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 300
+                    },
+                    "source_url": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "text"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "source_url": {
+                "type": "string",
+                "format": "uri",
+                "description": "The page you opened that states this fact"
+              },
+              "source_title": {
+                "type": "string"
+              },
+              "publisher": {
+                "description": "e.g. TechCrunch, Reuters, the company name",
+                "type": "string"
+              },
+              "source_kind": {
+                "description": "company (its own site/blog) · press · registry (SEC) · database (YC, Crunchbase) · manual",
+                "type": "string",
+                "enum": [
+                  "company",
+                  "press",
+                  "registry",
+                  "database",
+                  "ats",
+                  "feed",
+                  "manual"
+                ]
+              },
+              "published": {
+                "type": "string",
+                "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+              },
+              "retrieved": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "description": "The day you opened the page"
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "high",
+                  "medium",
+                  "low"
+                ],
+                "description": "high: company, lead investor or filing states it · medium: one press article, database or search snippet · low: not allowed in staging"
+              },
+              "quote": {
+                "description": "The sentence on the page that states the fact",
+                "type": "string",
+                "maxLength": 400
+              }
+            },
+            "required": [
+              "source_url",
+              "retrieved",
+              "confidence"
+            ],
+            "additionalProperties": false
+          },
+          "pitch": {
+            "type": "object",
+            "properties": {
+              "how": {
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "notes": {
+                "description": "Verify notes: doubts, contradictions, things to re-check. Go to review, never shown",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 300
+                    },
+                    "source_url": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "text"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "source_url": {
+                "type": "string",
+                "format": "uri",
+                "description": "The page you opened that states this fact"
+              },
+              "source_title": {
+                "type": "string"
+              },
+              "publisher": {
+                "description": "e.g. TechCrunch, Reuters, the company name",
+                "type": "string"
+              },
+              "source_kind": {
+                "description": "company (its own site/blog) · press · registry (SEC) · database (YC, Crunchbase) · manual",
+                "type": "string",
+                "enum": [
+                  "company",
+                  "press",
+                  "registry",
+                  "database",
+                  "ats",
+                  "feed",
+                  "manual"
+                ]
+              },
+              "published": {
+                "type": "string",
+                "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+              },
+              "retrieved": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "description": "The day you opened the page"
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "high",
+                  "medium",
+                  "low"
+                ],
+                "description": "high: company, lead investor or filing states it · medium: one press article, database or search snippet · low: not allowed in staging"
+              },
+              "quote": {
+                "description": "The sentence on the page that states the fact",
+                "type": "string",
+                "maxLength": 400
+              }
+            },
+            "required": [
+              "how",
+              "source_url",
+              "retrieved",
+              "confidence"
+            ],
+            "additionalProperties": false
+          },
+          "funds": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "vintage": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "size_usd_m": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "focus": {
+                  "type": "string"
+                },
+                "notes": {
+                  "description": "Verify notes: doubts, contradictions, things to re-check. Go to review, never shown",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "text": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                      },
+                      "source_url": {
+                        "type": "string",
+                        "format": "uri"
+                      }
+                    },
+                    "required": [
+                      "text"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "source_url": {
+                  "type": "string",
+                  "format": "uri",
+                  "description": "The page you opened that states this fact"
+                },
+                "source_title": {
+                  "type": "string"
+                },
+                "publisher": {
+                  "description": "e.g. TechCrunch, Reuters, the company name",
+                  "type": "string"
+                },
+                "source_kind": {
+                  "description": "company (its own site/blog) · press · registry (SEC) · database (YC, Crunchbase) · manual",
+                  "type": "string",
+                  "enum": [
+                    "company",
+                    "press",
+                    "registry",
+                    "database",
+                    "ats",
+                    "feed",
+                    "manual"
+                  ]
+                },
+                "published": {
+                  "type": "string",
+                  "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+                },
+                "retrieved": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                  "description": "The day you opened the page"
+                },
+                "confidence": {
+                  "type": "string",
+                  "enum": [
+                    "high",
+                    "medium",
+                    "low"
+                  ],
+                  "description": "high: company, lead investor or filing states it · medium: one press article, database or search snippet · low: not allowed in staging"
+                },
+                "quote": {
+                  "description": "The sentence on the page that states the fact",
+                  "type": "string",
+                  "maxLength": 400
+                }
+              },
+              "required": [
+                "name",
+                "source_url",
+                "retrieved",
+                "confidence"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "programs": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "accelerator",
+                    "fellowship",
+                    "scout",
+                    "course",
+                    "residency",
+                    "grant",
+                    "studio",
+                    "other"
+                  ]
+                },
+                "about": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "terms": {
+                  "type": "string"
+                },
+                "length": {
+                  "type": "string"
+                },
+                "cohort": {
+                  "type": "string"
+                },
+                "deadline": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "notes": {
+                  "description": "Verify notes: doubts, contradictions, things to re-check. Go to review, never shown",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "text": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                      },
+                      "source_url": {
+                        "type": "string",
+                        "format": "uri"
+                      }
+                    },
+                    "required": [
+                      "text"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "source_url": {
+                  "type": "string",
+                  "format": "uri",
+                  "description": "The page you opened that states this fact"
+                },
+                "source_title": {
+                  "type": "string"
+                },
+                "publisher": {
+                  "description": "e.g. TechCrunch, Reuters, the company name",
+                  "type": "string"
+                },
+                "source_kind": {
+                  "description": "company (its own site/blog) · press · registry (SEC) · database (YC, Crunchbase) · manual",
+                  "type": "string",
+                  "enum": [
+                    "company",
+                    "press",
+                    "registry",
+                    "database",
+                    "ats",
+                    "feed",
+                    "manual"
+                  ]
+                },
+                "published": {
+                  "type": "string",
+                  "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+                },
+                "retrieved": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                  "description": "The day you opened the page"
+                },
+                "confidence": {
+                  "type": "string",
+                  "enum": [
+                    "high",
+                    "medium",
+                    "low"
+                  ],
+                  "description": "high: company, lead investor or filing states it · medium: one press article, database or search snippet · low: not allowed in staging"
+                },
+                "quote": {
+                  "description": "The sentence on the page that states the fact",
+                  "type": "string",
+                  "maxLength": 400
+                }
+              },
+              "required": [
+                "name",
+                "kind",
+                "about",
+                "source_url",
+                "retrieved",
+                "confidence"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "team": {
+            "default": [],
+            "description": "Partners and investing team as the firm's own team page lists them",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "role": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "focus": {
+                  "type": "string"
+                },
+                "notes": {
+                  "description": "Verify notes: doubts, contradictions, things to re-check. Go to review, never shown",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "text": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                      },
+                      "source_url": {
+                        "type": "string",
+                        "format": "uri"
+                      }
+                    },
+                    "required": [
+                      "text"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "source_url": {
+                  "type": "string",
+                  "format": "uri",
+                  "description": "The page you opened that states this fact"
+                },
+                "source_title": {
+                  "type": "string"
+                },
+                "publisher": {
+                  "description": "e.g. TechCrunch, Reuters, the company name",
+                  "type": "string"
+                },
+                "source_kind": {
+                  "description": "company (its own site/blog) · press · registry (SEC) · database (YC, Crunchbase) · manual",
+                  "type": "string",
+                  "enum": [
+                    "company",
+                    "press",
+                    "registry",
+                    "database",
+                    "ats",
+                    "feed",
+                    "manual"
+                  ]
+                },
+                "published": {
+                  "type": "string",
+                  "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+                },
+                "retrieved": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                  "description": "The day you opened the page"
+                },
+                "confidence": {
+                  "type": "string",
+                  "enum": [
+                    "high",
+                    "medium",
+                    "low"
+                  ],
+                  "description": "high: company, lead investor or filing states it · medium: one press article, database or search snippet · low: not allowed in staging"
+                },
+                "quote": {
+                  "description": "The sentence on the page that states the fact",
+                  "type": "string",
+                  "maxLength": 400
+                },
+                "linkedin": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "notes": {
+                      "description": "Verify notes: doubts, contradictions, things to re-check. Go to review, never shown",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "text": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 300
+                          },
+                          "source_url": {
+                            "type": "string",
+                            "format": "uri"
+                          }
+                        },
+                        "required": [
+                          "text"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "source_url": {
+                      "type": "string",
+                      "format": "uri",
+                      "description": "The page you opened that states this fact"
+                    },
+                    "source_title": {
+                      "type": "string"
+                    },
+                    "publisher": {
+                      "description": "e.g. TechCrunch, Reuters, the company name",
+                      "type": "string"
+                    },
+                    "source_kind": {
+                      "description": "company (its own site/blog) · press · registry (SEC) · database (YC, Crunchbase) · manual",
+                      "type": "string",
+                      "enum": [
+                        "company",
+                        "press",
+                        "registry",
+                        "database",
+                        "ats",
+                        "feed",
+                        "manual"
+                      ]
+                    },
+                    "published": {
+                      "type": "string",
+                      "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+                    },
+                    "retrieved": {
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                      "description": "The day you opened the page"
+                    },
+                    "confidence": {
+                      "type": "string",
+                      "enum": [
+                        "high",
+                        "medium",
+                        "low"
+                      ],
+                      "description": "high: company, lead investor or filing states it · medium: one press article, database or search snippet · low: not allowed in staging"
+                    },
+                    "quote": {
+                      "description": "The sentence on the page that states the fact",
+                      "type": "string",
+                      "maxLength": 400
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "source_url",
+                    "retrieved",
+                    "confidence"
+                  ],
+                  "additionalProperties": false
+                },
+                "x": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "notes": {
+                      "description": "Verify notes: doubts, contradictions, things to re-check. Go to review, never shown",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "text": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 300
+                          },
+                          "source_url": {
+                            "type": "string",
+                            "format": "uri"
+                          }
+                        },
+                        "required": [
+                          "text"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "source_url": {
+                      "type": "string",
+                      "format": "uri",
+                      "description": "The page you opened that states this fact"
+                    },
+                    "source_title": {
+                      "type": "string"
+                    },
+                    "publisher": {
+                      "description": "e.g. TechCrunch, Reuters, the company name",
+                      "type": "string"
+                    },
+                    "source_kind": {
+                      "description": "company (its own site/blog) · press · registry (SEC) · database (YC, Crunchbase) · manual",
+                      "type": "string",
+                      "enum": [
+                        "company",
+                        "press",
+                        "registry",
+                        "database",
+                        "ats",
+                        "feed",
+                        "manual"
+                      ]
+                    },
+                    "published": {
+                      "type": "string",
+                      "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+                    },
+                    "retrieved": {
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                      "description": "The day you opened the page"
+                    },
+                    "confidence": {
+                      "type": "string",
+                      "enum": [
+                        "high",
+                        "medium",
+                        "low"
+                      ],
+                      "description": "high: company, lead investor or filing states it · medium: one press article, database or search snippet · low: not allowed in staging"
+                    },
+                    "quote": {
+                      "description": "The sentence on the page that states the fact",
+                      "type": "string",
+                      "maxLength": 400
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "source_url",
+                    "retrieved",
+                    "confidence"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "name",
+                "role",
+                "source_url",
+                "retrieved",
+                "confidence"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name"
         ],
         "additionalProperties": false
       }

@@ -1,5 +1,5 @@
 import { Bell, Download, Filter, Plus, SlidersHorizontal, Star, X } from "lucide-react";
-import { ChipGroup, Pagination, Segmented, StarToggle } from "@/design/interactive";
+import { ChipGroup, Pagination, Segmented, StarToggle, Tabs } from "@/design/interactive";
 import { Card } from "@/design/ui-page";
 import { Button, Delta, Grid, IconButton, ProfileLinks, Identity, Logo, AvatarStack, Pill, Row, SearchField, StageBadge, STAGES, Text, Tooltip } from "@/design/ui";
 import { SECTORS } from "./data";
@@ -44,6 +44,9 @@ export function Controls() {
         </Specimen>
         <Specimen name="SearchField">
           <SearchField placeholder="Search 1,325 companies, investors" />
+        </Specimen>
+        <Specimen name="Tabs · one view at a time">
+          <Tabs label="Firm view" tabs={[{ label: "Overview", content: <Text size="small" tone="muted">About, programs, activity, co-investors</Text> }, { label: "Portfolio", content: <Text size="small" tone="muted">Deals table, 20 per page</Text> }]} />
         </Specimen>
         <Specimen name="Segmented · ≤8 choices are buttons">
           <Row wrap gap={3}>
