@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: sofi-a
 name: Sofía
 one_liner: Online health insurance plans for employees, families and individuals in Mexico
@@ -12,10 +12,13 @@ tags:
   - health-insurance
   - mexico
 founded: 2018
+hq: Mexico City
+stage: Undisclosed
 logo:
   file: logos/startups/sofi-a.png
   source_url: https://cdn.prod.website-files.com/630e3b76fb8990e10c16240e/6340894933cc7017c266f81a_Sabi_256x256.png
   retrieved: 2026-11-18
+total_raised_usd_m: 38.8
 links:
   website: https://www.sofiasalud.com/
   x: https://twitter.com/SOMOSSOFIA
@@ -30,12 +33,14 @@ found_via:
 review:
   - "note: Site names founders Arturo Sánchez Correa, Manuel Andere, Sebastián Jiménez. (https://www.sofiasalud.com/)"
   - "note: Feed does not confirm this is sofiasalud.com; investors not stated. (https://news.google.com/rss/search?q=Sofia+Salud+Mexico+health+insurance+raises)"
-  - "not promoted: no inclusion signal"
+  - "note: Total conflicts: Caplight $46.3M, Seedtable only the $13.5M round, ZoomInfo $19M. Gunderson page states no amount for the 2026-05 round. (https://www.caplight.com/company/sofia)"
 field_sources:
   description: sofi-a
   founded: sofi-a
   links.x: sofi-a
   links.linkedin: sofi-a
+  total_raised_usd_m: cb-insights
+  hq: techcrunch-2020-11
 people:
   - person: arturo-sa-nchez-correa
     role: Founder
@@ -53,6 +58,15 @@ people:
     source: sofi-a
     confidence: high
 rounds:
+  - round: Other
+    date: 2026-05-05
+    leads:
+      - kfund
+    investors:
+      - kayyak
+      - idb-lab
+    source: gunderson-dettmer-2026-05
+    confidence: medium
   - round: Other
     date: 2024-12-17
     amount_usd_m: 13.5
@@ -80,3 +94,23 @@ sources:
     kind: press
     published: 2024-12-17
     retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/sofia-salud/financials
+    title: https://www.cbinsights.com/company/sofia-salud/financials
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-19
+  techcrunch-2020-11:
+    url: https://techcrunch.com/2020/11/20/index-ventures-into-latin-america-to-back-sofia-a-mexico-city-based-telemedicine-and-health-insurer
+    title: https://techcrunch.com/2020/11/20/index-ventures-into-latin-america-to-back-sofia-a-mexico-city-based-telemedicine-and-health-insurer
+    publisher: TechCrunch
+    kind: press
+    published: 2020-11-20
+    retrieved: 2026-11-19
+  gunderson-dettmer-2026-05:
+    url: https://www.gunder.com/en/news-insights/client-news/mexico-based-sofia-announces-new-financing
+    title: Mexico-based Sofía Announces New Financing
+    publisher: Gunderson Dettmer
+    kind: press
+    published: 2026-05-05
+    retrieved: 2026-11-19

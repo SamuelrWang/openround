@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: spendesk
 name: Spendesk
 one_liner: Spend management platform for expenses, company cards and supplier invoices
@@ -13,12 +13,15 @@ tags:
   - cards
 founded: 2016
 hq: Paris
+stage: Series C
 logo:
   file: logos/startups/spendesk.png
   source_url: https://www.spendesk.com/android-chrome-512x512.png
   retrieved: 2026-11-18
 links:
   website: https://www.spendesk.com/
+  x: https://x.com/Spendesk
+  linkedin: https://www.linkedin.com/company/spendesk
 last_verified: 2026-11-17
 source: spendesk-com
 confidence: high
@@ -36,11 +39,14 @@ review:
   - "note: Partner.io/Preqin snippets name Thibaud Elzière instead of Bellion; Index Ventures page recorded. (https://www.indexventures.com/perspectives/spendesk-raises-e282ac8-million-to-expand-its-platform-for-all-company-purchases/)"
   - "note: Current CEO unconfirmed: CB Insights snippet lists Ardant, Getlatka snippet lists Axel Demazy."
   - "note: FinTech Futures (April 2020) reports co-founder departure. (https://www.fintechfutures.com/job-cuts-new-hires/spendesk-co-founder-departs-after-12-month-long-discussions)"
-  - "not promoted: no inclusion signal"
+  - "note: Series C is EUR100M per tech.eu; USD figure only from Law360 search snippet. Total EUR160M after Series C; unicorn (>EUR1B) at Jan 2022 extension led by Tiger Global, no USD valuation page opened. (https://tech.eu/2021/07/21/friend-of-finance-teams-far-and-wide-spendesk-raises-e100-million/)"
+  - "note: Series A 2018-01-29 is EUR8M per Index Ventures; no USD figure stated. (https://www.indexventures.com/perspectives/spendesk-raises-e282ac8-million-to-expand-its-platform-for-all-company-purchases/)"
 field_sources:
   founded: index-ventures
   description: index-ventures
   hq: index-ventures
+  links.x: spendesk-com
+  links.linkedin: spendesk-com
 people:
   - person: rodolphe-ardant
     role: Co-founder, CEO
@@ -66,8 +72,9 @@ rounds:
       - index-ventures
       - eight-roads-ventures
       - efounders
-    source: spendesk
-    confidence: high
+    source: law360-2021-07
+    confidence: medium
+    amount_usd_m: 118
   - round: Series A
     date: 2018-01-29
     leads:
@@ -98,3 +105,10 @@ sources:
     publisher: Spendesk
     kind: company
     retrieved: 2026-11-18
+  law360-2021-07:
+    url: https://www.law360.com/articles/1405294
+    title: Biz Expense Management Co. Raises EUR100M In Series C
+    publisher: Law360
+    kind: press
+    published: 2021-07-21
+    retrieved: 2026-11-19
