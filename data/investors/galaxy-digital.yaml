@@ -1,9 +1,30 @@
 # yaml-language-server: $schema=../../schemas/investor.schema.json
 id: galaxy-digital
 name: Galaxy Digital
-type: vc
+type: other
+one_liner: Public digital-asset and AI data-center company that also invests in blockchain startups.
+description: |-
+  Galaxy, also known as Galaxy Digital, is a publicly traded digital assets and AI infrastructure company (Nasdaq: GLXY). Its digital assets business covers trading, lending, asset management, custody and staking, and it has a data centers business for AI infrastructure.
+
+  Its venture investing is done through Galaxy Ventures, whose first outside-capital fund closed at over $175M in June 2025.
+hq: New York, NY
+founded: 2018
+links:
+  website: https://www.galaxy.com/
 source: talos-2021-05
 confidence: high
+field_sources:
+  links.website: galaxy
+  type: galaxy
+  one_liner: galaxy
+  description: galaxy-2
+  hq: galaxy-2
+  founded: galaxy-2
+review:
+  - "alt: type = vc (https://talos.com/2021/05/27/talos-raises-40-million-series-a/)"
+  - "note: Public company (Nasdaq/TSX: GLXY), not a pure VC; type set to other. Its venture arm Galaxy Ventures has its own investor file (galaxy-ventures); Galaxy Ventures Fund I ($175M+, 2025) not put on this record. Also check investors/galaxy.yaml for same firm. (https://www.galaxy.com/newsroom/galaxy-announces-final-close-of-galaxy-ventures-fund-i)"
+  - "note: Identity: Talos Series A release names Galaxy Digital as investor. (https://talos.com/2021/05/27/talos-raises-40-million-series-a/)"
+  - "note: Team page and programs not found on pages opened."
 sources:
   talos-2021-05:
     url: https://talos.com/2021/05/27/talos-raises-40-million-series-a/
@@ -12,3 +33,15 @@ sources:
     kind: company
     published: 2021-05-27
     retrieved: 2026-11-18
+  galaxy:
+    url: https://www.galaxy.com/
+    title: https://www.galaxy.com/
+    publisher: Galaxy
+    kind: company
+    retrieved: 2026-11-19
+  galaxy-2:
+    url: https://www.galaxy.com/about
+    title: https://www.galaxy.com/about
+    publisher: Galaxy
+    kind: company
+    retrieved: 2026-11-19
