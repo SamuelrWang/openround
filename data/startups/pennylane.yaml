@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: pennylane
 name: Pennylane
 one_liner: All-in-one financial management and accounting platform for French businesses and account…
@@ -12,14 +12,19 @@ tags:
   - accounting
   - france
 founded: 2020
+hq: Paris
+stage: Undisclosed
 logo:
   file: logos/startups/pennylane.png
   source_url: https://www.google.com/s2/favicons?domain=www.pennylane.com&sz=128
   retrieved: 2026-11-18
+valuation_usd_m: 4250
+total_raised_usd_m: 460.29
 links:
   website: https://www.pennylane.com/
   linkedin: https://www.linkedin.com/company/pennylaneaccounting
   youtube: https://www.youtube.com/@pennylane-comptabilite
+  x: https://twitter.com/Pennylane_tech
 ats:
   type: ashby
   board: pennylane
@@ -41,12 +46,17 @@ review:
   - "note: EUR 175M, no USD figure on page. Valuation $4.25 billion per Bloomberg (via Pulse 2.0), basis not stated; Sifted snippet says EUR 3.6bn. (https://www.bloomberg.com/news/articles/2026-01-20/tcv-blackstone-back-startup-pennylane-at-4-25-billion-value)"
   - "note: Search snippets name more co-founders (e.g. Quentin de Metz, Alexandre Roquoplo, Felix Blossier, Tancrede Besnard) but no opened page confirmed them; not recorded."
   - "note: Other sources (search snippets, not opened) date the company formation to late 2019 with public launch in 2020."
-  - "not promoted: no inclusion signal"
+  - "note: Sifted reports total funding nearly EUR 360M. (https://sifted.eu/articles/pennylane-raises-175m-series-e)"
+  - "note: Series E, EUR 175M (about $204M); Bloomberg says 'at $4.25B value' (basis not stated; post assumed from wording). (https://www.bloomberg.com/news/articles/2026-01-20/tcv-blackstone-back-startup-pennylane-at-4-25-billion-value)"
 field_sources:
   founded: capitalg
   description: capitalg
   links.linkedin: pennylane
   links.youtube: pennylane-com
+  valuation_usd_m: siliconangle-2026-01
+  total_raised_usd_m: cb-insights
+  hq: sifted
+  links.x: pennylane-com
 people:
   - person: arthur-waller
     role: Co-founder and CEO
@@ -64,8 +74,11 @@ rounds:
       - dst-global
       - capitalg
       - meritech-capital
-    source: pulse-2-0
+    source: siliconangle-2026-01
     confidence: medium
+    amount_usd_m: 204
+    valuation_usd_m: 4250
+    valuation_basis: post
   - round: Other
     date: 2025-04-07
     leads:
@@ -107,3 +120,22 @@ sources:
     publisher: Pulse 2.0
     kind: press
     retrieved: 2026-11-18
+  siliconangle-2026-01:
+    url: https://siliconangle.com/2026/01/20/accounting-software-startup-pennylane-raises-204m-reported-4-25b-valuation/
+    title: https://siliconangle.com/2026/01/20/accounting-software-startup-pennylane-raises-204m-reported-4-25b-valuation/
+    publisher: SiliconANGLE
+    kind: press
+    published: 2026-01-20
+    retrieved: 2026-11-19
+  cb-insights:
+    url: https://www.cbinsights.com/company/pennylane/financials
+    title: https://www.cbinsights.com/company/pennylane/financials
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-19
+  sifted:
+    url: https://sifted.eu/articles/pennylane-raises-175m-series-e
+    title: https://sifted.eu/articles/pennylane-raises-175m-series-e
+    publisher: Sifted
+    kind: press
+    retrieved: 2026-11-19
