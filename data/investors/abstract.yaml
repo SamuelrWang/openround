@@ -1,15 +1,37 @@
 # yaml-language-server: $schema=../../schemas/investor.schema.json
 id: abstract
 name: Abstract
-type: other
+type: vc
+one_liner: Sector-agnostic seed and early-stage venture capital firm based in San Francisco.
+description: Abstract is a venture capital firm based in San Francisco that backs seed and early-stage companies across sectors. The firm states $3.5 billion in assets under management.
+hq: San Francisco, CA
+aum_usd_m: 3500
 logo:
   file: logos/investors/abstract.svg
   source_url: https://www.abstract.com/wp-content/themes/abstractvc-dist/src/img/favicons/favicon.svg
   retrieved: 2026-11-18
 links:
-  website: https://www.abstractvc.com/
+  website: https://www.abstract.com/
 source: pulse-2-0-2026-10
 confidence: medium
+field_sources:
+  links.website: abstract
+  type: abstract
+  one_liner: abstract
+  description: abstract
+  hq: abstract
+  aum_usd_m: abstract
+review:
+  - "alt: links.website = https://www.abstractvc.com/ (https://pulse2.com/general-compute-raises-100-million-series-a-to-build-inference-cloud-for-alternative-ai-chips/)"
+  - "alt: type = other (https://pulse2.com/general-compute-raises-100-million-series-a-to-build-inference-cloud-for-alternative-ai-chips/)"
+  - "note: file website abstractvc.com redirects (301) to abstract.com; staged real site (https://www.abstractvc.com/)"
+thesis:
+  stages:
+    - Seed
+  sectors:
+    - sector-agnostic
+  source: abstract
+  confidence: high
 reputation_tier: 3
 tier_reason: "computed from data/startups: led 1 rounds, in 2; no ranking, no fund ≥ $100M"
 sources:
@@ -20,3 +42,9 @@ sources:
     kind: press
     published: 2026-10-31
     retrieved: 2026-11-17
+  abstract:
+    url: http://abstract.com/
+    title: http://abstract.com/
+    publisher: Abstract
+    kind: company
+    retrieved: 2026-11-19
