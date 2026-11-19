@@ -2,8 +2,29 @@
 id: wcm-investment-management
 name: WCM Investment Management
 type: other
+one_liner: Independent employee-owned asset manager focused on global growth equity
+description: |-
+  WCM Investment Management is an independent asset management firm with broad-based employee ownership. It runs actively managed international and global growth equity strategies built around moat trajectory, company culture and portfolio construction.
+
+  It is headquartered in Laguna Beach, California and was founded in 1976, per Natixis, its affiliate.
+hq: Laguna Beach, CA
+founded: 1976
+aum_usd_m: 133900
+links:
+  website: https://www.wcminvest.com/
 source: clickhouse-2026-01
 confidence: high
+field_sources:
+  links.website: wcm-investment-management
+  type: wcm-investment-management
+  one_liner: wcm-investment-management
+  description: natixis-investment-managers
+  hq: natixis-investment-managers
+  founded: natixis-investment-managers
+  aum_usd_m: natixis-investment-managers
+review:
+  - "note: Public-markets asset manager (listed as a participant alongside T. Rowe Price accounts in ClickHouse Series D), not a venture fund. (https://clickhouse.com/blog/clickhouse-raises-400-million-series-d-acquires-langfuse-launches-postgres)"
+  - "note: AUM differs by source: Natixis international page $133.90B at 30 Jun 2026 (staged); search results also showed other figures (unopened). Possibly same firm as investors/wcm.yaml (named 'WCM' in Scale AI Series F). (https://www.im.natixis.com/intl/investment-managers-and-capabilities/wcm-investment-management)"
 reputation_tier: 3
 tier_reason: "computed from data/startups: led 0 rounds, in 2; no ranking, no fund ≥ $100M"
 sources:
@@ -14,3 +35,15 @@ sources:
     kind: company
     published: 2026-01-16
     retrieved: 2026-11-17
+  wcm-investment-management:
+    url: https://www.wcminvest.com/
+    title: https://www.wcminvest.com/
+    publisher: WCM Investment Management
+    kind: company
+    retrieved: 2026-11-19
+  natixis-investment-managers:
+    url: https://www.im.natixis.com/intl/investment-managers-and-capabilities/wcm-investment-management
+    title: https://www.im.natixis.com/intl/investment-managers-and-capabilities/wcm-investment-management
+    publisher: Natixis Investment Managers
+    kind: company
+    retrieved: 2026-11-19
