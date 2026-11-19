@@ -1,9 +1,25 @@
 # yaml-language-server: $schema=../../schemas/investor.schema.json
 id: general-catalyst-customer-value-fund
 name: General Catalyst Customer Value Fund
-type: vc
+type: other
+one_liner: General Catalyst financing vehicle that funds sales and marketing for growth-stage companies.
+description: |-
+  The Customer Value Fund (CVF) is a General Catalyst growth-stage capital solution that goes beyond equity or debt, aimed at companies that have reached product-market fit and want to acquire customers at scale.
+
+  It is co-headed at General Catalyst by K.V. Mohan and Pranav Singhvi.
+links:
+  website: https://www.generalcatalyst.com/capital
 source: siliconangle-2025-10
 confidence: medium
+field_sources:
+  links.website: general-catalyst
+  type: general-catalyst-2
+  one_liner: general-catalyst-2
+  description: general-catalyst-2
+review:
+  - "alt: type = vc (https://siliconangle.com/2025/10/23/chainguard-secures-280m-expand-trusted-open-source-software-platform/)"
+  - "note: Duplicate: investors/general-catalyst-s-customer-value-fund.yaml is the same vehicle (Function release names 'General Catalyst's Customer Value Fund'). It is an arm of investors/general-catalyst.yaml. (https://www.generalcatalyst.com/capital)"
+  - "note: Fund size/investor counts (e.g. $1.12B sold to 24 investors per an SEC-filing-based report) only on a page that returned 403; not staged. No team page, pitch page or programs found; co-heads K.V. Mohan and Pranav Singhvi per Mohan's page. (https://www.generalcatalyst.com/team/kv-mohan)"
 sources:
   siliconangle-2025-10:
     url: https://siliconangle.com/2025/10/23/chainguard-secures-280m-expand-trusted-open-source-software-platform/
@@ -12,3 +28,15 @@ sources:
     kind: press
     published: 2025-10-23
     retrieved: 2026-11-18
+  general-catalyst:
+    url: https://www.generalcatalyst.com/capital
+    title: https://www.generalcatalyst.com/capital
+    publisher: General Catalyst
+    kind: company
+    retrieved: 2026-11-19
+  general-catalyst-2:
+    url: https://www.generalcatalyst.com/team/kv-mohan
+    title: https://www.generalcatalyst.com/team/kv-mohan
+    publisher: General Catalyst
+    kind: company
+    retrieved: 2026-11-19
