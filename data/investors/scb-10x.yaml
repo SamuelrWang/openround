@@ -1,9 +1,54 @@
 # yaml-language-server: $schema=../../schemas/investor.schema.json
 id: scb-10x
 name: SCB 10x
-type: vc
+type: cvc
+one_liner: Venture capital arm of SCBX group investing in AI, blockchain and fintech startups.
+description: |-
+  SCB 10X is the venture capital arm of SCBX group. It invests globally in early and growth stage startups building in AI, blockchain and fintech.
+
+  Its site cites a track record since 2016 and over $500 million invested globally.
+hq: Bangkok, Thailand
+links:
+  website: https://www.scb10x.com/
+  x: https://twitter.com/SCB10X_OFFICIAL
+  linkedin: https://www.linkedin.com/company/scb10x/
 source: talos-2022-05
 confidence: high
+field_sources:
+  links.website: scb-10x
+  type: scb-10x
+  one_liner: scb-10x
+  description: scb-10x-2
+  hq: scb-10x-3
+  links.x: scb-10x
+  links.linkedin: scb-10x
+  portfolio_url: scb-10x
+review:
+  - "alt: type = vc (https://talos.com/2022/05/10/talos-raises-105-million-series-b-funding-round/)"
+  - "note: Team page lists Venture Capital Team, Management Team and Board headings but member names did not load in fetched text; team not staged. (https://www.scb10x.com/team)"
+  - "note: Possible overlap with investors/scb-digital-ventures.yaml (SCB Digital Ventures); not verified, not merged. (https://www.theblock.co/news/defi/2021-02-10-siam-bank-vc-50-million-blockchain-defi-fund-94437)"
+  - "note: Type changed to cvc: site calls it the venture capital arm of SCBX group. (https://www.scb10x.com/)"
+thesis:
+  sectors:
+    - ai
+    - blockchain
+    - fintech
+  geography: Global
+  source: scb-10x-2
+  confidence: high
+pitch:
+  how: Contact VC Team link on the contact page
+  url: https://www.scb10x.com/contact
+  source: scb-10x-3
+  confidence: high
+funds:
+  - name: Blockchain, DeFi and digital assets fund
+    vintage: 2021
+    size_usd_m: 50
+    focus: Early and growth-stage blockchain, DeFi and digital asset startups
+    source: the-block
+    confidence: high
+portfolio_url: https://www.scb10x.com/venture-capital/portfolio
 sources:
   talos-2022-05:
     url: https://talos.com/2022/05/10/talos-raises-105-million-series-b-funding-round/
@@ -12,3 +57,27 @@ sources:
     kind: company
     published: 2022-05-10
     retrieved: 2026-11-18
+  scb-10x:
+    url: https://www.scb10x.com/
+    title: https://www.scb10x.com/
+    publisher: SCB 10X
+    kind: company
+    retrieved: 2026-11-19
+  scb-10x-2:
+    url: https://www.scb10x.com/venture-capital/portfolio
+    title: https://www.scb10x.com/venture-capital/portfolio
+    publisher: SCB 10X
+    kind: company
+    retrieved: 2026-11-19
+  scb-10x-3:
+    url: https://www.scb10x.com/contact
+    title: https://www.scb10x.com/contact
+    publisher: SCB 10X
+    kind: company
+    retrieved: 2026-11-19
+  the-block:
+    url: https://www.theblock.co/news/defi/2021-02-10-siam-bank-vc-50-million-blockchain-defi-fund-94437
+    title: https://www.theblock.co/news/defi/2021-02-10-siam-bank-vc-50-million-blockchain-defi-fund-94437
+    publisher: The Block
+    kind: press
+    retrieved: 2026-11-19
