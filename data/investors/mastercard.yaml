@@ -2,8 +2,24 @@
 id: mastercard
 name: Mastercard
 type: cvc
+hq: Purchase, NY
+founded: 1966
 source: first-seen
 confidence: medium
+field_sources:
+  hq: wikipedia
+  founded: wikipedia
+review:
+  - "note: mastercard.com returned HTTP 403 to every fetch, so one_liner, description, team and pitch could not be written from the firm's own site. Program facts come from search result summaries of Start Path pages, not opened. Search also said Start Path runs since 2014. (https://www.mastercard.com/us/en/news-and-trends/press/2025/september/mastercard-welcomes-11-startups-to-start-path%E2%80%99s-emerging-fintech-program.html)"
+programs:
+  - name: Mastercard Start Path
+    kind: other
+    about: Startup engagement program for growth-stage fintech companies, about six months, run with Mastercard product teams.
+    terms: Mastercard may take an option to invest in some selected startups; not guaranteed
+    length: About 6 months
+    url: https://www.mastercard.com/startpath
+    source: mastercard-com
+    confidence: medium
 reputation_tier: 1
 tier_reason: on GCV Powerlist 2025
 tier_source: first-seen
@@ -14,3 +30,14 @@ sources:
     publisher: GCV Powerlist 2025
     kind: database
     retrieved: 2026-11-18
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/Mastercard
+    title: https://en.wikipedia.org/wiki/Mastercard
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-19
+  mastercard-com:
+    url: https://www.mastercard.com/us/en/news-and-trends/press/2025/september/mastercard-welcomes-11-startups-to-start-path%E2%80%99s-emerging-fintech-program.html
+    title: https://www.mastercard.com/us/en/news-and-trends/press/2025/september/mastercard-welcomes-11-startups-to-start-path%E2%80%99s-emerging-fintech-program.html
+    kind: press
+    retrieved: 2026-11-19
