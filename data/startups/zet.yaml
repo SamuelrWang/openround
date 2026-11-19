@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: zet
 name: ZET
 one_liner: FD-backed credit card app for building a 750+ credit score
@@ -13,6 +13,7 @@ tags:
   - india
 founded: 2019
 hq: Bengaluru
+stage: Series A
 logo:
   file: logos/startups/zet.png
   source_url: https://framerusercontent.com/images/4BnHFThhxqTQIPMEPTZBIS5Yco.png
@@ -31,7 +32,8 @@ review:
   - "note: Founded year not found on any page opened. (https://zetapp.in/)"
   - "note: Series A $13M (March/April 2022) appears only on an aggregator page with template placeholders; not recorded. CB Insights lists seed rounds 2020-2021 without amounts. Investors named: Surge, WaterBridge Ventures, General Catalyst, Nexus. Co-founders Manish Shara and Yash Desai. (https://www.ipoplatform.com/startup-business-funding/vistas-technolabs-private-limited/102730)"
   - "note: Formerly OneCode, rebranded as ZET. (https://www.afaqs.com/news/mktg/fintech-platform-onecode-rebrands-itself-as-zet)"
-  - "not promoted: no sourced round"
+  - "note: OneCode is the former name of ZET (same website zetapp.in per Peak XV page https://surge.peakxv.com/companies/zet). Dates from search-result summaries; Series A exact day unverified. (https://inc42.com/buzz/fintech-startup-onecode-raises-13mn-in-series-a-round-led-by-general-catalyst)"
+  - "note: Co-founders Yash Desai and Manish Shara per Peak XV Surge page. (https://surge.peakxv.com/companies/zet)"
 field_sources:
   description: zetapp-in
   hq: banking-frontiers-via-google-news
@@ -46,6 +48,27 @@ people:
     role: Co-founder
     founder: true
     source: afaqs
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2022-03-31
+    amount_usd_m: 13
+    leads:
+      - general-catalyst
+    investors:
+      - surge
+      - nexus-venture-partners
+      - waterbridge-ventures
+    source: inc42
+    confidence: medium
+  - round: Seed
+    date: 2021-07
+    amount_usd_m: 5
+    leads:
+      - surge
+      - nexus-venture-partners
+    investors: []
+    source: yourstory
     confidence: medium
 sources:
   zetapp-in:
@@ -66,3 +89,15 @@ sources:
     publisher: afaqs
     kind: press
     retrieved: 2026-11-18
+  yourstory:
+    url: https://yourstory.com/2021/07/funding-alert-onecode-sequoia-surge-nexus-venture-partners/amp
+    title: "[Funding alert] OneCode raises $5M led by Sequoia's Surge and Nexus Venture Partners"
+    publisher: YourStory
+    kind: press
+    retrieved: 2026-11-19
+  inc42:
+    url: https://inc42.com/buzz/fintech-startup-onecode-raises-13mn-in-series-a-round-led-by-general-catalyst
+    title: Fintech Startup OneCode Raises $13Mn In Series A Round Led By General Catalyst
+    publisher: Inc42
+    kind: press
+    retrieved: 2026-11-19
