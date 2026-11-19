@@ -1,9 +1,40 @@
 # yaml-language-server: $schema=../../schemas/investor.schema.json
 id: viking-global-investors
 name: Viking Global Investors
-type: vc
+type: other
+one_liner: Global investment firm running public equity, private equity and credit strategies.
+description: |-
+  Viking Global Investors LP is a global investment firm that invests in public equity, private equity, and credit and structured capital, using a long-term, fundamental, research-based approach.
+
+  The firm was founded in 1999 and lists offices in Stamford, London, New York and San Francisco.
+offices:
+  - Stamford, CT
+  - London
+  - New York, NY
+  - San Francisco, CA
+founded: 1999
+aum_usd_m: 54000
 source: agility-pr-2019-12
 confidence: high
+field_sources:
+  type: vikingglobal-com
+  one_liner: vikingglobal-com
+  description: vikingglobal-com-2
+  offices: vikingglobal-com-3
+  founded: vikingglobal-com-2
+  aum_usd_m: vikingglobal-com
+review:
+  - "alt: type = vc (https://www.agilitypr.com/pr-agency-news/iterable-raises-60-million-to-accelerate-enterprise-adoption-of-the-modern-growth-stack/)"
+  - "note: Record's first-seen source (Iterable $60M Series D, led by Viking Global Investors) confirms the investor; the firm is a hedge fund / global investment firm, not a classic VC, so type set to other. (https://www.agilitypr.com/pr-agency-news/iterable-raises-60-million-to-accelerate-enterprise-adoption-of-the-modern-growth-stack/)"
+  - "note: Site names no HQ; lists offices Stamford, London, New York, San Francisco. hq left empty. Bloomberg (headline only, paywalled, not opened) reports 2022 plan for a ~$1B structured equity fund; not staged. (https://vikingglobal.com/contact-us/)"
+  - "note: No programs found on site or in search. No pitch process: site says it does not solicit capital via social media; no process for companies seeking investment described. (https://vikingglobal.com/contact-us/)"
+thesis:
+  sectors:
+    - public equity
+    - private equity
+    - credit and structured capital
+  source: vikingglobal-com
+  confidence: high
 sources:
   agility-pr-2019-12:
     url: https://www.agilitypr.com/pr-agency-news/iterable-raises-60-million-to-accelerate-enterprise-adoption-of-the-modern-growth-stack/
@@ -12,3 +43,18 @@ sources:
     kind: press
     published: 2019-12-12
     retrieved: 2026-11-18
+  vikingglobal-com:
+    url: https://www.vikingglobal.com
+    title: https://www.vikingglobal.com
+    kind: company
+    retrieved: 2026-11-19
+  vikingglobal-com-2:
+    url: https://vikingglobal.com/about-us/
+    title: https://vikingglobal.com/about-us/
+    kind: company
+    retrieved: 2026-11-19
+  vikingglobal-com-3:
+    url: https://vikingglobal.com/contact-us/
+    title: https://vikingglobal.com/contact-us/
+    kind: company
+    retrieved: 2026-11-19

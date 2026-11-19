@@ -2,8 +2,67 @@
 id: advent-international
 name: Advent International
 type: vc
+one_liner: Global private equity investor focused on five sectors, from buyouts to growth equity.
+description: |-
+  Advent International is a global private equity investor that invests across business and financial services, consumer, healthcare, industrial and technology, in minority, growth and large majority deals alongside local investment teams.
+
+  It was founded in 1984 in Boston by Peter Brooke and a team of five, and reports $109 billion in assets under management as of June 30, 2026, including advisory clients and co-investment vehicles.
+offices:
+  - Boston, MA
+  - New York, NY
+  - Palo Alto, CA
+  - London
+  - Frankfurt
+  - Paris
+  - Madrid
+  - Milan
+  - Luxembourg
+  - Mexico City
+  - São Paulo
+  - Bogotá
+  - Sydney
+  - Tokyo
+  - Hong Kong
+  - Shanghai
+  - Mumbai
+  - Abu Dhabi
+founded: 1984
+aum_usd_m: 109000
 source: salt-security-2021-05
 confidence: high
+field_sources:
+  one_liner: adventinternational-com
+  description: adventinternational-com
+  offices: adventinternational-com-2
+  founded: adventinternational-com
+  aum_usd_m: adventinternational-com
+review:
+  - "note: First-seen source (Salt Security Series C) says round led by Advent International through Advent Tech; site adventinternational.com is a global private equity firm, consistent. Possible same firm as investors/advent.yaml (not verified here). (https://salt.security/press-releases/salt-security-raises-70-million-in-series-c-funding-to-expand-global-operations-and-meet-surging-demand-for-api-security)"
+  - "note: Firm is a large private equity (buyout) investor, not a venture fund; type vc in file left as-is since no listed type is 'private equity'. Site does not label a headquarters; Boston is listed as US office and founding city. hq left empty. (https://www.adventinternational.com/about-us/)"
+  - "note: GPE X $25B (2022) appears in search results (law360/BusinessWire, not opened) and is not staged. No startup program found; only portfolio-exec and staff programs per search. (https://www.adventinternational.com/about-us/)"
+thesis:
+  stages:
+    - Growth
+  sectors:
+    - business and financial services
+    - consumer
+    - healthcare
+    - industrial
+    - technology
+  source: adventinternational-com
+  confidence: high
+pitch:
+  how: No pitch process described; business inquiries via contact page
+  url: https://www.adventinternational.com/contact-us/
+  source: adventinternational-com-2
+  confidence: high
+funds:
+  - name: Advent International GPE IX
+    vintage: 2019
+    size_usd_m: 17500
+    focus: Global private equity
+    source: goodwinlaw-com
+    confidence: high
 sources:
   salt-security-2021-05:
     url: https://salt.security/press-releases/salt-security-raises-70-million-in-series-c-funding-to-expand-global-operations-and-meet-surging-demand-for-api-security
@@ -12,3 +71,18 @@ sources:
     kind: company
     published: 2021-05-26
     retrieved: 2026-11-18
+  adventinternational-com:
+    url: https://www.adventinternational.com/about-us/
+    title: https://www.adventinternational.com/about-us/
+    kind: company
+    retrieved: 2026-11-19
+  adventinternational-com-2:
+    url: https://www.adventinternational.com/contact-us/
+    title: https://www.adventinternational.com/contact-us/
+    kind: company
+    retrieved: 2026-11-19
+  goodwinlaw-com:
+    url: https://www.goodwinlaw.com/en/news-and-events/news/2019/06/06_06-advent-international-raises
+    title: https://www.goodwinlaw.com/en/news-and-events/news/2019/06/06_06-advent-international-raises
+    kind: press
+    retrieved: 2026-11-19
