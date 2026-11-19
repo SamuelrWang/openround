@@ -13,7 +13,7 @@
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { isMap, isSeq, parseDocument, type Document, YAMLMap, YAMLSeq } from "yaml";
+import { isMap, isSeq, parse as parseYaml, parseDocument, type Document, YAMLMap, YAMLSeq } from "yaml";
 import { INVESTOR_KEY_ORDER, InvestorFile } from "../src/data/files";
 import { get, host, insertKey, normName, plain, replaceBatchFounded, same, slug, sourceKey, type Prov } from "./lib/doc";
 import { altLine, beats, pickBest, provOf, type PickCtx } from "./lib/pick";
@@ -89,6 +89,14 @@ const investorBy = { host: new Map<string, string>(), name: new Map<string, stri
 for (const i of store.investors) {
   investorBy.name.set(normName(i.name), i.id);
   if (i.links.website) investorBy.host.set(host(i.links.website), i.id);
+}
+// Folded duplicates (data/investor-aliases.yaml): an old name resolves to the firm it was folded into, never a new file.
+{
+  const aliasPath = dataPath("investor-aliases.yaml");
+  if (existsSync(aliasPath)) {
+    const a = (parseYaml(readFileSync(aliasPath, "utf8")) ?? {}) as { aliases?: { name: string; id: string }[] };
+    for (const x of a.aliases ?? []) if (!investorBy.name.has(normName(x.name)) && store.investors.some((i) => i.id === x.id)) investorBy.name.set(normName(x.name), x.id);
+  }
 }
 const personBy = { linkedin: new Map<string, string>(), name: new Map<string, string>() };
 for (const p of store.people) {

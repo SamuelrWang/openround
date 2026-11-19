@@ -71,13 +71,22 @@ if (existsSync(stagingDir))
 
 /* 2. Match to data/investors; create new ones */
 const { store } = loadStore();
-const invByDomain = new Map(store.investors.filter((i) => i.links.website).map((i) => [host(i.links.website), i.id]));
+// A website matches only when exactly one investor uses that host (a parent and its arm can share one, e.g. YC / YC Continuity).
+const hostCount = new Map<string, number>();
+for (const i of store.investors) if (i.links.website) hostCount.set(host(i.links.website), (hostCount.get(host(i.links.website)) ?? 0) + 1);
+const invByDomain = new Map(store.investors.filter((i) => i.links.website && hostCount.get(host(i.links.website)) === 1).map((i) => [host(i.links.website!), i.id]));
 const invByName = new Map(store.investors.map((i) => [normName(i.name), i.id]));
+// Folded duplicates and non-investor names (data/investor-aliases.yaml) never become new files.
+const aliasPath = dataPath("investor-aliases.yaml");
+const aliasDoc = (existsSync(aliasPath) ? parse(readFileSync(aliasPath, "utf8")) : {}) as { aliases?: { name: string; id: string }[]; not_investors?: string[] };
+for (const a of aliasDoc.aliases ?? []) if (!invByName.has(normName(a.name))) invByName.set(normName(a.name), a.id);
+const notInvestor = new Set((aliasDoc.not_investors ?? []).map(normName));
 const taken = new Set([...store.investors.map((i) => i.id), ...store.people.map((p) => p.id), ...store.startups.map((s) => s.id)]);
 const firmOf = new Map<string, Firm>(); // investor id → staged firm
 const created: string[] = [];
 const archived: Record<string, unknown>[] = [];
 for (const f of staged) {
+  if (notInvestor.has(normName(f.name))) continue;
   let id = (f.website && invByDomain.get(host(f.website))) || invByName.get(normName(f.name));
   if (!id) {
     const base = slug(f.name) || "firm";
@@ -95,7 +104,10 @@ for (const f of staged) {
       writeInvestor({ id, name: f.name, type: f.type, ...(f.hq ? { hq: f.hq } : {}), ...(f.website ? { links: { website: f.website } } : {}), source: "first-seen", confidence: "medium", sources: { "first-seen": { url: v.url, title: v.source, publisher: v.source, kind: "database", retrieved: v.retrieved } } });
     created.push(id);
   }
-  firmOf.set(id, f);
+  // Several staged entries can resolve to one investor (folded duplicates): keep every source so a ranking is not lost.
+  const prev = firmOf.get(id);
+  if (prev) for (const v of f.via) { if (!prev.via.some((x) => x.url === v.url)) prev.via.push(v); }
+  else firmOf.set(id, f);
 }
 
 /* 3. Round counts from data/startups */
@@ -160,7 +172,8 @@ for (const id of ids) {
     else insertKey(d, root, k, v, ORDER);
   };
   if (f?.portfolio && !inv.portfolio_url) set("portfolio_url", f.portfolio);
-  if (f?.website && !inv.links?.website) {
+  const validSite = (u?: string) => !!u && /^https?:\/\/[^\s,;]+$/.test(u) && (() => { try { new URL(u); return true; } catch { return false; } })();
+  if (f?.website && validSite(f.website) && !inv.links?.website) {
     const links = root.get("links", true) as YAMLMap | undefined;
     if (links) links.set("website", f.website);
     else insertKey(d, root, "links", { website: f.website }, ORDER);
