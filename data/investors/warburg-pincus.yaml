@@ -1,9 +1,39 @@
 # yaml-language-server: $schema=../../schemas/investor.schema.json
 id: warburg-pincus
 name: Warburg Pincus
-type: vc
+type: other
+one_liner: Global growth investor and private equity partnership founded in 1966, based in New York.
+description: |-
+  Warburg Pincus is a private equity partnership and global growth investor across sectors, stages and geographies. Focus areas include business services, consumer, energy transition, financial services, healthcare, industrials, real estate and technology.
+
+  It has been a private partnership since 1966 and reports more than 215 active portfolio companies.
+hq: New York, NY
+founded: 1966
+aum_usd_m: 110000
+links:
+  website: https://www.warburgpincus.com/
 source: pulse-2-0-2025-03
 confidence: medium
+field_sources:
+  links.website: warburg-pincus
+  type: warburg-pincus
+  one_liner: warburg-pincus
+  description: warburg-pincus
+  hq: warburg-pincus
+  founded: warburg-pincus
+  aum_usd_m: warburg-pincus
+  portfolio_url: warburg-pincus
+review:
+  - "alt: type = vc (https://pulse2.com/aura-140-million-series-g-raised-for-ai-based-safety-solutions)"
+  - "note: Large growth-equity/PE firm, not an early-stage VC. The 2023 fund release says it manages more than $83 billion; the current home page says $110B+ (home page used). No team page found (people and about URLs returned 404) and no pitch page opened. (https://warburgpincus.com/2023/10/10/warburg-pincus-closes-on-17-3-billion-global-private-equity-fund/)"
+funds:
+  - name: Warburg Pincus Global Growth 14
+    vintage: 2023
+    size_usd_m: 17300
+    focus: Global growth equity
+    source: warburgpincus-com
+    confidence: high
+portfolio_url: https://warburgpincus.com/investments/
 sources:
   pulse-2-0-2025-03:
     url: https://pulse2.com/aura-140-million-series-g-raised-for-ai-based-safety-solutions
@@ -12,3 +42,14 @@ sources:
     kind: press
     published: 2025-03-24
     retrieved: 2026-11-18
+  warburg-pincus:
+    url: https://www.warburgpincus.com
+    title: https://www.warburgpincus.com
+    publisher: Warburg Pincus
+    kind: company
+    retrieved: 2026-11-19
+  warburgpincus-com:
+    url: https://warburgpincus.com/2023/10/10/warburg-pincus-closes-on-17-3-billion-global-private-equity-fund/
+    title: https://warburgpincus.com/2023/10/10/warburg-pincus-closes-on-17-3-billion-global-private-equity-fund/
+    kind: company
+    retrieved: 2026-11-19

@@ -1,9 +1,60 @@
 # yaml-language-server: $schema=../../schemas/investor.schema.json
 id: bertelsmann-india-investments
 name: Bertelsmann India Investments
-type: vc
+type: cvc
+one_liner: Bertelsmann's India venture arm backing growth-stage tech startups from Series A to C.
+description: |-
+  Bertelsmann India Investments (BII) is the strategic investment arm of Bertelsmann in India and invests from the parent's balance sheet. It is sector agnostic and backs early growth-stage tech startups in areas such as healthtech, fintech, agritech and edtech.
+
+  It writes initial cheques of $5 to 15 million at Series A to C and says $500 million is committed over five years.
+founded: 2012
+links:
+  website: https://www.biifund.com/
+  x: https://x.com/biifund
+  linkedin: https://www.linkedin.com/company/bertelsmann_india_investments/
 source: yourstory-2025-06
 confidence: medium
+field_sources:
+  links.website: bertelsmann-india-investments
+  type: bertelsmann-india-investments
+  one_liner: bertelsmann-india-investments
+  description: bertelsmann-india-investments
+  founded: bertelsmann
+  links.x: bertelsmann-india-investments
+  links.linkedin: bertelsmann-india-investments
+  portfolio_url: bertelsmann-india-investments
+review:
+  - "alt: type = vc (https://news.google.com/rss/search?q=Wiom+India+raises+funding)"
+  - "note: HQ not stated: site footer shows only the parent's Gutersloh, Germany address; the 2022 release says BII plans offices in Mumbai and Bangalore. Boost size is EUR 470M, press release gives about USD 500M. (https://www.bertelsmann.com/en/media/news/bertelsmann-india-investments-plans-investments-exceeding-usd-500-million.html)"
+thesis:
+  stages:
+    - Series A
+    - Series B
+    - Series C
+  check_min_usd_m: 5
+  check_max_usd_m: 15
+  sweet_spot: $5-15M initial cheques, up to $40M follow-on
+  sectors:
+    - healthtech
+    - fintech
+    - agritech
+    - edtech
+  geography: India
+  source: bertelsmann-india-investments
+  confidence: high
+pitch:
+  how: No pitch process stated; general contact email on the home page
+  url: https://www.biifund.com/
+  source: bertelsmann-india-investments
+  confidence: high
+funds:
+  - name: Bertelsmann Boost program
+    vintage: 2022
+    size_usd_m: 500
+    focus: New and follow-on investments in Indian startups
+    source: bertelsmann-com
+    confidence: high
+portfolio_url: https://biifund.com/portfolio.php
 sources:
   yourstory-2025-06:
     url: https://news.google.com/rss/search?q=Wiom+India+raises+funding
@@ -12,3 +63,20 @@ sources:
     kind: feed
     published: 2025-06-26
     retrieved: 2026-11-18
+  bertelsmann-india-investments:
+    url: https://www.biifund.com/
+    title: https://www.biifund.com/
+    publisher: Bertelsmann India Investments
+    kind: company
+    retrieved: 2026-11-19
+  bertelsmann:
+    url: https://www.bertelsmann.com/divisions/bertelsmann-investments/
+    title: https://www.bertelsmann.com/divisions/bertelsmann-investments/
+    publisher: Bertelsmann
+    kind: company
+    retrieved: 2026-11-19
+  bertelsmann-com:
+    url: https://www.bertelsmann.com/en/media/news/bertelsmann-india-investments-plans-investments-exceeding-usd-500-million.html
+    title: https://www.bertelsmann.com/en/media/news/bertelsmann-india-investments-plans-investments-exceeding-usd-500-million.html
+    kind: company
+    retrieved: 2026-11-19
