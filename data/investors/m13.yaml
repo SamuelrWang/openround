@@ -1,17 +1,73 @@
 # yaml-language-server: $schema=../../schemas/investor.schema.json
 id: m13
 name: M13
-type: other
+type: vc
+one_liner: Early-stage venture firm that leads seed and Series A rounds and gives founders operating support.
+description: |-
+  M13 is a venture capital firm that invests early in founders building through structural shifts. It leads seed and Series A rounds across AI applications, AI infrastructure, blockchain, climate and energy, commerce, consumer, enterprise, fintech, govtech and healthcare. Every founder gets access to specialists in product, revenue, talent, brand, data and legal and operations.
+
+  M13 was co-founded by Carter Reum and Courtney Reum and has offices in New York, San Francisco and Los Angeles. Its press releases report a $175M second fund in 2019 and a $400M third fund in 2022.
+offices:
+  - New York, NY
+  - San Francisco, CA
+  - Los Angeles, CA
+founded: 2016
 logo:
   file: logos/investors/m13.png
   source_url: https://cdn.prod.website-files.com/6a1e5c828336f205b2137ec6/6a3102cf65aab572bf39ddc0_webclip.png
   retrieved: 2026-11-18
 links:
   website: http://m13.co
+  x: https://twitter.com/m13company
+  linkedin: https://www.linkedin.com/company/m13-company
 source: pulse-2-0-2026-11
 confidence: medium
+field_sources:
+  type: m13
+  one_liner: m13-2
+  description: m13-2
+  offices: m13
+  founded: pr-newswire
+  links.x: m13
+  links.linkedin: m13
+  portfolio_url: m13
 review:
   - 'merged duplicate investors/m13-ventures.yaml ("M13 Ventures"): same firm per http://m13.co; first seen in https://pulse2.com/norm-ai-11-1-million-in-funding/'
+  - "alt: type = other (https://pulse2.com/mirendil-1-billion-series-a-funds-ai-research-and-development-tools)"
+  - "note: Site lists three offices (New York, San Francisco, Los Angeles) and names no headquarters, so hq is not staged. Founded 2016 comes from the Fund II press release (M13's own site states no year). (https://prnewswire.com/news-releases/m13-raises-over-175m-for-venture-capital-fund-to-invest-in-emerging-consumer-technology-companies-300938178.html)"
+  - "note: A search snippet gave Fund II as $188M in a dot.LA report (not opened) vs $175M in the press release; staged $175M. (https://prnewswire.com/news-releases/m13-raises-over-175m-for-venture-capital-fund-to-invest-in-emerging-consumer-technology-companies-300938178.html)"
+thesis:
+  stages:
+    - Seed
+    - Series A
+  lead_style: leads
+  sectors:
+    - ai applications
+    - ai infrastructure
+    - blockchain
+    - climate energy
+    - commerce
+    - consumer
+    - enterprise
+    - fintech
+    - govtech
+    - healthcare
+  source: m13-2
+  confidence: high
+funds:
+  - name: M13 Fund II
+    vintage: 2019
+    size_usd_m: 175
+    focus: Seed and Series A in consumer technology
+    source: pr-newswire
+    confidence: high
+  - name: M13 Fund III
+    vintage: 2022
+    size_usd_m: 400
+    focus: Seed to Series B; checks up to $15M
+    source: m13-co
+    confidence: high
+portfolio_url: https://m13.co/portfolio
 reputation_tier: 3
 tier_reason: "computed from data/startups: led 0 rounds, in 2; no ranking, no fund ≥ $100M"
 sources:
@@ -29,3 +85,26 @@ sources:
     kind: press
     published: 2024-01-24
     retrieved: 2026-11-18
+  m13:
+    url: https://m13.co
+    title: https://m13.co
+    publisher: M13
+    kind: company
+    retrieved: 2026-11-19
+  m13-2:
+    url: https://m13.co/approach
+    title: https://m13.co/approach
+    publisher: M13
+    kind: company
+    retrieved: 2026-11-19
+  pr-newswire:
+    url: https://prnewswire.com/news-releases/m13-raises-over-175m-for-venture-capital-fund-to-invest-in-emerging-consumer-technology-companies-300938178.html
+    title: https://prnewswire.com/news-releases/m13-raises-over-175m-for-venture-capital-fund-to-invest-in-emerging-consumer-technology-companies-300938178.html
+    publisher: PR Newswire
+    kind: press
+    retrieved: 2026-11-19
+  m13-co:
+    url: https://m13.co/article/m13s-fund-iii-400m-for-seed-to-series-b
+    title: https://m13.co/article/m13s-fund-iii-400m-for-seed-to-series-b
+    kind: company
+    retrieved: 2026-11-19
