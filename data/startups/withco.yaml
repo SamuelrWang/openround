@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: withco
 name: Withco
 one_liner: Helps local businesses and communities own the buildings they make valuable
@@ -13,10 +13,12 @@ tags:
   - community-ownership
 founded: 2019
 hq: New York
+stage: Series A
 logo:
   file: logos/startups/withco.png
   source_url: https://with.co/
   retrieved: 2026-11-18
+total_raised_usd_m: 32
 links:
   website: https://with.co/
 last_verified: 2026-11-17
@@ -32,16 +34,41 @@ review:
   - "note: Aggregators conflict: ~$32M total ($4M seed + $28M Series A, early 2022) per profile pages, backers Founders Fund, Canaan, Initialized, NFX; founded 2019 per yespress profile. No primary or press page opened to confirm; nothing recorded. One page listing 91 investors incl. a16z looked unreliable. (https://yespress.io/withco.md)"
   - "note: Startup Intros lists $28M Series A announced 2022-01-01, no lead. (https://startupintros.com/news/2022-01-01-withco-series-a)"
   - "note: Founded 2019, NYC HQ and co-founder Taylor Savage come from search-result snippets (YesPress/CB Insights); page fetch returned 403. (https://yespress.io/withco.md)"
-  - "not promoted: no sourced round"
+  - "note: Seed $4M (2022 or earlier) stated in same article, date not given so not emitted. No valuation disclosed. Business: lease-to-own for small businesses per TechCrunch; site now describes community ownership under Reg A. (https://techcrunch.com/2022/02/01/withco-closes-on-32m-to-help-smbs-own-and-not-lease-the-buildings-they-occupy)"
 field_sources:
   description: with-co
   founded: yespress
   hq: yespress
+  total_raised_usd_m: techcrunch-2022-02
 people:
   - person: kevin-song
     role: Founder and CEO
     founder: true
     source: with-co-2
+    confidence: high
+rounds:
+  - round: Series A
+    date: 2022-02-01
+    amount_usd_m: 28
+    leads:
+      - canaan
+      - founders-fund
+      - initialized
+      - nfx
+    investors:
+      - enlightened-hospitality-investments
+      - lenx
+      - thirty-five-ventures
+      - dreamers-vc
+      - boxgroup
+      - not-boring-capital
+      - quiet-capital
+      - ken-chenault
+      - venus-williams
+      - julian-castro
+      - kevin-durant
+      - max-levchin
+    source: techcrunch-2022-02
     confidence: high
 sources:
   with-co:
@@ -62,3 +89,10 @@ sources:
     publisher: WITH.CO
     kind: company
     retrieved: 2026-11-18
+  techcrunch-2022-02:
+    url: https://techcrunch.com/2022/02/01/withco-closes-on-32m-to-help-smbs-own-and-not-lease-the-buildings-they-occupy
+    title: https://techcrunch.com/2022/02/01/withco-closes-on-32m-to-help-smbs-own-and-not-lease-the-buildings-they-occupy
+    publisher: TechCrunch
+    kind: press
+    published: 2022-02-01
+    retrieved: 2026-11-19
