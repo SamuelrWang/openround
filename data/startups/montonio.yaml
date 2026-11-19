@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: montonio
 name: Montonio
 one_liner: All-in-one checkout, payments and shipping platform for online merchants
@@ -13,10 +13,12 @@ tags:
   - shipping
 founded: 2018
 hq: Tallinn, Estonia
+stage: Series A
 logo:
   file: logos/startups/montonio.png
   source_url: https://cdn.prod.website-files.com/6745c818f143d246f266b299/68b9ab2dc787d1c75659148a_Frame%201%20(3).png
   retrieved: 2026-11-18
+total_raised_usd_m: 15.15
 links:
   website: https://www.montonio.com/
   careers: https://careers.montonio.com/
@@ -32,17 +34,19 @@ review:
   - "note: Founded year not found. Site footer names Montonio Finance OÜ and Montonio Finance UAB. (https://montonio.com)"
   - "note: TechCrunch reports $12M for the same round (E-commerce checkout solution Montonio raises $12M, 2022-04-12); no USD figure on the EUR-source item so amount left off. (https://news.google.com/rss/search?q=Montonio+raises)"
   - "note: No founders named on site pages opened; HQ not stated (Vilnius address belongs to Montonio Finance UAB). (https://www.montonio.com/about)"
-  - "not promoted: no inclusion signal"
   - "note: Round is EUR 11M; TechCrunch headline says $12M, no USD figure confirmed on page so amount left off. (https://techcrunch.com/2022/04/12/montonio-is-building-the-payment-and-checkout-solution-to-rule-them-all)"
   - "note: Practica lists founded 2018, HQ Tallinn. (https://practica.vc/en/investments/montonio)"
   - "note: Practica lists six founders (also Henrik Rank, Karl Kristjan Kalluste, Rasmus Oisma); founder list unverified, only three included. (https://practica.vc/en/investments/montonio)"
   - "note: CB Insights lists a Vilnius address; Estonian register gives Tallinn. (https://www.cbinsights.com/company/montonio)"
+  - "note: Seed 2020-07 amount: tech.eu funding database lists EUR 0.5M pre-seed dated 2020-07-25; Seedtable lists $310k pre-seed Feb 2020. Startupintros USD figure used as it states USD. (https://funding.tech.eu/companies/DBDE261B-512B-4903-8417-6BCB14457E12)"
+  - "note: Total raised: CB Insights lists $15.56M over 6 rounds; Seedtable $15.15M over 3 rounds (used). A EUR 2.5M seed led by Tera Ventures (2021-08) is not in the record. (https://www.cbinsights.com/company/montonio/financials)"
 field_sources:
   description: montonio
   founded: montonio
   links.careers: montonio-com
   links.linkedin: montonio-com
   hq: estonian-business-register
+  total_raised_usd_m: seedtable
 people:
   - person: karel-nappus
     role: Co-founder
@@ -68,14 +72,16 @@ rounds:
       - tera-ventures
       - ffvc
       - superangel
-    source: tech-eu-2022-04
-    confidence: medium
+    source: techcrunch
+    confidence: high
+    amount_usd_m: 12
   - round: Seed
     date: 2020-07-27
     leads: []
     investors: []
-    source: tech-eu-2022-04
+    source: startupintros
     confidence: medium
+    amount_usd_m: 0.58
 sources:
   montonio-com:
     url: https://www.montonio.com/
@@ -108,3 +114,21 @@ sources:
     publisher: Practica Capital
     kind: press
     retrieved: 2026-11-18
+  seedtable:
+    url: https://www.seedtable.com/startups/Montonio-64ND98V
+    title: https://www.seedtable.com/startups/Montonio-64ND98V
+    publisher: Seedtable
+    kind: database
+    retrieved: 2026-11-19
+  techcrunch:
+    url: https://techcrunch.com/2022/04/12/montonio-is-building-the-payment-and-checkout-solution-to-rule-them-all
+    title: E-commerce checkout solution Montonio raises $12M
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-19
+  startupintros:
+    url: https://startupintros.com/news/montonio-seed-2020-07
+    title: Seed funding round for Montonio raising $580K in July 2020
+    publisher: Startupintros
+    kind: database
+    retrieved: 2026-11-19
