@@ -2,10 +2,46 @@
 id: j-p-morgan-growth-equity-partners
 name: J.P. Morgan Growth Equity Partners
 type: vc
+one_liner: J.P. Morgan growth equity team investing in software, fintech and consumer companies.
+description: |-
+  Growth Equity Partners invests in growth-stage technology and consumer companies, in software and AI, fintech and consumer. It closed an inaugural fund with over $1 billion in commitments in April 2023.
+
+  The fund targets companies from Series B through pre-IPO and is led by managing partner Christopher Dawe.
+links:
+  website: https://am.jpmorgan.com/us/en/asset-management/mod/growth-equity-partners/
 source: island-2026-09
 confidence: high
+field_sources:
+  links.website: j-p-morgan-asset-management
+  one_liner: j-p-morgan-asset-management
+  description: pr-newswire
 review:
   - 'merged duplicate investors/jp-morgan-growth-equity.yaml ("JP Morgan Growth Equity"): same firm per https://am.jpmorgan.com/us/en/asset-management/mod/growth-equity-partners/; first seen in https://www.forbes.com/sites/zoyahasan/2025/05/02/under-30-startup-nourish-secures-70-million-for-its-free-dietitian-services/'
+  - "note: Press release says it is the late-stage venture and growth arm of J.P. Morgan Private Capital (search snippet; release text opened only for fund size/stage/sectors). Check investors/j-p-morgan-private-capital.yaml for parent overlap. (https://prnewswire.com/news-releases/jp-morgan-growth-equity-partners-closes-inaugural-growth-fund-with-over-1-billion-in-commitments-301802391.html)"
+  - "note: Pre-IPO stage mentioned in snippet/page; staged as Series B + Growth. (https://prnewswire.com/news-releases/jp-morgan-growth-equity-partners-closes-inaugural-growth-fund-with-over-1-billion-in-commitments-301802391.html)"
+thesis:
+  stages:
+    - Series B
+    - Growth
+  sectors:
+    - software & ai
+    - fintech
+    - real estate
+    - consumer technology
+  source: pr-newswire
+  confidence: high
+pitch:
+  how: Email the team at info.gep@jpmorgan.com
+  url: https://am.jpmorgan.com/us/en/asset-management/mod/growth-equity-partners/
+  source: j-p-morgan-asset-management
+  confidence: high
+funds:
+  - name: Inaugural growth fund
+    vintage: 2023
+    size_usd_m: 1000
+    focus: Over $1 billion in aggregate commitments
+    source: pr-newswire
+    confidence: high
 sources:
   island-2026-09:
     url: https://www.island.io/press/island-announces-400-million-series-f-bringing-valuation-to-6-4-billion
@@ -21,3 +57,15 @@ sources:
     kind: press
     published: 2025-04-23
     retrieved: 2026-11-18
+  j-p-morgan-asset-management:
+    url: https://am.jpmorgan.com/us/en/asset-management/mod/growth-equity-partners/
+    title: https://am.jpmorgan.com/us/en/asset-management/mod/growth-equity-partners/
+    publisher: J.P. Morgan Asset Management
+    kind: company
+    retrieved: 2026-11-19
+  pr-newswire:
+    url: https://prnewswire.com/news-releases/jp-morgan-growth-equity-partners-closes-inaugural-growth-fund-with-over-1-billion-in-commitments-301802391.html
+    title: https://prnewswire.com/news-releases/jp-morgan-growth-equity-partners-closes-inaugural-growth-fund-with-over-1-billion-in-commitments-301802391.html
+    publisher: PR Newswire
+    kind: press
+    retrieved: 2026-11-19
