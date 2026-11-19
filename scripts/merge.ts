@@ -147,7 +147,7 @@ function normUrl(v: string, website = false) {
     let host = u.hostname.toLowerCase();
     if (website) host = host.replace(/^www\./, "");
     const port = u.port && !((u.protocol === "https:" && u.port === "443") || (u.protocol === "http:" && u.port === "80")) ? `:${u.port}` : "";
-    return `${u.protocol}//${host}${port}${u.pathname.replace(/\/+$/, "")}${u.search}${u.hash}`;
+    return `${website ? "" : `${u.protocol}//`}${host}${port}${u.pathname.replace(/\/+$/, "")}${u.search}${u.hash}`;
   } catch {
     return v;
   }
@@ -452,7 +452,8 @@ for (const doc0 of docs)
         }
         const fsKey = plain((get(root, "field_sources") as YAMLMap | undefined)?.get?.(field)) as string | undefined;
         // type: the file's type came from the first article that named the firm; the firm's own site wins.
-        const cur = provOf(srcMap(), fsKey ?? (k === "type" ? (plain(get(root, "source")) as string) : undefined));
+        // No per-field source: the value came in with the file (directory listing or first article), so judge it by the file's source.
+        const cur = provOf(srcMap(), fsKey ?? (plain(get(root, "source")) as string));
         if (cur && beats(fact, cur, firmCtx)) {
           target.set(k, fact.value);
           fieldSources().set(field, sourceKey(d, fact));
@@ -469,18 +470,20 @@ for (const doc0 of docs)
     const strip = <T extends Record<string, unknown>>(o: T) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && !(Array.isArray(v) && v.length === 0)));
     const provKeys = ["notes", "source_url", "source_title", "publisher", "source_kind", "published", "retrieved", "confidence", "quote"];
     const body = (o: Record<string, unknown>) => strip(Object.fromEntries(Object.entries(o).filter(([k]) => !provKeys.includes(k))));
+    /** True when every key of `staged` already has the same value in `have` (a re-run of the same fact). */
+    const sameBody = (have: unknown, staged: Record<string, unknown>) => !!have && typeof have === "object" && Object.entries(staged).every(([k, v]) => same((have as Record<string, unknown>)[k], v));
     if (f.thesis) {
       if (get(root, "thesis") === undefined) {
         const sectors = [...new Set(f.thesis.sectors.map((x) => x.toLowerCase().replace(/[^a-z0-9 &+.-]+/g, " ").replace(/\s+/g, " ").trim()).filter(Boolean))];
         insertKey(d, root, "thesis", { ...body({ ...f.thesis, sectors }), source: sourceKey(d, f.thesis), confidence: f.thesis.confidence }, INVESTOR_KEY_ORDER);
         firmStats.thesis++;
-      } else alts.push(altLine("thesis", body(f.thesis), f.thesis.source_url));
+      } else if (!sameBody(plain(get(root, "thesis")), body(f.thesis))) alts.push(altLine("thesis", body(f.thesis), f.thesis.source_url));
     }
     if (f.pitch) {
       if (get(root, "pitch") === undefined) {
         insertKey(d, root, "pitch", { ...body(f.pitch), source: sourceKey(d, f.pitch), confidence: f.pitch.confidence }, INVESTOR_KEY_ORDER);
         firmStats.pitch++;
-      } else alts.push(altLine("pitch", body(f.pitch), f.pitch.source_url));
+      } else if (!sameBody(plain(get(root, "pitch")), body(f.pitch))) alts.push(altLine("pitch", body(f.pitch), f.pitch.source_url));
     }
     const seq = (key: string) => {
       let s = get(root, key) as YAMLSeq | undefined;
