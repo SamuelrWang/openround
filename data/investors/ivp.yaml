@@ -2,16 +2,58 @@
 id: ivp
 name: IVP
 type: vc
+one_liner: Growth-stage venture firm that typically invests at Series B, writing $15M-$75M initial checks.
+description: |-
+  IVP backs about 10 companies a year and works with founders at critical stages of inflection. Its initial investments are typically at Series B, and it also partners with some Series C companies.
+
+  It says it has invested in breakout companies since 1980, and has offices in San Francisco, Menlo Park and London. Its 18th fund raised $1.6B in 2024, per Fortune.
+offices:
+  - San Francisco
+  - Menlo Park
+  - London
 logo:
   file: logos/investors/ivp.png
   source_url: https://www.ivp.com/favicons/android-chrome-512x512.png
   retrieved: 2026-11-17
 links:
   website: https://www.ivp.com
+  x: https://twitter.com/ivp
+  linkedin: https://www.linkedin.com/company/ivpvc/
 source: first-seen
 confidence: medium
+field_sources:
+  one_liner: ivp
+  description: ivp
+  offices: ivp-2
+  links.x: ivp-com
+  links.linkedin: ivp-com
+  portfolio_url: ivp-com
 review:
   - 'merged duplicate investors/institutional-venture-partners.yaml ("Institutional Venture Partners"): same website ivp.com; first seen in https://www.verdict.co.uk/perplexity-raises-500m/'
+  - "note: Team page lists 70+ names without titles in fetched text; no partner roles recorded (https://www.ivp.com/team)"
+  - "note: London arm is Institutional Venture Partners UK LLP, an appointed representative of Sapia Partners LLP (https://www.ivp.com/contact/)"
+  - "note: IVP raised $1.6B 18th fund per Fortune (2024) (https://fortune.com/2024/03/19/ivp-raises-1-6-billion-18th-venture-capital-fund/)"
+thesis:
+  stages:
+    - Series B
+    - Series C
+  check_min_usd_m: 15
+  check_max_usd_m: 75
+  sweet_spot: $15M-$75M initial checks, typically Series B
+  source: ivp
+  confidence: high
+pitch:
+  how: Email the IVP investor with relevant experience, listed on the team page, before you are raising
+  source: ivp
+  confidence: high
+funds:
+  - name: IVP XVIII
+    vintage: 2024
+    size_usd_m: 1600
+    focus: Growth stage
+    source: fortune
+    confidence: high
+portfolio_url: https://www.ivp.com/portfolio/
 reputation_tier: 1
 tier_reason: "on Wikipedia List of venture capital firms"
 tier_source: wikipedia-list-of-venture-capital-firms
@@ -35,3 +77,26 @@ sources:
     kind: press
     published: 2024-12-19
     retrieved: 2026-11-17
+  ivp:
+    url: https://www.ivp.com/faq/
+    title: https://www.ivp.com/faq/
+    publisher: IVP
+    kind: company
+    retrieved: 2026-11-19
+  ivp-2:
+    url: https://www.ivp.com/contact/
+    title: https://www.ivp.com/contact/
+    publisher: IVP
+    kind: company
+    retrieved: 2026-11-19
+  ivp-com:
+    url: https://www.ivp.com/
+    title: https://www.ivp.com/
+    kind: company
+    retrieved: 2026-11-19
+  fortune:
+    url: https://fortune.com/2024/03/19/ivp-raises-1-6-billion-18th-venture-capital-fund/
+    title: https://fortune.com/2024/03/19/ivp-raises-1-6-billion-18th-venture-capital-fund/
+    publisher: Fortune
+    kind: press
+    retrieved: 2026-11-19

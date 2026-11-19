@@ -2,7 +2,19 @@
 id: nea
 name: NEA
 type: vc
-one_liner: Venture firm partnering with founders in technology and healthcare at every stage.
+one_liner: Venture firm investing from seed to growth in technology and healthcare companies.
+description: |-
+  NEA describes itself as a company-building partner to founders in healthcare and technology, investing from idea to IPO with hands-on support. It was founded in 1977.
+
+  It has offices in Menlo Park, San Francisco, New York, London and Timonium, MD. In January 2023 it closed two funds totaling about $6.2B and reported over $25B in assets under management as of December 31, 2022.
+hq: Menlo Park, CA
+offices:
+  - San Francisco
+  - New York
+  - London
+  - Timonium, MD
+founded: 1977
+aum_usd_m: 25000
 logo:
   file: logos/investors/nea.svg
   source_url: https://statamic.nea.com/assets/favicons/nea_favicon_16x16px.svg
@@ -14,13 +26,22 @@ links:
 source: first-seen
 confidence: medium
 field_sources:
-  one_liner: nea
+  one_liner: nea-2
   portfolio_url: nea
   links.x: nea
   links.linkedin: nea
+  description: nea-2
+  hq: nea-3
+  offices: nea-3
+  founded: nea-2
+  aum_usd_m: nea-4
 review:
   - 'merged duplicate investors/new-enterprise-associates.yaml ("New Enterprise Associates"): same website nea.com; first seen in https://siliconangle.com/2023/06/08/granica-launches-stealth-ai-efficiency-platform-45m-funding/'
   - "note: Homepage states no HQ, founded year, AUM or fund names; left out. (https://www.nea.com/)"
+  - "alt: one_liner = Venture firm partnering with founders in technology and healthcare at every stage. (https://www.nea.com/)"
+  - 'alt: thesis = {"stages":["Seed","Series A","Series B","Series C","Series D","Growth"],"sectors":["technology","healthcare"]} (https://www.nea.com/about)'
+  - "note: Press release names two 2023 funds (early-stage and venture growth) totaling about $6.2B without individual sizes (https://nea.com/news/press-releases/nea-closes-on-two-funds-totaling-62-billion)"
+  - "note: Contact page lists no pitch process, email/phone only (https://www.nea.com/contact)"
 thesis:
   stages:
     - Seed
@@ -34,6 +55,13 @@ thesis:
   geography: US, UK, China
   source: nea-com
   confidence: high
+funds:
+  - name: NEA early-stage and venture growth funds (two funds)
+    vintage: 2023
+    size_usd_m: 6200
+    focus: Technology and healthcare, seed to growth
+    source: nea-4
+    confidence: high
 portfolio_url: https://www.nea.com/portfolio
 reputation_tier: 1
 tier_reason: "on Wikipedia List of venture capital firms"
@@ -69,3 +97,21 @@ sources:
     kind: press
     published: 2023-06-08
     retrieved: 2026-11-17
+  nea-2:
+    url: https://www.nea.com/about
+    title: https://www.nea.com/about
+    publisher: NEA
+    kind: company
+    retrieved: 2026-11-19
+  nea-3:
+    url: https://www.nea.com/contact
+    title: https://www.nea.com/contact
+    publisher: NEA
+    kind: company
+    retrieved: 2026-11-19
+  nea-4:
+    url: https://nea.com/news/press-releases/nea-closes-on-two-funds-totaling-62-billion
+    title: https://nea.com/news/press-releases/nea-closes-on-two-funds-totaling-62-billion
+    publisher: NEA
+    kind: company
+    retrieved: 2026-11-19
