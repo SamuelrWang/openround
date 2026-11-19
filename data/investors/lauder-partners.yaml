@@ -1,11 +1,38 @@
 # yaml-language-server: $schema=../../schemas/investor.schema.json
 id: lauder-partners
 name: Lauder Partners
-type: vc
+type: family-office
+one_liner: Family investment entity of Gary Lauder backing technology companies and venture funds
+description: |-
+  Lauder Partners, LLC invests in technology companies directly and in venture and other funds, mainly with the capital of Gary Lauder and family members. It looks for companies making radical innovations, not incremental ones, and does not invest in content or programming such as film, TV or games.
+
+  Direct investments are considered only in the US and Canada, preferably close to Silicon Valley, with initial investments typically from $500K to $5M. It does not hire associates or other investment professionals.
 links:
   website: https://lauderpartners.com/
 source: seedtable
 confidence: medium
+field_sources:
+  type: lauder-partners
+  one_liner: lauder-partners
+  description: lauder-partners
+  portfolio_url: lauder-partners
+review:
+  - "alt: type = vc (https://seedtable.com/companies/modelcode/funding-rounds/seed-2024-01)"
+  - "note: Site is a single-person family investment vehicle; not a fund with outside LPs. Contact link goes to ../emailme.html (not opened) (https://lauderpartners.com/)"
+thesis:
+  check_min_usd_m: 0.5
+  check_max_usd_m: 5
+  sectors:
+    - technology
+    - radical innovation
+  geography: US and Canada, closer to Silicon Valley preferred
+  source: lauder-partners
+  confidence: high
+pitch:
+  how: Email Gary Lauder; not via social networks
+  source: lauder-partners
+  confidence: high
+portfolio_url: http://www.lauderpartners.com/investments/index.html
 reputation_tier: 3
 tier_reason: "computed from data/startups: led 0 rounds, in 1; no ranking, no fund ≥ $100M"
 sources:
@@ -15,3 +42,9 @@ sources:
     publisher: Seedtable
     kind: database
     retrieved: 2026-11-17
+  lauder-partners:
+    url: https://lauderpartners.com/
+    title: https://lauderpartners.com/
+    publisher: Lauder Partners
+    kind: company
+    retrieved: 2026-11-19

@@ -1,15 +1,32 @@
 # yaml-language-server: $schema=../../schemas/investor.schema.json
 id: maverick-capital
 name: Maverick Capital
-type: vc
+type: other
+one_liner: Global investment firm investing across public and private markets
+hq: Dallas, TX
+founded: 1993
+aum_usd_m: 15800
 logo:
   file: logos/investors/maverick-capital.png
   source_url: https://maverickcapital.com/apple-touch-icon.png
   retrieved: 2026-11-18
 links:
-  website: https://www.maverickcap.com
+  website: https://maverickcapital.com/
 source: pulse-2-0-2025-02
 confidence: medium
+field_sources:
+  links.website: maverick-capital
+  type: maverick-capital
+  one_liner: maverick-capital
+  hq: wikipedia
+  founded: wikipedia
+  aum_usd_m: wikipedia
+review:
+  - "alt: links.website = https://www.maverickcap.com (https://pulse2.com/aheadcomputing-21-5-million-seed-funding-raised-to-develop-microprocessor-cores)"
+  - "alt: type = vc (https://pulse2.com/aheadcomputing-21-5-million-seed-funding-raised-to-develop-microprocessor-cores)"
+  - "note: File website www.maverickcap.com 301-redirects to maverickcapital.com; kept the file's value in the record, real site is maverickcapital.com (https://maverickcapital.com/)"
+  - "note: Site is a script-rendered page; only the page title and meta description were readable, no team/funds/contact pages. Other records: investors/maverick-silicon.yaml, investors/maverick-ventures.yaml (not checked) (https://maverickcapital.com/)"
+  - "note: First-seen article (Pulse 2.0, AheadComputing seed) names 'Maverick Capital' without further detail; assumed same firm as maverickcapital.com but not proven by that page (https://pulse2.com/aheadcomputing-21-5-million-seed-funding-raised-to-develop-microprocessor-cores)"
 reputation_tier: 3
 tier_reason: "computed from data/startups: led 0 rounds, in 1; no ranking, no fund ≥ $100M"
 sources:
@@ -20,3 +37,15 @@ sources:
     kind: press
     published: 2025-02-23
     retrieved: 2026-11-17
+  maverick-capital:
+    url: https://maverickcapital.com/
+    title: https://maverickcapital.com/
+    publisher: Maverick Capital
+    kind: company
+    retrieved: 2026-11-19
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/Maverick_Capital
+    title: https://en.wikipedia.org/wiki/Maverick_Capital
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-19
