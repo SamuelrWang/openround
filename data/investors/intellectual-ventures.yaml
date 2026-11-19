@@ -1,11 +1,45 @@
 # yaml-language-server: $schema=../../schemas/investor.schema.json
 id: intellectual-ventures
 name: Intellectual Ventures
-type: vc
+type: other
+one_liner: Invention and investment business that creates, incubates and commercializes inventions and runs patent funds.
+description: |-
+  Intellectual Ventures is a global invention and investment business led by founder and CEO Nathan Myhrvold. It creates, incubates and commercializes inventions, and has spun out companies including TerraPower, Kymeta, Echodyne and Evolv.
+
+  Its funds listed on the site are the Invention Investment Fund, Enterprise Science Fund and Deep Science Fund, and it runs IV Lab, a laboratory in Bellevue, Washington.
+hq: Bellevue, WA
+founded: 2000
 links:
   website: https://www.intellectualventures.com/
 source: first-seen
 confidence: medium
+field_sources:
+  type: intellectual-ventures
+  one_liner: intellectual-ventures
+  description: intellectual-ventures-2
+  hq: intellectual-ventures
+  founded: intellectual-ventures-2
+review:
+  - "alt: type = vc (https://en.wikipedia.org/wiki/List_of_venture_capital_firms)"
+  - "note: Type set to other: patent/invention company with funds, not a classic VC. Meet IV page lists Mathen Ganesan as 'Executive Vice President, IIF'. (https://www.intellectualventures.com/who-we-are/meet-iv)"
+funds:
+  - name: Invention Investment Fund
+    focus: Buys patents and licenses them; the page says it invested over 3 billion dollars in patents.
+    source: intellectual-ventures-3
+    confidence: high
+  - name: Enterprise Science Fund
+    source: intellectual-ventures
+    confidence: high
+  - name: Deep Science Fund
+    source: intellectual-ventures
+    confidence: high
+programs:
+  - name: IV Lab
+    kind: other
+    about: Laboratory that bridges early-stage ideas and proof-of-concept demonstrations.
+    url: https://www.intellectualventures.com/what-we-do
+    source: intellectual-ventures-2
+    confidence: high
 reputation_tier: 1
 tier_reason: on Wikipedia List of venture capital firms
 tier_source: first-seen
@@ -16,3 +50,21 @@ sources:
     publisher: Wikipedia List of venture capital firms
     kind: database
     retrieved: 2026-11-18
+  intellectual-ventures:
+    url: https://www.intellectualventures.com/
+    title: https://www.intellectualventures.com/
+    publisher: Intellectual Ventures
+    kind: company
+    retrieved: 2026-11-19
+  intellectual-ventures-2:
+    url: https://www.intellectualventures.com/what-we-do
+    title: https://www.intellectualventures.com/what-we-do
+    publisher: Intellectual Ventures
+    kind: company
+    retrieved: 2026-11-19
+  intellectual-ventures-3:
+    url: https://www.intellectualventures.com/what-we-do/invention-investment-fund
+    title: https://www.intellectualventures.com/what-we-do/invention-investment-fund
+    publisher: Intellectual Ventures
+    kind: company
+    retrieved: 2026-11-19
