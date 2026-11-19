@@ -1,15 +1,109 @@
 # yaml-language-server: $schema=../../schemas/investor.schema.json
 id: qed-investors
 name: QED Investors
-type: other
+type: vc
+one_liner: Venture capital firm investing exclusively in fintech companies, from pre-seed through growth, globally.
+description: |-
+  QED Investors is a venture capital firm that invests only in fintech, including credit and lending, insurance, wealth management, proptech, banking-as-a-service and embedded finance. It invests from pre-seed to growth stage and has investment team members in the U.S., England, Singapore, Mexico and Brazil.
+
+  It was founded in 2007 by Nigel Morris, Frank Rotman and Caribou Honig, and is headquartered in Alexandria, Virginia. It runs formation-stage vehicles Belay and Fontes by QED, plus an annual CEO Summit and a Demo Day for its portfolio.
+hq: Alexandria, VA
+founded: 2007
+aum_usd_m: 4000
 logo:
   file: logos/investors/qed-investors.png
   source_url: https://cdn.prod.website-files.com/605db59b78445cf5ae548e49/605db5af884443385008083a_webclip.png
   retrieved: 2026-11-18
 links:
   website: http://www.qedinvestors.com
+  x: https://twitter.com/QEDInvestors
+  linkedin: https://www.linkedin.com/company/qed-investors/
 source: pulse-2-0-2026-10
 confidence: medium
+field_sources:
+  type: qed-investors
+  one_liner: qed-investors
+  description: qed-investors
+  hq: qed-investors
+  founded: qed-investors
+  aum_usd_m: qed-investors
+  links.x: qed-investors
+  links.linkedin: qed-investors
+  portfolio_url: qed-investors
+review:
+  - "alt: type = other (https://pulse2.com/general-compute-raises-100-million-series-a-to-build-inference-cloud-for-alternative-ai-chips/)"
+  - "note: Existing file type 'other'; QED's own site says it is a venture capital firm focused on fintech, so type vc staged. (https://www.qedinvestors.com)"
+  - "note: Site FAQ says portfolio in 20 countries while stats section says 27 countries invested in; not staged. (https://www.qedinvestors.com)"
+  - "note: Fund VI ($350M, 2020) per Cooley coverage seen only as a search result, not opened; not staged. (https://www.cooley.com/news/coverage/2020/2020-03-11-qed-investors-closes-sixth-fund-at-350-million)"
+thesis:
+  stages:
+    - Pre-seed
+    - Seed
+    - Series A
+    - Growth
+  check_min_usd_m: 3
+  check_max_usd_m: 10
+  sweet_spot: Initial checks of $3-10M; early-stage fund averages ~$15M per company
+  sectors:
+    - fintech
+    - lending
+    - insurance
+    - wealth management
+    - proptech
+    - banking-as-a-service
+    - embedded finance
+  geography: Global
+  source: qed-investors
+  confidence: high
+pitch:
+  how: Submission form on the website with deck attachment (PowerPoint or PDF up to 10 MB); also reachable via LinkedIn/X or events
+  source: qed-investors
+  confidence: high
+funds:
+  - name: QED Fund VIII
+    vintage: 2023
+    size_usd_m: 650
+    focus: Early-stage fintech
+    source: qedinvestors-com
+    confidence: high
+  - name: QED Growth II
+    vintage: 2023
+    size_usd_m: 275
+    focus: Early growth-stage fintech
+    source: qedinvestors-com
+    confidence: high
+  - name: QED early-stage fund (2021)
+    vintage: 2021
+    size_usd_m: 550
+    focus: Early-stage fintech, primarily U.S., U.K., Latin America, Southeast Asia
+    source: techcrunch-com
+    confidence: high
+  - name: QED growth-stage fund (2021)
+    vintage: 2021
+    size_usd_m: 500
+    focus: Growth-stage fintech
+    source: techcrunch-com
+    confidence: high
+  - name: Fontes by QED
+    vintage: 2021
+    size_usd_m: 12
+    focus: Seed and pre-seed fintech startups in Latin America
+    source: qedinvestors-com-2
+    confidence: high
+programs:
+  - name: Fontes by QED
+    kind: other
+    about: Network-driven co-investment fund for seed and pre-seed fintech startups in Latin America.
+    url: https://qedinvestors.com/blog/qed-investors-announces-12-million-fontes-fund-for-in-latin-america
+    source: qedinvestors-com-2
+    confidence: high
+  - name: Belay
+    kind: studio
+    about: QED's formation-stage investing platform for founders at the earliest stage.
+    url: https://www.qedinvestors.com/blog/qed-quarterly-newsletter-issue-3-summer-2019
+    source: qedinvestors-com-3
+    confidence: high
+portfolio_url: https://www.qedinvestors.com/companies
 reputation_tier: 3
 tier_reason: "computed from data/startups: led 0 rounds, in 1; no ranking, no fund ≥ $100M"
 sources:
@@ -20,3 +114,29 @@ sources:
     kind: press
     published: 2026-10-31
     retrieved: 2026-11-17
+  qed-investors:
+    url: https://www.qedinvestors.com
+    title: https://www.qedinvestors.com
+    publisher: QED Investors
+    kind: company
+    retrieved: 2026-11-19
+  qedinvestors-com:
+    url: https://qedinvestors.com/blog/qed-investors-closes-nearly-1-billion-in-new-funds
+    title: https://qedinvestors.com/blog/qed-investors-closes-nearly-1-billion-in-new-funds
+    kind: company
+    retrieved: 2026-11-19
+  techcrunch-com:
+    url: https://techcrunch.com/2021/09/14/qed-investors-closes-on-1-05b-to-invest-in-fintech-companies-globally
+    title: https://techcrunch.com/2021/09/14/qed-investors-closes-on-1-05b-to-invest-in-fintech-companies-globally
+    kind: press
+    retrieved: 2026-11-19
+  qedinvestors-com-2:
+    url: https://qedinvestors.com/blog/qed-investors-announces-12-million-fontes-fund-for-in-latin-america
+    title: https://qedinvestors.com/blog/qed-investors-announces-12-million-fontes-fund-for-in-latin-america
+    kind: company
+    retrieved: 2026-11-19
+  qedinvestors-com-3:
+    url: https://www.qedinvestors.com/blog/qed-quarterly-newsletter-issue-3-summer-2019
+    title: https://www.qedinvestors.com/blog/qed-quarterly-newsletter-issue-3-summer-2019
+    kind: company
+    retrieved: 2026-11-19
