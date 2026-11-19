@@ -18,8 +18,10 @@ logo:
   file: logos/startups/atlas-com.svg
   source_url: https://atlascard.com/favicon.svg
   retrieved: 2026-11-18
+valuation_usd_m: 420
 links:
   website: https://atlascard.com/
+  x: https://twitter.com/atlascard
 ats:
   type: ashby
   board: atlas
@@ -34,10 +36,14 @@ review:
   - needs description
   - "note: YC page lists founded 2022 (formerly Point) while batch is W19; kept existing 2019 batch-based year. No round found. (https://www.ycombinator.com/companies/atlas-3)"
   - "note: YC page lists 'Founded: 2022' (company formerly Point); kept 2019 to match the W19 batch. (https://www.ycombinator.com/companies/atlas-3)"
+  - "note: Valuation basis (pre/post) not stated; post assumed from 'valoracion'. Total funding conflicts: Caplight 126.2M vs CB Insights 84.2M. (https://www.cbinsights.com/company/point-card/financials)"
+  - "note: Forbes Argentina names Elad Gil and Verified Capital as leads of Series C; Wilson Sonsini page confirms $40M Series C on 2026-04-14. (https://www.wsgr.com/en/insights/wilson-sonsini-advises-atlas-on-dollar40-million-series-c.html)"
 field_sources:
   founded: y-combinator
   description: y-combinator
   hq: y-combinator
+  valuation_usd_m: forbes-argentina-2026-04
+  links.x: atlascard-com
 people:
   - person: patrick-mrozowski
     role: Founder
@@ -53,6 +59,40 @@ people:
     role: Founder
     founder: true
     source: y-combinator
+    confidence: medium
+rounds:
+  - round: Series C
+    date: 2026-04-14
+    amount_usd_m: 40
+    valuation_usd_m: 420
+    valuation_basis: post
+    leads:
+      - verified-capital
+      - elad-gil
+    investors:
+      - marathon
+      - 01-advisors
+    source: forbes-argentina-2026-04
+    confidence: medium
+  - round: Series B
+    date: 2024-12-12
+    amount_usd_m: 27
+    leads:
+      - marathon
+    investors:
+      - eric-schmidt
+      - olaf-carlson-wee
+      - anton-levy
+    source: pr-newswire-2024-12
+    confidence: high
+  - round: Other
+    date: 2021-09
+    amount_usd_m: 47
+    valuation_usd_m: 275
+    valuation_basis: post
+    leads: []
+    investors: []
+    source: forbes-argentina-2026-04
     confidence: medium
 programs:
   - program: y-combinator
@@ -78,3 +118,17 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
+  forbes-argentina-2026-04:
+    url: https://www.forbesargentina.com/negocios/la-fintech-ya-factura-us-20-millones-usan-millonarios-pagar-jets-hoteles-restaurantes-top-n90958
+    title: https://www.forbesargentina.com/negocios/la-fintech-ya-factura-us-20-millones-usan-millonarios-pagar-jets-hoteles-restaurantes-top-n90958
+    publisher: Forbes Argentina
+    kind: press
+    published: 2026-04
+    retrieved: 2026-11-19
+  pr-newswire-2024-12:
+    url: https://www.prnewswire.com/news-releases/atlas-card-raises-fresh-capital-and-announces-major-company-milestones-302328649.html
+    title: https://www.prnewswire.com/news-releases/atlas-card-raises-fresh-capital-and-announces-major-company-milestones-302328649.html
+    publisher: PR Newswire
+    kind: press
+    published: 2024-12-12
+    retrieved: 2026-11-19
