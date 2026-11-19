@@ -1,11 +1,49 @@
 # yaml-language-server: $schema=../../schemas/investor.schema.json
 id: offline-ventures
 name: Offline Ventures
-type: vc
+type: studio
+one_liner: Pre-seed and seed venture fund and studio that also incubates companies in-house.
+description: |-
+  Offline Ventures is a venture fund and studio focused on pre-seed and seed, working with founders from the earliest stages and incubating companies in-house. Its site cites $275M+ invested and names portfolio companies including Notion, Groq and Arcade.
+
+  Its $100M debut fund was reported in November 2021 with Apple as an anchor investor; about 80% was for investments and 20% for incubating companies.
+hq: Mill Valley, CA
 links:
   website: https://offline.vc/
 source: first-seen
 confidence: medium
+field_sources:
+  type: offline-ventures
+  one_liner: offline-ventures-2
+  description: offline-ventures-2
+  hq: offline-ventures
+  portfolio_url: offline-ventures
+review:
+  - "alt: type = vc (https://pulse2.com/mytra-120-million-series-c/)"
+  - "note: Type set to studio per site self-description 'venture fund and studio'; file says vc. (https://offline.vc/)"
+  - "note: Founded year not on site; TechCrunch (2021-11) says team came together 'last year' (about 2020) - not recorded. (https://techcrunch.com/2021/11/30/offlineventures/)"
+  - "note: A later fund (Fund III, target $150M) appears only in database listings (ValueAdd VC from Form D); not opened, not recorded. (https://offline.vc/)"
+thesis:
+  stages:
+    - Pre-seed
+    - Seed
+  sectors:
+    - technology that serves humanity
+  source: offline-ventures-2
+  confidence: high
+pitch:
+  how: Email talk@offline.vc
+  url: https://offline.vc/
+  source: offline-ventures
+  confidence: high
+funds:
+  - name: Offline Ventures Fund I
+    vintage: 2021
+    size_usd_m: 100
+    focus: Early-stage; mental health, hardware, connected fitness, healthcare
+    source: techcrunch-com
+    confidence: high
+portfolio_url: https://offline.vc/portfolio
 reputation_tier: 3
 tier_reason: "computed from data/startups: led 1 rounds, in 5; no ranking, no fund ≥ $100M"
 sources:
@@ -15,3 +53,20 @@ sources:
     publisher: Pulse 2.0
     kind: press
     retrieved: 2026-11-17
+  offline-ventures:
+    url: https://offline.vc/
+    title: https://offline.vc/
+    publisher: Offline Ventures
+    kind: company
+    retrieved: 2026-11-19
+  offline-ventures-2:
+    url: https://offline.vc/fund
+    title: https://offline.vc/fund
+    publisher: Offline Ventures
+    kind: company
+    retrieved: 2026-11-19
+  techcrunch-com:
+    url: https://techcrunch.com/2021/11/30/offlineventures/
+    title: https://techcrunch.com/2021/11/30/offlineventures/
+    kind: press
+    retrieved: 2026-11-19
