@@ -1,9 +1,53 @@
 # yaml-language-server: $schema=../../schemas/investor.schema.json
 id: rtw-investments
 name: RTW Investments
-type: vc
+type: other
+one_liner: Life sciences investment firm in New York investing across the private-to-public lifecycle of biotech and medtech
+description: |-
+  RTW Investments is a life sciences investment and innovation firm that invests across the private-to-public lifecycle in biopharma and medtech, from company creation to growth. It evaluates opportunities by disease area, modality or genetics, and creates companies around science it has high conviction in.
+
+  It has offices in New York, London and Shanghai, about 80 team members, and manages a UK-listed venture fund, RTW Venture Fund Limited.
+offices:
+  - New York, NY
+  - London
+  - Shanghai
+founded: 2009
+aum_usd_m: 9200
+links:
+  website: https://www.rtwfunds.com/
+  x: https://twitter.com/rtwlp
+  linkedin: https://www.linkedin.com/company/rtw-investments-llc
 source: bain-capital-2024-10
 confidence: medium
+field_sources:
+  links.website: rtw-investments
+  type: rtw-investments-2
+  one_liner: rtw-investments-2
+  description: rtw-investments-3
+  offices: rtw-investments-2
+  founded: rtw-investments-4
+  aum_usd_m: rtw-investments-2
+  links.x: rtw-investments
+  links.linkedin: rtw-investments
+review:
+  - "alt: type = vc (https://www.baincapital.com/news/kailera-therapeutics-launches-400-million-series-financing-advance-portfolio-next-generation)"
+  - "note: Hedge fund / life sciences asset manager (type other). Homepage footer: 'RTW INVESTMENTS, LP'. Some rtwfunds.com pages blocked automated access. (https://www.rtwfunds.com/)"
+  - "note: Zonebourse insider profile gives 2010 as founding year; firm's own bio says 2009 (used). (https://ch.zonebourse.com/insider/ROD-WONG-A0DWE8/)"
+  - "note: Pitch/contact: key facts and story pages list only a general contact form; no pitch process stated. (https://www.rtwfunds.com/our-story)"
+  - "note: RTW Venture Fund Limited (LSE-listed, launched 30 Oct 2019) has no size stated at launch in the Edison note. (https://www.edisongroup.com/research/one-stop-shop-for-biotech-lifecycle-investment/30382/)"
+thesis:
+  sweet_spot: early-stage company creation through growth, private and public
+  sectors:
+    - biopharma
+    - medtech
+  source: rtw-investments-3
+  confidence: high
+funds:
+  - name: RTW Venture Fund Limited
+    vintage: 2019
+    focus: biopharma and medtech, listed on the London Stock Exchange
+    source: edison-group
+    confidence: medium
 sources:
   bain-capital-2024-10:
     url: https://www.baincapital.com/news/kailera-therapeutics-launches-400-million-series-financing-advance-portfolio-next-generation
@@ -12,3 +56,33 @@ sources:
     kind: company
     published: 2024-10-01
     retrieved: 2026-11-18
+  rtw-investments:
+    url: https://www.rtwfunds.com/
+    title: https://www.rtwfunds.com/
+    publisher: RTW Investments
+    kind: company
+    retrieved: 2026-11-19
+  rtw-investments-2:
+    url: https://www.rtwfunds.com/about-us/key-facts
+    title: https://www.rtwfunds.com/about-us/key-facts
+    publisher: RTW Investments
+    kind: company
+    retrieved: 2026-11-19
+  rtw-investments-3:
+    url: https://www.rtwfunds.com/our-story
+    title: https://www.rtwfunds.com/our-story
+    publisher: RTW Investments
+    kind: company
+    retrieved: 2026-11-19
+  rtw-investments-4:
+    url: https://www.rtwfunds.com/our-team/roderick-wong-md/
+    title: https://www.rtwfunds.com/our-team/roderick-wong-md/
+    publisher: RTW Investments
+    kind: company
+    retrieved: 2026-11-19
+  edison-group:
+    url: https://www.edisongroup.com/research/one-stop-shop-for-biotech-lifecycle-investment/30382/
+    title: https://www.edisongroup.com/research/one-stop-shop-for-biotech-lifecycle-investment/30382/
+    publisher: Edison Group
+    kind: press
+    retrieved: 2026-11-19
