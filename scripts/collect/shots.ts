@@ -1,7 +1,7 @@
 /**
  * npm run collect:shots [-- --only <id,id>] [--refresh] [--tier tracked|discovered|all] [--limit 50] [--concurrency 4]
  * Captures the top of each startup's own homepage with headless Chromium and stores it in the repo
- * (public/shots/<id>.webp, 720×360), so dossiers show a preview without hotlinking anyone. The
+ * (public/shots/<id>.webp, 1600×800, ~40–70 KB), so dossiers show a preview without hotlinking anyone. The
  * manifest public/shots/index.json records the page that was captured and the date, per startup; it
  * is bot output, kept apart from data/ so collector and human edits never conflict.
  * A capture is dropped (and the old one kept) when the page answers with an error status, looks like
@@ -21,7 +21,9 @@ export const SHOTS_DIR = join("public", "shots");
 const MANIFEST = join(SHOTS_DIR, "index.json");
 const VIEW = { width: 1280, height: 800 };
 const CROP = { width: 1280, height: 640 };
-const OUT = { width: 720, height: 360 };
+/** Captured at 2× and stored at 1600×800, so the shot stays sharp on retina screens at full column width. */
+const SCALE = 2;
+const OUT = { width: 1600, height: 800 };
 
 const only = arg("only")?.split(",");
 const refresh = process.argv.includes("--refresh");
@@ -74,7 +76,7 @@ async function blank(png: Buffer) {
 }
 
 async function capture(browser: Browser, url: string): Promise<{ data: Buffer; url: string } | null> {
-  const ctx = await browser.newContext({ viewport: VIEW, deviceScaleFactor: 1, reducedMotion: "reduce", locale: "en-US", javaScriptEnabled: true });
+  const ctx = await browser.newContext({ viewport: VIEW, deviceScaleFactor: SCALE, reducedMotion: "reduce", locale: "en-US", javaScriptEnabled: true });
   const page = await ctx.newPage();
   try {
     const res = await page.goto(url, { waitUntil: "load", timeout: 30_000 }).catch(() => null);
@@ -88,7 +90,7 @@ async function capture(browser: Browser, url: string): Promise<{ data: Buffer; u
     if (WALL.test(title) || (text.length < 400 && WALL.test(text))) return null;
     const png = await page.screenshot({ clip: { x: 0, y: 0, ...CROP }, type: "png" });
     if (await blank(png)) return null;
-    const data = await sharp(png).resize(OUT.width, OUT.height).webp({ quality: 68, effort: 5 }).toBuffer();
+    const data = await sharp(png).resize(OUT.width, OUT.height).webp({ quality: 72, effort: 6, smartSubsample: true }).toBuffer();
     return { data, url: page.url() };
   } catch {
     return null;

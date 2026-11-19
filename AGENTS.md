@@ -77,7 +77,7 @@ Agent rules for every run:
 ## Research
 Method: `docs/RESEARCH.md`. Free primary sources first: company site/press, SEC EDGAR Form D, YC directory JSON, accelerator portfolios, Greenhouse/Lever/Ashby job APIs, Google News RSS. LinkedIn headcount = manual only. NO scraping LinkedIn / X (ToS). Generic user agent, never personal email.
 Collectors: `npm run collect:{roles,news,formd,yc,logos,shots}`. Idempotent, rate-limited.
-Shots: `collect:shots` = headless Chromium capture of company homepage top → `public/shots/<id>.webp` (720×360, ~15–25 KB) + manifest `public/shots/index.json` (url + date). Default tier tracked. Error status / bot wall / blank → no shot, dossier render nothing. Banners hidden by CSS, never clicked.
+Shots: `collect:shots` = headless Chromium capture of company homepage top → `public/shots/<id>.webp` (1600×800 from 2× capture, ~40–70 KB) + manifest `public/shots/index.json` (url + date). Default tier tracked. Error status / bot wall / blank → no shot, dossier render nothing. Banners hidden by CSS, never clicked.
 Logos: fetched from company own site → stored `public/logos/`. No hotlink. Monogram fallback. Logos = trademarks, excluded from CC BY.
 People privacy: public professional facts only. No personal contact, address, family, photos. Removal request form exists.
 

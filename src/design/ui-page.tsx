@@ -244,7 +244,7 @@ export function SiteShot({ src, href, host, captured }: { src?: string | null; h
   return (
     <a href={href} target="_blank" rel="noreferrer" className={s.shot} aria-label={`Open ${host}`}>
       {/* eslint-disable-next-line @next/next/no-img-element -- static capture from public/shots, already sized */}
-      <img src={src} alt={`${host} homepage`} width={720} height={360} decoding="async" />
+      <img src={src} alt={`${host} homepage`} width={1600} height={800} decoding="async" />
       <span className={s.shotTag}>
         {host}
         {captured && <span className={s.shotDate}>{captured}</span>}
