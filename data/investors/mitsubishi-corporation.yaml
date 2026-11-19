@@ -2,8 +2,25 @@
 id: mitsubishi-corporation
 name: Mitsubishi Corporation
 type: cvc
+one_liner: Corporate investor whose venture arm, MC Global Innovation, invests in startups across many sectors.
+description: |-
+  Mitsubishi Corporation established MC Global Innovation Inc. (MCGI) as its corporate venture capital company, aligned with the Create pillar of its Corporate Strategy 2027. It makes flexible investments across many sectors with large future markets and high growth potential where MC can add distinctive value.
+
+  Including existing commitments, MC's total startup investment is about JPY 100 billion (roughly USD 700 million).
 source: mariana-minerals-2026-08
 confidence: high
+field_sources:
+  one_liner: acn-newswire-mitsubishi-corporation-release
+  description: acn-newswire-mitsubishi-corporation-release
+review:
+  - "note: mitsubishicorp.com (release page, about page) returns HTTP 403 to automated fetch; website not staged. Facts taken from the release as distributed by ACN Newswire. (https://www.acnnewswire.com/press-release/english/99987/mitsubishi-corporation-establishes-new-corporate-venture-capital-company)"
+  - "note: Likely overlaps investors/mitsubishi.yaml (KoBold source); not merged here. Mitsubishi Electric, Mitsubishi Heavy and Mitsubishi UFJ Innovation Partners have their own investor files and are different groups. (https://www.acnnewswire.com/press-release/english/99987/mitsubishi-corporation-establishes-new-corporate-venture-capital-company)"
+  - "note: Release: MC's total startup investment about JPY 100 billion (roughly USD 700 million) including existing commitments; JPY figure so not put in aum. HQ not stated, release datelined Tokyo. (https://www.acnnewswire.com/press-release/english/99987/mitsubishi-corporation-establishes-new-corporate-venture-capital-company)"
+thesis:
+  sectors:
+    - many sectors with large future markets and high growth potential
+  source: acn-newswire-mitsubishi-corporation-release
+  confidence: medium
 sources:
   mariana-minerals-2026-08:
     url: https://marianaminerals.com/news/series-b-announcement
@@ -12,3 +29,9 @@ sources:
     kind: company
     published: 2026-08-03
     retrieved: 2026-11-18
+  acn-newswire-mitsubishi-corporation-release:
+    url: https://www.acnnewswire.com/press-release/english/99987/mitsubishi-corporation-establishes-new-corporate-venture-capital-company
+    title: https://www.acnnewswire.com/press-release/english/99987/mitsubishi-corporation-establishes-new-corporate-venture-capital-company
+    publisher: ACN Newswire (Mitsubishi Corporation release)
+    kind: company
+    retrieved: 2026-11-19

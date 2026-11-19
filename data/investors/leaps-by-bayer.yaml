@@ -2,8 +2,26 @@
 id: leaps-by-bayer
 name: Leaps by Bayer
 type: cvc
+one_liner: Bayer's corporate venture unit investing in early-stage health and agriculture startups against ten set goals.
+description: |-
+  Leaps by Bayer is Bayer's venture investing unit. It invests against "10 Leaps", specific challenges such as reducing the environmental impact of agriculture, building a sustainable protein supply and curing through microbiome health.
+
+  It invests across the early stages and aims to bring in a strong syndicate early in a company's life. Bayer has committed a further EUR 1.3bn over three years from 2022.
 source: transcarent-2024-05
 confidence: high
+field_sources:
+  one_liner: agfundernews
+  description: agfundernews
+review:
+  - "note: bayer.com (all Leaps pages tried) returns HTTP 403 / bot wall to automated fetch, so the firm's own site could not be opened; website not staged and facts rest on press. (https://www.bayer.com/en/leaps.aspx)"
+  - "note: Commitment is in euros, left out of size_usd_m: Bayer committed a further EUR 1.3bn (USD 1.44bn per the article's conversion) over three years, article dated 2022-05-02, eight to 10 investments that year. USD figure belongs to a UK outlet's conversion. (https://globalventuring.com/corporate/bayer-leaps-to-further-funding)"
+  - "note: Same corporate group as investors/bayer.yaml; Leaps is Bayer's investment unit. (https://agfundernews.com/leaps-by-bayer-on-pursuing-an-impact-lens-for-corporate-agtech-innovation)"
+thesis:
+  sectors:
+    - agriculture
+    - health
+  source: agfundernews
+  confidence: medium
 sources:
   transcarent-2024-05:
     url: https://transcarent.com/press-releases/transcarent-raises-usd126-million-series-d
@@ -12,3 +30,9 @@ sources:
     kind: company
     published: 2024-05-02
     retrieved: 2026-11-18
+  agfundernews:
+    url: https://agfundernews.com/leaps-by-bayer-on-pursuing-an-impact-lens-for-corporate-agtech-innovation
+    title: https://agfundernews.com/leaps-by-bayer-on-pursuing-an-impact-lens-for-corporate-agtech-innovation
+    publisher: AgFunderNews
+    kind: press
+    retrieved: 2026-11-19
