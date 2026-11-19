@@ -2,15 +2,27 @@
 id: sbi-holdings
 name: SBI Holdings
 type: vc
+one_liner: Tokyo-listed financial services holding company whose group includes venture capital investing.
+description: |-
+  SBI Holdings is the primary holding company of the SBI Group, a financial services group with securities, asset management, banking and insurance businesses. It was founded in 1999 as SoftBank Investment Co., Ltd. and is headquartered in Tokyo.
+
+  Its venture capital business began in July 1999, and its asset management business invests in and incubates startups.
+hq: Tokyo, Japan
+founded: 1999
 links:
   website: https://www.sbigroup.co.jp/english/
 source: finsmes-2026-08
 confidence: medium
 field_sources:
   links.website: pulse-2-0-2025-11
+  one_liner: wikipedia
+  description: wikipedia
+  hq: wikipedia
+  founded: wikipedia
 review:
   - 'merged duplicate investors/sbi.yaml ("SBI"): same firm per https://en.wikipedia.org/wiki/SBI_Group; first seen in https://pulse2.com/majestic-labs-over-100-million-raised-to-launch-next-generation-ai-server-architecture'
   - 'merged duplicate investors/sbi-group.yaml ("SBI Group"): same firm per https://en.wikipedia.org/wiki/SBI_Group; first seen in https://blog.digitalasset.com/press-release/digital-asset-355m-funding-canton-capital-markets'
+  - "note: Own site returned only a title, so facts rest on Wikipedia (medium). Group arms have own files (sbi-investment, sbi-ven-capital); SBI Holdings is a listed financial holding company, type vc may be wrong. (https://www.sbigroup.co.jp/english/)"
 reputation_tier: 3
 tier_reason: "computed from data/startups: led 0 rounds, in 1; no ranking, no fund ≥ $100M"
 sources:
@@ -35,3 +47,9 @@ sources:
     kind: company
     published: 2026-06-11
     retrieved: 2026-11-18
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/SBI_Group
+    title: https://en.wikipedia.org/wiki/SBI_Group
+    publisher: Wikipedia
+    kind: press
+    retrieved: 2026-11-19
