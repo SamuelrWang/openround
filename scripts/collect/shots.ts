@@ -1,5 +1,5 @@
 /**
- * npm run collect:shots [-- --only <id,id>] [--refresh] [--tier tracked|discovered|all] [--limit 50] [--concurrency 4]
+ * npm run collect:shots [-- --only <id,id>] [--refresh [--prune]] [--tier tracked|discovered|all] [--limit 50] [--concurrency 4]
  * Captures the top of each startup's own homepage with headless Chromium and stores it in the repo
  * (public/shots/<id>.webp, 1600×800, ~40–70 KB), so dossiers show a preview without hotlinking anyone. The
  * manifest public/shots/index.json records the page that was captured and the date, per startup; it
@@ -9,7 +9,7 @@
  * Default tier: tracked. Screenshots show the owner's site and trademarks; not covered by the data licence.
  * Needs the Chromium build that playwright-core expects: npx playwright-core install chromium-headless-shell
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { chromium, type Browser } from "playwright-core";
 import sharp from "sharp";
@@ -27,6 +27,8 @@ const OUT = { width: 1600, height: 800 };
 
 const only = arg("only")?.split(",");
 const refresh = process.argv.includes("--refresh");
+/** With --refresh: a failed recapture deletes the stored shot instead of keeping it. */
+const prune = process.argv.includes("--prune");
 const tier = arg("tier") ?? "tracked";
 const limit = Number(arg("limit") ?? Infinity);
 const concurrency = Number(arg("concurrency") ?? 4);
@@ -36,6 +38,8 @@ const manifest: Record<string, Entry> = existsSync(MANIFEST) ? JSON.parse(readFi
 const save = () => writeFileSync(MANIFEST, JSON.stringify(Object.fromEntries(Object.entries(manifest).sort(([a], [b]) => a.localeCompare(b))), null, 1) + "\n");
 
 const WALL = /just a moment|attention required|access denied|forbidden|not found|page not found|404|403|502|503|bad gateway|service unavailable|security check|are you a robot|captcha|domain (is )?for sale|parked|coming soon|under construction|site not found|account suspended/i;
+/** Bot checks drawn over a real page: matched at any text length. */
+const CHECK = /couldn.t verify the security|verify(ing)? (that )?you are (a )?human|checking (if the site connection is secure|your browser)|enable javascript and cookies to continue/i;
 /** Common consent / chat overlays. Hidden, never clicked: no terms are accepted. */
 const HIDE = [
   "#onetrust-banner-sdk", "#onetrust-consent-sdk", "#CybotCookiebotDialog", "#usercentrics-root", ".cky-consent-container", "#cookiescript_injected",
@@ -87,7 +91,9 @@ async function capture(browser: Browser, url: string): Promise<{ data: Buffer; u
     await page.waitForTimeout(1500);
     const title = (await page.title().catch(() => "")) ?? "";
     const text = ((await page.evaluate(() => document.body?.innerText ?? "").catch(() => "")) as string).trim();
-    if (WALL.test(title) || (text.length < 400 && WALL.test(text))) return null;
+    // Embedded frames (video players, widgets) can carry the bot check while the page itself loads.
+    const frames = await Promise.all(page.frames().filter((f) => f !== page.mainFrame()).map((f) => f.evaluate(() => document.body?.innerText ?? "").catch(() => "")));
+    if (WALL.test(title) || CHECK.test(text) || frames.some((t) => CHECK.test(t as string)) || (text.length < 400 && WALL.test(text))) return null;
     const png = await page.screenshot({ clip: { x: 0, y: 0, ...CROP }, type: "png" });
     if (await blank(png)) return null;
     const data = await sharp(png).resize(OUT.width, OUT.height).webp({ quality: 72, effort: 6, smartSubsample: true }).toBuffer();
@@ -116,6 +122,10 @@ async function worker() {
     const shot = await capture(browser, d.links.website!);
     if (!shot) {
       stats.failed.push(d.id);
+      if (prune && manifest[d.id]) {
+        rmSync(join("public", manifest[d.id].file), { force: true });
+        delete manifest[d.id];
+      }
       continue;
     }
     const file = `shots/${d.id}.webp`;
