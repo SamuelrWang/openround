@@ -2,6 +2,12 @@
 id: root-ventures
 name: Root Ventures
 type: vc
+one_liner: San Francisco seed fund investing in deep tech startups led by technical founders.
+description: |-
+  Root Ventures is a San Francisco seed-stage fund that leads initial funding for technical founders in deep tech. Its initial investments typically range from $3-5M, it makes a selective few new deals a year, and it keeps two-thirds of each fund in reserve. The portfolio spans devops, IoT, robotics, AI, construction tech, agtech, biotech and aerospace.
+
+  Its first fund closed in 2015 at $30M and its fourth fund was reported at $190M in November 2025.
+hq: San Francisco, CA
 logo:
   file: logos/investors/root-ventures.png
   source_url: https://root.vc/favicon.png
@@ -10,9 +16,57 @@ links:
   website: http://www.root.vc/
 source: first-seen
 confidence: medium
+field_sources:
+  one_liner: root-ventures
+  description: root-ventures
+  hq: root-ventures
+  portfolio_url: root-ventures
 review:
   - 'merged duplicate investors/root-vc.yaml ("Root VC"): same website root.vc; first seen in https://techcrunch.com/2021/11/10/daily-grabs-another-40m-so-developers-can-add-video-audio-features-to-any-product/'
   - 'merged duplicate investors/root.yaml ("Root"): same website root.vc; first seen in https://techcrunch.com/2020/05/04/daily-co-raises-4-6m-video-chat-api-service/'
+  - "note: Firm site states no founded year, x, linkedin, programs or pitch instructions. First fund launched June 2015 per Make:. (https://root.vc)"
+  - "note: Fund IV $190M: Dealroom/other trade pages returned 403 or were search-snippet only; Newcomer page opened (partly paywalled). (https://www.newcomer.co/p/exclusive-root-ventures-raises-190)"
+thesis:
+  stages:
+    - Seed
+  check_min_usd_m: 3
+  check_max_usd_m: 5
+  sweet_spot: $3-5M initial investments
+  sectors:
+    - deep tech
+    - devops
+    - iot
+    - robotics
+    - ai
+    - construction tech
+    - agtech
+    - biotech
+    - aerospace
+  source: root-ventures
+  confidence: high
+funds:
+  - name: Root Ventures I
+    vintage: 2015
+    size_usd_m: 30
+    source: make
+    confidence: high
+  - name: Root Ventures II
+    vintage: 2018
+    size_usd_m: 76.7269
+    source: techcrunch
+    confidence: high
+  - name: Root Ventures III
+    vintage: 2022
+    size_usd_m: 150
+    focus: Seed and pre-seed technical founders
+    source: cooley-press-release-coverage
+    confidence: high
+  - name: Root Ventures IV
+    vintage: 2025
+    size_usd_m: 190
+    source: newcomer
+    confidence: high
+portfolio_url: https://root.vc/#tldr
 reputation_tier: 3
 tier_reason: "computed from data/startups: led 0 rounds, in 4; no ranking, no fund ≥ $100M"
 sources:
@@ -36,3 +90,33 @@ sources:
     kind: press
     published: 2020-05-04
     retrieved: 2026-11-17
+  root-ventures:
+    url: https://root.vc
+    title: https://root.vc
+    publisher: Root Ventures
+    kind: company
+    retrieved: 2026-11-19
+  make:
+    url: https://makezine.com/2015/06/16/root-venture-vc-raises-30-million-early-stage-hardware-startups
+    title: https://makezine.com/2015/06/16/root-venture-vc-raises-30-million-early-stage-hardware-startups
+    publisher: "Make:"
+    kind: press
+    retrieved: 2026-11-19
+  techcrunch:
+    url: https://techcrunch.com/2018/07/26/root-ventures-a-young-sf-firm-focused-on-hard-tech-just-closed-a-much-bigger-second-fund-with-76-7-million
+    title: https://techcrunch.com/2018/07/26/root-ventures-a-young-sf-firm-focused-on-hard-tech-just-closed-a-much-bigger-second-fund-with-76-7-million
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-19
+  cooley-press-release-coverage:
+    url: https://www.cooley.com/news/coverage/2022/2022-08-25-root-ventures-closes-third-fund-at-$150-million
+    title: https://www.cooley.com/news/coverage/2022/2022-08-25-root-ventures-closes-third-fund-at-$150-million
+    publisher: Cooley (press release coverage)
+    kind: press
+    retrieved: 2026-11-19
+  newcomer:
+    url: https://www.newcomer.co/p/exclusive-root-ventures-raises-190
+    title: https://www.newcomer.co/p/exclusive-root-ventures-raises-190
+    publisher: Newcomer
+    kind: press
+    retrieved: 2026-11-19

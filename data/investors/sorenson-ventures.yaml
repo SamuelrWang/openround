@@ -2,16 +2,80 @@
 id: sorenson-ventures
 name: Sorenson Ventures
 type: vc
+one_liner: VC firm investing in B2B software from early stage to pre-IPO, with a focus on cybersecurity and AI.
+description: |-
+  Sorenson Capital invests exclusively in B2B software companies through two vehicles, an early-stage fund for companies that are pre-revenue or under $5M ARR and a growth fund for companies above $5M ARR. Its sectors are cybersecurity, applications, DevTools and computing infrastructure, and AI.
+
+  The firm is based in Lehi, Utah, with an office in Palo Alto, California. Its early-stage Sorenson Ventures funds closed at over $110M (2019), about $150M (2021) and $150M (2025).
+hq: Lehi, UT
+offices:
+  - Palo Alto, CA
+founded: 2002
 logo:
   file: logos/investors/sorenson-ventures.png
   source_url: https://www.sorensoncapital.com/wp-content/uploads/2025/06/Sorenson_Logo_Horizontal_2_Blue-copy-1.png
   retrieved: 2026-11-18
 links:
   website: https://www.sorensoncapital.com/
+  x: https://twitter.com/sorensoncap
+  linkedin: https://www.linkedin.com/company/sorenson-capital/
 source: nobl9-2021-02
 confidence: high
+field_sources:
+  one_liner: sorenson-capital
+  description: sorenson-capital-2
+  hq: sorenson-capital-3
+  offices: sorenson-capital-3
+  founded: techbuzz-news-press-release
+  links.x: sorenson-capital
+  links.linkedin: sorenson-capital
+  portfolio_url: sorenson-capital
 review:
   - 'merged duplicate investors/sorenson-capital.yaml ("Sorenson Capital"): same website sorensoncapital.com; first seen in https://lightrun.com/blog/lightrun-secures-70m-series-b/'
+  - "note: Same firm as investors/sorenson-capital.yaml (merged earlier, same website sorensoncapital.com); Sorenson Ventures is the early-stage arm of Sorenson Capital, which also has a growth fund and older buyout funds (Partners II about USD 400M per search result, not opened). (https://www.sorensoncapital.com)"
+  - "note: Founded conflict: 2002 for Sorenson Capital (TechBuzz News press release; Sorenson Ventures post says parent founded 2002) vs 2017 for the venture arm launch (TechCrunch 2022). Staged 2002. (https://techcrunch.com/2022/03/11/sorenson-ventures-keeps-focus-on-enterprise-with-new-150m-fund)"
+  - "note: Check size conflict: TechBuzz News (2025) says initial investments $1-10M; TechCrunch (2022) says typically $3-5M at seed and Series A; Sorenson parent buyout checks $10-40M per 2019 post. Staged $1-10M. (https://www.sorensoncapital.com/sorenson-ventures-secures-over-110-million-to-expand-investment-portfolio/)"
+  - "note: Fund II: TechCrunch says about $150M announced March 2022, closed in 2021. Firm site and team page state no check sizes. (https://techcrunch.com/2022/03/11/sorenson-ventures-keeps-focus-on-enterprise-with-new-150m-fund)"
+thesis:
+  stages:
+    - Seed
+    - Series A
+    - Growth
+  check_min_usd_m: 1
+  check_max_usd_m: 10
+  sweet_spot: "Early-stage fund: pre-revenue or under $5M ARR; growth fund: over $5M ARR"
+  sectors:
+    - cybersecurity
+    - b2b software
+    - artificial intelligence
+    - devops and infrastructure
+  source: techbuzz-news-press-release
+  confidence: medium
+pitch:
+  how: B2B Founders form on the website (sector and ARR scale)
+  url: https://www.sorensoncapital.com/get-in-touch/
+  source: sorenson-capital-3
+  confidence: high
+funds:
+  - name: Sorenson Ventures I
+    vintage: 2019
+    size_usd_m: 110
+    focus: Early-stage enterprise software and security
+    source: sorenson-capital-4
+    confidence: high
+  - name: Sorenson Ventures II
+    vintage: 2022
+    size_usd_m: 150
+    focus: Seed and Series A enterprise software
+    source: techcrunch
+    confidence: high
+  - name: Sorenson Ventures III
+    vintage: 2025
+    size_usd_m: 150
+    focus: Early-stage B2B software and cybersecurity
+    source: fortune
+    confidence: high
+portfolio_url: https://www.sorensoncapital.com/our-portfolio/
 reputation_tier: 3
 tier_reason: "computed from data/startups: led 0 rounds, in 1; no ranking, no fund ≥ $100M"
 sources:
@@ -29,3 +93,45 @@ sources:
     kind: company
     published: 2025-04-28
     retrieved: 2026-11-17
+  sorenson-capital:
+    url: https://www.sorensoncapital.com
+    title: https://www.sorensoncapital.com
+    publisher: Sorenson Capital
+    kind: company
+    retrieved: 2026-11-19
+  sorenson-capital-2:
+    url: https://www.sorensoncapital.com/our-approach/
+    title: https://www.sorensoncapital.com/our-approach/
+    publisher: Sorenson Capital
+    kind: company
+    retrieved: 2026-11-19
+  sorenson-capital-3:
+    url: https://www.sorensoncapital.com/get-in-touch/
+    title: https://www.sorensoncapital.com/get-in-touch/
+    publisher: Sorenson Capital
+    kind: company
+    retrieved: 2026-11-19
+  techbuzz-news-press-release:
+    url: https://www.techbuzznews.com/sorenson-capital-launches-150m-ventures-iii-fund-with-continued-focus-on-cybersecurity-and-b2b-software/
+    title: https://www.techbuzznews.com/sorenson-capital-launches-150m-ventures-iii-fund-with-continued-focus-on-cybersecurity-and-b2b-software/
+    publisher: TechBuzz News (press release)
+    kind: press
+    retrieved: 2026-11-19
+  sorenson-capital-4:
+    url: https://www.sorensoncapital.com/sorenson-ventures-secures-over-110-million-to-expand-investment-portfolio/
+    title: https://www.sorensoncapital.com/sorenson-ventures-secures-over-110-million-to-expand-investment-portfolio/
+    publisher: Sorenson Capital
+    kind: company
+    retrieved: 2026-11-19
+  techcrunch:
+    url: https://techcrunch.com/2022/03/11/sorenson-ventures-keeps-focus-on-enterprise-with-new-150m-fund
+    title: https://techcrunch.com/2022/03/11/sorenson-ventures-keeps-focus-on-enterprise-with-new-150m-fund
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-19
+  fortune:
+    url: https://www.fortune.com/2025/06/26/exclusive-sorenson-capital-raises-150-million-third-fund-to-chase-security-and-enterprise-software-deals
+    title: https://www.fortune.com/2025/06/26/exclusive-sorenson-capital-raises-150-million-third-fund-to-chase-security-and-enterprise-software-deals
+    publisher: Fortune
+    kind: press
+    retrieved: 2026-11-19
