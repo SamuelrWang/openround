@@ -1,11 +1,40 @@
 # yaml-language-server: $schema=../../schemas/investor.schema.json
 id: farallon-capital-management
 name: Farallon Capital Management
-type: vc
+type: other
+one_liner: Global multi-strategy investment manager investing across public and private markets.
+description: |-
+  Farallon Capital Management is an investment partnership that deploys capital across public and private markets worldwide using bottom-up fundamental research. Its strategies include merger arbitrage, credit, real estate, direct investments, special situations and healthcare.
+
+  It was founded in 1986, is 100% owned by partners who work there, has 350+ employees and manages about $44 billion in capital.
+offices:
+  - San Francisco, CA
+  - New York, NY
+  - London
+  - Hong Kong
+  - Singapore
+  - Tokyo
+  - São Paulo
+founded: 1986
+aum_usd_m: 44000
+links:
+  website: https://www.faralloncapital.com
 source: grail-2025-10
 confidence: high
+field_sources:
+  links.website: farallon-capital-management
+  type: farallon-capital-management
+  one_liner: farallon-capital-management
+  description: farallon-capital-management-2
+  offices: farallon-capital-management-3
+  founded: farallon-capital-management-2
+  aum_usd_m: farallon-capital-management
 review:
   - 'merged duplicate investors/farallon-capital.yaml ("Farallon Capital"): same firm per https://www.faralloncapital.com/; first seen in https://www.worldremit.com/en/blog/news/zepz-raises-292-million-in-new-funding/'
+  - "alt: type = vc (https://grail.com/press-releases/grail-inc-announces-325-0-million-private-placement-financing/)"
+  - "note: Multi-strategy asset manager (not a venture firm); type set to other. Site does not designate an HQ; San Francisco listed first on contact page, so hq left empty (https://www.faralloncapital.com/contact-us)"
+  - "note: Own site gives no founding-year on home page; about page states 1986 (https://www.faralloncapital.com/about-us---2025-1)"
+  - "note: Page lists many partners; only senior leadership staged (https://www.faralloncapital.com/our-people)"
 sources:
   grail-2025-10:
     url: https://grail.com/press-releases/grail-inc-announces-325-0-million-private-placement-financing/
@@ -21,3 +50,21 @@ sources:
     kind: company
     published: 2021-08-23
     retrieved: 2026-11-18
+  farallon-capital-management:
+    url: https://www.faralloncapital.com
+    title: https://www.faralloncapital.com
+    publisher: Farallon Capital Management
+    kind: company
+    retrieved: 2026-11-19
+  farallon-capital-management-2:
+    url: https://www.faralloncapital.com/about-us---2025-1
+    title: https://www.faralloncapital.com/about-us---2025-1
+    publisher: Farallon Capital Management
+    kind: company
+    retrieved: 2026-11-19
+  farallon-capital-management-3:
+    url: https://www.faralloncapital.com/contact-us
+    title: https://www.faralloncapital.com/contact-us
+    publisher: Farallon Capital Management
+    kind: company
+    retrieved: 2026-11-19

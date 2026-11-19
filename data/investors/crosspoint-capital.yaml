@@ -1,9 +1,55 @@
 # yaml-language-server: $schema=../../schemas/investor.schema.json
 id: crosspoint-capital
 name: Crosspoint Capital
-type: vc
+type: other
+one_liner: Private investment firm backing cybersecurity and infrastructure software companies, from early-stage to buyouts.
+description: |-
+  Crosspoint Capital is a private investment firm focused on cybersecurity and infrastructure software. Its investments range from early-stage to growth equity and buyouts, and it combines investment professionals, operating executives and sector experts.
+
+  It has offices in Menlo Park, CA and Boston, MA. Crosspoint Labs, a group of technical leaders, supports portfolio companies on product and R&D. Its debut fund closed at $1.3B in April 2021.
+offices:
+  - Menlo Park, CA
+  - Boston, MA
+links:
+  website: https://www.crosspointcapital.com
+  x: https://x.com/crosspointcp
+  linkedin: https://linkedin.com/company/crosspoint-capital-partners
 source: geordie-ai-2026-05
 confidence: high
+field_sources:
+  links.website: crosspoint-capital
+  type: crosspoint-capital
+  one_liner: crosspoint-capital
+  description: crosspoint-capital-2
+  offices: crosspoint-capital-3
+  links.x: crosspoint-capital
+  links.linkedin: crosspoint-capital
+  portfolio_url: crosspoint-capital
+review:
+  - "alt: type = vc (https://www.geordie.ai/resources/geordie-raises-30m-to-help-enterprises-securely-adopt-agentic-ai-at-scale/)"
+  - "note: Private equity firm (control buyouts, growth equity); type set to other per rule. Menlo Park listed first but site does not label an HQ; hq left empty (https://www.crosspointcapital.com/contact-us/)"
+  - "note: Founded year not stated on site or press release (https://www.crosspointcapital.com/about-us)"
+thesis:
+  stages:
+    - Growth
+  sectors:
+    - cybersecurity
+    - infrastructure software
+  source: crosspoint-capital
+  confidence: high
+pitch:
+  how: General contact page; no pitch process described
+  url: https://www.crosspointcapital.com/contact-us/
+  source: crosspoint-capital-3
+  confidence: high
+funds:
+  - name: Crosspoint Capital Fund I
+    vintage: 2021
+    size_usd_m: 1300
+    focus: Cybersecurity, privacy and infrastructure software; buyouts, growth equity, carve-outs
+    source: prnewswire-com
+    confidence: high
+portfolio_url: https://www.crosspointcapital.com/portfolio
 sources:
   geordie-ai-2026-05:
     url: https://www.geordie.ai/resources/geordie-raises-30m-to-help-enterprises-securely-adopt-agentic-ai-at-scale/
@@ -12,3 +58,26 @@ sources:
     kind: company
     published: 2026-05-28
     retrieved: 2026-11-18
+  crosspoint-capital:
+    url: https://www.crosspointcapital.com
+    title: https://www.crosspointcapital.com
+    publisher: Crosspoint Capital
+    kind: company
+    retrieved: 2026-11-19
+  crosspoint-capital-2:
+    url: https://www.crosspointcapital.com/about-us
+    title: https://www.crosspointcapital.com/about-us
+    publisher: Crosspoint Capital
+    kind: company
+    retrieved: 2026-11-19
+  crosspoint-capital-3:
+    url: https://www.crosspointcapital.com/contact-us/
+    title: https://www.crosspointcapital.com/contact-us/
+    publisher: Crosspoint Capital
+    kind: company
+    retrieved: 2026-11-19
+  prnewswire-com:
+    url: https://prnewswire.com/news-releases/crosspoint-capital-partners-lp-raises-1-3-billion-for-debut-private-equity-fund-focused-on-cybersecurity-privacy-and-infrastructure-software-301267162.html
+    title: https://prnewswire.com/news-releases/crosspoint-capital-partners-lp-raises-1-3-billion-for-debut-private-equity-fund-focused-on-cybersecurity-privacy-and-infrastructure-software-301267162.html
+    kind: press
+    retrieved: 2026-11-19
