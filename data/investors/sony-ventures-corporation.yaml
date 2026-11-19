@@ -1,9 +1,52 @@
 # yaml-language-server: $schema=../../schemas/investor.schema.json
 id: sony-ventures-corporation
 name: Sony Ventures Corporation
-type: other
+type: cvc
+one_liner: Sony Group's wholly owned venture arm, investing from seed to Series B through the Sony Innovation Fund.
+description: |-
+  Sony Ventures Corporation is a wholly owned subsidiary of Sony Group Corporation that manages Sony's venture investing through the Sony Innovation Fund family. Sony says its funds manage assets exceeding US$450 million and have backed more than 170 companies in entertainment, healthtech, fintech and deep tech.
+
+  TechCrunch reports it focuses on seed to Series B companies with investments of up to $10 million, in sectors including robotics, AI, mobility, healthcare, foodtech, SaaS, fintech, edtech and ESG.
+founded: 2021
+aum_usd_m: 450
 source: first-seen
 confidence: medium
+field_sources:
+  type: techcrunch
+  one_liner: techcrunch
+  description: sony-group
+  founded: techcrunch
+  aum_usd_m: sony-group
+review:
+  - "alt: type = other (https://signal.nfx.com/firms/sony-ventures-corporation)"
+  - "note: sonyventures.com is a domain-for-sale page (2026-11-19), not the firm's site; no own website found, website left empty. (https://www.sonyventures.com/)"
+  - "note: Founding conflict: TechCrunch says the company was established July 2021; Sony's release names the Sony Innovation Fund as established in 2016. Company year 2021 recorded. (https://sony.mediaroom.com/2024-01-04-Sony-Ventures-Corporation-Executive-Changes)"
+  - "note: Sony release lists no HQ; dateline Tokyo only. Gen Tsuchikawa (chairman in Jan 2024 release) not recorded because current role unconfirmed on an opened page. (https://sony.mediaroom.com/2024-01-04-Sony-Ventures-Corporation-Executive-Changes)"
+thesis:
+  stages:
+    - Seed
+    - Series A
+    - Series B
+  check_max_usd_m: 10
+  sectors:
+    - robotics
+    - ai
+    - mobility
+    - healthcare
+    - foodtech
+    - saas
+    - fintech
+    - edtech
+    - esg
+  source: techcrunch
+  confidence: high
+funds:
+  - name: Sony Innovation Fund 3 L.P.
+    vintage: 2022
+    size_usd_m: 209
+    focus: Growth of venture-backed companies using Sony Group resources
+    source: globalventuring-com
+    confidence: medium
 reputation_tier: 1
 tier_reason: on GCV Powerlist 2026
 tier_source: gcv-powerlist-2026
@@ -20,3 +63,20 @@ sources:
     publisher: GCV Powerlist 2026
     kind: press
     retrieved: 2026-11-18
+  techcrunch:
+    url: https://techcrunch.com/2022/02/17/sony-ventures-corporation-hits-first-close-on-its-215m-fourth-fund
+    title: https://techcrunch.com/2022/02/17/sony-ventures-corporation-hits-first-close-on-its-215m-fourth-fund
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-19
+  sony-group:
+    url: https://sony.mediaroom.com/2024-01-04-Sony-Ventures-Corporation-Executive-Changes
+    title: https://sony.mediaroom.com/2024-01-04-Sony-Ventures-Corporation-Executive-Changes
+    publisher: Sony Group
+    kind: company
+    retrieved: 2026-11-19
+  globalventuring-com:
+    url: https://globalventuring.com/corporate/sony-ventures-vc-investment-fund/?format=md
+    title: https://globalventuring.com/corporate/sony-ventures-vc-investment-fund/?format=md
+    kind: press
+    retrieved: 2026-11-19
