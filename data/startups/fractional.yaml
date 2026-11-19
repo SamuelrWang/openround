@@ -18,6 +18,8 @@ logo:
   file: logos/startups/fractional.png
   source_url: https://www.fractional.app/static/images/logo-512x512.png
   retrieved: 2026-11-18
+valuation_usd_m: 30
+total_raised_usd_m: 20.55
 links:
   website: https://www.fractional.app/
   x: https://twitter.com/fractionalapp
@@ -33,12 +35,15 @@ review:
   - needs description
   - "note: No Fractional (fractional.app) funding round found in news feed; results were about other companies. (https://news.google.com/rss/search?q=Fractional+real+estate+startup+raises)"
   - "alt: hq = San Francisco (https://www.ycombinator.com/companies/fractional)"
+  - "note: Seedtable lists a separate $7.9M seed (Aug 2021) led by Variant Fund; conflicts with Inman's $5.5M CRV-led seed. Inman used. Seed valuation basis (pre/post) not stated, so valuation_basis omitted. Round name 'Left Lane' written as 'Left Lane Capital' (Inman says 'Left Lane'). (https://seedtable.com/companies/fractional/funding-rounds/seed-2021-08)"
 field_sources:
   founded: y-combinator
   hq: y-combinator
   description: y-combinator
   links.x: y-combinator
   links.linkedin: y-combinator
+  valuation_usd_m: inman-2021-11
+  total_raised_usd_m: inman-2024-11
 people:
   - person: stella-han
     role: Founder
@@ -49,6 +54,35 @@ people:
     role: Founder
     founder: true
     source: y-combinator
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2024-11-11
+    amount_usd_m: 15
+    leads:
+      - fifth-wall
+    investors:
+      - left-lane-capital
+    source: inman-2024-11
+    confidence: high
+  - round: Seed
+    date: 2021-11-22
+    amount_usd_m: 5.5
+    valuation_usd_m: 30
+    valuation_basis: post
+    leads:
+      - crv
+    investors:
+      - y-combinator
+      - goodwater-capital
+      - unusual-ventures
+      - global-founders-capital
+      - on-deck
+      - contrary-capital
+      - soma-capital
+      - will-smith
+      - kevin-durant
+    source: inman-2021-11
     confidence: medium
 programs:
   - program: y-combinator
@@ -74,3 +108,17 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
+  inman-2021-11:
+    url: https://inman.com/2021/11/23/co-investing-startup-fractional-raises-5-5m-in-seed-funding
+    title: https://inman.com/2021/11/23/co-investing-startup-fractional-raises-5-5m-in-seed-funding
+    publisher: Inman
+    kind: press
+    published: 2021-11-23
+    retrieved: 2026-11-19
+  inman-2024-11:
+    url: https://www.inman.com/2024/11/11/group-investing-solution-fractional-raises-15m/
+    title: https://www.inman.com/2024/11/11/group-investing-solution-fractional-raises-15m/
+    publisher: Inman
+    kind: press
+    published: 2024-11-11
+    retrieved: 2026-11-19
