@@ -2,12 +2,55 @@
 id: conviction
 name: Conviction
 type: vc
+one_liner: Early-stage venture firm backing AI-native Software 3.0 companies, often as first investor.
+description: |-
+  Conviction is a venture firm built for AI-native 'Software 3.0' companies. It says it likes to invest early, is often the first investor, and writes checks from $1M to $25M.
+
+  It runs Embed, a grant program for early-stage AI founders, and Commit, a fellowship for early-career AI builders, plus the No Priors and Good Company podcasts. Sarah Guo launched the firm in mid-2022 after leaving Greylock; its second fund was announced in January 2025.
+founded: 2022
 links:
   website: https://conviction.com/
 source: first-seen
 confidence: medium
+field_sources:
+  one_liner: conviction
+  description: conviction
+  founded: techcrunch
 review:
   - 'merged duplicate investors/conviction-partners.yaml ("Conviction Partners"): same website conviction.com; first seen in https://siliconangle.com/2026/08/25/agentic-web-search-infrastructure-startup-keenable-raises-26m/'
+  - "note: conviction.com home page states no HQ, founding year, fund sizes or pitch process; /team returned 404 and /embed rendered empty so Embed terms not confirmed. An ai.engineer profile (search result only, not opened) reports Embed at $250,000 on an uncapped MFN SAFE. (https://conviction.com/)"
+  - "note: Previously merged duplicate 'Conviction Partners'. A different 'Conviction Capital' (altss.com) is a different entity; separate file conviction-embed.yaml exists (likely the Embed program). (https://conviction.com/)"
+thesis:
+  check_min_usd_m: 1
+  check_max_usd_m: 25
+  sweet_spot: $1M to $25M, often first investor
+  sectors:
+    - ai-native software
+  source: conviction
+  confidence: high
+funds:
+  - name: Conviction Fund II
+    vintage: 2025
+    size_usd_m: 230
+    source: techcrunch
+    confidence: high
+  - name: Conviction Fund I
+    size_usd_m: 101
+    focus: Debut fund
+    source: techcrunch
+    confidence: high
+programs:
+  - name: Embed
+    kind: grant
+    about: Grant program for early-stage AI founders.
+    url: https://conviction.com/embed
+    source: conviction
+    confidence: high
+  - name: Commit
+    kind: fellowship
+    about: Fellowship for early-career AI builders.
+    source: conviction
+    confidence: high
 reputation_tier: 2
 tier_reason: "computed from data/startups: led 1 rounds, in 8"
 sources:
@@ -24,3 +67,15 @@ sources:
     kind: press
     published: 2026-08-25
     retrieved: 2026-11-17
+  conviction:
+    url: https://conviction.com/
+    title: https://conviction.com/
+    publisher: Conviction
+    kind: company
+    retrieved: 2026-11-19
+  techcrunch:
+    url: https://techcrunch.com/2025/01/31/guos-conviction-partners-adds-mike-vernal-as-gp-raises-230m-fund
+    title: https://techcrunch.com/2025/01/31/guos-conviction-partners-adds-mike-vernal-as-gp-raises-230m-fund
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-19

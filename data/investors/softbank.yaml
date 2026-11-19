@@ -2,12 +2,51 @@
 id: softbank
 name: SoftBank Group
 type: cvc
+one_liner: Japanese listed investment holding company that invests in technology through the SoftBank Vision Fund and other funds.
+description: |-
+  SoftBank Group Corp. is a Japanese multinational investment holding company listed on the Tokyo Stock Exchange. It was founded in 1981 by Masayoshi Son and invests primarily in technology companies.
+
+  Its fund platforms include the SoftBank Vision Fund, which focuses on AI across hardware, infrastructure and applications and targets growth-stage technology companies, and the SoftBank Latin America Fund.
+hq: Tokyo, Japan
+founded: 1981
 links:
   website: https://group.softbank/en
+  x: https://x.com/softbank_group
+  linkedin: https://www.linkedin.com/company/softbankgroup
 source: first-seen
 confidence: medium
+field_sources:
+  one_liner: wikipedia
+  description: wikipedia
+  hq: wikipedia
+  founded: wikipedia
+  links.x: softbank-group
+  links.linkedin: softbank-group
 review:
   - 'merged duplicate investors/softbank-2.yaml ("SoftBank"): same website group.softbank; first seen in https://techcrunch.com/2024/10/02/openai-raises-6-6b-and-is-now-valued-at-157b/'
+  - "note: Wikipedia: Vision Fund 1 $93B; Vision Fund 2 announced 2019 at ~$108B target (WSJ: less than half). Vision Fund is run by SB Investment Advisers (UK) per visionfund.com; separate files exist: softbank-vision-fund, softbank-vision-fund-2. (https://visionfund.com)"
+  - "note: group.softbank/en home page does not state HQ or founding year; those come from Wikipedia. Public holding company, type left as recorded. (https://group.softbank/en)"
+thesis:
+  stages:
+    - Growth
+  sectors:
+    - ai
+    - semiconductors and compute
+    - data infrastructure software
+    - ai consumer and entertainment applications
+  source: visionfund-com
+  confidence: high
+pitch:
+  how: No pitch process described; Vision Fund site links a general Contact page
+  url: https://visionfund.com/contact
+  source: visionfund-com
+  confidence: high
+funds:
+  - name: SoftBank Vision Fund
+    vintage: 2017
+    size_usd_m: 93000
+    source: wikipedia
+    confidence: medium
 reputation_tier: 2
 tier_reason: "computed from data/startups: led 6 rounds, in 13"
 sources:
@@ -24,3 +63,20 @@ sources:
     kind: press
     published: 2024-10-02
     retrieved: 2026-11-17
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/SoftBank_Group
+    title: https://en.wikipedia.org/wiki/SoftBank_Group
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-19
+  softbank-group:
+    url: https://group.softbank/en
+    title: https://group.softbank/en
+    publisher: SoftBank Group
+    kind: company
+    retrieved: 2026-11-19
+  visionfund-com:
+    url: https://visionfund.com/work-with-us
+    title: https://visionfund.com/work-with-us
+    kind: company
+    retrieved: 2026-11-19
