@@ -306,6 +306,17 @@ for (const [id, e] of staged) {
         for (const [key, label] of [["amount_usd_m", "amount"], ["valuation_usd_m", "valuation"]] as const) {
           const theirs = r[key];
           const ours = v[key];
+          if (theirs !== undefined && ours === undefined) {
+            // Gap fill: the round had no amount/valuation; the new source states it, so the round now cites that source.
+            if (v[key === "amount_usd_m" ? "valuation_usd_m" : "amount_usd_m"] === undefined) {
+              match.set("source", sourceKey(d, r));
+              match.set("confidence", r.confidence);
+            }
+            match.set(key, theirs);
+            if (key === "valuation_usd_m") match.set("valuation_basis", r.valuation_basis ?? "post");
+            inserted.fields++;
+            continue;
+          }
           if (theirs === undefined || ours === undefined || theirs === ours) continue;
           if (cur && beats(r, cur, ctx)) {
             match.set(key, theirs);
