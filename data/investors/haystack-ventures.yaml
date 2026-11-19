@@ -2,13 +2,62 @@
 id: haystack-ventures
 name: Haystack Ventures
 type: vc
+one_liner: Early-stage venture firm backing founders in the initial rounds of software and technology startups.
+description: |-
+  Haystack is an early-stage venture capital firm focused on the initial chapters of software and technology startup formation. It typically invests $1M to $3M in initial rounds and can lead or participate.
+
+  Semil Shah founded the firm in 2013. It also publishes Provisions, a newsletter curating content for founders.
+founded: 2013
 links:
   website: https://haystack.vc/
 source: trunk-2022-04
 confidence: high
+field_sources:
+  one_liner: haystack
+  description: haystack-2
+  founded: haystack-2
+  portfolio_url: haystack
 review:
   - 'merged duplicate investors/haystack-vc.yaml ("Haystack VC"): same website haystack.vc; first seen in https://redpanda.com/press/redpanda-raises-100m-in-series-c-funding'
   - 'merged duplicate investors/haystack-2.yaml ("Haystack"): same website haystack.vc; first seen in https://astro.build/blog/the-astro-technology-company'
+  - "note: Check size conflict on firm's home page: body text says $1M to $3M, page metadata says $500K-$2M in initial rounds. Body text used. (https://haystack.vc/)"
+  - "note: HQ not stated on any opened page (a search result described it as San Francisco-based but that page was not opened), so hq left empty. Search result also mentions a Haystack VIII (~$85M, 2026) from a single profile site; unconfirmed, not recorded. (https://f4.fund/firms/haystack)"
+  - "note: Haystack VII size $75M from a Substack post; Haystack V $50M from Crunchbase News SEC-filing report. (https://aashay.substack.com/p/haystack-vii)"
+thesis:
+  stages:
+    - Seed
+  check_min_usd_m: 1
+  check_max_usd_m: 3
+  sweet_spot: $1M to $3M in initial rounds
+  lead_style: leads-or-follows
+  sectors:
+    - software
+    - technology
+  source: haystack
+  confidence: high
+funds:
+  - name: Haystack VII
+    vintage: 2023
+    size_usd_m: 75
+    source: aashay-substack-com
+    confidence: medium
+  - name: Haystack Fund V
+    vintage: 2018
+    size_usd_m: 50
+    source: news-crunchbase-com
+    confidence: high
+  - name: Haystack Fund I
+    size_usd_m: 40
+    source: news-crunchbase-com
+    confidence: high
+programs:
+  - name: Provisions
+    kind: other
+    about: Newsletter curating content for founders.
+    url: https://haystack.vc/
+    source: haystack
+    confidence: high
+portfolio_url: https://haystack.vc/portfolio
 reputation_tier: 2
 tier_reason: "computed from data/startups: led 0 rounds, in 9"
 sources:
@@ -33,3 +82,25 @@ sources:
     kind: company
     published: 2022-01-12
     retrieved: 2026-11-17
+  haystack:
+    url: https://haystack.vc/
+    title: https://haystack.vc/
+    publisher: Haystack
+    kind: company
+    retrieved: 2026-11-19
+  haystack-2:
+    url: https://haystack.vc/team
+    title: https://haystack.vc/team
+    publisher: Haystack
+    kind: company
+    retrieved: 2026-11-19
+  aashay-substack-com:
+    url: https://aashay.substack.com/p/haystack-vii
+    title: https://aashay.substack.com/p/haystack-vii
+    kind: press
+    retrieved: 2026-11-19
+  news-crunchbase-com:
+    url: https://news.crunchbase.com/venture/sec-filing-haystack-ventures-closed-50-million-for-oversubscribed-fifth-flagship-fund
+    title: https://news.crunchbase.com/venture/sec-filing-haystack-ventures-closed-50-million-for-oversubscribed-fifth-flagship-fund
+    kind: press
+    retrieved: 2026-11-19
