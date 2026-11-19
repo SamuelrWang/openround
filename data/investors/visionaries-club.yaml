@@ -1,7 +1,14 @@
 # yaml-language-server: $schema=../../schemas/investor.schema.json
 id: visionaries-club
 name: Visionaries Club
-type: other
+type: vc
+one_liner: Berlin-based European VC investing in B2B startups, backed by founder and industrial-family LPs.
+description: |-
+  Visionaries Club is a European venture firm focused on B2B. It leads or co-leads seed deals and co-invests with larger multistage funds in early growth rounds, and runs a science-driven Tomorrow Fund for pre-seed and seed.
+
+  Its limited partners include founders it has backed and European industrial families, who act as mentors, early customers and collaborators. Its site lists portfolio companies such as Lovable, n8n, Pigment, Personio, Miro and Black Forest Labs.
+hq: Berlin
+founded: 2019
 logo:
   file: logos/investors/visionaries-club.svg
   source_url: https://visionaries.vc/favicon-new.svg
@@ -10,6 +17,39 @@ links:
   website: https://visionaries.vc
 source: pulse-2-0-2025-10
 confidence: medium
+field_sources:
+  type: visionaries-club
+  one_liner: techcrunch
+  description: techcrunch
+  hq: techcrunch
+  founded: techcrunch-2
+review:
+  - "alt: type = other (https://pulse2.com/n8n-180-million-series-c-at-2-5-billion-valuation-raised-for-expanding-ai-orchestration-platform)"
+  - "note: Site (visionaries.vc) styles itself 'Visionaries'; team names and offices are not in the page text we could read, so team and offices are left out. (https://visionaries.vc)"
+  - "note: Fund sizes are in euros; no USD figure on the pages, so size_usd_m left empty. Press: 2019 two EUR 40M micro funds; 2022 EUR 150M seed + EUR 200M early growth + EUR 50M Tomorrow Fund. (https://techcrunch.com/2022/09/22/berlins-visionaries-club-vc-boosts-its-funds-with-e350m-worth-of-fresh-capital-for-b2b-investments/)"
+thesis:
+  stages:
+    - Pre-seed
+    - Seed
+    - Series B
+  lead_style: leads-or-follows
+  sectors:
+    - b2b
+    - science-driven technology
+  geography: Europe
+  source: techcrunch
+  confidence: high
+funds:
+  - name: Visionaries Club seed micro fund and growth micro fund
+    vintage: 2019
+    focus: "two EUR 40M micro funds: pre-seed/seed and Series B B2B"
+    source: techcrunch-2
+    confidence: high
+  - name: Visionaries Club second-generation funds
+    vintage: 2022
+    focus: EUR 150M seed fund, EUR 200M early growth fund, EUR 50M Tomorrow Fund (science-driven)
+    source: techcrunch
+    confidence: high
 reputation_tier: 3
 tier_reason: "computed from data/startups: led 0 rounds, in 1; no ranking, no fund ≥ $100M"
 sources:
@@ -20,3 +60,21 @@ sources:
     kind: press
     published: 2025-10-09
     retrieved: 2026-11-17
+  visionaries-club:
+    url: https://visionaries.vc
+    title: https://visionaries.vc
+    publisher: Visionaries Club
+    kind: company
+    retrieved: 2026-11-19
+  techcrunch:
+    url: https://techcrunch.com/2022/09/22/berlins-visionaries-club-vc-boosts-its-funds-with-e350m-worth-of-fresh-capital-for-b2b-investments/
+    title: https://techcrunch.com/2022/09/22/berlins-visionaries-club-vc-boosts-its-funds-with-e350m-worth-of-fresh-capital-for-b2b-investments/
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-19
+  techcrunch-2:
+    url: https://techcrunch.com/2019/07/23/visionaries-club/
+    title: https://techcrunch.com/2019/07/23/visionaries-club/
+    publisher: TechCrunch
+    kind: press
+    retrieved: 2026-11-19
