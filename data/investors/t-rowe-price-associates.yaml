@@ -1,9 +1,26 @@
 # yaml-language-server: $schema=../../schemas/investor.schema.json
 id: t-rowe-price-associates
 name: T. Rowe Price Associates
-type: vc
+type: other
+one_liner: Public asset manager running mutual funds, ETFs and other investment strategies.
+description: T. Rowe Price Associates is an investment adviser to T. Rowe Price strategies, ETFs and mutual funds. The firm was founded in 1937, serves clients in 60 countries and had total assets under management of $1.86 trillion as of September 30, 2026.
+founded: 1937
+aum_usd_m: 1860000
+links:
+  website: https://www.troweprice.com/
 source: siliconangle-2026-03
 confidence: medium
+field_sources:
+  links.website: t-rowe-price
+  type: t-rowe-price
+  one_liner: t-rowe-price
+  description: t-rowe-price
+  founded: t-rowe-price
+  aum_usd_m: t-rowe-price
+review:
+  - "alt: type = vc (https://siliconangle.com/2026/03/31/openai-just-closed-record-breaking-122b-funding-round-brings-value-852b/)"
+  - "note: Not a venture firm: public asset manager (mutual funds, ETFs). Same firm as investors/t-rowe-price.yaml likely; check (https://www.troweprice.com/)"
+  - "note: HQ and offices not stated on the home page; not staged"
 reputation_tier: 3
 tier_reason: "computed from data/startups: led 0 rounds, in 4; no ranking, no fund ≥ $100M"
 sources:
@@ -14,3 +31,9 @@ sources:
     kind: press
     published: 2026-03-31
     retrieved: 2026-11-17
+  t-rowe-price:
+    url: https://www.troweprice.com/
+    title: https://www.troweprice.com/
+    publisher: T. Rowe Price
+    kind: company
+    retrieved: 2026-11-19
