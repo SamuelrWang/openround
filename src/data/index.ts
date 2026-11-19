@@ -216,11 +216,11 @@ function build(store: Store): Db {
 
 /**
  * In development the data can change under a running server. One file watcher on data/ marks the parsed
- * data stale; the next request rebuilds it, at most once every few seconds while files keep changing
+ * data stale; the next request rebuilds it, at most once a minute while files keep changing
  * (a collector writing thousands of files must not force a rebuild on every request). Production builds
  * never watch: they read data/ once.
  */
-const REBUILD_MS = 5000;
+const REBUILD_MS = 60_000;
 /**
  * The watcher is shared through globalThis (one per process), but each module instance (route handlers and
  * pages are bundled separately) keeps its own cache, so it compares a shared version, never consumes a flag.
