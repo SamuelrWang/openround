@@ -2,6 +2,12 @@
 id: bdc-capital
 name: BDC Capital
 type: vc
+one_liner: Investment arm of BDC, Canada's development bank, investing in venture and growth-stage Canadian companies
+description: |-
+  BDC Capital is the investment arm of BDC, a Canadian bank for entrepreneurs. It offers venture capital, growth and transition capital, and growth equity partnerships, from seed investments to growth equity.
+
+  Its venture funds cover areas such as defence, life sciences and healthcare, sustainability and climate tech, industrial innovation, information technology, women-led companies and Black entrepreneurs.
+hq: Montreal, QC
 logo:
   file: logos/investors/bdc-capital.png
   source_url: https://www.bdc.ca/globalassets/digizuite/31207-favicon-196x196.png
@@ -10,8 +16,53 @@ links:
   website: https://www.bdc.ca/en/bdc-capital
 source: first-seen
 confidence: medium
+field_sources:
+  one_liner: bdc
+  description: bdc-2
+  hq: bdc-3
+  portfolio_url: bdc
 review:
   - 'merged duplicate investors/bdc-capital-2.yaml ("BDC Capital"): same firm per https://www.bdc.ca/en/bdc-capital; first seen in https://thequantuminsider.com/2022/11/09/new-qunicorn-xanadu-closes-100-million-us-series-c/'
+  - "note: HQ staged from BDC release datelines (Montreal); no BDC page opened states head office explicitly. (https://www.bdc.ca/en/about/mediaroom/news-releases/bdc-commit-close-1-billion-spur-economic-growth-canada)"
+  - "note: Fund sizes ($200M Deep Tech, $300M Growth Venture Co-Investment, ~$100M Seed Venture, $500M GVF commitment) are stated with a plain $ by a Canadian bank; currency not stated so size_usd_m left empty (likely CAD but not stated). (https://bdc.ca/en/bdc-capital/venture-capital/funds/deep-tech-venture-fund)"
+  - "note: Release says BDC Capital manages over $3 billion (2021, currency unstated); not staged as AUM. (https://www.bdc.ca/en/about/mediaroom/news-releases/bdc-capital-announces-300-million-growth-venture-co-investment-fund)"
+  - "note: Existing sibling files: bdc-capital-women-in-technology-venture-fund, bdc-climate-tech-fund, bdc (parent). Funds staged here are those on the BDC Capital page; check for overlap. (https://www.bdc.ca/en/bdc-capital/venture-capital)"
+  - "note: No team page with names found (bdc.ca our-team 404); no check sizes stated. (https://www.bdc.ca/en/bdc-capital)"
+thesis:
+  stages:
+    - Seed
+    - Series A
+    - Growth
+  sectors:
+    - defence
+    - life sciences and healthcare
+    - sustainability and climate tech
+    - industrial innovation
+    - information technology
+  geography: Canada
+  source: bdc-ca
+  confidence: high
+pitch:
+  how: Contact us form on the BDC Capital fund pages
+  url: https://www.bdc.ca/en/bdc-capital/venture-capital/funds/seed-venture-fund
+  source: bdc-ca-2
+  confidence: high
+funds:
+  - name: Deep Tech Venture Fund
+    vintage: 2021
+    focus: "Seed and Series A deep tech: quantum, photonics, electronics, foundational AI. Closed to new investments"
+    source: bdc-ca
+    confidence: high
+  - name: Growth Venture Co-Investment Fund
+    vintage: 2021
+    focus: Late-stage growth, industry-agnostic
+    source: bdc-3
+    confidence: high
+  - name: Seed Venture Fund
+    focus: Seed-stage software and hardware across Canada
+    source: bdc-ca-2
+    confidence: high
+portfolio_url: https://www.bdc.ca/en/bdc-capital/venture-capital
 reputation_tier: 3
 tier_reason: "computed from data/startups: led 0 rounds, in 1; no ranking, no fund ≥ $100M"
 sources:
@@ -28,3 +79,31 @@ sources:
     kind: press
     published: 2022-11-09
     retrieved: 2026-11-17
+  bdc:
+    url: https://www.bdc.ca/en/bdc-capital
+    title: https://www.bdc.ca/en/bdc-capital
+    publisher: BDC
+    kind: company
+    retrieved: 2026-11-19
+  bdc-2:
+    url: https://www.bdc.ca/en/bdc-capital/venture-capital
+    title: https://www.bdc.ca/en/bdc-capital/venture-capital
+    publisher: BDC
+    kind: company
+    retrieved: 2026-11-19
+  bdc-3:
+    url: https://www.bdc.ca/en/about/mediaroom/news-releases/bdc-capital-announces-300-million-growth-venture-co-investment-fund
+    title: https://www.bdc.ca/en/about/mediaroom/news-releases/bdc-capital-announces-300-million-growth-venture-co-investment-fund
+    publisher: BDC
+    kind: company
+    retrieved: 2026-11-19
+  bdc-ca:
+    url: https://bdc.ca/en/bdc-capital/venture-capital/funds/deep-tech-venture-fund
+    title: https://bdc.ca/en/bdc-capital/venture-capital/funds/deep-tech-venture-fund
+    kind: company
+    retrieved: 2026-11-19
+  bdc-ca-2:
+    url: https://www.bdc.ca/en/bdc-capital/venture-capital/funds/seed-venture-fund
+    title: https://www.bdc.ca/en/bdc-capital/venture-capital/funds/seed-venture-fund
+    kind: company
+    retrieved: 2026-11-19
