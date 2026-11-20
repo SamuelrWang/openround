@@ -3,6 +3,11 @@
  * so "Suggest an edit" and "Report an issue" links work for collaborators only until it is public.
  */
 export const SITE_NAME = "Openround";
+/**
+ * News from the collector is off on pages until every item has passed the relevance check (Samuel, 2026-11-20:
+ * the collector kept every Google News hit for the name, so "Proximal Ventures" landed on Proximal).
+ */
+export const SHOW_NEWS = false;
 export const REPO_URL = "https://github.com/SamuelrWang/openround";
 export const REPO_BRANCH = "main";
 

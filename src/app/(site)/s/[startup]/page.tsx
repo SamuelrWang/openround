@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { Briefcase, ExternalLink, FileCode, Flag, Globe, Newspaper, Pencil } from "lucide-react";
+import { Briefcase, ExternalLink, FileCode, Flag, Globe, Pencil } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { editUrl, issueUrl } from "@/config";
@@ -120,10 +120,12 @@ async function DossierContent({ params }: { params: PageProps<"/s/[startup]">["p
             )}
           </Card>
 
-          <Card>
-            <CardHead title="News" sub={s.news.length ? `${s.news.length} articles` : undefined} />
-            {s.news.length ? <ArticleList items={s.news.map((a) => ({ ...a, date: day(a.date) }))} /> : <EmptyState icon={Newspaper} title="No recent coverage" />}
-          </Card>
+          {s.news.length > 0 && (
+            <Card>
+              <CardHead title="News" sub={`${s.news.length} articles`} />
+              <ArticleList items={s.news.map((a) => ({ ...a, date: day(a.date) }))} />
+            </Card>
+          )}
 
           {s.media.length > 0 && (
             <Card>

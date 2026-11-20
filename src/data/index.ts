@@ -8,6 +8,7 @@ import { join } from "node:path";
 import { STARTUP_STAGES } from "./schema";
 import { roleCategory, roleLocations } from "./role-category";
 import { formatIssue, loadStore, SNAPSHOT, type Store } from "./store";
+import { SHOW_NEWS } from "../config";
 import type { SourceDoc } from "./files";
 import type { Article, Category, Confidence, Deal, FundingRound, Hue, Investor, InvestorProfile, InvestorType, MediaItem, PersonProfile, SearchItem, Source, Stage, Startup } from "./types";
 
@@ -92,7 +93,7 @@ function build(store: Store): Db {
 
     const roleFile = roleFiles.get(d.id);
     const newsFile = newsFiles.get(d.id);
-    const news: Article[] = (newsFile?.items ?? []).map((n) => ({ date: n.date, headline: n.headline, outlet: n.outlet ?? "", url: n.url, type: "news" as const })).sort((a, b) => b.date.localeCompare(a.date));
+    const news: Article[] = (SHOW_NEWS ? (newsFile?.items ?? []) : []).map((n) => ({ date: n.date, headline: n.headline, outlet: n.outlet ?? "", url: n.url, type: "news" as const })).sort((a, b) => b.date.localeCompare(a.date));
     const media: Article[] = d.press.map((n) => ({ date: n.date, headline: n.headline, outlet: n.outlet ?? "", url: n.url, type: n.type })).sort((a, b) => b.date.localeCompare(a.date));
 
     const cited = new Set<string>([d.source, ...d.people.map((x) => x.source), ...d.rounds.map((x) => x.source), ...d.programs.map((x) => x.source), ...d.headcount.map((x) => x.source)]);
