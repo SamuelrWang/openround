@@ -218,6 +218,28 @@ export function InvestorPill({ name, href, kind }: { name: string; href: string;
   );
 }
 
+/**
+ * One recent round: who raised, how much, at what stage, who led it. The startup's name opens its dossier and
+ * each investor pill opens the investor, so the card itself is not a link. With no named lead, the first
+ * participants show instead; `more` counts the rest.
+ */
+export function RoundTile({ name, hue, logo, href, sub, round, amount, date, investors, more = 0 }: { name: string; hue: Hue; logo?: string | null; href: string; sub: string; round: string; amount: string; date: string; investors: { name: string; href: string; kind: InvestorKind }[]; more?: number }) {
+  return (
+    <Card size="sm">
+      <Identity name={name} hue={hue} logo={logo} sub={sub} size="sm" href={href} />
+      <Figure value={amount} label={date} size="lead" end={<StageBadge stage={round} />} />
+      {investors.length > 0 && (
+        <div className={cx(b.row, b.g1, b.wrap)}>
+          {investors.map((i) => (
+            <InvestorPill key={i.href} name={i.name} href={i.href} kind={i.kind} />
+          ))}
+          {more > 0 && <Pill tone="outline">{`+${more}`}</Pill>}
+        </div>
+      )}
+    </Card>
+  );
+}
+
 /** Key for investor pill tones. */
 export function InvestorLegend() {
   return (

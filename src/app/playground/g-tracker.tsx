@@ -1,5 +1,5 @@
 import { Briefcase, ExternalLink, Globe, Inbox } from "lucide-react";
-import { getCategories, getInvestor, getPerson, getStartup, getStartups, startupsIn, summarize } from "@/data";
+import { getCategories, getInvestor, latestRounds, getPerson, getStartup, getStartups, startupsIn, summarize } from "@/data";
 import { SearchBox } from "@/design/search";
 import { ConnectCard, CopyCode } from "@/design/connect";
 import { mcpSnippets } from "@/mcp/snippets";
@@ -8,7 +8,7 @@ import { CategoryExplorer, PortfolioTable, StartupTable } from "@/design/tracker
 import { InvestorExplorer, PeopleExplorer } from "@/design/directory";
 import { firmRows, personRows } from "@/data/directory";
 import { REGIONS, regionOf } from "@/data/regions";
-import { ArticleList, CategoryCard, day, EntityList, ExperienceList, FundingTimeline, HeadcountView, InvestorLegend, money, month, SourceList } from "@/design/ui-blocks";
+import { ArticleList, CategoryCard, day, EntityList, ExperienceList, FundingTimeline, HeadcountView, InvestorLegend, money, month, RoundTile, SourceList } from "@/design/ui-blocks";
 import { RoleItem, RoleTracker } from "@/design/role-tracker";
 import { DotBurst } from "@/design/ui-data";
 import { Card, CardHead, Crumbs, ExternalLinks, Facts, Hero, List, PageHead, SiteShot } from "@/design/ui-page";
@@ -108,6 +108,15 @@ export async function Tracker() {
             <CategoryExplorer label="Neurotech startups" stages={["Pre-seed", "Seed", "Series A", "Series B", "Series C", "Series D+", "Undisclosed"]} regions={REGIONS} rows={neuro.map((x) => ({ id: x.slug, name: x.name, hue: x.hue, logo: x.logo, hq: x.hq, region: regionOf(x.hq), tags: x.tags.join(" "), oneLiner: x.oneLiner, tier: x.tier, stage: x.stage, valuation: x.valuation, raised: x.raised, href: `/s/${x.slug}` }))} />
           </Suspense>
         </Card>
+      </Specimen>
+      <Specimen name="RoundTile · latest rounds on /investors (lead pills link to investors)">
+        <Grid min="sm">
+          {(await latestRounds(4)).map(({ startup: x, round: r }) => {
+            const leads = r.participants.filter((p) => p.lead);
+            const shown = (leads.length ? leads : r.participants).slice(0, 2);
+            return <RoundTile key={r.id} name={x.name} hue={x.hue} logo={x.logo} href={`/s/${x.slug}`} sub={x.category.name} round={r.round} amount={r.amount !== null ? money(r.amount) : "Undisclosed"} date={month(r.date)} investors={shown.map((p) => ({ name: p.investor.name, href: p.investor.href, kind: p.investor.type }))} more={r.participants.length - shown.length} />;
+          })}
+        </Grid>
       </Specimen>
       <Specimen name="InvestorExplorer · type Segmented · sector ToggleChips (counted from rounds)">
         <Card flush>

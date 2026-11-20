@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { Briefcase, ExternalLink, Flag, Globe, Newspaper, Pencil } from "lucide-react";
+import { Briefcase, ExternalLink, FileCode, Flag, Globe, Newspaper, Pencil } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { editUrl, issueUrl } from "@/config";
@@ -29,6 +29,35 @@ function Shot({ slug, website }: { slug: string; website: string }) {
   return shot ? <SiteShot src={shot.src} href={website} host={hostOf(website)} captured={month(shot.retrieved)} /> : null;
 }
 
+/**
+ * "Suggest an edit": the edit-startup issue form with every field filled in from the page, so a contributor
+ * changes values in place instead of editing YAML. Long fields are capped to keep the URL under GitHub's limit.
+ */
+function editFormUrl(s: NonNullable<Awaited<ReturnType<typeof getStartup>>>) {
+  const l = s.links;
+  const cap = (t: string, n: number) => (t.length > n ? `${t.slice(0, n)}…` : t);
+  const rounds = s.rounds.slice(0, 15).map((r) => {
+    const lead = r.participants.filter((p) => p.lead).map((p) => p.investor.name);
+    const rest = r.participants.filter((p) => !p.lead).map((p) => p.investor.name);
+    return [r.round, r.date, r.amount !== null ? money(r.amount) : "undisclosed", lead.length ? `lead: ${lead.join(", ")}` : "", rest.length ? `with: ${cap(rest.join(", "), 160)}` : "", valuationNote(r.valuation, r.basis) ?? ""].filter(Boolean).join(" · ");
+  });
+  return issueUrl("edit-startup.yml", {
+    title: `Edit: ${s.name}`,
+    page: `/s/${s.slug}`,
+    name: s.name,
+    one_liner: s.oneLiner,
+    website: l.website,
+    links: [l.careers, l.x, l.linkedin, l.github, l.instagram, l.youtube, ...l.other].filter(Boolean).join("\n"),
+    category: s.category.name,
+    tags: s.tags.join(", "),
+    founded: s.founded,
+    hq: s.hq,
+    about: cap(s.description.join("\n\n"), 1200),
+    people: s.people.map((p) => [p.name, p.role, p.linkedin || p.x].filter(Boolean).join(", ")).join("\n"),
+    rounds: rounds.join("\n"),
+  });
+}
+
 const valuationNote = (v: number | null, basis: string) => (v === null ? null : `${money(v)} ${basis === "pre" ? "pre-money" : "post-money"}`);
 
 /** The URL is read inside Suspense, so the shared App Shell stays URL-independent (Partial Prefetching). */
@@ -56,7 +85,7 @@ async function DossierContent({ params }: { params: PageProps<"/s/[startup]">["p
   return (
     <Page>
       <Crumbs items={[{ label: "Categories", href: "/#categories" }, { label: s.category.name, href: `/c/${s.category.slug}` }, { label: s.name }]} />
-      <PageHead lead={<Logo name={s.name} hue={s.hue} size="lg" src={s.logo} />} title={s.name} sub={s.oneLiner} />
+      <PageHead lead={<Logo name={s.name} hue={s.hue} size="lg" src={s.logo} />} title={s.name} sub={s.oneLiner} end={<Button href={editFormUrl(s)} icon={Pencil}>Suggest an edit</Button>} />
       <Row gap={2} wrap>
         <StageBadge stage={s.stage} />
         <PillLink href={`/c/${s.category.slug}`} tone="ink">{s.category.name}</PillLink>
@@ -197,7 +226,7 @@ async function DossierContent({ params }: { params: PageProps<"/s/[startup]">["p
             <CardHead title="Sources" sub={`${s.sources.length}`} />
             <SourceList items={s.sources.map((x) => ({ title: x.title, url: x.url, meta: [x.publisher, x.published ? day(x.published) : null, `retrieved ${day(x.retrieved)}`].filter(Boolean).join(" · ") }))} />
             <Row gap={2} wrap>
-              <Button href={editUrl(file)} size="sm" icon={Pencil}>Suggest an edit</Button>
+              <Button href={editUrl(file)} size="sm" icon={FileCode}>Edit the file</Button>
               <Button href={issueUrl("correction.yml", { title: `Correction: ${s.name}`, page: `/s/${s.slug}` })} size="sm" variant="ghost" icon={Flag}>Report an issue</Button>
             </Row>
           </Card>
@@ -214,7 +243,7 @@ async function Discovered({ s }: { s: NonNullable<Awaited<ReturnType<typeof getS
   return (
     <Page>
       <Crumbs items={[{ label: "Categories", href: "/#categories" }, { label: s.category.name, href: `/c/${s.category.slug}` }, { label: s.name }]} />
-      <PageHead lead={<Logo name={s.name} hue={s.hue} size="lg" src={s.logo} />} title={s.name} sub={s.oneLiner} end={<Button href={s.links.website} icon={ExternalLink}>{hostOf(s.links.website)}</Button>} />
+      <PageHead lead={<Logo name={s.name} hue={s.hue} size="lg" src={s.logo} />} title={s.name} sub={s.oneLiner} end={<Row gap={2} wrap><Button href={s.links.website} icon={ExternalLink}>{hostOf(s.links.website)}</Button><Button href={editFormUrl(s)} icon={Pencil}>Suggest an edit</Button></Row>} />
       <Row gap={2} wrap>
         <TierBadge tier={s.tier} />
         <PillLink href={`/c/${s.category.slug}`} tone="ink">{s.category.name}</PillLink>
@@ -236,7 +265,7 @@ async function Discovered({ s }: { s: NonNullable<Awaited<ReturnType<typeof getS
             <CardHead title="Sources" sub={`${s.sources.length}`} />
             <SourceList items={s.sources.map((x) => ({ title: x.title, url: x.url, meta: [x.publisher, `retrieved ${day(x.retrieved)}`].filter(Boolean).join(" · ") }))} />
             <Row gap={2} wrap>
-              <Button href={editUrl(file)} size="sm" icon={Pencil}>Suggest an edit</Button>
+              <Button href={editUrl(file)} size="sm" icon={FileCode}>Edit the file</Button>
               <Button href={issueUrl("correction.yml", { title: `Correction: ${s.name}`, page: `/s/${s.slug}` })} size="sm" variant="ghost" icon={Flag}>Report an issue</Button>
             </Row>
           </Card>

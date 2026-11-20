@@ -1,0 +1,75 @@
+name: Edit a startup
+description: Correct or add information on a startup's page. Opened from "Suggest an edit", with the page's current values filled in.
+title: "Edit: "
+labels: ["edit"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Change any field below and leave the rest as it is. Every new or changed fact needs a public source (see **Sources** at the end); facts without one are not merged.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: Filled in for you.
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Company name
+  - type: input
+    id: one_liner
+    attributes:
+      label: What they build, in one line
+      description: 6–14 plain words, no hype.
+  - type: input
+    id: website
+    attributes:
+      label: Website
+  - type: textarea
+    id: links
+    attributes:
+      label: Other links
+      description: "One per line: careers, X, LinkedIn, GitHub, Instagram, YouTube."
+  - type: input
+    id: category
+    attributes:
+      label: Category
+      description: One of the 22 categories on the home page.
+  - type: input
+    id: tags
+    attributes:
+      label: Tags
+      description: Comma-separated, lower-case.
+  - type: input
+    id: founded
+    attributes:
+      label: Founded (year)
+  - type: input
+    id: hq
+    attributes:
+      label: Headquarters
+      description: City, region or state, country.
+  - type: textarea
+    id: about
+    attributes:
+      label: About
+      description: One or two short factual paragraphs.
+  - type: textarea
+    id: people
+    attributes:
+      label: Founders and team
+      description: "One per line: name, role, LinkedIn or X."
+  - type: textarea
+    id: rounds
+    attributes:
+      label: Funding rounds
+      description: "One per line: round, date, amount (US$), lead investors, other investors, valuation (pre or post). Add or fix lines."
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Public URLs for every new or changed fact, one per line. Company announcements and SEC filings first, then press.
+    validations:
+      required: true
