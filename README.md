@@ -10,32 +10,36 @@ An open dataset of startups (profiles, founders, funding rounds and participants
 
 Agents can query the data through a read-only [MCP](https://modelcontextprotocol.io) server at `/api/mcp` (streamable HTTP, stateless, no auth, 120 requests per minute per IP). It reads the same build-time snapshot as the pages; `data/archive/` is never served. Code: `src/app/api/mcp/route.ts` (transport, rate limit) and `src/mcp/tools.ts` (tools).
 
+Flow: browse (`list_categories`) → filter (`list_startups`, `list_rounds`, `list_investors`, `search`) → fetch (`get_startup`, `get_investor`, `get_person`). Lists return compact rows with stable ids and an opaque `next_cursor` (≤50 rows a page); fetches take `sections`; no answer exceeds 60,000 characters (longest lists are halved and flagged `truncated`).
+
 | Tool | Does |
 | --- | --- |
-| `search` | Startups, investors and people by name or keyword (`query`, `type`, `limit` ≤25) |
-| `get_startup` | Full dossier by slug: profile, people, rounds with leads and investors, programs, exit, sources |
-| `list_category` | A category's startups: `stage`, `region`, `tier`, `status`, `tag`, `sort`, `limit` ≤50, `offset` |
-| `list_categories` | Every category with active and tracked counts |
-| `recent_rounds` | Rounds newest first: `from`, `to`, `category`, `min_amount_usd_m`, `round`, `limit` ≤100 |
-| `get_investor` | Firm profile plus portfolio, alumni, category mix and co-investors computed from rounds |
-| `get_person` | Founder, angel or partner: companies, experience, education, affiliations, angel deals |
+| `list_categories` | Every category: id, counts (active, tracked, exited), top tags |
+| `list_startups` | Startups by category, tag, stage, region/HQ, founded range, raised range, investor (or led by), tier, status, open roles, job function, keywords; `fields` adds columns, `sources` adds each fact's URL |
+| `list_rounds` | Rounds by date range, category, round type, investor (or led by), startup, amount; sort by date or amount |
+| `list_investors` | Investors by type, category they back, stage, HQ, reputation tier, portfolio size, name |
+| `search` | Startups, investors and people by name or keyword |
+| `get_startup` | One startup; sections: profile, people, rounds, programs, roles, sources |
+| `get_investor` | One investor; sections: profile, team, stats, portfolio, alumni, sources |
+| `get_person` | One person; sections: profile, companies, experience, education, affiliations, deals, sources |
+| `how_to_contribute` | The agent contribution guide, also served at [`/contribute.md`](src/mcp/contribute-guide.ts) and as an MCP resource |
 
-Money is US$ millions, missing fields are unknown, and every fact carries its source URL. The public endpoint comes from `NEXT_PUBLIC_SITE_URL` (`src/config.ts`); replace `https://atlas.example` below with it, or `http://localhost:3000` in dev.
+Money is US$ millions, missing fields are unknown, and every fact carries its source URL. The public endpoint comes from `NEXT_PUBLIC_SITE_URL` (`src/config.ts`); replace `https://openround.example` below with it, or `http://localhost:3000` in dev.
 
 ```bash
-claude mcp add --transport http atlas https://atlas.example/api/mcp
+claude mcp add --transport http openround https://openround.example/api/mcp
 ```
 
 Cursor (`.cursor/mcp.json`) and other clients that take a URL:
 
 ```json
-{ "mcpServers": { "atlas": { "url": "https://atlas.example/api/mcp" } } }
+{ "mcpServers": { "openround": { "url": "https://openround.example/api/mcp" } } }
 ```
 
 Claude Desktop (through the `mcp-remote` bridge):
 
 ```json
-{ "mcpServers": { "atlas": { "command": "npx", "args": ["-y", "mcp-remote", "https://atlas.example/api/mcp"] } } }
+{ "mcpServers": { "openround": { "command": "npx", "args": ["-y", "mcp-remote", "https://openround.example/api/mcp"] } } }
 ```
 
 Raw JSON-RPC:

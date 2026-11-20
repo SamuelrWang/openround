@@ -310,6 +310,10 @@ export async function startupsIn(category: string) {
 export async function getInvestors() {
   return (await db()).investors;
 }
+/** Every investing organisation's computed profile (the MCP server filters these). */
+export async function getInvestorProfiles() {
+  return (await db()).investorProfiles;
+}
 export async function getInvestor(slug: string) {
   return (await db()).investorProfiles.find((i) => i.investor.slug === slug);
 }

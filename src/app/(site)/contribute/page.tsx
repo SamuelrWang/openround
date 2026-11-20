@@ -95,6 +95,7 @@ export default async function ContributePage() {
               label="Contributor links"
               links={[
                 { label: "Repository", href: REPO_URL },
+                { label: "Agent guide", href: "/contribute.md" },
                 { label: "Contributing guide", href: fileUrl("CONTRIBUTING.md") },
                 { label: "Research method", href: fileUrl("docs/RESEARCH.md") },
                 { label: "Startup files", href: `${REPO_URL}/tree/${REPO_BRANCH}/data/startups` },
