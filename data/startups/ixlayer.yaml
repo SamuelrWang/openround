@@ -29,9 +29,11 @@ found_via:
 review:
   - "note: Investors not named in feed. (https://news.google.com/rss/search?q=IXLayer+raises)"
   - "note: No founders, founded year or single HQ stated; about page 404. (https://ixlayer.com/)"
-  - "not promoted: no sourced founding year"
-  - "not promoted: no inclusion signal"
   - "note: A search snippet from a profile site says ixlayer was founded in 2017; no URL for it, so not recorded. (https://www.cbinsights.com/investor/ixlayer)"
+  - "note: Same $75M round already recorded as round 'Other' 2021-03-11; this release calls it Series A. (https://www.prnewswire.com/news-releases/ixlayer-raises-75-million-to-transform-telehealth-with-laboratory-testing-platform-301245367.html)"
+  - "note: Release names no amount or round label. (https://www.prnewswire.com/news-releases/ixlayer-announces-new-investment-to-accelerate-digital-health-innovation-and-telehealth-infrastructure-capabilities-for-enterprise-customers-301376146.html)"
+  - "note: Footer lists two corporate offices (IX Layer Inc., 447 Sutter Street San Francisco CA 94108; 222 Broadway New York NY 10038); no single HQ, so none recorded. (https://ixlayer.com/)"
+  - "not promoted: no sourced founding year"
 field_sources:
   description: ixlayer-com
   links.x: ixlayer-com
@@ -49,11 +51,32 @@ people:
     confidence: medium
 rounds:
   - round: Other
+    date: 2021-09-14
+    leads: []
+    investors:
+      - salesforce-ventures
+    source: pr-newswire-2021-09
+    confidence: medium
+  - round: Other
     date: 2021-03-11
     amount_usd_m: 75
     leads: []
     investors: []
     source: pr-newswire-2021-03
+    confidence: medium
+  - round: Series A
+    date: 2021-03-11
+    amount_usd_m: 75
+    leads:
+      - general-catalyst
+    investors:
+      - pear-vc
+      - bobby-yazdani
+      - dara-khosrowshahi
+      - anne-wojcicki
+      - zeshan-muhammedi
+      - hamid-moghadam
+    source: pr-newswire-2021-03-2
     confidence: medium
 sources:
   ixlayer-com:
@@ -75,3 +98,17 @@ sources:
     publisher: moomoo (press release)
     kind: press
     retrieved: 2026-11-18
+  pr-newswire-2021-03-2:
+    url: https://www.prnewswire.com/news-releases/ixlayer-raises-75-million-to-transform-telehealth-with-laboratory-testing-platform-301245367.html
+    title: ixlayer Raises $75 Million to Transform Telehealth with Laboratory Testing Platform
+    publisher: PR Newswire
+    kind: press
+    published: 2021-03-11
+    retrieved: 2026-11-20
+  pr-newswire-2021-09:
+    url: https://www.prnewswire.com/news-releases/ixlayer-announces-new-investment-to-accelerate-digital-health-innovation-and-telehealth-infrastructure-capabilities-for-enterprise-customers-301376146.html
+    title: ixlayer Announces New Investment to Accelerate Digital Health Innovation
+    publisher: PR Newswire
+    kind: press
+    published: 2021-09-14
+    retrieved: 2026-11-20

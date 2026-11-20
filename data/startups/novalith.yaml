@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: novalith
 name: Novalith
 one_liner: Lithium refining without sulfuric acid, recycling CO2 in the process
@@ -13,6 +13,7 @@ tags:
   - refining
 founded: 2020
 hq: Sydney, Australia
+stage: Series A
 logo:
   file: logos/startups/novalith.png
   source_url: https://novalith.com.au/icon-512.png
@@ -31,7 +32,8 @@ review:
   - "note: Seed A$2.5M Oct 2021 (CEFC A$1.5M, Neglected Climate Opportunities) per search snippet; AUD, not recorded. Founded year not found. (https://www.thechemicalengineer.com/news/a-25m-to-fund-pilot-for-greener-lithium-extraction/)"
   - "note: Amount AU$23 million; page gives no USD figure so amount left off. (https://www.cefc.com.au/media/media-release/cefc-congratulates-novalith-on-series-a-raise-to-boost-sustainable-lithium-production/)"
   - "note: Founded 2020 read from the company about-page timeline; the fetcher summarized it, re-check year. (https://novalith.com.au/about)"
-  - "not promoted: no inclusion signal"
+  - "note: Round is AU$23M; USD 15.7M is Mercom's approximate conversion. AVCJ search snippet gives about US$15.5M. (https://www.avcj.com/avcj/news/3029079/us-climate-vc-leads-round-for-australia-lithium-player)"
+  - "note: Company-side release (AAP/Cision, 2023-04-19) gives only AU$23 million, no USD. (https://www.aap.com.au/aapreleases/cision20230419ae74466)"
 field_sources:
   description: novalith
   founded: novalith
@@ -73,8 +75,10 @@ rounds:
       - neglected-climate-opportunities
       - tdk-ventures
       - investible
-    source: clean-energy-finance-corporation-2023-04
-    confidence: high
+      - neglected-climate-opportunities-fund
+    source: mercom-india-2023-04
+    confidence: medium
+    amount_usd_m: 15.7
 sources:
   novalith-com-au:
     url: https://novalith.com.au/
@@ -95,3 +99,10 @@ sources:
     kind: press
     published: 2023-04-17
     retrieved: 2026-11-18
+  mercom-india-2023-04:
+    url: https://mercomindia.com/novalith-technologies-raises-15-7-million
+    title: Lithium Extraction Company Novalith Technologies Raises $15.7 Million in Series A Funding
+    publisher: Mercom India
+    kind: press
+    published: 2023-04-21
+    retrieved: 2026-11-20
