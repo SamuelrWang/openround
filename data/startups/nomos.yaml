@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: nomos
 name: Nomos
 one_liner: Full-stack power company connecting home energy assets to European electricity markets
@@ -13,6 +13,7 @@ tags:
   - electricity
 founded: 2023
 hq: Berlin, Germany
+stage: Undisclosed
 logo:
   file: logos/startups/nomos.svg
   source_url: https://www.nomos.energy/icon.svg?icon.1o6vxb0cckwo9.svg?dpl=dpl_9xJbvm72wdWM1hYNUwy6usdCTJhE
@@ -40,7 +41,7 @@ review:
   - "note: Founded 2023 per Tech Funding News; another search result says started 2024, registered Jan 2024. Pre-seed EUR 1.9M led by Speedinvest, date not found. (https://www.startbase.com/organization/nomos/)"
   - "note: EUR 20M, no USD stated. Most outlets say Series A, Nordic9 says seed; article gives no label. (https://nordic9.com/news/nomos-energy-closed-a-seed-round-led-by-speed/)"
   - "note: Other coverage says Nomos was founded in 2024. (https://dealroom.co/news/150831-nomos-raises-20m-to-turn-installers-into-power-companies/)"
-  - "not promoted: no inclusion signal"
+  - "note: Round label conflict: Fundz calls the EUR 20M round Series A, Nordic9 calls it seed; Nomos did not label it. EUR 20M amount only converted to USD by Dealroom (database). Earlier round stated as EUR 1.9M pre-seed (no USD figure on page). (https://techfundingnews.com/nomos-raises-20m-index-ventures-europe-energy-costs/)"
 field_sources:
   description: nomos-energy
   hq: nomos
@@ -68,12 +69,14 @@ rounds:
       - markus-villig
       - daniel-dines
       - tomas-okmanas
-    source: eu-startups
+    source: dealroom-2026-09
     confidence: medium
+    amount_usd_m: 23.1
   - round: Other
     date: 2024-10-15
     leads: []
-    investors: []
+    investors:
+      - speedinvest
     source: eu-startups
     confidence: medium
 sources:
@@ -102,3 +105,10 @@ sources:
     kind: press
     published: 2026-09-15
     retrieved: 2026-11-18
+  dealroom-2026-09:
+    url: https://dealroom.co/news/150831-nomos-raises-20m-to-turn-installers-into-power-companies/
+    title: Nomos raises 20M to turn installers into power companies
+    publisher: Dealroom
+    kind: database
+    published: 2026-09-15
+    retrieved: 2026-11-20

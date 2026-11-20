@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: pico-mes
 name: Pico MES
 one_liner: Modular manufacturing execution system digitizing work instructions and error-proofing as…
@@ -12,6 +12,8 @@ tags:
   - mes
   - assembly
 founded: 2019
+hq: Redwood City, CA
+stage: Undisclosed
 logo:
   file: logos/startups/pico-mes.png
   source_url: https://www.picomes.com/hubfs/Pico%20MES%20Favicon.png
@@ -34,13 +36,15 @@ review:
   - "note: Founders per origin story: Ryan Kuhlenbeck, Geoff Bucks, Zac Nelson. (https://www.picomes.com/resources/blog/origins-of-pico-mes)"
   - "note: Series A amount ($12M) comes from a reference in the founder's origin post; date and investors not stated. (https://www.picomes.com/resources/blog/origins-of-pico-mes)"
   - "note: HQ not stated; page says 100% remote and first demo in a Seattle coffee shop in 2019. (https://www.picomes.com/resources/blog/origins-of-pico-mes)"
-  - "not promoted: no inclusion signal"
+  - "note: File labels the 2023-08-22 round 'Other'; Bosch press release calls it Series A, $12.35M. Axios headline says $12.4M. (https://bosch-presse.de/pressportal/de/en/pico-mes-closes-usd-12-35-million-series-a-led-by-bosch-ventures-257281.html)"
+  - "note: HQ from Form D (2023) issuer address only; company says it is fully remote, so address may be a registered/mail address. (https://www.sec.gov/Archives/edgar/data/1787314/000178731423000003/primary_doc.xml)"
 field_sources:
   founded: pico-mes
   description: pico-mes-2
   links.x: pico-mes-2
   links.linkedin: pico-mes-2
   links.youtube: pico-mes-2
+  hq: sec
 people:
   - person: ryan-kuhlenbeck
     role: Co-founder
@@ -63,8 +67,16 @@ rounds:
     leads: []
     investors:
       - robert-bosch-venture-capital
-    source: axios-via-google-news-rss-2023-08
+      - bosch-ventures
+      - counterpart-ventures
+      - momenta-ventures
+      - congruent-ventures
+      - union-labs
+      - schneider-electric-ventures
+      - lemnos
+    source: bosch-media-service-2023-08
     confidence: medium
+    amount_usd_m: 12.35
 sources:
   picomes-com:
     url: https://www.picomes.com/
@@ -91,3 +103,16 @@ sources:
     kind: press
     published: 2023-08-22
     retrieved: 2026-11-18
+  sec:
+    url: https://www.sec.gov/Archives/edgar/data/1787314/000178731423000003/primary_doc.xml
+    title: https://www.sec.gov/Archives/edgar/data/1787314/000178731423000003/primary_doc.xml
+    publisher: SEC
+    kind: registry
+    retrieved: 2026-11-20
+  bosch-media-service-2023-08:
+    url: https://bosch-presse.de/pressportal/de/en/pico-mes-closes-usd-12-35-million-series-a-led-by-bosch-ventures-257281.html
+    title: Pico MES closes USD 12.35 million Series A led by Bosch Ventures
+    publisher: Bosch Media Service
+    kind: company
+    published: 2023-08-22
+    retrieved: 2026-11-20

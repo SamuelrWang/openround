@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: mirana-toys
 name: Mirana Toys
 one_liner: Toy OEM making app-controlled, AR-enabled electronic toys
@@ -13,6 +13,7 @@ tags:
   - oem
 founded: 2021
 hq: Pune
+stage: Series A
 logo:
   file: logos/startups/mirana-toys.png
   source_url: https://www.google.com/s2/favicons?domain=miranatoys.com&sz=128
@@ -31,7 +32,6 @@ review:
   - category_unsure
   - "note: Amount INR 57.5 crore; USD figure not stated in feed, so amount_usd_m left out. Multiple outlets (Entrackr, Inc42, ET, Business Standard) report the same. (https://news.google.com/rss/search?q=Mirana+Toys+raised)"
   - "note: Roles not stated by Inc42; company footer lists Ravi Yadav as Grievance Officer. (https://miranatoys.com/about-us)"
-  - "not promoted: no inclusion signal"
 field_sources:
   description: miranatoys-com
   founded: inc42
@@ -53,9 +53,13 @@ rounds:
     date: 2025-11-26
     leads:
       - arkam-ventures
-    investors: []
-    source: yourstory-via-google-news-rss
+    investors:
+      - accel
+      - info-edge
+      - riverwalk-holdings
+    source: entrepreneur-2025-11
     confidence: medium
+    amount_usd_m: 6.9
 sources:
   miranatoys-com:
     url: https://miranatoys.com/oem
@@ -81,3 +85,10 @@ sources:
     publisher: YourStory (via Google News RSS)
     kind: press
     retrieved: 2026-11-18
+  entrepreneur-2025-11:
+    url: https://india.entrepreneur.com/news-and-trends/arkam-ventures-leads-inr-575-cr-series-a-round-in-mirana/500097
+    title: Arkam Ventures Leads INR 57.5 Cr Series A Round in Mirana Toys
+    publisher: Entrepreneur
+    kind: press
+    published: 2025-11-26
+    retrieved: 2026-11-20

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: mihup
 name: Mihup
 one_liner: Voice AI platform for contact centers and automotive with transcription and call analytics
@@ -13,6 +13,7 @@ tags:
   - contact-center
 founded: 2016
 hq: Kolkata
+stage: Undisclosed
 logo:
   file: logos/startups/mihup.png
   source_url: https://cdn.prod.website-files.com/6433bfe872548fa6a305b68b/697cb09aa6aca6a0d0a32346_webclip.png
@@ -31,7 +32,7 @@ found_via:
 review:
   - "note: Search-feed headlines (not opened): Mihup raised Rs 50 crore (Times of India, 2024-10-16; MarcaMoney 2024-11-06). No USD figure or URL opened, so not added as a round. Mihup lists Accel, IdeaSpring Capital, Lucky Securities, Singularity AMC, CORE91.VC, Xelp as backers. (https://www.mihup.ai/about-us)"
   - "note: Business Standard headline (2025-03-19, not opened): Mihup eyes IPO. (https://www.mihup.ai/about-us)"
-  - "not promoted: no inclusion signal"
+  - "note: Rs 50 crore round: Venture Intelligence (2024-11-04) says about USD 6M; Marca Money calls it Series A/B, led by Kacholia and Madhusudan Kela family office fund; CB Insights snippet says Series B $5.94M 2024-10-16 (403, not opened). Label left Other. (https://www.marcamoney.com/mihup-raises-50-crore-in-fresh-funding-round/)"
 field_sources:
   founded: mihup
   description: mihup
@@ -50,11 +51,24 @@ people:
     source: mihup
     confidence: high
 rounds:
+  - round: Other
+    date: 2024-11
+    amount_usd_m: 6
+    leads:
+      - ashish-kacholia
+    investors:
+      - madhusudan-kela-s-family-office
+    source: venture-intelligence-2024-11
+    confidence: medium
   - round: Series A
     date: 2020-12
     amount_usd_m: 1.5
     leads: []
-    investors: []
+    investors:
+      - accel
+      - ideaspring-capital
+      - core91-vc
+      - jayant-kadambi
     source: yourstory-2020-12
     confidence: medium
 sources:
@@ -77,3 +91,10 @@ sources:
     kind: press
     published: 2020-12
     retrieved: 2026-11-18
+  venture-intelligence-2024-11:
+    url: https://news.ventureintelligence.com/private-equity/conversation-intelligence-startup-mihup-raises-rs.50-cr
+    title: Conversation intelligence startup Mihup raises Rs.50 cr
+    publisher: Venture Intelligence
+    kind: press
+    published: 2024-11-04
+    retrieved: 2026-11-20
