@@ -35,7 +35,7 @@ Open source fast. Do not wait for every company to be enriched. Ship a baseline 
 6. **MCP server.** Lets people search the data from their agents. Plan below.
 
 ## Open decisions (ask Samuel, never guess)
-- Site name and domain ("Atlas" is a placeholder in `src/config.ts`).
+- Domain (name decided 2026-11-19: Openround).
 - GitHub owner and repo name (personal account or a new org). Never create the repo or push without a yes.
 - The "removal within 30 days" promise in CONTRIBUTING: the agent wrote it and Samuel hasn't confirmed.
 - Scheduled collectors as a GitHub Action that opens PRs?

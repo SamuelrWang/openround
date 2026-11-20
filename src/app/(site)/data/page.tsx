@@ -5,7 +5,7 @@ import { getInvestors, getStartups } from "@/data";
 import { Card, CardBar, CardHead, List, ListRow, PageHead } from "@/design/ui-page";
 import { Button, Page, Row, Split, Stack, Text } from "@/design/ui";
 
-export const metadata: Metadata = { title: "Data · Atlas" };
+export const metadata: Metadata = { title: "Data · Openround" };
 
 const TABLES = ["startups", "people", "team", "rounds", "roundparticipants", "investors", "funds", "affiliations", "programs", "headcount", "news", "roles", "sources", "categories", "leads"];
 

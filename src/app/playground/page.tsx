@@ -13,7 +13,7 @@ import { TableGroup } from "./g-table";
 import { Tracker } from "./g-tracker";
 import p from "./playground.module.css";
 
-export const metadata: Metadata = { title: "Design playground · Atlas" };
+export const metadata: Metadata = { title: "Design playground · Openround" };
 
 const TOC = [
   ["foundations", "Foundations"],
@@ -31,7 +31,7 @@ export default function Playground() {
   return (
     <>
       <TopNav
-        brand="Atlas"
+        brand="Openround"
         links={[
           { label: "Categories", href: "/" },
           { label: "Playground", href: "/playground", on: true },

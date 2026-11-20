@@ -1,4 +1,4 @@
-# Atlas startup tracker
+# Openround startup tracker
 
 An open dataset of startups (profiles, founders, funding rounds and participants, programs, open roles, news, headcount), every fact sourced, plus the site that presents it.
 

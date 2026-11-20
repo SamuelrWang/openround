@@ -18,7 +18,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/s/[startup]">): Promise<Metadata> {
   const s = await getStartup((await params).startup);
-  return s ? { title: `${s.name} · Atlas`, description: s.oneLiner } : { title: "Not found" };
+  return s ? { title: `${s.name} · Openround`, description: s.oneLiner } : { title: "Not found" };
 }
 
 const hostOf = (u: string) => new URL(u).host.replace(/^www\./, "");

@@ -19,7 +19,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/investors/[investor]">): Promise<Metadata> {
   const r = await getInvestor((await params).investor);
-  return { title: r ? `${r.investor.name} · Atlas` : "Not found" };
+  return { title: r ? `${r.investor.name} · Openround` : "Not found" };
 }
 
 /** Deals per quarter from the first tracked deal to the last: the barcode motif. */

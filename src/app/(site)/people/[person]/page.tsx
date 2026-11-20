@@ -17,7 +17,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/people/[person]">): Promise<Metadata> {
   const p = await getPerson((await params).person);
-  return p ? { title: `${p.name} · Atlas`, description: p.headline } : { title: "Not found" };
+  return p ? { title: `${p.name} · Openround`, description: p.headline } : { title: "Not found" };
 }
 
 /** "Feb 2015 – Jan 2021"; an open end shows only the start, since "now" is not known. */

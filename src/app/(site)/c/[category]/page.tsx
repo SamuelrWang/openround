@@ -18,7 +18,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/c/[category]">): Promise<Metadata> {
   const c = await getCategory((await params).category);
-  return { title: c ? `${c.name} startups · Atlas` : "Not found" };
+  return { title: c ? `${c.name} startups · Openround` : "Not found" };
 }
 
 /** The URL is read inside Suspense, so the shared App Shell stays URL-independent (Partial Prefetching). */

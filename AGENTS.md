@@ -17,7 +17,7 @@ Model memory = untrusted. Can be wrong, lost, outdated. EVERY fact (founded year
 
 ## What this
 Startup tracker site. Find + track startups by category. Open data: anyone see data, anyone suggest fix via GitHub.
-Owner: Samuel. Brand name "Atlas" = placeholder (`src/config.ts`).
+Owner: Samuel. Brand name "Openround" (Samuel 2026-11-19; `src/config.ts`). Repo: github.com/SamuelrWang/openround (private until launch).
 
 ## Stack
 Next.js 16 App Router + TypeScript. Plain CSS modules + CSS vars. No Tailwind. No DB. Data = YAML in git, read at build time.

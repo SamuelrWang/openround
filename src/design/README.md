@@ -1,4 +1,4 @@
-# Atlas design system
+# Openround design system
 
 One implementation for the playground (`/playground`) and every page of the tracker, so a page cannot drift from what the playground shows. Source of taste: `docs/reference/mobile-kit.webp` (a mobile kit), re-cast for a dense desktop data site.
 

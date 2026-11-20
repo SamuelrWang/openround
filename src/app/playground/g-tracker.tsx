@@ -27,7 +27,7 @@ export async function Tracker() {
     <Group id="tracker" index="09" title="Tracker pages">
       <Specimen name="Hero · SearchBox lg · ChipLinks onInk · DotBurst · foot ConnectCard">
         <Hero
-          eyebrow={<Pill tone="accent" size="md">Atlas</Pill>}
+          eyebrow={<Pill tone="accent" size="md">Openround</Pill>}
           title="Every startup, round and open role, sourced."
           search={<SearchBox size="lg" placeholder="Search startups, investors, founders" />}
           chips={<ChipLinks onInk label="Tracked" items={tracked.map((c) => ({ label: c.category.name, href: `/c/${c.category.slug}`, count: c.count }))} />}
@@ -41,7 +41,7 @@ export async function Tracker() {
         </Specimen>
         <Specimen name="CopyCode · one line and block">
           <Stack gap={2}>
-            <CopyCode label="endpoint" code="https://atlas.example/api/mcp" />
+            <CopyCode label="endpoint" code="https://openround.example/api/mcp" />
             <CopyCode label="config" code={mcpSnippets()[2].code} />
           </Stack>
         </Specimen>

@@ -18,7 +18,7 @@ export interface Contributor {
   name: string;
   avatar?: string;
   url?: string;
-  /** Their Atlas profile (/u/<handle>). Wins over `url`, which is the external GitHub page. */
+  /** Their Openround profile (/u/<handle>). Wins over `url`, which is the external GitHub page. */
   profile?: string;
   score: number;
   contributions: number;

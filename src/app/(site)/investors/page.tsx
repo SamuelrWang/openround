@@ -6,7 +6,7 @@ import { InvestorExplorer } from "@/design/directory";
 import { Card, PageHead, PageLoading } from "@/design/ui-page";
 import { Page } from "@/design/ui";
 
-export const metadata: Metadata = { title: "Investors · Atlas" };
+export const metadata: Metadata = { title: "Investors · Openround" };
 
 /** Filters live in the URL, so the explorer reads it inside Suspense and the page shell stays static. */
 export default async function InvestorsIndex() {

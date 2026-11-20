@@ -19,7 +19,7 @@ const WAYS = [
 
 const SOURCE_SUB = { github: "Merged PRs · updated hourly", git: "Data commits · until the repo is public", none: undefined, demo: "Preview · fictional, dev only" } as const;
 
-/** Rows link to the contributor's Atlas profile when one exists (MOCK profiles for now). */
+/** Rows link to the contributor's Openround profile when one exists (MOCK profiles for now). */
 const withProfiles = (b: Boards): Boards => ({ all: b.all.map(link), month: b.month.map(link), week: b.week.map(link) });
 const link = (r: ContributorRow) => ({ ...r, profile: profileHref(r.login) });
 
