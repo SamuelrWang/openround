@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: airtop
 name: Airtop
 one_liner: Compiles plain-English workflows into deterministic browser and API agents
@@ -13,6 +13,7 @@ tags:
   - automation
 founded: 2020
 hq: San Jose, United States
+stage: Series A
 logo:
   file: logos/startups/airtop.png
   source_url: https://www.google.com/s2/favicons?domain=www.airtop.ai&sz=128
@@ -29,7 +30,10 @@ found_via:
     url: https://sequoiacap.com/our-companies
     retrieved: 2026-11-17
 review:
-  - "not promoted: no inclusion signal"
+  - "note: Funding pages are about Switchboard, which Sequoia's page says is Airtop's former name (same founder Amir Ashkenazi). (https://sequoiacap.com/companies/airtop)"
+  - "note: TechCrunch dateline July 27, 2022; file date 2022-07-01 kept so rounds merge. Article states $38.4M total raised. (https://techcrunch.com/?p=2339691)"
+  - "note: Release says seed was raised in 2021 and announced May 2, 2022; file date 2022-05-01 kept so rounds merge. Amount $13.8M vs file's $14M. (https://www.prweb.com/releases/switchboard_beta_launches_to_power_remote_work_announces_13_8m_in_seed_funding/prweb18651562.htm)"
+  - "alt: Seed 2022-05-01 amount = 14 (https://startupintros.com/news/2022-05-01-airtop-seed)"
 field_sources:
   founded: sequoia-capital
   description: airtop-ai
@@ -47,16 +51,30 @@ rounds:
     date: 2022-07-01
     amount_usd_m: 25
     leads: []
-    investors: []
+    investors:
+      - icon-ventures
+      - sequoia-capital
+      - xyz-venture-capital
+      - spark-capital
     source: startup-intros-2022-07
     confidence: medium
+    valuation_usd_m: 200
+    valuation_basis: post
   - round: Seed
     date: 2022-05-01
-    amount_usd_m: 14
+    amount_usd_m: 13.8
     leads: []
-    investors: []
-    source: startup-intros-2022-05
-    confidence: medium
+    investors:
+      - sequoia-capital
+      - xyz-venture-capital
+      - the-general-partnership
+      - spark-capital
+      - cleo-capital
+      - dylan-field
+      - joe-thomas
+      - john-lilly
+    source: prweb-2022-05
+    confidence: high
 sources:
   airtop-ai:
     url: https://www.airtop.ai/
@@ -96,3 +114,10 @@ sources:
     publisher: Sequoia Capital
     kind: press
     retrieved: 2026-11-17
+  prweb-2022-05:
+    url: https://www.prweb.com/releases/switchboard_beta_launches_to_power_remote_work_announces_13_8m_in_seed_funding/prweb18651562.htm
+    title: Switchboard beta launches to power remote work, announces $13.8M in seed funding
+    publisher: PRWeb
+    kind: company
+    published: 2022-05-02
+    retrieved: 2026-11-20

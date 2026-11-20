@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: awa-studios
 name: AWA Studios
 one_liner: Full-service entertainment studio committed to a creator-first company model
@@ -13,6 +13,7 @@ tags:
   - comics
 founded: 2018
 hq: New York, NY
+stage: Undisclosed
 logo:
   file: logos/startups/awa-studios.png
   source_url: https://awastudios.com/wp-content/uploads/2024/02/cropped-AWA-avatar-Twitter-192x192.png
@@ -35,7 +36,9 @@ review:
   - "note: Website lists Lupa Systems, Sister, Fremantle as backers by logo; no amounts or founding year stated. (https://awastudios.com/about/)"
   - "note: Amount not disclosed; headline-only evidence from news feed."
   - "note: AWA site (awastudios.com) names Axel Alonso as chief creative officer; founders list comes from Wikipedia. (https://awastudios.com/)"
-  - "not promoted: no inclusion signal"
+  - "note: icv2 (2023): AWA raised $12.5M from investors incl. Lightspeed and Lupa Systems in an initial round in 2018 and 2019; Sister invested in 2020. Not a stated total; not recorded as a round. (https://icv2.com/print/article/53325)"
+  - "note: Amount not disclosed; icv2 also says 'The size of the round was not disclosed.' (https://icv2.com/print/article/53325) (https://icv2.com/print/article/53325)"
+  - "note: Article says round was set at $7.5M with $2.5M left open for a strategic investor; $5M is what was raised at the time. (https://icv2.com/print/article/41607)"
 field_sources:
   description: wikipedia
   founded: wikipedia
@@ -64,7 +67,16 @@ rounds:
     leads: []
     investors:
       - fremantle
+      - lupa-systems
     source: the-hollywood-reporter-2023-02
+    confidence: medium
+  - round: Other
+    date: 2018-10
+    amount_usd_m: 5
+    leads:
+      - lightspeed-venture-partners
+    investors: []
+    source: icv2-2018-10
     confidence: medium
 sources:
   awastudios-com:
@@ -86,3 +98,10 @@ sources:
     kind: press
     published: 2023-02-14
     retrieved: 2026-11-18
+  icv2-2018-10:
+    url: https://icv2.com/print/article/41607
+    title: AWA raises $5 million
+    publisher: ICv2
+    kind: press
+    published: 2018-10-16
+    retrieved: 2026-11-20
