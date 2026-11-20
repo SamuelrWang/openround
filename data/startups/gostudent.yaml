@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: gostudent
 name: GoStudent
 one_liner: Online and in-person one-on-one tutoring lessons
@@ -11,6 +11,8 @@ category: education
 tags:
   - tutoring
 founded: 2016
+stage: Series D+
+total_raised_usd_m: 669
 links:
   website: https://www.gostudent.org/
   careers: https://www.gostudent.org/de-de/karriere/
@@ -31,7 +33,7 @@ review:
   - "note: Press release dated Jan 11 2022 states founded 2016 in Vienna (summary of page, no exact quote)."
   - "note: Other rounds seen only in headlines: Series A EUR 8.3M (Jun 2020, Tech.eu), Series A extension EUR 5M (Nov 2020, FinSMEs), Series C EUR 205M (Jun 2021). Not opened. May 2024 PIE News headline reports EUR 1.4bn valuation. (https://news.google.com/rss/search?q=GoStudent+raised+funding)"
   - "note: Amount is EUR 300M; release gives no USD figure so amount_usd_m left off. Valuation EUR 3BN per release (basis not stated). Release says total raised +EUR 590M. Forbes headline reports $340M (not opened). (https://news.google.com/rss/search?q=GoStudent+raised+funding)"
-  - "not promoted: no inclusion signal"
+  - "note: Company release states EUR 300M and EUR 3BN valuation; TechCrunch gives USD 340M and a notional $3.5B / EUR 3B valuation. Company release has no USD figure; amount_usd_m taken from TechCrunch. (https://techcrunch.com/?p=2256094)"
 field_sources:
   founded: gostudent-2022-01
   description: gostudent
@@ -39,6 +41,7 @@ field_sources:
   links.x: gostudent-org
   links.linkedin: gostudent-org
   links.youtube: gostudent-org
+  total_raised_usd_m: techcrunch-2022-01
 people:
   - person: felix-ohswald
     role: CEO
@@ -62,8 +65,9 @@ rounds:
       - dragoneer
       - left-lane-capital
       - coatue
-    source: gostudent-2022-01
-    confidence: high
+    source: techcrunch-2022-01
+    confidence: medium
+    amount_usd_m: 340
 sources:
   gostudent-org:
     url: https://www.gostudent.org/
@@ -84,3 +88,10 @@ sources:
     publisher: GoStudent
     kind: company
     retrieved: 2026-11-18
+  techcrunch-2022-01:
+    url: https://techcrunch.com/?p=2256094
+    title: GoStudent raises $340M Series D funding round as it pushes into international markets
+    publisher: TechCrunch
+    kind: press
+    published: 2022-01-11
+    retrieved: 2026-11-20

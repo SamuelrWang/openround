@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: jump
 name: Jump
 one_liner: Turns freelance revenue into optimized salary with unemployment, retirement and health co…
@@ -12,6 +12,7 @@ tags:
   - freelancers
   - payroll
 founded: 2021
+stage: Series A
 logo:
   file: logos/startups/jump.png
   source_url: https://www.join-jump.com/android-chrome-512x512.png
@@ -34,7 +35,7 @@ review:
   - "note: Series A is EUR 11M; USD figure not given so amount omitted. Earlier round EUR/USD 4M in 2021 per Index Ventures (currency unclear). (https://www.indexventures.com/perspectives/jump-raises-4-million-to-bring-security-and-freedom-to-freelancers-and-gig-workers-forging-a-new-social-contract-fit-for-the-21st-century/)"
   - "note: jump.ai (US advisor AI, $80M Series B) is a different company; nothing taken from it. (https://jump.ai/press/series-b-announcement)"
   - "note: HQ city not stated on any opened page; join-jump.com lists a Paris-prefix phone number only. (https://www.join-jump.com/guide/jump-levee-de-fonds)"
-  - "not promoted: no inclusion signal"
+  - "note: Seed 2021-11-30 was EUR 4M per Index Ventures; TechCrunch gives 'around $4.5 million'. Series A was EUR 11M (~$12M). (https://techcrunch.com/2024/09/23/jump-raises-12-million-to-help-freelancers-get-benefits-just-like-employees)"
 field_sources:
   description: join-jump-com
   links.linkedin: join-jump-com
@@ -63,7 +64,15 @@ rounds:
     investors:
       - index-ventures
       - raise-ventures
-    source: maddyness
+    source: techcrunch-2024-09
+    confidence: medium
+    amount_usd_m: 12
+  - round: Seed
+    date: 2021-11-30
+    leads:
+      - index-ventures
+    investors: []
+    source: index-ventures-2021-11
     confidence: medium
 sources:
   join-jump-com:
@@ -90,3 +99,17 @@ sources:
     publisher: FrenchWeb
     kind: press
     retrieved: 2026-11-18
+  techcrunch-2024-09:
+    url: https://techcrunch.com/2024/09/23/jump-raises-12-million-to-help-freelancers-get-benefits-just-like-employees
+    title: Jump raises $12 million to help freelancers get benefits just like employees
+    publisher: TechCrunch
+    kind: press
+    published: 2024-09-23
+    retrieved: 2026-11-20
+  index-ventures-2021-11:
+    url: https://indexventures.com/perspectives/jump-raises-4-million-to-bring-security-and-freedom-to-freelancers-and-gig-workers-forging-a-new-social-contract-fit-for-the-21st-century
+    title: Jump raises 4 million to bring security and freedom to freelancers and gig workers
+    publisher: Index Ventures
+    kind: company
+    published: 2021-11-30
+    retrieved: 2026-11-20

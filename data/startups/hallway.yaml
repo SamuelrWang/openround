@@ -32,7 +32,8 @@ review:
   - "note: No team, founders, founding year or HQ on the company site; no other source reachable this session. (https://hallway.ai/)"
   - "note: WebSearch for Hallway / thehallway inc funding returned nothing about this company; no round, founded year or founder found. Results about Hark, Sable and Sail Research not used."
   - "note: Sequoia page describes Hallway as avatar identity and 3D creative tools at joinhallway.com, listing Koonce and Pratte under Team; hallway.ai describes a browser agent and its LinkedIn handle is joinhallway, so treated as the same company after a pivot. Not confirmed on a page. Roles not stated; '... (https://sequoiacap.com/companies/hallway)"
-  - "not promoted: no sourced round"
+  - "note: Form D issuer THEHALLWAY, INC., 1754 Fell Street, San Francisco CA, incorporated 2021, 15 investors; hallway.ai footer names thehallway, inc. Matches founded 2021. Filing summary read via fetch tool; investors and round series not stated. (https://www.sec.gov/Archives/edgar/data/1985964/000198596423000001/primary_doc.xml)"
+  - "not promoted: no inclusion signal"
 field_sources:
   description: hallway-ai
   links.x: hallway-ai
@@ -50,6 +51,14 @@ people:
     founder: true
     source: sequoia-capital
     confidence: medium
+rounds:
+  - round: Other
+    date: 2023-07-07
+    amount_usd_m: 5.01
+    leads: []
+    investors: []
+    source: sec-edgar-2023-07
+    confidence: medium
 sources:
   hallway-ai:
     url: https://hallway.ai/
@@ -63,3 +72,10 @@ sources:
     publisher: Sequoia Capital
     kind: database
     retrieved: 2026-11-18
+  sec-edgar-2023-07:
+    url: https://www.sec.gov/Archives/edgar/data/1985964/000198596423000001/primary_doc.xml
+    title: SEC Form D, THEHALLWAY, INC.
+    publisher: SEC EDGAR
+    kind: registry
+    published: 2023-07-31
+    retrieved: 2026-11-20

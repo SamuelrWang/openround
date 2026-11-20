@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: litherm-technologies
 name: Litherm Technologies
 one_liner: Fully electric calcination for zero-emission lime and cement production
@@ -13,6 +13,7 @@ tags:
   - electrification
 founded: 2019
 hq: Wernigerode, Germany
+stage: Seed
 logo:
   file: logos/startups/litherm-technologies.png
   source_url: https://media.base44.com/images/public/69fc678064ffbb3e4eac71fe/d3817b90b_image.png
@@ -30,7 +31,7 @@ found_via:
 review:
   - "note: Seed is EUR 6.5M (CemNet 2026-03-06); no USD figure on a page, so amount_usd_m omitted. SigmaRoc invested EUR 1m (Sharecast 2026-03-03). (https://news.google.com/rss/articles/CBMivwFBVV95cUxPblctSGJJUjBWa1U5Y3lSOEtuT3lCQWtvZkliRmpzM1ByXzJIVzVsUG9JQjBOWlNsQ3l2WG4tamgtazZHOVZIZ256TDlGSUpEVDlORWp2ODVfZmZkMTZldUZRQ3hybkpnQUxsY1NjaGxQLXREMXlwOTdJVElhdXV1RFU2Ul8welBweW9fRldyRi1URXM5cjRUck1FMEU2amFfTldHdTd0b1FXQ0J2b0RxNEFiVEF0bXlidkwwbjR3QQ?oc=5)"
   - "note: Page lists the three as founders without individual roles; titles (Dr., Prof. Dr.) omitted. (https://litherm.com/)"
-  - "not promoted: no inclusion signal"
+  - "note: Page returned 403; USD figure and investor list (bmp Ventures via IBG funds, Graymont, Kalkfabrik Netstal AG, Zeitinger Invest; Startbase) are from search-result summaries only. VCBacked also lists Breakthrough Energy Ventures, not seen on a page. (https://www.startbase.com/news/litherm-schliesst-65-millionen-euro-seed-ab/)"
 field_sources:
   founded: litherm-technologies
   description: litherm-technologies
@@ -59,8 +60,13 @@ rounds:
     investors:
       - sigmaroc
       - skreenhouse
-    source: litherm-technologies
-    confidence: high
+      - bmp-ventures
+      - graymont
+      - kalkfabrik-netstal-ag
+      - zeitinger-invest-gmbh
+    source: cemnet-2026-03
+    confidence: medium
+    amount_usd_m: 7.6
 sources:
   litherm-com:
     url: https://litherm.com/our-technology
@@ -74,3 +80,10 @@ sources:
     publisher: Litherm Technologies
     kind: company
     retrieved: 2026-11-18
+  cemnet-2026-03:
+    url: https://www.cemnet.com/News/story/180921/litherm-technologies-raises-eur6-5m-to-scale-electric-calcination-technology.html
+    title: Litherm Technologies raises EUR6.5m to scale electric calcination technology
+    publisher: CemNet
+    kind: press
+    published: 2026-03
+    retrieved: 2026-11-20

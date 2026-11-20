@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: hearth
 name: Hearth
 one_liner: Estimating and invoicing software for home improvement contractors
@@ -13,6 +13,7 @@ tags:
   - invoicing
 founded: 2016
 hq: New York
+stage: Series B
 logo:
   file: logos/startups/hearth.png
   source_url: https://gethearth.com/wp-content/uploads/2022/11/cropped-favicon-192x192.webp
@@ -36,7 +37,8 @@ review:
   - "note: Series B lead conflict: one report says Human Capital led; another lists Jay Levine and Barry Sternlicht as lead investors. No lead recorded. (https://finextra.com/pressarticle/87740/home-repair-fintech-startup-hearth-raises-23-million)"
   - "note: Total raised figures vary ($39.1M, $47.8M, over $50M); not recorded. An aggregator lists an $8.7M seed in 2018 led by 8VC. (https://www.zoominfo.com/financial/hearth/355030822)"
   - "note: Company pages name no founders or founding year (footer 2016-2026 Shogun Enterprises Inc.). A directory search snippet lists Nikhil Pai and Anthony Ghosn as founders, founded 2016, Austin TX, but no page opened confirms; left out. (https://www.cbinsights.com/company/hearth-1/people)"
-  - "not promoted: no inclusion signal"
+  - "note: Built In (2021-05-18) also says Series B led by Human Capital with Chainsmokers, 8VC, Jay Levine, Suro Capital, Barry Sternlicht; HQ Austin. Pass-1 note of conflicting lead not borne out by these two pages. (https://builtin.com/articles/hearth-raises-23m-series-b-chainsmokers-hiring)"
+  - "note: No top-tier press coverage found; only Built In, FinLedger, Finextra. (https://finledger.com/articles/hearth-a-loan-app-for-home-repair-contractors-announces-23m-series-b)"
 field_sources:
   description: gethearth-com
   links.careers: gethearth-com
@@ -48,14 +50,24 @@ rounds:
     date: 2021-05
     amount_usd_m: 23
     leads: []
-    investors: []
+    investors:
+      - human-capital
+      - 8vc
+      - suro-capital
+      - jay-levine
+      - barry-sternlicht
+      - the-chainsmokers
     source: built-in
     confidence: medium
   - round: Series A
     date: 2020-05
     amount_usd_m: 16.1
     leads: []
-    investors: []
+    investors:
+      - 8vc
+      - human-capital
+      - colchis-capital-management
+      - plug-and-play
     source: clay-com
     confidence: medium
 sources:

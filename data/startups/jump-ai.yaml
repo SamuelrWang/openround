@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: jump-ai
 name: Jump
 one_liner: AI assistant for financial advisors turning meetings and emails into notes and workflows
@@ -12,10 +12,12 @@ tags:
   - financial-advisors
   - notes
 founded: 2022
+stage: Series B
 logo:
   file: logos/startups/jump-ai.png
   source_url: https://www.google.com/s2/favicons?domain=jump.ai&sz=128
   retrieved: 2026-11-18
+total_raised_usd_m: 105
 links:
   website: https://jump.ai/
   careers: https://jump.ai/careers
@@ -30,13 +32,15 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: Investors and founded year not seen. Pulse 2.0 headline (2025-09-16) names Parker Ence as co-founder and CEO. (https://news.google.com/rss/search?q=jump.ai+financial+advisors+raises)"
-  - "not promoted: no inclusion signal"
+  - "note: File round 'Other' 2024-06-10 $4.6M is described as a Seed round led by Sorenson Capital in the release (Utah Business reprint dated 2024-06-12). (https://www.utahbusiness.com/press-releases/2024/06/12/jump-raises-4-6-million/)"
+  - "note: Conflict: Jump's Series B release says 'Founded in 2023'; file records 2022. Dateline is SALT LAKE CITY, not a stated HQ, so no hq recorded. (https://jump.ai/press/series-b-announcement)"
 field_sources:
   description: jump-ai
   founded: jump
   links.careers: jump-ai
   links.linkedin: jump-ai
   links.youtube: jump-ai
+  total_raised_usd_m: utah-business-2026-02
 people:
   - person: parker-ence
     role: CEO & Co-Founder
@@ -58,21 +62,36 @@ rounds:
     date: 2026-02-19
     amount_usd_m: 80
     leads: []
-    investors: []
+    investors:
+      - insight-partners
+      - f-prime-capital
+      - allianz-life-ventures
+      - tiaa-ventures
+      - peterson-partners
+      - battery-ventures
+      - sorenson-ventures
+      - pelion-venture-partners
+      - citi-ventures
     source: wealth-management-via-google-news-feed-2026-02
     confidence: medium
   - round: Series A
     date: 2025-02-04
     amount_usd_m: 20
     leads: []
-    investors: []
+    investors:
+      - battery-ventures
+      - citi-ventures
+      - sorenson-ventures
+      - pelion-venture-partners
     source: wealth-management-via-google-news-feed-2026-02
     confidence: medium
   - round: Other
     date: 2024-06-10
     amount_usd_m: 4.6
     leads: []
-    investors: []
+    investors:
+      - sorenson-ventures
+      - pelion-venture-partners
     source: wealth-management-via-google-news-feed-2026-02
     confidence: medium
 sources:
@@ -95,3 +114,10 @@ sources:
     kind: feed
     published: 2026-02-19
     retrieved: 2026-11-18
+  utah-business-2026-02:
+    url: https://www.utahbusiness.com/press-releases/2026/02/19/jump-raises-80-million-series-b-insight-partners-expand-ai-operating-system-financial-advisors/
+    title: Jump Raises $80 Million Series B Led by Insight Partners
+    publisher: Utah Business
+    kind: press
+    published: 2026-02-19
+    retrieved: 2026-11-20

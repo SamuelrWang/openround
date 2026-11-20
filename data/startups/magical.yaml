@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: magical
 name: Magical
 one_liner: AI agents for healthcare operations from patient access to revenue cycle
@@ -13,10 +13,12 @@ tags:
   - revenue-cycle
 founded: 2020
 hq: San Francisco, CA
+stage: Series A
 logo:
   file: logos/startups/magical.svg
   source_url: https://framerusercontent.com/images/RW3x9X7AVTxOGFXiZMv9B00Uw.svg
   retrieved: 2026-11-18
+total_raised_usd_m: 41
 links:
   website: https://www.getmagical.com/
 ats:
@@ -40,11 +42,12 @@ review:
   - "note: Founding year and HQ not stated on company pages. (https://www.getmagical.com/about-us)"
   - "note: Search snippet: 2021 seed ~$6M (Greylock, Bain Capital Ventures, Lightspeed, SV Angel) and $35M Series A led by Coatue in 2022, ~$41M total; no page opened confirming dates/amounts so no rounds recorded. (https://crunchbase.com/organization/magical-52fc)"
   - "note: A Magical press release describes HQ as New York City; LinkedIn lists San Francisco (used). (https://www.getmagical.com/blog/klas-results)"
-  - "not promoted: no sourced round"
+  - "note: Company blog page showed a 2026 date when fetched; citybiz dates the announcement 2022-06-07, used for the round. (https://www.citybiz.co/article/274666/magical-raises-35m-in-series-a/)"
 field_sources:
   description: magical
   founded: yespress
   hq: linkedin
+  total_raised_usd_m: magical-2022-06
 people:
   - person: harpaul-sambhi
     role: Co-founder, CEO
@@ -70,6 +73,32 @@ people:
     role: Co-founder, Head of Design
     founder: true
     source: contrary-research
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2022-06-07
+    amount_usd_m: 35
+    leads:
+      - coatue
+    investors:
+      - greylock
+      - bain-capital-ventures
+      - lightspeed-venture-partners
+      - sv-angel
+      - blank-ventures
+      - boxgroup
+      - mathilde-collin
+      - dylan-field
+    source: citybiz-2022-06
+    confidence: medium
+  - round: Seed
+    date: "2020"
+    amount_usd_m: 6
+    leads: []
+    investors:
+      - greylock
+      - bain-capital-ventures
+    source: citybiz-2022-06
     confidence: medium
 sources:
   getmagical-com:
@@ -102,3 +131,17 @@ sources:
     publisher: Contrary Research
     kind: database
     retrieved: 2026-11-18
+  magical-2022-06:
+    url: https://getmagical.com/blog/magical-raises-41m-in-funding-after-automating-over-a-billion-repetitive-tasks-at-over-10-000-companies
+    title: https://getmagical.com/blog/magical-raises-41m-in-funding-after-automating-over-a-billion-repetitive-tasks-at-over-10-000-companies
+    publisher: Magical
+    kind: company
+    published: 2022-06
+    retrieved: 2026-11-20
+  citybiz-2022-06:
+    url: https://www.citybiz.co/article/274666/magical-raises-35m-in-series-a/
+    title: Magical raises $35M in Series A
+    publisher: citybiz
+    kind: press
+    published: 2022-06-07
+    retrieved: 2026-11-20
