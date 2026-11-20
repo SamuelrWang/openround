@@ -8,13 +8,13 @@ import { CategoryExplorer, PortfolioTable, StartupTable } from "@/design/tracker
 import { InvestorExplorer, PeopleExplorer } from "@/design/directory";
 import { firmRows, personRows } from "@/data/directory";
 import { REGIONS, regionOf } from "@/data/regions";
-import { ArticleList, CategoryCard, ChangeLog, day, EntityList, ExperienceList, FundingTimeline, HeadcountView, InvestorLegend, money, month, RoundTile, SourceList } from "@/design/ui-blocks";
+import { ArticleList, CategoryCard, ChangeLog, day, EntityList, ExperienceList, FundingTimeline, HeadcountView, InvestorLegend, MissingInfo, money, month, RoundTile, SourceList } from "@/design/ui-blocks";
 import { RoleItem, RoleTracker } from "@/design/role-tracker";
 import { DotBurst } from "@/design/ui-data";
 import { Card, CardHead, Crumbs, ExternalLinks, Facts, Hero, List, PageHead, SiteShot } from "@/design/ui-page";
 import { shotOf } from "@/data/shots";
 import { historyOf } from "@/data/history";
-import { Button, EmptyState, GitHubMark, Grid, InstagramMark, LinkedInMark, Logo, Pill, Prose, Row, Stack, Text, TierBadge, XMark, YouTubeMark } from "@/design/ui";
+import { Button, EmptyState, GitHubMark, Grid, InstagramMark, LinkedInMark, Logo, Pill, Prose, Row, NeedsInfo, Stack, Text, XMark, YouTubeMark } from "@/design/ui";
 import { Group, Specimen } from "./specimen";
 
 export async function Tracker() {
@@ -46,11 +46,13 @@ export async function Tracker() {
           </Stack>
         </Specimen>
       </Grid>
-      <Specimen name="TierBadge · discovered startups">
+      <Specimen name="NeedsInfo · core facts missing (complete pages render nothing)">
         <Row gap={2}>
-          <TierBadge tier="discovered" />
-          <Text size="micro" tone="muted">tracked renders nothing</Text>
+          <NeedsInfo show />
         </Row>
+      </Specimen>
+      <Specimen name="MissingInfo · what a page lacks + Add info (prefilled edit form)">
+        <MissingInfo missing={["Founders", "Funding", "Headquarters", "Social links"]} href="#" />
       </Specimen>
       <Specimen name="Logo · stored image, monogram fallback">
         <Row gap={3}>

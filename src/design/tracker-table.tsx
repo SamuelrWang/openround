@@ -9,7 +9,7 @@ import b from "./base.module.css";
 import d from "./data.module.css";
 import s from "./surfaces.module.css";
 import { money } from "./ui-blocks";
-import { Button, cx, EmptyState, Identity, Pill, StageBadge, STAGES, Text, TierBadge, type Hue, type Stage } from "./ui";
+import { Button, cx, EmptyState, Identity, Pill, StageBadge, STAGES, NeedsInfo, Text, type Hue, type Stage } from "./ui";
 
 export interface StartupRow {
   id: string;
@@ -22,7 +22,9 @@ export interface StartupRow {
   logo?: string | null;
   hq: string;
   oneLiner: string;
-  /** Discovered rows show the Unverified pill and leave round, valuation and raised blank. */
+  /** Core facts missing: the row shows the Needs info pill. */
+  needsInfo?: boolean;
+  /** Discovered rows leave round, valuation and raised blank. */
   tier: "tracked" | "discovered";
   stage: Stage;
   valuation: number | null;
@@ -32,7 +34,7 @@ export interface StartupRow {
 
 const tracked = (r: StartupRow) => r.tier === "tracked";
 const COLUMNS: Column<StartupRow>[] = [
-  { key: "name", label: "Startup", sort: (r) => r.name, render: (r) => <Identity name={r.name} hue={r.hue} logo={r.logo} sub={r.hq || undefined} size="sm" href={r.href} end={<TierBadge tier={r.tier} />} /> },
+  { key: "name", label: "Startup", sort: (r) => r.name, render: (r) => <Identity name={r.name} hue={r.hue} logo={r.logo} sub={r.hq || undefined} size="sm" href={r.href} end={<NeedsInfo show={!!r.needsInfo} />} /> },
   { key: "oneLiner", label: "What they build", clip: true, render: (r) => <Text tone="text2">{r.oneLiner}</Text> },
   { key: "stage", label: "Round", sort: (r) => (tracked(r) ? STAGES.indexOf(r.stage) : 99), render: (r) => (tracked(r) ? <StageBadge stage={r.stage} /> : null) },
   { key: "valuation", label: "Valuation", numeric: true, strong: true, sort: (r) => r.valuation ?? -1, render: (r) => (!tracked(r) ? null : r.valuation ? money(r.valuation) : <Text tone="faint">Undisclosed</Text>) },

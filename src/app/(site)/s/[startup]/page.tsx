@@ -5,13 +5,13 @@ import { notFound } from "next/navigation";
 import { editUrl, issueUrl } from "@/config";
 import { HistoryCard } from "../../_edit/history";
 import { startupEditUrl } from "../../_edit/forms";
-import { getStartup, getStartups, INVESTOR_LABEL, related } from "@/data";
+import { getStartup, getStartups, INVESTOR_LABEL, needsInfo, related } from "@/data";
 import { shotOf } from "@/data/shots";
-import { ArticleList, day, FundingTimeline, HeadcountView, InvestorLegend, money, month, SourceList } from "@/design/ui-blocks";
+import { ArticleList, day, FundingTimeline, HeadcountView, InvestorLegend, MissingInfo, money, month, SourceList } from "@/design/ui-blocks";
 import { RoleTracker } from "@/design/role-tracker";
 import { Figure } from "@/design/ui-data";
 import { Card, CardHead, Crumbs, ExternalLinks, Facts, InkPanel, List, ListRow, PageHead, PageLoading, SiteShot } from "@/design/ui-page";
-import { Button, EmptyState, GitHubMark, Identity, InstagramMark, LinkedInMark, Logo, Page, Pill, PillLink, ProfileLinks, Prose, Row, Split, Stack, StageBadge, Text, TierBadge, XMark, YouTubeMark } from "@/design/ui";
+import { Button, EmptyState, GitHubMark, Identity, InstagramMark, LinkedInMark, Logo, Page, Pill, PillLink, ProfileLinks, Prose, Row, Split, NeedsInfo, Stack, StageBadge, Text, XMark, YouTubeMark } from "@/design/ui";
 
 /** Tracked dossiers are prerendered; discovered ones (thousands, light) render on demand from the same data. */
 export async function generateStaticParams() {
@@ -61,6 +61,7 @@ async function DossierContent({ params }: { params: PageProps<"/s/[startup]">["p
       <PageHead lead={<Logo name={s.name} hue={s.hue} size="lg" src={s.logo} />} title={s.name} sub={s.oneLiner} end={<Button href={startupEditUrl(s)} icon={Pencil}>Suggest an edit</Button>} />
       <Row gap={2} wrap>
         <StageBadge stage={s.stage} />
+        <NeedsInfo show={needsInfo(s)} />
         <PillLink href={`/c/${s.category.slug}`} tone="ink">{s.category.name}</PillLink>
         {s.programs.map((p) => (
           <PillLink key={p.investor.slug} href={p.investor.href} tone="info">{`${p.investor.name}${p.batch ? ` ${p.batch}` : ""}`}</PillLink>
@@ -136,6 +137,7 @@ async function DossierContent({ params }: { params: PageProps<"/s/[startup]">["p
         </Stack>
 
         <Stack gap={4}>
+          <MissingInfo missing={s.missing} href={startupEditUrl(s)} />
           <InkPanel foot={[{ value: s.raised !== null ? money(s.raised) : "—", label: "Raised" }, { value: String(s.rounds.length), label: "Rounds" }, { value: String(s.roles.length), label: "Open roles" }]}>
             <Figure value={s.valuation !== null ? money(s.valuation) : "Undisclosed"} size={s.valuation !== null ? "display" : "num"} label={priced ? `Valuation · ${priced.round}, ${month(priced.date)}` : "Valuation"} onInk />
           </InkPanel>
@@ -189,7 +191,7 @@ async function DossierContent({ params }: { params: PageProps<"/s/[startup]">["p
               <CardHead title="Related" />
               <List>
                 {nearby.map((r) => (
-                  <ListRow key={r.slug} tight href={`/s/${r.slug}`} end={r.tier === "tracked" ? <StageBadge stage={r.stage} /> : <TierBadge tier={r.tier} />}>
+                  <ListRow key={r.slug} tight href={`/s/${r.slug}`} end={r.tier === "tracked" ? <StageBadge stage={r.stage} /> : <NeedsInfo show={needsInfo(r)} />}>
                     <Identity name={r.name} hue={r.hue} logo={r.logo} sub={r.oneLiner} size="sm" />
                   </ListRow>
                 ))}
@@ -221,7 +223,7 @@ async function Discovered({ s }: { s: NonNullable<Awaited<ReturnType<typeof getS
       <Crumbs items={[{ label: "Categories", href: "/#categories" }, { label: s.category.name, href: `/c/${s.category.slug}` }, { label: s.name }]} />
       <PageHead lead={<Logo name={s.name} hue={s.hue} size="lg" src={s.logo} />} title={s.name} sub={s.oneLiner} end={<Row gap={2} wrap><Button href={s.links.website} icon={ExternalLink}>{hostOf(s.links.website)}</Button><Button href={startupEditUrl(s)} icon={Pencil}>Suggest an edit</Button></Row>} />
       <Row gap={2} wrap>
-        <TierBadge tier={s.tier} />
+        <NeedsInfo show={needsInfo(s)} />
         <PillLink href={`/c/${s.category.slug}`} tone="ink">{s.category.name}</PillLink>
         {s.founded && <Pill tone="outline">{`Founded ${s.founded}`}</Pill>}
         {s.tags.map((t) => (
@@ -237,6 +239,7 @@ async function Discovered({ s }: { s: NonNullable<Awaited<ReturnType<typeof getS
           </Card>
         </Stack>
         <Stack gap={4}>
+          <MissingInfo missing={s.missing} href={startupEditUrl(s)} />
           <HistoryCard file={file} />
           <Card size="sm">
             <CardHead title="Sources" sub={`${s.sources.length}`} />
@@ -251,7 +254,7 @@ async function Discovered({ s }: { s: NonNullable<Awaited<ReturnType<typeof getS
               <CardHead title="Related" />
               <List>
                 {nearby.map((r) => (
-                  <ListRow key={r.slug} tight href={`/s/${r.slug}`} end={r.tier === "tracked" ? <StageBadge stage={r.stage} /> : <TierBadge tier={r.tier} />}>
+                  <ListRow key={r.slug} tight href={`/s/${r.slug}`} end={r.tier === "tracked" ? <StageBadge stage={r.stage} /> : <NeedsInfo show={needsInfo(r)} />}>
                     <Identity name={r.name} hue={r.hue} logo={r.logo} sub={r.oneLiner} size="sm" />
                   </ListRow>
                 ))}

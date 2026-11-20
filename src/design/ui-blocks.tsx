@@ -1,5 +1,5 @@
 /** Tracker blocks: the composed pieces a startup-tracker page is made of. Built only from the parts above. */
-import { ArrowUpRight, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Pencil, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import b from "./base.module.css";
@@ -236,6 +236,22 @@ export function RoundTile({ name, hue, logo, href, sub, round, amount, date, inv
           {more > 0 && <Pill tone="outline">{`+${more}`}</Pill>}
         </div>
       )}
+    </Card>
+  );
+}
+
+/** What a page still lacks, and the one action that fixes it: the prefilled edit form. Nothing when complete. */
+export function MissingInfo({ missing, href }: { missing: string[]; href: string }) {
+  if (!missing.length) return null;
+  return (
+    <Card size="sm">
+      <CardHead title="Needs info" sub={`${missing.length} missing`} />
+      <div className={cx(b.row, b.g1, b.wrap)}>
+        {missing.map((m) => (
+          <Pill key={m} tone="outline">{m}</Pill>
+        ))}
+      </div>
+      <Button href={href} variant="primary" size="sm" icon={Pencil}>Add info</Button>
     </Card>
   );
 }

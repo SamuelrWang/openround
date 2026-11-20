@@ -3,7 +3,7 @@ import { Inbox, Plus } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { issueUrl } from "@/config";
-import { getCategories, getCategory, getStartups, startupsIn, summarize } from "@/data";
+import { getCategories, getCategory, getStartups, needsInfo, startupsIn, summarize } from "@/data";
 import { CategoryExplorer } from "@/design/tracker-table";
 import { REGIONS, regionOf } from "@/data/regions";
 import { EntityList, money, month } from "@/design/ui-blocks";
@@ -49,7 +49,7 @@ async function CategoryPageContent({ params }: { params: PageProps<"/c/[category
             label={`${category.name} startups`}
             stages={EXPLORER_STAGES}
             regions={REGIONS}
-            rows={list.map((s) => ({ id: s.slug, name: s.name, hue: s.hue, logo: s.logo, hq: s.hq, region: regionOf(s.hq), tags: s.tags.join(" "), oneLiner: s.oneLiner, tier: s.tier, stage: s.stage, valuation: s.valuation, raised: s.raised, href: `/s/${s.slug}` }))}
+            rows={list.map((s) => ({ id: s.slug, name: s.name, hue: s.hue, logo: s.logo, hq: s.hq, region: regionOf(s.hq), tags: s.tags.join(" "), oneLiner: s.oneLiner, tier: s.tier, needsInfo: needsInfo(s), stage: s.stage, valuation: s.valuation, raised: s.raised, href: `/s/${s.slug}` }))}
           />
         ) : (
           <EmptyState icon={Inbox} title={`No ${category.name.toLowerCase()} startups yet`} action={<Button href={issueUrl("new-startup.yml", { category: category.name })} variant="primary" size="sm" icon={Plus}>Suggest one</Button>} />

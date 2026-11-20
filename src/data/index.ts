@@ -135,6 +135,7 @@ function build(store: Store): Db {
       headcount: d.headcount.map((h) => ({ date: h.date, count: h.count, source: source(h.source) })).sort((a, b) => a.date.localeCompare(b.date)),
       sources: [...cited].map(source).sort((a, b) => (b.published || b.retrieved).localeCompare(a.published || a.retrieved)),
       lastVerified: d.last_verified,
+      missing: missingOf(d, rounds.length + programs.length),
     };
   });
 
@@ -376,5 +377,23 @@ export async function searchIndex(): Promise<SearchItem[]> {
   for (const i of d.investorProfiles) items.push({ type: "investor", title: i.investor.name, sub: `${INVESTOR_LABEL[i.type]}${i.deals.length ? ` · ${new Set(i.deals.map((x) => x.startup.slug)).size} tracked` : ""}`, href: i.investor.href, terms: i.investor.name.toLowerCase(), hue: i.investor.hue, logo: i.investor.logo ?? undefined });
   return items;
 }
+
+/**
+ * What a startup's page still lacks, in the order a contributor should fill it: the core facts behind the
+ * "Needs info" badge and the Missing card. Logo and social links are not core and never trigger the badge.
+ */
+export const CORE_FIELDS = ["About", "Founded", "Headquarters", "Founders", "Funding"] as const;
+function missingOf(d: Store["startups"][number], fundingFacts: number): string[] {
+  const out: string[] = [];
+  if (!d.description?.trim()) out.push("About");
+  if (d.founded === undefined) out.push("Founded");
+  if (!d.hq) out.push("Headquarters");
+  if (!d.people.some((p) => p.founder)) out.push("Founders");
+  if (!fundingFacts) out.push("Funding");
+  if (!d.links.x && !d.links.linkedin) out.push("Social links");
+  return out;
+}
+/** Shows the badge: at least one core fact missing. */
+export const needsInfo = (s: Pick<Startup, "missing">) => s.missing.some((m) => (CORE_FIELDS as readonly string[]).includes(m));
 
 export const INVESTOR_LABEL: Record<InvestorType | "person", string> = { vc: "Venture fund", cvc: "Corporate", accelerator: "Accelerator", incubator: "Incubator", studio: "Studio", "family-office": "Family office", "angel-syndicate": "Angel syndicate", other: "Other", person: "Angel" };

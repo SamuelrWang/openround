@@ -4,6 +4,8 @@ import { fileUrl, issueUrl, REPO_BRANCH, REPO_URL, SITE_NAME } from "@/config";
 import { SCORE_FORMULA, type Boards, type ContributorRow } from "@/data/contributors";
 import { profileHref } from "../_profile/mock-profile";
 import { getLeaderboard } from "@/data/contributors-source";
+import { CORE_FIELDS, getStartups, needsInfo } from "@/data";
+import { EntityList, money } from "@/design/ui-blocks";
 import { ContributorBoard } from "@/design/contributors";
 import { Card, CardHead, ExternalLinks, Facts, PageHead, SectionHead, Steps } from "@/design/ui-page";
 import { Button, Grid, Page, Pill, Row, Split, Stack } from "@/design/ui";
@@ -31,8 +33,15 @@ const pills = (items: string[]) => (
   </Row>
 );
 
+/** Startups where a contribution matters most: how many core facts are missing × how well known (log of raised). */
+async function mostWanted(n: number) {
+  const core = (s: Awaited<ReturnType<typeof getStartups>>[number]) => s.missing.filter((m) => (CORE_FIELDS as readonly string[]).includes(m)).length;
+  const weight = (s: Awaited<ReturnType<typeof getStartups>>[number]) => core(s) * Math.log10(1 + (s.raised ?? 0)) + s.foundVia.length / 100;
+  return (await getStartups()).filter((s) => s.status === "active" && needsInfo(s)).sort((a, b) => weight(b) - weight(a)).slice(0, n);
+}
+
 export default async function ContributePage() {
-  const board = await getLeaderboard();
+  const [board, wanted] = await Promise.all([getLeaderboard(), mostWanted(10)]);
   return (
     <Page>
       <PageHead title="Contribute" sub="Fix a fact, add a startup, get on the board" end={<Button href={REPO_URL} variant="primary" icon={GitPullRequest}>GitHub</Button>} />
@@ -46,6 +55,19 @@ export default async function ContributePage() {
           </Card>
         ))}
       </Grid>
+      <Card flush>
+        <CardHead pad title="Most wanted" sub="Known startups missing core facts" />
+        <EntityList
+          items={wanted.map((s) => ({
+            name: s.name,
+            href: `/s/${s.slug}`,
+            hue: s.hue,
+            logo: s.logo,
+            sub: `Missing ${s.missing.filter((m) => (CORE_FIELDS as readonly string[]).includes(m)).join(", ").toLowerCase()}`,
+            end: s.raised ? <Pill tone="outline">{`${money(s.raised)} raised`}</Pill> : undefined,
+          }))}
+        />
+      </Card>
       <Split>
         <Card flush>
           <ContributorBoard

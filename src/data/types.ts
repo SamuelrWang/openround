@@ -203,6 +203,8 @@ export interface Startup {
   headcount: HeadcountPoint[];
   sources: Source[];
   lastVerified: string;
+  /** Core facts and links the page still lacks (src/data/index.ts missingOf), for the Needs info badge. */
+  missing: string[];
 }
 
 export interface SearchItem {
