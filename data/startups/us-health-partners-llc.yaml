@@ -32,7 +32,8 @@ review:
   - "note: No founder or founded year found. Board lists Summit Partners, Silversmith Capital and Bessemer, suggesting a PE-backed physician platform rather than a venture startup. (https://www.ushphealth.com/about-us)"
   - "note: PE-backed physician-led cardiovascular network; PitchBook lists investors Summit Partners, Silversmith Capital, Bessemer, Oxeon. Summit investment dated 2022; no founding year or round amounts found. Likely not a venture startup. (https://pitchbook.com/profiles/company/484251-49)"
   - "note: No founder named by any source found. Summit Partners and Silversmith invested (PE-backed platform). (https://www.summitpartners.com/companies/us-health-partners)"
-  - "not promoted: no sourced round"
+  - "note: Summit Partners portfolio page lists investment year 2022, no amount or round type. PE-backed platform (Summit, Silversmith), likely not a venture startup. (https://www.summitpartners.com/companies/us-health-partners)"
+  - "not promoted: no inclusion signal"
 field_sources:
   description: ushphealth-com
   hq: ushphealth-com
@@ -49,6 +50,14 @@ people:
     founder: false
     source: startupintros
     confidence: low
+rounds:
+  - round: Other
+    date: "2022"
+    leads: []
+    investors:
+      - summit-partners
+    source: summit-partners-2022
+    confidence: high
 sources:
   ushphealth-com:
     url: https://www.ushphealth.com/
@@ -74,3 +83,10 @@ sources:
     publisher: StartupIntros
     kind: database
     retrieved: 2026-11-18
+  summit-partners-2022:
+    url: https://www.summitpartners.com/companies/us-health-partners
+    title: US Health Partners
+    publisher: Summit Partners
+    kind: company
+    published: "2022"
+    retrieved: 2026-11-20

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: wisetack
 name: Wisetack
 one_liner: Customer financing with monthly payments for home service businesses
@@ -13,12 +13,13 @@ tags:
   - home-services
 founded: 2020
 hq: San Francisco, California
+stage: Series B
 logo:
   file: logos/startups/wisetack.png
   source_url: https://cdn.prod.website-files.com/5f194315e6b47c1697925302/60a8301ccec723e0d5c65bbd_bug-256x256.png
   retrieved: 2026-11-18
 valuation_usd_m: 200
-total_raised_usd_m: 109
+total_raised_usd_m: 64
 links:
   website: https://www.wisetack.com/
   careers: https://www.wisetack.com/careers
@@ -37,17 +38,18 @@ review:
   - "note: Founded 2020 inferred from website footer copyright range; no explicit founding statement. Investors shown on site: Greylock, Insight Partners, Bain Capital, Quadrille. Founders Bobby Tzekin, Kolya Klymenko. (https://www.wisetack.com/about)"
   - "note: Round label not stated in headline; $19M reported Feb 2021. (https://news.google.com/rss/search?q=Wisetack+raises)"
   - "note: Founded year not stated on site (footer 2020-2026); Feb 2021 press launch coverage suggests 2020 or 2021. Left empty. (https://www.wisetack.com/about)"
-  - "not promoted: no inclusion signal"
   - "note: Total conflicts: Insight Partners said $64M at Series B (Sept 2021); CB Insights $123.65M; PitchBook $149M (search snippets). Dealroom valuation range $50-100M (2024). (https://www.insightpartners.com/?p=6821)"
   - "note: Basis (pre/post) not stated."
   - "note: Company footer shows no X link; only LinkedIn, Facebook, Instagram. (https://www.wisetack.com/)"
+  - "note: TechCrunch says $19M was raised across seed and Series A, both led by Greylock; file records it as one Seed round. (https://techcrunch.com/2021/09/09/wisetack-closes-on-45m-to-bring-buy-now-pay-later-to-in-person-services/)"
+  - "alt: total_raised_usd_m = 109 (https://multiples.vc/private-comps/wisetack)"
 field_sources:
   founded: wisetack
   description: wisetack
   links.careers: wisetack-com
   links.linkedin: wisetack-com
   valuation_usd_m: multiples
-  total_raised_usd_m: multiples
+  total_raised_usd_m: insight-partners-2021-09
   hq: insight-partners
 people:
   - person: bobby-tzekin
@@ -70,14 +72,18 @@ rounds:
     date: 2021-09-09
     amount_usd_m: 45
     leads: []
-    investors: []
+    investors:
+      - insight-partners
+      - greylock
+      - bain-capital-ventures
     source: the-business-journals-via-google-news-2021-02
     confidence: medium
   - round: Seed
     date: 2021-02-23
     amount_usd_m: 19
     leads: []
-    investors: []
+    investors:
+      - greylock
     source: the-business-journals-via-google-news-2021-02
     confidence: medium
 sources:
@@ -112,3 +118,10 @@ sources:
     publisher: Insight Partners
     kind: press
     retrieved: 2026-11-19
+  insight-partners-2021-09:
+    url: https://www.insightpartners.com/ideas/wisetack-raises-45m-in-series-b-funding-to-accelerate-buy-now-pay-later-for-in-person-services/
+    title: https://www.insightpartners.com/ideas/wisetack-raises-45m-in-series-b-funding-to-accelerate-buy-now-pay-later-for-in-person-services/
+    publisher: Insight Partners
+    kind: company
+    published: 2021-09-09
+    retrieved: 2026-11-20

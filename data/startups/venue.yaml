@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: venue
 name: Venue
 one_liner: Platform for hosting all-hands, webinars and team events
@@ -13,6 +13,7 @@ tags:
   - internal-comms
 founded: 2020
 hq: Toronto, ON
+stage: Seed
 logo:
   file: logos/startups/venue.png
   source_url: https://cdn.prod.website-files.com/640a339a2066db0f1678339f/6414c4e816380c2baf516368_fav256.png
@@ -33,7 +34,7 @@ review:
   - "note: Venue is Toronto-based, YC W22 per search snippet; participants Stewart Butterfield, Anthony Casalena, Job van der Voort. $4M figure and date from founderlodge snippet. (https://founderlodge.com/round/Venue-raises-4000000-Seed-2022-08-18-Jason-Goldlist-Nzky)"
   - "note: A TechTO event page labels Alex Norman as CEO at Venue.live; leadership unclear. The Y Combinator link is venue-ink (a tattoo booking app), possibly a different company: Cabello founder status is unreliable. (https://techtoronto.org/events/techto-together-may17)"
   - "note: Seed $4.0M Aug 2022 per founderlodge. (https://founderlodge.com/round/Venue-raises-4000000-Seed-2022-08-18-Jason-Goldlist-Nzky)"
-  - "not promoted: no inclusion signal"
+  - "note: Seed dated 2022-08-17 on Accel and TechCrunch; file records 2022-08. Accel page states no amount; TechCrunch states $4 million. (https://techcrunch.com/?p=2373475)"
 field_sources:
   description: venue-live
   links.linkedin: venue-live
@@ -50,13 +51,21 @@ people:
     founder: true
     source: y-combinator
     confidence: medium
+  - person: frank-poon
+    role: Co-founder
+    founder: true
+    source: techcrunch-2022-08
+    confidence: medium
 rounds:
   - round: Seed
     date: 2022-08-18
     amount_usd_m: 4
     leads:
       - accel
-    investors: []
+    investors:
+      - stewart-butterfield
+      - anthony-casalena
+      - job-van-der-voort
     source: accel-2022-08
     confidence: high
 sources:
@@ -97,3 +106,10 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
+  techcrunch-2022-08:
+    url: https://techcrunch.com/?p=2373475
+    title: Venue raises $4M seed
+    publisher: TechCrunch
+    kind: press
+    published: 2022-08-17
+    retrieved: 2026-11-20
