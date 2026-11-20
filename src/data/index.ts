@@ -3,11 +3,11 @@
  * and joins it into view models. Invalid data throws, so a bad change fails the build and the last
  * good deploy stays up. Pages call these functions only.
  */
-import { watch } from "node:fs";
+import { existsSync, readFileSync, watch } from "node:fs";
 import { join } from "node:path";
 import { STARTUP_STAGES } from "./schema";
 import { roleCategory, roleLocations } from "./role-category";
-import { formatIssue, loadStore, type Store } from "./store";
+import { formatIssue, loadStore, SNAPSHOT, type Store } from "./store";
 import type { SourceDoc } from "./files";
 import type { Article, Category, Confidence, Deal, FundingRound, Hue, Investor, InvestorProfile, InvestorType, MediaItem, PersonProfile, SearchItem, Source, Stage, Startup } from "./types";
 
@@ -258,6 +258,8 @@ function db(): Promise<Db> {
     cache = null;
   }
   cache ??= Promise.resolve().then(() => {
+    // Production reads the prebuilt snapshot (validated by data:check in prebuild): ~0.2 s instead of ~14 s per process.
+    if (process.env.NODE_ENV === "production" && existsSync(SNAPSHOT)) return build(JSON.parse(readFileSync(SNAPSHOT, "utf8")) as Store);
     const { store, errors } = loadStore();
     if (errors.length) throw new Error(`data/ has ${errors.length} errors (run npm run data:check):\n${errors.slice(0, 10).map(formatIssue).join("\n")}`);
     return build(store);

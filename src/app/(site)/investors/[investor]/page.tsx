@@ -11,8 +11,10 @@ import { Tabs } from "@/design/interactive";
 import { Card, CardHead, Crumbs, ExternalLinks, Facts, List, ListRow, PageHead, PageLoading } from "@/design/ui-page";
 import { Button, EmptyState, Logo, Page, Pill, Prose, Row, Split, Stack, StageBadge, Text } from "@/design/ui";
 
+/** The 1,500 most active firms are built ahead; the rest render on first visit and are then cached. */
 export async function generateStaticParams() {
-  return (await getInvestors()).map((i) => ({ investor: i.slug }));
+  const profiles = (await Promise.all((await getInvestors()).map((i) => getInvestor(i.slug)))).filter((p) => p !== undefined);
+  return profiles.sort((a, b) => b.deals.length + b.alumni.length - (a.deals.length + a.alumni.length)).slice(0, 1500).map((p) => ({ investor: p.investor.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/investors/[investor]">): Promise<Metadata> {

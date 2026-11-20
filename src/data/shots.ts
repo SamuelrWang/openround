@@ -27,6 +27,7 @@ function entries(): Record<string, Entry> {
 
 export function shotOf(slug: string): Shot | null {
   const e = entries()[slug];
-  if (!e || !/^shots\/[a-z0-9-]+\.webp$/.test(e.file) || !existsSync(join(process.cwd(), "public", e.file))) return null;
+  // Production servers have no public/ on disk (the CDN serves it), so the manifest is trusted there.
+  if (!e || !/^shots\/[a-z0-9-]+\.webp$/.test(e.file) || (process.env.NODE_ENV !== "production" && !existsSync(join(process.cwd(), "public", e.file)))) return null;
   return { src: `/${e.file}`, sourceUrl: e.source_url, retrieved: e.retrieved };
 }

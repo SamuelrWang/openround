@@ -9,8 +9,10 @@ import { ArticleList, day, EntityList, ExperienceList, month, SourceList } from 
 import { Card, CardHead, Crumbs, ExternalLinks, Facts, PageHead, PageLoading } from "@/design/ui-page";
 import { Button, Logo, Page, ProfileLinks, Row, Split, Stack, Text } from "@/design/ui";
 
+/** The 1,500 most connected people are built ahead; everyone else renders on first visit and is then cached. */
 export async function generateStaticParams() {
-  return (await getPeople()).map((p) => ({ person: p.slug }));
+  const weight = (p: Awaited<ReturnType<typeof getPeople>>[number]) => p.companies.length + p.deals.length + p.affiliations.length;
+  return [...(await getPeople())].sort((a, b) => weight(b) - weight(a)).slice(0, 1500).map((p) => ({ person: p.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/people/[person]">): Promise<Metadata> {

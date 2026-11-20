@@ -11,6 +11,8 @@ import { BANNED, BANNED_PUBLISHER } from "./staging";
 import { CandidatesFile, CategoriesFile, InvestorFile, LeadsFile, NewsFile, PersonFile, RolesFile, StartupFile, type CandidatesDoc, type CategoryDoc, type InvestorDoc, type LeadsDoc, type NewsDoc, type PersonDoc, type RolesDoc, type StartupDoc } from "./files";
 
 export const DATA_DIR = "data";
+/** The validated store as one JSON file (npm run data:snapshot), read by production servers instead of data/. */
+export const SNAPSHOT = join(process.cwd(), ".data", "store.json");
 
 export interface Store {
   categories: CategoryDoc[];
