@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: tacto
 name: Tacto
 one_liner: AI procurement platform for industrial purchasing teams
@@ -13,6 +13,7 @@ tags:
   - industrial
 founded: 2020
 hq: Munich
+stage: Series A
 logo:
   file: logos/startups/tacto.png
   source_url: https://cdn.prod.website-files.com/67e27c34f4bd1fe339f6ba94/68075bd06e8809d7c9888dc4_Webclip.png
@@ -40,7 +41,8 @@ review:
   - "note: No founders or founding year found on tacto.ai (home, /en); Sequoia and Tech.eu article URLs 404/unreachable. Legal entity Tacto Technology GmbH. (https://www.tacto.ai/en)"
   - "note: Dec 2023 round is EUR 50M; USD 53.96M from CB Insights. CB labels it Series B, Standout.work Series A. Seed was EUR 5.3M (no USD found). No 2025-26 round found. (https://www.cbinsights.com/company/tacto/financials)"
   - "note: One listing also names Catharina Weitbrecht as a founder; company materials name the three above. (https://simplify.jobs/c/Tacto)"
-  - "not promoted: no inclusion signal"
+  - "note: Bloomberg Law reprint of Bloomberg article; EUR 50M per Munich Startup. File label Series A (CB Insights calls it Series B). (https://munich-startup.de/en/news/ai-startup-tacto-secures-50-million-euros)"
+  - "note: Amount stated only as EUR 5.3M, no USD figure, so amount omitted. Page does not call it seed; file label Seed kept. (https://uvcpartners.com/blog/tacto-raises-eu5-3m-to-fix-industrial-supply-chains)"
 field_sources:
   description: tacto
   hq: tech-eu
@@ -73,12 +75,20 @@ rounds:
       - visionaries-club
       - cherry-ventures
       - uvc-partners
-    source: tech-eu-2
+    source: bloomberg-2023-12
     confidence: medium
+    amount_usd_m: 54
   - round: Seed
     date: 2022-03-22
     leads: []
-    investors: []
+    investors:
+      - cherry-ventures
+      - uvc-partners
+      - visionaries-club
+      - hanno-renner
+      - michael-wax
+      - johannes-reck
+      - torsten-reil
     source: tech-eu-2
     confidence: medium
 sources:
@@ -118,3 +128,10 @@ sources:
     publisher: Tacto
     kind: company
     retrieved: 2026-11-18
+  bloomberg-2023-12:
+    url: https://news.bloomberglaw.com/private-equity/sequoia-index-back-german-supply-chain-ai-startup-tacto
+    title: Sequoia, Index Back German Supply Chain AI Startup Tacto
+    publisher: Bloomberg
+    kind: press
+    published: 2023-12-12
+    retrieved: 2026-11-20

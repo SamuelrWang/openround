@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: taxdoo
 name: Taxdoo
 one_liner: Automated tax and accounting compliance for online retail sales
@@ -13,10 +13,12 @@ tags:
   - e-commerce
 founded: 2016
 hq: Hamburg, Germany
+stage: Series B
 logo:
   file: logos/startups/taxdoo.png
   source_url: https://www.taxdoo.com/wp-content/uploads/2025/09/cropped-Favicon-192x192.png
   retrieved: 2026-11-18
+total_raised_usd_m: 84
 links:
   website: https://www.taxdoo.com/
   x: https://twitter.com/taxdoo
@@ -32,7 +34,7 @@ found_via:
 review:
   - "note: Series A EUR 17M (2020) and Series B EUR 57M (2021) per company timeline; no USD figures or investors named. Founders Christian Koenigsheim, Roger Gothmann; HQ Hamburg. (https://www.taxdoo.com/en/about-us/)"
   - "note: Impressum (https://www.taxdoo.com/de/impressum/) lists legal entity address in Mülheim-Kärlich and Nadine Jobst as an authorized representative; Hamburg used as HQ per about page. (https://www.taxdoo.com/de/impressum/)"
-  - "not promoted: no inclusion signal"
+  - "note: Series B: Hamburg Business reports EUR 57M, 20 Dec 2021; TechCrunch/HTGF report $64M, 16 Dec 2021. Series A EUR 17M, no USD figure seen. (https://hamburg-business.com/en/news/hamburgs-taxdoo-raises-eur-57-million)"
 field_sources:
   founded: taxdoo
   description: taxdoo
@@ -40,6 +42,7 @@ field_sources:
   links.x: taxdoo-2
   links.linkedin: taxdoo-2
   links.youtube: taxdoo-2
+  total_raised_usd_m: htgf-2021-12
 people:
   - person: roger-gothmann
     role: Co-Founder & Managing Director
@@ -55,13 +58,22 @@ rounds:
   - round: Series B
     date: "2021"
     leads: []
-    investors: []
-    source: taxdoo
+    investors:
+      - tiger-global
+      - accel
+      - visionaries-club
+      - 20vc
+    source: techcrunch-2021-12
     confidence: medium
+    amount_usd_m: 64
   - round: Series A
     date: "2020"
     leads: []
-    investors: []
+    investors:
+      - accel
+      - visionaries-club
+      - 20vc
+      - htgf-high-tech-gru-nderfonds
     source: taxdoo
     confidence: medium
   - round: Seed
@@ -90,3 +102,17 @@ sources:
     publisher: Taxdoo
     kind: company
     retrieved: 2026-11-18
+  htgf-2021-12:
+    url: https://www.htgf.de/htgf-news-taxdoo/
+    title: https://www.htgf.de/htgf-news-taxdoo/
+    publisher: HTGF
+    kind: press
+    published: 2021-12-16
+    retrieved: 2026-11-20
+  techcrunch-2021-12:
+    url: https://techcrunch.com/?p=2248616
+    title: Taxdoo $64M Series B led by Tiger Global
+    publisher: TechCrunch
+    kind: press
+    published: 2021-12-16
+    retrieved: 2026-11-20

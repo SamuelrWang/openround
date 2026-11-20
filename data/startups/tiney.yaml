@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: tiney
 name: Tiney
 one_liner: Matches families with quality-assured local childminders across the UK
@@ -13,6 +13,7 @@ tags:
   - uk
 founded: 2019
 hq: London, UK
+stage: Series A
 logo:
   file: logos/startups/tiney.png
   source_url: https://www.tiney.co/images/favicons/apple-touch-icon.png
@@ -28,7 +29,7 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: Amount stated in EUR (8.3M); no USD figure on page so amount_usd_m left out. (https://news.google.com/rss/search?q=Tiney+childminder+raises)"
-  - "not promoted: no inclusion signal"
+  - "note: Series A: BusinessCloud says GBP 7.2M (no USD seen); EU-Startups snippet in file says EUR 8.3M. 2020 round stage not stated (GBP 5M, $6.5M). (https://businesscloud.co.uk/news/tiney-raises-7-2m-to-fix-the-childcare-crisis/)"
 field_sources:
   description: tiney
   founded: tiney
@@ -53,8 +54,22 @@ rounds:
   - round: Series A
     date: 2024-05-13
     leads: []
-    investors: []
+    investors:
+      - mustard-seed-partners
+      - portfolion
+      - sparkmind
+      - rubio
     source: eu-startups
+    confidence: medium
+  - round: Other
+    date: 2020-02-10
+    amount_usd_m: 6.5
+    leads:
+      - index-ventures
+    investors:
+      - localglobe
+      - jamjar-investments
+    source: techcrunch-2020-02
     confidence: medium
 sources:
   tiney-co:
@@ -75,3 +90,10 @@ sources:
     publisher: EU-Startups
     kind: press
     retrieved: 2026-11-18
+  techcrunch-2020-02:
+    url: https://techcrunch.com/2020/02/10/uks-tiney-raises-6-5m-to-source-train-and-connect-childminders-to-improve-early-years-care
+    title: UK's Tiney raises $6.5M to source, train and connect childminders
+    publisher: TechCrunch
+    kind: press
+    published: 2020-02-10
+    retrieved: 2026-11-20

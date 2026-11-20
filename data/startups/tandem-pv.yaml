@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: tandem-pv
 name: Tandem PV
 one_liner: Perovskite solar cell technology and solar energy products
@@ -13,6 +13,7 @@ tags:
   - perovskite
 founded: 2016
 hq: Fremont, CA
+stage: Undisclosed
 logo:
   file: logos/startups/tandem-pv.png
   source_url: https://static.wixstatic.com/media/af617d_9339177255c943dfab714c812939ef18%7Emv2.png/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_0.66_1.00_0.01/af617d_9339177255c943dfab714c812939ef18%7Emv2.png
@@ -35,7 +36,9 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: Axios Pro item on the 2025 round has URL slug naming Eclipse Ventures (page returned 403, not read): https://www.axios.com/pro/climate-deals/2025/03/04/tandem-pv-perovskite-solar-eclipse-ventures . Eclipse also lists Tandem PV in its portfolio. Lead not confirmed. No founding year seen. (https://www.axios.com/pro/climate-deals/2025/03/04/tandem-pv-perovskite-solar-eclipse-ventures)"
-  - "not promoted: no inclusion signal"
+  - "note: Company calls it Series A funding and debt; file label Other kept. Page About section says $83M raised in total (file has 87). (https://www.tandempv.com/news/tandem-pv-raises-$50m-to-take-back-u.s.-leadership-with-new-perovskite-solar-manufacturing)"
+  - "note: Page states $27M total in venture capital and government support after this round. Round name not stated. (https://www.tandempv.com/news/tandem-pv-raises-additional-$6m-to-accelerate-perovskite-commercialization)"
+  - "note: DATE CONFLICT: company page read as dated 2023-03-01, Series A initial $6M close of $12M, lead Bioeconomy Capital via its Planetary Technologies fund. File date 2022-04-25 kept (Axios Pro URL dated 2022-04-20). Check which year is right. (https://www.axios.com/pro/climate-deals/2022/04/20/perovskite-solar-maker-raises-6m-series-a)"
 field_sources:
   total_raised_usd_m: tandempv-com
   description: tandempv-com
@@ -65,14 +68,33 @@ rounds:
     date: 2025-03-04
     amount_usd_m: 50
     leads: []
-    investors: []
+    investors:
+      - eclipse-ventures
+      - constellation-energy
+      - planetary-technologies
+      - uncorrelated-ventures
+      - trellis-climate
+      - tom-werner
+      - stifel-bank
+      - csc-leasing
     source: pr-newswire-2025-03
     confidence: medium
+  - round: Other
+    date: 2024-01-15
+    amount_usd_m: 6
+    leads:
+      - planetary-technologies
+    investors:
+      - uncorrelated-ventures
+      - tom-werner
+    source: tandem-pv-2024-01
+    confidence: high
   - round: Other
     date: 2022-04-25
     amount_usd_m: 6
     leads: []
-    investors: []
+    investors:
+      - bioeconomy-capital
     source: pr-newswire-2025-03
     confidence: medium
 sources:
@@ -89,3 +111,10 @@ sources:
     kind: company
     published: 2025-03-04
     retrieved: 2026-11-18
+  tandem-pv-2024-01:
+    url: https://www.tandempv.com/news/tandem-pv-raises-additional-$6m-to-accelerate-perovskite-commercialization
+    title: Tandem PV raises additional $6M to accelerate perovskite commercialization
+    publisher: Tandem PV
+    kind: company
+    published: 2024-01-15
+    retrieved: 2026-11-20

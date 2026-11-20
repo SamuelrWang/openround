@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: sequence-holdings
 name: Sequence Holdings
 one_liner: Technology holding company acquiring established service businesses and transforming them…
@@ -9,6 +9,7 @@ tags:
   - holding-company
 founded: 2025
 hq: New York City
+stage: Undisclosed
 logo:
   file: logos/startups/sequence-holdings.png
   source_url: https://seqholdings.com/web-app-manifest-310x310.png
@@ -35,7 +36,7 @@ review:
   - "note: The Information (2026-11-11) reportedly says Sequoia will back Sequence; paywalled, amount unknown. Dealroom snippet shows ~$75M Series A Mar 2026 (Lux, Conviction, 8VC...) but also 'no known external funding' so not used. (https://app.dealroom.co/companies/sequence_holdings)"
   - "note: Sequence and DFO Management agreed to take Baldwin Group private for about $7.7B (announced 2026); founding year not found. (https://pulse2.com/the-baldwin-group-to-go-private-in-7-7-billion-deal-led-by-sequence-holdings-and-dell-family-office/)"
   - "note: Rubin co-founder claim from a search snippet of a Sequence letter signed by Lee and Rubin. (https://www.caplight.com/company/seqholdings)"
-  - "not promoted: no inclusion signal"
+  - "note: Aggregator page; names founders Neal Wu, Alex Rubin, Michael Lee (matches file people) and NYC/SF team. Lead not stated; 4 more investors paywalled. File's Nov 2026 Sequoia item is a separate The Information headline round. (https://www.trysignalbase.com/news/funding/sequence-holdings-raises-75m-series-a-funding)"
 field_sources:
   description: seqholdings-com
   hq: sequence-holdings
@@ -59,6 +60,18 @@ rounds:
     investors:
       - sequoia-capital
     source: google-news-the-information-dealroom-headlines
+    confidence: medium
+  - round: Series A
+    date: 2026-03
+    amount_usd_m: 75
+    leads: []
+    investors:
+      - conviction
+      - 8vc
+      - lux-capital
+      - definition
+      - avenir-growth
+    source: signalbase-2026-03
     confidence: medium
 sources:
   seqholdings-com:
@@ -97,3 +110,10 @@ sources:
     publisher: Caplight
     kind: database
     retrieved: 2026-11-18
+  signalbase-2026-03:
+    url: https://www.trysignalbase.com/news/funding/sequence-holdings-raises-75m-series-a-funding
+    title: Sequence Holdings raises $75M Series A funding
+    publisher: Signalbase
+    kind: database
+    published: 2026-03-19
+    retrieved: 2026-11-20
