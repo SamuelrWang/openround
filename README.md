@@ -4,7 +4,7 @@ An open dataset of startups (profiles, founders, funding rounds and participants
 
 - **Data:** plain YAML in `data/`, validated by `npm run data:check`. CC BY 4.0.
 - **Contribute:** see [CONTRIBUTING.md](CONTRIBUTING.md). Research method: [docs/RESEARCH.md](docs/RESEARCH.md).
-- **Downloads:** `/data/startups.xlsx`, `/data/csv/<table>.csv` and `/data/startups.json` are route handlers built from `data/` (static at build, live in dev), linked from `/data`.
+- **Downloads (on the live site):** [`/data/startups.xlsx`](https://openround-alpha.vercel.app/data/startups.xlsx) (one sheet per table), [`/data/startups.json`](https://openround-alpha.vercel.app/data/startups.json) (everything, nested as in the YAML) and `/data/csv/<table>.csv` (categories, startups, people, team, investors, funds, affiliations, rounds, roundparticipants, programs, roles, news, headcount, sources, leads). Static files written by `npm run data:exports` before every build and `next dev`; there is no downloads page.
 
 ## MCP
 
@@ -59,7 +59,7 @@ schemas/              JSON Schema generated from src/data/files.ts
 scripts/              check, export, collectors
 src/data/             schemas (zod), loader, view models, export tables
 src/design/           design system; src/app/playground shows every component
-src/app/(site)/       /, /c/[category], /s/[startup], /investors, /investors/[investor], /people/[person], /data
+src/app/(site)/       /, /c/[category], /s/[startup], /investors, /investors/[investor], /people, /people/[person]
 src/app/api/mcp/      MCP endpoint; tools in src/mcp/
 ```
 

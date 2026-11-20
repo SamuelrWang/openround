@@ -82,7 +82,7 @@ Logos: fetched from company own site → stored `public/logos/`. No hotlink. Mon
 People privacy: public professional facts only. No personal contact, address, family, photos. Removal request form exists.
 
 ## Routes
-`/` hero + search + categories · `/c/[category]` startup table (name, one-liner, round, valuation, raised) · `/s/[startup]` dossier · `/people/[slug]` · `/investors` + `/investors/[slug]` · `/data` downloads · `/playground` design system gallery. Unknown slug = real 404 (`src/proxy.ts`).
+`/` hero + search + categories · `/c/[category]` startup table (name, one-liner, round, valuation, raised) · `/s/[startup]` dossier · `/people/[slug]` · `/investors` + `/investors/[slug]` · `/people` · downloads = static files at `/data/…` (no page; linked from README + CONTRIBUTING) · `/playground` design system gallery. Unknown slug = real 404 (`src/proxy.ts`).
 MCP: `/api/mcp` = read-only MCP server, same snapshot as pages, no DB/auth, per-IP limit. Tools in `src/mcp/tools.ts` (every fact keep source url, cap sizes). Endpoint from `SITE_URL` in `src/config.ts`. Change tool → `npm run test:mcp`.
 
 ## Design system

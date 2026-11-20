@@ -11,7 +11,6 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
           { label: "Categories", href: "/#categories" },
           { label: "Investors", href: "/investors" },
           { label: "People", href: "/people" },
-          { label: "Data", href: "/data" },
           { label: "Contribute", href: "/contribute" },
           // Profile returns with accounts; its pages are mock data until then (hidden in production by src/proxy.ts).
           ...(process.env.NODE_ENV === "production" ? [] : [{ label: "Profile", href: "/profile" }]),

@@ -2,6 +2,10 @@
 
 The data lives as plain YAML in `data/`. Anyone can correct a fact or add a startup with a pull request; every change is checked automatically and reviewed before it ships.
 
+## Get the data
+
+Everything in `data/` is CC BY 4.0. Ready-made exports on the live site: [`startups.xlsx`](https://openround-alpha.vercel.app/data/startups.xlsx), [`startups.json`](https://openround-alpha.vercel.app/data/startups.json), and one CSV per table at `/data/csv/<table>.csv` (e.g. [`rounds.csv`](https://openround-alpha.vercel.app/data/csv/rounds.csv)). Agents can also query it through the MCP server at `/api/mcp`.
+
 ## Quick paths
 
 - **Fix something on a page:** use "Suggest an edit" on the startup's page. GitHub opens its YAML file in the web editor, forks the repo for you, and turns your change into a pull request.
@@ -20,7 +24,7 @@ The data lives as plain YAML in `data/`. Anyone can correct a fact or add a star
 | `data/leads/<id>.yaml` | Unverified findings (Form D filings) for reviewers | Bot, reviewers set `status` |
 | `data/candidates/<category>.yaml` | Every company considered for a category, with decision and reason | Researchers, by PR |
 | `schemas/*.schema.json` | JSON Schema for the YAML, for editor autocomplete | Generated (`npm run data:schemas`) |
-| `/data/startups.xlsx`, `/data/csv/*.csv`, `/data/startups.json` | Downloads, built from `data/` by route handlers | Generated, nothing to commit |
+| `/data/startups.xlsx`, `/data/csv/*.csv`, `/data/startups.json` | Downloads, static files written from `data/` by `npm run data:exports` | Generated, nothing to commit |
 
 Editors that support the YAML language server pick up the schema from each file's first line and flag mistakes as you type.
 
