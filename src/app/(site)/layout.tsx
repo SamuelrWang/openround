@@ -10,6 +10,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
         links={[
           { label: "Categories", href: "/#categories" },
           { label: "Investors", href: "/investors" },
+          { label: "People", href: "/people" },
           { label: "Data", href: "/data" },
           { label: "Contribute", href: "/contribute" },
           { label: "Profile", href: "/profile" },

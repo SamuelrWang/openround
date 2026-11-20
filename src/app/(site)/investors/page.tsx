@@ -1,30 +1,25 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
-import { getInvestor, getInvestors, getPeople, INVESTOR_LABEL } from "@/data";
-import { EntityList } from "@/design/ui-blocks";
-import { Card, CardHead, PageHead } from "@/design/ui-page";
-import { Grid, Page, Text } from "@/design/ui";
+import { getCategories } from "@/data";
+import { firmRows } from "@/data/directory";
+import { InvestorExplorer } from "@/design/directory";
+import { Card, PageHead, PageLoading } from "@/design/ui-page";
+import { Page } from "@/design/ui";
 
-export const metadata: Metadata = { title: "Investors and people · Atlas" };
+export const metadata: Metadata = { title: "Investors · Atlas" };
 
+/** Filters live in the URL, so the explorer reads it inside Suspense and the page shell stays static. */
 export default async function InvestorsIndex() {
-  const [orgs, people] = await Promise.all([getInvestors(), getPeople()]);
-  const profiles = (await Promise.all(orgs.map((o) => getInvestor(o.slug)))).filter((p) => p !== undefined);
-  profiles.sort((a, b) => b.deals.length - a.deals.length || a.investor.name.localeCompare(b.investor.name));
+  const [rows, categories] = await Promise.all([firmRows(), getCategories()]);
+  const active = rows.filter((r) => r.rounds > 0).length;
   return (
     <Page>
-      <PageHead title="Investors and people" sub={`${orgs.length} investors · ${people.length} people`} />
-      <Grid min="lg">
-        <Card>
-          <CardHead title="Investors" sub="By tracked rounds" />
-          <EntityList items={profiles.map((p) => ({ name: p.investor.name, href: p.investor.href, hue: p.investor.hue, logo: p.investor.logo, sub: INVESTOR_LABEL[p.type], end: <Text size="small" tone="muted">{p.deals.length ? `${p.deals.length} ${p.deals.length === 1 ? "round" : "rounds"}` : p.alumni.length ? `${p.alumni.length} alumni` : "—"}</Text> }))} />
-        </Card>
-        <section id="people">
-          <Card>
-            <CardHead title="People" />
-            <EntityList items={people.map((p) => ({ name: p.name, href: `/people/${p.slug}`, hue: p.hue, sub: p.headline, face: true }))} />
-          </Card>
-        </section>
-      </Grid>
+      <PageHead title="Investors" sub={`${rows.length.toLocaleString("en-US")} firms · ${active.toLocaleString("en-US")} in tracked rounds`} />
+      <Card flush>
+        <Suspense fallback={<PageLoading />}>
+          <InvestorExplorer label="Investors" rows={rows} categories={categories.map((c) => ({ slug: c.slug, name: c.name }))} />
+        </Suspense>
+      </Card>
     </Page>
   );
 }

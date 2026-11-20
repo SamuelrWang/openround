@@ -5,6 +5,8 @@ import { ConnectCard, CopyCode } from "@/design/connect";
 import { mcpSnippets } from "@/mcp/snippets";
 import { Suspense } from "react";
 import { CategoryExplorer, PortfolioTable, StartupTable } from "@/design/tracker-table";
+import { InvestorExplorer, PeopleExplorer } from "@/design/directory";
+import { firmRows, personRows } from "@/data/directory";
 import { REGIONS, regionOf } from "@/data/regions";
 import { ArticleList, CategoryCard, day, EntityList, ExperienceList, FundingTimeline, HeadcountView, InvestorLegend, money, month, SourceList } from "@/design/ui-blocks";
 import { RoleItem, RoleTracker } from "@/design/role-tracker";
@@ -112,6 +114,20 @@ export async function Tracker() {
         <Card flush>
           <Suspense fallback={null}>
             <CategoryExplorer label="Neurotech startups" stages={["Pre-seed", "Seed", "Series A", "Series B", "Series C", "Series D+", "Undisclosed"]} regions={REGIONS} rows={neuro.map((x) => ({ id: x.slug, name: x.name, hue: x.hue, logo: x.logo, hq: x.hq, region: regionOf(x.hq), tags: x.tags.join(" "), oneLiner: x.oneLiner, tier: x.tier, stage: x.stage, valuation: x.valuation, raised: x.raised, href: `/s/${x.slug}` }))} />
+          </Suspense>
+        </Card>
+      </Specimen>
+      <Specimen name="InvestorExplorer · type Segmented · sector ToggleChips (counted from rounds) · FirmTier">
+        <Card flush>
+          <Suspense fallback={null}>
+            <InvestorExplorer label="Investors" rows={(await firmRows()).slice(0, 200)} categories={(await getCategories()).map((c) => ({ slug: c.slug, name: c.name }))} />
+          </Suspense>
+        </Card>
+      </Specimen>
+      <Specimen name="PeopleExplorer · role Segmented">
+        <Card flush>
+          <Suspense fallback={null}>
+            <PeopleExplorer label="People" rows={(await personRows()).slice(0, 200)} />
           </Suspense>
         </Card>
       </Specimen>

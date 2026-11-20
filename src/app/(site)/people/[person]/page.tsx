@@ -38,7 +38,7 @@ async function PersonPageContent({ params }: { params: PageProps<"/people/[perso
 
   return (
     <Page>
-      <Crumbs items={[{ label: "People", href: "/investors#people" }, { label: p.name }]} />
+      <Crumbs items={[{ label: "People", href: "/people" }, { label: p.name }]} />
       <PageHead
         lead={<Logo name={p.name} hue={p.hue} size="lg" face />}
         title={p.name}
