@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: enpal
 name: Enpal
 one_liner: Residential solar, battery and wallbox packages to rent or buy
@@ -13,6 +13,7 @@ tags:
   - residential
 founded: 2017
 hq: Berlin, Germany
+stage: Undisclosed
 logo:
   file: logos/startups/enpal.png
   source_url: https://cdn.prod.website-files.com/65ba6cff483340071a459f9a/65ba6cff483340071a459fcd_thumbnail_enpal_logo.eps%20%5BRecovered%5D_Favicon_256x256.png
@@ -33,7 +34,7 @@ review:
   - "note: EUR 215M; no USD figure and equity vs debt not stated in headline; amount omitted. (https://news.google.com/rss/search?q=Enpal+raises)"
   - "note: EUR 110M equity; no USD figure so amount omitted. (https://news.google.com/rss/search?q=Enpal+raises)"
   - "note: Wikipedia notes Dutch B.V. legal form (EnpalBV in careers URL). Review flag wikidata_name_match not resolved here. (https://en.wikipedia.org/wiki/Enpal)"
-  - "not promoted: no inclusion signal"
+  - "note: Source calls this a Series D (EUR 215M); file labels it Other. Page names TPG Rise Climate as lead; 2025 round (EUR 110M TPG-led, Sifted) has no USD figure opened. (https://www.pv-tech.org/enpal-looking-to-enter-new-markets-after-securing-us230-million-in-funding-round/)"
 field_sources:
   founded: wikipedia
   hq: wikipedia
@@ -66,9 +67,16 @@ rounds:
   - round: Other
     date: 2023-01-10
     leads: []
-    investors: []
-    source: tech-eu
+    investors:
+      - tpg-rise-climate
+      - hv-capital
+      - softbank-vision-fund-ii
+      - princeville-climate-technology
+      - the-westly-group
+      - activate-capital
+    source: pv-tech-2023-01
     confidence: medium
+    amount_usd_m: 230
 sources:
   enpal-com:
     url: https://www.enpal.com/
@@ -88,3 +96,10 @@ sources:
     publisher: Tech.eu
     kind: feed
     retrieved: 2026-11-18
+  pv-tech-2023-01:
+    url: https://www.pv-tech.org/enpal-looking-to-enter-new-markets-after-securing-us230-million-in-funding-round/
+    title: Enpal looking to enter new markets after securing US$230 million in funding round
+    publisher: PV Tech
+    kind: press
+    published: 2023-01-10
+    retrieved: 2026-11-20

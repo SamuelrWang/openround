@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: elementl-power
 name: Elementl Power
 one_liner: Develops utility-scale next-generation nuclear plants
@@ -12,6 +12,7 @@ tags:
   - nuclear
 founded: 2022
 hq: Annapolis, MD
+stage: Undisclosed
 links:
   website: https://elementlpower.io/
   careers: https://elementlpower.io/careers
@@ -31,7 +32,6 @@ review:
   - "note: Amount undisclosed; strategic early-stage development capital for three sites."
   - "note: Founding year conflict: Power Engineering snippet says 2022; CB Insights says 2023 (neither opened). HQ conflict: CB Insights Annapolis MD; Power Magazine Greer SC. Not recorded. Search snippet names Ryan Sroka as co-founder (unopened). (https://www.cbinsights.com/company/elementl-power)"
   - "note: Google deal headline: POWER Magazine 2025-05-07 'Google Will Fund Three Nuclear Projects with Elementl Power'. (https://www.powermag.com/google-will-fund-three-nuclear-projects-with-elementl-power)"
-  - "not promoted: no inclusion signal"
   - "note: Founding year conflict: ESG Today says 2023 (existing record 2022 from POWER Engineering). Article names no funding amount. (https://www.esgtoday.com/google-to-back-three-new-advanced-nuclear-projects/)"
   - "note: Site says 'Founded by U.S. Navy nuclear engineers and energy finance professionals' but names no founders; founded year and HQ not stated. (https://elementlpower.io/)"
   - "note: Google funds early-stage work on three sites, no amount stated (Fox Business). Founded 2022 per most sources; hyper.ai says 2023. CB Insights lists $5M Feb 2024 round with Energy Impact Partners; Caplight lists $76M total (unreliable). (https://www.foxbusiness.com/technology/google-signs-deal-nuclear-developer-trio-advanced-energy-projects)"
@@ -42,6 +42,9 @@ review:
   - "note: Databases conflict: CB Insights lists $5M over 2 rounds (2024-02-20, Energy Impact Partners); Caplight lists seed 2024-05, strategic 2025-05-07, total $76M. No primary page confirms any; none recorded. (https://www.cbinsights.com/company/elementl-power/financials)"
   - "note: Caplight total $76M and HQ Washington D.C. vs CB Insights HQ Annapolis. (https://www.caplight.com/company/elementlpower)"
   - "note: Site says founded by U.S. Navy nuclear engineers and energy finance professionals but names none; Prospeo lists David Faherty and Dan Faherty as co-founders (unverified). Ryan Sroka not found in any source. Founded year 2022 vs 2023 conflict remains. (https://www.cbinsights.com/company/elementl-power/people)"
+  - "note: SEC Form D (Elementl Power Inc., Annapolis MD, incorporated 2023 per 'Year of Incorporation') states first sale 2023-12-13, total sold $5,000,015, 3 investors. Incorporation year 2023 conflicts with recorded founded 2022 (not changed). (https://www.sec.gov/Archives/edgar/data/2021861/000202186124000001/primary_doc.xml)"
+  - "note: CNBC covered the Google agreement 2025-05-07 (Pippa Stevens); no funding amount stated, terms private. (https://www.nbcnewyork.com/news/business/money-report/google-agrees-to-fund-the-development-of-three-new-nuclear-sites/6254201)"
+  - "note: Form D does not name investors or round label; signed 2024-02-20, filed 2024-05-02. (https://www.sec.gov/Archives/edgar/data/2021861/000202186124000001/primary_doc.xml)"
 field_sources:
   founded: power-engineering-2025-05
   description: elementlpower-io
@@ -63,6 +66,13 @@ rounds:
       - google
     source: power-engineering-2025-05
     confidence: medium
+  - round: Other
+    date: 2023-12-13
+    amount_usd_m: 5
+    leads: []
+    investors: []
+    source: sec-edgar-2024-05
+    confidence: high
 sources:
   elementlpower-io:
     url: https://elementlpower.io/
@@ -83,3 +93,10 @@ sources:
     publisher: CB Insights
     kind: database
     retrieved: 2026-11-18
+  sec-edgar-2024-05:
+    url: https://www.sec.gov/Archives/edgar/data/2021861/000202186124000001/primary_doc.xml
+    title: Form D, Elementl Power Inc.
+    publisher: SEC EDGAR
+    kind: registry
+    published: 2024-05-02
+    retrieved: 2026-11-20

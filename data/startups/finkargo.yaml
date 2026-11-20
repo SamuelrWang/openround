@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: finkargo
 name: Finkargo
 one_liner: AI technology to track imports and decide with more clarity
@@ -13,6 +13,7 @@ tags:
   - imports
 founded: 2021
 hq: Bogota, Colombia
+stage: Series A
 logo:
   file: logos/startups/finkargo.png
   source_url: https://www.finkargo.com/apple-touch-icon.png
@@ -34,8 +35,8 @@ review:
   - "note: Headline only; likely financing facility, type not stated (https://news.google.com/rss/search?q=Finkargo+raises)"
   - "note: Headline only; may include debt (https://news.google.com/rss/search?q=Finkargo+raises)"
   - "note: Tracxn lists only Santiago Molina and Andres Ferrer as founders. (https://tracxn.com/d/companies/finkargo/__FBrK5QmF26_4sby8aGTnTChhRa0jT254iU4JxSYcBhI)"
-  - "not promoted: no inclusion signal"
   - "note: Sept 2024 $95M Series A extension is $20M equity and $75M debt per LatamList; Tracxn total $27.5M may exclude debt. (https://latamlist.com/finkargo-raises-a-95m-series-a-extension-round/)"
+  - "note: $95M = $20M equity + $75M debt per this page. File also records a separate $75M 'Other' on 2022-11-18 and $20M Series A on 2023-11-06, which look like components of the same financing; check for duplicates. (https://latamlist.com/finkargo-raises-a-95m-series-a-extension-round/)"
 field_sources:
   description: finkargo
   founded: finkargo
@@ -64,14 +65,27 @@ rounds:
     date: 2024-09-17
     amount_usd_m: 95
     leads: []
-    investors: []
+    investors:
+      - qed-investors
+      - cim
+      - quona
+      - flybridge
+      - nazca
+      - maya
+      - onevc
     source: latamlist-2022-11
     confidence: medium
   - round: Series A
     date: 2023-11-06
     amount_usd_m: 20
     leads: []
-    investors: []
+    investors:
+      - qed-investors
+      - nazca
+      - quona-capital
+      - flybridge
+      - onevc
+      - maya
     source: latamlist-2022-11
     confidence: medium
   - round: Other

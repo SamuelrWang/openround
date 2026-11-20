@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: deepl
 name: DeepL
 one_liner: AI translation of text, speech and media with an API
@@ -13,6 +13,7 @@ tags:
   - api
 founded: 2017
 hq: Cologne
+stage: Series C
 logo:
   file: logos/startups/deepl.svg
   source_url: https://www.deepl.com/icon?96dd39650c8ded7a
@@ -38,7 +39,7 @@ review:
   - "note: Search results say DeepL grew out of Linguee (2009), rebranded 2017; unopened aggregator sources. (https://www.deepl.com/files/press/companyProfile_EN.pdf)"
   - "note: Wikipedia: Jan 2023 valuation EUR 1 billion; investors for both rounds not named on the page. (https://en.wikipedia.org/wiki/DeepL_SE)"
   - "note: Wikipedia: translation system built within Linguee in 2016; DeepL founded 2017, HQ Cologne. (https://en.wikipedia.org/wiki/DeepL_SE)"
-  - "not promoted: no inclusion signal"
+  - "note: TechCrunch does not label the 2024 round Series C (file label kept) and does not name Jan 2023 investors; Jan 2023 round has no stated exact amount ('just over $100 million'). (https://techcrunch.com/2024/05/22/deepl-the-ai-language-translation-startup-nabs-300m-on-a-2b-valuation-to-focus-on-b2b-growth)"
 field_sources:
   description: wikipedia
   founded: wikipedia
@@ -61,8 +62,20 @@ rounds:
     valuation_usd_m: 2000
     valuation_basis: post
     leads: []
-    investors: []
+    investors:
+      - index-ventures
+      - iconiq-growth
+      - teachers-venture-growth
+      - ivp
+      - atomico
+      - wil
     source: wikipedia
+    confidence: medium
+  - round: Other
+    date: 2023-01
+    leads: []
+    investors: []
+    source: techcrunch-2024-05
     confidence: medium
 sources:
   deepl-com:
@@ -77,3 +90,10 @@ sources:
     publisher: Wikipedia
     kind: database
     retrieved: 2026-11-18
+  techcrunch-2024-05:
+    url: https://techcrunch.com/2024/05/22/deepl-the-ai-language-translation-startup-nabs-300m-on-a-2b-valuation-to-focus-on-b2b-growth
+    title: DeepL nabs $300M on a $2B valuation to focus on B2B growth
+    publisher: TechCrunch
+    kind: press
+    published: 2024-05-22
+    retrieved: 2026-11-20

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: firefly-health
 name: Firefly Health
 one_liner: Employer-sponsored health plan with integrated primary care
@@ -12,6 +12,8 @@ tags:
   - health-plan
   - primary-care
 founded: 2017
+hq: Watertown, Massachusetts
+stage: Undisclosed
 logo:
   file: logos/startups/firefly-health.png
   source_url: https://www.google.com/s2/favicons?domain=www.fireflyhealth.com&sz=128
@@ -35,13 +37,18 @@ review:
   - "note: Status: Included Health signed agreement to acquire Firefly Health (Business Wire, 2026-07-28); Included Health Plans launched after acquisition 2026-10-01. Likely exited/acquired. (https://news.google.com/rss/search?q=Included+Health+acquires+Firefly+Health)"
   - "note: Founded year not found; CEO Fay Rotenberg per leadership page. (https://www.fireflyhealth.com/about/leadership)"
   - "note: The about page calls Andy Ellner a co-founder; the leadership page does not label any co-founder. HQ city not stated. (https://www.fireflyhealth.com/leadership)"
-  - "not promoted: no inclusion signal"
+  - "note: Form Ds name year of incorporation 2016 (file has founded 2017 from about page); officers Andrew Ellner and Fay Rotenberg match the company. Already noted in file: Included Health agreed to acquire Firefly Health (2026-07-28). (https://www.sec.gov/Archives/edgar/data/1721578/000172157819000003/primary_doc.xml)"
+  - "note: Page labels this round Series B (file label is Other, dated 2021-04-07). (https://www.healthcareittoday.com/2021/04/09/firefly-health-closes-40m-series-b-led-by-andreessen-horowitz-a16z/)"
+  - "note: Amount includes $2,117,683 from 32 investors who converted promissory notes, per Form D. (https://www.sec.gov/Archives/edgar/data/1721578/000172157819000003/primary_doc.xml)"
+  - "note: Becker's page returned 403 to the fetch tool; HQ wording comes from a search-result summary of the article (Included Health agreement to acquire Firefly, July 28 2026). Firefly own site states no HQ city (footer only links a map). (https://www.beckershospitalreview.com/healthcare-information-technology/ai/the-ai-virtual-care-consolidation-wave/)"
+  - "note: Health Care Dive says Firefly was 'founded in 2017 by two doctors' (agrees with recorded founded 2017); acquisition by Included Health pending/closing Q3 2026, so status may become exited. (https://www.healthcaredive.com/news/included-firefly-health-acquisition/826373/)"
 field_sources:
   description: firefly-health
   founded: firefly-health
   links.careers: firefly-health
   links.linkedin: firefly-health
   links.youtube: firefly-health
+  hq: becker-s-hospital-review
 people:
   - person: andy-ellner
     role: Co-founder and Chief Clinical Advisor
@@ -63,8 +70,32 @@ rounds:
     date: 2021-04-07
     amount_usd_m: 40
     leads: []
-    investors: []
+    investors:
+      - andreessen-horowitz
+      - f-prime-capital
+      - oak-hcft
     source: fierce-healthcare-2021-04
+    confidence: medium
+  - round: Other
+    date: 2019-08
+    amount_usd_m: 10.19999
+    leads: []
+    investors: []
+    source: sec-edgar-2019-09
+    confidence: medium
+  - round: Other
+    date: 2019-04
+    amount_usd_m: 4.117661
+    leads: []
+    investors: []
+    source: sec-edgar-2019-04
+    confidence: medium
+  - round: Other
+    date: 2017-10
+    amount_usd_m: 0.46
+    leads: []
+    investors: []
+    source: sec-edgar-2017-11
     confidence: medium
 sources:
   fireflyhealth-com:
@@ -92,3 +123,30 @@ sources:
     publisher: Firefly Health
     kind: company
     retrieved: 2026-11-18
+  becker-s-hospital-review:
+    url: https://www.beckershospitalreview.com/healthcare-information-technology/ai/the-ai-virtual-care-consolidation-wave/
+    title: https://www.beckershospitalreview.com/healthcare-information-technology/ai/the-ai-virtual-care-consolidation-wave/
+    publisher: Becker's Hospital Review
+    kind: press
+    retrieved: 2026-11-20
+  sec-edgar-2017-11:
+    url: https://www.sec.gov/Archives/edgar/data/1721578/000172157817000001/primary_doc.xml
+    title: Form D Firefly Health, Inc. (2017-11-02)
+    publisher: SEC EDGAR
+    kind: registry
+    published: 2017-11-02
+    retrieved: 2026-11-20
+  sec-edgar-2019-04:
+    url: https://www.sec.gov/Archives/edgar/data/1721578/000172157819000003/primary_doc.xml
+    title: Form D Firefly Health, Inc. (2019-04-17)
+    publisher: SEC EDGAR
+    kind: registry
+    published: 2019-04-17
+    retrieved: 2026-11-20
+  sec-edgar-2019-09:
+    url: https://www.sec.gov/Archives/edgar/data/1721578/000172157819000004/primary_doc.xml
+    title: Form D Firefly Health, Inc. (2019-09-10)
+    publisher: SEC EDGAR
+    kind: registry
+    published: 2019-09-10
+    retrieved: 2026-11-20

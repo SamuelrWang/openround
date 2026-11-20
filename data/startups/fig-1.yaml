@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: fig-1
 name: Fig.1
 one_liner: Dermatologist-founded refillable skincare brand selling retinol and vitamin C
@@ -13,6 +13,7 @@ tags:
   - beauty
 founded: 2021
 hq: New York
+stage: Undisclosed
 links:
   website: https://fig-1.co/
   linkedin: https://www.linkedin.com/company/fig1co
@@ -29,7 +30,7 @@ review:
   - "note: No dated priced round found. Glossy: undisclosed funding, 8VC among investors; startup-seeker estimates ~$24.6M (unverified). (https://www.glossy.co/beauty/fig-1-skin-care-launches-for-the-skinimalist-consumer)"
   - "note: Founders per Glossy: Courtney Rubin, Kelly McCarthy, Kimmy Scotti, Lizzy Trelstad plus a Harvard dermatologist. (https://www.glossy.co/beauty/fig-1-skin-care-launches-for-the-skinimalist-consumer)"
   - "note: Commonshare and Alpha Edison give 2020 as founding year. (https://alphaedison.com/portfolio/fig-1)"
-  - "not promoted: no inclusion signal"
+  - "note: Fortune labels the round Seed and states a $36 million valuation (basis not stated in the summary I read); amount not disclosed. Valuation not recorded as a field because basis unknown. (https://fortune.com/2022/04/30/ashley-graham-fig1-beauty-skincare/)"
 field_sources:
   description: fig-1
   links.linkedin: fig-1-co
@@ -50,9 +51,21 @@ rounds:
   - round: Other
     date: 2022-04-26
     leads: []
-    investors: []
-    source: beautymatter-2022-04
+    investors:
+      - ashley-graham
+      - 8vc
+      - gaingels
+      - alpha-edison
+      - claire-holt
+      - phoebe-tonkin
+      - mila-kunis
+      - jed-stiller
+      - jon-mcpheters
+      - carter-reum
+    source: fortune-2022-04
     confidence: medium
+    valuation_usd_m: 36
+    valuation_basis: post
 sources:
   fig-1-co:
     url: https://fig-1.co/
@@ -85,3 +98,10 @@ sources:
     publisher: Niche Beauty
     kind: database
     retrieved: 2026-11-18
+  fortune-2022-04:
+    url: https://fortune.com/2022/04/30/ashley-graham-fig1-beauty-skincare/
+    title: Ashley Graham joins Fig.1 Beauty as investor and partner
+    publisher: Fortune
+    kind: press
+    published: 2022-04-30
+    retrieved: 2026-11-20

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: doccla
 name: Doccla
 one_liner: Virtual wards and remote patient monitoring for health systems
@@ -13,6 +13,7 @@ tags:
   - virtual-wards
 founded: 2019
 hq: London
+stage: Series B
 logo:
   file: logos/startups/doccla.png
   source_url: https://cdn.prod.website-files.com/5e4bb3071e21af7a793b2fdf/63b3f797d222e76378c33267_docclalogo.jpg
@@ -34,7 +35,8 @@ review:
   - "note: Company blog states GBP 35 million Series B led by Lakestar, dated Sep 19 2024. Amount in USD not stated on opened pages. (https://www.doccla.com/post/doccla-raised-35-million-in-series-b-funding)"
   - "note: doccla.com footer shows a registered office in London, no social links; one search-snippet profile also gave 2019. (https://www.doccla.com/)"
   - "note: Search snippet (not opened) describes him as co-founder and CEO. (https://www.uktech.news/medtech/doccla-raises-15m-to-monitor-patients-remotely-in-virtual-wards-20220929)"
-  - "not promoted: no inclusion signal"
+  - "note: Company states GBP 35M, led by Lakestar, joined by Elaia, General Catalyst, Bertelsmann Investments, Speedinvest (date Sep 19 2024). Other outlets give $45.9M and $38.6M; USD varies by FX. (https://www.doccla.com/post/doccla-raised-35-million-in-series-b-funding)"
+  - "note: Month 2022-09 taken from the URL date of the TechCrunch article linked for the Series A (2022/09/28), not from page text. UKTN headline said GBP 15M."
 field_sources:
   description: doccla-com
   founded: business-cloud
@@ -61,7 +63,15 @@ rounds:
       - general-catalyst
       - bertelsmann-investments
       - speedinvest
-    source: tech-eu-2024-09
+    source: techcrunch-2024-09
+    confidence: medium
+    amount_usd_m: 46
+  - round: Series A
+    date: 2022-09
+    amount_usd_m: 17
+    leads: []
+    investors: []
+    source: techcrunch-2024-09
     confidence: medium
 sources:
   doccla-com:
@@ -83,3 +93,10 @@ sources:
     kind: press
     published: 2024-09-03
     retrieved: 2026-11-18
+  techcrunch-2024-09:
+    url: https://techcrunch.com/2024/09/02/hospital-at-home-startup-doccla-raises-46-million-for-its-european-expansion
+    title: Hospital-at-home startup Doccla raises $46 million for its European expansion
+    publisher: TechCrunch
+    kind: press
+    published: 2024-09-02
+    retrieved: 2026-11-20

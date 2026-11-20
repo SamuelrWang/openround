@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: deso
 name: DeSO
 one_liner: Layer-1 blockchain for decentralized social media and storage-heavy apps
@@ -13,6 +13,7 @@ tags:
   - layer-1
 founded: 2019
 hq: Los Altos, California
+stage: Undisclosed
 logo:
   file: logos/startups/deso.png
   source_url: https://www.deso.com/android-chrome-512x512.png
@@ -40,7 +41,7 @@ review:
   - "note: Founder Nader Al-Naji already recorded; development began early 2019 per search summary. HQ conflict: another profile says Remote. (https://www.theblock.co/post/118133/bitclout-creator-decentralized-social-blockchain-200-million-funding-a16z-others)"
   - "note: Founded 2019 is the start of development per Wikipedia (BitClout/DeSo); public launch March 2021. Funding reported as $200M (Wikipedia) vs $257M headline; mostly token sales. (https://en.wikipedia.org/wiki/DeSo)"
   - "note: Founded 2019 per Coinranking, CB Insights, Boring Business Nerd; Token Terminal gives 2021. (https://tokenterminal.com/projects/deso/learn)"
-  - "not promoted: no inclusion signal"
+  - "note: Amount conflict: TechCrunch says $40M from investors plus $230M from DeSo token sales; The Block says $200M via DESO token sale. The Block figure recorded. (https://techcrunch.com/2021/11/16/lessons-from-a-crypto-entrepreneur-a-conversation-with-nader-al-jani)"
 field_sources:
   description: deso-com
   links.x: deso-com
@@ -64,8 +65,12 @@ rounds:
       - coinbase-ventures
       - winklevoss-capital
       - pantera-capital
-    source: decrypt-2021-09
+      - social-capital
+      - polychain-capital
+      - alexis-ohanian
+    source: the-block-2021-09
     confidence: medium
+    amount_usd_m: 200
 sources:
   deso-com:
     url: https://www.deso.com/
@@ -92,3 +97,10 @@ sources:
     publisher: Wikipedia
     kind: database
     retrieved: 2026-11-18
+  the-block-2021-09:
+    url: https://www.theblock.co/post/118133/bitclout-creator-decentralized-social-blockchain-200-million-funding-a16z-others
+    title: BitClout creator launches 'Decentralized Social' blockchain with $200 million in funding from a16z and others
+    publisher: The Block
+    kind: press
+    published: 2021-09-21
+    retrieved: 2026-11-20

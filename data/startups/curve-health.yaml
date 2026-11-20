@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: curve-health
 name: Curve Health
 one_liner: Virtual care and telemedicine for skilled nursing facilities
@@ -10,6 +10,7 @@ tags:
   - skilled-nursing
 founded: 2020
 hq: Miami, Florida
+stage: Series A
 links:
   website: https://www.curvehealth.com/
   x: https://twitter.com/curvehealth
@@ -27,8 +28,8 @@ review:
   - "note: No founder, founding year or HQ found on fetched pages. (https://www.curvehealth.com/)"
   - "note: CB Insights lists Series A-II $3.94M Dec 2023 and ~$21.94M total (unverified); founding year not found. (https://www.cbinsights.com/company/curve-health/financials)"
   - "note: Founded April 2020 by Timothy Peck (Call9 founder) per search snippets; Rob MacNaughton named CEO in 2020. (https://prnewswire.com/news-releases/curve-health-raises-6m-seed-round-led-by-lightspeed-venture-partners-hires-top-50-healthcare-technology-ceo-rob-macnaughton-301163182.html)"
-  - "not promoted: no inclusion signal"
   - "note: HQ conflicts: CB Insights/Employbl say Miami, Simplify/Latka New York, LinkedIn 'Nationwide'. Also curvehealth.com homepage showed spam links (Buy Xanax Online) in footer: possibly compromised site. (https://www.curvehealth.com/)"
+  - "note: PR Newswire release says Curve Health founded April 2020, New York dateline, Timothy Peck founding CEO. (https://prnewswire.com/news-releases/curve-health-raises-6m-seed-round-led-by-lightspeed-venture-partners-hires-top-50-healthcare-technology-ceo-rob-macnaughton-301163182.html)"
 field_sources:
   description: curvehealth-com
   links.x: curvehealth-com
@@ -55,15 +56,32 @@ rounds:
       - morningside-ventures
       - alumni-ventures
       - recover-care-healthcare
-    source: lightspeed
+      - ideo
+      - inflect
+      - correlation-ventures
+      - rosecliff-venture-partners
+      - kapor-capital
+      - ben-jealous
+    source: skilled-nursing-news-2022-02
     confidence: medium
+    amount_usd_m: 12
   - round: Seed
     date: 2020-10
     leads: []
     investors:
       - lightspeed-venture-partners
-    source: lightspeed
-    confidence: medium
+      - vituity
+      - westway-capital
+      - correlation-ventures
+      - kapor-capital
+      - rosecliff-venture-partners
+      - the-fund
+      - kal-vepuri
+      - arun-gupta
+      - kristin-baker-spohn
+    source: pr-newswire-2020-10
+    confidence: high
+    amount_usd_m: 6
 sources:
   curvehealth-com:
     url: https://www.curvehealth.com/
@@ -94,4 +112,18 @@ sources:
     title: https://builtin.com/company/curve-health
     publisher: Built In
     kind: database
+    retrieved: 2026-11-20
+  pr-newswire-2020-10:
+    url: https://prnewswire.com/news-releases/curve-health-raises-6m-seed-round-led-by-lightspeed-venture-partners-hires-top-50-healthcare-technology-ceo-rob-macnaughton-301163182.html
+    title: Curve Health raises $6M seed round led by Lightspeed Venture Partners
+    publisher: PR Newswire
+    kind: company
+    published: 2020-10-29
+    retrieved: 2026-11-20
+  skilled-nursing-news-2022-02:
+    url: https://skillednursingnews.com/2022/02/curve-health-wraps-12m-funding-round/
+    title: Curve Health wraps $12M funding round
+    publisher: Skilled Nursing News
+    kind: press
+    published: 2022-02-06
     retrieved: 2026-11-20

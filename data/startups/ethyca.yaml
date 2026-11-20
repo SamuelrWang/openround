@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: ethyca
 name: Ethyca
 one_liner: Runtime AI and data governance platform with automated consent and inventory
@@ -12,10 +12,13 @@ tags:
   - privacy
   - governance
 founded: 2018
+hq: New York
+stage: Undisclosed
 logo:
   file: logos/startups/ethyca.svg
   source_url: https://www.ethyca.com/favicon.svg
   retrieved: 2026-11-18
+total_raised_usd_m: 37.5
 links:
   website: https://www.ethyca.com/
   linkedin: https://www.linkedin.com/company/ethyca/
@@ -31,12 +34,18 @@ review:
   - category_unsure
   - "note: TechCrunch headline gives $7.5M raise on 2021-11-03 (alleged different/partial figure); company about page says $13.5M Series A in 2021. Recorded company page. (https://news.google.com/rss/search?q=Ethyca+raised)"
   - "note: Founded year and HQ not stated on company site; Business Post headline mentions Irish-founded and Dublin roles, HQ unconfirmed. (https://news.google.com/rss/search?q=Ethyca+founder+Cillian+Kieran)"
-  - "not promoted: no inclusion signal"
+  - "note: TechCrunch (2021-11-03) says $7.5M was an extension to a June 2020 Series A of $13.5M; file records Series A $13.5M as 2021 (company page). Date conflict not resolved. (https://techcrunch.com/2021/11/03/ethyca-fides-privacy-codebase/amp/)"
+  - "note: SecurityWeek says 'over $37 million'; ZoomInfo $35.2M. (https://www.securityweek.com/ethyca-raises-10-million-for-data-privacy-platform/)"
+  - "note: SecurityWeek names leads Aspenwood Ventures and AVP; AlleyWatch (founder post) lists the same names plus Des Traynor (Intercom), Guillermo Rauch (Vercel), Abstract Ventures, IA Ventures and calls it an extension of the prior Series A. (https://alleywatch.com/2024/12/ethyca-enterprise-data-privacy-ai-governance-governance-platform-cillian-keiran/)"
+  - "note: Extension of Series A; money from existing investors, no lead named. (https://techcrunch.com/2021/11/03/ethyca-fides-privacy-codebase/amp/)"
+  - "note: Ethyca announced a European HQ and R&D center in Dublin, operational January 2026; New York stays main HQ per about page. (https://www.ethyca.com/news/ethyca-expands-to-europe-with-new-dublin-hq-and-ai-governance-r-and-d-center)"
 field_sources:
   founded: ethyca
   description: ethyca-com
   links.linkedin: ethyca-com
   links.github: ethyca-com
+  total_raised_usd_m: alleywatch-2024-12-2
+  hq: ethyca
 people:
   - person: cillian-kieran
     role: Founder and CEO
@@ -48,8 +57,25 @@ rounds:
     date: 2024-12-09
     amount_usd_m: 10
     leads: []
-    investors: []
+    investors:
+      - aspenwood-ventures
+      - avp
+      - des-traynor
+      - guillermo-rauch
+      - abstract-ventures
+      - ia-ventures
     source: alleywatch-2024-12
+    confidence: medium
+  - round: Series A
+    date: 2021-11-03
+    amount_usd_m: 7.5
+    leads: []
+    investors:
+      - lee-fixel
+      - ia-ventures
+      - lgf
+      - table-management
+    source: techcrunch-2021-11
     confidence: medium
   - round: Series A
     date: "2021"
@@ -91,3 +117,17 @@ sources:
     publisher: Google News (Unite.AI headline)
     kind: press
     retrieved: 2026-11-18
+  alleywatch-2024-12-2:
+    url: https://alleywatch.com/2024/12/ethyca-enterprise-data-privacy-ai-governance-governance-platform-cillian-keiran/
+    title: https://alleywatch.com/2024/12/ethyca-enterprise-data-privacy-ai-governance-governance-platform-cillian-keiran/
+    publisher: AlleyWatch
+    kind: press
+    published: 2024-12
+    retrieved: 2026-11-20
+  techcrunch-2021-11:
+    url: https://techcrunch.com/2021/11/03/ethyca-fides-privacy-codebase/amp/
+    title: Ethyca raises $7.5M, open sources Fides
+    publisher: TechCrunch
+    kind: press
+    published: 2021-11-03
+    retrieved: 2026-11-20

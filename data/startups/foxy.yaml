@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: foxy
 name: Foxy
 one_liner: Online retailer of beauty, grooming and cosmetics brands
@@ -13,10 +13,12 @@ tags:
   - cosmetics
 founded: 2018
 hq: New Delhi, India
+stage: Undisclosed
 logo:
   file: logos/startups/foxy.png
   source_url: https://www.google.com/s2/favicons?domain=www.foxy.in&sz=128
   retrieved: 2026-11-18
+total_raised_usd_m: 21
 links:
   website: https://www.foxy.in/
 last_verified: 2026-11-17
@@ -32,11 +34,12 @@ review:
   - "note: Raised by parent EkAnek: INR 21.6 Cr (about $2.5M per Inc42) via CCPS; USD figure approximate so amount left off. Inc42 says total reportedly ~$21M. (https://inc42.com/buzz/ekaneks-foxy-bags-inr-21-6-cr-from-lightspeed-to-pivot-to-beauty-consultations)"
   - "note: Everything rests on Inc42 database page; foxy.in is a JS app with no readable content. Descriptions mentioning INR 21.6 Cr are from search snippet of Inc42 article. (https://inc42.com/buzz/ekaneks-foxy-bags-inr-21-6-cr-from-lightspeed-to-pivot-to-beauty-consultations)"
   - "note: Search results also list Mumbai and Delhi for EkAnek Networks."
-  - "not promoted: no inclusion signal"
+  - "note: Both rounds were raised by parent EkAnek Networks (Foxy's operator), per Inc42. Round name not stated; Inc42 says the 2024 article is a filing-based report (looking to raise). (https://inc42.com/buzz/ekaneks-foxy-bags-inr-21-6-cr-from-lightspeed-to-pivot-to-beauty-consultations)"
 field_sources:
   founded: inc42-2024-05
   description: inc42
   hq: inc42
+  total_raised_usd_m: inc42-2024-05
 people:
   - person: chandranshu-sinha
     role: Co-founder
@@ -66,6 +69,18 @@ rounds:
       - lightspeed-india
     source: inc42-2024-05
     confidence: medium
+    amount_usd_m: 2.5
+  - round: Other
+    date: 2020-09-14
+    amount_usd_m: 5.4
+    leads:
+      - alpha-wave-incubation
+    investors:
+      - peak-xv-partners
+      - lightspeed-india
+      - z47
+    source: inc42-2020-09
+    confidence: medium
 sources:
   foxy-in:
     url: https://www.foxy.in/
@@ -86,3 +101,10 @@ sources:
     publisher: Inc42
     kind: database
     retrieved: 2026-11-18
+  inc42-2020-09:
+    url: https://inc42.com/buzz/ecommerce-startup-ekanek-networks-raises-5-4-mn-in-funding-led-by-alpha-wave-incubation
+    title: Ecommerce Startup EkAnek Networks Raises $5.4 Mn In Funding Led By Alpha Wave Incubation
+    publisher: Inc42
+    kind: press
+    published: 2020-09-14
+    retrieved: 2026-11-20

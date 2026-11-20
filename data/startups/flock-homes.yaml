@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: flock-homes
 name: Flock Homes
 one_liner: Exchanges rental properties for fund shares via 721 exchanges to defer taxes
@@ -12,6 +12,8 @@ tags:
   - real-estate
   - tax
 founded: 2020
+hq: Denver, Colorado
+stage: Series B
 logo:
   file: logos/startups/flock-homes.png
   source_url: https://flock-v2-web-production.netlify.app/marketing-assets/media/favicon-512.png
@@ -35,14 +37,17 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: HQ city not stated on the about page. (https://flockhomes.com/about)"
-  - "not promoted: no inclusion signal"
   - "note: Total conflict: ZoomInfo $46M https://zoominfo.com/financial/flock-homes-inc/513110590 ; StartupIntros $68M; BusinessDen 'nearly $50M'. Valuation: Dealroom lists $130M beside Series B https://app.dealroom.co/companies/flock_homes (not opened, left out); VC News Daily says undisclosed. (https://www.cbinsights.com/company/flock-homes/financials)"
   - "alt: links.linkedin = https://www.linkedin.com/company/flock-homes (https://flockhomes.com/about)"
+  - "note: File labels the 2022 round Other; TechCrunch and the Flock post call it Series A. Label kept as in file. (https://techcrunch.com/2022/03/24/flock-homes-closes-on-an-a16z-led-26m-series-a)"
+  - "note: TechCrunch says Flock has dual HQ in Denver and San Francisco (2022). Ties to Ari Rubin, Denver. (https://techcrunch.com/2022/03/24/flock-homes-closes-on-an-a16z-led-26m-series-a)"
+  - "note: HQ rests on the Built In article headline (2022); company about page and footer state no HQ. A 2022 TechCrunch snippet mentioned dual HQ Denver and San Francisco (not opened). (https://builtin.com/articles/flock-homes-raises-26m-denver-hiring)"
 field_sources:
   founded: flock-homes
   description: flock-homes
   links.linkedin: flockhomes-com
   total_raised_usd_m: cb-insights
+  hq: built-in
 people:
   - person: ari-rubin
     role: Founder and CEO
@@ -64,14 +69,25 @@ rounds:
     date: 2025-05-13
     amount_usd_m: 20
     leads: []
-    investors: []
+    investors:
+      - renegade-partners
+      - andreessen-horowitz
+      - primary-ventures
+      - susa-ventures
+      - 1sharpe-ventures
     source: yahoo-finance-2025-05
     confidence: medium
   - round: Other
     date: 2022-03-24
     amount_usd_m: 26
     leads: []
-    investors: []
+    investors:
+      - andreessen-horowitz
+      - 1sharpe-ventures
+      - human-capital
+      - susa-ventures
+      - primary-venture-partners
+      - boxgroup
     source: yahoo-finance-2025-05
     confidence: medium
 sources:
@@ -100,3 +116,9 @@ sources:
     publisher: CB Insights
     kind: database
     retrieved: 2026-11-19
+  built-in:
+    url: https://builtin.com/articles/flock-homes-raises-26m-denver-hiring
+    title: https://builtin.com/articles/flock-homes-raises-26m-denver-hiring
+    publisher: Built In
+    kind: press
+    retrieved: 2026-11-20

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: epiodyne
 name: Epiodyne
 one_liner: Developing breakthrough opioid medicines to manage pain
@@ -13,6 +13,7 @@ tags:
   - pain
 founded: 2016
 hq: San Francisco
+stage: Series A
 logo:
   file: logos/startups/epiodyne.png
   source_url: https://epiodyne.com/wp-content/uploads/2023/01/cropped-logo-pipeline-192x192.png
@@ -31,7 +32,9 @@ review:
   - one_liner_from_directory
   - "note: No funding found: company homepage and news feed show nothing. Menlo Ventures lists it in portfolio. (https://epiodyne.com/)"
   - "note: CB Insights: Series A and Series A-II in 2018, Kleiner Perkins and Mission BioCapital also investors; PitchBook total raised $13.8M. Menlo page names Jeffery Liu co-founder and co-CEO. (https://www.cbinsights.com/company/epiodyne/financials)"
-  - "not promoted: no inclusion signal"
+  - "note: SEC Form D filings (Epiodyne, Inc., 953 Indiana St, San Francisco; officer Douglas Crawford; incorporated 2016) give amounts but no investors or round labels. CB Insights calls the 2018 raise Series A-II; PitchBook dates a $5.78M Series A 2017-10-26. (https://www.sec.gov/Archives/edgar/data/1674182/000167418219000001/primary_doc.xml)"
+  - "note: Form D states no series label; PitchBook snippet calls it a Series A. (https://pitchbook.com/profiles/company/161259-67)"
+  - "note: First sale 2018-07-10; Form D has no series label. File label Series A (Menlo portfolio, 2018) reused; CB Insights calls it Series A-II. (https://menlovc.com/portfolio/epiodyne/)"
 field_sources:
   description: epiodyne
   hq: epiodyne-2
@@ -58,8 +61,23 @@ rounds:
     leads: []
     investors:
       - menlo-ventures
-    source: menlo-ventures
+    source: sec-edgar-2019-04
     confidence: medium
+    amount_usd_m: 8
+  - round: Other
+    date: 2017-10-02
+    amount_usd_m: 5.78
+    leads: []
+    investors: []
+    source: sec-edgar-2017-11
+    confidence: high
+  - round: Other
+    date: 2016-06-02
+    amount_usd_m: 0.5
+    leads: []
+    investors: []
+    source: sec-edgar-2016-06
+    confidence: high
 sources:
   menlovc-com:
     url: https://menlovc.com/portfolio/
@@ -91,3 +109,24 @@ sources:
     publisher: UCSF
     kind: press
     retrieved: 2026-11-18
+  sec-edgar-2016-06:
+    url: https://www.sec.gov/Archives/edgar/data/1674182/000167418216000001/primary_doc.xml
+    title: Form D, Epiodyne, Inc.
+    publisher: SEC EDGAR
+    kind: registry
+    published: 2016-06-15
+    retrieved: 2026-11-20
+  sec-edgar-2017-11:
+    url: https://www.sec.gov/Archives/edgar/data/1674182/000167418217000003/primary_doc.xml
+    title: Form D, Epiodyne, Inc.
+    publisher: SEC EDGAR
+    kind: registry
+    published: 2017-11-15
+    retrieved: 2026-11-20
+  sec-edgar-2019-04:
+    url: https://www.sec.gov/Archives/edgar/data/1674182/000167418219000001/primary_doc.xml
+    title: Form D, Epiodyne, Inc.
+    publisher: SEC EDGAR
+    kind: registry
+    published: 2019-04-24
+    retrieved: 2026-11-20
