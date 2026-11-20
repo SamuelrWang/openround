@@ -4,10 +4,11 @@
  */
 export const SITE_NAME = "Openround";
 /**
- * News from the collector is off on pages until every item has passed the relevance check (Samuel, 2026-11-20:
- * the collector kept every Google News hit for the name, so "Proximal Ventures" landed on Proximal).
+ * News on pages. Every item in data/news/ passed the Haiku relevance check on 2026-11-20 (scripts/news-check/);
+ * the collector alone keeps every Google News hit for a name ("Proximal Ventures" on Proximal), so set this to
+ * false again if unchecked items are ever merged.
  */
-export const SHOW_NEWS = false;
+export const SHOW_NEWS = true;
 export const REPO_URL = "https://github.com/SamuelrWang/openround";
 export const REPO_BRANCH = "main";
 
