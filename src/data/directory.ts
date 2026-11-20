@@ -60,7 +60,6 @@ export async function firmRows() {
       href: p.investor.href,
       kind: KIND[p.type],
       sub: [INVESTOR_LABEL[p.type], p.hq].filter(Boolean).join(" · "),
-      tier: p.tier,
       rounds: p.deals.length,
       leads: p.deals.filter((d) => d.lead).length,
       mix: lean(p.categoryMix),

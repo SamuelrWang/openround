@@ -205,11 +205,6 @@ export function StageBadge({ stage }: { stage: Stage | string }) {
   return <Pill tone={STAGE_TONE[stage] ?? (/^Series [D-Z]$|^Growth$/.test(stage) ? "accent" : "well")}>{stage}</Pill>;
 }
 
-/** Investor reputation tier (data:firm-tiers). Quiet; tier 3 and untiered render nothing. */
-export function FirmTier({ tier }: { tier: 1 | 2 | 3 | null }) {
-  return tier === 1 || tier === 2 ? <Pill tone="outline">{`Tier ${tier}`}</Pill> : null;
-}
-
 /** Marks a discovered (not yet enriched) startup. Renders nothing for tracked ones. */
 export function TierBadge({ tier }: { tier: "tracked" | "discovered" }) {
   return tier === "discovered" ? <Pill tone="outline">Unverified</Pill> : null;

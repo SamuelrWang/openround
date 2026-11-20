@@ -13,7 +13,7 @@ import { DataTable, FilterField, Pagination, Segmented, ToggleChips, type Column
 import b from "./base.module.css";
 import d from "./data.module.css";
 import s from "./surfaces.module.css";
-import { Button, cx, EmptyState, FirmTier, Identity, Text, type Hue } from "./ui";
+import { Button, cx, EmptyState, Identity, Text, type Hue } from "./ui";
 
 export const FIRM_KINDS = ["All", "VC", "Corporate", "Accelerators", "Angels", "Family offices", "Other"] as const;
 export type FirmKind = Exclude<(typeof FIRM_KINDS)[number], "All">;
@@ -27,7 +27,6 @@ export interface FirmRow {
   kind: FirmKind;
   /** Type label shown under the name, e.g. "Venture fund · San Francisco". */
   sub: string;
-  tier: 1 | 2 | 3 | null;
   rounds: number;
   leads: number;
   /** Startups backed (rounds + accelerator alumni) per category slug, the firm's strongest lean first. */
@@ -147,7 +146,7 @@ export function InvestorExplorer({ rows, categories, label }: { rows: FirmRow[];
   const inSector = (r: FirmRow) => sector.reduce((n, c) => n + (r.mix.find(([x]) => x === c)?.[1] ?? 0), 0);
   const columns = useMemo<Column<FirmRow>[]>(
     () => [
-      { key: "name", label: "Firm", sort: (r) => r.name, render: (r) => <Identity name={r.name} hue={r.hue} logo={r.logo} sub={r.sub} size="sm" href={r.href} end={<FirmTier tier={r.tier} />} /> },
+      { key: "name", label: "Firm", sort: (r) => r.name, render: (r) => <Identity name={r.name} hue={r.hue} logo={r.logo} sub={r.sub} size="sm" href={r.href} /> },
       {
         key: "backs",
         label: sector.length ? "In these sectors" : "Leans toward",

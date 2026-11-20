@@ -13,7 +13,7 @@ import { RoleItem, RoleTracker } from "@/design/role-tracker";
 import { DotBurst } from "@/design/ui-data";
 import { Card, CardHead, ChipLinks, Crumbs, ExternalLinks, Facts, Hero, List, PageHead, SiteShot } from "@/design/ui-page";
 import { shotOf } from "@/data/shots";
-import { Button, EmptyState, FirmTier, GitHubMark, Grid, InstagramMark, LinkedInMark, Logo, Pill, Prose, Row, Stack, Text, TierBadge, XMark, YouTubeMark } from "@/design/ui";
+import { Button, EmptyState, GitHubMark, Grid, InstagramMark, LinkedInMark, Logo, Pill, Prose, Row, Stack, Text, TierBadge, XMark, YouTubeMark } from "@/design/ui";
 import { Group, Specimen } from "./specimen";
 
 export async function Tracker() {
@@ -50,13 +50,6 @@ export async function Tracker() {
         <Row gap={2}>
           <TierBadge tier="discovered" />
           <Text size="micro" tone="muted">tracked renders nothing</Text>
-        </Row>
-      </Specimen>
-      <Specimen name="FirmTier · investor reputation">
-        <Row gap={2}>
-          <FirmTier tier={1} />
-          <FirmTier tier={2} />
-          <Text size="micro" tone="muted">tier 3 renders nothing</Text>
         </Row>
       </Specimen>
       <Specimen name="Logo · stored image, monogram fallback">
@@ -117,7 +110,7 @@ export async function Tracker() {
           </Suspense>
         </Card>
       </Specimen>
-      <Specimen name="InvestorExplorer · type Segmented · sector ToggleChips (counted from rounds) · FirmTier">
+      <Specimen name="InvestorExplorer · type Segmented · sector ToggleChips (counted from rounds)">
         <Card flush>
           <Suspense fallback={null}>
             <InvestorExplorer label="Investors" rows={(await firmRows()).slice(0, 200)} categories={(await getCategories()).map((c) => ({ slug: c.slug, name: c.name }))} />
