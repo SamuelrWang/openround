@@ -8,13 +8,14 @@ const last = new Map<string, number>();
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-export async function politeFetch(url: string, init: { headers?: Record<string, string>; userAgent?: string } = {}): Promise<Response> {
+export async function politeFetch(url: string, init: { headers?: Record<string, string>; userAgent?: string; method?: string; body?: string } = {}): Promise<Response> {
   const host = new URL(url).host;
   for (let attempt = 0; attempt < 4; attempt++) {
-    const wait = (last.get(host) ?? 0) + DELAY_MS - Date.now();
-    if (wait > 0) await sleep(wait);
-    last.set(host, Date.now());
-    const res = await fetch(url, { headers: { "User-Agent": init.userAgent ?? USER_AGENT, Accept: "application/json, application/xml, text/xml, */*", ...init.headers } });
+    // Reserve the next slot for this host before waiting, so concurrent callers queue instead of colliding.
+    const slot = Math.max(Date.now(), (last.get(host) ?? 0) + DELAY_MS);
+    last.set(host, slot);
+    if (slot > Date.now()) await sleep(slot - Date.now());
+    const res = await fetch(url, { method: init.method, body: init.body, signal: AbortSignal.timeout(30_000), headers: { "User-Agent": init.userAgent ?? USER_AGENT, Accept: "application/json, application/xml, text/xml, */*", ...init.headers } });
     if (res.status !== 429 && res.status < 500) return res;
     await sleep(2000 * 2 ** attempt);
   }
