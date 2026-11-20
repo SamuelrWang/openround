@@ -3,8 +3,11 @@ import { getStore } from "@/data";
 import { SHEETS } from "@/data/schema";
 import { toCsv, toTables } from "@/data/tables";
 
+/** Tables too big to store as a prerendered response (Vercel caps those at 20 MB): built per request instead. */
+const ON_DEMAND = new Set(["News"]);
+
 export function generateStaticParams() {
-  return SHEETS.map((s) => ({ table: `${s.name.toLowerCase()}.csv` }));
+  return SHEETS.filter((s) => !ON_DEMAND.has(s.name)).map((s) => ({ table: `${s.name.toLowerCase()}.csv` }));
 }
 
 /** One table of the export as CSV, e.g. /data/csv/rounds.csv. */
