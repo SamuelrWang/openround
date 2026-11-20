@@ -31,7 +31,7 @@ Next.js 16 App Router + TypeScript. Plain CSS modules + CSS vars. No Tailwind. N
 - `data/candidates/<category>.yaml` — considered + rejected startups with reason. Check before research, no redo.
 - `schemas/` — JSON schemas. `npm run data:check` = gate: schema, cross-refs, sources, dup slugs.
 - Portfolio, lead count, co-investors, category mix, alumni, exits = COMPUTED from rounds. Never type twice.
-- xlsx / CSV / JSON downloads + search index = route handlers built from `src/data` (`/data/startups.xlsx`, `/data/csv/<table>.csv`, `/data/startups.json`, `/search-index.json`): static at build, re-read when data/ changes in dev. No files to regenerate, cannot go stale. Never source of truth.
+- xlsx / CSV / JSON downloads = static files written by `npm run data:exports` into `public/data/` (gitignored) before every build and `next dev`: `/data/startups.xlsx`, `/data/csv/<table>.csv`, `/data/startups.json`. Static because they are too big for server responses (json 78 MB; Vercel caps 20 MB prerendered, ~4.5 MB per request). Dev: re-run `npm run data:exports` to refresh after data edits. Search index (`/search-index.json`) stays a route handler. Never source of truth.
 - Flow: edit YAML → data:check → build snapshot. Production reads `.data/store.json` + `.data/slugs.json` (`npm run data:snapshot`, runs in prebuild, gitignored): ~0.6 s vs ~15 s per process. Dev always reads data/ live. Pages prerendered at deploy: tracked startups, top 1,500 investors, top 1,500 people; rest render on first visit. /profile + /u/* = 404 in production until accounts. Bad data fail build, last good deploy stay live. No live streaming from sheets.
 
 ## Inclusion rules (Samuel agreed)
