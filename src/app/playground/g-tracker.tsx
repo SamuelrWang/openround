@@ -11,7 +11,7 @@ import { REGIONS, regionOf } from "@/data/regions";
 import { ArticleList, CategoryCard, day, EntityList, ExperienceList, FundingTimeline, HeadcountView, InvestorLegend, money, month, SourceList } from "@/design/ui-blocks";
 import { RoleItem, RoleTracker } from "@/design/role-tracker";
 import { DotBurst } from "@/design/ui-data";
-import { Card, CardHead, ChipLinks, Crumbs, ExternalLinks, Facts, Hero, List, PageHead, SiteShot } from "@/design/ui-page";
+import { Card, CardHead, Crumbs, ExternalLinks, Facts, Hero, List, PageHead, SiteShot } from "@/design/ui-page";
 import { shotOf } from "@/data/shots";
 import { Button, EmptyState, GitHubMark, Grid, InstagramMark, LinkedInMark, Logo, Pill, Prose, Row, Stack, Text, TierBadge, XMark, YouTubeMark } from "@/design/ui";
 import { Group, Specimen } from "./specimen";
@@ -25,14 +25,13 @@ export async function Tracker() {
   const neuro = (await startupsIn("neurotech")).active;
   return (
     <Group id="tracker" index="09" title="Tracker pages">
-      <Specimen name="Hero · SearchBox lg · ChipLinks onInk · DotBurst · foot ConnectCard">
+      <Specimen name="Hero · SearchBox lg · DotBurst · ConnectCard black in the hero">
         <Hero
           eyebrow={<Pill tone="accent" size="md">Openround</Pill>}
           title="Every startup, round and open role, sourced."
           search={<SearchBox size="lg" placeholder="Search startups, investors, founders" />}
-          chips={<ChipLinks onInk label="Tracked" items={tracked.map((c) => ({ label: c.category.name, href: `/c/${c.category.slug}`, count: c.count }))} />}
+          chips={<ConnectCard tone="black" title="Search from your agent" badge={<Pill tone="accent">MCP</Pill>} snippets={mcpSnippets()} />}
           art={<DotBurst values={[2, 1, 3, 1, 2, 4, 1, 2, 5, 3, 1, 2, 3, 6, 2, 1, 4, 2, 3, 5, 2, 4, 3, 6]} />}
-          foot={<ConnectCard title="Search from your agent" badge={<Pill tone="black">MCP</Pill>} snippets={mcpSnippets()} />}
         />
       </Specimen>
       <Grid min="lg">

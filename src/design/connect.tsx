@@ -6,7 +6,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import b from "./base.module.css";
 import s from "./surfaces.module.css";
 import { Segmented } from "./interactive";
-import { Text } from "./ui";
+import { cx, Text } from "./ui";
 
 export function CopyCode({ code, label }: { code: string; label: string }) {
   const [copied, setCopied] = useState(false);
@@ -34,18 +34,18 @@ export function CopyCode({ code, label }: { code: string; label: string }) {
   );
 }
 
-export function ConnectCard({ title, badge, snippets }: { title: string; badge?: ReactNode; snippets: { label: string; code: string }[] }) {
+export function ConnectCard({ title, badge, snippets, tone = "accent" }: { title: string; badge?: ReactNode; snippets: { label: string; code: string }[]; tone?: "accent" | "black" }) {
   const [on, setOn] = useState(snippets[0].label);
   const current = snippets.find((x) => x.label === on) ?? snippets[0];
   return (
-    <section className={s.connect} aria-label={title}>
+    <section className={cx(s.connect, tone === "black" && s.connectBlack)} aria-label={title}>
       <div className={s.connectHead}>
         <div className={s.connectTitle}>
           <Text as="h2" size="h3" weight="semibold">{title}</Text>
           {badge}
         </div>
         <div className={s.connectTabs}>
-          <Segmented label="Setup" tone="accent" options={snippets.map((x) => x.label)} value={on} onChange={setOn} />
+          <Segmented label="Setup" tone={tone === "black" ? "black" : "accent"} options={snippets.map((x) => x.label)} value={on} onChange={setOn} />
         </div>
       </div>
       <CopyCode code={current.code} label={`${current.label} setup`} />

@@ -31,9 +31,8 @@ export default async function Home() {
         eyebrow={<Pill tone="accent" size="md">{SITE_NAME}</Pill>}
         title="Every startup, round and open role, sourced."
         search={<SearchBox size="lg" primary placeholder="Search startups, investors, founders" />}
-        chips={<ChipLinks onInk label="Tracked categories" items={tracked.map((c) => ({ label: c.category.name, href: `/c/${c.category.slug}`, count: c.count }))} />}
+        chips={<ConnectCard tone="black" title="Search from your agent" badge={<Pill tone="accent">MCP</Pill>} snippets={mcpSnippets()} />}
         art={<DotBurst values={rhythm(roundDates)} />}
-        foot={<ConnectCard title="Search from your agent" badge={<Pill tone="black">MCP</Pill>} snippets={mcpSnippets()} />}
       />
 
       <Stack gap={4}>
