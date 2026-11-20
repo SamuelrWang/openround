@@ -1,0 +1,77 @@
+name: Edit an investor
+description: Correct or add information on an investor's page. Opened from "Suggest an edit", with the page's current values filled in.
+title: "Edit: "
+labels: ["edit", "investor"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Change any field below and leave the rest as it is. Every new or changed fact needs a public source (see **Sources** at the end). Portfolio, lead counts and co-investors are computed from startups' rounds: to fix one, edit the startup.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: Filled in for you.
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name
+  - type: input
+    id: type
+    attributes:
+      label: Type
+      description: "Venture fund, corporate, accelerator, incubator, studio, family office, angel syndicate or other."
+  - type: input
+    id: one_liner
+    attributes:
+      label: What the firm is, in one line
+  - type: input
+    id: website
+    attributes:
+      label: Website
+  - type: textarea
+    id: links
+    attributes:
+      label: Other links
+      description: "One per line: X, LinkedIn, YouTube."
+  - type: input
+    id: hq
+    attributes:
+      label: Headquarters
+  - type: input
+    id: founded
+    attributes:
+      label: Founded (year)
+  - type: input
+    id: aum
+    attributes:
+      label: Assets under management (US$)
+  - type: textarea
+    id: about
+    attributes:
+      label: About
+      description: One or two short factual paragraphs.
+  - type: textarea
+    id: thesis
+    attributes:
+      label: Focus
+      description: "Stages, check size, sectors, geography, lead or follow."
+  - type: textarea
+    id: funds
+    attributes:
+      label: Funds
+      description: "One per line: fund name, vintage year, size (US$), focus."
+  - type: textarea
+    id: team
+    attributes:
+      label: Team
+      description: "One per line: name, role."
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Public URLs for every new or changed fact, one per line. The firm's own site first, then filings, then press.
+    validations:
+      required: true

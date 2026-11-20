@@ -8,11 +8,12 @@ import { CategoryExplorer, PortfolioTable, StartupTable } from "@/design/tracker
 import { InvestorExplorer, PeopleExplorer } from "@/design/directory";
 import { firmRows, personRows } from "@/data/directory";
 import { REGIONS, regionOf } from "@/data/regions";
-import { ArticleList, CategoryCard, day, EntityList, ExperienceList, FundingTimeline, HeadcountView, InvestorLegend, money, month, RoundTile, SourceList } from "@/design/ui-blocks";
+import { ArticleList, CategoryCard, ChangeLog, day, EntityList, ExperienceList, FundingTimeline, HeadcountView, InvestorLegend, money, month, RoundTile, SourceList } from "@/design/ui-blocks";
 import { RoleItem, RoleTracker } from "@/design/role-tracker";
 import { DotBurst } from "@/design/ui-data";
 import { Card, CardHead, Crumbs, ExternalLinks, Facts, Hero, List, PageHead, SiteShot } from "@/design/ui-page";
 import { shotOf } from "@/data/shots";
+import { historyOf } from "@/data/history";
 import { Button, EmptyState, GitHubMark, Grid, InstagramMark, LinkedInMark, Logo, Pill, Prose, Row, Stack, Text, TierBadge, XMark, YouTubeMark } from "@/design/ui";
 import { Group, Specimen } from "./specimen";
 
@@ -108,6 +109,12 @@ export async function Tracker() {
             <CategoryExplorer label="Neurotech startups" stages={["Pre-seed", "Seed", "Series A", "Series B", "Series C", "Series D+", "Undisclosed"]} regions={REGIONS} rows={neuro.map((x) => ({ id: x.slug, name: x.name, hue: x.hue, logo: x.logo, hq: x.hq, region: regionOf(x.hq), tags: x.tags.join(" "), oneLiner: x.oneLiner, tier: x.tier, stage: x.stage, valuation: x.valuation, raised: x.raised, href: `/s/${x.slug}` }))} />
           </Suspense>
         </Card>
+      </Specimen>
+      <Specimen name="ChangeLog · a page's history from git (History card on startup, investor and person pages)">
+        {(() => {
+          const h = historyOf("data/startups/modal.yaml");
+          return h ? <ChangeLog changes={h.changes} total={h.total} fullUrl={h.fullUrl} /> : <Text size="small" tone="muted">Run npm run data:history to fill this</Text>;
+        })()}
       </Specimen>
       <Specimen name="RoundTile · latest rounds on /investors (lead pills link to investors)">
         <Grid min="sm">

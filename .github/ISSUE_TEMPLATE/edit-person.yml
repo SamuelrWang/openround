@@ -1,0 +1,55 @@
+name: Edit a person
+description: Correct or add professional information on a person's page. Opened from "Suggest an edit", with the page's current values filled in.
+title: "Edit: "
+labels: ["edit", "person"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Public professional facts only: no personal contact details, home address, family or photos. Every new or changed fact needs a public source. To have a page taken down, use "Request removal" on the page instead.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: Filled in for you.
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name
+  - type: input
+    id: headline
+    attributes:
+      label: Current role
+  - type: input
+    id: location
+    attributes:
+      label: City or region
+  - type: textarea
+    id: links
+    attributes:
+      label: Professional links
+      description: "One per line: personal site, X, LinkedIn, GitHub."
+  - type: textarea
+    id: companies
+    attributes:
+      label: Companies and roles
+      description: "One per line: company, role, from, to."
+  - type: textarea
+    id: education
+    attributes:
+      label: Education
+      description: "One per line: school, degree, year."
+  - type: textarea
+    id: investing
+    attributes:
+      label: Investing
+      description: "Firms they are a partner at, and angel investments (company, round)."
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Public URLs for every new or changed fact, one per line.
+    validations:
+      required: true

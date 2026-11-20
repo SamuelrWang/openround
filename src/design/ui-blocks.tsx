@@ -6,8 +6,8 @@ import b from "./base.module.css";
 import s from "./surfaces.module.css";
 import { PagedList, StarToggle } from "./interactive";
 import { Barcode, Figure, LineChart, Meter, Sparkline } from "./ui-data";
-import { Card, List, ListRow, ValueCol } from "./ui-page";
-import { AvatarStack, cx, Delta, Identity, Logo, Pill, PillLink, StageBadge, Text, type Hue, type PillTone, type Stage } from "./ui";
+import { Card, CardHead, List, ListRow, ValueCol } from "./ui-page";
+import { AvatarStack, Button, cx, Delta, Identity, Logo, Pill, PillLink, StageBadge, Text, type Hue, type PillTone, type Stage } from "./ui";
 
 export interface Company {
   id: string;
@@ -329,6 +329,21 @@ export function ArticleList({ items, showType, pageSize = 6 }: { items: { headli
         </a>
       ))}
     />
+  );
+}
+
+/**
+ * A page's edit history from git: the latest changes (what, when, by whom), each opening its commit on GitHub,
+ * and a link to the full history. Renders nothing without changes.
+ */
+export function ChangeLog({ changes, total, fullUrl }: { changes: { sha: string; date: string; author: string; subject: string; url: string }[]; total: number; fullUrl: string }) {
+  if (!changes.length) return null;
+  return (
+    <Card size="sm">
+      <CardHead title="History" sub={`${total} ${total === 1 ? "change" : "changes"}`} />
+      <SourceList items={changes.slice(0, 5).map((c) => ({ title: c.subject, url: c.url, meta: `${day(c.date)} · ${c.author}` }))} />
+      <Button href={fullUrl} size="sm" variant="ghost" iconEnd={ArrowUpRight}>Full history on GitHub</Button>
+    </Card>
   );
 }
 

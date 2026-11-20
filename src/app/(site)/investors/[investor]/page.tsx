@@ -1,8 +1,10 @@
 import { Suspense } from "react";
-import { ExternalLink, Flag, Inbox, Pencil } from "lucide-react";
+import { ExternalLink, FileCode, Flag, Inbox, Pencil } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { editUrl, issueUrl } from "@/config";
+import { HistoryCard } from "../../_edit/history";
+import { investorEditUrl } from "../../_edit/forms";
 import { getInvestor, getInvestors, INVESTOR_LABEL } from "@/data";
 import { PortfolioTable } from "@/design/tracker-table";
 import { ArticleList, day, EntityList, money, month, SourceList } from "@/design/ui-blocks";
@@ -156,7 +158,7 @@ async function InvestorPageContent({ params }: { params: PageProps<"/investors/[
         lead={<Logo name={i.name} hue={i.hue} size="lg" src={i.logo} />}
         title={i.name}
         sub={p.oneLiner || [INVESTOR_LABEL[p.type], p.hq, p.founded && `Founded ${p.founded}`].filter(Boolean).join(" · ")}
-        end={host ? <Button href={p.links.website} icon={ExternalLink}>{host}</Button> : undefined}
+        end={<Row gap={2} wrap>{host && <Button href={p.links.website} icon={ExternalLink}>{host}</Button>}<Button href={investorEditUrl(p)} icon={Pencil}>Suggest an edit</Button></Row>}
       />
       <ExternalLinks label="Links" links={[{ label: "X", href: p.links.x }, { label: "LinkedIn", href: p.links.linkedin }, { label: "YouTube", href: p.links.youtube }]} />
 
@@ -226,11 +228,12 @@ async function InvestorPageContent({ params }: { params: PageProps<"/investors/[
             />
           </Card>
 
+          <HistoryCard file={file} />
           <Card size="sm">
             <CardHead title="Sources" sub={`${p.sources.length}`} />
             <SourceList items={p.sources.map((x) => ({ title: x.title, url: x.url, meta: [x.publisher, `retrieved ${day(x.retrieved)}`].filter(Boolean).join(" · ") }))} />
             <Row gap={2} wrap>
-              <Button href={editUrl(file)} size="sm" icon={Pencil}>Suggest an edit</Button>
+              <Button href={editUrl(file)} size="sm" icon={FileCode}>Edit the file</Button>
               <Button href={issueUrl("correction.yml", { title: `Correction: ${i.name}`, page: `/investors/${i.slug}` })} size="sm" variant="ghost" icon={Flag}>Report an issue</Button>
             </Row>
           </Card>
