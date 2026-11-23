@@ -36,7 +36,8 @@ review:
   - "note: Founded year and HQ not found on opened pages. (https://www.ansiblehealth.com/about)"
   - "note: No dated round found. Investors listed without rounds: First Round Capital, Breyer Capital, Bessemer Venture Partners. Other profile says total ~$3.89M; CB Insights lists a Series A undated. (https://www.cbinsights.com/company/ansible-health/financials)"
   - "note: Founder already recorded; 2021 founding year and Mountain View HQ from PitchBook / CB Insights snippets. (https://pitchbook.com/profiles/company/481190-68)"
-  - "not promoted: no sourced round"
+  - "note: CB Insights lists latest round as Series A (undated, no amount); PitchBook says total $3.5M. (https://www.cbinsights.com/company/ansible-health/financials)"
+  - "not promoted: no inclusion signal"
 field_sources:
   description: ansiblehealth
   links.careers: ansiblehealth
@@ -54,6 +55,14 @@ people:
     founder: false
     source: ansiblehealth
     confidence: high
+rounds:
+  - round: Seed
+    date: 2021-09
+    amount_usd_m: 3.5
+    leads: []
+    investors: []
+    source: pitchbook
+    confidence: medium
 sources:
   ansiblehealth-com:
     url: https://www.ansiblehealth.com/
@@ -79,3 +88,9 @@ sources:
     publisher: CB Insights
     kind: database
     retrieved: 2026-11-18
+  pitchbook:
+    url: https://pitchbook.com/profiles/company/481190-68
+    title: https://pitchbook.com/profiles/company/481190-68
+    publisher: PitchBook
+    kind: database
+    retrieved: 2026-11-23

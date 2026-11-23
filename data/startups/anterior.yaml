@@ -18,6 +18,7 @@ logo:
   file: logos/startups/anterior.png
   source_url: https://anterior.com/android-chrome-512x512.png
   retrieved: 2026-11-18
+valuation_usd_m: 95
 total_raised_usd_m: 64
 links:
   website: https://anterior.com/
@@ -42,6 +43,7 @@ review:
   - "note: $40M round / $64M total: healthcareittoday snippet, not opened. (https://www.healthcareittoday.com/2026/02/16/anterior-closes-40-million-to-accelerate-health-plan-ai-adoption-bringing-total-funding-to-64-million/)"
   - "note: Sequoia seed post (byline 2023-09-11) names founders Abdel Mahmoud and Zahid Mahmood; amount not stated. Founding year not found. (https://sequoiacap.com/article/partnering-with-anterior-the-co-pilot-for-health-care)"
   - "note: Founded 2023 inferred from the site's copyright range; HQ from footer 'Built in New York City'. (https://anterior.com/)"
+  - "note: Valuation $95M is reported by TechCrunch from two unnamed sources; Anterior/NEA did not confirm. It dates to the June 2024 Series A. (https://ca.news.yahoo.com/anterior-grabs-20m-nea-expedite-210340658.html)"
 field_sources:
   total_raised_usd_m: hit-consultant-2026-02
   description: anterior-com
@@ -50,6 +52,7 @@ field_sources:
   links.youtube: anterior-com
   founded: anterior-com
   hq: anterior-com
+  valuation_usd_m: techcrunch-via-yahoo
 people:
   - person: abdel-mahmoud
     role: Co-founder
@@ -76,16 +79,24 @@ rounds:
   - round: Series A
     date: 2024-06
     leads: []
-    investors: []
-    source: hit-consultant-2026-02
-    confidence: medium
+    investors:
+      - nea
+      - sequoia-capital
+      - blue-lion-global
+      - neo
+    source: business-wire
+    confidence: high
+    amount_usd_m: 20
+    valuation_usd_m: 95
+    valuation_basis: post
   - round: Seed
     date: 2023-09-11
     leads:
       - sequoia-capital
     investors: []
-    source: sequoia-capital
-    confidence: high
+    source: axios
+    confidence: medium
+    amount_usd_m: 3.2
 sources:
   anterior-com:
     url: https://anterior.com/
@@ -106,3 +117,21 @@ sources:
     publisher: Sequoia Capital
     kind: press
     retrieved: 2026-11-18
+  techcrunch-via-yahoo:
+    url: https://ca.news.yahoo.com/anterior-grabs-20m-nea-expedite-210340658.html
+    title: https://ca.news.yahoo.com/anterior-grabs-20m-nea-expedite-210340658.html
+    publisher: TechCrunch via Yahoo
+    kind: press
+    retrieved: 2026-11-23
+  business-wire:
+    url: https://www.businesswire.com/news/home/20240610719247/en/Anterior-Secures-20-Million-Series-A-to-Unlock-Administrative-Efficiencies-for-Healthcare-Payers
+    title: https://www.businesswire.com/news/home/20240610719247/en/Anterior-Secures-20-Million-Series-A-to-Unlock-Administrative-Efficiencies-for-Healthcare-Payers
+    publisher: Business Wire
+    kind: company
+    retrieved: 2026-11-23
+  axios:
+    url: https://www.axios.com/pro/health-tech-deals/2023/09/11/cohelm-raises-3m-seed-healthcare-admin-prior-auth
+    title: https://www.axios.com/pro/health-tech-deals/2023/09/11/cohelm-raises-3m-seed-healthcare-admin-prior-auth
+    publisher: Axios
+    kind: press
+    retrieved: 2026-11-23
