@@ -2,18 +2,45 @@
 id: dst-global-partners
 name: DST Global Partners
 type: vc
+offices:
+  - Menlo Park
+  - New York
+  - London
+  - Hong Kong
+founded: 2009
+aum_usd_m: 50000
 source: tsuga-2026-06
 confidence: high
+field_sources:
+  offices: wikipedia
+  founded: wikipedia
+  aum_usd_m: wikipedia
 review:
   - "note: dst.global did not load (timeout, even via curl); firm's own pages could not be opened, so only the Fortune fund fact is staged. Fortune describes DST Global as the venture capital and growth equity firm led by Yuri Milner. (https://fortune.com/2015/08/03/yuri-milner-adds-1-7-billion-to-his-vc-warchest/)"
   - "note: Probably the same firm as investors/dst-global.yaml (website dst.global); the name 'DST Global Partners' on the Tsuga source is unproven as a distinct entity. Not confirmed from an opened page. (https://www.tsuga.com/resources/blog/pr/tsuga-raises-35-million-series-a)"
   - "note: No programs found in search (results unrelated to DST Global). (https://fortune.com/2015/08/03/yuri-milner-adds-1-7-billion-to-his-vc-warchest/)"
+  - "note: Same firm as investors/dst-global.yaml (DST Global, Yuri Milner); Wikipedia page lists these funds under DST Global. (https://en.wikipedia.org/wiki/DST_Global)"
 funds:
   - name: DST Global V
     vintage: 2015
     size_usd_m: 1700
     source: fortune
     confidence: high
+  - name: DST Global II
+    vintage: 2011
+    size_usd_m: 1000
+    source: wikipedia
+    confidence: medium
+  - name: DST Global IV
+    vintage: 2014
+    size_usd_m: 1000
+    source: wikipedia
+    confidence: medium
+  - name: DST Global IX
+    vintage: 2021
+    size_usd_m: 4000
+    source: wikipedia
+    confidence: medium
 reputation_tier: 2
 tier_reason: "computed from data/startups: led 3 rounds, in 8"
 sources:
@@ -30,3 +57,9 @@ sources:
     publisher: Fortune
     kind: press
     retrieved: 2026-11-19
+  wikipedia:
+    url: https://en.wikipedia.org/wiki/DST_Global
+    title: https://en.wikipedia.org/wiki/DST_Global
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-23
