@@ -2,6 +2,11 @@
 id: flybridge
 name: Flybridge
 type: vc
+one_liner: Early-stage venture firm focused exclusively on pre-seed and seed investments, based in New York and Boston.
+offices:
+  - New York
+  - Boston
+aum_usd_m: 1000
 logo:
   file: logos/investors/flybridge.png
   source_url: https://www.google.com/s2/favicons?domain=www.flybridge.com&sz=128
@@ -10,9 +15,34 @@ links:
   website: http://www.flybridge.com
 source: siliconangle-2026-05
 confidence: high
+field_sources:
+  one_liner: flybridge
+  offices: flybridge
+  aum_usd_m: flybridge
 review:
   - 'merged duplicate investors/flybridge-capital-partners.yaml ("Flybridge Capital Partners"): same website flybridge.com; first seen in https://venturebeat.com/2022/04/05/appwrite-an-open-source-backend-as-a-service-provider-raises-27m/'
   - 'merged duplicate investors/flybridge-capital-partners.yaml ("Flybridge Capital Partners"): recreated after an earlier fold (same firm, see data/investor-aliases.yaml); first seen in https://www.cbinsights.com/company/alpha-vantage/financials'
+  - "note: Founding year not stated on site; directories say 2001 or 2002. (https://www.builtinboston.com/company/flybridge-capital-partners)"
+thesis:
+  stages:
+    - Pre-seed
+    - Seed
+  check_min_usd_m: 1
+  check_max_usd_m: 3
+  sweet_spot: $1M-$3M seed checks
+  lead_style: leads-or-follows
+  sectors:
+    - ai infrastructure
+    - agentic business applications
+    - native ai applications
+  source: flybridge
+  confidence: high
+funds:
+  - name: Flybridge 2025
+    vintage: 2025
+    size_usd_m: 100
+    source: flybridge
+    confidence: high
 reputation_tier: 3
 tier_reason: "computed from data/startups: led 0 rounds, in 5; no ranking, no fund ≥ $100M"
 sources:
@@ -36,3 +66,9 @@ sources:
     publisher: CB Insights
     kind: database
     retrieved: 2026-11-19
+  flybridge:
+    url: https://www.flybridge.com/ideas/the-bow/announcing-flybridge-2025
+    title: https://www.flybridge.com/ideas/the-bow/announcing-flybridge-2025
+    publisher: Flybridge
+    kind: company
+    retrieved: 2026-11-23
