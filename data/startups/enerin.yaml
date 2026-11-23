@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: enerin
 name: Enerin
 one_liner: Norwegian energy technology firm with industrial heat products (HoegTemp)
@@ -12,6 +12,7 @@ tags:
   - heat-pumps
 founded: 2017
 hq: Asker, Norway
+stage: Series A
 logo:
   file: logos/startups/enerin.png
   source_url: https://www.google.com/s2/favicons?domain=www.enerin.no&sz=128
@@ -29,8 +30,10 @@ found_via:
 review:
   - "note: Round is EUR 15M oversubscribed; no USD figure on page so amount_usd_m omitted. Valuation not disclosed. Investor types guessed from names only for org kind; type 'vc' unverified. (https://pulse2.com/enerin-15-million-series-a/)"
   - "note: HQ not explicitly stated; Asker is first of three listed offices (Asker, Florø, Bergen). Founding year not stated in Pulse 2.0 article; 2017 from company 'Our Story'. (https://www.enerin.no/about)"
-  - "not promoted: no inclusion signal"
   - "note: Pulse 2.0 literal text: 'oversubscribed EUR 15 million Series A round led by Climentum Capital'; Business Wire headline lists four leads. Round is NOK 180M / EUR 15M, no USD stated anywhere opened. (https://pulse2.com/enerin-15-million-series-a/)"
+  - "note: No valuation found. (https://www.businesswire.com/news/home/20251126734081/en)"
+  - "note: Company release states EUR 15M; Startupintros lists $17.4M. (https://www.businesswire.com/news/home/20251126734081/en)"
+  - "note: No X link on homepage (page truncated). (https://www.enerin.no)"
 field_sources:
   links.website: enerin-no
   description: enerin
@@ -64,8 +67,9 @@ rounds:
     investors:
       - psv-hafnium
       - momentum
-    source: pulse-2-0
+    source: seedtable
     confidence: medium
+    amount_usd_m: 17.9
 sources:
   enerin-no:
     url: https://www.enerin.no/
@@ -85,3 +89,9 @@ sources:
     publisher: Pulse 2.0
     kind: press
     retrieved: 2026-11-18
+  seedtable:
+    url: https://seedtable.com/companies/enerin/funding-rounds/series-a-2025-12
+    title: Enerin Series A
+    publisher: Seedtable
+    kind: database
+    retrieved: 2026-11-23
