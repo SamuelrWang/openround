@@ -38,6 +38,8 @@ review:
   - "note: Company news page also links an Upstart Media item saying 'raised $17M'; unclear relation to other rounds. (https://andromedarobotics.ai/news)"
   - "note: Dealroom headline Nov 16 2026: raises $30M of $75M; recorded as an Other round of 30, target 75 not recorded as raised. (https://news.google.com/rss/search?q=Andromeda+Robotics+Abi+companion+raised)"
   - "note: Founded year 2022 taken from a company news page summarising Forbes Australia; HQ page not stated by company, company expanding to San Francisco. (https://andromedarobotics.ai/news)"
+  - "note: Seed 2024-06-18 reported as 3 million (currency not stated in snippet), led by Purpose Ventures; not converted. (https://www.smartcompany.com.au/startupsmart/andromeda-robotics-raises-3-million-seed-humanoid-robot-abi/)"
+  - "note: Press reports AUD 23M at AUD 100M valuation; USD 15.2M is CB Insights figure. AUD valuation not converted. (https://www.businessnewsaustralia.com/articles/robot-developer-andromeda-raises-23m-seriesa.html)"
 field_sources:
   description: andromedarobotics-ai
   founded: andromeda-news-page-citing-forbes-australia
@@ -61,9 +63,18 @@ rounds:
   - round: Series A
     date: 2025-09-09
     leads: []
-    investors: []
-    source: smartcompany-capital-brief-2025-09
+    investors:
+      - forerunner-ventures
+      - rethink-impact
+      - artesian
+      - main-sequence
+      - visible-ventures
+      - trampoline
+      - purpose-ventures
+      - startmate
+    source: cb-insights
     confidence: medium
+    amount_usd_m: 15.2
   - round: Seed
     date: 2024-06-18
     leads:
@@ -97,3 +108,9 @@ sources:
     kind: press
     published: 2025-09-09
     retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/andromeda-6/financials
+    title: https://www.cbinsights.com/company/andromeda-6/financials
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-23
