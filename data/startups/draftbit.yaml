@@ -18,6 +18,7 @@ logo:
   file: logos/startups/draftbit.svg
   source_url: https://draftbit.com/favicon.svg?v=20260310
   retrieved: 2026-11-18
+total_raised_usd_m: 4.8
 links:
   website: https://draftbit.com/
   x: https://x.com/draftbit
@@ -33,6 +34,8 @@ found_via:
 review:
   - needs description
   - "note: No round found on a page I opened. Funding-database search snippets (Seedtable, Crunchbase, BounceWatch) name a seed round but the pages were not opened or confirmed."
+  - "note: Totals conflict: ZoomInfo $318K, CB Insights $1.42M, Seedtable $1.5M on one page and $4.8M on another; Crunchbase lists Fuel Capital as seed lead. (https://www.crunchbase.com/funding_round/draftbit-seed--ac4b334d)"
+  - "note: Pre-seed investor attribution to YC not confirmed by the Bouncewatch snippet; CB Insights lists YC as an investor. (https://www.cbinsights.com/investor/draftbit)"
 field_sources:
   founded: y-combinator
   description: draftbit-com
@@ -40,11 +43,29 @@ field_sources:
   links.x: draftbit-com
   links.linkedin: draftbit-com
   links.github: draftbit-com
+  total_raised_usd_m: seedtable
 people:
   - person: brian-luerssen
     role: Founder/CEO
     founder: true
     source: y-combinator
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2019-11
+    amount_usd_m: 3.2
+    leads:
+      - fuel-capital
+    investors: []
+    source: seedtable-2
+    confidence: medium
+  - round: Pre-seed
+    date: 2018-01
+    amount_usd_m: 0.15
+    leads: []
+    investors:
+      - yc-continuity
+    source: bouncewatch
     confidence: medium
 programs:
   - program: y-combinator
@@ -70,3 +91,21 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
+  seedtable:
+    url: https://seedtable.com/startups/Draftbit-399RRNM
+    title: https://seedtable.com/startups/Draftbit-399RRNM
+    publisher: Seedtable
+    kind: database
+    retrieved: 2026-11-23
+  seedtable-2:
+    url: https://seedtable.com/companies/draftbit/funding-rounds/seed-2019-11
+    title: Draftbit seed round Nov 2019
+    publisher: Seedtable
+    kind: database
+    retrieved: 2026-11-23
+  bouncewatch:
+    url: https://www.bouncewatch.com/explore/startup/draftbit
+    title: Draftbit startup
+    publisher: Bouncewatch
+    kind: database
+    retrieved: 2026-11-23
