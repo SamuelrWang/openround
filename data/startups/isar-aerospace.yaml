@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: isar-aerospace
 name: Isar Aerospace
 one_liner: Orbital launch vehicles providing access to space
@@ -13,6 +13,7 @@ tags:
   - orbital
 founded: 2018
 hq: Ottobrunn, Germany
+stage: Series D+
 logo:
   file: logos/startups/isar-aerospace.png
   source_url: https://isaraerospace.com/static/favicon/android-chrome-512x512.png
@@ -36,7 +37,8 @@ review:
   - "note: June 2025: EUR 150m convertible bond with Eldridge Industries (press release PDF on isaraerospace.com opened but text unreadable; confirmed only by search summary). Not recorded as round. (https://isaraerospace.com/images/Press-Release-Isar-Aerospace-signs-agreement-with-Eldridge-Industries-for-EUR-150m-financing_2025-06-25-075952_mygb.pdf)"
   - "note: Amount is EUR 270m; no USD figure on page so amount omitted. Press release names no lead; some outlets call Island Green Capital and Molten Ventures leads (search summary, not opened). NIF page lists NATO Innovation Fund as existing investor. (https://www.nif.fund/news/nato-innovation-fund-reaffirms-backing-of-isar-in-eur-270-million-round-to-provide-nato-nations-with-space-capabilities)"
   - "note: CEO not named on pages opened; site newsroom has headline 'Can Araz named CTO'. (https://isaraerospace.com/)"
-  - "not promoted: no inclusion signal"
+  - "note: Round is EUR 270m per company press release; USD 313M is PitchBook's figure. (https://isaraerospace.com/press/isar-aerospace-secures-eur-270m-to-provide-sovereign-space-capabilities-globally)"
+  - "note: Law firm release says valuation of more than EUR 2 billion (non-USD, not recorded). (https://www.gtlaw.com/ko/news/2026/06/press-releases/greenberg-traurig-advises-consortium-on-on-investment-in-series-d-financing-of-isar-aerospace-to-strengthen-european-space-capabilities)"
 field_sources:
   founded: isar-aerospace-2026-06
   description: wikipedia
@@ -72,8 +74,9 @@ rounds:
       - uvc-partners
       - kfw-capital
       - nato-innovation-fund
-    source: isar-aerospace-2026-06
-    confidence: high
+    source: pitchbook
+    confidence: medium
+    amount_usd_m: 313
 sources:
   isaraerospace-com:
     url: https://isaraerospace.com/
@@ -94,3 +97,9 @@ sources:
     publisher: Wikipedia
     kind: database
     retrieved: 2026-11-18
+  pitchbook:
+    url: https://pitchbook.com/profiles/company/233505-46
+    title: https://pitchbook.com/profiles/company/233505-46
+    publisher: PitchBook
+    kind: database
+    retrieved: 2026-11-23
