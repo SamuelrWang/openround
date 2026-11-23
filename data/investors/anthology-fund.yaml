@@ -2,10 +2,56 @@
 id: "anthology-fund"
 name: "Anthology Fund"
 type: "cvc"
+one_liner: $100M AI startup fund run by Menlo Ventures with Anthropic, backing pre-seed to Series A.
+description: |-
+  The Anthology Fund is a $100 million fund created through a partnership between Menlo Ventures and Anthropic. Investments start at $100,000 and go to pre-seed, seed and Series A companies, as lead or participating investor.
+
+  Portfolio companies get access to Anthropic's models and credits, quarterly deep dives, biannual demo days and workspace in Menlo's San Francisco and Menlo Park offices. Using Claude is not required.
+hq: Menlo Park, CA
 source: "first-seen"
 confidence: "medium"
+field_sources:
+  one_liner: menlo-ventures
+  description: menlo-ventures
+  hq: menlo-ventures
 review:
   - 'merged duplicate investors/anthology-fund-anthropic-menlo-ventures.yaml ("Anthology Fund (Anthropic & Menlo Ventures)"): same firm per https://clerk.com/blog/series-c; first seen in https://pulse2.com/bluenote-ai-based-life-sciences-company-raises-10-million/'
+  - "note: Credits stated as $25,000 on page and $30,000 in FAQ (https://menlovc.com/menlo-anthology-fund/)"
+thesis:
+  stages:
+    - Pre-seed
+    - Seed
+    - Series A
+  check_min_usd_m: 0.1
+  sectors:
+    - ai infrastructure
+    - frontier applications
+    - consumer ai
+    - trust and safety tooling
+    - ai for societal benefit
+  source: menlo-ventures
+  confidence: high
+pitch:
+  how: Rolling applications; response within two weeks
+  url: https://menlovc.com/anthology-fund-application/
+  source: menlo-ventures
+  confidence: high
+funds:
+  - name: Anthology Fund
+    vintage: 2024
+    size_usd_m: 100
+    focus: AI startups
+    source: anthropic-com
+    confidence: high
+programs:
+  - name: Anthology Fund program
+    kind: other
+    about: Funding plus Anthropic model access and credits, demo days and Menlo office space for early AI startups.
+    terms: Investments from $100,000; $25,000 Anthropic credits (FAQ says $30,000)
+    deadline: Rolling
+    url: https://menlovc.com/menlo-anthology-fund/
+    source: menlo-ventures
+    confidence: high
 reputation_tier: 3
 tier_reason: "computed from data/startups: led 1 rounds, in 4; no ranking, no fund ≥ $100M"
 sources:
@@ -23,3 +69,14 @@ sources:
     kind: press
     published: 2024-12-26
     retrieved: 2026-11-18
+  menlo-ventures:
+    url: https://menlovc.com/menlo-anthology-fund/
+    title: https://menlovc.com/menlo-anthology-fund/
+    publisher: Menlo Ventures
+    kind: company
+    retrieved: 2026-11-23
+  anthropic-com:
+    url: https://www.anthropic.com/news/anthropic-partners-with-menlo-ventures-to-launch-anthology-fund
+    title: https://www.anthropic.com/news/anthropic-partners-with-menlo-ventures-to-launch-anthology-fund
+    kind: company
+    retrieved: 2026-11-23
