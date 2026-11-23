@@ -17,8 +17,11 @@ logo:
   file: logos/startups/clubhouse.png
   source_url: https://static-assets.clubhouseapi.com/static/android-chrome-512x512.png
   retrieved: 2026-11-18
+valuation_usd_m: 4000
+total_raised_usd_m: 110
 links:
   website: https://www.clubhouse.com/
+  x: https://www.twitter.com/clubhouse
 ats:
   type: ashby
   board: clubhouse
@@ -39,9 +42,15 @@ review:
   - "note: Series C Apr 2021 amount undisclosed, valuation ~$4B per Bloomberg sources, basis unstated. (https://www.bloomberg.com/news/articles/2021-04-17/andreessen-horowitz-takes-part-in-clubhouse-funding-informatio)"
   - "note: Founded 2019/2020 per sources: began fall 2019, launched March 2020. Used 2020 launch. Wikipedia gives no HQ. (https://en.wikipedia.org/wiki/Clubhouse_(app))"
   - "alt: founded = 2020 (https://en.wikipedia.org/wiki/Clubhouse_(app))"
+  - "note: Total $110M is a Clay aggregate; ZoomInfo shows $10M (Series A only, incomplete). (https://zoominfo.com/financial/clubhouse/45812976)"
+  - "note: Series C amount undisclosed by company; no page states it. (https://techcrunch.com/2021/04/19/clubhouse/embed/)"
+  - "note: Amount (~$100M) is a source told Axios, not disclosed by Clubhouse; valuation ~$1B per Builtin/TechCrunch. Clay lists $1.33B. (https://builtin.com/articles/clubhouse-1b-valuation-audio-chat-platform)"
 field_sources:
   founded: wikipedia
   description: wikipedia
+  valuation_usd_m: techcrunch-2021-04
+  total_raised_usd_m: clay
+  links.x: clubhouse-com
 people:
   - person: paul-davison
     role: CEO
@@ -62,15 +71,20 @@ rounds:
       - dst-global
       - tiger-global
       - elad-gil
-    source: bloomberg-2021-04
-    confidence: medium
+    source: techcrunch-2021-04
+    confidence: high
+    valuation_usd_m: 4000
+    valuation_basis: post
   - round: Series B
     date: 2021-01
     leads:
       - andreessen-horowitz
     investors: []
-    source: siliconangle-2021-01
+    source: siliconangle-2021-01-2
     confidence: medium
+    amount_usd_m: 100
+    valuation_usd_m: 1000
+    valuation_basis: post
   - round: Series A
     date: 2020-05
     amount_usd_m: 12
@@ -106,3 +120,23 @@ sources:
     kind: press
     published: 2021-04-17
     retrieved: 2026-11-18
+  techcrunch-2021-04:
+    url: https://techcrunch.com/2021/04/19/clubhouse/embed/
+    title: https://techcrunch.com/2021/04/19/clubhouse/embed/
+    publisher: TechCrunch
+    kind: press
+    published: 2021-04-19
+    retrieved: 2026-11-23
+  clay:
+    url: https://www.clay.com/dossier/clubhouse-funding
+    title: https://www.clay.com/dossier/clubhouse-funding
+    publisher: Clay
+    kind: database
+    retrieved: 2026-11-23
+  siliconangle-2021-01-2:
+    url: https://siliconangle.com/2021/01/24/upcoming-audio-based-social-app-clubhouse-raises-funding-a16z/
+    title: Audio-based social app Clubhouse raises funding from a16z
+    publisher: SiliconANGLE
+    kind: press
+    published: 2021-01-24
+    retrieved: 2026-11-23
