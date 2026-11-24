@@ -32,6 +32,8 @@ review:
   - "note: Founded year not found; company page opened earlier gave none."
   - "note: Founder name from search results (profile in a Talent x Opportunity cohort page, not opened); CB Insights gives 2018 and Monee, Illinois. No a16z tie found in search results, only the portfolio listing in found_via. (https://www.cbinsights.com/company/swaybrand)"
   - "not promoted: no inclusion signal"
+  - "note: No valuation in any result; Plug and Play accelerator round (2022-09) amount not shown. (https://www.cbinsights.com/company/swaybrand/financials)"
+  - "note: Single $200k round dated 2020-12-01 with no round type or investors; assumed same as CB Insights seed. CB Insights total $280K over 5 rounds. (https://www.cbinsights.com/company/swaybrand/financials)"
 field_sources:
   total_raised_usd_m: cb-insights
   description: swaybrand-com
@@ -55,8 +57,9 @@ rounds:
     date: 2020-12
     leads: []
     investors: []
-    source: cb-insights
+    source: fundediq
     confidence: medium
+    amount_usd_m: 0.2
 sources:
   swaybrand-com:
     url: https://www.swaybrand.com/
@@ -76,3 +79,9 @@ sources:
     publisher: CB Insights
     kind: database
     retrieved: 2026-11-18
+  fundediq:
+    url: https://fundediq.co/swaybrand-swaybrand-com-funding/
+    title: https://fundediq.co/swaybrand-swaybrand-com-funding/
+    publisher: FundedIQ
+    kind: database
+    retrieved: 2026-11-23

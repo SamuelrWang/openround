@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: shizuku-ai
 name: Shizuku AI
 one_liner: Consumer AI companion for everyday conversation from morning to night
@@ -11,10 +11,13 @@ category: social-platforms
 tags:
   - ai-companion
 founded: 2023
+stage: Seed
 logo:
   file: logos/startups/shizuku-ai.png
   source_url: https://shizuku.ai/assets/lp/favicon/android-chrome-512x512.png
   retrieved: 2026-11-18
+valuation_usd_m: 75
+total_raised_usd_m: 14.88
 links:
   website: https://shizuku.ai/
   careers: https://shizuku.ai/careers/
@@ -34,13 +37,17 @@ review:
   - "note: Founded year not stated: a16z page says founder Akio Kodaira launched AI VTuber Shizuku on YouTube in January 2023. (https://a16z.com/announcement/investing-in-shizuku-ai/)"
   - "note: Founded year conflict: CB Insights lists 2023 (HQ Amami, Japan); Japan-Dev lists 2025. Used 2023 (VTuber launch, Jan 2023 per a16z). (https://www.cbinsights.com/company/shizuku-ai)"
   - "note: Team described as based in San Francisco and Tokyo; no single HQ city confirmed. (https://thebridge.jp/en/2026/02/ai-virtual-youtuber-shizuku-developer-shizuku-ai-secures-seed-round-funding-led-by-a16z)"
-  - "not promoted: no inclusion signal"
+  - "note: Roughly $75M per this Chinese outlet; not stated by a16z. Entrepreneurloop gives $50-80M from unnamed insiders. (https://entrepreneurloop.com/?p=4700)"
+  - "note: cls.cn reports about $15M; a16z announcement gives no amount. (https://www.cls.cn/detail/2286049)"
+  - "note: HQ unclear: CB Insights lists Kagoshima Prefecture (Amami); other coverage says US-based lab. Not recorded. (https://www.cbinsights.com/company/shizuku-ai)"
 field_sources:
   description: a16z
   founded: a16z
   links.careers: shizuku-ai
   links.x: shizuku-ai
   links.youtube: shizuku-ai
+  valuation_usd_m: cls
+  total_raised_usd_m: cb-insights
 people:
   - person: akio-kodaira
     role: Founder and CEO
@@ -53,8 +60,9 @@ rounds:
     leads:
       - andreessen-horowitz
     investors: []
-    source: a16z
-    confidence: high
+    source: cb-insights
+    confidence: medium
+    amount_usd_m: 14.88
 sources:
   shizuku-ai:
     url: https://shizuku.ai/
@@ -68,3 +76,15 @@ sources:
     publisher: a16z
     kind: press
     retrieved: 2026-11-18
+  cls:
+    url: https://www.cls.cn/detail/2286049
+    title: Shizuku AI seed report (search result)
+    publisher: CLS
+    kind: press
+    retrieved: 2026-11-23
+  cb-insights:
+    url: https://www.cbinsights.com/company/shizuku-ai/financials
+    title: Shizuku AI on CB Insights (search result)
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-23
