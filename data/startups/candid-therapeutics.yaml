@@ -16,6 +16,7 @@ exit:
   note: "Status: acquired"
   source: option-finance
   confidence: medium
+valuation_usd_m: 1200
 total_raised_usd_m: 370
 links:
   website: "https://www.candidtx.com"
@@ -47,6 +48,12 @@ review:
   - "note: Series A $370M (2024-09-09) co-led by Venrock Healthcare Capital Partners, Fairmount, TCGX, venBio Partners per BioSpace snippet. (https://www.biospace.com/business/candid-debuts-with-370m-targets-leadership-in-t-cell-engager-space)"
   - "note: March 2026 $505M private financing disclosed participants: Venrock Healthcare Capital Partners, RA Capital Management, Janus Henderson Investors (tied to Rallybio reverse merger, later terminated for UCB deal per MedCity snippet). (https://pulse2.com/candid-therapeutics-505-million-financing-and-merger-with-rallybio-to-advance-autoimmune-t-cell-engager-pipeline/amp/)"
   - "note: Search results name no formal co-founder roster; Song profile described as founder after RayzeBio sale. (https://www.biospace.com/business/candid-debuts-with-370m-targets-leadership-in-t-cell-engager-space)"
+  - "note: Valuation sources conflict: Salestools $1.2B on the $370M round (Sept 2024); Forge lists $660.51M valuation Sept 2024; Dealroom range $1-2.5B. Basis (pre/post) not stated. (https://forgeglobal.com/candid-therapeutics_ipo/)"
+  - "note: UCB deal: up to $2.2B ($2B upfront). A third-party directory says closed 2026-06-17; unverified. (https://apis.io/providers/candid-therapeutics/)"
+  - "note: No source opened calls anyone a co-founder; recorded website candidtx.com does not resolve, candidrx.com is the live site. No LinkedIn/X link retrieved (site fetch failed on SSL). (https://www.biospace.com/business/candid-debuts-with-370m-targets-leadership-in-t-cell-engager-space)"
+  - "alt: links.website = https://www.candidrx.com/ (https://www.candidrx.com/)"
+field_sources:
+  valuation_usd_m: salestools
 people:
   - person: "ken-song"
     role: "CEO"
@@ -67,6 +74,11 @@ people:
     role: Chief Financial and Business Officer
     founder: false
     source: r
+    confidence: medium
+  - person: tim-lu
+    role: Chief Medical Officer & Chief Scientific Officer
+    founder: false
+    source: candid-therapeutics
     confidence: medium
 rounds:
   - round: Other
@@ -137,3 +149,15 @@ sources:
     publisher: Option Finance
     kind: press
     retrieved: 2026-11-18
+  salestools:
+    url: https://salestools.io/report/candid-therapeutics-370m-series-a
+    title: https://salestools.io/report/candid-therapeutics-370m-series-a
+    publisher: Salestools
+    kind: database
+    retrieved: 2026-11-23
+  candid-therapeutics:
+    url: https://www.candidrx.com/about/team/
+    title: https://www.candidrx.com/about/team/
+    publisher: Candid Therapeutics
+    kind: company
+    retrieved: 2026-11-23
