@@ -19,6 +19,7 @@ logo:
   source_url: https://www.getvinci.ai/wp-content/themes/vinci/img/favicons/favicon-256.png
   retrieved: 2026-11-18
 valuation_usd_m: 1500
+total_raised_usd_m: 286.5
 links:
   website: https://www.getvinci.ai/
   careers: https://www.getvinci.ai/careers/
@@ -40,6 +41,8 @@ review:
   - category_unsure
   - "note: Pulse 2.0 (2025-12-06): '$46 million in total funding'; Series A led by Xora Innovation, seed led by Eclipse; split not stated. Round amounts left empty. A search summary says Reuters reported $36M; not opened. (https://pulse2.com/vinci-46-million-funding/)"
   - "note: Site returns 403 to plain fetch; team read via page extraction, so no quotes recorded. No X, GitHub or YouTube linked on the site. (https://www.getvinci.ai/team/)"
+  - "note: Seed amount not stated by any page seen; Reuters gives $36M Series A and $46M total at stealth exit, so seed split not recorded. (https://pulse2.com/vinci-46-million-funding/)"
+  - "note: Total raised conflicts: Simplify lists $286.5M; another outlet computes about $296M (46 + 250); Pulse 2.0 said $46M before the Series B. (https://thenextweb.com/news/chip-simulation-startup-vinci-raises-250m-at-a-1-5bn-valuation)"
 field_sources:
   founded: vinci
   valuation_usd_m: pulse-2-0-2026-10
@@ -47,6 +50,7 @@ field_sources:
   hq: vinci
   links.careers: getvinci-ai
   links.linkedin: vinci
+  total_raised_usd_m: simplify
 people:
   - person: hardik-kabaria
     role: Founder & CEO
@@ -94,9 +98,12 @@ rounds:
     date: 2025-12-06
     leads:
       - xora-innovation
-    investors: []
-    source: nafems-2025-12
+    investors:
+      - khosla-ventures
+      - eclipse-ventures
+    source: reuters-via-marketscreener-2025-12
     confidence: medium
+    amount_usd_m: 36
 sources:
   getvinci-ai:
     url: https://www.getvinci.ai/
@@ -124,3 +131,16 @@ sources:
     kind: press
     published: 2025-12
     retrieved: 2026-11-17
+  simplify:
+    url: https://simplify.jobs/c/Vinci4D
+    title: https://simplify.jobs/c/Vinci4D
+    publisher: Simplify
+    kind: database
+    retrieved: 2026-11-23
+  reuters-via-marketscreener-2025-12:
+    url: https://www.marketscreener.com/news/software-firm-vinci-which-speeds-up-hardware-simulation-raises-36-million-ce7d51d9da8ef326
+    title: Software firm Vinci, which speeds up hardware simulation, raises $36 million
+    publisher: Reuters via MarketScreener
+    kind: press
+    published: 2025-12-02
+    retrieved: 2026-11-23
