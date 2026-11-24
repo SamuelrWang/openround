@@ -17,6 +17,7 @@ logo:
   file: logos/startups/mainframe-industries.png
   source_url: https://themainframe.com/favicon-512.png
   retrieved: 2026-11-18
+total_raised_usd_m: 33.18
 links:
   website: https://themainframe.com/
 last_verified: 2026-11-17
@@ -34,10 +35,16 @@ review:
   - "note: Amount stated as EUR 2 million; USD figure not stated on page, so amount_usd_m not asserted. (https://tech.eu/brief/new-pan-nordic-venture-mainframe-industries-joins-the-game-with-e2-million-seed/)"
   - "note: Sifted reports a different total (EUR 20.3m) incl. EUR 3m Business Finland loan. (https://sifted.eu/articles/a16z-mmo-gaming-mainframe)"
   - "note: HQ conflict: Craft lists Helsinki; a MarketScreener entry places it in Reykjavik (studios in both). MarketScreener also says founded October 2014; 2019 kept. (https://uk.marketscreener.com/insider/REYNIR-HARDARSON-A0MPRD/experience)"
+  - "note: No valuation found. (https://www.cbinsights.com/company/mainframe-industries)"
+  - "note: Page sidebar lists $33.18M received. (https://nordic9.com/news/mainframe-industries-in-a-20-million-investment-deal-led-by-a16z)"
+  - "note: An existing 'Other 2020-03-19' round is the same Series A (tech.eu: EUR 7.6M, 2020-03-19); not re-emitted to avoid double counting. (https://tech.eu/2020/03/19/mainframe-series-a/)"
+  - "note: tech.eu states EUR 2M seed on 2019-10-01. (https://tech.eu/brief/new-pan-nordic-venture-mainframe-industries-joins-the-game-with-e2-million-seed/)"
+  - "note: Company LinkedIn/X not confirmed from own site this pass. (https://www.cbinsights.com/company/mainframe-industries)"
 field_sources:
   description: google-news-rss-gamesindustry-biz-headlines
   founded: google-news-rss-gamesindustry-biz-headlines
   hq: craft
+  total_raised_usd_m: nordic9
 people:
   - person: thor-gunnarsson
     role: Co-founder and CEO
@@ -58,9 +65,11 @@ rounds:
   - round: Other
     date: 2021-11-30
     leads: []
-    investors: []
-    source: tech-eu-via-google-news-2019-10
+    investors:
+      - andreessen-horowitz
+    source: nordic9
     confidence: medium
+    amount_usd_m: 22.8
   - round: Series B
     date: 2021-11-30
     amount_usd_m: 19.5
@@ -85,8 +94,9 @@ rounds:
       - play-ventures
       - sisu-game-ventures
       - crowberry-capital
-    source: tech-eu-2020-03
-    confidence: medium
+    source: game-developer-2020-03
+    confidence: high
+    amount_usd_m: 8.3
   - round: Seed
     date: 2019-10-01
     leads: []
@@ -95,8 +105,9 @@ rounds:
       - play-ventures
       - sisu-game-ventures
       - crowberry-capital
-    source: tech-eu-via-google-news-2019-10
+    source: game-developer-2020-03
     confidence: medium
+    amount_usd_m: 2.2
 sources:
   themainframe-com:
     url: https://themainframe.com/
@@ -155,3 +166,16 @@ sources:
     publisher: Crunchbase
     kind: database
     retrieved: 2026-11-18
+  nordic9:
+    url: https://nordic9.com/news/mainframe-industries-in-a-20-million-investment-deal-led-by-a16z
+    title: https://nordic9.com/news/mainframe-industries-in-a-20-million-investment-deal-led-by-a16z
+    publisher: Nordic9
+    kind: press
+    retrieved: 2026-11-23
+  game-developer-2020-03:
+    url: https://gamedeveloper.com/game-platforms/finnish-icelandic-studio-mainframe-nets-8-3-million-to-create-cloud-native-games
+    title: Finnish-Icelandic studio Mainframe nets $8.3 million
+    publisher: Game Developer
+    kind: press
+    published: 2020-03-23
+    retrieved: 2026-11-23
