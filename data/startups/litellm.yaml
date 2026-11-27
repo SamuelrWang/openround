@@ -37,6 +37,7 @@ review:
   - needs description
   - "note: YC page states 'We have raised a $1.6M seed round from Y Combinator, Gravity Fund and Pioneer Fund.' (https://www.ycombinator.com/companies/litellm) but gives no date, so no round entry (date required)."
   - "note: Search snippets mention a 2026 security incident/litigation against BerriAI; unopened, unconfirmed."
+  - "note: YC page says $1.6M seed from Y Combinator, Gravity Fund and others (company W23); SignalBase date Aug 2026 may be aggregator date. CB Insights lists $500K total, StartupHub $5M (https://www.ycombinator.com/companies/berriai)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -54,6 +55,16 @@ people:
     role: Founder
     founder: true
     source: y-combinator
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2026-08-06
+    amount_usd_m: 1.6
+    leads: []
+    investors:
+      - y-combinator
+      - gravity-fund
+    source: signalbase
     confidence: medium
 programs:
   - program: y-combinator
@@ -79,3 +90,9 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
+  signalbase:
+    url: https://www.trysignalbase.com/news/funding/litellm-ai-gateway-raises-16m-seed-round
+    title: LiteLLM AI Gateway raises $1.6M seed round
+    publisher: SignalBase
+    kind: database
+    retrieved: 2026-11-26
