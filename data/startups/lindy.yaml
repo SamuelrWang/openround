@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: lindy
 name: Lindy
 one_liner: AI employee that connects to your tools and does real work for the whole team
@@ -10,6 +10,7 @@ tags:
   - automation
 founded: 2023
 hq: San Francisco, CA
+stage: Series B
 logo:
   file: logos/startups/lindy.png
   source_url: https://www.lindy.ai/_sherpa/assets/static/lindy/69f7b166c2e11ba39f7b2b9e_lindy-avatar-favicon.png
@@ -33,7 +34,8 @@ review:
   - "note: Headline 'Lindy CEO Flo Crivello'; no opened page calls him founder, so founder=false. Founded year, HQ not found. (https://news.google.com/rss/search?q=Lindy+AI+founder+Flo+Crivello+founded)"
   - "note: Funding conflicts across databases: Series B $35M (Coatue/Battery/Menlo) dated 2021 vs Jan 2023; total ~$50M; Sacra text says $10M raised with a16z. Possibly raised under predecessor Teamflow. No primary announcement found, no round recorded. (https://latent.space/wiki/lindyai-4d358bb8/)"
   - "note: One source gives founded 2022; most 2023 (used). (https://neuronfeed.com/startups/lindy-ai)"
-  - "not promoted: no sourced round"
+  - "note: Round was raised by predecessor Teamflow (same legal entity per search summary); Caplight and VCBacked date it Jan 2023; cumulative about $50M. (https://www.caplight.com/company/lindy-businessproductivity-software)"
+  - "note: Snippet says 'Before founding Lindy, Flo was a product manager at Uber'. (https://cerebralvalley.beehiiv.com/p/lindy-building-first-ai-employee)"
 field_sources:
   description: lindy-ai
   links.linkedin: lindy-ai
@@ -44,6 +46,17 @@ people:
     role: CEO
     founder: false
     source: biggo-finance-google-news-headline
+    confidence: low
+rounds:
+  - round: Series B
+    date: 2021-07
+    amount_usd_m: 35
+    leads:
+      - coatue
+    investors:
+      - menlo-ventures
+      - battery-ventures
+    source: latent-space
     confidence: low
 sources:
   lindy-ai:
@@ -64,3 +77,9 @@ sources:
     publisher: Sacra
     kind: database
     retrieved: 2026-11-18
+  latent-space:
+    url: https://latent.space/wiki/lindyai-4d358bb8/
+    title: Lindy AI - Latent Space wiki
+    publisher: Latent Space
+    kind: database
+    retrieved: 2026-11-26
