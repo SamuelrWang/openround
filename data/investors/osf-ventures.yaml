@@ -1,11 +1,41 @@
 # yaml-language-server: $schema=../../schemas/investor.schema.json
 id: osf-ventures
 name: OSF Ventures
-type: vc
+type: cvc
+one_liner: Corporate venture arm of OSF HealthCare investing in post-seed health technology companies.
+description: |-
+  OSF Ventures is the corporate investment arm of OSF HealthCare, a health system in Illinois and Michigan. It invests financially, operationally and strategically in companies that could improve patient outcomes and experience or lower health care costs, mostly as part of a syndicate in post-seed rounds.
+
+  Its third fund is $100M, bringing total assets under management to $250M; earlier funds were $75M each.
 links:
   website: https://www.osfinnovation.org/invest/osf-ventures
 source: pulse-2-0-2024-12
 confidence: medium
+field_sources:
+  type: osf-healthcare
+  one_liner: osf-healthcare
+  description: osf-healthcare
+review:
+  - "alt: type = vc (https://pulse2.com/cala-health-bioelectronic-medicine-leader-raises-50-million-growth-round)"
+thesis:
+  sectors:
+    - health it
+    - medical devices
+    - therapeutics
+    - diagnostics
+    - technology-enabled delivery solutions
+  source: osf-healthcare
+  confidence: high
+pitch:
+  how: Connect with Us form; priority to companies wanting to collaborate with OSF clinicians
+  url: https://osfhealthcare.org/innovation/forms/osf-ventures/
+  source: osf-healthcare
+  confidence: high
+funds:
+  - name: OSF Ventures Fund III
+    size_usd_m: 100
+    source: newsroom-osfhealthcare-org
+    confidence: high
 reputation_tier: 3
 tier_reason: "computed from data/startups: led 0 rounds, in 2; no ranking, no fund ≥ $100M"
 sources:
@@ -16,3 +46,14 @@ sources:
     kind: press
     published: 2024-12-09
     retrieved: 2026-11-18
+  osf-healthcare:
+    url: https://www.osfinnovation.org/invest/osf-ventures
+    title: https://www.osfinnovation.org/invest/osf-ventures
+    publisher: OSF HealthCare
+    kind: company
+    retrieved: 2026-11-26
+  newsroom-osfhealthcare-org:
+    url: https://newsroom.osfhealthcare.org/osf-ventures-launches-third-and-largest-venture-capital-fund/
+    title: https://newsroom.osfhealthcare.org/osf-ventures-launches-third-and-largest-venture-capital-fund/
+    kind: company
+    retrieved: 2026-11-26
