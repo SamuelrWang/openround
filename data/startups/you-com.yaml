@@ -19,6 +19,7 @@ logo:
   source_url: https://you.com/icon.svg?icon.1r1kw8cf43bjt.svg
   retrieved: 2026-11-18
 valuation_usd_m: 1500
+total_raised_usd_m: 99
 links:
   website: https://you.com/
   x: https://x.com/youdotcom
@@ -38,6 +39,7 @@ review:
   - has_parent
   - "note: Reference title cites $25M; amount not stated in article body. (https://en.wikipedia.org/wiki/You.com)"
   - "note: Reference title cites $50M; amount not stated in article body. (https://en.wikipedia.org/wiki/You.com)"
+  - "note: TheLogic also states US$99M raised so far (after Series B). (https://thelogic.co/news/you-com-fundraise-2024-led-by-georgian/)"
 field_sources:
   valuation_usd_m: pulse-2-0-2025-09
   description: you-com-2
@@ -46,6 +48,7 @@ field_sources:
   links.github: you-com-2
   founded: wikipedia
   hq: wikipedia
+  total_raised_usd_m: business-wire-2024-09
 people:
   - person: richard-socher
     role: CEO
@@ -95,9 +98,15 @@ rounds:
     date: 2024-09
     leads:
       - georgian
-    investors: []
-    source: wikipedia
-    confidence: medium
+    investors:
+      - day-one-ventures
+      - duckduckgo
+      - nvidia
+      - salesforce-ventures
+      - sbva
+    source: business-wire-2024-09
+    confidence: high
+    amount_usd_m: 50
   - round: Series A
     date: 2022-07
     leads:
@@ -107,8 +116,9 @@ rounds:
       - breyer-capital
       - norwest-venture-partners
       - day-one-ventures
-    source: wikipedia
-    confidence: medium
+    source: techcrunch-2022-07
+    confidence: high
+    amount_usd_m: 25
 sources:
   you-com:
     url: https://you.com/
@@ -135,3 +145,17 @@ sources:
     publisher: Wikipedia
     kind: database
     retrieved: 2026-11-18
+  business-wire-2024-09:
+    url: https://www.businesswire.com/news/home/20240904777899/en/You.com-Raises-50-Million-to-Make-Knowledge-Workers-More-Productive
+    title: https://www.businesswire.com/news/home/20240904777899/en/You.com-Raises-50-Million-to-Make-Knowledge-Workers-More-Productive
+    publisher: Business Wire
+    kind: company
+    published: 2024-09-04
+    retrieved: 2026-11-26
+  techcrunch-2022-07:
+    url: https://techcrunch.com/2022/07/14/you-com-raises-25m-to-fuel-its-ai-powered-search-engine/
+    title: You raises $25M to fuel its AI-powered search engine
+    publisher: TechCrunch
+    kind: press
+    published: 2022-07-14
+    retrieved: 2026-11-26
