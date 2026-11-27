@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: tmrw-sports
 name: TMRW Sports
 one_liner: Technology-driven sports, media and entertainment company
@@ -13,10 +13,13 @@ tags:
   - media
 founded: 2022
 hq: Orlando
+stage: Series A
 logo:
   file: logos/startups/tmrw-sports.png
   source_url: https://res.cloudinary.com/dettuon1j/image/upload/f_png/c_scale,w_180/v1/content/dam/tmrw/assets/512x512_TMRW-Fav-1-300x300?_a=DATAiZkSZAA0
   retrieved: 2026-11-18
+valuation_usd_m: 500
+total_raised_usd_m: 97.63
 links:
   website: https://tmrwsportsgroup.com/
   x: https://x.com/TmrwSports
@@ -34,15 +37,18 @@ review:
   - "note: Later 2025 round reported at $650M valuation (one source describes it as led by Silver Lake co-CEOs and Patrick Whitesell's WTSL); amount and basis not seen. (https://frontofficesports.com/new-funding-doubles-tgl-parent-company-valuation-to-1b/)"
   - "note: New round north of $1B valuation being finalized, not closed as of the cited reporting. (https://frontofficesports.com/new-funding-doubles-tgl-parent-company-valuation-to-1b/)"
   - "note: Valuation about $500M reported (Bloomberg per FOS) but pre/post not stated, so left off the round; amount not seen. (https://frontofficesports.com/new-funding-doubles-tgl-parent-company-valuation-to-1b/)"
-  - "not promoted: no inclusion signal"
   - "note: HQ Orlando seen only in a search-result summary of this SVG article (page fetch rate-limited); a Datasite-sourced profile lists Winter Park, FL. (https://app.mergerlinks.com/companies/tmrw-sports)"
   - "note: Company release states no amount or valuation. File round date is year-only (2024); this round is dated 2024-06-24 and is the same Series A. (https://tmrwsportsgroup.com/articles/2024/06/tmrw-sports-completes-series-a-investment-round,-co-led-by-dynasty-equity-and-connect-ventures)"
+  - "note: Pre/post not stated by Bloomberg; MarketScreener item gives post-money of about $500M. Later reports: $650M round in 2025 and a round above $1B being finalized. (https://frontofficesports.com/tigers-golf-league-hits-500m-valuation-before-first-swing)"
+  - "note: Amount from CB Insights search snippet (Series A June 24, 2024); company release at businesswire gives no amount. Post-money basis from MarketScreener item. (https://marketscreener.com/quote/stock/SEGA-SAMMY-HOLDINGS-INC-6497236/news/TMRW-Sports-announced-that-it-has-received-funding-from-a-group-of-investors-47031343)"
 field_sources:
   founded: tmrwsportsgroup-com
   description: tmrwsportsgroup-com
   links.x: tmrwsportsgroup-com
   links.linkedin: tmrwsportsgroup-com
   hq: sports-video-group
+  valuation_usd_m: bloomberg-law
+  total_raised_usd_m: cb-insights
 people:
   - person: mike-mccarley
     role: Founder and CEO
@@ -80,8 +86,11 @@ rounds:
       - triple-point-capital
       - united-talent-agency
       - will-ventures
-    source: pulse-2-0-2024
+    source: cb-insights
     confidence: medium
+    amount_usd_m: 82.93
+    valuation_usd_m: 500
+    valuation_basis: post
 sources:
   tmrwsportsgroup-com:
     url: https://tmrwsportsgroup.com/
@@ -102,3 +111,15 @@ sources:
     publisher: Sports Video Group
     kind: press
     retrieved: 2026-11-20
+  bloomberg-law:
+    url: https://news.bloomberglaw.com/private-equity/tiger-woods-backed-tmrw-sports-valued-at-about-500-million
+    title: https://news.bloomberglaw.com/private-equity/tiger-woods-backed-tmrw-sports-valued-at-about-500-million
+    publisher: Bloomberg Law
+    kind: press
+    retrieved: 2026-11-26
+  cb-insights:
+    url: https://www.cbinsights.com/company/tmrw-sports/financials
+    title: https://www.cbinsights.com/company/tmrw-sports/financials
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-26
