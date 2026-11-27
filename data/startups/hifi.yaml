@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: hifi
 name: HiFi
 one_liner: Fixed-rate, fixed-term lending protocol built on the Ethereum blockchain
@@ -12,6 +12,8 @@ tags:
   - defi
   - lending
 founded: 2017
+hq: Jersey City
+stage: Series A
 logo:
   file: logos/startups/hifi.png
   source_url: https://hifi.finance/logo512.png
@@ -34,12 +36,14 @@ review:
   - "note: hifi.finance returned only a title; no founders/founding year found. Existing review notes cover Mainframe rebrand. (https://hifi.finance/)"
   - "note: No dated round found. CB Insights lists DCVC and $3.6M total over seed rounds dated 2012/2014 (unreliable); rebrand from Mainframe and lending launch Feb 2021 per Cointelegraph. Nothing recorded. (https://www.cbinsights.com/company/mainframe/financials)"
   - "note: Founded year conflicts: 2017 (Coinranking), 2013 (another snippet), 2012 (CB Insights investor page). Chose 2017 as Mainframe launch year. (https://www.cbinsights.com/investor/mainframe)"
-  - "not promoted: no sourced round"
   - "note: No dated round found. A $37M Series A (Left Lane Capital, 2026-09) belongs to a different company also named HIFI, a stablecoin settlement firm; nothing taken. CB Insights lists DCVC and $3.6M total, round dates unreliable. (https://thedefiant.io/news/press-releases/hifi-raises-37-million-to-build-tokenized-financial-infrastructure-as-wall-street-moves-onchain)"
   - "note: Founded 2017 (coinranking) vs 2013 (another source); 2017 kept. Rebranded from Mainframe to Hifi Finance Feb 2021; HQ not found. (https://iq.wiki/en/wiki/hifi-finance)"
+  - "note: Valuation not disclosed; CEO called it first priced round. Solana Projects lists earlier $4M seed (Jan 2022) and $8M round, ~ $12M total; CB Insights lists $180K total; not recorded. (https://cointelegraph.com/news/hifi-raises-37m-to-expand-stablecoin-payments-tokenized-markets)"
+  - "note: HQ conflict: Solana Projects and the Chainwire release say New York. (https://solanacompass.com/projects/hifi-bridge)"
 field_sources:
   description: cointelegraph
   founded: coinranking
+  hq: cb-insights
 people:
   - person: doug-leonard
     role: CEO
@@ -50,6 +54,25 @@ people:
     role: Founder (Mainframe)
     founder: true
     source: coinranking
+    confidence: medium
+  - person: zach-walsh
+    role: CEO
+    founder: true
+    source: cointelegraph-2
+    confidence: medium
+  - person: mohamed-afifi
+    role: COO
+    founder: true
+    source: antler
+    confidence: medium
+rounds:
+  - round: Series A
+    date: 2026-09-24
+    amount_usd_m: 37
+    leads:
+      - left-lane-capital
+    investors: []
+    source: the-block-2026-09
     confidence: medium
 sources:
   hifi-finance:
@@ -70,3 +93,28 @@ sources:
     publisher: Coinranking
     kind: database
     retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/hifi-bridge
+    title: https://www.cbinsights.com/company/hifi-bridge
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-26
+  the-block-2026-09:
+    url: https://theblock.co/news/business/2026-09-24-hifi-raises-37-million-series-a-to-expand-tokenized-capital-markets-infrastructure-416242
+    title: HIFI raises $37 million Series A to expand tokenized capital markets infrastructure
+    publisher: The Block
+    kind: press
+    published: 2026-09-24
+    retrieved: 2026-11-26
+  cointelegraph-2:
+    url: https://cointelegraph.com/news/hifi-raises-37m-to-expand-stablecoin-payments-tokenized-markets
+    title: https://cointelegraph.com/news/hifi-raises-37m-to-expand-stablecoin-payments-tokenized-markets
+    publisher: Cointelegraph
+    kind: press
+    retrieved: 2026-11-26
+  antler:
+    url: https://www.antler.co/portfolio/founder-stories/hifi
+    title: https://www.antler.co/portfolio/founder-stories/hifi
+    publisher: Antler
+    kind: database
+    retrieved: 2026-11-26
