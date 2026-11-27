@@ -15,6 +15,8 @@ logo:
   file: logos/startups/our-next-energy.png
   source_url: https://www.datocms-assets.com/66155/1655741722-one-logo-circle-reverse.png?auto=format&amp;h=192&amp;w=192
   retrieved: 2026-11-18
+valuation_usd_m: 1200
+total_raised_usd_m: 390
 links:
   website: https://one.ai/
   x: https://twitter.com/ournextenergy1
@@ -33,12 +35,16 @@ review:
   - "note: TechCrunch 2025-03-06: founder returns as CEO following new funding (amount not stated). TechCrunch/MLQ 2026-11-16: plans $1B SPAC merger, so company may go public. (https://news.google.com/rss/search?q=Our+Next+Energy+raised+funding)"
   - "note: Valuation 'over $1B' (PR Newswire) vs $1.2B (Reuters 2023-01-31); pre/post not stated so left off the round. (https://news.google.com/rss/search?q=Our+Next+Energy+raised+funding)"
   - "note: Search snippets mention a $62.5M convertible note Jan 2022 led by BMW i Ventures and 2020 founding, but no opened page confirms; not recorded. (https://www.dbusiness.com/daily-news/novis-our-next-energy-closes-300m-series-b-equity-raise-company-valued-at-1-2b/)"
+  - "note: Other totals: PitchBook $483M (https://pitchbook.com/profiles/company/467907-31), CB Insights $610M over 10 rounds (https://www.cbinsights.com/company/our-next-energy/financials). Forge pages show conflicting 2025-26 data, unverified. (https://forgeglobal.com/one_ipo)"
+  - "note: Valuation $1.2B also stated by ThePrint; Globe and Mail press release headline says valuing company at over $1 billion; post-money per Forge/Multiples search summaries. (https://theprint.in/tech/ev-battery-maker-one-raises-300-million-now-valued-at-1-2-billion/1346765)"
 field_sources:
   description: one-ai
   hq: one-ai
   links.x: one-ai
   links.linkedin: one-ai
   founded: dbusiness
+  valuation_usd_m: theprint-2023-02
+  total_raised_usd_m: multiples-vc
 people:
   - person: mujeeb-ijaz
     role: Founder & CEO
@@ -75,13 +81,20 @@ rounds:
       - sente-ventures
     source: pr-newswire
     confidence: medium
+    valuation_usd_m: 1200
+    valuation_basis: post
   - round: Series A
     date: 2021-10-18
     leads:
       - breakthrough-energy-ventures
-    investors: []
-    source: pr-newswire
-    confidence: medium
+    investors:
+      - assembly-ventures
+      - bmw-i-ventures
+      - flex
+      - volta-energy-technologies
+    source: techcrunch-2021-10
+    confidence: high
+    amount_usd_m: 25
 sources:
   one-ai:
     url: https://one.ai/
@@ -107,3 +120,23 @@ sources:
     publisher: DBusiness
     kind: press
     retrieved: 2026-11-18
+  theprint-2023-02:
+    url: https://theprint.in/tech/ev-battery-maker-one-raises-300-million-now-valued-at-1-2-billion/1346765
+    title: https://theprint.in/tech/ev-battery-maker-one-raises-300-million-now-valued-at-1-2-billion/1346765
+    publisher: ThePrint
+    kind: press
+    published: 2023-02-01
+    retrieved: 2026-11-23
+  multiples-vc:
+    url: https://multiples.vc/private-comps/our-next-energy
+    title: https://multiples.vc/private-comps/our-next-energy
+    publisher: Multiples.vc
+    kind: database
+    retrieved: 2026-11-23
+  techcrunch-2021-10:
+    url: https://techcrunch.com/2021/10/18/our-next-energy-closes-25m-series-a-for-battery-tech-with-backing-from-bill-gates-bmw
+    title: Our Next Energy closes $25M Series A for battery tech with backing from Bill Gates, BMW
+    publisher: TechCrunch
+    kind: press
+    published: 2021-10-18
+    retrieved: 2026-11-23
