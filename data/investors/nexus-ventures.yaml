@@ -1,7 +1,13 @@
 # yaml-language-server: $schema=../../schemas/investor.schema.json
 id: nexus-ventures
 name: Nexus Ventures
-type: vc
+type: cvc
+one_liner: Corporate venture capital firm investing in seed-stage telecommunications and IoT startups.
+description: |-
+  Nexus Ventures describes itself as a corporate venture capital firm founded in 2015. It invests in seed-stage ventures with follow-on support in later rounds, focused on telecommunications and the Internet of Things without being limited to them.
+
+  The site footer names the legal entity as Neksus Yatirim Ticaret A.S.
+founded: 2015
 logo:
   file: logos/investors/nexus-ventures.png
   source_url: https://nexus.ventures/
@@ -10,6 +16,22 @@ links:
   website: https://nexus.ventures
 source: siliconangle-2022-01
 confidence: medium
+field_sources:
+  type: nexus-ventures
+  one_liner: nexus-ventures
+  description: nexus-ventures
+  founded: nexus-ventures
+review:
+  - "alt: type = vc (https://siliconangle.com/2022/01/26/minio-raises-103m-expand-multicloud-data-object-store/)"
+  - "note: The site nexus.ventures is a Turkish CVC (Neksus Yatirim). The current source for this id is a MinIO article naming Nexus Venture Partners (a different firm). Possible wrong-firm match; check. (https://siliconangle.com/2022/01/26/minio-raises-103m-expand-multicloud-data-object-store/)"
+thesis:
+  stages:
+    - Seed
+  sectors:
+    - telecommunications
+    - internet of things
+  source: nexus-ventures
+  confidence: medium
 reputation_tier: 3
 tier_reason: "computed from data/startups: led 0 rounds, in 2; no ranking, no fund ≥ $100M"
 sources:
@@ -20,3 +42,9 @@ sources:
     kind: press
     published: 2022-01-26
     retrieved: 2026-11-17
+  nexus-ventures:
+    url: https://nexus.ventures
+    title: https://nexus.ventures
+    publisher: Nexus Ventures
+    kind: company
+    retrieved: 2026-11-26
