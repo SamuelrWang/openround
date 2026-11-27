@@ -18,6 +18,7 @@ logo:
   file: logos/startups/ketch.svg
   source_url: https://www.ketch.com/icon.svg
   retrieved: 2026-11-18
+valuation_usd_m: 115
 total_raised_usd_m: 68
 links:
   website: https://www.ketch.com/
@@ -33,11 +34,15 @@ review:
   - "note: Ketch site says $68M raised (existing); Yahoo says $43M after A1; Series B 2024 amount and lead not published (ketch.com/about). (https://www.ketch.com/about)"
   - "note: Described as an A1 round; Yahoo states total $43M since stealth. (https://finance.yahoo.com/news/ketch-raises-another-20m-demand-130015120.html)"
   - "note: Founders per search snippets; the MediaPost page returned 403 on fetch, roles taken from search result text. (https://www.mediapost.com/publications/article/361712/microsoft-salesforce-vets-launch-startup-with-23.html)"
+  - "note: No Series B 2024 found in any search; results show only Series A (Mar 2021, $23M) and A1 (Sep 2021, $20M, total $43M). Ketch site says $68M raised. (https://news.yahoo.com/ketch-raises-another-20m-demand-130015120.html)"
+  - "note: Search snippet shows Valuation $115m next to the $20M Series A; date and basis not shown."
+  - "note: Same round as the 2021-03-26 Series A already recorded."
 field_sources:
   founded: ketch
   total_raised_usd_m: ketch
   description: ketch
   hq: ketch
+  valuation_usd_m: dealroom
 people:
   - person: tom-chavez
     role: CEO
@@ -88,9 +93,15 @@ rounds:
   - round: Series A
     date: "2021"
     leads: []
-    investors: []
-    source: ketch
+    investors:
+      - crv
+      - super-set
+      - ridge-ventures
+      - acrew-capital
+      - silicon-valley-bank
+    source: fintech-global
     confidence: medium
+    amount_usd_m: 23
 sources:
   ketch-com:
     url: https://www.ketch.com/
@@ -128,3 +139,9 @@ sources:
     publisher: Ketch
     kind: company
     retrieved: 2026-11-18
+  dealroom:
+    url: https://app.dealroom.co/companies/ketch_com
+    title: https://app.dealroom.co/companies/ketch_com
+    publisher: Dealroom
+    kind: database
+    retrieved: 2026-11-26
