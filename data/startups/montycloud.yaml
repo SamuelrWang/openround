@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: montycloud
 name: MontyCloud
 one_liner: Cloud operations management and governance for AWS partners
@@ -13,10 +13,12 @@ tags:
   - governance
 founded: 2018
 hq: Redmond, WA
+stage: Series B
 logo:
   file: logos/startups/montycloud.svg
   source_url: https://montycloud.com/wp-content/uploads/2025/07/full-color-favicon.svg
   retrieved: 2026-11-18
+total_raised_usd_m: 21.66
 links:
   website: https://montycloud.com/
   careers: https://montycloud.com/company/careers/
@@ -36,9 +38,12 @@ review:
   - "note: Search snippet mentions an SEC filing of $11.4M for the Series B; unopened, not recorded."
   - "note: Amount not disclosed on page."
   - "note: No founded year found on any opened page (CB Insights, PitchBook, Craft returned 403). Search snippets only, not opened, suggested 2018. (https://montycloud.com/about-us)"
-  - "not promoted: no inclusion signal"
   - "note: Page calls it Series A1 (amount undisclosed); earlier Series A led by Lytical Ventures with Madrona and Raptor Group, undated on this page. (https://indianstartupnews.com/funding/montycloud-aims-to-double-engineering-team-in-india-raises-funding-in-a-series-a-round-8717239)"
   - "note: HQ from search snippet only (page not opened). Other listings say Seattle (GeekWire 2019 'Seattle-based') or Woodinville (MarketScreener). (https://www.geekwire.com/2019/microsoft-amazon-vets-raise-2.85m-multicloud-management-platform-montycloud/)"
+  - "note: PremierAlts lists $22.5M total; Caplight ~$22.35M (https://www.premieralts.com/companies/montycloud/funding-rounds)"
+  - "note: ZoomInfo lists $6M (outdated) (https://www.zoominfo.com/financial/montycloud/463362371)"
+  - "note: PremierAlts shows an unverified last valuation of $30.5M; not recorded (https://www.premieralts.com/companies/montycloud/valuation)"
+  - "note: StartupIntros reports $11.4M; PitchBook $11.5M dated 2026-01-14; TheSaaSNews says undisclosed (https://startupintros.com/news/2026-01-15-montycloud-series-b)"
 field_sources:
   founded: cb-insights
   description: montycloud
@@ -47,6 +52,7 @@ field_sources:
   links.linkedin: montycloud-com
   links.youtube: montycloud-com
   hq: pitchbook
+  total_raised_usd_m: cb-insights-2
 people:
   - person: walter-rogers
     role: Chief Executive Officer
@@ -73,15 +79,17 @@ rounds:
       - s3-ventures
       - madrona
       - raptor-group
-    source: cio-influence-2026-01
+    source: cb-insights-2
     confidence: medium
+    amount_usd_m: 11.47
   - round: Other
     date: 2025-02-13
     leads:
       - s3-ventures
     investors: []
-    source: indian-startup-news-2025-02
+    source: startupintros
     confidence: medium
+    amount_usd_m: 2
   - round: Seed
     date: 2019-11-21
     amount_usd_m: 2.85
@@ -138,3 +146,15 @@ sources:
     kind: press
     published: 2025-02-13
     retrieved: 2026-11-20
+  cb-insights-2:
+    url: https://www.cbinsights.com/company/montycloud/financials
+    title: https://www.cbinsights.com/company/montycloud/financials
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-26
+  startupintros:
+    url: https://startupintros.com/news/montycloud-series-u-2025-01
+    title: Funding round for MontyCloud raising $2M in January 2025
+    publisher: StartupIntros
+    kind: database
+    retrieved: 2026-11-26
