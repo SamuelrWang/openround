@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: syntax-bio
 name: Syntax Bio
 one_liner: Synthetic biology company programming stem cells to produce target cell types
@@ -12,6 +12,7 @@ tags:
   - stem-cells
 founded: 2018
 hq: Chicago, IL
+stage: Series A
 logo:
   file: logos/startups/syntax-bio.png
   source_url: https://www.google.com/s2/favicons?domain=www.syntax-bio.com&sz=128
@@ -33,8 +34,8 @@ review:
   - "note: $14.4M is the expanded Series A total (original launch 2024-09-17 with Astellas Venture Management and Illumina Ventures per BioSpace headline); total funding 'more than $25 million'. Founding year not stated on any page opened (earlier note: 2018 vs 2021 conflict). (https://pulse2.com/syntax-bio-raises-14-4-million-series-a-and-announces-leadership-appointments/)"
   - "note: Business Wire title: expanded Series A; total funding over $25M. No lead named. Caplight page headline mentioning BlackRock/Fin Capital is unrelated. (https://secure.businesswire.com/news/home/20260621148785/en/Syntax-Bio-Announces-Expanded-Series-A-and-Leadership-Appointments)"
   - "note: Founded year conflict: 2018 (Preqin/CB Insights/YesPress as Cellgorithmics) vs 2021 (UIC news says Clarke formed the company in 2021). Used 2018. (https://research.uic.edu/news-stories/uic-laboratory-innovation-leads-to-groundbreaking-stem-cell-company/)"
-  - "not promoted: no inclusion signal"
   - "note: Launch release states $15M raised to date (cumulative, not a single round) and names no round type or lead; round amount omitted. Founded year not stated. (https://www.dcvc.com/press-releases/syntax-bio-launches-with-strategic-backing-from-astellas-venture-management-llc-and-illumina-ventures)"
+  - "note: Coverage says total funding exceeds $25M after expanded Series A (no exact total stated). No valuation found. Launch round: $15M reported as of Sept 2024 launch. (https://pulse2.com/syntax-bio-raises-14-4-million-series-a-and-announces-leadership-appointments/)"
 field_sources:
   links.website: syntax-bio-com
   description: pulse-2-0-2026-06
@@ -82,8 +83,9 @@ rounds:
       - exit-fund
       - sigma-group
       - walder-ventures
-    source: pulse-2-0-2026-06
-    confidence: medium
+    source: business-wire-2026-06
+    confidence: high
+    amount_usd_m: 14.4
   - round: Other
     date: 2024-09-17
     leads: []
@@ -94,8 +96,9 @@ rounds:
       - civilization-ventures
       - egb-capital
       - portal-innovations
-    source: dcvc-2024-09
+    source: business-wire-2024-09
     confidence: medium
+    amount_usd_m: 15
 sources:
   syntax-bio-com:
     url: https://www.syntax-bio.com/
@@ -129,3 +132,17 @@ sources:
     kind: company
     published: 2024-09-17
     retrieved: 2026-11-20
+  business-wire-2026-06:
+    url: https://secure.businesswire.com/news/home/20260621148785/en/Syntax-Bio-Announces-Expanded-Series-A-and-Leadership-Appointments
+    title: Syntax Bio Announces Expanded Series A and Leadership Appointments
+    publisher: Business Wire
+    kind: company
+    published: 2026-06-22
+    retrieved: 2026-11-26
+  business-wire-2024-09:
+    url: https://www.businesswire.com/news/home/20240917496778/en/Syntax-Bio-Launches-with-Strategic-Backing-from-Astellas-Venture-Management-LLC-and-Illumina-Ventures
+    title: Syntax Bio Launches with Strategic Backing from Astellas Venture Management LLC and Illumina Ventures
+    publisher: Business Wire
+    kind: company
+    published: 2024-09-17
+    retrieved: 2026-11-26
