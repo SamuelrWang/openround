@@ -31,6 +31,8 @@ review:
   - needs description
   - "note: YC page states founded 2018 though batch is Winter 2017 (possible data error); existing 2017 derived from batch. No funding found on YC page or news feed. (https://www.ycombinator.com/companies/the-essential)"
   - "note: YC page lists founded 2018 though batch is Winter 2017; record has 2017 (batch-derived). Used the directly stated 2018. (https://www.ycombinator.com/companies/the-essential)"
+  - "note: CB Insights total $2.95M over 7 rounds (conflicts with $3.5M seed). (https://www.cbinsights.com/company/move/financials)"
+  - "note: Seedtable cites a Forbes profile: $3.5M from YC, Dorm Room Fund, San Francisco 49ers, Joe Montana. (https://seedtable.com/companies/the-essential/funding-rounds/seed-2017-10)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -40,6 +42,16 @@ people:
     role: Founder/CEO
     founder: true
     source: y-combinator
+    confidence: medium
+rounds:
+  - round: Seed
+    date: 2017-10
+    amount_usd_m: 3.5
+    leads: []
+    investors:
+      - y-combinator
+      - dorm-room-fund
+    source: seedtable
     confidence: medium
 programs:
   - program: y-combinator
@@ -65,3 +77,9 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
+  seedtable:
+    url: https://seedtable.com/companies/the-essential/funding-rounds/seed-2017-10
+    title: The Essential seed 2017-10
+    publisher: Seedtable
+    kind: database
+    retrieved: 2026-11-26
