@@ -14,6 +14,7 @@ tags:
 founded: 2020
 hq: Seattle, WA
 stage: Undisclosed
+total_raised_usd_m: 27.4
 links:
   website: https://www.talus.bio/
   x: https://twitter.com/talusbio
@@ -30,6 +31,8 @@ review:
   - needs description
   - "note: YC page states founded 2020, batch Summer 2021 (record uses 2021 batch year). No rounds disclosed on company site or YC; Two Bear Capital and NFX partners listed on team/advisor section only. (https://www.talus.bio/)"
   - "note: Existing record has founded 2021 from batch year; YC page states 2020. (https://www.ycombinator.com/companies/talus-bio)"
+  - "note: PitchBook says $19.6M; press release states $19.7M venture funding plus six grants over $7.3M (https://pitchbook.com/profiles/company/442635-85)"
+  - "note: $9.75M total = $7M venture + $2.75M NIH grants; round type not named in article, recorded as Seed (https://www.geekwire.com/2022/inspired-by-scientist-ceos-seattle-startup-lands-9-75m-to-build-drug-discovery-platform/)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -37,6 +40,7 @@ field_sources:
   links.x: y-combinator
   links.linkedin: y-combinator
   links.github: y-combinator
+  total_raised_usd_m: cb-insights
 people:
   - person: alex-federation
     role: Co-founder
@@ -48,6 +52,30 @@ people:
     founder: true
     source: y-combinator
     confidence: medium
+rounds:
+  - round: Seed
+    date: 2024-08-20
+    amount_usd_m: 11.2
+    leads:
+      - two-bear-capital
+    investors: []
+    source: business-wire-2024-08
+    confidence: medium
+  - round: Grant
+    date: "2023"
+    amount_usd_m: 4.3
+    leads: []
+    investors: []
+    source: geekwire
+    confidence: medium
+  - round: Seed
+    date: 2022-06-06
+    amount_usd_m: 7
+    leads:
+      - nfx
+    investors: []
+    source: geekwire-2022-06
+    confidence: high
 programs:
   - program: y-combinator
     batch: S21
@@ -72,3 +100,29 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/talus-bio/financials
+    title: https://www.cbinsights.com/company/talus-bio/financials
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-26
+  geekwire-2022-06:
+    url: https://www.geekwire.com/2022/inspired-by-scientist-ceos-seattle-startup-lands-9-75m-to-build-drug-discovery-platform/
+    title: Seattle startup lands $9.75M to build drug discovery platform
+    publisher: GeekWire
+    kind: press
+    published: 2022-06-06
+    retrieved: 2026-11-26
+  business-wire-2024-08:
+    url: https://www.businesswire.com/news/home/20240820497956/en/Talus-Bioscience-Announces-11.2M-in-New-Funding-Led-by-Two-Bear-Capital-to-Advance-AI-Platform-for-Transcription-Factor-Therapeutic-Discovery
+    title: Talus Bioscience Announces $11.2M in New Funding Led by Two Bear Capital
+    publisher: Business Wire
+    kind: company
+    published: 2024-08-20
+    retrieved: 2026-11-26
+  geekwire:
+    url: https://www.geekwire.com/2023/talus-bioscience-lands-4-3m-in-grant-funding-for-drug-discovery-platform/
+    title: Talus Bioscience lands $4.3M in grant funding
+    publisher: GeekWire
+    kind: press
+    retrieved: 2026-11-26
