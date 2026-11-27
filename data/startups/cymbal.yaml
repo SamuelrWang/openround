@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: discovered
+tier: tracked
 id: cymbal
 name: Cymbal
 one_liner: Event marketing software for venues and promoters
@@ -13,10 +13,12 @@ tags:
   - marketing
 founded: 2022
 hq: San Francisco, CA
+stage: Seed
 logo:
   file: logos/startups/cymbal.png
   source_url: https://cymbal.co/favicon.png
   retrieved: 2026-11-18
+total_raised_usd_m: 33.5
 links:
   website: https://cymbal.co/
   careers: https://cymbal.co/careers
@@ -35,7 +37,9 @@ review:
   - "note: No founders or founding year found on cymbal.co; web search budget exhausted so not researched further. (https://cymbal.co/)"
   - "note: CEO note says the team raised its Seed in fall 2022 after PearX; amount and leads not found. StartupIntros dates founding Jan 1 2022. (https://startupintros.com/orgs/cymbal-corporation)"
   - "note: CEO note (2024-04-18) says Pear invited Collin Price, Jae Lee and the author into PearX and a Seed was raised fall 2022. (https://cymbal.co/blog/note-from-the-ceo-why-we-built-cymbal)"
-  - "not promoted: no inclusion signal"
+  - "note: StartupIntros lists total about $19.3M and a $19M seed in Jan 2023 (https://startupintros.com/news/2023-01-01-cymbal-seed-2)"
+  - "note: Cymbal CEO note says Seed raised fall 2022 (https://cymbal.co/blog/note-from-the-ceo-why-we-built-cymbal)"
+  - "note: CB Insights instead lists an $18.5M Seed VC - III dated 2023-07-20 with Google Ventures; amount 19 taken from StartupIntros ($19M, Jan 2023); company says Seed raised fall 2022 (https://www.cbinsights.com/company/cymbal/financials)"
 field_sources:
   description: cymbal-co
   hq: cymbal-co
@@ -43,6 +47,7 @@ field_sources:
   links.x: cymbal-co
   links.linkedin: cymbal-co
   founded: startup-seeker
+  total_raised_usd_m: cb-insights
 people:
   - person: brandon-price
     role: Co-founder & CEO
@@ -65,8 +70,10 @@ rounds:
     leads: []
     investors:
       - pear-vc
-    source: cymbal
+      - gv
+    source: startupintros
     confidence: medium
+    amount_usd_m: 19
 sources:
   cymbal-co:
     url: https://cymbal.co/
@@ -86,3 +93,15 @@ sources:
     publisher: Cymbal
     kind: company
     retrieved: 2026-11-18
+  cb-insights:
+    url: https://www.cbinsights.com/company/cymbal/financials
+    title: https://www.cbinsights.com/company/cymbal/financials
+    publisher: CB Insights
+    kind: database
+    retrieved: 2026-11-26
+  startupintros:
+    url: https://startupintros.com/news/2023-01-01-cymbal-seed-2
+    title: Cymbal seed funding round
+    publisher: StartupIntros
+    kind: database
+    retrieved: 2026-11-26
