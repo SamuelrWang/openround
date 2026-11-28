@@ -27,6 +27,14 @@ export const host = (u?: string) => {
   }
 };
 
+/** A source on the file's own website (or a subdomain of it) is the company's; anything else is press. */
+function guessKind(root: YAMLMap, url: string) {
+  const links = get(root, "links");
+  const site = host(isMap(links) ? String(plain(get(links, "website")) ?? "") : "");
+  const h = host(url);
+  return site && (h === site || h.endsWith(`.${site}`)) ? "company" : "press";
+}
+
 /** Source key for a fact inside one file's `sources:` map; reuses the key when the URL is already there. */
 export function sourceKey(d: Document, p: Prov) {
   const root = d.contents as YAMLMap;
@@ -43,7 +51,7 @@ export function sourceKey(d: Document, p: Prov) {
   const keys = new Set(map.items.map((x) => String((x.key as { value?: unknown })?.value ?? x.key)));
   let k = base;
   for (let n = 2; keys.has(k); n++) k = `${base}-${n}`;
-  map.items.push(d.createPair(k, Object.fromEntries(Object.entries({ url: p.source_url, title: p.source_title || p.source_url, publisher: p.publisher, kind: p.source_kind ?? (p.publisher && host(p.source_url).includes(slug(p.publisher).split("-")[0]) ? "company" : "press"), published: p.published, retrieved: p.retrieved }).filter(([, v]) => v !== undefined))));
+  map.items.push(d.createPair(k, Object.fromEntries(Object.entries({ url: p.source_url, title: p.source_title || p.source_url, publisher: p.publisher, kind: p.source_kind ?? guessKind(root, p.source_url), published: p.published, retrieved: p.retrieved }).filter(([, v]) => v !== undefined))));
   return k;
 }
 

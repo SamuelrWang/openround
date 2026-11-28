@@ -119,10 +119,10 @@ const hostOf = (u: string) => {
     return "";
   }
 };
-/** Registrable-ish root: last two labels (three for co.uk-style). */
+/** Registrable-ish root: last two labels (three under a ccTLD second-level registry like co.uk or com.au). */
 const root = (h: string) => {
   const p = h.split(".");
-  return p.slice(p.length > 2 && p[p.length - 2].length <= 3 && p[p.length - 1].length === 2 ? -3 : -2).join(".");
+  return p.slice(p.length > 2 && /^(co|com|ac|gov|org|net|edu|ne|or|go)$/.test(p[p.length - 2]) && p[p.length - 1].length === 2 ? -3 : -2).join(".");
 };
 
 /** Is this URL a posting the page can vouch for: on the company's own site or a job-board host, and not the listing page itself? */

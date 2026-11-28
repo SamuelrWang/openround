@@ -55,7 +55,7 @@ const readJson = <T>(f: string, fallback: T): T => (existsSync(f) ? (JSON.parse(
 const today = () => new Date().toISOString().slice(0, 10);
 
 interface Ledger {
-  [n: string]: { status: "prepared" | "dry-run" | "pr" | "commented" | "check-failed" | "refused"; at: string; pr?: string; note?: string };
+  [n: string]: { status: "prepared" | "dry-run" | "committed" | "pushed" | "pr" | "commented" | "check-failed" | "refused"; at: string; pr?: string; note?: string };
 }
 const LEDGER = join(WORK, "ledger.json");
 const ledger = () => readJson<Ledger>(LEDGER, {});
@@ -186,14 +186,16 @@ function check(n: number): string | null {
   }
 }
 
-function changedFiles(n: number): string[] {
-  const lines = (a: string[]) => run("git", a, { cwd: wt(n) }).split("\n").filter(Boolean);
-  const files = [...lines(["diff", "--name-only", "HEAD"]), ...lines(["ls-files", "--others", "--exclude-standard"])];
-  return [...new Set(files)].filter((f) => f !== "node_modules");
-}
+const gitLines = (n: number, a: string[]) => run("git", a, { cwd: wt(n) }).split("\n").filter(Boolean);
+/** Edits not committed yet (tracked and untracked). */
+const uncommitted = (n: number) => [...new Set([...gitLines(n, ["diff", "--name-only", "HEAD"]), ...gitLines(n, ["ls-files", "--others", "--exclude-standard"])])].filter((f) => f !== "node_modules");
+/** Every file the issue's branch changes against its base: committed by an earlier finish, plus uncommitted. */
+const changedFiles = (n: number, base: string) => [...new Set([...gitLines(n, ["diff", "--name-only", `${base}...HEAD`]), ...uncommitted(n)])];
+const committed = (n: number, base: string) => Number(run("git", ["rev-list", "--count", `${base}..HEAD`], { cwd: wt(n) })) > 0;
+const openPr = (n: number) => gh(["pr", "list", "-R", REPO, "--head", branch(n), "--state", "open", "--json", "url", "--jq", ".[0].url // empty"]) || null;
 
 function finishOne(n: number) {
-  const issue = readJson<{ number: number; author: { login: string; id: number | null }; url: string } | null>(join(dir(n), "issue.json"), null);
+  const issue = readJson<{ number: number; author: { login: string; id: number | null }; url: string; base?: string } | null>(join(dir(n), "issue.json"), null);
   const raw = readJson<unknown>(join(dir(n), "verdict.json"), null);
   if (!issue || !raw) return console.log(`#${n}: not verified yet`);
   const problems = checkVerdict(raw);
@@ -220,7 +222,8 @@ function finishOne(n: number) {
     return console.log(`#${n}: commented (no PR)`);
   }
 
-  const files = changedFiles(n);
+  const base = issue.base ?? "origin/main";
+  const files = changedFiles(n, base);
   const outside = files.filter((f) => !ALLOWED.test(f));
   if (!files.length) return console.log(`#${n}: verdict says PR but the worktree has no changes`);
   if (outside.length) {
@@ -235,9 +238,13 @@ function finishOne(n: number) {
   }
 
   const cwd = wt(n);
-  run("git", ["add", "--", ...files], { cwd });
-  const message = [v.title, "", `Fixes #${n}`, "", `Contrib-Issue: #${n}`, coAuthor(issue.author.login, issue.author.id)].join("\n");
-  run("git", ["commit", "--quiet", "-m", message], { cwd });
+  const pending = uncommitted(n);
+  const ahead = committed(n, base);
+  if (pending.length) {
+    run("git", ["add", "--", ...pending], { cwd });
+    const message = [v.title, "", `Fixes #${n}`, "", `Contrib-Issue: #${n}`, coAuthor(issue.author.login, issue.author.id)].join("\n");
+    run("git", ahead ? ["commit", "--quiet", "--amend", "--no-edit"] : ["commit", "--quiet", "-m", message], { cwd });
+  }
   const body = prBody(who, v);
   writeFileSync(join(out, "pr.md"), body);
   writeFileSync(join(out, "diff.patch"), run("git", ["show", "--format=%B", "HEAD"], { cwd }));
@@ -246,18 +253,24 @@ function finishOne(n: number) {
     writeFileSync(join(out, "comment.md"), issueComment(who, v, "(PR link)"));
     writeFileSync(join(out, "would-run.txt"), [`git push -u origin ${branch(n)}`, `gh pr create -R ${REPO} --base main --head ${branch(n)} --title ${JSON.stringify(v.title)} --body-file out/pr.md`, `gh issue comment ${n} -R ${REPO} --body-file out/comment.md`].join("\n"));
     // Undo the local commit so a later live finish starts from the same edit.
-    run("git", ["reset", "--quiet", "--soft", "HEAD~1"], { cwd });
-    run("git", ["reset", "--quiet"], { cwd });
+    if (pending.length && !ahead) {
+      run("git", ["reset", "--quiet", "--soft", "HEAD~1"], { cwd });
+      run("git", ["reset", "--quiet"], { cwd });
+    }
     record(n, { status: "dry-run", note: "PR body, diff and comment in out/" });
     return console.log(`#${n}: PR (dry run) → ${out}`);
   }
 
+  // Each step is recorded, so a finish that failed part way (push, PR or comment) resumes on the next run.
+  const prev = ledger()[n]?.pr;
+  record(n, { status: "committed", pr: prev });
   run("git", ["push", "--quiet", "-u", "origin", branch(n)], { cwd });
-  const url = gh(["pr", "create", "-R", REPO, "--base", "main", "--head", branch(n), "--title", v.title, "--body-file", join(out, "pr.md")]);
+  const url = prev ?? openPr(n) ?? gh(["pr", "create", "-R", REPO, "--base", "main", "--head", branch(n), "--title", v.title, "--body-file", join(out, "pr.md")]);
+  record(n, { status: "pushed", pr: url });
   writeFileSync(join(out, "comment.md"), issueComment(who, v, url));
   gh(["issue", "comment", String(n), "-R", REPO, "--body-file", join(out, "comment.md")]);
-  run("git", ["worktree", "remove", "--force", cwd], { cwd: ROOT });
   record(n, { status: "pr", pr: url });
+  run("git", ["worktree", "remove", "--force", cwd], { cwd: ROOT });
   console.log(`#${n}: ${url}`);
 }
 

@@ -29,7 +29,7 @@ import { loadStore } from "../../src/data/store";
 import { arg, politeFetch } from "../lib/http";
 import { BOARDS, findBoards, findUnsupported, type Board, type Candidate, type Job } from "../lib/ats";
 import { apiAvailable, closeBrowser, llmExtract, pageInput, render, usable, vetRoles, type Extracted, type RawExtraction, type Rendered } from "../lib/careers-page";
-import { clean, dataPath, today, writeRoles } from "../lib/yaml";
+import { clean, dataPath, readCoreIds, today, writeRoles } from "../lib/yaml";
 import { genericName } from "./roles-rules";
 import { roleCategory } from "../../src/data/role-category";
 
@@ -90,7 +90,7 @@ async function tryBoards(cands: Candidate[], tried: Set<string>, name: string, w
 
 const only = arg("only")?.split(",");
 // --core: only the startups in data/core.yaml (npm run data:core)
-const coreIds = process.argv.includes("--core") ? new Set(readFileSync("data/core.yaml", "utf8").match(/^    - (\S+)$/gm)?.map((l) => l.trim().slice(2)) ?? []) : null;
+const coreIds = process.argv.includes("--core") ? readCoreIds() : null;
 // --from <id>: resume an interrupted run (skip ids sorting before <id>)
 const fromId = arg("from") ?? null;
 const detect = !process.argv.includes("--no-detect");
@@ -117,7 +117,7 @@ const queue = store.startups.filter((s) => {
 });
 
 /** Merge a fresh list of jobs into the startup's roles file. */
-function sync(id: string, boardKey: string, idPrefix: string, jobs: Job[]) {
+function sync(id: string, boardKey: string, idPrefix: string, jobs: Job[], partial = false) {
   const prev = store.roles.find((r) => r.startup === id)?.roles ?? [];
   const byId = new Map(prev.map((r) => [r.id, r]));
   const live = new Set<string>();
@@ -132,7 +132,7 @@ function sync(id: string, boardKey: string, idPrefix: string, jobs: Job[]) {
   }
   let closed = 0;
   for (const [rid, r] of byId)
-    if (!live.has(rid) && r.status === "open") {
+    if (!partial && !live.has(rid) && r.status === "open") {
       byId.set(rid, { ...r, status: "closed" });
       closed++;
     }
@@ -262,8 +262,8 @@ async function one(s: (typeof queue)[number]) {
   }
   report.boards++;
   report.byAts[ats.type] = (report.byAts[ats.type] ?? 0) + 1;
-  const { added, closed } = sync(s.id, `${ats.type}:${ats.board}`, `${ats.type}:${ats.board}`, board.jobs);
-  console.log(`${s.id}: ${ats.type}/${ats.board} ${board.jobs.length} open (${added} new, ${closed} closed)`);
+  const { added, closed } = sync(s.id, `${ats.type}:${ats.board}`, `${ats.type}:${ats.board}`, board.jobs, board.partial);
+  console.log(`${s.id}: ${ats.type}/${ats.board} ${board.jobs.length} open (${added} new, ${closed} closed${board.partial ? ", partial read" : ""})`);
 }
 
 let next = 0;

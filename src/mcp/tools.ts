@@ -401,8 +401,12 @@ export async function listRounds(args: {
   const to = args.to ? args.to + "￿" : "";
   const inv = args.investor?.trim().toLowerCase();
   const f = new Set(args.fields ?? []);
+  const categories = await getCategories();
+  if (args.category && !categories.some((c) => c.slug === args.category)) throw new ToolError(`Unknown category "${args.category}". Valid ids: ${categories.map((c) => c.slug).join(", ")}`);
+  const one = args.startup ? await resolveStartup(args.startup) : undefined;
+  if (args.startup && !one) throw new ToolError(`No startup with id "${args.startup}". Find the id with search or list_startups.`);
   const rows = (await getStartups())
-    .filter((s) => (!args.category || s.category.slug === args.category) && (!args.startup || s.slug === args.startup))
+    .filter((s) => (!args.category || s.category.slug === args.category) && (!one || s.slug === one.slug))
     .flatMap((s) => s.rounds.map((r) => ({ s, r })))
     .filter(
       ({ r }) =>

@@ -9,9 +9,9 @@
  * Default tier: tracked. Screenshots show the owner's site and trademarks; not covered by the data licence.
  * Needs the Chromium build that playwright-core expects: npx playwright-core install chromium-headless-shell
  */
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { chromium, type Browser } from "playwright-core";
+import { chromium, type Browser, type BrowserContext } from "playwright-core";
 import sharp from "sharp";
 import { loadStore } from "../../src/data/store";
 import { arg } from "../lib/http";
@@ -35,7 +35,10 @@ const concurrency = Number(arg("concurrency") ?? 4);
 
 type Entry = { file: string; source_url: string; retrieved: string };
 const manifest: Record<string, Entry> = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, "utf8")) : {};
-const save = () => writeFileSync(MANIFEST, JSON.stringify(Object.fromEntries(Object.entries(manifest).sort(([a], [b]) => a.localeCompare(b))), null, 1) + "\n");
+const save = () => {
+  writeFileSync(`${MANIFEST}.tmp`, JSON.stringify(Object.fromEntries(Object.entries(manifest).sort(([a], [b]) => a.localeCompare(b))), null, 1) + "\n");
+  renameSync(`${MANIFEST}.tmp`, MANIFEST);
+};
 
 const WALL = /just a moment|attention required|access denied|forbidden|not found|page not found|404|403|502|503|bad gateway|service unavailable|security check|are you a robot|captcha|domain (is )?for sale|parked|coming soon|under construction|site not found|account suspended/i;
 /** Bot checks drawn over a real page: matched at any text length. */
@@ -80,9 +83,10 @@ async function blank(png: Buffer) {
 }
 
 async function capture(browser: Browser, url: string): Promise<{ data: Buffer; url: string } | null> {
-  const ctx = await browser.newContext({ viewport: VIEW, deviceScaleFactor: SCALE, reducedMotion: "reduce", locale: "en-US", javaScriptEnabled: true });
-  const page = await ctx.newPage();
+  let ctx: BrowserContext | undefined;
   try {
+    ctx = await browser.newContext({ viewport: VIEW, deviceScaleFactor: SCALE, reducedMotion: "reduce", locale: "en-US", javaScriptEnabled: true });
+    const page = await ctx.newPage();
     const res = await page.goto(url, { waitUntil: "load", timeout: 30_000 }).catch(() => null);
     if (!res || res.status() >= 400) return null;
     await page.waitForLoadState("networkidle", { timeout: 6_000 }).catch(() => {});
@@ -98,10 +102,12 @@ async function capture(browser: Browser, url: string): Promise<{ data: Buffer; u
     if (await blank(png)) return null;
     const data = await sharp(png).resize(OUT.width, OUT.height).webp({ quality: 72, effort: 6, smartSubsample: true }).toBuffer();
     return { data, url: page.url() };
-  } catch {
+  } catch (e) {
+    // A dead browser fails every later capture too: stop the run instead of counting (and pruning) them as failures.
+    if (!browser.isConnected()) throw e;
     return null;
   } finally {
-    await ctx.close().catch(() => {});
+    await ctx?.close().catch(() => {});
   }
 }
 
@@ -121,6 +127,7 @@ async function worker() {
     const d = queue[next++];
     const shot = await capture(browser, d.links.website!);
     if (!shot) {
+      if (!browser.isConnected()) throw new Error(`browser disconnected at ${d.id}`);
       stats.failed.push(d.id);
       if (prune && manifest[d.id]) {
         rmSync(join("public", manifest[d.id].file), { force: true });
@@ -138,8 +145,11 @@ async function worker() {
   }
 }
 // Different sites in parallel; each startup's site is opened once.
-await Promise.all(Array.from({ length: concurrency }, worker));
-await browser.close();
-save();
+try {
+  await Promise.all(Array.from({ length: concurrency }, worker));
+} finally {
+  save();
+  await browser.close().catch(() => {});
+}
 console.log(`shots: ${stats.ok} new, ${stats.failed.length} failed, ${Object.keys(manifest).length} in manifest`);
 if (stats.failed.length) console.log(`failed: ${stats.failed.slice(0, 200).join(", ")}${stats.failed.length > 200 ? " …" : ""}`);
