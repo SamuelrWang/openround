@@ -40,6 +40,12 @@ found_via:
 review:
   - "not promoted: exited (public)"
   - "not promoted: pre-2016 (founded 2015)"
+  - "alt: round Seed date = 2015 (https://en.wikipedia.org/wiki/IonQ)"
+  - "note: Existing file dated the NEA seed 2015 (Wikipedia, database); IonQ's own Series B release and UMD say NEA invested $2M in 2016. Staged 2016. (https://ionq.com/news/ionq-raises-usd20m-series-b-round-led-by-nea-gv-to-advance-quantum-computing)"
+  - "note: IonQ release gives Series B date July 25, 2017 (fetch summary); a search snippet gave July 26. UMD page dated 2017-08-07. (https://cmns.umd.edu/news-events/news/umd-quantum-computing-startup-ionq-raises-20-million-series-b-round)"
+  - "note: Oct 2019 $55M release states total raised $77M at that date and does not label the series; aggregators label it Series B/C. Staged as Other. Total raised not staged as current total (public company). (https://investors.ionq.com/news/news-details/2019/IonQ-Secures-55-Million-in-Funding-to-Bring-Quantum-Computing-from-the-Lab-to-the-Enterprise/default.aspx)"
+  - "note: SPAC closing Sept 30 2021 reported $636M gross proceeds, NYSE listing Oct 1 2021 (status public already recorded). Search snippet says a later 8-K gives PIPE as $345.0M (34.5M shares) vs $350M announced; 8-K not opened. (https://investors.ionq.com/news/news-details/2021/IonQ-Becomes-First-Publicly-Traded-Pure-Play-Quantum-Computing-Company-Closes-Business-Combination-with-dMY-Technology-Group-III/default.aspx)"
+  - "note: Company page lists no individual LinkedIn/X links; no GitHub/YouTube in homepage footer. Status public (NYSE) already recorded. (https://www.ionq.com/)"
 field_sources:
   founded: ionq
   status: ionq-2
@@ -74,25 +80,104 @@ people:
     founder: false
     source: ionq
     confidence: high
+  - person: paul-dacier
+    role: Chief Legal Officer, Corporate Secretary & Chief Administrative Officer
+    founder: false
+    source: ionq
+    confidence: high
+  - person: scott-millard
+    role: Chief Business Officer
+    founder: false
+    source: ionq
+    confidence: high
+  - person: kate-kemp
+    role: Chief People Officer
+    founder: false
+    source: ionq
+    confidence: high
 rounds:
+  - round: Other
+    date: "2021-03-08"
+    amount_usd_m: 350
+    leads: []
+    investors:
+      - fidelity-management-research-company
+      - silver-lake
+      - breakthrough-energy-ventures
+      - msd-partners
+      - hyundai-motor-company
+      - kia
+      - time-ventures
+      - nea
+      - gv
+      - mubadala-capital
+    source: silver-lake-2021-03
+    confidence: medium
+  - round: Other
+    date: "2019-10-22"
+    amount_usd_m: 55
+    leads:
+      - samsung-catalyst-fund
+      - mubadala-capital
+    investors:
+      - acme-capital
+      - airbus-ventures
+      - hewlett-packard-pathfinder
+      - tao-capital-partners
+      - correlation-ventures
+      - ae-investment-llc
+      - osage-university-partners
+      - nea
+      - gv
+      - amazon
+    source: ionq-ir-2019-10
+    confidence: high
   - round: Series B
-    date: "2017"
+    date: "2017-07-25"
     amount_usd_m: 20
     leads:
       - gv
-    investors:
       - nea
-    source: wikipedia-2015
-    confidence: medium
+    investors: []
+    source: ionq-series-b-2017-07
+    confidence: high
   - round: Seed
-    date: "2015"
+    date: "2016"
     amount_usd_m: 2
     leads: []
     investors:
       - nea
-    source: wikipedia-2015
-    confidence: medium
+    source: umd-2017-08
+    confidence: high
 sources:
+  ionq-series-b-2017-07:
+    url: https://ionq.com/news/ionq-raises-usd20m-series-b-round-led-by-nea-gv-to-advance-quantum-computing
+    title: IonQ Raises $20M Series B Round Led By NEA, GV
+    publisher: IonQ
+    kind: company
+    published: 2017-07-25
+    retrieved: 2026-11-28
+  umd-2017-08:
+    url: https://cmns.umd.edu/news-events/news/umd-quantum-computing-startup-ionq-raises-20-million-series-b-round
+    title: UMD Quantum Computing Startup IonQ Raises $20 Million Series B Round
+    publisher: University of Maryland CMNS
+    kind: press
+    published: 2017-08-07
+    retrieved: 2026-11-28
+  ionq-ir-2019-10:
+    url: https://investors.ionq.com/news/news-details/2019/IonQ-Secures-55-Million-in-Funding-to-Bring-Quantum-Computing-from-the-Lab-to-the-Enterprise/default.aspx
+    title: IonQ Secures $55 Million in Funding to Bring Quantum Computing from the Lab to the Enterprise
+    publisher: IonQ
+    kind: company
+    published: 2019-10-22
+    retrieved: 2026-11-28
+  silver-lake-2021-03:
+    url: https://silverlake.com/ionq-to-become-the-first-publicly-traded-pure-play-quantum-computing-company
+    title: IonQ To Become The First Publicly Traded Pure Play Quantum Computing Company
+    publisher: Silver Lake (copy of IonQ/dMY III release)
+    kind: press
+    published: 2021-03-08
+    retrieved: 2026-11-28
   ionq-com:
     url: https://www.ionq.com/
     title: IonQ — one-liner source
