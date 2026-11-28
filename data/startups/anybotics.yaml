@@ -14,8 +14,13 @@ tags:
 founded: 2016
 hq: Zurich, Switzerland
 stage: Series B
+total_raised_usd_m: 150
 links:
   website: https://www.anybotics.com/
+  careers: https://www.anybotics.com/career/
+  x: https://twitter.com/anybotics
+  linkedin: https://www.linkedin.com/company/anybotics/
+  youtube: https://www.youtube.com/anybotics
 ats:
   type: lever
   board: anybotics
@@ -24,11 +29,65 @@ source: anybotics-com
 confidence: high
 review:
   - "note: Listed as deferred in data/candidates/robotics.yaml (no funding found then); now has funding source. (https://techcrunch.com/2024/12/12/anybotics-raises-60m-to-scale-autonomous-industrial-robots-in-the-u-s/)"
+  - "note: Total raised: TechCrunch (2024-12-12) says about $130M; Climate Investment (2025-09-19) says over $150M; the later one is a floor. (https://techcrunch.com/2024/12/12/anybotics-raises-60m-to-scale-autonomous-industrial-robots-in-the-u-s/)"
+  - "note: Robot Report 2023 article names no investors or leads; robotics247 names Walden Catalyst and NGP Capital as leads. (https://www.therobotreport.com/anybotics-raises-50m-to-expand-international-deployments-develop-new-capabilities/)"
+  - "note: The 2024-12-12 round is an extension closing the Series B at $110M total. (https://techcrunch.com/2024/12/12/anybotics-raises-60m-to-scale-autonomous-industrial-robots-in-the-u-s/)"
+  - "note: Climate Investment round 2025-09-19: amount not disclosed on the page; database listings show $20M (unverified). (https://www.therobotreport.com/anybotics-earns-strategic-investment-from-climate-investment/)"
+  - "note: Staged 'Swisscanto Private Equity' (2023) and 'Swisscanto' (2024) both mapped to swisscanto; same firm not confirmed by a page. (https://www.robotics247.com/article/anybotics_raises_50m_in_series_b_to_expand_capabilites_of_its_legged_inspection_robot)"
+  - "note: Staged Marco Hutter (ANYbotics co-founder) kept as people/marco-hutter-2; may be same person as people/marco-hutter (Gravis Robotics co-founder). (https://www.anybotics.com/company/)"
 field_sources:
   tags: techcrunch-com
   founded: techcrunch-com
   hq: techcrunch-com
+  total_raised_usd_m: climate-investment-anybotics
+  links.careers: anybotics-company
+  links.x: anybotics-company
+  links.linkedin: anybotics-company
+  links.youtube: anybotics-company
+people:
+  - person: peter-fankhauser
+    role: Co-Founder & CEO
+    founder: true
+    source: anybotics-company
+    confidence: high
+  - person: marco-hutter-2
+    role: Co-founder and Vice-Chairman
+    founder: true
+    source: anybotics-company
+    confidence: high
+  - person: hanspeter-fassler
+    role: Co-founder, chairman of the board
+    founder: true
+    source: anybotics-company
+    confidence: high
+  - person: roland-siegwart
+    role: Co-founder & Advisor
+    founder: true
+    source: anybotics-company
+    confidence: high
+  - person: fredrik-isler
+    role: Chief Financial Officer
+    founder: false
+    source: anybotics-company
+    confidence: high
+  - person: thierry-obede
+    role: Chief Revenue Officer
+    founder: false
+    source: anybotics-company
+    confidence: high
+  - person: andrea-corda
+    role: Chief Technology Officer
+    founder: false
+    source: anybotics-company
+    confidence: high
 rounds:
+  - round: Other
+    date: 2025-09-19
+    leads: []
+    investors:
+      - climate-investment
+    source: climate-investment-anybotics
+    confidence: high
   - round: Series B
     date: 2024-12-12
     amount_usd_m: 60
@@ -44,6 +103,19 @@ rounds:
       - walden-catalyst
     source: techcrunch-com
     confidence: high
+  - round: Series B
+    date: 2023-05-16
+    amount_usd_m: 50
+    leads:
+      - walden-catalyst
+      - ngp-capital
+    investors:
+      - bessemer-venture-partners
+      - aramco-ventures
+      - swisscom-ventures
+      - swisscanto
+    source: robotics247-anybotics
+    confidence: high
 sources:
   anybotics-com:
     url: https://www.anybotics.com/
@@ -52,6 +124,28 @@ sources:
     retrieved: 2026-11-27
   techcrunch-com:
     url: https://techcrunch.com/2024/12/12/anybotics-raises-60m-to-scale-autonomous-industrial-robots-in-the-u-s/
-    title: https://techcrunch.com/2024/12/12/anybotics-raises-60m-to-scale-autonomous-industrial-robots-in-the-u-s/
+    title: Anybotics raises $60M to scale autonomous industrial robots in the U.S.
+    publisher: TechCrunch
     kind: press
+    published: 2024-12-12
     retrieved: 2026-11-27
+  anybotics-company:
+    url: https://www.anybotics.com/company/
+    title: https://www.anybotics.com/company/
+    publisher: ANYbotics
+    kind: company
+    retrieved: 2026-11-28
+  climate-investment-anybotics:
+    url: https://www.climateinvestment.com/news/climate-investment-ci-joins-investment-in-anybotics-to-transform-oil-gas-inspection-through-autonomous-robotics
+    title: Climate Investment joins investment in ANYbotics
+    publisher: Climate Investment
+    kind: company
+    published: 2025-09-19
+    retrieved: 2026-11-28
+  robotics247-anybotics:
+    url: https://www.robotics247.com/article/anybotics_raises_50m_in_series_b_to_expand_capabilites_of_its_legged_inspection_robot
+    title: ANYbotics Raises $50M in Series B
+    publisher: Robotics 24/7
+    kind: press
+    published: 2023-05-16
+    retrieved: 2026-11-28

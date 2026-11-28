@@ -14,29 +14,58 @@ tags:
 stage: Series C
 links:
   website: https://www.dexory.com
+  careers: https://www.dexory.com/open-positions
+  linkedin: https://www.linkedin.com/company/10858065/
+  youtube: https://www.youtube.com/@dexory
+ats:
+  type: greenhouse
+  board: dexory
 last_verified: 2026-11-28
 source: dexory-com
 confidence: high
 review:
   - "note: $165M total = $100M Series C equity + $65M debt facility. (https://siliconangle.com/2025/10/14/dexory-secures-165m-transform-warehouse-intelligence-towering-ai-robots/)"
+  - "alt: Series C amount = 165 (https://siliconangle.com/2025/10/14/dexory-secures-165m-transform-warehouse-intelligence-towering-ai-robots/); headline total incl. the $65M debt, now a separate Debt round"
+  - "alt: Series C lead = Eurazeo (https://www.robotics247.com/article/dexory_announces_100m_series_c_accelerating_global_expansion_and_ai_powered_capabilities/Dexory); SiliconANGLE names LTS Growth and Endeavor Catalyst as leads (kept), Robotics 24/7 quotes Eurazeo (Growth team) as lead with LTS Growth and Endeavor Catalyst participating"
+  - "note: DB Schenker participation per SiliconANGLE only. Valuation not disclosed. (https://siliconangle.com/2025/10/14/dexory-secures-165m-transform-warehouse-intelligence-towering-ai-robots/)"
+  - "note: HQ conflict: site footer lists Wallingford, Oxfordshire; SiliconAngle says a new HQ was established in Nashville, Tennessee. hq left unset. Founded year not found on company site or SiliconAngle. (https://siliconangle.com/2025/10/14/dexory-secures-165m-transform-warehouse-intelligence-towering-ai-robots/)"
 field_sources:
   tags: siliconangle-com
+  links.careers: dexory-com-careers
+  links.linkedin: dexory-com
+  links.youtube: dexory-com
+people:
+  - person: andrei-danescu
+    role: CEO
+    founder: true
+    source: siliconangle-com
+    confidence: medium
 rounds:
   - round: Series C
     date: 2025-10-14
-    amount_usd_m: 165
+    amount_usd_m: 100
     leads:
       - lts-growth
       - endeavor-catalyst
     investors:
+      - eurazeo
       - dtcp
       - atomico
       - lakestar
       - elaia
       - latitude-ventures
       - wave-x
-    source: siliconangle-com
+      - db-schenker
+    source: robotics247-dexory
     confidence: high
+  - round: Debt
+    date: 2025-10-14
+    amount_usd_m: 65
+    leads: []
+    investors:
+      - bootstrap-europe
+    source: robotics247-dexory
+    confidence: medium
 sources:
   dexory-com:
     url: https://www.dexory.com
@@ -46,5 +75,19 @@ sources:
   siliconangle-com:
     url: https://siliconangle.com/2025/10/14/dexory-secures-165m-transform-warehouse-intelligence-towering-ai-robots/
     title: https://siliconangle.com/2025/10/14/dexory-secures-165m-transform-warehouse-intelligence-towering-ai-robots/
+    publisher: SiliconAngle
     kind: press
+    published: 2025-10-14
     retrieved: 2026-11-27
+  dexory-com-careers:
+    url: https://www.dexory.com/open-positions
+    title: "Open positions"
+    kind: company
+    retrieved: 2026-11-28
+  robotics247-dexory:
+    url: https://www.robotics247.com/article/dexory_announces_100m_series_c_accelerating_global_expansion_and_ai_powered_capabilities/Dexory
+    title: Dexory announces $100M Series C, accelerating global expansion and AI-powered capabilities
+    publisher: Robotics 24/7
+    kind: press
+    published: 2025-10-17
+    retrieved: 2026-11-28

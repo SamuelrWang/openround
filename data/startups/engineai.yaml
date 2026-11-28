@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
 id: engineai
 name: EngineAI
+legal_name: Shenzhen Engine AI Robotics Technology Co., Ltd.
 one_liner: Humanoid and legged robots with in-house joint modules
 description: |-
   EngineAI builds humanoid and legged robots including T800, SE01, PM01 and the JS01 heavy-duty quadruped, with proprietary joint modules.
@@ -11,19 +12,69 @@ tags:
   - humanoid
   - quadruped
   - joint-modules
+founded: 2023
 hq: Shenzhen, China
-stage: Series A
+stage: Series B
+valuation_usd_m: 1400
 links:
   website: https://www.engineai.com.cn/
+  careers: https://www.engineai.com.cn/career.html
 last_verified: 2026-11-28
 source: engineai-com-cn
 confidence: high
 review:
-  - "note: Founding year not stated on any opened page. Pre-A++ led by Rockets Capital, A1 led by JD.com; report date 2025-07-25. (https://www.therobotreport.com/engineai-raises-nearly-140m-developing-legged-humanoid-robots/)"
+  - "note: Pre-A++ led by Rockets Capital, A1 led by JD.com; report date 2025-07-25. (https://www.therobotreport.com/engineai-raises-nearly-140m-developing-legged-humanoid-robots/)"
+  - "note: Founding October 2023 per Kyodo PR Wire; Wikipedia agrees (company page states no year). (https://en.wikipedia.org/wiki/Engine_AI)"
+  - "note: Series B $200M also reported by other outlets (Seedtable, Dev.to, Kucoin), which mention a Hong Kong IPO filing; pages not opened. Check independence/IPO status. (https://www.kucoin.com/news/flash/engineai-files-for-hong-kong-ipo-after-200m-series-b-at-1-5b-valuation)"
+  - "note: Wikipedia (opened) says April 2026 Hong Kong IPO filing and US$200M Series B at ~US$1.5B valuation; verify with a primary source. Status may change if IPO completes. (https://en.wikipedia.org/wiki/Engine_AI)"
+  - "note: Series B valuation basis not stated (page says past 10B RMB / $1.4B), so no round valuation. Single trade-press source; date is article date. (https://www.humanoidsdaily.com/news/engineai-secures-200-million-series-b-as-manufacturing-giant-luxshare-joins-the-cap-table)"
+  - "note: Series A (2025-12-08) was A1+ and A2 rounds, amount undisclosed; Tsinghua Holding Capital listed in the lead group by the article. Huangpujiang Capital may be same firm as huangpu-river-capital. (https://en.tmtpost.com/post/7801102)"
+  - "note: Company site links only Weibo/Bilibili/Xiaohongshu; no X, LinkedIn, GitHub or YouTube. HQ not stated on company pages; Wikipedia says Shenzhen Bay Innovation and Technology Center, Nanshan. (https://www.engineai.com.cn/)"
 field_sources:
+  legal_name: tmtpost-engineai
   tags: therobotreport-com
+  founded: kyodo-engineai
   hq: therobotreport-com
+  valuation_usd_m: humanoidsdaily-engineai
+  links.careers: engineai-com-cn
+people:
+  - person: zhao-tongyang
+    role: Founder and CEO
+    founder: true
+    source: engineai-team
+    confidence: high
+  - person: ren-guowen
+    role: Co-founder
+    founder: true
+    source: kyodo-engineai
+    confidence: medium
 rounds:
+  - round: Series B
+    date: 2026-04-09
+    amount_usd_m: 200
+    leads:
+      - henan-investment-group-huirong-fund
+      - luxshare-precision
+    investors: []
+    source: humanoidsdaily-engineai
+    confidence: medium
+  - round: Series A
+    date: 2025-12-08
+    leads:
+      - huangpujiang-capital
+      - henan-investment-group-huirong-fund
+    investors:
+      - tsinghua-holding-capital
+      - stoneventure
+      - fortune-capital
+      - guozhong-ventures
+      - cctv-fund
+      - nanshan-zhanxin-investment
+      - caixin-capital
+      - geely-xingyuan
+      - welkin-capital
+    source: tmtpost-engineai
+    confidence: medium
   - round: Series A
     date: 2025-07-25
     amount_usd_m: 139.7
@@ -49,3 +100,29 @@ sources:
     title: https://www.therobotreport.com/engineai-raises-nearly-140m-developing-legged-humanoid-robots/
     kind: press
     retrieved: 2026-11-27
+  engineai-team:
+    url: https://www.engineai.com.cn/about-team.html
+    title: https://www.engineai.com.cn/about-team.html
+    publisher: EngineAI
+    kind: company
+    retrieved: 2026-11-28
+  tmtpost-engineai:
+    url: https://en.tmtpost.com/post/7801102
+    title: https://en.tmtpost.com/post/7801102
+    publisher: TMTPost
+    kind: press
+    published: 2025-12-08
+    retrieved: 2026-11-28
+  humanoidsdaily-engineai:
+    url: https://www.humanoidsdaily.com/news/engineai-secures-200-million-series-b-as-manufacturing-giant-luxshare-joins-the-cap-table
+    title: https://www.humanoidsdaily.com/news/engineai-secures-200-million-series-b-as-manufacturing-giant-luxshare-joins-the-cap-table
+    publisher: Humanoids Daily
+    kind: press
+    published: 2026-04-09
+    retrieved: 2026-11-28
+  kyodo-engineai:
+    url: https://kyodonewsprwire.jp/release/202605290014
+    title: https://kyodonewsprwire.jp/release/202605290014
+    publisher: Kyodo News PR Wire
+    kind: press
+    retrieved: 2026-11-28
