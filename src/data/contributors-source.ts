@@ -159,18 +159,20 @@ export async function getLeaderboard(): Promise<Leaderboard> {
   cacheLife("hours");
   const now = new Date();
   const repo = repoSlug();
+  let board: Leaderboard | null = null;
   if (repo) {
     try {
-      return build("github", await fromGitHub(repo), now);
+      board = build("github", await fromGitHub(repo), now);
     } catch (e) {
       console.warn(`[leaderboard] GitHub API failed, using git log: ${(e as Error).message}`);
     }
   }
-  let board: Leaderboard;
-  try {
-    board = build("git", fromGit(), now);
-  } catch {
-    board = build("none", [], now);
+  if (!board) {
+    try {
+      board = build("git", fromGit(), now);
+    } catch {
+      board = build("none", [], now);
+    }
   }
   // Dev preview only: fictional contributors while the real board is empty. Never in a build.
   if (process.env.NODE_ENV === "development" && board.boards.all.length === 0) return build("demo", demoContributions(now), now);
