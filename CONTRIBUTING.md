@@ -8,8 +8,9 @@ Everything in `data/` is CC BY 4.0. Ready-made exports on the live site: [`start
 
 ## Quick paths
 
-- **Fix something on a page:** use "Suggest an edit" on the startup's page. GitHub opens its YAML file in the web editor, forks the repo for you, and turns your change into a pull request.
-- **Not comfortable editing YAML:** use "Report an issue" (a correction) or "Suggest a startup" on the site, or open an issue from the templates. Include a source URL.
+- **Fix something on a page:** use "Suggest an edit" on the page. It opens a GitHub issue form with the page's current values filled in: change what's wrong, add a source URL, submit. No YAML.
+- **Add a startup or report an error:** "Suggest a startup" or "Report an issue" on the site, or the issue templates. Include a source URL.
+- **What happens next:** a maintainer's agent opens every source you cite. Facts it can confirm become a pull request with you as co-author (and points on the leaderboard); anything it can't gets a reply saying what source would do.
 
 ## Files
 

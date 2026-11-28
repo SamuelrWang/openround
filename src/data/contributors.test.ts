@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { boards, isExcluded, leaderboard, SCORING, scoreContribution, type Contribution } from "./contributors";
+import { boards, isExcluded, leaderboard, marker, markerAuthor, recentByAuthor, SCORING, scoreContribution, type Contribution } from "./contributors";
 import { gitAuthor, parseGitLog, repoSlug } from "./contributors-source";
 
 const NOW = new Date("2026-11-18T12:00:00Z");
@@ -82,4 +82,26 @@ test("a plain git email never becomes the key", () => {
 test("placeholder repo URL means no GitHub source", () => {
   assert.equal(repoSlug("https://github.com/your-org/startup-tracker"), null);
   assert.equal(repoSlug("https://github.com/acme/atlas"), "acme/atlas");
+});
+
+test("a processor commit is credited to the issue author, as a PR", () => {
+  const raw = "\u001eSamuel Sun\u001fsam@example.com\u001f2026-11-20T00:00:00Z\u001fAcme: Series A\n\nFixes #7\n\nContrib-Issue: #7\nCo-authored-by: ada <42+ada@users.noreply.github.com>\n\u001f\n\nM\tdata/startups/acme.yaml";
+  const [c] = parseGitLog(raw);
+  assert.equal(c.author.login, "ada");
+  assert.equal(c.kind, "pr");
+  assert.ok(!isExcluded(c));
+  assert.equal(leaderboard([c], "all", NOW)[0].score, SCORING.pr + SCORING.fileEdited);
+});
+
+test("PR marker names the credited author; the maintainer's own work is excluded", () => {
+  assert.equal(markerAuthor(`Fixes #3\n\n${marker(3, "grace-h")}`), "grace-h");
+  assert.equal(markerAuthor("no marker"), null);
+  assert.ok(isExcluded(pr({ key: "samuelrwang", name: "SamuelrWang", login: "SamuelrWang" }, "2026-11-17T00:00:00Z", [])));
+});
+
+test("recent contributions per author, newest first, bots out", () => {
+  const r = recentByAuthor(FIXTURE, 2);
+  assert.deepEqual(r.lin.map((x) => x.date), ["2026-11-17T09:00:00Z", "2026-11-01T09:00:00Z"]);
+  assert.equal(r["dependabot[bot]"], undefined);
+  assert.deepEqual(r.ada[0].files.map((f) => f.path), ["data/startups/acme.yaml", "data/startups/beta.yaml", "data/people/jane-doe.yaml"]);
 });

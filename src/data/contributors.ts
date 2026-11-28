@@ -26,10 +26,13 @@ export const SCORE_FORMULA = [
   `${SCORING.fileEdited} per file fixed (max ${SCORING.filesPerContribution} per PR)`,
 ].join(" · ");
 
-/** Who never appears on the board. Lower-case. Add maintainer logins here if they start to dominate. */
+/** Who never appears on the board. Lower-case. */
 export const EXCLUDE = {
-  /** GitHub logins. */
-  logins: [] as string[],
+  /**
+   * GitHub logins. The maintainer opens every processor PR (scripts/contrib), but those are credited to the
+   * issue author through the PR's marker, so excluding the maintainer drops only their own direct work.
+   */
+  logins: ["samuelrwang"] as string[],
   /** Git author names (git-log mode). */
   names: [] as string[],
   /**
@@ -43,6 +46,17 @@ export const EXCLUDE = {
 /** Data paths that count. Bot-written folders and staging do not. */
 const COUNTED = /^data\/(startups|people|investors|candidates)\/[^/]+\.yaml$/;
 const ENTITY_ADD = /^data\/(people|investors)\//;
+
+/**
+ * Hidden marker the contribution processor (scripts/contrib) puts on every PR and comment it writes. On a PR it
+ * names the issue author, who gets the credit for the PR (the maintainer only opened it for them).
+ */
+export const MARKER = "openround-contrib";
+export const marker = (issue: number, author: string) => `<!-- ${MARKER} issue=${issue} author=${author} -->`;
+export function markerAuthor(body: string | null | undefined): string | null {
+  const m = new RegExp(`<!-- ${MARKER} issue=\\d+ author=([A-Za-z0-9-]+) -->`).exec(body ?? "");
+  return m ? m[1] : null;
+}
 
 export interface Author {
   /** Stable id: GitHub login, or a hash of the git email. Never the email itself. */
@@ -67,6 +81,8 @@ export interface Contribution {
   files: FileChange[];
   /** Co-author emails from the commit message (git-log mode). */
   coAuthors?: string[];
+  /** The PR on GitHub (API mode). */
+  url?: string;
 }
 
 export interface ContributorRow {
@@ -141,3 +157,23 @@ export const boards = (contributions: Contribution[], now: Date): Boards => ({
   month: leaderboard(contributions, "month", now),
   week: leaderboard(contributions, "week", now),
 });
+
+export interface RecentItem {
+  date: string;
+  kind: "pr" | "commit";
+  url?: string;
+  /** Counted data files only, at most 10. */
+  files: FileChange[];
+}
+
+/** Each contributor's latest counted contributions, newest first: the "Recent contributions" on /u/<login>. */
+export function recentByAuthor(contributions: Contribution[], n = 12): Record<string, RecentItem[]> {
+  const out: Record<string, RecentItem[]> = {};
+  for (const c of [...contributions].sort((a, b) => b.date.localeCompare(a.date))) {
+    if (isExcluded(c)) continue;
+    const files = c.files.filter((f) => COUNTED.test(f.path)).slice(0, 10);
+    const list = (out[c.author.key] ??= []);
+    if (list.length < n) list.push({ date: c.date, kind: c.kind, url: c.url, files });
+  }
+  return out;
+}

@@ -21,9 +21,11 @@ const WAYS = [
 
 const SOURCE_SUB = { github: "Merged PRs · updated hourly", git: "Data commits · until the repo is public", none: undefined, demo: "Preview · fictional, dev only" } as const;
 
-/** Rows link to the contributor's Openround profile when one exists (MOCK profiles for now). */
-const withProfiles = (b: Boards): Boards => ({ all: b.all.map(link), month: b.month.map(link), week: b.week.map(link) });
-const link = (r: ContributorRow) => ({ ...r, profile: profileHref(r.login) });
+/** Rows link to the contributor's profile: /u/<login> for real people, the sample profile for the dev demo. */
+const withProfiles = (b: Boards, demo: boolean): Boards => {
+  const link = (r: ContributorRow) => ({ ...r, profile: demo ? profileHref(r.login) : r.login ? `/u/${r.login}` : undefined });
+  return { all: b.all.map(link), month: b.month.map(link), week: b.week.map(link) };
+};
 
 const pills = (items: string[]) => (
   <Row gap={1} wrap>
@@ -71,7 +73,7 @@ export default async function ContributePage() {
       <Split>
         <Card flush>
           <ContributorBoard
-            boards={withProfiles(board.boards)}
+            boards={withProfiles(board.boards, board.source === "demo")}
             formula={SCORE_FORMULA}
             sub={SOURCE_SUB[board.source]}
             unit={board.source === "git" ? "commit" : "PR"}
@@ -84,10 +86,10 @@ export default async function ContributePage() {
             <Steps
               items={[
                 { title: "Find a source", sub: "Public page, URL + date read" },
-                { title: "Edit the YAML", sub: "GitHub web editor, no install" },
-                { title: "Checks run", sub: "Schema, sources, references" },
+                { title: "Suggest an edit", sub: "Prefilled form, GitHub account" },
+                { title: "We check every source", sub: "Confirmed facts become a PR" },
                 { title: "Review + merge", sub: "A maintainer approves" },
-                { title: "You rank", sub: "Board updates hourly" },
+                { title: "You rank", sub: "Credited as co-author" },
               ]}
             />
           </Card>
