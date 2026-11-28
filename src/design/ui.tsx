@@ -6,6 +6,7 @@ import { ArrowDownRight, ArrowUpRight, Search, type LucideIcon } from "lucide-re
 import Link from "next/link";
 import type { ComponentType, ReactNode } from "react";
 import b from "./base.module.css";
+import { LogoImage } from "./logo-image";
 
 export function cx(...parts: (string | false | null | undefined)[]) {
   return parts.filter(Boolean).join(" ");
@@ -234,18 +235,12 @@ const LOGO_SIZE = { sm: b.logoSm, md: undefined, lg: b.logoLg, xl: b.logoXl } as
  * contributor, their GitHub avatar, cropped to fill the circle); the monogram is the fallback.
  */
 export function Logo({ name, hue = "ink", size = "md", face, src }: { name: string; hue?: Hue; size?: "sm" | "md" | "lg" | "xl"; face?: boolean; src?: string | null }) {
-  if (src)
-    return (
-      <span className={cx(b.logo, b.logoImg, LOGO_SIZE[size], face && b.face)} aria-hidden>
-        {/* eslint-disable-next-line @next/next/no-img-element -- small static files from public/logos, or a GitHub avatar */}
-        <img src={src} alt="" loading="lazy" decoding="async" />
-      </span>
-    );
-  return (
+  const monogram = (
     <span className={cx(b.logo, HUE[hue], LOGO_SIZE[size], face && b.face)} aria-hidden>
       {face && size === "sm" ? name[0].toUpperCase() : initialsOf(name)}
     </span>
   );
+  return src ? <LogoImage src={src} className={cx(b.logo, b.logoImg, LOGO_SIZE[size], face && b.face)} fallback={monogram} /> : monogram;
 }
 
 export function Identity({ name, sub, hue, size = "md", href, end, face, logo }: { name: string; sub?: ReactNode; hue?: Hue; size?: "sm" | "md" | "lg"; href?: string; end?: ReactNode; face?: boolean; logo?: string | null }) {
@@ -332,8 +327,8 @@ export function Kbd({ children }: { children: ReactNode }) {
 export function Prose({ paragraphs }: { paragraphs: string[] }) {
   return (
     <div className={b.prose}>
-      {paragraphs.map((p) => (
-        <p key={p.slice(0, 32)}>{p}</p>
+      {paragraphs.map((p, i) => (
+        <p key={i}>{p}</p>
       ))}
     </div>
   );

@@ -35,11 +35,11 @@ const MAX = 16;
 let indexPromise: Promise<SearchEntry[]> | null = null;
 function loadIndex(url: string) {
   indexPromise ??= fetch(url)
-    .then((r) => (r.ok ? r.json() : []))
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
     .then(decodeIndex)
-    .catch(() => {
+    .catch((e: unknown) => {
       indexPromise = null;
-      return [];
+      throw e;
     });
   return indexPromise;
 }
@@ -87,9 +87,12 @@ export function SearchBox({ size = "md", placeholder = "Search", primary, indexU
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
+  const [failed, setFailed] = useState(false);
 
   const ensure = useCallback(() => {
-    if (!entries) loadIndex(indexUrl).then(setEntries);
+    if (entries) return;
+    setFailed(false);
+    loadIndex(indexUrl).then(setEntries, () => setFailed(true));
   }, [entries, indexUrl]);
 
   useEffect(() => {
@@ -128,9 +131,12 @@ export function SearchBox({ size = "md", placeholder = "Search", primary, indexU
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
       setActive((a) => Math.max(0, a - 1));
-    } else if (e.key === "Enter" && flat[active]) {
+    } else if (e.key === "Enter") {
+      const hits = q === query ? flat : entries ? rank(entries, q).flatMap((g) => g.hits) : [];
+      const hit = hits[q === query ? active : 0];
+      if (!hit) return;
       e.preventDefault();
-      go(flat[active]);
+      go(hit);
     } else if (e.key === "Escape") {
       setOpen(false);
       input.current?.blur();
@@ -175,7 +181,7 @@ export function SearchBox({ size = "md", placeholder = "Search", primary, indexU
       {showPanel && (
         <div className={s.panel} id={`${id}-list`} role="listbox">
           {!entries ? (
-            <div className={s.state}>Loading index…</div>
+            <div className={s.state}>{failed ? "Search unavailable" : "Loading index…"}</div>
           ) : groups.length === 0 ? (
             <div className={s.state}>No matches for “{q.trim()}”</div>
           ) : (
@@ -202,7 +208,7 @@ export function SearchBox({ size = "md", placeholder = "Search", primary, indexU
                             <Folder className={s.iconXs} />
                           </span>
                         ) : (
-                          <ResultMark name={h.title} hue={h.hue} face={h.type === "person"} src={h.logo} />
+                          <Logo name={h.title} hue={h.hue ?? "well"} size="sm" face={h.type === "person"} src={h.logo} />
                         )}
                         <span className={s.hitText}>
                           <span className={s.hitTitle}>{highlight(h.title, query)}</span>
@@ -225,17 +231,4 @@ export function SearchBox({ size = "md", placeholder = "Search", primary, indexU
       )}
     </div>
   );
-}
-
-/** The result's logo, lazy-loaded at a fixed size; the monogram when there is none or it fails to load. */
-function ResultMark({ name, hue, face, src }: { name: string; hue?: Hue; face?: boolean; src?: string }) {
-  const [failed, setFailed] = useState(false);
-  if (src && !failed)
-    return (
-      <span className={s.mark24} aria-hidden>
-        {/* eslint-disable-next-line @next/next/no-img-element -- small static files from public/logos */}
-        <img src={src} alt="" width={24} height={24} loading="lazy" decoding="async" onError={() => setFailed(true)} />
-      </span>
-    );
-  return <Logo name={name} hue={hue ?? "well"} size="sm" face={face} />;
 }

@@ -1,5 +1,5 @@
 import { Briefcase, ExternalLink, Globe, Inbox } from "lucide-react";
-import { getCategories, getInvestor, latestRounds, getPerson, getStartup, getStartups, startupsIn, summarize } from "@/data";
+import { byRank, getCategories, getInvestor, getInvestorProfiles, getPeople, latestRounds, getPerson, getStartup, getStartups, startupsIn, summarize } from "@/data";
 import { SearchBox } from "@/design/search";
 import { ConnectCard, CopyCode } from "@/design/connect";
 import { mcpSnippets } from "@/mcp/snippets";
@@ -19,11 +19,31 @@ import { historyOf } from "@/data/history";
 import { Button, EmptyState, GitHubMark, Grid, InstagramMark, LinkedInMark, Logo, Pill, Prose, Row, NeedsInfo, Stack, StageBadge, Text, XMark, YouTubeMark } from "@/design/ui";
 import { Group, Specimen } from "./specimen";
 
+const hostOfSite = (url: string) => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+};
+
+/** Curated specimens first (Modal, Accel, Brett Adcock, Anduril); when one leaves the data, the richest entity of its kind stands in. */
 export async function Tracker() {
-  const [categories, all, s, accel, brett, wide] = await Promise.all([getCategories(), getStartups(), getStartup("modal"), getInvestor("accel"), getPerson("brett-adcock"), getStartup("anduril")]);
+  const [categories, all, modal, accelProfile, brettProfile, wide, profiles, people] = await Promise.all([getCategories(), getStartups(), getStartup("modal"), getInvestor("accel"), getPerson("brett-adcock"), getStartup("anduril"), getInvestorProfiles(), getPeople()]);
   const tracked = categories.map((c) => summarize(c, all)).filter((c) => c.count > 0);
-  if (!s || !accel || !brett) return null;
+  const ranked = all.filter((x) => x.tier === "tracked").sort(byRank);
+  const s = modal ?? ranked.find((x) => x.rounds.length && x.roles.length) ?? ranked[0] ?? all[0];
+  const accel = accelProfile ?? profiles.reduce<(typeof profiles)[number] | undefined>((best, p) => (!best || p.deals.length > best.deals.length ? p : best), undefined);
+  const brett = brettProfile ?? people.find((p) => p.experience.length);
+  const config = mcpSnippets().find((x) => x.label === "Cursor");
+  if (!s)
+    return (
+      <Group id="tracker" index="09" title="Tracker pages">
+        <Text size="small" tone="muted">No startups in data/ yet</Text>
+      </Group>
+    );
   const shot = shotOf(s.slug);
+  const host = hostOfSite(s.links.website);
   const rows = (await startupsIn(s.category.slug)).active;
   const neuro = (await startupsIn("neurotech")).active;
   return (
@@ -44,7 +64,7 @@ export async function Tracker() {
         <Specimen name="CopyCode · one line and block">
           <Stack gap={2}>
             <CopyCode label="endpoint" code="https://openround.example/api/mcp" />
-            <CopyCode label="config" code={mcpSnippets()[2].code} />
+            {config && <CopyCode label="config" code={config.code} />}
           </Stack>
         </Specimen>
       </Grid>
@@ -78,7 +98,7 @@ export async function Tracker() {
           label="Links"
           tiles
           links={[
-            { label: "modal.com", href: s.links.website, icon: Globe },
+            { label: host, href: s.links.website, icon: Globe },
             { label: "Careers", href: s.links.careers, icon: Briefcase },
             { label: "X", href: s.links.x, icon: XMark },
             { label: "LinkedIn", href: s.links.linkedin, icon: LinkedInMark },
@@ -91,13 +111,13 @@ export async function Tracker() {
       </Specimen>
       <Specimen name="SiteShot · homepage capture (collect:shots) · none stored renders nothing">
         <Grid min="lg">
-          {shot && <SiteShot src={shot.src} href={s.links.website} host="modal.com" captured={month(shot.retrieved)} />}
+          {shot && <SiteShot src={shot.src} href={s.links.website} host={host} captured={month(shot.retrieved)} />}
         </Grid>
       </Specimen>
       <Specimen name="Crumbs · PageHead">
         <Stack gap={4}>
           <Crumbs items={[{ label: "Categories", href: "/#categories" }, { label: s.category.name, href: `/c/${s.category.slug}` }, { label: s.name }]} />
-          <PageHead lead={<Logo name={s.name} hue={s.hue} size="lg" src={s.logo} />} title={s.name} sub={s.oneLiner} end={<Button href={s.links.website} icon={ExternalLink}>modal.com</Button>} />
+          <PageHead lead={<Logo name={s.name} hue={s.hue} size="lg" src={s.logo} />} title={s.name} sub={s.oneLiner} end={<Button href={s.links.website} icon={ExternalLink}>{host}</Button>} />
         </Stack>
       </Specimen>
       <Specimen name="CategoryCard">
@@ -116,7 +136,7 @@ export async function Tracker() {
       </Specimen>
       <Specimen name="ChangeLog · a page's history from git (History card on startup, investor and person pages)">
         {(() => {
-          const h = historyOf("data/startups/modal.yaml");
+          const h = historyOf(`data/startups/${s.slug}.yaml`);
           return h ? <ChangeLog changes={h.changes} total={h.total} fullUrl={h.fullUrl} /> : <Text size="small" tone="muted">Run npm run data:history to fill this</Text>;
         })()}
       </Specimen>
@@ -169,24 +189,30 @@ export async function Tracker() {
           />
         </Card>
       </Specimen>
-      <Specimen name="PortfolioTable · investor and angel deals">
-        <Card flush>
-          <PortfolioTable label="Accel deals" rows={accel.deals.map((d) => ({ id: d.round.id, name: d.startup.name, hue: d.startup.hue, logo: d.startup.logo, href: `/s/${d.startup.slug}`, category: d.startup.category.name, round: d.round.round, date: month(d.round.date), dateKey: d.round.date, amount: d.round.amount, lead: d.lead }))} />
-        </Card>
-      </Specimen>
+      {accel && (
+        <Specimen name="PortfolioTable · investor and angel deals">
+          <Card flush>
+            <PortfolioTable label={`${accel.investor.name} deals`} rows={accel.deals.map((d) => ({ id: d.round.id, name: d.startup.name, hue: d.startup.hue, logo: d.startup.logo, href: `/s/${d.startup.slug}`, category: d.startup.category.name, round: d.round.round, date: month(d.round.date), dateKey: d.round.date, amount: d.round.amount, lead: d.lead }))} />
+          </Card>
+        </Specimen>
+      )}
       <Grid min="lg">
-        <Specimen name="ExperienceList · person page">
-          <Card>
-            <CardHead title="Experience" />
-            <ExperienceList items={brett.experience.map((e) => ({ org: e.org, title: e.role, years: e.from ? `${month(e.from)} – ${e.to ? month(e.to) : "now"}` : "", outcome: e.outcome }))} />
-          </Card>
-        </Specimen>
-        <Specimen name="EntityList · co-investors, team, alumni">
-          <Card>
-            <CardHead title="Co-investors" />
-            <EntityList items={accel.coinvestors.slice(0, 5).map((c) => ({ name: c.investor.name, href: c.investor.href, hue: c.investor.hue, logo: c.investor.logo, sub: c.investor.type === "person" ? "Angel" : "Fund", face: c.investor.type === "person", end: <Pill tone="well">{`${c.count}×`}</Pill> }))} />
-          </Card>
-        </Specimen>
+        {brett && (
+          <Specimen name="ExperienceList · person page">
+            <Card>
+              <CardHead title="Experience" />
+              <ExperienceList items={brett.experience.map((e) => ({ org: e.org, title: e.role, years: e.from ? `${month(e.from)} – ${e.to ? month(e.to) : "now"}` : "", outcome: e.outcome }))} />
+            </Card>
+          </Specimen>
+        )}
+        {accel && (
+          <Specimen name="EntityList · co-investors, team, alumni">
+            <Card>
+              <CardHead title="Co-investors" />
+              <EntityList items={accel.coinvestors.slice(0, 5).map((c) => ({ name: c.investor.name, href: c.investor.href, hue: c.investor.hue, logo: c.investor.logo, sub: c.investor.type === "person" ? "Angel" : "Fund", face: c.investor.type === "person", end: <Pill tone="well">{`${c.count}×`}</Pill> }))} />
+            </Card>
+          </Specimen>
+        )}
       </Grid>
       <Grid min="lg">
         <Specimen name="RoleTracker · search, function, location · company: save per row">

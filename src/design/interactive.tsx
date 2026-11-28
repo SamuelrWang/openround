@@ -148,28 +148,37 @@ export interface Column<R> {
   render: (row: R) => ReactNode;
 }
 
+export type Sort = { key: string; dir: "asc" | "desc" } | null;
+
+/** Rows ordered by the sort column's key: numbers subtract, anything else compares as text. */
+export function sortRows<R>(rows: R[], columns: Column<R>[], sort: Sort | undefined) {
+  const col = columns.find((c) => c.key === sort?.key);
+  if (!sort || !col?.sort) return rows;
+  const by = col.sort;
+  return [...rows].sort((a, c) => {
+    const x = by(a);
+    const y = by(c);
+    const n = typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y));
+    return sort.dir === "asc" ? n : -n;
+  });
+}
+
 /**
  * Uncontrolled: sorts and (with `pageSize`) pages its own rows. Controlled (`sort` + `onSort`, `manual`):
  * the caller has already filtered, sorted and sliced the rows, and `footer` carries its pager.
  */
-export function DataTable<R extends { id: string }>({ columns, rows, initialSort, free, label, rowHref, pageSize, sort: controlledSort, onSort, manual, footer, empty }: { columns: Column<R>[]; rows: R[]; initialSort?: { key: string; dir: "asc" | "desc" }; free?: boolean; label: string; rowHref?: (row: R) => string; pageSize?: number; sort?: { key: string; dir: "asc" | "desc" } | null; onSort?: (s: { key: string; dir: "asc" | "desc" }) => void; manual?: boolean; footer?: ReactNode; empty?: ReactNode }) {
+export function DataTable<R extends { id: string }>({ columns, rows, initialSort, free, label, rowHref, pageSize, sort: controlledSort, onSort, manual, footer, empty }: { columns: Column<R>[]; rows: R[]; initialSort?: NonNullable<Sort>; free?: boolean; label: string; rowHref?: (row: R) => string; pageSize?: number; sort?: Sort; onSort?: (s: NonNullable<Sort>) => void; manual?: boolean; footer?: ReactNode; empty?: ReactNode }) {
   const router = useRouter();
   const [ownSort, setOwnSort] = useState(initialSort);
   const sort = controlledSort === undefined ? ownSort : controlledSort ?? undefined;
   const [page, setPage] = useState(1);
-  const sorted = useMemo(() => {
-    if (manual) return rows;
-    const col = columns.find((c) => c.key === sort?.key);
-    if (!col?.sort || !sort) return rows;
-    const by = col.sort;
-    return [...rows].sort((a, c) => {
-      const x = by(a);
-      const y = by(c);
-      const n = typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y));
-      return sort.dir === "asc" ? n : -n;
-    });
-  }, [rows, columns, sort, manual]);
+  const sorted = useMemo(() => (manual ? rows : sortRows(rows, columns, sort)), [rows, columns, sort, manual]);
   const visible = !manual && pageSize ? sorted.slice((page - 1) * pageSize, page * pageSize) : sorted;
+  const openRow = (e: React.MouseEvent, href: string) => {
+    if ((e.target as HTMLElement).closest("a,button")) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) window.open(href, "_blank", "noopener");
+    else router.push(href);
+  };
 
   return (
     <div className={cx(d.tableWrap, free && d.tableWrapFree)}>
@@ -205,7 +214,7 @@ export function DataTable<R extends { id: string }>({ columns, rows, initialSort
         </thead>
         <tbody>
           {visible.map((r) => (
-            <tr key={r.id} className={cx(d.tr, rowHref && d.trLink)} onClick={rowHref ? (e) => !(e.target as HTMLElement).closest("a,button") && router.push(rowHref(r)) : undefined}>
+            <tr key={r.id} className={cx(d.tr, rowHref && d.trLink)} onClick={rowHref ? (e) => openRow(e, rowHref(r)) : undefined} onAuxClick={rowHref ? (e) => e.button === 1 && openRow(e, rowHref(r)) : undefined}>
               {columns.map((c) => (
                 <td key={c.key} className={cx(d.td, c.numeric && d.tdNum, c.muted && d.tdMuted, c.strong && d.tdStrong, c.clip && d.tdClip)}>
                   {c.render(r)}

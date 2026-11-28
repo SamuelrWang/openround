@@ -18,10 +18,10 @@ import { EmptyState, Grid, Skeleton, StageBadge, Text, type Hue, type Stage } fr
 
 const keyOf = (e: { kind: SavedKind; id: string }) => `${e.kind}\u0000${e.id}`;
 
-/** Resolve saved entries against current data; renamed startups move to their new slug in the store. */
+/** Resolve saved entries against current data; renamed startups move to their new slug in the store. "failed": the lookup did not answer. */
 function useResolved(entries: SavedEntry[]) {
   const ids = useMemo(() => entries.map(keyOf).sort().join("\n"), [entries]);
-  const [found, setFound] = useState<{ ids: string; map: Map<string, ResolvedSaved> } | null>(null);
+  const [found, setFound] = useState<{ ids: string; map: Map<string, ResolvedSaved> | "failed" } | null>(null);
   useEffect(() => {
     if (!ids) return;
     let live = true;
@@ -36,7 +36,7 @@ function useResolved(entries: SavedEntry[]) {
         for (const r of out) if (r.kind === "startup" && r.state === "live" && r.slug !== r.id) saved.rename("startup", r.id, r.slug);
         setFound({ ids, map: new Map(out.map((r) => [keyOf(r), r])) });
       })
-      .catch(() => live && setFound({ ids, map: new Map() }));
+      .catch(() => live && setFound({ ids, map: "failed" }));
     return () => {
       live = false;
     };
@@ -86,12 +86,16 @@ function Unsave({ e }: { e: SavedEntry }) {
   return <SaveToggle name={e.snap.name} size="sm" saved onChange={() => saved.remove(e.kind, e.id)} />;
 }
 
-function EntityRows({ entries, resolved }: { entries: SavedEntry[]; resolved: Map<string, ResolvedSaved> }) {
+type Resolved = Map<string, ResolvedSaved> | "failed";
+const STALE = "Couldn't refresh";
+
+function EntityRows({ entries, resolved }: { entries: SavedEntry[]; resolved: Resolved }) {
   return (
     <EntityList
       items={entries.map((e) => {
-        const r = resolved.get(keyOf(e));
         const when = <Text size="micro" tone="faint">{day(e.savedAt.slice(0, 10))}</Text>;
+        if (resolved === "failed") return { key: e.id, name: e.snap.name, href: e.kind === "startup" ? `/s/${e.id}` : `/investors/${e.id}`, hue: "well" as Hue, sub: STALE, end: when, control: <Unsave e={e} /> };
+        const r = resolved.get(keyOf(e));
         if (!r || r.state === "gone" || r.kind === "role") return { key: e.id, name: e.snap.name, hue: "well" as Hue, sub: "No longer listed", end: when, control: <Unsave e={e} /> };
         return {
           key: e.id,
@@ -114,10 +118,11 @@ function EntityRows({ entries, resolved }: { entries: SavedEntry[]; resolved: Ma
   );
 }
 
-function RoleRows({ entries, resolved }: { entries: SavedEntry[]; resolved: Map<string, ResolvedSaved> }) {
+function RoleRows({ entries, resolved }: { entries: SavedEntry[]; resolved: Resolved }) {
   return (
     <List>
       {entries.map((e) => {
+        if (resolved === "failed") return <RoleItem key={e.id} title={e.snap.name} team={e.snap.team ?? ""} location={e.snap.location ?? ""} remote={!!e.snap.remote} url={e.id} seen={STALE} company={e.snap.startup ? { name: e.snap.startup, hue: "well" } : undefined} save={<Unsave e={e} />} />;
         const r = resolved.get(keyOf(e));
         if (r?.kind === "role" && r.state !== "gone")
           return <RoleItem key={e.id} title={r.title} team={r.team} location={r.location} remote={r.remote} url={r.url} seen={month(r.firstSeen)} closed={r.state === "closed"} company={r.startup ? { name: r.startup.name, hue: r.startup.hue as Hue, logo: r.startup.logo } : e.snap.startup ? { name: e.snap.startup, hue: "well" } : undefined} save={<Unsave e={e} />} />;
