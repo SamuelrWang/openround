@@ -6,12 +6,11 @@
  * filtered by type and by the categories they actually back (computed from rounds), and a people list filtered
  * by role.
  */
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { SearchX } from "lucide-react";
-import { DataTable, FilterField, Pagination, Segmented, ToggleChips, type Column } from "./interactive";
-import b from "./base.module.css";
-import d from "./data.module.css";
+import { DataTable, FilterField, Segmented, sortRows, ToggleChips, type Column } from "./interactive";
+import { Pager, useListState } from "./list-state";
 import s from "./surfaces.module.css";
 import { Button, cx, EmptyState, Identity, Text, type Hue } from "./ui";
 
@@ -48,58 +47,6 @@ export interface PersonRow {
   operator: boolean;
   companies: number;
   deals: number;
-}
-
-const SIZES = ["10", "25", "50"] as const;
-const DEFAULT_SIZE = "25";
-type Sort = { key: string; dir: "asc" | "desc" } | null;
-
-/** Search, sort, page size and page, kept in the URL alongside the caller's own filters. */
-function useListState(extra: Record<string, string>) {
-  const sp = useSearchParams();
-  const [q, setQ] = useState(sp.get("q") ?? "");
-  const [sort, setSort] = useState<Sort>(() => {
-    const [key, dir] = (sp.get("sort") ?? "").split(".");
-    return key && (dir === "asc" || dir === "desc") ? { key, dir } : null;
-  });
-  const [size, setSize] = useState<(typeof SIZES)[number]>(() => ((SIZES as readonly string[]).includes(sp.get("size") ?? "") ? (sp.get("size") as (typeof SIZES)[number]) : DEFAULT_SIZE));
-  const [page, setPage] = useState(() => Math.max(1, Number(sp.get("page")) || 1));
-  const extraKey = JSON.stringify(extra);
-  useEffect(() => {
-    const p = new URLSearchParams();
-    if (q) p.set("q", q);
-    for (const [k, v] of Object.entries(JSON.parse(extraKey) as Record<string, string>)) if (v) p.set(k, v);
-    if (sort) p.set("sort", `${sort.key}.${sort.dir}`);
-    if (size !== DEFAULT_SIZE) p.set("size", size);
-    if (page > 1) p.set("page", String(page));
-    const qs = p.toString();
-    window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
-  }, [q, extraKey, sort, size, page]);
-  return { sp, q, setQ, sort, setSort, size, setSize, page, setPage };
-}
-
-function sortRows<R>(rows: R[], columns: Column<R>[], sort: Sort) {
-  const col = columns.find((c) => c.key === sort?.key);
-  if (!sort || !col?.sort) return rows;
-  const by = col.sort;
-  return [...rows].sort((a, c) => {
-    const x = by(a);
-    const y = by(c);
-    const n = typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y));
-    return sort.dir === "asc" ? n : -n;
-  });
-}
-
-function Pager({ total, per, page, pages, size, onSize, onPage }: { total: number; per: number; page: number; pages: number; size: (typeof SIZES)[number]; onSize: (v: (typeof SIZES)[number]) => void; onPage: (n: number) => void }) {
-  return (
-    <div className={d.tablePager}>
-      <span className={cx(b.small, b.toneMuted)}>{total ? `${((page - 1) * per + 1).toLocaleString("en-US")}–${Math.min(page * per, total).toLocaleString("en-US")} of ${total.toLocaleString("en-US")}` : "0 of 0"}</span>
-      <div className={cx(b.row, b.g3, b.wrap)}>
-        <Segmented label="Rows per page" options={SIZES} value={size} onChange={onSize} />
-        {pages > 1 && <Pagination key={`${pages}-${per}`} pages={pages} page={page} onChange={onPage} />}
-      </div>
-    </div>
-  );
 }
 
 function Paged<R extends { id: string }>({ label, columns, rows, state, rowHref, noun, onClear }: { label: string; columns: Column<R>[]; rows: R[]; state: ReturnType<typeof useListState>; rowHref: (r: R) => string; noun: string; onClear: () => void }) {
@@ -143,14 +90,14 @@ export function InvestorExplorer({ rows, categories, label }: { rows: FirmRow[];
   const state = useListState({ type: kind === "All" ? "" : kind, sector: sector.join(",") });
   const { q, setQ, setPage } = state;
 
-  const inSector = (r: FirmRow) => sector.reduce((n, c) => n + (r.mix.find(([x]) => x === c)?.[1] ?? 0), 0);
+  const inSector = useCallback((r: FirmRow) => sector.reduce((n, c) => n + (r.mix.find(([x]) => x === c)?.[1] ?? 0), 0), [sector]);
   const columns = useMemo<Column<FirmRow>[]>(
     () => [
       { key: "name", label: "Firm", sort: (r) => r.name, render: (r) => <Identity name={r.name} hue={r.hue} logo={r.logo} sub={r.sub} size="sm" href={r.href} /> },
       {
         key: "backs",
         label: sector.length ? "In these sectors" : "Leans toward",
-        sort: sector.length ? (r) => r.mix.filter(([c]) => sector.includes(c)).reduce((n, [, v]) => n + v, 0) : undefined,
+        sort: sector.length ? inSector : undefined,
         clip: true,
         render: (r) => {
           const top = [...r.mix.filter(([c]) => sector.includes(c)), ...r.mix.filter(([c]) => !sector.includes(c))].slice(0, 2);
@@ -161,7 +108,7 @@ export function InvestorExplorer({ rows, categories, label }: { rows: FirmRow[];
       { key: "rounds", label: "Rounds", numeric: true, strong: true, sort: (r) => r.rounds, render: (r) => count(r.rounds) },
       { key: "leads", label: "Led", numeric: true, muted: true, sort: (r) => r.leads, render: (r) => count(r.leads) },
     ],
-    [sector, name],
+    [sector, name, inSector],
   );
 
   const matches = (r: FirmRow) => words(q).every((w) => r.name.toLowerCase().includes(w) || r.sub.toLowerCase().includes(w));

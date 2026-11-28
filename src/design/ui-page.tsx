@@ -41,11 +41,6 @@ export function SectionHead({ title, count, end }: { title: string; count?: Reac
   );
 }
 
-/** Filters, sort and view controls in one wrapping line. */
-export function Toolbar({ children }: { children: ReactNode }) {
-  return <div className={cx(b.row, b.g3, b.wrap)}>{children}</div>;
-}
-
 export function Card({ size = "md", flush, href, children }: { size?: "sm" | "md" | "lg"; flush?: boolean; href?: string; children: ReactNode }) {
   const className = cx(s.card, size === "sm" && s.cardSm, size === "lg" && s.cardLg, flush && s.cardFlush, href && s.cardLink);
   return href ? (
@@ -234,8 +229,7 @@ export function Facts({ items }: { items: { label: string; value: ReactNode; lon
   );
 }
 
-/** Outbound links (website, socials, careers) as hugging chips. Blank hrefs are skipped. */
-/** Outbound links. `tiles`: each link's mark above its label (dossier header); default: chips with an arrow. */
+/** Outbound links (website, socials, careers); blank hrefs are skipped. `tiles`: each link's mark above its label (dossier header); default: hugging chips with an arrow. */
 export function ExternalLinks({ links, label, tiles }: { links: { label: string; href?: string; icon?: ComponentType<{ className?: string }> }[]; label: string; tiles?: boolean }) {
   const shown = links.filter((l): l is typeof l & { href: string } => !!l.href);
   if (!shown.length) return null;
@@ -275,8 +269,7 @@ export function SiteShot({ src, href, host, captured }: { src?: string | null; h
   );
 }
 
-/** The home hero: an ink panel with display type, the main search, jump-in chips and a data motif. */
-/** `foot` sits below the ink hero and overlaps its bottom edge (the connect card). */
+/** The home hero: an ink panel with display type, the main search, jump-in chips and a data motif. `foot` sits below it and overlaps its bottom edge (the connect card). */
 export function Hero({ eyebrow, title, search, chips, art, foot }: { eyebrow: ReactNode; title: ReactNode; search: ReactNode; chips?: ReactNode; art?: ReactNode; foot?: ReactNode }) {
   const hero = (
     <section className={cx(s.hero, !!foot && s.heroHasFoot)}>
