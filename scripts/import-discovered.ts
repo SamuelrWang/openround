@@ -12,6 +12,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { loadStore } from "../src/data/store";
+import { host, slug } from "./lib/doc";
 import { arg } from "./lib/http";
 import { clean, dataPath, today, writeStartup } from "./lib/yaml";
 
@@ -62,13 +63,6 @@ const HEDGED = /unverified|search results? only|search result title|not opened|n
 const RENAME = /^(Renamed|Rebranded|Pivoted)/i;
 const exitEvidence = (note: string | null) => !!note && EXIT.test(note) && EVIDENCE.test(note) && !HEDGED.test(note) && !RENAME.test(note);
 
-const host = (u?: string | null) => {
-  try {
-    return u ? new URL(u).host.replace(/^www\./, "").toLowerCase() : "";
-  } catch {
-    return "";
-  }
-};
 /** Notes sometimes follow the URL ("https://a.com (redirects to …)"): keep the URL only. */
 const firstUrl = (s: string | null) => {
   const u = s?.trim().split(/\s+/)[0] ?? "";
@@ -91,7 +85,6 @@ export function nameSlug(name: string, website: string, category: string, taken:
   while (taken.has(`${base}-${n}`) || existsSync(dataPath("startups", `${base}-${n}.yaml`))) n++;
   return `${base}-${n}`;
 }
-const slug = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
 const { store } = loadStore();
 const cats = new Set(store.categories.map((c) => c.id));
@@ -141,6 +134,12 @@ for (const e of cleaned) {
     log.held++;
     continue;
   }
+  const via = (e.found_via ?? []).filter((v) => firstUrl(v.url)).map((v) => ({ label: v.source, url: firstUrl(v.url)!, retrieved: /^\d{4}-\d{2}-\d{2}$/.test(v.retrieved ?? "") ? v.retrieved! : now }));
+  if (!via.length) {
+    held.push({ ...e, held_reason: "no found_via page" });
+    log.held++;
+    continue;
+  }
   const h = host(website);
   if (trackedHosts.has(h)) {
     log.alreadyTracked.push(`${e.name} (${h})`);
@@ -172,12 +171,6 @@ for (const e of cleaned) {
     founded = fy;
     e.founded_source = fs;
     fieldSources.founded = key(e.founded_source, `${e.name} — founding year`);
-  }
-  const via = (e.found_via ?? []).filter((v) => firstUrl(v.url)).map((v) => ({ label: v.source, url: firstUrl(v.url)!, retrieved: /^\d{4}-\d{2}-\d{2}$/.test(v.retrieved ?? "") ? v.retrieved! : now }));
-  if (!via.length) {
-    held.push({ ...e, held_reason: "no found_via page" });
-    log.held++;
-    continue;
   }
 
   const doc = clean({

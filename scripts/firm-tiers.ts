@@ -142,9 +142,12 @@ for (const id of ids) {
   const text = readFileSync(path, "utf8");
   const d = parseDocument(text);
   const root = d.contents as YAMLMap;
-  const inv = plain(root) as { links?: { website?: string }; funds?: { size_usd_m?: number; source: string }[]; aum_usd_m?: number; portfolio_url?: string };
+  const inv = plain(root) as { links?: { website?: string }; funds?: { size_usd_m?: number; source: string }[]; aum_usd_m?: number; portfolio_url?: string; reputation_tier?: number; tier_source?: string; sources?: Record<string, { url: string }> };
   const f = firmOf.get(id);
   const rank = f?.via.map((v) => ({ v, r: rankingOf(v) })).find((x) => x.r);
+  // No ranking in this staging dir: a stored tier 1 whose tier_source is still a curated ranking stays.
+  const storedUrl = inv.tier_source ? inv.sources?.[inv.tier_source]?.url : undefined;
+  const storedRank = !rank && inv.reputation_tier === 1 && storedUrl ? rankingOf({ source: "", url: storedUrl, retrieved: "" }) : undefined;
   const l = led.get(id) ?? 0;
   const n = inRounds.get(id) ?? 0;
   const fund = (inv.funds ?? []).find((x) => (x.size_usd_m ?? 0) >= 100);
@@ -155,6 +158,10 @@ for (const id of ids) {
     tier = 1;
     tierSource = sourceKey(d, { source_url: rank.v.url, source_title: rank.v.source, publisher: rank.r!.name, source_kind: "press", retrieved: rank.v.retrieved, confidence: "high" });
     reason = `on ${rank.r!.name}`;
+  } else if (storedRank) {
+    tier = 1;
+    tierSource = inv.tier_source;
+    reason = `on ${storedRank.name}`;
   } else if (l >= 3 || n >= 8) {
     tier = 2;
     reason = `computed from data/startups: led ${l} rounds, in ${n}`;

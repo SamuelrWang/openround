@@ -4,7 +4,7 @@
  * check kept. Dropped items and items no batch covered (added after batching) are removed; the collector
  * re-adds coverage with its stricter guard. Log of every removal: data/_staging/news-check/removed.json.
  */
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { loadStore } from "../../src/data/store";
 import { writeNews } from "../lib/yaml";
@@ -15,6 +15,10 @@ const keep = new Set<string>();
 const judged = new Set<string>();
 // Verdicts are per item id; the same article can sit under two companies, so key by company + id via the batch.
 for (const f of readdirSync(join(DIR, "results")).filter((x) => x.endsWith(".json"))) {
+  if (!existsSync(join(DIR, "batches", f))) {
+    console.warn(`skip results/${f}: no batches/${f} (stale verdicts from an older batching)`);
+    continue;
+  }
   const r = JSON.parse(readFileSync(join(DIR, "results", f), "utf8")) as { keep: string[]; drop: string[] };
   const batch = JSON.parse(readFileSync(join(DIR, "batches", f), "utf8")) as { companies: { id: string; items: { id: string }[] }[] };
   const k = new Set(r.keep);

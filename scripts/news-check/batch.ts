@@ -2,11 +2,13 @@
  * npx tsx scripts/news-check/batch.ts
  * Splits every collected news headline into batches for the relevance check: data/_staging/news-check/batches/bNNN.json,
  * ~700 headlines each, a company never split across batches. Each company carries what an agent needs to tell
- * it apart from namesakes: one-liner, website, category, tags, founders. Results go to .../results/bNNN.json.
+ * it apart from namesakes: one-liner, website, category, tags, founders. Results go to .../results/bNNN.json
+ * (cleared here: re-batching means re-checking every batch before apply.ts).
  */
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { loadStore } from "../../src/data/store";
+import { host } from "../lib/doc";
 
 const DIR = join("data", "_staging", "news-check");
 const PER = 700;
@@ -14,7 +16,6 @@ const { store } = loadStore();
 const cats = new Map(store.categories.map((c) => [c.id, c.name]));
 const people = new Map(store.people.map((p) => [p.id, p.name]));
 const startups = new Map(store.startups.map((s) => [s.id, s]));
-const host = (u?: string) => (u ? u.replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, "") : "");
 
 type Company = { id: string; name: string; one_liner: string; website: string; category: string; tags: string[]; founders: string[]; items: { id: string; headline: string; outlet: string }[] };
 const companies: Company[] = [];
@@ -34,7 +35,9 @@ for (const n of store.news) {
 }
 companies.sort((a, b) => a.id.localeCompare(b.id));
 
+// Batch numbers shift when news is added, so old verdicts would pair with the wrong companies: re-batching clears them.
 rmSync(join(DIR, "batches"), { recursive: true, force: true });
+rmSync(join(DIR, "results"), { recursive: true, force: true });
 mkdirSync(join(DIR, "batches"), { recursive: true });
 mkdirSync(join(DIR, "results"), { recursive: true });
 let batch: Company[] = [];

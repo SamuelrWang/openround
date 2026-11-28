@@ -11,11 +11,11 @@
  *   · appends candidates to data/candidates/<category>.yaml and writes verify results to verify.md
  * Writes summary.md next to the staging files. Run `npm run data:check` afterwards.
  */
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { isMap, isSeq, parse as parseYaml, parseDocument, type Document, YAMLMap, YAMLSeq } from "yaml";
 import { INVESTOR_KEY_ORDER, InvestorFile } from "../src/data/files";
-import { get, host, insertKey, normName, plain, replaceBatchFounded, same, slug, sourceKey, type Prov } from "./lib/doc";
+import { addReview, collectNotes, get, host, insertKey, normName, plain, replaceBatchFounded, same, sameRoundDate, slug, sourceKey, type Prov } from "./lib/doc";
 import { altLine, beats, pickBest, provOf, type PickCtx } from "./lib/pick";
 import { promoteDoc, recheckTracked } from "./lib/promote";
 import { StagingFile, type StagingDoc } from "../src/data/staging";
@@ -85,11 +85,17 @@ function newDoc(path: string, schema: string, value: Record<string, unknown>) {
 }
 
 /* 2. Investor and person resolution */
-const investorBy = { host: new Map<string, string>(), name: new Map<string, string>() };
+// A host shared by several investor files (m12.vc: m12, m12-github-fund, microsoft) never resolves by itself.
+const investorBy = { host: new Map<string, Set<string>>(), name: new Map<string, string>() };
+const addHost = (h: string, id: string) => {
+  if (h) investorBy.host.set(h, (investorBy.host.get(h) ?? new Set()).add(id));
+};
 for (const i of store.investors) {
   investorBy.name.set(normName(i.name), i.id);
-  if (i.links.website) investorBy.host.set(host(i.links.website), i.id);
+  if (i.links.website) addHost(host(i.links.website), i.id);
 }
+/** Review lines raised while resolving parties; the startup or firm being merged drains them into its review list. */
+const pendingReview: string[] = [];
 // Folded duplicates (data/investor-aliases.yaml): an old name resolves to the firm it was folded into, never a new file.
 {
   const aliasPath = dataPath("investor-aliases.yaml");
@@ -105,34 +111,51 @@ for (const p of store.people) {
 }
 const taken = new Set([...store.investors.map((i) => i.id), ...store.people.map((p) => p.id), ...store.startups.map((s) => s.id)]);
 const freshId = (name: string) => {
-  let id = slug(name) || "unnamed";
-  for (let n = 2; taken.has(id); n++) id = `${slug(name)}-${n}`;
+  const base = slug(name) || "unnamed";
+  let id = base;
+  for (let n = 2; taken.has(id); n++) id = `${base}-${n}`;
   taken.add(id);
   return id;
 };
 
 function resolveOrg(p: Party, prov: Prov) {
-  const id = (p.website && investorBy.host.get(host(p.website))) || investorBy.name.get(normName(p.name));
-  if (id) return id;
+  const h = p.website ? host(p.website) : "";
+  const byHost = h ? investorBy.host.get(h) : undefined;
+  const byName = investorBy.name.get(normName(p.name));
+  if (byHost?.size === 1) return [...byHost][0];
+  if (byHost && byHost.size > 1) {
+    if (byName && byHost.has(byName)) return byName;
+  } else if (byName) return byName;
   const nid = freshId(p.name);
+  if (byHost && byHost.size > 1) {
+    pendingReview.push(`ambiguous investor: ${p.name} (${p.website}) shares host ${h} with ${[...byHost].join(", ")}; created investors/${nid}, fold it if it is one of those`);
+    notes.push(`investors/${nid}: host ${h} shared by ${[...byHost].join(", ")}, created new instead of guessing; check it`);
+  }
   const d = newDoc(dataPath("investors", `${nid}.yaml`), "investor.schema.json", { id: nid, name: p.name, type: p.type ?? "other", ...(p.website ? { links: { website: p.website } } : {}), source: "first-seen", confidence: prov.confidence === "high" ? "high" : "medium", sources: {} });
   const k = sourceKey(d, prov);
   (d.contents as YAMLMap).set("source", k);
   investorBy.name.set(normName(p.name), nid);
-  if (p.website) investorBy.host.set(host(p.website), nid);
+  addHost(h, nid);
   if (!p.type) notes.push(`investors/${nid}.yaml: type not given, set to "other"; check it`);
   created.investors++;
   return nid;
 }
 function resolvePerson(name: string, linkedin: string | undefined, headline: string, prov: Prov) {
-  const id = (linkedin && personBy.linkedin.get(linkedin.replace(/\/$/, "").toLowerCase())) || personBy.name.get(normName(name));
+  // A LinkedIn that matches nobody is a different human, even when the name matches someone.
+  const li = linkedin?.replace(/\/$/, "").toLowerCase();
+  const byName = personBy.name.get(normName(name));
+  const id = li ? personBy.linkedin.get(li) : byName;
   if (id) return id;
   const nid = freshId(name);
+  if (li && byName) {
+    pendingReview.push(`person: ${name} (${linkedin}) matches people/${byName} by name only; created people/${nid}, fold them if they are the same person`);
+    notes.push(`people/${nid}: same name as people/${byName} but LinkedIn ${linkedin} matches nobody, created new; check it`);
+  }
   const d = newDoc(dataPath("people", `${nid}.yaml`), "person.schema.json", { id: nid, name, headline, source: "role", confidence: prov.confidence === "high" ? "high" : "medium", sources: {} });
   const k = sourceKey(d, prov);
   (d.contents as YAMLMap).set("source", k);
-  personBy.name.set(normName(name), nid);
-  if (linkedin) personBy.linkedin.set(linkedin.replace(/\/$/, "").toLowerCase(), nid);
+  if (!byName) personBy.name.set(normName(name), nid);
+  if (li) personBy.linkedin.set(li, nid);
   created.people++;
   return nid;
 }
@@ -143,10 +166,13 @@ type FieldFact = { value: unknown } & Prov;
 const staged = new Map<string, { name: string; fields: Map<string, FieldFact[]>; s: StagingDoc["startups"][number][]; category?: string }>();
 for (const d of docs)
   for (const s of d.startups) {
-    const e = staged.get(s.id) ?? { name: s.name, fields: new Map<string, FieldFact[]>(), s: [] as StagingDoc["startups"][number][], category: d.category };
+    // An old (renamed) slug from data/redirects.yaml merges into the current file.
+    const id = store.redirects[s.id] ?? s.id;
+    if (id !== s.id) notes.push(`startups/${s.id}: redirected to ${id} (data/redirects.yaml), merged there`);
+    const e = staged.get(id) ?? { name: s.name, fields: new Map<string, FieldFact[]>(), s: [] as StagingDoc["startups"][number][], category: d.category };
     e.s.push(s);
     for (const [k, f] of Object.entries(s.fields)) if (f) e.fields.set(k, [...(e.fields.get(k) ?? []), f as FieldFact]);
-    staged.set(s.id, e);
+    staged.set(id, e);
   }
 /** URLs compare after normalising: lower-case host, no default port, no trailing slash; for a website, www. is the bare domain. */
 function normUrl(v: string, website = false) {
@@ -168,19 +194,6 @@ const PERSON_ORDER = ["id", "name", "headline", "location", "links", "source", "
 const LINK_FIELDS = new Set(["website", "careers", "x", "linkedin", "github", "youtube"]);
 const REQUIRED_NEW = ["website", "one_liner", "description", "category", "stage"];
 
-/** Appends lines to a startup's review list (no duplicates). */
-function addReview(d: Document, root: YAMLMap, lines: Iterable<string>) {
-  const list = [...lines];
-  if (!list.length) return;
-  let review = get(root, "review") as YAMLSeq | undefined;
-  if (!isSeq(review)) {
-    insertKey(d, root, "review", []);
-    review = get(root, "review") as YAMLSeq;
-    review.flow = false;
-  }
-  const have = new Set(review.items.map((it) => String(plain(it))));
-  for (const t of list) if (!have.has(t)) review.items.push(d.createNode(t));
-}
 const investorHosts = new Set(store.investors.map((i) => (i.links.website ? host(i.links.website) : "")).filter(Boolean));
 
 /* 4. Startups */
@@ -247,7 +260,7 @@ for (const [id, e] of staged) {
       if (sameValue(existing, f.value, k === "website")) continue;
       const field = inLinks ? `links.${k}` : k;
       const fsKey = plain((get(root, "field_sources") as YAMLMap | undefined)?.get?.(field)) as string | undefined;
-      const cur = provOf(plain(get(root, "sources")) as Record<string, { url: string; kind?: string; publisher?: string }>, fsKey);
+      const cur = provOf(plain(get(root, "sources")) as Record<string, { url: string; kind?: string; publisher?: string }>, fsKey ?? (plain(get(root, "source")) as string | undefined));
       if (cur && beats(f, cur, ctx)) {
         target.set(k, f.value);
         fieldSources().set(field, sourceKey(d, f));
@@ -271,26 +284,9 @@ for (const [id, e] of staged) {
   touched.add(id);
 
   // Verify notes (per startup and per fact) → review list. Never rendered.
-  const noteTexts = new Set<string>();
-  const walk = (v: unknown): void => {
-    if (Array.isArray(v)) v.forEach(walk);
-    else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) {
-      if (k === "notes" && Array.isArray(x)) for (const n of x as { text: string; source_url?: string }[]) noteTexts.add(`note: ${n.text}${n.source_url ? ` (${n.source_url})` : ""}`);
-      else walk(x);
-    }
-  };
-  e.s.forEach(walk);
+  const noteTexts = collectNotes(e.s);
   alts.forEach((a) => noteTexts.add(a));
-  if (noteTexts.size) {
-    let review = get(root, "review") as YAMLSeq | undefined;
-    if (!isSeq(review)) {
-      insertKey(d, root, "review", []);
-      review = get(root, "review") as YAMLSeq;
-      review.flow = false;
-    }
-    const have = new Set(review.items.map((it) => String(plain(it))));
-    for (const t of noteTexts) if (!have.has(t)) review.items.push(d.createNode(t));
-  }
+  addReview(d, root, noteTexts);
 
   for (const s of e.s) {
     // Rounds: match by round + date (or round + month); insert new ones in date order, add missing participants
@@ -304,7 +300,7 @@ for (const [id, e] of staged) {
       const others = r.investors.map((p) => resolveParty(p, r)).filter((x) => !leads.includes(x));
       const match = rounds!.items.find((it) => {
         const v = plain(it) as { round: string; date: string };
-        return v.round === r.round && (v.date === r.date || v.date.slice(0, 7) === r.date.slice(0, 7));
+        return v.round === r.round && sameRoundDate(v.date, r.date);
       }) as YAMLMap | undefined;
       if (match) {
         const v = plain(match) as { amount_usd_m?: number; valuation_usd_m?: number; leads?: string[]; investors?: string[] };
@@ -411,6 +407,7 @@ for (const [id, e] of staged) {
       inserted.programs++;
     }
   }
+  addReview(d, root, pendingReview.splice(0));
 }
 
 /* 4b. Firms (job enrich-firm): facts into existing data/investors files. Insert missing, never reformat; a differing
@@ -552,25 +549,7 @@ for (const doc0 of docs)
       firmStats.team++;
     }
     // Notes and alt: lines → the firm's review list (never shown).
-    const lines = new Set<string>(alts);
-    const walk = (v: unknown): void => {
-      if (Array.isArray(v)) v.forEach(walk);
-      else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) {
-        if (k === "notes" && Array.isArray(x)) for (const n of x as { text: string; source_url?: string }[]) lines.add(`note: ${n.text}${n.source_url ? ` (${n.source_url})` : ""}`);
-        else walk(x);
-      }
-    };
-    walk(f);
-    if (lines.size) {
-      let review = get(root, "review") as YAMLSeq | undefined;
-      if (!isSeq(review)) {
-        insertKey(d, root, "review", [], INVESTOR_KEY_ORDER);
-        review = get(root, "review") as YAMLSeq;
-      }
-      review.flow = false;
-      const have = new Set(review.items.map((it) => String(plain(it))));
-      for (const t of lines) if (!have.has(t)) review.items.push(d.createNode(t));
-    }
+    addReview(d, root, collectNotes(f, new Set([...alts, ...pendingReview.splice(0)])), INVESTOR_KEY_ORDER);
   }
 
 /* 5. Candidates */
@@ -618,8 +597,8 @@ if (discovery.length) {
   }
   const queue = [...seen.values()];
   queued = queue.filter((q) => !q.already_tracked).length;
-  writeFileSync(join(dir, "enrich-queue.json"), `${JSON.stringify(queue, null, 2)}\n`);
-  notes.push(`discovery: ${discovery.length} entries → ${queue.length} unique, ${queued} to enrich (${queue.filter((q) => q.needs_site_check).length} flagged needs_site_check), written to enrich-queue.json`);
+  if (!dry) writeFileSync(join(dir, "enrich-queue.json"), `${JSON.stringify(queue, null, 2)}\n`);
+  notes.push(`discovery: ${discovery.length} entries → ${queue.length} unique, ${queued} to enrich (${queue.filter((q) => q.needs_site_check).length} flagged needs_site_check)${dry ? "" : ", written to enrich-queue.json"}`);
 }
 
 /* 6c. Promote: a touched discovered startup that now meets the inclusion rules becomes tracked; one that
@@ -664,9 +643,14 @@ const summary = [
   ...(promotion.held.length ? ["## Not promoted", ...promotion.held.map((n) => `- ${n}`), ""] : []),
   ...(notes.length ? ["## Notes", ...notes.map((n) => `- ${n}`)] : []),
 ].join("\n");
-writeFileSync(join(dir, "summary.md"), `${summary}\n`);
-writeFileSync(join(dir, "conflicts.md"), `# Conflicts in ${run}\n\nNothing below was written. Resolve each by hand with the higher-priority source (docs/RESEARCH.md).\n\n${conflicts.join("\n") || "None."}\n`);
-if (verify.length) writeFileSync(join(dir, "verify.md"), `# Verify results for ${run}\n\n${verify.join("\n")}\n`);
+if (!dry) {
+  writeFileSync(join(dir, "summary.md"), `${summary}\n`);
+  // conflicts.md is the record later scripts replay (reapply-founded, backfill-conflicts): a re-run appends, never replaces.
+  const cpath = join(dir, "conflicts.md");
+  if (existsSync(cpath)) appendFileSync(cpath, `\n## Re-run ${now}\n\n${conflicts.join("\n") || "None."}\n`);
+  else writeFileSync(cpath, `# Conflicts in ${run}\n\nNothing below was written. Resolve each by hand with the higher-priority source (docs/RESEARCH.md).\n\n${conflicts.join("\n") || "None."}\n`);
+  if (verify.length) writeFileSync(join(dir, "verify.md"), `# Verify results for ${run}\n\n${verify.join("\n")}\n`);
+}
 console.log(summary);
 console.log(recallReport(recall(loadStore().store, readDiscovery(process.cwd(), dir), readCanaries())));
 console.log(`Next: npm run data:check`);

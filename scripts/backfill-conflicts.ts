@@ -9,9 +9,9 @@
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { isMap, isSeq, parseDocument, type Document, type YAMLMap, type YAMLSeq } from "yaml";
+import { isMap, parseDocument, type Document, type YAMLMap, type YAMLSeq } from "yaml";
 import { loadStore } from "../src/data/store";
-import { get, host, insertKey, plain, sourceKey, type Prov } from "./lib/doc";
+import { addReview, get, host, insertKey, plain, sameRoundDate, sourceKey, type Prov } from "./lib/doc";
 import { altLine, beats, pickBest, provOf, type PickCtx } from "./lib/pick";
 import { dataPath } from "./lib/yaml";
 
@@ -33,17 +33,7 @@ const doc = (id: string) => {
 const stats = { filled: 0, replaced: 0, kept: 0, rounds: 0, noSource: 0 };
 const done = new Set<string>();
 
-function review(d: Document, lines: string[]) {
-  const root = d.contents as YAMLMap;
-  let r = get(root, "review") as YAMLSeq | undefined;
-  if (!isSeq(r)) {
-    insertKey(d, root, "review", []);
-    r = get(root, "review") as YAMLSeq;
-    r.flow = false;
-  }
-  const have = new Set(r.items.map((x) => String(plain(x))));
-  for (const l of lines) if (!have.has(l)) r.items.push(d.createNode(l));
-}
+const review = (d: Document, lines: string[]) => addReview(d, d.contents as YAMLMap, lines);
 
 function applyField(id: string, k: string, candidates: Fact[]) {
   const d = doc(id);
@@ -92,7 +82,7 @@ function applyRound(id: string, r: Round, label: "amount" | "valuation") {
   const key = label === "amount" ? "amount_usd_m" : "valuation_usd_m";
   const match = rounds?.items.find((it) => {
     const v = plain(it) as { round: string; date: string };
-    return v.round === r.round && (v.date === r.date || v.date.slice(0, 7) === r.date.slice(0, 7));
+    return v.round === r.round && sameRoundDate(v.date, r.date);
   }) as YAMLMap | undefined;
   if (!match || r[key] === undefined) return;
   const v = plain(match) as { source?: string; confidence?: "high" | "medium" | "low" } & Record<string, unknown>;
