@@ -16,6 +16,7 @@ logo:
   file: logos/startups/framer.png
   source_url: https://framerusercontent.com/images/aXvo6HfUhqvR7oFjFL8b4AcyGfg.png
   retrieved: 2026-11-18
+valuation_usd_m: 2000
 links:
   website: https://www.framer.com/
   careers: https://www.framer.com/careers/
@@ -31,13 +32,15 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: Pre-2016 per company page; one search result (not opened) says 2015."
-  - "note: Article states a $2 billion valuation without pre/post basis; not recorded."
-  - "note: Exact 2023 date not on opened page."
+  - "note: Article and about page state a $2 billion valuation without pre/post basis; valuation_basis omitted on the round. (https://www.techcrunch.com/2025/08/28/no-code-website-builder-framer-reaches-2b-valuation/)"
+  - "note: Series C blog metadata shows a later date; body says Published Sep 28, 2023. A search snippet (ZoomInfo, not opened) names Accel and Atomico as leads; company post says Meritech. (https://www.framer.com/blog/series-c/)"
+  - "note: Series C post lists 'Foundation' among investors; match to Foundation Capital unverified, so not entered as an investor id. (https://www.framer.com/blog/series-c/)"
   - "note: About page lists both Koen Bok and Jorn van Dijk as Co-founder and CEO."
   - "note: Page says launched in 2014 and that the founders' story started earlier at Sofa."
   - "not promoted: pre-2016 (founded 2014)"
 field_sources:
   founded: framer
+  valuation_usd_m: framer
   description: framer-com
   links.careers: framer-com
 people:
@@ -62,14 +65,23 @@ rounds:
     source: techcrunch-2025-08
     confidence: high
   - round: Series C
-    date: "2023"
+    date: 2023-09-28
     amount_usd_m: 27
     leads:
       - meritech-capital
-    investors: []
-    source: techcrunch-2025-08
-    confidence: medium
+    investors:
+      - atomico
+      - accel
+    source: framer-series-c
+    confidence: high
 sources:
+  framer-series-c:
+    url: https://www.framer.com/blog/series-c/
+    title: Framer's $27M Series C
+    publisher: Framer
+    kind: company
+    published: 2023-09-28
+    retrieved: 2026-11-28
   framer-com:
     url: https://www.framer.com/
     title: Framer — one-liner source

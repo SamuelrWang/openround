@@ -18,6 +18,7 @@ exit:
   note: will shut down its service at the end of May.
   source: the-register-2025-03
   confidence: high
+total_raised_usd_m: 57
 links:
   website: https://faunadb.org/
   github: https://github.com/fauna/faunadb
@@ -37,7 +38,9 @@ review:
   - "note: Source is a co-founder's personal archive, not the company site."
   - "not promoted: exited (shut-down)"
   - "not promoted: pre-2016 (founded 2012)"
+  - "note: Search snippets say TechCrunch/Crunchbase call the 2020 round an extension of the 2017 Series A; GeekWire gives no series label, so it stays Other. (https://www.geekwire.com/2020/madrona-leads-27m-round-twitter-vets-fauna-database-startup-bob-muglia-named-chairman/)"
 field_sources:
+  total_raised_usd_m: geekwire-2020-07
   founded: evan-weaver
   status: the-register-2025-03
   description: faunadb-org
@@ -55,12 +58,21 @@ people:
     confidence: medium
 rounds:
   - round: Other
-    date: "2020"
+    date: 2020-07-01
     amount_usd_m: 27
-    leads: []
-    investors: []
-    source: the-register-2025-03
-    confidence: medium
+    leads:
+      - madrona
+    investors:
+      - addition
+      - gv
+      - crv
+      - tom-preston-werner
+      - roger-bamford
+      - robin-vasan
+      - cohort-ventures
+      - avg
+    source: geekwire-2020-07
+    confidence: high
   - round: Series A
     date: 2017-09-14
     amount_usd_m: 25
@@ -78,6 +90,13 @@ rounds:
     source: pr-newswire-2017-09
     confidence: high
 sources:
+  geekwire-2020-07:
+    url: https://www.geekwire.com/2020/madrona-leads-27m-round-twitter-vets-fauna-database-startup-bob-muglia-named-chairman/
+    title: Madrona leads $27M round for Twitter vets' Fauna database startup
+    publisher: GeekWire
+    kind: press
+    published: 2020-07-01
+    retrieved: 2026-11-28
   faunadb-org:
     url: https://faunadb.org/
     title: FaunaDB — one-liner source

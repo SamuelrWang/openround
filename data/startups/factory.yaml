@@ -17,15 +17,26 @@ logo:
   file: logos/startups/factory.svg
   source_url: https://factory.com/favicon.svg
   retrieved: 2026-11-17
-valuation_usd_m: 1500
+valuation_usd_m: 5000
 total_raised_usd_m: 420
 links:
-  website: https://factory.ai
+  website: https://factory.com/
 last_verified: 2026-11-17
 source: c
 confidence: medium
 review:
-  - "note: TechCrunch gives no titles or founding year. factory.ai 308-redirects to factory.com; factory.com/about returned 404. Recorded website remains factory.ai. (https://factory.com/about)"
+  - "note: TechCrunch gives no titles or founding year. factory.ai 308-redirects to factory.com; factory.com/about returned 404. (https://factory.com/about)"
+  - "alt: links.website = https://factory.ai (redirects to factory.com) (https://factory.com/about)"
+  - "alt: valuation_usd_m = 1500 (https://sacra.com/c/factory/)"
+  - "note: Valuation $5B from the company's Sept 2026 post; page does not state pre- or post-money. (https://factory.com/news/5-billion-valuation)"
+  - "note: Dealroom headline says $200M at $5B, consistent with the company post. (https://dealroom.co/news/151015-factory-raises-200m-at-5b-valuation-to-build-autonomous-coding-agents/)"
+  - "note: Sept 2026 post says total funding 'over $400 million' (lower bound); total_raised 420 rests on Sacra database. (https://factory.com/news/5-billion-valuation)"
+  - "note: Search snippets (not opened) from TechFundingNews/Cryptobriefing mention a $120M Series C-2 at $4B in July 2026; not confirmed on any opened page. (https://techfundingnews.com/factory-jumps-to-5b-in-5-months-with-200m-for-its-ai-droids/)"
+  - "note: Series B page says round led by NEA, Sequoia, J.P. Morgan, Nvidia, Abstract Ventures, Mantis Ventures; Business Wire title only says 'from'. TechCrunch says Sequoia backed seed; Fast Company (403, not opened) reportedly says $5M seed. (https://factory.com/news/series-b)"
+field_sources:
+  links.website: factory-home
+  valuation_usd_m: factory-5b
+  total_raised_usd_m: c
 people:
   - person: matan-grinberg
     role: Co-founder
@@ -38,8 +49,24 @@ people:
     source: techcrunch
     confidence: medium
 rounds:
+  - round: Other
+    date: 2026-09-15
+    amount_usd_m: 200
+    leads: []
+    investors:
+      - blackstone
+      - khosla-ventures
+      - sequoia-capital
+      - insight-partners
+      - evantic
+      - sound-ventures
+      - nea
+      - mantis-vc
+      - clearlake-capital
+    source: factory-5b
+    confidence: high
   - round: Series C
-    date: 2026-04
+    date: 2026-04-16
     amount_usd_m: 150
     valuation_usd_m: 1500
     valuation_basis: post
@@ -50,22 +77,67 @@ rounds:
       - insight-partners
       - evantic
       - nea
-    source: c
-    confidence: medium
+      - blackstone
+      - 20vc
+      - mantis-vc
+    source: factory-series-c
+    confidence: high
   - round: Series B
     date: 2025-09-25
     amount_usd_m: 50
     valuation_usd_m: 300
     valuation_basis: post
-    leads: []
-    investors:
+    leads:
       - nea
       - sequoia-capital
-      - nvidia
       - jp-morgan
+      - nvidia
+      - abstract-ventures
+      - mantis-ventures
+    investors:
+      - frank-slootman
+      - nikesh-arora
+      - aaron-levie
     source: b
     confidence: high
+  - round: Series A
+    date: 2024-06-18
+    amount_usd_m: 15
+    leads:
+      - sequoia-capital
+    investors:
+      - lux-capital
+      - mantis-vc
+    source: factory-series-a
+    confidence: high
 sources:
+  factory-5b:
+    url: https://factory.com/news/5-billion-valuation
+    title: Factory raises $200M at $5B valuation
+    publisher: Factory
+    kind: company
+    published: 2026-09-15
+    retrieved: 2026-11-28
+  factory-series-c:
+    url: https://factory.com/news/series-c
+    title: Factory Series C
+    publisher: Factory
+    kind: company
+    published: 2026-04-16
+    retrieved: 2026-11-28
+  factory-series-a:
+    url: https://factory.com/news/series-a-announcement
+    title: Factory Series A announcement
+    publisher: Factory
+    kind: company
+    published: 2024-06-18
+    retrieved: 2026-11-28
+  factory-home:
+    url: https://factory.com/
+    title: Factory
+    publisher: Factory
+    kind: company
+    retrieved: 2026-11-28
   c:
     url: https://sacra.com/c/factory/
     title: Factory - Sacra
