@@ -1,14 +1,13 @@
 import { Eye, Pencil } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { SITE_NAME } from "@/config";
 import { SavedLists } from "@/design/saved-lists";
 import { SectionHead } from "@/design/ui-page";
 import { Button, Page, Pill } from "@/design/ui";
 import { getMockProfile, ME } from "../_profile/mock-profile";
 import { ProfileBody, ProfileHead } from "../_profile/public-profile";
 
-export const metadata: Metadata = { title: `Profile · ${SITE_NAME}` };
+export const metadata: Metadata = { title: "Profile" };
 
 /**
  * Your profile: the public half exactly as visitors see it (MOCK person: no auth yet), then your saved

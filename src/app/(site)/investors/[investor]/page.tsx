@@ -1,14 +1,17 @@
 import { Suspense } from "react";
-import { ExternalLink, FileCode, Flag, Inbox, Pencil } from "lucide-react";
+import { ExternalLink, Inbox, Pencil } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { editUrl, issueUrl } from "@/config";
 import { HistoryCard } from "../../_edit/history";
 import { investorEditUrl } from "../../_edit/forms";
+import { coinvestorItems, SourcesCard } from "../../_edit/cards";
+import { checkRange, dealRows } from "../../_edit/format";
 import { getInvestor, getInvestors, INVESTOR_LABEL } from "@/data";
+import { exitLabel } from "@/data/status";
+import { hostOf } from "@/data/url";
 import { SaveButton } from "@/design/saved";
 import { PortfolioTable } from "@/design/tracker-table";
-import { ArticleList, day, EntityList, money, month, SourceList } from "@/design/ui-blocks";
+import { ArticleList, day, EntityList, money, month } from "@/design/ui-blocks";
 import { Barcode, ShareBars } from "@/design/ui-data";
 import { Tabs } from "@/design/interactive";
 import { Card, CardHead, Crumbs, ExternalLinks, Facts, List, ListRow, PageHead, PageLoading } from "@/design/ui-page";
@@ -22,7 +25,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/investors/[investor]">): Promise<Metadata> {
   const r = await getInvestor((await params).investor);
-  return { title: r ? `${r.investor.name} · Openround` : "Not found" };
+  return { title: r ? r.investor.name : "Not found" };
 }
 
 /** Deals per quarter from the first tracked deal to the last: the barcode motif. */
@@ -47,7 +50,6 @@ export default function InvestorPage({ params }: PageProps<"/investors/[investor
 }
 
 const LEAD_LABEL: Record<string, string> = { leads: "Usually leads", "co-leads": "Co-leads", follows: "Follows on", "leads-or-follows": "Leads or follows" };
-const range = (lo: number | null, hi: number | null) => (lo !== null || hi !== null ? `${lo !== null ? money(lo) : "?"} – ${hi !== null ? money(hi) : "?"}` : "");
 
 async function InvestorPageContent({ params }: { params: PageProps<"/investors/[investor]">["params"] }) {
   const found = await getInvestor((await params).investor);
@@ -59,9 +61,9 @@ async function InvestorPageContent({ params }: { params: PageProps<"/investors/[
   const first = p.deals.length ? p.deals[p.deals.length - 1].round.date : "";
   const isProgram = PROGRAM_TYPES.has(p.type);
   const file = `data/investors/${i.slug}.yaml`;
-  const host = p.links.website ? new URL(p.links.website).host.replace(/^www\./, "") : "";
+  const host = hostOf(p.links.website);
   const t = p.thesis;
-  const check = t ? range(t.checkMin, t.checkMax) : "";
+  const check = t ? checkRange(t.checkMin, t.checkMax) : "";
   const investFacts = [
     ...(check ? [{ label: "Check size", value: check }] : []),
     ...(t?.sweetSpot ? [{ label: "Sweet spot", value: t.sweetSpot }] : []),
@@ -113,7 +115,7 @@ async function InvestorPageContent({ params }: { params: PageProps<"/investors/[
       {p.coinvestors.length > 0 && (
         <Card>
           <CardHead title="Co-investors" sub="Most rounds together" />
-          <EntityList items={p.coinvestors.slice(0, 8).map((c) => ({ name: c.investor.name, href: c.investor.href, hue: c.investor.hue, logo: c.investor.logo, face: c.investor.type === "person", sub: INVESTOR_LABEL[c.investor.type], end: <Text size="small" tone="muted">{`${c.count} ${c.count === 1 ? "round" : "rounds"}`}</Text> }))} />
+          <EntityList items={coinvestorItems(p.coinvestors.slice(0, 8), (n) => <Text size="small" tone="muted">{`${n} ${n === 1 ? "round" : "rounds"}`}</Text>)} />
         </Card>
       )}
 
@@ -132,7 +134,7 @@ async function InvestorPageContent({ params }: { params: PageProps<"/investors/[
       {p.deals.length ? (
         <PortfolioTable
           label={`${i.name} portfolio`}
-          rows={p.deals.map((d) => ({ id: d.round.id, name: d.startup.name, hue: d.startup.hue, logo: d.startup.logo, href: `/s/${d.startup.slug}`, category: d.startup.category.name, round: d.round.round, date: month(d.round.date), dateKey: d.round.date, amount: d.round.amount, lead: d.lead }))}
+          rows={dealRows(p.deals)}
         />
       ) : (
         <EmptyState icon={Inbox} title="No tracked rounds yet" />
@@ -212,7 +214,7 @@ async function InvestorPageContent({ params }: { params: PageProps<"/investors/[
           {p.exits.length > 0 && (
             <Card size="sm">
               <CardHead title="Exits" />
-              <EntityList items={p.exits.map((s) => ({ name: s.name, href: `/s/${s.slug}`, hue: s.hue, logo: s.logo, end: <StageBadge stage={s.stage} /> }))} />
+              <EntityList items={p.exits.map((s) => ({ name: s.name, href: `/s/${s.slug}`, hue: s.hue, logo: s.logo, end: <Pill tone="outline">{exitLabel(s)}</Pill> }))} />
             </Card>
           )}
 
@@ -230,14 +232,7 @@ async function InvestorPageContent({ params }: { params: PageProps<"/investors/[
           </Card>
 
           <HistoryCard file={file} />
-          <Card size="sm">
-            <CardHead title="Sources" sub={`${p.sources.length}`} />
-            <SourceList items={p.sources.map((x) => ({ title: x.title, url: x.url, meta: [x.publisher, `retrieved ${day(x.retrieved)}`].filter(Boolean).join(" · ") }))} />
-            <Row gap={2} wrap>
-              <Button href={editUrl(file)} size="sm" icon={FileCode}>Edit the file</Button>
-              <Button href={issueUrl("correction.yml", { title: `Correction: ${i.name}`, page: `/investors/${i.slug}` })} size="sm" variant="ghost" icon={Flag}>Report an issue</Button>
-            </Row>
-          </Card>
+          <SourcesCard file={file} sources={p.sources} title={i.name} page={`/investors/${i.slug}`} />
         </Stack>
       </Split>
     </Page>

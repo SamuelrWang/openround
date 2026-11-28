@@ -13,7 +13,7 @@ import { TableGroup } from "./g-table";
 import { Tracker } from "./g-tracker";
 import p from "./playground.module.css";
 
-export const metadata: Metadata = { title: "Design playground · Openround" };
+export const metadata: Metadata = { title: "Design playground" };
 
 const TOC = [
   ["foundations", "Foundations"],

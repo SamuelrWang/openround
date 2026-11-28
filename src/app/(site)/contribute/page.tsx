@@ -1,6 +1,6 @@
 import { Flag, GitPullRequest, Pencil, Plus, UserX } from "lucide-react";
 import type { Metadata } from "next";
-import { fileUrl, issueUrl, REPO_BRANCH, REPO_URL, SITE_NAME } from "@/config";
+import { fileUrl, issueUrl, REPO_BRANCH, REPO_URL } from "@/config";
 import { SCORE_FORMULA, type Boards, type ContributorRow } from "@/data/contributors";
 import { profileHref } from "../_profile/mock-profile";
 import { getLeaderboard } from "@/data/contributors-source";
@@ -10,7 +10,7 @@ import { ContributorBoard } from "@/design/contributors";
 import { Card, CardHead, ExternalLinks, Facts, PageHead, SectionHead, Steps } from "@/design/ui-page";
 import { Button, Grid, Page, Pill, Row, Split, Stack } from "@/design/ui";
 
-export const metadata: Metadata = { title: `Contribute · ${SITE_NAME}` };
+export const metadata: Metadata = { title: "Contribute" };
 
 const WAYS = [
   { title: "Fix a fact", sub: "Edit button on every startup", icon: Pencil, href: "/#categories", cta: "Find a startup" },

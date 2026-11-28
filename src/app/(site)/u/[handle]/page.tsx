@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { GitPullRequest } from "lucide-react";
-import { issueUrl, PROFILE_LIVE, SITE_NAME } from "@/config";
+import { issueUrl, PROFILE_LIVE } from "@/config";
 import { Card, CardHead, Crumbs, PageLoading } from "@/design/ui-page";
 import { Button, Page, Pill, Row } from "@/design/ui";
 import { getMockProfile, PROFILES } from "../../_profile/mock-profile";
@@ -23,7 +23,7 @@ async function resolve(handle: string) {
 
 export async function generateMetadata({ params }: PageProps<"/u/[handle]">): Promise<Metadata> {
   const p = await resolve((await params).handle);
-  return p ? { title: `${p.info.name} · ${SITE_NAME}`, description: p.info.bio ?? undefined } : { title: "Not found" };
+  return p ? { title: p.info.name, description: p.info.bio ?? undefined } : { title: "Not found" };
 }
 
 /** A contributor's public profile, as any visitor sees it. No sign-in: everything shown is public. */
