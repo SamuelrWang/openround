@@ -2,10 +2,11 @@
 
 /** A company's open roles: team mix, then search + function + location filters over a fixed-height paged list. */
 import { ArrowUpRight, SearchX } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import b from "./base.module.css";
 import s from "./surfaces.module.css";
 import { FilterField, MultiSelect, PagedList, Toolbar } from "./interactive";
+import { SaveButton } from "./saved";
 import { ShareBars } from "./ui-data";
 import { Button, cx, EmptyState, Logo, Pill, Text, type Hue } from "./ui";
 
@@ -25,23 +26,47 @@ export interface RoleRow {
 /**
  * One role as a row: title, team and place, Remote pill, when it was seen; opens the posting.
  * `company` leads the row with the company mark and name (lists that mix companies, like saved roles).
+ * `save` puts a control at the row's end (the link still covers the rest of the row). `closed`: the posting
+ * is gone, so the row reads Closed and links nowhere.
  */
-export function RoleItem({ title, team, location, remote, url, seen, company }: Pick<RoleRow, "title" | "team" | "location" | "remote" | "url" | "seen"> & { company?: { name: string; hue: Hue; logo?: string | null } }) {
+export function RoleItem({ title, team, location, remote, url, seen, company, save, closed }: Pick<RoleRow, "title" | "team" | "location" | "remote" | "url" | "seen"> & { company?: { name: string; hue: Hue; logo?: string | null }; save?: ReactNode; closed?: boolean }) {
+  const body = (
+    <div className={b.stack}>
+      <Text weight="medium" tone={closed ? "muted" : undefined} truncate>{title}</Text>
+      <Text size="small" tone="muted" truncate>{[company?.name, team, location].filter(Boolean).join(" · ")}</Text>
+    </div>
+  );
+  const end = (
+    <>
+      {closed ? <Pill tone="outline">Closed</Pill> : remote && <Pill tone="info">Remote</Pill>}
+      {seen && <Text size="micro" tone="faint">{seen}</Text>}
+      {!closed && <ArrowUpRight className={cx(b.iconSm, b.toneText2)} />}
+    </>
+  );
+  const mark = company && <Logo name={company.name} hue={company.hue} src={company.logo} size="sm" />;
+  if (!save && !closed)
+    return (
+      <a href={url} target="_blank" rel="noreferrer" className={cx(s.listRow, s.listRowTight)}>
+        {mark}
+        <div className={b.grow}>{body}</div>
+        <div className={s.end}>{end}</div>
+      </a>
+    );
   return (
-    <a href={url} target="_blank" rel="noreferrer" className={cx(s.listRow, s.listRowTight)}>
-      {company && <Logo name={company.name} hue={company.hue} src={company.logo} size="sm" />}
+    <div className={cx(s.listRow, s.listRowTight, !closed && s.listRowLinked)}>
+      {mark}
       <div className={b.grow}>
-        <div className={b.stack}>
-          <Text weight="medium" truncate>{title}</Text>
-          <Text size="small" tone="muted" truncate>{[company?.name, team, location].filter(Boolean).join(" · ")}</Text>
-        </div>
+        {closed ? body : (
+          <a href={url} target="_blank" rel="noreferrer" className={s.rowLink}>
+            {body}
+          </a>
+        )}
       </div>
       <div className={s.end}>
-        {remote && <Pill tone="info">Remote</Pill>}
-        <Text size="micro" tone="faint">{seen}</Text>
-        <ArrowUpRight className={cx(b.iconSm, b.toneText2)} />
+        {end}
+        {save && <span className={s.rowControl}>{save}</span>}
       </div>
-    </a>
+    </div>
   );
 }
 
@@ -51,7 +76,8 @@ function facet(rows: RoleRow[], key: (r: RoleRow) => string[]) {
   return m;
 }
 
-export function RoleTracker({ roles, teams, pageSize = 6 }: { roles: RoleRow[]; teams: { label: string; value: number }[]; pageSize?: number }) {
+/** `company`: the startup these roles belong to; each row then gets a save toggle (saved roles keep its name). */
+export function RoleTracker({ roles, teams, pageSize = 6, company }: { roles: RoleRow[]; teams: { label: string; value: number }[]; pageSize?: number; company?: string }) {
   const [q, setQ] = useState("");
   const [cats, setCats] = useState<string[]>([]);
   const [places, setPlaces] = useState<string[]>([]);
@@ -97,7 +123,7 @@ export function RoleTracker({ roles, teams, pageSize = 6 }: { roles: RoleRow[]; 
           label="roles"
           pageSize={pageSize}
           rows={shown.map((r) => (
-            <RoleItem key={r.url} {...r} />
+            <RoleItem key={r.url} {...r} save={company ? <SaveButton kind="role" id={r.url} size="sm" snap={{ name: r.title, startup: company, team: r.team, location: r.location, remote: r.remote }} /> : undefined} />
           ))}
         />
       ) : (

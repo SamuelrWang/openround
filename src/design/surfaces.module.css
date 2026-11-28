@@ -86,6 +86,14 @@
 }
 .listRow + .listRow { box-shadow: inset 0 var(--hair) 0 var(--line-soft); }
 a.listRow:hover { background: var(--well); }
+.listRowLinked { position: relative; }
+.listRowLinked:hover { background: var(--well); }
+/* The row's link covers the whole row; controls in it (save) sit above. */
+.rowLink { color: inherit; text-decoration: none; min-width: 0; }
+.rowLink::after { content: ""; position: absolute; inset: 0; }
+.rowLink:focus-visible { outline: none; }
+.listRowLinked:has(.rowLink:focus-visible) { box-shadow: var(--focus); }
+.rowControl { position: relative; z-index: 1; display: inline-flex; }
 .listRowTight { padding: var(--s2) 0; }
 .rank { width: calc(22 * var(--u)); text-align: right; color: var(--muted); font-size: var(--t-small); flex-shrink: 0; }
 .rankTop { color: var(--accent-strong); font-weight: var(--w-semibold); }

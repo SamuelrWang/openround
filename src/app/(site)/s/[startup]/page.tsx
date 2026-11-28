@@ -9,6 +9,7 @@ import { getStartup, getStartups, INVESTOR_LABEL, needsInfo, related } from "@/d
 import { shotOf } from "@/data/shots";
 import { ArticleList, day, FundingTimeline, HeadcountView, InvestorLegend, MissingInfo, money, month, SourceList } from "@/design/ui-blocks";
 import { RoleTracker } from "@/design/role-tracker";
+import { SaveButton } from "@/design/saved";
 import { Figure } from "@/design/ui-data";
 import { Card, CardHead, Crumbs, ExternalLinks, Facts, InkPanel, List, ListRow, PageHead, PageLoading, SiteShot } from "@/design/ui-page";
 import { Button, EmptyState, GitHubMark, Identity, InstagramMark, LinkedInMark, Logo, Page, Pill, PillLink, ProfileLinks, Prose, Row, Split, NeedsInfo, Stack, StageBadge, Text, XMark, YouTubeMark } from "@/design/ui";
@@ -58,7 +59,7 @@ async function DossierContent({ params }: { params: PageProps<"/s/[startup]">["p
   return (
     <Page>
       <Crumbs items={[{ label: "Categories", href: "/#categories" }, { label: s.category.name, href: `/c/${s.category.slug}` }, { label: s.name }]} />
-      <PageHead lead={<Logo name={s.name} hue={s.hue} size="lg" src={s.logo} />} title={s.name} sub={s.oneLiner} end={<Button href={startupEditUrl(s)} icon={Pencil}>Suggest an edit</Button>} />
+      <PageHead lead={<Logo name={s.name} hue={s.hue} size="lg" src={s.logo} />} title={s.name} sub={s.oneLiner} end={<Row gap={2} wrap><SaveButton kind="startup" id={s.slug} snap={{ name: s.name }} /><Button href={startupEditUrl(s)} icon={Pencil}>Suggest an edit</Button></Row>} />
       <Row gap={2} wrap>
         <StageBadge stage={s.stage} />
         <NeedsInfo show={needsInfo(s)} />
@@ -115,7 +116,7 @@ async function DossierContent({ params }: { params: PageProps<"/s/[startup]">["p
           <Card>
             <CardHead title="Open roles" sub={s.roles.length ? `${s.roles.length} open${s.closedRoles ? ` · ${s.closedRoles} closed since tracking began` : ""}` : undefined} end={s.links.careers ? <Button href={s.links.careers} size="sm" iconEnd={ExternalLink}>Careers</Button> : undefined} />
             {s.roles.length ? (
-              <RoleTracker roles={s.roles.map((r) => ({ title: r.title, team: r.team.replace(/ Department$/, ""), location: r.location, remote: r.remote, url: r.url, seen: month(r.firstSeen), category: r.category, locations: r.locations }))} teams={teams} />
+              <RoleTracker roles={s.roles.map((r) => ({ title: r.title, team: r.team.replace(/ Department$/, ""), location: r.location, remote: r.remote, url: r.url, seen: month(r.firstSeen), category: r.category, locations: r.locations }))} teams={teams} company={s.name} />
             ) : (
               <EmptyState icon={Briefcase} title="No open roles tracked" />
             )}
@@ -221,7 +222,7 @@ async function Discovered({ s }: { s: NonNullable<Awaited<ReturnType<typeof getS
   return (
     <Page>
       <Crumbs items={[{ label: "Categories", href: "/#categories" }, { label: s.category.name, href: `/c/${s.category.slug}` }, { label: s.name }]} />
-      <PageHead lead={<Logo name={s.name} hue={s.hue} size="lg" src={s.logo} />} title={s.name} sub={s.oneLiner} end={<Row gap={2} wrap><Button href={s.links.website} icon={ExternalLink}>{hostOf(s.links.website)}</Button><Button href={startupEditUrl(s)} icon={Pencil}>Suggest an edit</Button></Row>} />
+      <PageHead lead={<Logo name={s.name} hue={s.hue} size="lg" src={s.logo} />} title={s.name} sub={s.oneLiner} end={<Row gap={2} wrap><SaveButton kind="startup" id={s.slug} snap={{ name: s.name }} /><Button href={s.links.website} icon={ExternalLink}>{hostOf(s.links.website)}</Button><Button href={startupEditUrl(s)} icon={Pencil}>Suggest an edit</Button></Row>} />
       <Row gap={2} wrap>
         <NeedsInfo show={needsInfo(s)} />
         <PillLink href={`/c/${s.category.slug}`} tone="ink">{s.category.name}</PillLink>

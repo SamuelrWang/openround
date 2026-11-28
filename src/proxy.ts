@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { PROFILE_LIVE } from "@/config";
 import { slugIndex } from "@/data/slugs";
 
 const notFound = (request: NextRequest) => NextResponse.rewrite(new URL("/_not-found", request.url), { status: 404 });
@@ -13,7 +14,7 @@ const notFound = (request: NextRequest) => NextResponse.rewrite(new URL("/_not-f
 export function proxy(request: NextRequest) {
   if (process.env.NODE_ENV !== "production") return NextResponse.next();
   const [, kind, slug] = request.nextUrl.pathname.split("/");
-  if (kind === "profile" || kind === "u") return notFound(request);
+  if (!PROFILE_LIVE && (kind === "profile" || kind === "u")) return notFound(request);
   const idx = slugIndex();
   if (!idx) return NextResponse.next();
   const to = kind === "s" ? idx.redirects[slug] : undefined;

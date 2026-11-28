@@ -121,15 +121,36 @@ export function List({ children }: { children: ReactNode }) {
 }
 
 /** One row of a list. `rank` draws the leaderboard number; top three in coral. */
-export function ListRow({ rank, href, tight, children, end }: { rank?: number; href?: string; tight?: boolean; children: ReactNode; end?: ReactNode }) {
+export function ListRow({ rank, href, tight, children, end, control }: { rank?: number; href?: string; tight?: boolean; children: ReactNode; end?: ReactNode; control?: ReactNode }) {
+  const className = cx(s.listRow, tight && s.listRowTight);
+  const lead = rank !== undefined && <span className={cx(s.rank, rank <= 3 && s.rankTop)}>{rank}</span>;
+  // A control (save) can't sit inside a link: the link covers the row from below and the control sits above it.
+  if (control)
+    return (
+      <div className={cx(className, href && s.listRowLinked)}>
+        {lead}
+        <div className={b.grow}>
+          {href ? (
+            <Link href={href} className={s.rowLink}>
+              {children}
+            </Link>
+          ) : (
+            children
+          )}
+        </div>
+        <div className={s.end}>
+          {end}
+          <span className={s.rowControl}>{control}</span>
+        </div>
+      </div>
+    );
   const body = (
     <>
-      {rank !== undefined && <span className={cx(s.rank, rank <= 3 && s.rankTop)}>{rank}</span>}
+      {lead}
       <div className={b.grow}>{children}</div>
       {end && <div className={s.end}>{end}</div>}
     </>
   );
-  const className = cx(s.listRow, tight && s.listRowTight);
   return href ? (
     <Link href={href} className={className}>
       {body}

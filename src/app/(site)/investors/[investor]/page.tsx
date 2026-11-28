@@ -6,6 +6,7 @@ import { editUrl, issueUrl } from "@/config";
 import { HistoryCard } from "../../_edit/history";
 import { investorEditUrl } from "../../_edit/forms";
 import { getInvestor, getInvestors, INVESTOR_LABEL } from "@/data";
+import { SaveButton } from "@/design/saved";
 import { PortfolioTable } from "@/design/tracker-table";
 import { ArticleList, day, EntityList, money, month, SourceList } from "@/design/ui-blocks";
 import { Barcode, ShareBars } from "@/design/ui-data";
@@ -158,7 +159,7 @@ async function InvestorPageContent({ params }: { params: PageProps<"/investors/[
         lead={<Logo name={i.name} hue={i.hue} size="lg" src={i.logo} />}
         title={i.name}
         sub={p.oneLiner || [INVESTOR_LABEL[p.type], p.hq, p.founded && `Founded ${p.founded}`].filter(Boolean).join(" · ")}
-        end={<Row gap={2} wrap>{host && <Button href={p.links.website} icon={ExternalLink}>{host}</Button>}<Button href={investorEditUrl(p)} icon={Pencil}>Suggest an edit</Button></Row>}
+        end={<Row gap={2} wrap><SaveButton kind="investor" id={i.slug} snap={{ name: i.name }} />{host && <Button href={p.links.website} icon={ExternalLink}>{host}</Button>}<Button href={investorEditUrl(p)} icon={Pencil}>Suggest an edit</Button></Row>}
       />
       <ExternalLinks label="Links" links={[{ label: "X", href: p.links.x }, { label: "LinkedIn", href: p.links.linkedin }, { label: "YouTube", href: p.links.youtube }]} />
 

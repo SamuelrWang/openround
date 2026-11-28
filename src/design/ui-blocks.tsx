@@ -397,13 +397,13 @@ export function HeadcountView({ points }: { points: { label: string; count: numb
   return <Figure value={p.count.toLocaleString("en-US")} label={`${p.label} · ${p.source}`} size="lead" />;
 }
 
-/** People or organisations as rows: mark, name, a short line, and a value on the right. */
-export function EntityList({ items, empty }: { items: { name: string; href: string; hue: Hue; sub?: string; end?: ReactNode; face?: boolean; logo?: string | null }[]; empty?: string }) {
+/** People or organisations as rows: mark, name, a short line, a value on the right. No `href`: links nowhere. `control`: e.g. an unsave toggle. */
+export function EntityList({ items, empty }: { items: { name: string; href?: string; hue: Hue; sub?: string; end?: ReactNode; face?: boolean; logo?: string | null; control?: ReactNode; key?: string }[]; empty?: string }) {
   if (!items.length) return empty ? <Text size="small" tone="muted">{empty}</Text> : null;
   return (
     <List>
       {items.map((i) => (
-        <ListRow key={i.href + (i.sub ?? "")} tight href={i.href} end={i.end}>
+        <ListRow key={i.key ?? (i.href ?? i.name) + (i.sub ?? "")} tight href={i.href} end={i.end} control={i.control}>
           <Identity name={i.name} hue={i.hue} sub={i.sub} face={i.face} logo={i.logo} size="sm" />
         </ListRow>
       ))}

@@ -10,11 +10,13 @@ import { firmRows, personRows } from "@/data/directory";
 import { REGIONS, regionOf } from "@/data/regions";
 import { ArticleList, CategoryCard, ChangeLog, day, EntityList, ExperienceList, FundingTimeline, HeadcountView, InvestorLegend, MissingInfo, money, month, RoundTile, SourceList } from "@/design/ui-blocks";
 import { RoleItem, RoleTracker } from "@/design/role-tracker";
+import { SaveToggle } from "@/design/interactive";
+import { SavedLists } from "@/design/saved-lists";
 import { DotBurst } from "@/design/ui-data";
 import { Card, CardHead, Crumbs, ExternalLinks, Facts, Hero, List, PageHead, SiteShot } from "@/design/ui-page";
 import { shotOf } from "@/data/shots";
 import { historyOf } from "@/data/history";
-import { Button, EmptyState, GitHubMark, Grid, InstagramMark, LinkedInMark, Logo, Pill, Prose, Row, NeedsInfo, Stack, Text, XMark, YouTubeMark } from "@/design/ui";
+import { Button, EmptyState, GitHubMark, Grid, InstagramMark, LinkedInMark, Logo, Pill, Prose, Row, NeedsInfo, Stack, StageBadge, Text, XMark, YouTubeMark } from "@/design/ui";
 import { Group, Specimen } from "./specimen";
 
 export async function Tracker() {
@@ -187,10 +189,10 @@ export async function Tracker() {
         </Specimen>
       </Grid>
       <Grid min="lg">
-        <Specimen name="RoleTracker · search, function, location">
+        <Specimen name="RoleTracker · search, function, location · company: save per row">
           <Card>
             <CardHead title="Open roles" sub={`${s.roles.length} open`} />
-            <RoleTracker pageSize={4} roles={s.roles.map((r) => ({ title: r.title, team: r.team.replace(/ Department$/, ""), location: r.location, remote: r.remote, url: r.url, seen: month(r.firstSeen), category: r.category, locations: r.locations }))} teams={[{ label: "Engineering", value: 30 }, { label: "GTM", value: 14 }, { label: "Operations", value: 7 }]} />
+            <RoleTracker pageSize={4} roles={s.roles.map((r) => ({ title: r.title, team: r.team.replace(/ Department$/, ""), location: r.location, remote: r.remote, url: r.url, seen: month(r.firstSeen), category: r.category, locations: r.locations }))} teams={[{ label: "Engineering", value: 30 }, { label: "GTM", value: 14 }, { label: "Operations", value: 7 }]} company={s.name} />
           </Card>
         </Specimen>
         {wide && (
@@ -201,13 +203,28 @@ export async function Tracker() {
             </Card>
           </Specimen>
         )}
-        <Specimen name="RoleItem · company · saved roles across companies">
+        <Specimen name="RoleItem · company · save · closed (saved roles)">
           <Card>
             <CardHead title="Roles" sub="Saved" />
             <List>
-              {[s, wide].flatMap((c) => (c ? c.roles.slice(0, 2).map((r) => <RoleItem key={r.url} title={r.title} team={r.team.replace(/ Department$/, "")} location={r.location} remote={r.remote} url={r.url} seen={month(r.firstSeen)} company={{ name: c.name, hue: c.hue, logo: c.logo }} />) : []))}
+              {[s, wide].flatMap((c) => (c ? c.roles.slice(0, 2).map((r) => <RoleItem key={r.url} title={r.title} team={r.team.replace(/ Department$/, "")} location={r.location} remote={r.remote} url={r.url} seen={month(r.firstSeen)} company={{ name: c.name, hue: c.hue, logo: c.logo }} save={<SaveToggle name={r.title} size="sm" initial />} />) : []))}
+              {s.roles[2] && <RoleItem title={s.roles[2].title} team={s.roles[2].team} location={s.roles[2].location} remote={s.roles[2].remote} url={s.roles[2].url} seen={month(s.roles[2].firstSeen)} company={{ name: s.name, hue: s.hue, logo: s.logo }} closed save={<SaveToggle name={s.roles[2].title} size="sm" initial />} />}
             </List>
           </Card>
+        </Specimen>
+        <Specimen name="EntityList · control: saved companies, one no longer listed">
+          <Card>
+            <CardHead title="Companies" sub="Saved" />
+            <EntityList
+              items={[
+                ...rows.slice(0, 2).map((r) => ({ name: r.name, href: `/s/${r.slug}`, hue: r.hue, logo: r.logo, sub: r.oneLiner, end: <StageBadge stage={r.stage} />, control: <SaveToggle name={r.name} size="sm" initial /> })),
+                { key: "gone", name: "Renamed or removed", hue: "well" as const, sub: "No longer listed", control: <SaveToggle name="Renamed or removed" size="sm" initial /> },
+              ]}
+            />
+          </Card>
+        </Specimen>
+        <Specimen name="SavedLists · this browser's saved items (profile)">
+          <SavedLists />
         </Specimen>
         <Specimen name="ArticleList · news and media">
           <Card>

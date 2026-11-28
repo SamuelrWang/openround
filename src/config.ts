@@ -28,3 +28,10 @@ export const MCP_PATH = "/api/mcp";
 export const MCP_URL = `${SITE_URL}${MCP_PATH}`;
 /** Name agents see for the server in their config. */
 export const MCP_NAME = SITE_NAME.toLowerCase();
+
+/**
+ * Profiles and saving. Off in production until accounts exist: /profile and /u/* 404 there (src/proxy.ts), so
+ * Save buttons are hidden too (a save nobody can open would be a dead button). Saved items live in the browser
+ * (src/saved/) until then.
+ */
+export const PROFILE_LIVE = process.env.NODE_ENV !== "production";

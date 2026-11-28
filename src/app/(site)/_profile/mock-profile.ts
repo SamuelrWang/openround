@@ -7,7 +7,8 @@
  * that same demo board: the profile and the board can't disagree. "Facts sourced" is not scored yet,
  * so it is typed here.
  *
- * Startups and roles shown on a profile are real entries picked from the data layer at render time.
+ * Startups in recent contributions are real entries picked from the data layer at render time. Saved items
+ * are not mocked: /profile reads them from src/saved.
  */
 import { byRank, getStartups, type Startup } from "@/data";
 import { boards } from "@/data/contributors";
@@ -193,15 +194,4 @@ export async function mockContributions(p: MockProfile, n = 6): Promise<MockCont
     const d = new Date(NOW.getTime() - (i * 4 + (seed % 3) + 1) * 86_400_000);
     return { startup: pool[(seed + i * 5) % pool.length], kind: k.kind, what: k.what, date: d.toISOString().slice(0, 10) };
   });
-}
-
-/** The viewer's saved companies and roles (private). */
-export async function mockSaved() {
-  const pool = await tracked();
-  const companies = pool.slice(0, 6).map((s, i) => ({ startup: s, saved: new Date(NOW.getTime() - (i * 3 + 1) * 86_400_000).toISOString().slice(0, 10) }));
-  const roles = pool
-    .filter((s) => s.roles.length > 0)
-    .slice(0, 5)
-    .map((s) => ({ startup: s, role: s.roles[0] }));
-  return { companies, roles };
 }

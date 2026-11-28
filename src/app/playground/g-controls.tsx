@@ -1,5 +1,5 @@
 import { Bell, Download, Filter, Plus, SlidersHorizontal, Star, X } from "lucide-react";
-import { ChipGroup, Pagination, Segmented, StarToggle, Tabs } from "@/design/interactive";
+import { ChipGroup, Pagination, SaveToggle, Segmented, StarToggle, Tabs } from "@/design/interactive";
 import { Card } from "@/design/ui-page";
 import { Button, Delta, Grid, IconButton, ProfileLinks, Identity, Logo, AvatarStack, Pill, Row, SearchField, StageBadge, STAGES, Text, Tooltip } from "@/design/ui";
 import { SECTORS } from "./data";
@@ -94,6 +94,16 @@ export function Controls() {
             <Row gap={4} wrap>
               <Identity name="Lumenwork" sub="Inference · San Francisco" hue="ink" href="#lumenwork" end={<StageBadge stage="Series B" />} />
               <AvatarStack people={[{ name: "Northgate Ventures", hue: "ink" }, { name: "Signal Hill", hue: "black" }, { name: "Parcel Capital", hue: "coral" }, { name: "Arbor Fund", hue: "green" }, { name: "Kestrel Capital" }, { name: "Outpost VC" }]} />
+            </Row>
+          </Card>
+        </Specimen>
+        <Specimen name="SaveToggle · md in page heads · sm on rows">
+          <Card size="sm">
+            <Row gap={2} wrap>
+              <SaveToggle name="Lumenwork" />
+              <SaveToggle name="Kiln Compute" initial />
+              <SaveToggle name="Lumenwork" size="sm" />
+              <SaveToggle name="Kiln Compute" size="sm" initial />
             </Row>
           </Card>
         </Specimen>

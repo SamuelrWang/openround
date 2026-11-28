@@ -1,7 +1,7 @@
 "use client";
 
 /** Stateful controls. Choices of eight or fewer are visible buttons, never a dropdown. */
-import { ArrowDown, ArrowUp, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronsUpDown, Search, Star, X } from "lucide-react";
+import { ArrowDown, ArrowUp, Bookmark, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronsUpDown, Search, Star, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import b from "./base.module.css";
@@ -73,6 +73,32 @@ export function StarToggle({ initial = false, name }: { initial?: boolean; name:
   return (
     <button type="button" aria-pressed={on} aria-label={on ? `Unwatch ${name}` : `Watch ${name}`} className={cx(b.star, on && b.starOn)} onClick={() => setOn(!on)}>
       <Star className={b.iconSm} />
+    </button>
+  );
+}
+
+/**
+ * Save / unsave. `md`: a pill reading Save or Saved (dossier and investor heads). `sm`: a bookmark circle for
+ * rows. Controlled with `saved` + `onChange`; uncontrolled otherwise (playground).
+ */
+export function SaveToggle({ name, saved: controlled, onChange, size = "md", initial = false }: { name: string; saved?: boolean; onChange?: (next: boolean) => void; size?: "sm" | "md"; initial?: boolean }) {
+  const [own, setOwn] = useState(initial);
+  const on = controlled ?? own;
+  const toggle = () => {
+    setOwn(!on);
+    onChange?.(!on);
+  };
+  const label = on ? `Unsave ${name}` : `Save ${name}`;
+  if (size === "sm")
+    return (
+      <button type="button" aria-pressed={on} aria-label={label} title={on ? "Saved" : "Save"} className={cx(b.star, on && b.starOn)} onClick={toggle}>
+        <Bookmark className={b.iconSm} />
+      </button>
+    );
+  return (
+    <button type="button" aria-pressed={on} aria-label={label} className={cx(b.btn, on && b.btnPrimary, on && b.saveOn)} onClick={toggle}>
+      <Bookmark className={b.icon} />
+      {on ? "Saved" : "Save"}
     </button>
   );
 }
