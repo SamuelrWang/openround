@@ -33,6 +33,10 @@ found_via:
 review:
   - wikidata_name_match
   - "not promoted: pre-2016 (founded 2010)"
+  - "alt: Series C amount_usd_m = 43 (https://globalventuring.com/university/effect-photonics-implements-series-c/); the same page, as read, states a $37m initial tranche, so $37M kept"
+  - "alt: Series C date = 2021-04 (https://globalventuring.com/university/effect-photonics-implements-series-c/); page dated 2021-03-18"
+  - "note: Founded year not stated on the company about page (only a spin-off from TU Eindhoven); existing 2010 rests on Dealroom. (https://effectphotonics.com/about-us/)"
+  - "note: Pulse 2.0 Series D $24M conflicts with the company-side lead; ZoomInfo lists Pennymac as a 2025 lead, not credible, not recorded. (https://globalventuring.com/university/effect-photonics-implements-series-c/)"
 field_sources:
   links.website: effectphotonics-com
   founded: dealroom
@@ -58,6 +62,16 @@ people:
     founder: false
     source: effect-photonics
     confidence: high
+  - person: stijn-paps
+    role: Vice President of Engineering
+    founder: false
+    source: effect-about-us
+    confidence: high
+  - person: guido-bekkers
+    role: Vice President of Product Line Management
+    founder: false
+    source: effect-about-us
+    confidence: high
 rounds:
   - round: Series D
     date: 2025-06
@@ -66,17 +80,44 @@ rounds:
     investors: []
     source: pulse-2-0-2025-06
     confidence: medium
+  - round: Series D
+    date: 2024-03-21
+    amount_usd_m: 38
+    leads:
+      - innovation-industries-strategic-partners-fund
+    investors:
+      - pmt
+      - pme
+      - invest-nl-deep-tech-fund
+    source: semiconductor-today-2024-03
+    confidence: medium
   - round: Series C
     date: 2021-04
-    amount_usd_m: 43
+    amount_usd_m: 37
     leads:
       - smile-invest
       - innovation-industries
     investors:
       - invest-nl
+      - photon-delta
+      - btov-partners
+      - bom
     source: global-venturing
     confidence: medium
 sources:
+  semiconductor-today-2024-03:
+    url: https://www.semiconductor-today.com/news_items/2024/mar/effectphotonics-210324.shtml
+    title: https://www.semiconductor-today.com/news_items/2024/mar/effectphotonics-210324.shtml
+    publisher: Semiconductor Today
+    kind: press
+    published: 2024-03-21
+    retrieved: 2026-11-28
+  effect-about-us:
+    url: https://effectphotonics.com/about-us/
+    title: https://effectphotonics.com/about-us/
+    publisher: EFFECT Photonics
+    kind: company
+    retrieved: 2026-11-28
   effectphotonics-com:
     url: https://effectphotonics.com/
     title: EFFECT Photonics — one-liner source

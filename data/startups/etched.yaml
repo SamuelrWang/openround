@@ -3,16 +3,16 @@ id: etched
 name: Etched
 one_liner: Transformer-only inference ASIC (Sohu)
 description: |-
-  Etched designs Sohu, an ASIC built only for transformer-model inference rather than general-purpose workloads. Its three co-founders are Harvard dropouts.
+  Etched designs AI hardware for inference. Its site describes a new category of hardware, frontier inference clusters, with chips, racks, software and manufacturing methods co-designed, and lists two approaches: Low Voltage Inference for high-throughput workloads and Cluster Scale Memory for low-latency workloads.
 
-  In 2026 the company raised a $500M round led by Stripes, a $300M Series C led by Sequoia Capital, and a reported $700M round led by Jane Street. Reported valuation figures and cumulative totals differ across sources.
+  The site announces $700M raised at a $21B valuation led by Jane Street.
 category: semiconductors
 tags:
   - inference
   - asic
   - transformer
 founded: 2022
-hq: Cupertino
+hq: San Jose, CA
 stage: Series D+
 status: active
 logo:
@@ -22,12 +22,26 @@ logo:
 valuation_usd_m: 21000
 links:
   website: https://www.etched.com
+  careers: https://www.etched.com/join
 ats:
   type: ashby
   board: etched
 last_verified: 2026-11-17
 source: p
 confidence: medium
+review:
+  - "alt: hq = Cupertino (https://wiki.krisyotam.com/content/wikipedia_en_all_nopic_2026-03/Etched.ai)"
+  - "alt: description = Etched designs Sohu, an ASIC built only for transformer-model inference rather than general-purpose workloads; three co-founders are Harvard dropouts (https://wiki.krisyotam.com/content/wikipedia_en_all_nopic_2026-03/Etched.ai)"
+  - "note: Company site lists San Jose; search results disagree (Cupertino vs San Jose); company site kept. (https://www.etched.com)"
+  - "note: Founding year 2022 rests on search-result summaries only; company page and TechCrunch (2024-06-25, 'Only two years old') do not state it. (https://techcrunch.com/2024/06/25/etched-is-building-an-ai-chip-that-only-runs-transformer-models)"
+  - "note: Series B date: TechCrunch says closed in December (year not stated), announced 2026-06-30; Bloomberg (search result, not opened) dated it January 2026; existing 2026-01 kept. (https://www.techcrunch.com/2026/06/30/nvidia-competitor-etched-hits-5b-valuation-1b-in-sales-for-ai-chip/)"
+  - "note: Total raised not recorded: TechCrunch gives $800M after the $500M round; Jon Peddie Research reported $620M and post-Series C reports say more than $1B (search snippets only); no opened page states a current total. (https://www.techcrunch.com/2026/06/30/nvidia-competitor-etched-hits-5b-valuation-1b-in-sales-for-ai-chip/)"
+  - "note: $700M round valuation basis (pre/post) not stated on page; Series D label comes from a TNW URL slug only and TechCrunch gives no label, so label stays Other; TechCrunch lists the backers without saying all joined this round. (https://techcrunch.com/2026/08/18/etcheds-valuation-doubles-to-21b-in-a-month/)"
+field_sources:
+  hq: etched-site
+  description: etched-site
+  links.careers: etched-site
+  valuation_usd_m: techcrunch-2026-08
 people:
   - person: gavin-uberti
     role: Co-founder and CEO
@@ -44,14 +58,55 @@ people:
     founder: true
     source: a
     confidence: medium
+  - person: mark-ross
+    role: CTO
+    founder: false
+    source: etched-site
+    confidence: high
+  - person: brian-loiler
+    role: VP of Platform
+    founder: false
+    source: etched-site
+    confidence: high
+  - person: wayne-cao
+    role: VP of Production
+    founder: false
+    source: etched-site
+    confidence: high
+  - person: saptadeep-pal
+    role: VP of ASIC & Architecture
+    founder: false
+    source: etched-site
+    confidence: high
+  - person: david-munday
+    role: VP of Software
+    founder: false
+    source: etched-site
+    confidence: high
+  - person: tim-perevozchikov
+    role: VP of Finance
+    founder: false
+    source: etched-site
+    confidence: high
 rounds:
   - round: Other
     date: 2026-08-18
     amount_usd_m: 700
     leads:
       - jane-street
-    investors: []
-    source: r1
+    investors:
+      - kleiner-perkins
+      - sequoia-capital
+      - andreessen-horowitz
+      - peter-thiel
+      - tiger-global
+      - bain-capital-ventures
+      - neo
+      - stripes
+      - primary-venture-partners
+      - positive-sum
+      - blackstone
+    source: techcrunch-2026-08
     confidence: medium
   - round: Series C
     date: 2026-07
@@ -62,26 +117,72 @@ rounds:
       - andreessen-horowitz
       - sk-hynix
       - jane-street
-    source: r2
+      - diffusion-capital
+    source: techcrunch-2026-07
     confidence: medium
   - round: Series B
     date: 2026-01
     amount_usd_m: 500
+    valuation_usd_m: 5000
+    valuation_basis: post
     leads:
       - stripes
     investors:
       - ribbit-capital
-    source: r3
+      - venturetech-alliance
+      - jane-street
+      - hudson-river-trading
+      - two-sigma
+      - andrej-karpathy
+      - geoffrey-hinton
+      - fei-fei-li
+      - arthur-mensch
+      - scott-wu
+      - stanley-druckenmiller
+      - peter-thiel
+    source: techcrunch-2026-06
     confidence: medium
   - round: Series A
     date: 2024-06-25
     amount_usd_m: 120
     leads:
       - primary-venture-partners
-    investors: []
+      - positive-sum
+    investors:
+      - peter-thiel
+      - thomas-dohmke
+      - kyle-vogt
+      - charlie-cheever
     source: a
     confidence: medium
 sources:
+  etched-site:
+    url: https://www.etched.com
+    title: https://www.etched.com
+    publisher: Etched
+    kind: company
+    retrieved: 2026-11-28
+  techcrunch-2026-06:
+    url: https://www.techcrunch.com/2026/06/30/nvidia-competitor-etched-hits-5b-valuation-1b-in-sales-for-ai-chip/
+    title: https://www.techcrunch.com/2026/06/30/nvidia-competitor-etched-hits-5b-valuation-1b-in-sales-for-ai-chip/
+    publisher: TechCrunch
+    kind: press
+    published: 2026-06-30
+    retrieved: 2026-11-28
+  techcrunch-2026-07:
+    url: https://techcrunch.com/?p=3145576
+    title: https://techcrunch.com/?p=3145576
+    publisher: TechCrunch
+    kind: press
+    published: 2026-07-23
+    retrieved: 2026-11-28
+  techcrunch-2026-08:
+    url: https://techcrunch.com/2026/08/18/etcheds-valuation-doubles-to-21b-in-a-month/
+    title: https://techcrunch.com/2026/08/18/etcheds-valuation-doubles-to-21b-in-a-month/
+    publisher: TechCrunch
+    kind: press
+    published: 2026-08-18
+    retrieved: 2026-11-28
   p:
     url: https://wiki.krisyotam.com/content/wikipedia_en_all_nopic_2026-03/Etched.ai
     title: Etched (company)
