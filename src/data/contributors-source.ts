@@ -2,7 +2,8 @@
  * Where the leaderboard's contributions come from.
  *
  * 1. GitHub API (once REPO_URL in src/config.ts names the real repo): merged PRs into REPO_BRANCH, each
- *    with its changed files. Optional GITHUB_TOKEN env var lifts the rate limit (60 → 5,000 requests/hour).
+ *    with its changed files. Set GITHUB_TOKEN in production (60 → 5,000 requests/hour): without it PR files
+ *    are not read and only the latest 1,000 closed PRs are paged.
  * 2. git log of data/ (before the repo is public, or if the API fails): commits with their files.
  *
  * The board is cached for an hour ("use cache" + cacheLife("hours")), so the API is hit at most hourly,
@@ -12,9 +13,9 @@ import { execFileSync } from "node:child_process";
 import { cacheLife } from "next/cache";
 import { REPO_BRANCH, REPO_URL } from "../config";
 import { demoContributions } from "./contributors-demo";
-import { boards, markerAuthor, recentByAuthor, type Author, type Boards, type Contribution, type FileChange, type RecentItem } from "./contributors";
+import { boards, EXCLUDE, markerAuthor, recentByAuthor, type Author, type Boards, type Contribution, type FileChange, type RecentItem } from "./contributors";
 
-const MAX_PR_PAGES = 10; // 1,000 most recently updated closed PRs
+const MAX_PR_PAGES = 10; // without a token: 1,000 most recently updated closed PRs
 const MAX_FILE_PAGES = 3; // 300 files per PR; scoring caps far below that
 
 export type BoardSource = "github" | "git" | "none" | "demo";
@@ -85,8 +86,11 @@ async function prFiles(repo: string, n: number): Promise<FileChange[]> {
 }
 
 export async function fromGitHub(repo: string): Promise<Contribution[]> {
+  // Unauthenticated (60 requests/hour), one files call per merged PR would exhaust the limit: PRs score without files.
+  const authed = !!token();
+  if (!authed) console.error("[leaderboard] GITHUB_TOKEN is not set: PR files are not read and only the latest 1,000 closed PRs are paged");
   const merged: GhPull[] = [];
-  for (let page = 1; page <= MAX_PR_PAGES; page++) {
+  for (let page = 1; authed || page <= MAX_PR_PAGES; page++) {
     const pulls = await gh<GhPull[]>(`/repos/${repo}/pulls?state=closed&base=${REPO_BRANCH}&sort=updated&direction=desc&per_page=100&page=${page}`);
     merged.push(...pulls.filter((p) => p.merged_at && p.user));
     if (pulls.length < 100) break;
@@ -95,13 +99,14 @@ export async function fromGitHub(repo: string): Promise<Contribution[]> {
   // Small batches: polite to the API, and a failure surfaces before we spend the whole budget.
   for (let i = 0; i < merged.length; i += 6) {
     const batch = merged.slice(i, i + 6);
-    const files = await Promise.all(batch.map((p) => prFiles(repo, p.number)));
+    const files = authed ? await Promise.all(batch.map((p) => prFiles(repo, p.number))) : batch.map(() => []);
     batch.forEach((p, j) => {
       const u = p.user!;
       // A processor PR (scripts/contrib) is the issue author's work: credit them, not the maintainer who opened it.
-      const credited = markerAuthor(p.body);
+      // Only the maintainer's PRs carry a trusted marker; anyone else could name any login in a hidden comment.
+      const credited = EXCLUDE.logins.includes(u.login.toLowerCase()) ? markerAuthor(p.body) : null;
       const author: Author = credited ? loginAuthor(credited) : { key: u.login.toLowerCase(), name: u.login, login: u.login, avatar: `${u.avatar_url}${u.avatar_url.includes("?") ? "&" : "?"}s=96`, url: u.html_url, bot: u.type === "Bot" };
-      out.push({ author, date: p.merged_at!, kind: "pr", files: files[j], url: p.html_url });
+      out.push({ author, date: new Date(p.merged_at!).toISOString(), kind: "pr", files: files[j], url: p.html_url });
     });
   }
   return out;
@@ -142,8 +147,10 @@ export function parseGitLog(raw: string): Contribution[] {
     }
     // A processor commit ("Contrib-Issue: #n") is the issue author's PR, named by their noreply co-author line.
     const contributor = /^contrib-issue: #\d+/im.test(body) ? coAuthors.find((e) => e.endsWith("@users.noreply.github.com")) : undefined;
-    if (contributor) out.push({ author: gitAuthor("", contributor), date, kind: "pr", files });
-    else out.push({ author: gitAuthor(name, email), date, kind: "commit", files, coAuthors });
+    // %aI keeps the author's offset; UTC makes string order time order.
+    const utc = new Date(date).toISOString();
+    if (contributor) out.push({ author: gitAuthor("", contributor), date: utc, kind: "pr", files });
+    else out.push({ author: gitAuthor(name, email), date: utc, kind: "commit", files, coAuthors });
   }
   return out;
 }
@@ -153,7 +160,10 @@ export function fromGit(): Contribution[] {
   return parseGitLog(raw);
 }
 
-/** The board for the /contribute page: GitHub when the repo is set, else git log, else empty. */
+/** The last board read from GitHub in this process, served if a later read fails. */
+let lastGitHub: Leaderboard | null = null;
+
+/** The board for the /contribute page: GitHub when the repo is set (else its last good read), else git log, else empty. */
 export async function getLeaderboard(): Promise<Leaderboard> {
   "use cache";
   cacheLife("hours");
@@ -162,9 +172,10 @@ export async function getLeaderboard(): Promise<Leaderboard> {
   let board: Leaderboard | null = null;
   if (repo) {
     try {
-      board = build("github", await fromGitHub(repo), now);
+      board = lastGitHub = build("github", await fromGitHub(repo), now);
     } catch (e) {
-      console.warn(`[leaderboard] GitHub API failed, using git log: ${(e as Error).message}`);
+      console.warn(`[leaderboard] GitHub API failed, using ${lastGitHub ? "the last good board" : "git log"}: ${(e as Error).message}`);
+      board = lastGitHub;
     }
   }
   if (!board) {

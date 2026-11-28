@@ -20,14 +20,14 @@ const keyOf = (e: { kind: SavedKind; id: string }) => `${e.kind}\u0000${e.id}`;
 
 /** Resolve saved entries against current data; renamed startups move to their new slug in the store. */
 function useResolved(entries: SavedEntry[]) {
-  const ids = useMemo(() => entries.map(keyOf).sort().join("\n"), [entries]);
+  const ids = useMemo(() => entries.map((e) => `${keyOf(e)}\u0000${e.kind === "role" ? (e.snap.startup ?? "") : ""}`).sort().join("\n"), [entries]);
   const [found, setFound] = useState<{ ids: string; map: Map<string, ResolvedSaved> } | null>(null);
   useEffect(() => {
     if (!ids) return;
     let live = true;
     const items = ids.split("\n").map((k) => {
-      const [kind, id] = k.split("\u0000");
-      return { kind, id };
+      const [kind, id, startup] = k.split("\u0000");
+      return { kind, id, ...(startup ? { startup } : {}) };
     });
     fetch(LOOKUP_PATH, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ items }) })
       .then((r) => (r.ok ? (r.json() as Promise<{ items: ResolvedSaved[] }>) : Promise.reject(new Error(String(r.status)))))

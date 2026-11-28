@@ -6,6 +6,7 @@
 import { existsSync, readFileSync, watch } from "node:fs";
 import { join } from "node:path";
 import { STARTUP_STAGES } from "./schema";
+import { totalRaisedUsdM } from "./inclusion";
 import { roleCategory, roleLocations } from "./role-category";
 import { formatIssue, loadStore, SNAPSHOT, type Store } from "./store";
 import { SHOW_NEWS } from "../config";
@@ -28,6 +29,9 @@ interface Db {
   investors: Investor[];
   people: PersonProfile[];
   investorProfiles: InvestorProfile[];
+  startupBySlug: Map<string, Startup>;
+  investorProfileBySlug: Map<string, InvestorProfile>;
+  personBySlug: Map<string, PersonProfile>;
   /** The raw validated files, for the downloads. */
   store: Store;
 }
@@ -133,7 +137,7 @@ function build(store: Store): Db {
       news,
       media,
       headcount: d.headcount.map((h) => ({ date: h.date, count: h.count, source: source(h.source) })).sort((a, b) => a.date.localeCompare(b.date)),
-      sources: [...cited].map(source).sort((a, b) => (b.published || b.retrieved).localeCompare(a.published || a.retrieved)),
+      sources: [...cited].map(source).sort(byDate),
       lastVerified: d.last_verified,
       missing: missingOf(d, rounds.length + programs.length),
     };
@@ -218,7 +222,17 @@ function build(store: Store): Db {
     };
   });
 
-  return { categories, startups, investors: [...investors.values()], people, investorProfiles, store };
+  return {
+    categories,
+    startups,
+    investors: [...investors.values()],
+    people,
+    investorProfiles,
+    startupBySlug: viewById,
+    investorProfileBySlug: new Map(investorProfiles.map((p) => [p.investor.slug, p])),
+    personBySlug: new Map(people.map((p) => [p.slug, p])),
+    store,
+  };
 }
 
 /**
@@ -293,10 +307,10 @@ export async function redirectFor(slug: string) {
   return to === undefined ? undefined : String(to);
 }
 export async function getStartup(slug: string) {
-  return (await db()).startups.find((s) => s.slug === slug);
+  return (await db()).startupBySlug.get(slug);
 }
 /** Rank: total raised, then the most recent round. */
-const raisedOf = (s: Startup) => s.raised ?? s.rounds.reduce((t, r) => t + (r.amount ?? 0), 0);
+const raisedOf = (s: Startup) => totalRaisedUsdM(s.raised, s.rounds.map((r) => r.amount));
 /** Tracked before discovered; tracked by total raised then latest round; discovered by name. */
 export const byRank = (a: Startup, b: Startup) =>
   (a.tier === b.tier ? 0 : a.tier === "tracked" ? -1 : 1) ||
@@ -316,13 +330,13 @@ export async function getInvestorProfiles() {
   return (await db()).investorProfiles;
 }
 export async function getInvestor(slug: string) {
-  return (await db()).investorProfiles.find((i) => i.investor.slug === slug);
+  return (await db()).investorProfileBySlug.get(slug);
 }
 export async function getPeople() {
   return (await db()).people;
 }
 export async function getPerson(slug: string) {
-  return (await db()).people.find((p) => p.slug === slug);
+  return (await db()).personBySlug.get(slug);
 }
 
 export interface CategorySummary {
@@ -372,9 +386,13 @@ export async function searchIndex(): Promise<SearchItem[]> {
     else items.push({ type: "startup", title: s.name, sub: s.oneLiner, href: `/s/${s.slug}`, terms: [s.name, s.oneLiner, s.category.name, ...s.tags].join(" ").toLowerCase(), hue: s.hue, logo: s.logo ?? undefined });
   }
   for (const p of d.people) items.push({ type: "person", title: p.name, sub: p.headline, href: `/people/${p.slug}`, terms: [p.name, p.headline, ...p.companies.map((c) => c.startup.name)].join(" ").toLowerCase(), hue: p.hue });
-  const counts = new Map(d.categories.map((c) => [c.slug, d.startups.filter((s) => s.category.slug === c.slug).length]));
+  const listed = (s: Startup) => s.tier === "tracked" && s.status === "active";
+  const counts = new Map(d.categories.map((c) => [c.slug, d.startups.filter((s) => s.category.slug === c.slug && listed(s)).length]));
   for (const c of d.categories) items.push({ type: "category", title: c.name, sub: `${counts.get(c.slug)} tracked · ${c.label}`, href: `/c/${c.slug}`, terms: [c.name, c.label].join(" ").toLowerCase() });
-  for (const i of d.investorProfiles) items.push({ type: "investor", title: i.investor.name, sub: `${INVESTOR_LABEL[i.type]}${i.deals.length ? ` · ${new Set(i.deals.map((x) => x.startup.slug)).size} tracked` : ""}`, href: i.investor.href, terms: i.investor.name.toLowerCase(), hue: i.investor.hue, logo: i.investor.logo ?? undefined });
+  for (const i of d.investorProfiles) {
+    const backed = new Set(i.deals.filter((x) => listed(x.startup)).map((x) => x.startup.slug)).size;
+    items.push({ type: "investor", title: i.investor.name, sub: `${INVESTOR_LABEL[i.type]}${backed ? ` · ${backed} tracked` : ""}`, href: i.investor.href, terms: i.investor.name.toLowerCase(), hue: i.investor.hue, logo: i.investor.logo ?? undefined });
+  }
   return items;
 }
 

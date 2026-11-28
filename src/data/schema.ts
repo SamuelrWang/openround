@@ -226,7 +226,7 @@ export const SHEETS: SheetDef[] = [
     selfSourced: { url: "url", date: "last_seen" },
     about: "Open roles, written by scripts/collect/roles.ts. Roles missing from the board are marked closed, never deleted.",
     cols: [
-      { key: "id", type: "id", required: true, width: 30, note: "ats:board:job id" },
+      { key: "id", type: "id", required: true, width: 30, note: "startup:ats:board:job id" },
       { key: "startup_id", type: "ref", ref: "Startups", required: true, width: 18 },
       { key: "title", type: "string", required: true, width: 40 },
       { key: "team", type: "string", width: 22 },

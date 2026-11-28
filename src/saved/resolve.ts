@@ -6,17 +6,26 @@
 import { getInvestor, getStartup, getStore, INVESTOR_LABEL, redirectFor } from "@/data";
 import type { ResolvedSaved, SavedKind } from "./types";
 
-type RoleDoc = Awaited<ReturnType<typeof getStore>>["roles"][number]["roles"][number];
-let roleIndex: Promise<Map<string, { startup: string; role: RoleDoc }>> | null = null;
+type Store = Awaited<ReturnType<typeof getStore>>;
+type RoleHit = { startup: string; name: string; role: Store["roles"][number]["roles"][number] };
+let built: { store: Store; byUrl: Map<string, RoleHit[]> } | null = null;
 
-/** Every role ever tracked (open and closed), by posting URL. */
-function roles() {
-  roleIndex ??= getStore().then((store) => {
-    const m = new Map<string, { startup: string; role: RoleDoc }>();
-    for (const file of store.roles) for (const role of file.roles) if (!m.has(role.url) || role.status === "open") m.set(role.url, { startup: file.startup, role });
-    return m;
-  });
-  return roleIndex;
+/** Every role ever tracked (open and closed), by posting URL; one board can sit in several startups' files. Rebuilt when the data is. */
+async function roles() {
+  const store = await getStore();
+  if (built?.store !== store) {
+    const names = new Map(store.startups.map((s) => [s.id, s.name]));
+    const byUrl = new Map<string, RoleHit[]>();
+    for (const file of store.roles)
+      for (const role of file.roles) {
+        const hits = byUrl.get(role.url) ?? [];
+        hits.push({ startup: file.startup, name: names.get(file.startup) ?? "", role });
+        byUrl.set(role.url, hits);
+      }
+    for (const hits of byUrl.values()) hits.sort((a, b) => Number(b.role.status === "open") - Number(a.role.status === "open"));
+    built = { store, byUrl };
+  }
+  return built.byUrl;
 }
 
 async function startupOf(id: string) {
@@ -26,7 +35,8 @@ async function startupOf(id: string) {
   return to ? getStartup(to) : undefined;
 }
 
-export async function resolveSaved(kind: SavedKind, id: string): Promise<ResolvedSaved> {
+/** `startup`: for a role, the startup it was saved from (slug or name), to pick the right file when several carry the posting. */
+export async function resolveSaved(kind: SavedKind, id: string, startup?: string): Promise<ResolvedSaved> {
   if (kind === "startup") {
     const s = await startupOf(id);
     if (!s) return { kind, id, state: "gone" };
@@ -38,7 +48,8 @@ export async function resolveSaved(kind: SavedKind, id: string): Promise<Resolve
     const i = p.investor;
     return { kind, id, state: "live", slug: i.slug, name: i.name, hue: i.hue, logo: i.logo, sub: p.oneLiner || INVESTOR_LABEL[p.type], face: i.type === "person" };
   }
-  const hit = (await roles()).get(id);
+  const hits = (await roles()).get(id) ?? [];
+  const hit = hits.find((h) => startup && (h.startup === startup || h.name === startup)) ?? hits[0];
   if (!hit) return { kind, id, state: "gone" };
   const s = await startupOf(hit.startup);
   const r = hit.role;

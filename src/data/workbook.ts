@@ -5,7 +5,8 @@
 import ExcelJS from "exceljs";
 import { SHEETS, type Tables } from "./schema";
 
-const MAX_ROWS = 5000;
+/** Last sheet row holding data (row 1 is the header), at least row 2. */
+const lastRow = (t: Tables, sheet: keyof Tables) => Math.max(2, t[sheet].length + 1);
 
 function readme(ws: ExcelJS.Worksheet, generated: string) {
   ws.columns = [{ width: 22 }, { width: 24 }, { width: 110 }];
@@ -63,13 +64,13 @@ export async function workbookBuffer(t: Tables, generated: string): Promise<Buff
       const col = ws.getColumn(i + 1);
       if (c.type === "text") col.alignment = { wrapText: true, vertical: "top" };
       if (c.type === "date" || c.type === "id" || c.type === "string") col.numFmt = "@";
-      const range = `${col.letter}2:${col.letter}${MAX_ROWS}`;
+      const range = `${col.letter}2:${col.letter}${lastRow(t, def.name)}`;
       // exceljs ships dataValidations.add at runtime but not in its type definitions.
       const dv = (ws as unknown as { dataValidations: { add(range: string, v: ExcelJS.DataValidation): void } }).dataValidations;
       if (c.type === "enum" && c.values) {
         dv.add(range, { type: "list", allowBlank: !c.required, formulae: [`"${c.values.join(",")}"`], showErrorMessage: true, errorTitle: c.key, error: `Pick one of: ${c.values.join(", ")}` });
       } else if (c.type === "ref" && c.ref) {
-        dv.add(range, { type: "list", allowBlank: !c.required, formulae: [`'${c.ref}'!$A$2:$A$${MAX_ROWS}`], showErrorMessage: true, errorTitle: c.key, error: `Use an id from ${c.ref}` });
+        dv.add(range, { type: "list", allowBlank: !c.required, formulae: [`'${c.ref}'!$A$2:$A$${lastRow(t, c.ref)}`], showErrorMessage: true, errorTitle: c.key, error: `Use an id from ${c.ref}` });
       }
     });
   }

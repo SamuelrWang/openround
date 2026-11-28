@@ -45,8 +45,8 @@ export function toTables(store: Store): Tables {
     d.press.forEach((n, i) => t.News.push({ id: `${d.id}:press:${i + 1}`, startup_id: d.id, date: n.date, headline: n.headline, outlet: s(n.outlet), url: n.url, type: n.type, retrieved: n.retrieved }));
   }
   for (const n of store.news) n.items.forEach((x) => t.News.push({ id: `${n.startup}:${x.id}`, startup_id: n.startup, date: x.date, headline: x.headline, outlet: s(x.outlet), url: x.url, type: "news", retrieved: x.retrieved }));
-  for (const r of store.roles) r.roles.forEach((x) => t.Roles.push({ id: x.id, startup_id: r.startup, title: x.title, team: s(x.team), location: s(x.location), remote: yn(x.remote), url: x.url, first_seen: x.first_seen, last_seen: x.last_seen, status: x.status }));
-  for (const l of store.leads) l.items.forEach((x) => t.Leads.push({ id: x.id, startup_id: l.startup, kind: x.kind, title: x.title, url: x.url, details: s(x.details), found: x.found, status: x.status }));
+  for (const r of store.roles) r.roles.forEach((x) => t.Roles.push({ id: `${r.startup}:${x.id}`, startup_id: r.startup, title: x.title, team: s(x.team), location: s(x.location), remote: yn(x.remote), url: x.url, first_seen: x.first_seen, last_seen: x.last_seen, status: x.status }));
+  for (const l of store.leads) l.items.forEach((x) => t.Leads.push({ id: `${l.startup}:${x.id}`, startup_id: l.startup, kind: x.kind, title: x.title, url: x.url, details: s(x.details), found: x.found, status: x.status }));
   return t;
 }
 

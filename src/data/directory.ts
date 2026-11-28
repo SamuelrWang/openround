@@ -2,7 +2,7 @@
  * Compact rows for the investors and people directories (src/design/directory.tsx). Everything is computed from
  * rounds and accelerator alumni, never typed: rounds, leads, the categories a firm backs and its stage band.
  */
-import { getInvestors, getPeople, getInvestor, INVESTOR_LABEL } from "./index";
+import { getInvestorProfiles, getPeople, INVESTOR_LABEL } from "./index";
 import type { InvestorProfile, InvestorType, PersonProfile } from "./types";
 
 const KIND: Record<InvestorType, "VC" | "Corporate" | "Accelerators" | "Angels" | "Family offices" | "Other"> = {
@@ -39,8 +39,7 @@ function stageBand(p: InvestorProfile) {
 }
 
 export async function firmRows() {
-  const orgs = await getInvestors();
-  const profiles = (await Promise.all(orgs.map((o) => getInvestor(o.slug)))).filter((p): p is InvestorProfile => p !== undefined);
+  const profiles = await getInvestorProfiles();
   // A firm's sectors are listed by how far above the market average it leans (counts shown stay raw), so a broad
   // category everyone backs (Enterprise Software) doesn't top every row. Small slices (<10%, or 1 startup) go last.
   const global = new Map<string, number>();

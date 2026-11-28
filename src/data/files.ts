@@ -26,6 +26,9 @@ export const SourceDef = z.strictObject({
   retrieved: day,
 });
 
+/** data/redirects.yaml: old startup slug → current slug. Empty file parses as null. */
+export const RedirectsFile = z.record(slug, slug).nullable();
+
 export const CategoriesFile = z.array(z.strictObject({ id: slug, name: z.string().min(1), label: z.string().min(1) }));
 
 const socials = z.strictObject({ website: url.optional(), x: url.optional(), linkedin: url.optional(), github: url.optional(), youtube: url.optional() });
