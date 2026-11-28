@@ -40,8 +40,12 @@ review:
   - "note: Pre-2016 and acquired by VMware in August 2009. TechCrunch: 'The deal closed at a $420 million valuation'; names Benchmark Capital as largest investor. No round recorded. (https://techcrunch.com/2009/08/10/vmware-acquires-springsource)"
   - "note: Acquisition announced Aug 2009 was pending regulatory approval in the post (close expected Q3 2009); spring.io footer now names Broadcom. No founder or founded year on the opened pages. (https://spring.io/blog/2009/08/10/springsource-chapter-two)"
   - "not promoted: exited (acquired)"
+  - "note: Wikipedia: incorporated 2004 by Rod Johnson as Interface21, renamed SpringSource in 2007; VMware paid $420M, closing in August 2009 (month only). (https://en.wikipedia.org/wiki/SpringSource)"
+  - "note: TechCrunch values the deal at $420M ($362M cash and equity plus about $58M of assumed unvested stock and options) with Benchmark Capital the largest investor; Accel is not named there (it appears in the 2008 VentureBeat round). (https://techcrunch.com/2009/08/10/vmware-acquires-springsource)"
+  - "note: PitchBook search snippet (not opened) lists a Series C on 2009-06-12 with no amount; not recorded. (https://pitchbook.com/profiles/company/52840-00)"
+  - "note: spring.io/about returned 404; TechCrunch states no founders or founding year, so founded 2004 and founder status for Rod Johnson rest on Wikipedia. (https://techcrunch.com/2009/08/10/vmware-acquires-springsource/)"
+  - "note: The 2008 round date is the VentureBeat publication date; the page calls it the second round without a series letter, so recorded as Other. (https://venturebeat.com/technology/springsource-raises-15m-for-java-infrastructure)"
   - "not promoted: pre-2016 (founded 2004)"
-  - "not promoted: no sourced round"
 field_sources:
   links.website: spring-io
   founded: wikipedia
@@ -52,9 +56,27 @@ field_sources:
   links.youtube: spring-io
 people:
   - person: rod-johnson
-    role: Led SpringSource (post author)
+    role: Chief Executive Officer
     founder: false
-    source: spring
+    source: techcrunch-2009-08
+    confidence: high
+rounds:
+  - round: Other
+    date: 2008-06-25
+    amount_usd_m: 15
+    leads:
+      - accel
+    investors:
+      - benchmark
+    source: venturebeat-2008-06
+    confidence: high
+  - round: Series A
+    date: 2007-05-10
+    amount_usd_m: 10
+    leads: []
+    investors:
+      - benchmark
+    source: infoq-2007-05
     confidence: high
 sources:
   spring-io:
@@ -76,9 +98,17 @@ sources:
     kind: press
     published: 2009-08-10
     retrieved: 2026-11-17
-  spring:
-    url: https://spring.io/blog/2009/08/10/springsource-chapter-two
-    title: https://spring.io/blog/2009/08/10/springsource-chapter-two
-    publisher: Spring
-    kind: company
-    retrieved: 2026-11-17
+  venturebeat-2008-06:
+    url: https://venturebeat.com/technology/springsource-raises-15m-for-java-infrastructure
+    title: SpringSource raises $15M for Java infrastructure
+    publisher: VentureBeat
+    kind: press
+    published: 2008-06-25
+    retrieved: 2026-11-28
+  infoq-2007-05:
+    url: https://www.infoq.com/news/2007/05/interface21-gets-funding/
+    title: Interface21 gets funding
+    publisher: InfoQ
+    kind: press
+    published: 2007-05-10
+    retrieved: 2026-11-28

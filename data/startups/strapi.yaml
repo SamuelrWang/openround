@@ -41,6 +41,8 @@ review:
   - "note: Founder status for Burgy, Georget and Laurie from Pulse 2.0 (Oct 2019) listing them as founders; titles from strapi.io/about-us, which does not name founders. Founded 2016 per that article. (https://pulse2.com/strapi-raises-4-million-in-seed-funding/)"
   - "note: Company page spells the title 'Chief Technical Officier'. (https://strapi.io/about-us)"
   - "alt: founded = 2016 (https://pulse2.com/strapi-raises-4-million-in-seed-funding/)"
+  - "note: Series A post gives total raised $14M after the Series A (including the $4M seed) and names three angels as examples, not a full list; the Series B post states no cumulative total. (https://strapi.io/blog/announcing-strapi-10m-series-a-funding)"
+  - "note: Jim Laurie's title changed over time: CTO in the 2020 Series A post, chief user success officer in a 2022 press release, and he is not on the current About page. (https://strapi.io/about-us)"
   - "not promoted: pre-2016 (founded 2015)"
 field_sources:
   description: strapi
@@ -62,9 +64,9 @@ people:
     source: pulse-2-0
     confidence: medium
   - person: jim-laurie
-    role: Founder
+    role: Chief Technology Officer
     founder: true
-    source: pulse-2-0
+    source: strapi-2020-05
     confidence: medium
   - person: alexandre-bodin
     role: Chief Technical Officier
@@ -88,6 +90,29 @@ rounds:
       - matt-biilmann-christensen
     source: strapi-2022-06
     confidence: high
+  - round: Series A
+    date: 2020-05-20
+    amount_usd_m: 10
+    leads:
+      - index-ventures
+    investors:
+      - augusto-marietti
+      - marco-palladino
+      - david-cramer
+    source: strapi-2020-05
+    confidence: high
+  - round: Seed
+    date: 2019-10-21
+    amount_usd_m: 4
+    leads:
+      - accel
+      - stride-vc
+    investors:
+      - solomon-hykes
+      - guillermo-rauch
+      - eli-collins
+    source: pulse-2-0
+    confidence: medium
 sources:
   strapi-io:
     url: https://strapi.io/
@@ -114,3 +139,10 @@ sources:
     publisher: Pulse 2.0
     kind: press
     retrieved: 2026-11-17
+  strapi-2020-05:
+    url: https://strapi.io/blog/announcing-strapi-10m-series-a-funding
+    title: Announcing Strapi's $10M Series A funding
+    publisher: Strapi
+    kind: company
+    published: 2020-05-20
+    retrieved: 2026-11-28

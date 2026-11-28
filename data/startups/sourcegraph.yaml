@@ -42,6 +42,8 @@ review:
   - "note: Search snippets (unopened) list $150M for the Series D at some aggregators; company post says $125M."
   - "note: Founded 2013 and founders rest on Wikipedia only; company about page states neither. Company page lists Beyang Liu and Quinn Slack as board members affiliated with Amp. (https://sourcegraph.com/about)"
   - "note: Wikipedia says Amp was to be spun off as a separate company in Dec 2025; status left active. (https://en.wikipedia.org/wiki/Sourcegraph)"
+  - "note: Company post of 2025-12-02: Sourcegraph and Amp became two separate companies; Dan Adler is Sourcegraph CEO, Quinn Slack and Beyang Liu co-founded Amp Inc. and stay on Sourcegraph's board. Status left active. (https://sourcegraph.com/blog/why-sourcegraph-and-amp-are-becoming-independent-companies)"
+  - "note: Wikipedia funding table (Series A Oct 2017 $20M Goldcrest and Redpoint, Series B Mar 2020 $23M Craft Ventures, B extension Jul 2020 $5M Felicis, $223M total) is Wikipedia only and not recorded; company posts state no total. (https://en.wikipedia.org/wiki/Sourcegraph)"
   - "not promoted: pre-2016 (founded 2013)"
 field_sources:
   founded: wikipedia
@@ -57,15 +59,25 @@ people:
     founder: false
     source: sourcegraph
     confidence: high
+  - person: aimee-menee
+    role: Chief Revenue Officer
+    founder: false
+    source: sourcegraph
+    confidence: high
+  - person: carly-jones
+    role: Chief People Officer
+    founder: false
+    source: sourcegraph
+    confidence: high
   - person: quinn-slack
-    role: Co-founder
+    role: Co-founder, Amp Inc.; board member, Sourcegraph
     founder: true
-    source: wikipedia
+    source: sourcegraph-amp-2025-12
     confidence: medium
   - person: beyang-liu
-    role: Co-founder
+    role: Co-founder, Amp Inc.; board member, Sourcegraph
     founder: true
-    source: wikipedia
+    source: sourcegraph-amp-2025-12
     confidence: medium
 rounds:
   - round: Series D
@@ -77,6 +89,18 @@ rounds:
       - insight-partners
       - geodesic-capital
     source: sourcegraph-2021-07
+    confidence: high
+  - round: Series C
+    date: 2020-12-03
+    amount_usd_m: 50
+    leads:
+      - sequoia-capital
+    investors:
+      - goldcrest
+      - craft-ventures
+      - redpoint
+      - felicis
+    source: sourcegraph-2020-12
     confidence: high
 sources:
   sourcegraph-com:
@@ -104,3 +128,17 @@ sources:
     kind: company
     published: 2021-07-13
     retrieved: 2026-11-17
+  sourcegraph-2020-12:
+    url: https://sourcegraph.com/blog/series-c-with-sequoia/
+    title: Sourcegraph raises $50M Series C round led by Sequoia
+    publisher: Sourcegraph
+    kind: company
+    published: 2020-12-03
+    retrieved: 2026-11-28
+  sourcegraph-amp-2025-12:
+    url: https://sourcegraph.com/blog/why-sourcegraph-and-amp-are-becoming-independent-companies
+    title: Why Sourcegraph and Amp are becoming independent companies
+    publisher: Sourcegraph
+    kind: company
+    published: 2025-12-02
+    retrieved: 2026-11-28
