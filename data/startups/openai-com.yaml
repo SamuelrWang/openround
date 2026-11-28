@@ -19,6 +19,11 @@ logo:
 valuation_usd_m: 852000
 links:
   website: https://openai.com/
+  careers: https://openai.com/careers/
+  x: https://x.com/OpenAI
+  linkedin: https://www.linkedin.com/company/openai
+  github: https://github.com/openai
+  youtube: https://www.youtube.com/OpenAI
 ats:
   type: ashby
   board: openai
@@ -53,10 +58,19 @@ review:
   - "not promoted: pre-2016 (founded 2015)"
   - "note: Siliconangle/Pulse 2.0 page for the Mar 2026 $122B round names no lead; the existing record lists SoftBank and a16z as leads. Pulse 2.0 gives $852B post-money for that round (not yet on the round). (https://pulse2.com/openai-122-billion-funding-at-852-billion-valuation-raised-to-accelerate-next-phase-of-ai/)"
   - "note: Search results mention IPO expected 2027 with possible SEC filing late 2026; no filing page opened, status remains private."
+  - "alt: description = OpenAI develops artificial intelligence models and products. Its stated mission is to ensure that artificial general intelligence benefits all of humanity. Founded in December 2015 as a nonprofit, OpenAI, Inc.; a 2025 restructuring made the for-profit arm OpenAI Group PBC, with the nonprofit renamed the OpenAI Foundation. (https://en.wikipedia.org/wiki/OpenAI)"
+  - "note: Mar 2026 round is committed capital; also over $3B from individual investors through bank channels (SiliconANGLE says almost $3B). (https://siliconangle.com/2026/03/31/openai-just-closed-record-breaking-122b-funding-round-brings-value-852b/)"
+  - "note: Jan 2023 Microsoft multiyear investment not staged: only a search snippet seen, no amount disclosed. (https://blogs.microsoft.com/blog/2023/01/23/microsoftandopenaiextendpartnership/)"
+  - "note: Oct 2024 round: OpenAI page names no investors; leads and participants from TechCrunch (Thrive lead). (https://techcrunch.com/2024/10/02/openai-raises-6-6b-and-is-now-valued-at-157b/)"
   - "note: openai.com returned HTTP 403 to automated fetch; socials and careers URLs could not be read from the company site. (https://openai.com/)"
 field_sources:
   founded: wikipedia
-  valuation_usd_m: siliconangle-2026-03
+  valuation_usd_m: openai-2026-03
+  links.careers: openai-careers
+  links.x: openai-about
+  links.linkedin: openai-about
+  links.github: openai-about
+  links.youtube: openai-about
   description: wikipedia
   hq: wikipedia
 people:
@@ -85,23 +99,89 @@ people:
     founder: true
     source: wikipedia
     confidence: medium
+  - person: vicki-cheung
+    role: Co-founder
+    founder: true
+    source: wikipedia
+    confidence: medium
+  - person: andrej-karpathy
+    role: Co-founder
+    founder: true
+    source: wikipedia
+    confidence: medium
+  - person: durk-kingma
+    role: Co-founder
+    founder: true
+    source: wikipedia
+    confidence: medium
+  - person: john-schulman
+    role: Co-founder
+    founder: true
+    source: wikipedia
+    confidence: medium
+  - person: pamela-vagata
+    role: Co-founder
+    founder: true
+    source: wikipedia
+    confidence: medium
+  - person: wojciech-zaremba
+    role: Co-founder
+    founder: true
+    source: wikipedia
+    confidence: medium
+  - person: jakub-pachocki
+    role: Chief Scientist Officer
+    founder: false
+    source: wikipedia
+    confidence: medium
+  - person: sarah-friar
+    role: CFO
+    founder: false
+    source: wikipedia
+    confidence: medium
+  - person: bret-taylor
+    role: Chairman
+    founder: false
+    source: wikipedia
+    confidence: medium
 rounds:
   - round: Other
     date: 2026-03-31
     amount_usd_m: 122000
+    valuation_usd_m: 852000
+    valuation_basis: post
     leads:
       - softbank
       - andreessen-horowitz
-    investors:
       - d-e-shaw-ventures
       - mgx
       - tpg
       - t-rowe-price-associates
+    investors:
       - amazon
       - nvidia
       - microsoft
-    source: siliconangle-2026-03
-    confidence: medium
+      - altimeter-capital
+      - appaloosa-lp
+      - ark-invest
+      - blackrock
+      - blackstone
+      - coatue
+      - d1-capital-partners
+      - dragoneer
+      - fidelity-management-research-company
+      - goanna-capital
+      - insight-partners
+      - the-paragon-group
+      - sands-capital
+      - sequoia-capital
+      - sound-ventures
+      - temasek
+      - thrive-capital
+      - uc-investments
+      - winslow-capital
+    source: openai-2026-03
+    confidence: high
   - round: Other
     date: 2025-03-31
     amount_usd_m: 40000
@@ -134,6 +214,25 @@ rounds:
     source: techcrunch-2024-10
     confidence: high
 sources:
+  openai-2026-03:
+    url: https://openai.com/index/accelerating-the-next-phase-ai/
+    title: https://openai.com/index/accelerating-the-next-phase-ai/
+    publisher: OpenAI
+    kind: company
+    published: 2026-03-31
+    retrieved: 2026-11-28
+  openai-about:
+    url: https://openai.com/about/
+    title: https://openai.com/about/
+    publisher: OpenAI
+    kind: company
+    retrieved: 2026-11-28
+  openai-careers:
+    url: https://openai.com/careers/
+    title: https://openai.com/careers/
+    publisher: OpenAI
+    kind: company
+    retrieved: 2026-11-28
   khoslaventures-com:
     url: https://www.khoslaventures.com/portfolio
     title: OpenAI — one-liner source
@@ -145,13 +244,6 @@ sources:
     title: https://en.wikipedia.org/wiki/OpenAI
     publisher: Wikipedia
     kind: database
-    retrieved: 2026-11-17
-  siliconangle-2026-03:
-    url: https://siliconangle.com/2026/03/31/openai-just-closed-record-breaking-122b-funding-round-brings-value-852b/
-    title: https://siliconangle.com/2026/03/31/openai-just-closed-record-breaking-122b-funding-round-brings-value-852b/
-    publisher: SiliconANGLE
-    kind: press
-    published: 2026-03-31
     retrieved: 2026-11-17
   techcrunch-2025-03:
     url: https://techcrunch.com/2025/03/31/openai-raises-40b-at-300b-post-money-valuation
