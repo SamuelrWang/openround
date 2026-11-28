@@ -36,6 +36,9 @@ review:
   - needs description
   - "note: YC page states Founded 2022. everydev says 2020; CB Insights and Crunchbase say 2015 per search summaries (pages not opened). YC year recorded. (https://www.everydev.ai/developers/invofox)"
   - "note: CB Insights total $10.9M over 5 rounds per search summary (not opened); Signalbase headline $11.5M raise page fetch failed. No round-level detail found. (https://www.cbinsights.com/company/invofox/financials)"
+  - "note: CB Insights search summary: $8M convertible note Feb 1 2024, total $10.9M (page returned 403, not opened). Caplight table lists a Series A Feb 8 2025 and $14.89M total but its page headline names another company; not recorded. (https://www.cbinsights.com/company/invofox/financials)"
+  - "note: A PR Newswire release from Nov 2025 about a Madrid document-AI seed is Anyformat, not Invofox; ignored. (https://tools.prnewswire.com/en-us/live/20813/release/20251127EN34589)"
+  - "note: YC page links founder LinkedIn profiles: gimenoalberto, carmelojuanes, adrian-ramirez-delrio (not staged: merge duplicated existing people files). (https://www.ycombinator.com/companies/invofox)"
 field_sources:
   founded: y-combinator
   total_raised_usd_m: everydev-ai
@@ -58,6 +61,14 @@ people:
     role: Founder
     founder: true
     source: y-combinator
+    confidence: medium
+rounds:
+  - round: Other
+    date: 2025-02-08
+    amount_usd_m: 11.5
+    leads: []
+    investors: []
+    source: signalbase-2025-02
     confidence: medium
 programs:
   - program: y-combinator
@@ -95,3 +106,10 @@ sources:
     publisher: Invofox
     kind: company
     retrieved: 2026-11-17
+  signalbase-2025-02:
+    url: https://www.trysignalbase.com/news/funding/invofox-raises-115m-to-revolutionize-intelligent-document-processing-for-unmatched-efficiency
+    title: Invofox raises $11.5M
+    publisher: Signalbase
+    kind: database
+    published: 2025-02-08
+    retrieved: 2026-11-28
