@@ -37,7 +37,10 @@ confidence: medium
 review:
   - "note: YC page ycombinator.com/companies/render is a different company (tryrender.ai, founder Danny Chmaytelli); no facts taken from it. (https://www.ycombinator.com/companies/render)"
   - "note: render.com/about states no founding year; recorded 2018 left unchanged. (https://render.com/about)"
+  - "note: The Feb 2026 round is an extension of the Jan 2025 Series C; the pre/post basis of the $1.5B valuation is not stated on the VentureBeat page, post kept from the existing record. Series C $80M brought total to $157M per Render's blog. (https://render.com/blog/series-c)"
 field_sources:
+  valuation_usd_m: rd
+  total_raised_usd_m: rd
   hq: render
   links.careers: render
   links.x: render
@@ -89,8 +92,47 @@ rounds:
       - general-catalyst
       - 01-advisors
     source: rd
-    confidence: medium
+    confidence: high
+  - round: Series C
+    date: 2025-01-21
+    amount_usd_m: 80
+    leads:
+      - georgian
+    investors:
+      - 01-advisors
+      - avra
+      - addition
+      - bessemer-venture-partners
+      - general-catalyst
+      - south-park-commons-fund
+    source: render-series-c
+    confidence: high
+  - round: Series B
+    date: 2023-06-20
+    amount_usd_m: 50
+    leads:
+      - bessemer-venture-partners
+    investors:
+      - addition
+      - general-catalyst
+      - south-park-commons-fund
+    source: render-series-b
+    confidence: high
 sources:
+  render-series-c:
+    url: https://render.com/blog/series-c
+    title: Render Series C
+    publisher: Render
+    kind: company
+    published: 2025-01-21
+    retrieved: 2026-11-28
+  render-series-b:
+    url: https://render.com/blog/render-series-b
+    title: Render Series B
+    publisher: Render
+    kind: company
+    published: 2023-06-20
+    retrieved: 2026-11-28
   rd:
     url: https://venturebeat.com/business/render-raises-100-million-series-c-extension-at-15-billion-valuation-to-build-the-cloud-for-ai-native-software
     title: Render raises $100M Series C extension at $1.5B valuation to build the cloud for AI-native software

@@ -17,8 +17,12 @@ logo:
   file: logos/startups/redis.png
   source_url: https://redis.io/icon.png?icon.3r8p6nysrg-mh.png
   retrieved: 2026-11-18
+valuation_usd_m: 2000
+total_raised_usd_m: 347
 links:
   website: https://redis.io/
+  x: https://x.com/Redisinc
+  linkedin: https://www.linkedin.com/company/redisinc/
 last_verified: 2026-11-17
 source: redis-io
 confidence: high
@@ -33,11 +37,18 @@ review:
   - "note: Article values company at about $2bn (basis not stated) and total raised $347m since inception, as of April 2021. Lead wording on the page is ambiguous; Tiger Global recorded as lead from the fetched summary."
   - "note: Redis conflicts with inclusion rules: 2011 founding and 'Source Available' licensing noted; Wikipedia states it is private. (https://en.wikipedia.org/wiki/Redis_(company))"
   - "note: Founded 2011 predates the 2016 inclusion rule; company page also dates open source origins to 2011. (https://redis.io/company/)"
+  - "note: Series G valuation is 'more than $2 billion' (a floor); pre/post not stated, post chosen because the release says the financing brings the valuation to that level. A $200M secondary was done alongside. No later primary round found; Salestools mislabels the same $110M as a 2025 Series H (search result only). (https://redis.io/press/redis-labs-110-million-series-g-led-by-tiger-global/)"
+  - "note: Series F release says valuation more than $1 billion, basis not stated, so left off the round. (https://redis.io/press/redis-labs-raises-100-million-series-f-financing/)"
+  - "note: redis.io/company links the CFO's LinkedIn identical to the CEO's (page error); not recorded. (https://redis.io/company/)"
   - "not promoted: pre-2016 (founded 2011)"
 field_sources:
   founded: the-register-2021-04
   description: redis
   hq: redis
+  valuation_usd_m: redis-press-2021-04
+  total_raised_usd_m: redis-press-2021-04
+  links.x: redis
+  links.linkedin: redis
 people:
   - person: ofer-bengal
     role: Co-Founder & Chairman
@@ -54,18 +65,67 @@ people:
     founder: false
     source: redis
     confidence: high
+  - person: benjamin-renaud
+    role: Chief Technology Officer
+    founder: false
+    source: redis
+    confidence: high
+  - person: spencer-tuttle
+    role: Chief Revenue Officer
+    founder: false
+    source: redis
+    confidence: high
+  - person: jon-fritz
+    role: Chief Product Officer
+    founder: false
+    source: redis
+    confidence: high
+  - person: tony-tiscornia
+    role: Chief Financial Officer
+    founder: false
+    source: redis
+    confidence: high
 rounds:
   - round: Series G
     date: 2021-04-07
     amount_usd_m: 110
+    valuation_usd_m: 2000
+    valuation_basis: post
     leads:
       - tiger-global
     investors:
       - softbank-vision-fund-2
       - tcv
-    source: the-register-2021-04
-    confidence: medium
+    source: redis-press-2021-04
+    confidence: high
+  - round: Series F
+    date: 2020-08-25
+    amount_usd_m: 100
+    leads:
+      - bain-capital-ventures
+      - tcv
+    investors:
+      - francisco-partners
+      - goldman-sachs-growth
+      - viola-ventures
+      - dell-technologies-capital
+    source: redis-press-2020-08
+    confidence: high
 sources:
+  redis-press-2021-04:
+    url: https://redis.io/press/redis-labs-110-million-series-g-led-by-tiger-global/
+    title: Redis Labs Raises $110 Million Led by Tiger Global Management
+    publisher: Redis
+    kind: company
+    published: 2021-04-07
+    retrieved: 2026-11-28
+  redis-press-2020-08:
+    url: https://redis.io/press/redis-labs-raises-100-million-series-f-financing/
+    title: Redis Labs Raises $100 Million from Bain Capital Ventures and TCV
+    publisher: Redis
+    kind: company
+    published: 2020-08-25
+    retrieved: 2026-11-28
   redis-io:
     url: https://redis.io/
     title: Redis — one-liner source

@@ -36,6 +36,9 @@ review:
   - "note: Series label not stated on page. Pulse 2.0 says round led by Eight Roads Ventures and AB Private Credit Investors (co-lead). (https://pulse2.com/scylladb-43-million-funding/)"
   - "note: Founded year: page says the team launched ScyllaDB in 2014; exact 'founded' quote is paraphrase-level, verify. HQ not stated on page."
   - "alt: founded = 2012 (https://techcrunch.com/?p=2609827)"
+  - "note: Series labels for the 2019 and 2023 rounds are not stated on company pages, so recorded as Other; VentureBeat/PitchBook call the 2023 round Series C3 and Owler/startupintros call the 2019 round Series C (snippets only, not opened). (https://venturebeat.com/data-infrastructure/scylladb-raises-43m-to-boost-next-generation-of-nosql-database-scalability)"
+  - "note: Company release says total funding was $60M after the Sept 2019 round and $35M after the Series C. A 2013 Series A led by Bessemer is mentioned in the 2019 release with no amount, so not recorded. (https://www.scylladb.com/press-release/scylladb-secures-25-million-open-source-amazon-dynamodb-compatible-api)"
+  - "note: Total $103M is TechCrunch; VentureBeat about $100M, PitchBook $107M and CB Insights $101M (snippets). (https://www.cbinsights.com/company/cloudius/financials)"
   - "not promoted: pre-2016 (founded 2014)"
 field_sources:
   total_raised_usd_m: techcrunch-2023-10
@@ -72,21 +75,95 @@ people:
     founder: false
     source: scylladb
     confidence: high
+  - person: karin-nidam
+    role: Chief Operations Officer
+    founder: false
+    source: scylladb
+    confidence: high
+  - person: orit-zeltzer-niv
+    role: Chief People Officer
+    founder: false
+    source: scylladb
+    confidence: high
 rounds:
   - round: Other
     date: 2023-10-17
     amount_usd_m: 43
     leads:
       - eight-roads-ventures
-    investors:
       - ab-private-credit-investors
+    investors:
       - alliancebernstein
       - tlv-partners
       - magma-ventures
       - qualcomm-ventures
-    source: techcrunch-2023-10
-    confidence: medium
+    source: scylladb-2023-10
+    confidence: high
+  - round: Other
+    date: 2019-09-11
+    amount_usd_m: 25
+    leads:
+      - eight-roads-ventures
+    investors:
+      - bessemer-venture-partners
+      - magma-venture-partners
+      - qualcomm-ventures
+      - tlv-partners
+    source: scylladb-2019-09
+    confidence: high
+  - round: Series C
+    date: 2018-04-25
+    amount_usd_m: 10
+    leads:
+      - tlv-partners
+    investors:
+      - bessemer-venture-partners
+      - qualcomm-ventures
+      - magma-venture-partners
+      - western-digital
+    source: scylladb-2018-04
+    confidence: high
+  - round: Series B
+    date: 2017-03-08
+    amount_usd_m: 16
+    leads:
+      - western-digital-capital
+      - samsung-ventures
+      - magma-ventures
+      - qualcomm-ventures
+    investors:
+      - bessemer-venture-partners
+    source: scylladb-2017-03
+    confidence: high
 sources:
+  scylladb-2023-10:
+    url: https://www.scylladb.com/press-release/scylladb-raises-43m-to-take-on-mongodb-at-scale-push-database-performance-to-new-levels
+    title: ScyllaDB raises $43M to take on MongoDB at scale
+    publisher: ScyllaDB
+    kind: company
+    published: 2023-10-17
+    retrieved: 2026-11-28
+  scylladb-2019-09:
+    url: https://www.scylladb.com/press-release/scylladb-secures-25-million-open-source-amazon-dynamodb-compatible-api
+    title: ScyllaDB secures $25 million
+    publisher: ScyllaDB
+    kind: company
+    published: 2019-09-11
+    retrieved: 2026-11-28
+  scylladb-2018-04:
+    url: https://scylladb.com/press-release/scylladb-secures-10-million-in-series-c-funding
+    title: ScyllaDB secures $10 million in Series C funding
+    publisher: ScyllaDB
+    kind: company
+    published: 2018-04-25
+    retrieved: 2026-11-28
+  scylladb-2017-03:
+    url: https://www.scylladb.com/press-release/scylladb-closes-16-million-series-b-funding-expand-next-generation-cassandra-database/
+    title: ScyllaDB closes $16 million Series B funding
+    publisher: ScyllaDB
+    kind: company
+    published: 2017-03-08
+    retrieved: 2026-11-28
   scylladb-com:
     url: https://www.scylladb.com/
     title: ScyllaDB — one-liner source

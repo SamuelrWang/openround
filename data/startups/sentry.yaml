@@ -16,6 +16,7 @@ logo:
   file: logos/startups/sentry.png
   source_url: https://www.google.com/s2/favicons?domain=sentry.io&sz=128
   retrieved: 2026-11-18
+valuation_usd_m: 3000
 total_raised_usd_m: 217
 links:
   website: https://sentry.io/
@@ -33,13 +34,15 @@ found_via:
 review:
   - conflict
   - "note: Year 2008 is the first-commit date of the open-source project (Sentry blog, 2017); no opened page gives the company incorporation year. Pre-2016 either way. (https://blog.sentry.io/happy-birthday-sentry)"
-  - "note: Page says valuing the company at more than $3 billion (floor, basis not stated); not recorded as a value."
+  - "note: Series E page says valuing the company at more than $3 billion; 3000 is a floor and the pre/post basis is not stated, so it is recorded on the startup only, not on the round. (https://sentry.io/about/press-releases/sentry-raises-90-million-in-series-e-funding-to-expand-and-drive-adoption-of-developer-first-application-monitoring)"
+  - "note: Milin Desai is CEO per the May 2022 release; current CEO not re-verified. HQ not stated on any opened page (releases datelined San Francisco). (https://sentry.io/about/press-releases/sentry-raises-90-million-in-series-e-funding-to-expand-and-drive-adoption-of-developer-first-application-monitoring)"
   - "note: Founded 2008 per company press release, so pre-2016 against inclusion rules; recorded as written. (https://sentry.io/about/press-releases/sentry-announces-16m-series-b-round-with-nea-and-accel)"
   - "note: Press release datelined San Francisco; HQ not explicitly stated, so left out. (https://sentry.io/about/press-releases/sentry-announces-16m-series-b-round-with-nea-and-accel)"
   - "not promoted: pre-2016 (founded 2008)"
 field_sources:
   founded: sentry
   total_raised_usd_m: sentry-2022-05
+  valuation_usd_m: sentry-2022-05
   description: sentry-2
   links.careers: sentry-3
 people:
@@ -53,6 +56,11 @@ people:
     founder: true
     source: sentry
     confidence: high
+  - person: milin-desai
+    role: CEO
+    founder: false
+    source: sentry-2022-05
+    confidence: medium
 rounds:
   - round: Series E
     date: 2022-05-04
@@ -65,7 +73,51 @@ rounds:
       - k5-global
     source: sentry-2022-05
     confidence: high
+  - round: Series D
+    date: 2021-02-18
+    amount_usd_m: 60
+    valuation_usd_m: 1000
+    valuation_basis: post
+    leads:
+      - accel
+    investors:
+      - new-enterprise-associates-nea
+      - bond
+    source: sentry-2021-02
+    confidence: high
+  - round: Series C
+    date: 2019-09-24
+    amount_usd_m: 40
+    leads:
+      - accel
+    investors:
+      - new-enterprise-associates-nea
+    source: sentry-2019-09
+    confidence: high
+  - round: Series B
+    date: 2018-05-23
+    amount_usd_m: 16
+    leads:
+      - new-enterprise-associates-nea
+      - accel
+    investors: []
+    source: sentry
+    confidence: high
 sources:
+  sentry-2021-02:
+    url: https://sentry.io/about/press-releases/sentry-raises-60-million-in-series-d-funding-at-1-billion-valuation/
+    title: Sentry raises $60 million in Series D funding at $1 billion valuation
+    publisher: Sentry
+    kind: company
+    published: 2021-02-18
+    retrieved: 2026-11-28
+  sentry-2019-09:
+    url: https://sentry.io/about/press-releases/sentry-raises-40m-series-c-to-reinvent-application-performance-monitoring/
+    title: Sentry raises $40M Series C to reinvent application performance monitoring
+    publisher: Sentry
+    kind: company
+    published: 2019-09-24
+    retrieved: 2026-11-28
   sentry-io:
     url: https://sentry.io/welcome/
     title: Sentry — one-liner source
