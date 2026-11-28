@@ -5,6 +5,10 @@ import { roleCategory, roleLocations, type RoleCategory } from "./role-category"
 // Real titles and ATS teams, copied from data/roles/ on 2026-11-18.
 const CASES: [string, string, RoleCategory][] = [
   ["Sr. Sales Engineer - Cybersecurity", "Sales", "Sales"],
+  ["Licensed Electrician Vendors", "Operations", "Hardware"],
+  ["Licensed General Contractor Vendors", "Operations", "Operations"],
+  ["TEST – Careers site (do not apply)", "", "Other"],
+  ["Remote Licensed Clinical Social Worker", "", "Clinical"],
   ["Enterprise Account Executive - Philadelphia", "Sales", "Sales"],
   ["Founding Deployment Strategist", "GTM", "Sales"],
   ["Solutions Engineer", "GTM", "Sales"],

@@ -19,6 +19,11 @@ const RULES: [Region, RegExp][] = [
     "Asia",
     /\b(china|beijing|shanghai|shenzhen|hangzhou|suzhou|chengdu|guangzhou|hong kong|taiwan|taipei|japan|tokyo|osaka|korea|seoul|singapore|india|bengaluru|bangalore|mumbai|delhi|gurugram|gurgaon|hyderabad|pune|chennai|indonesia|jakarta|vietnam|hanoi|ho chi minh|thailand|bangkok|malaysia|kuala lumpur|philippines|manila|uae|dubai|abu dhabi|saudi|riyadh)\b/i,
   ],
+  // Regions without their own filter, so "Sydney and San Francisco" still goes by the first place named.
+  [
+    "Other",
+    /\b(australia|sydney|new zealand|auckland|brazil|são paulo|sao paulo|rio de janeiro|argentina|buenos aires|chile|colombia|bogota|medellin|nigeria|lagos|kenya|nairobi|south africa|cape town|johannesburg|egypt|ghana|accra|morocco|turkey|istanbul)\b/i,
+  ],
 ];
 
 export function regionOf(hq: string | undefined | null): Region {
@@ -29,7 +34,5 @@ export function regionOf(hq: string | undefined | null): Region {
     const m = hq.match(re);
     if (m && m.index !== undefined && (!best || m.index < best.at)) best = { region, at: m.index };
   }
-  if (best) return best.region;
-  if (/^(cambridge)$/i.test(hq.trim())) return "Other";
-  return "Other";
+  return best?.region ?? "Other";
 }

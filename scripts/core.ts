@@ -13,6 +13,7 @@
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { parse } from "yaml";
+import { totalRaisedUsdM } from "../src/data/inclusion";
 import { loadStore } from "../src/data/store";
 import { host } from "./lib/doc";
 import { dataPath } from "./lib/yaml";
@@ -59,8 +60,7 @@ for (const s of store.startups) {
   }
   const signals = +inRound + +portfolio + +big + +(rankings > 0);
   if (!signals) continue;
-  const sum = (s.rounds ?? []).reduce((a, r) => a + (r.amount_usd_m ?? 0), 0);
-  rows.push({ id: s.id, category: s.category, signals, raised: s.total_raised_usd_m ?? sum });
+  rows.push({ id: s.id, category: s.category, signals, raised: totalRaisedUsdM(s.total_raised_usd_m, (s.rounds ?? []).map((r) => r.amount_usd_m)) });
 }
 
 const path = dataPath("core.yaml");

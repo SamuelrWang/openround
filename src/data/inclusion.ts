@@ -13,7 +13,7 @@ import type { InvestorDoc, StartupDoc } from "./files";
 export const MIN_FOUNDED = 2016;
 export const MIN_RAISED_USD_M = 5;
 
-/** Publishers that count as real press coverage (signal c). Lower-case, matched exactly. */
+/** Publishers that count as real press coverage (signal c). Lower-case, matched exactly after pressOutlet(). */
 export const PRESS_OUTLETS = [
   "techcrunch", "the information", "bloomberg", "reuters", "financial times", "ft", "wall street journal", "wsj", "the wall street journal",
   "forbes", "fortune", "axios", "cnbc", "the verge", "wired", "venturebeat", "business insider", "the new york times", "new york times", "nyt",
@@ -28,14 +28,20 @@ export const topPrograms = (d: Pick<StartupDoc, "programs">) => d.programs.filte
 /** A sourced round, or top-accelerator backing (which counts as one). */
 export const hasFunding = (d: Pick<StartupDoc, "rounds" | "programs">) => d.rounds.length > 0 || topPrograms(d).length > 0;
 
+/** Total raised in US$ millions: the stated total, else the sum of sourced round amounts. */
+export const totalRaisedUsdM = (stated: number | null | undefined, amounts: (number | null | undefined)[]) => stated ?? amounts.reduce<number>((a, n) => a + (n ?? 0), 0);
+
+/** A publisher as an outlet name: "TechCrunch (via Google News)" → "techcrunch". */
+const pressOutlet = (publisher: string) => publisher.toLowerCase().replace(/\s*\(.*\)\s*$/, "").trim();
+
 export type Signal = "a" | "b" | "c";
 
 export function signals(d: StartupDoc, investors: Map<string, InvestorDoc>): Signal[] {
   const out: Signal[] = [];
-  const raised = d.total_raised_usd_m ?? d.rounds.reduce((a, r) => a + (r.amount_usd_m ?? 0), 0);
+  const raised = totalRaisedUsdM(d.total_raised_usd_m, d.rounds.map((r) => r.amount_usd_m));
   const institutional = d.rounds.some((r) => [...r.leads, ...r.investors].some((id) => investors.has(id)));
   if (raised >= MIN_RAISED_USD_M && institutional) out.push("a");
   if (topPrograms(d).length) out.push("b");
-  if (Object.values(d.sources).some((s) => s.publisher && PRESS_OUTLETS.includes(s.publisher.toLowerCase()))) out.push("c");
+  if (Object.values(d.sources).some((s) => s.publisher && PRESS_OUTLETS.includes(pressOutlet(s.publisher)))) out.push("c");
   return out;
 }

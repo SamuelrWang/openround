@@ -8,7 +8,7 @@ import { parse } from "yaml";
 import type { z } from "zod";
 import { hasFunding, isTopAccelerator, MIN_FOUNDED, signals } from "./inclusion";
 import { BANNED, BANNED_PUBLISHER } from "./staging";
-import { CandidatesFile, CategoriesFile, InvestorFile, LeadsFile, NewsFile, PersonFile, RolesFile, StartupFile, type CandidatesDoc, type CategoryDoc, type InvestorDoc, type LeadsDoc, type NewsDoc, type PersonDoc, type RolesDoc, type StartupDoc } from "./files";
+import { CandidatesFile, CategoriesFile, RedirectsFile, InvestorFile, LeadsFile, NewsFile, PersonFile, RolesFile, StartupFile, type CandidatesDoc, type CategoryDoc, type InvestorDoc, type LeadsDoc, type NewsDoc, type PersonDoc, type RolesDoc, type StartupDoc } from "./files";
 
 export const DATA_DIR = "data";
 /** The validated store as one JSON file (npm run data:snapshot), read by production servers instead of data/. */
@@ -68,7 +68,7 @@ export function loadStore(root = process.cwd(), opts: { strict?: boolean } = {})
   const leads = many("leads", LeadsFile);
   const candidates = many("candidates", CandidatesFile);
   const redirectsPath = join(dir, "redirects.yaml");
-  const redirects: Record<string, string> = existsSync(redirectsPath) ? ((parse(readFileSync(redirectsPath, "utf8")) as Record<string, string> | null) ?? {}) : {};
+  const redirects: Record<string, string> = (existsSync(redirectsPath) ? read(redirectsPath, RedirectsFile, errors) : null) ?? {};
 
   const err = (file: string, path: string, message: string) => errors.push({ file, path, message });
   const cats = new Set(categories.map((c) => c.id));
@@ -176,8 +176,8 @@ export function loadStore(root = process.cwd(), opts: { strict?: boolean } = {})
   }
 
   for (const [from, to] of Object.entries(redirects)) {
-    if (!ids.has(String(to))) err(redirectsPath, from, `redirects to "${to}", which has no file in data/startups/`);
-    if (ids.has(String(from))) err(redirectsPath, from, "is a live startup id; a redirect would hide it");
+    if (!ids.has(to)) err(redirectsPath, from, `redirects to "${to}", which has no file in data/startups/`);
+    if (ids.has(from)) err(redirectsPath, from, "is a live startup id; a redirect would hide it");
   }
 
   // Rule Zero: nothing from memory. Every source names a real page; nothing reads as estimated or inferred.
