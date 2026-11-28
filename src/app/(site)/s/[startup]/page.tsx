@@ -1,12 +1,15 @@
 import { Suspense } from "react";
-import { Briefcase, ExternalLink, FileCode, Flag, Globe, Pencil } from "lucide-react";
+import { Briefcase, ExternalLink, Flag, Globe, Pencil } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { editUrl, issueUrl } from "@/config";
+import { editUrl } from "@/config";
 import { HistoryCard } from "../../_edit/history";
 import { startupEditUrl } from "../../_edit/forms";
+import { RelatedCard, SourcesCard } from "../../_edit/cards";
+import { roleWithFounder, valuationLabel } from "../../_edit/format";
 import { getStartup, getStartups, INVESTOR_LABEL, needsInfo, related } from "@/data";
 import { shotOf } from "@/data/shots";
+import { hostOf } from "@/data/url";
 import { ArticleList, day, FundingTimeline, HeadcountView, InvestorLegend, MissingInfo, money, month, SourceList } from "@/design/ui-blocks";
 import { RoleTracker } from "@/design/role-tracker";
 import { SaveButton } from "@/design/saved";
@@ -21,18 +24,14 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/s/[startup]">): Promise<Metadata> {
   const s = await getStartup((await params).startup);
-  return s ? { title: `${s.name} · Openround`, description: s.oneLiner } : { title: "Not found" };
+  return s ? { title: s.name, description: s.oneLiner } : { title: "Not found" };
 }
-
-const hostOf = (u: string) => new URL(u).host.replace(/^www\./, "");
 
 /** The homepage capture, if collect:shots stored one. */
 function Shot({ slug, website }: { slug: string; website: string }) {
   const shot = shotOf(slug);
   return shot ? <SiteShot src={shot.src} href={website} host={hostOf(website)} captured={month(shot.retrieved)} /> : null;
 }
-
-const valuationNote = (v: number | null, basis: string) => (v === null ? null : `${money(v)} ${basis === "pre" ? "pre-money" : "post-money"}`);
 
 /** The URL is read inside Suspense, so the shared App Shell stays URL-independent (Partial Prefetching). */
 export default function Dossier({ params }: PageProps<"/s/[startup]">) {
@@ -52,7 +51,7 @@ async function DossierContent({ params }: { params: PageProps<"/s/[startup]">["p
   const teams = Object.entries(s.roles.reduce<Record<string, number>>((a, r) => ((a[r.team || "Other"] = (a[r.team || "Other"] ?? 0) + 1), a), {}))
     .sort((a, b) => b[1] - a[1])
     .slice(0, 6)
-    .map(([label, value]) => ({ label: label.replace(/ Department$/, ""), value }));
+    .map(([label, value]) => ({ label, value }));
   const nearby = await related(s, 5);
   const file = `data/startups/${s.slug}.yaml`;
 
@@ -75,14 +74,14 @@ async function DossierContent({ params }: { params: PageProps<"/s/[startup]">["p
         label="Links"
         tiles
         links={[
-          { label: hostOf(s.links.website), href: s.links.website, icon: Globe },
+          { label: hostOf(s.links.website) || "Website", href: s.links.website, icon: Globe },
           { label: "Careers", href: s.links.careers, icon: Briefcase },
           { label: "X", href: s.links.x, icon: XMark },
           { label: "LinkedIn", href: s.links.linkedin, icon: LinkedInMark },
           { label: "GitHub", href: s.links.github, icon: GitHubMark },
           { label: "Instagram", href: s.links.instagram, icon: InstagramMark },
           { label: "YouTube", href: s.links.youtube, icon: YouTubeMark },
-          ...s.links.other.map((u) => ({ label: hostOf(u), href: u })),
+          ...s.links.other.map((u) => ({ label: hostOf(u) || u, href: u })),
         ]}
       />
 
@@ -103,9 +102,9 @@ async function DossierContent({ params }: { params: PageProps<"/s/[startup]">["p
                   round: r.round,
                   date: day(r.date),
                   amount: r.amount !== null ? money(r.amount) : null,
-                  valuation: valuationNote(r.valuation, r.basis),
+                  valuation: valuationLabel(r.valuation, r.basis),
                   participants: r.participants.map((p) => ({ name: p.investor.name, href: p.investor.href, kind: p.investor.type, lead: p.lead })),
-                  source: { label: r.source.publisher || new URL(r.source.url).host, href: r.source.url },
+                  source: { label: r.source.publisher || hostOf(r.source.url) || "Source", href: r.source.url },
                 }))}
               />
             ) : (
@@ -116,7 +115,7 @@ async function DossierContent({ params }: { params: PageProps<"/s/[startup]">["p
           <Card>
             <CardHead title="Open roles" sub={s.roles.length ? `${s.roles.length} open${s.closedRoles ? ` · ${s.closedRoles} closed since tracking began` : ""}` : undefined} end={s.links.careers ? <Button href={s.links.careers} size="sm" iconEnd={ExternalLink}>Careers</Button> : undefined} />
             {s.roles.length ? (
-              <RoleTracker roles={s.roles.map((r) => ({ title: r.title, team: r.team.replace(/ Department$/, ""), location: r.location, remote: r.remote, url: r.url, seen: month(r.firstSeen), category: r.category, locations: r.locations }))} teams={teams} company={s.name} />
+              <RoleTracker roles={s.roles.map((r) => ({ title: r.title, team: r.team, location: r.location, remote: r.remote, url: r.url, seen: month(r.firstSeen), category: r.category, locations: r.locations }))} teams={teams} company={s.name} />
             ) : (
               <EmptyState icon={Briefcase} title="No open roles tracked" />
             )}
@@ -149,7 +148,7 @@ async function DossierContent({ params }: { params: PageProps<"/s/[startup]">["p
               <List>
                 {s.people.map((p) => (
                   <ListRow key={p.slug} tight end={<ProfileLinks name={p.name} x={p.x} linkedin={p.linkedin} />}>
-                    <Identity name={p.name} href={`/people/${p.slug}`} sub={p.founder && !/founder/i.test(p.role) ? `${p.role} · Founder` : p.role} face hue={p.hue} />
+                    <Identity name={p.name} href={`/people/${p.slug}`} sub={roleWithFounder(p.role, p.founder)} face hue={p.hue} />
                   </ListRow>
                 ))}
               </List>
@@ -187,28 +186,10 @@ async function DossierContent({ params }: { params: PageProps<"/s/[startup]">["p
             </Card>
           )}
 
-          {nearby.length > 0 && (
-            <Card size="sm">
-              <CardHead title="Related" />
-              <List>
-                {nearby.map((r) => (
-                  <ListRow key={r.slug} tight href={`/s/${r.slug}`} end={r.tier === "tracked" ? <StageBadge stage={r.stage} /> : <NeedsInfo show={needsInfo(r)} />}>
-                    <Identity name={r.name} hue={r.hue} logo={r.logo} sub={r.oneLiner} size="sm" />
-                  </ListRow>
-                ))}
-              </List>
-            </Card>
-          )}
+          <RelatedCard items={nearby} />
 
           <HistoryCard file={file} />
-          <Card size="sm">
-            <CardHead title="Sources" sub={`${s.sources.length}`} />
-            <SourceList items={s.sources.map((x) => ({ title: x.title, url: x.url, meta: [x.publisher, x.published ? day(x.published) : null, `retrieved ${day(x.retrieved)}`].filter(Boolean).join(" · ") }))} />
-            <Row gap={2} wrap>
-              <Button href={editUrl(file)} size="sm" icon={FileCode}>Edit the file</Button>
-              <Button href={issueUrl("correction.yml", { title: `Correction: ${s.name}`, page: `/s/${s.slug}` })} size="sm" variant="ghost" icon={Flag}>Report an issue</Button>
-            </Row>
-          </Card>
+          <SourcesCard file={file} sources={s.sources} title={s.name} page={`/s/${s.slug}`} />
         </Stack>
       </Split>
     </Page>
@@ -222,7 +203,7 @@ async function Discovered({ s }: { s: NonNullable<Awaited<ReturnType<typeof getS
   return (
     <Page>
       <Crumbs items={[{ label: "Categories", href: "/#categories" }, { label: s.category.name, href: `/c/${s.category.slug}` }, { label: s.name }]} />
-      <PageHead lead={<Logo name={s.name} hue={s.hue} size="lg" src={s.logo} />} title={s.name} sub={s.oneLiner} end={<Row gap={2} wrap><SaveButton kind="startup" id={s.slug} snap={{ name: s.name }} /><Button href={s.links.website} icon={ExternalLink}>{hostOf(s.links.website)}</Button><Button href={startupEditUrl(s)} icon={Pencil}>Suggest an edit</Button></Row>} />
+      <PageHead lead={<Logo name={s.name} hue={s.hue} size="lg" src={s.logo} />} title={s.name} sub={s.oneLiner} end={<Row gap={2} wrap><SaveButton kind="startup" id={s.slug} snap={{ name: s.name }} /><Button href={s.links.website} icon={ExternalLink}>{hostOf(s.links.website) || "Website"}</Button><Button href={startupEditUrl(s)} icon={Pencil}>Suggest an edit</Button></Row>} />
       <Row gap={2} wrap>
         <NeedsInfo show={needsInfo(s)} />
         <PillLink href={`/c/${s.category.slug}`} tone="ink">{s.category.name}</PillLink>
@@ -242,26 +223,8 @@ async function Discovered({ s }: { s: NonNullable<Awaited<ReturnType<typeof getS
         <Stack gap={4}>
           <MissingInfo missing={s.missing} href={startupEditUrl(s)} />
           <HistoryCard file={file} />
-          <Card size="sm">
-            <CardHead title="Sources" sub={`${s.sources.length}`} />
-            <SourceList items={s.sources.map((x) => ({ title: x.title, url: x.url, meta: [x.publisher, `retrieved ${day(x.retrieved)}`].filter(Boolean).join(" · ") }))} />
-            <Row gap={2} wrap>
-              <Button href={editUrl(file)} size="sm" icon={FileCode}>Edit the file</Button>
-              <Button href={issueUrl("correction.yml", { title: `Correction: ${s.name}`, page: `/s/${s.slug}` })} size="sm" variant="ghost" icon={Flag}>Report an issue</Button>
-            </Row>
-          </Card>
-          {nearby.length > 0 && (
-            <Card size="sm">
-              <CardHead title="Related" />
-              <List>
-                {nearby.map((r) => (
-                  <ListRow key={r.slug} tight href={`/s/${r.slug}`} end={r.tier === "tracked" ? <StageBadge stage={r.stage} /> : <NeedsInfo show={needsInfo(r)} />}>
-                    <Identity name={r.name} hue={r.hue} logo={r.logo} sub={r.oneLiner} size="sm" />
-                  </ListRow>
-                ))}
-              </List>
-            </Card>
-          )}
+          <SourcesCard file={file} sources={s.sources} title={s.name} page={`/s/${s.slug}`} />
+          <RelatedCard items={nearby} />
         </Stack>
       </Split>
     </Page>

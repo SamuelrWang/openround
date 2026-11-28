@@ -7,7 +7,7 @@ import { money, month, RoundTile } from "@/design/ui-blocks";
 import { Card, PageLoading, SectionHead } from "@/design/ui-page";
 import { Grid, Page, Stack } from "@/design/ui";
 
-export const metadata: Metadata = { title: "Investors · Openround" };
+export const metadata: Metadata = { title: "Investors" };
 
 /** Latest rounds up top (who just raised, and who led), then every firm. Explorer filters live in the URL, so it reads it inside Suspense and the page shell stays static. */
 export default async function InvestorsIndex() {

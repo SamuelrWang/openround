@@ -198,7 +198,8 @@ export async function getGitHubUser(login: string): Promise<GitHubUser | null> {
   try {
     const u = await gh<{ login: string; name: string | null; avatar_url: string; html_url: string; bio: string | null; location: string | null; blog: string | null; twitter_username: string | null; created_at: string; type: string }>(`/users/${encodeURIComponent(login)}`);
     if (u.type !== "User") return null;
-    const blog = u.blog ? (/^https?:\/\//.test(u.blog) ? u.blog : `https://${u.blog}`) : null;
+    const candidate = u.blog ? (/^https?:\/\//.test(u.blog) ? u.blog : `https://${u.blog}`) : null;
+    const blog = candidate && URL.canParse(candidate) ? candidate : null;
     return { login: u.login, name: u.name, avatar: `${u.avatar_url}${u.avatar_url.includes("?") ? "&" : "?"}s=192`, url: u.html_url, bio: u.bio, location: u.location, blog, x: u.twitter_username ? `https://x.com/${u.twitter_username}` : null, joined: u.created_at };
   } catch {
     return null;

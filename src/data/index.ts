@@ -7,6 +7,7 @@ import { existsSync, readFileSync, watch } from "node:fs";
 import { join } from "node:path";
 import { STARTUP_STAGES } from "./schema";
 import { roleCategory, roleLocations } from "./role-category";
+import { exitLabel } from "./status";
 import { formatIssue, loadStore, SNAPSHOT, type Store } from "./store";
 import { SHOW_NEWS } from "../config";
 import type { SourceDoc } from "./files";
@@ -127,7 +128,7 @@ function build(store: Store): Db {
       programs,
       roles: (roleFile?.roles ?? [])
         .filter((x) => x.status === "open")
-        .map((x) => ({ title: x.title, team: x.team ?? "", location: x.location ?? "", remote: x.remote, url: x.url, firstSeen: x.first_seen, category: x.category ?? roleCategory(x.title, x.team), locations: roleLocations(x.location ?? "", x.remote) }))
+        .map((x) => ({ title: x.title, team: (x.team ?? "").replace(/ Department$/, ""), location: x.location ?? "", remote: x.remote, url: x.url, firstSeen: x.first_seen, category: x.category ?? roleCategory(x.title, x.team), locations: roleLocations(x.location ?? "", x.remote) }))
         .sort((a, b) => b.firstSeen.localeCompare(a.firstSeen) || a.title.localeCompare(b.title)),
       closedRoles: (roleFile?.roles ?? []).filter((x) => x.status === "closed").length,
       news,
@@ -212,7 +213,7 @@ function build(store: Store): Db {
       alumni,
       coinvestors: coCount(deals, d.id),
       categoryMix: [...mixMap.entries()].map(([c, count]) => ({ category: categories.find((x) => x.slug === c)!, count })).sort((a, b) => b.count - a.count),
-      exits: backed.filter((s) => s.stage === "Acquired" || s.stage === "Public"),
+      exits: backed.filter((s) => exitLabel(s) !== null),
       media: mediaOf(d.press),
       sources: Object.keys(d.sources).map(src).sort(byDate),
     };

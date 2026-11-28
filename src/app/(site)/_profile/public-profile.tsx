@@ -6,6 +6,7 @@
 import { Trophy } from "lucide-react";
 import type { ReactNode } from "react";
 import { getCategories } from "@/data";
+import { hostOf } from "@/data/url";
 import { Figure } from "@/design/ui-data";
 import { day, EntityList, month } from "@/design/ui-blocks";
 import { Card, CardHead, ExternalLinks, Facts, InkPanel, PageHead } from "@/design/ui-page";
@@ -14,8 +15,6 @@ import type { FootStat } from "@/design/ui-page";
 import { mockContributions, mockStats, type MockProfile } from "./mock-profile";
 
 const KIND_TONE: Record<string, PillTone> = { Added: "positive", Fixed: "well", Sourced: "info" };
-
-const host = (url: string) => new URL(url).host.replace(/^www\./, "");
 
 /** What a profile shows about the person. A MockProfile is one; real-profile.ts builds one from GitHub. */
 export interface ProfileInfo {
@@ -69,7 +68,7 @@ export function ProfileHead({ p, actions }: { p: ProfileInfo; actions?: ReactNod
       <ExternalLinks
         label="Links"
         links={[
-          ...(p.links.website ? [{ label: host(p.links.website), href: p.links.website }] : []),
+          ...(p.links.website && hostOf(p.links.website) ? [{ label: hostOf(p.links.website), href: p.links.website }] : []),
           ...(p.links.github ? [{ label: "GitHub", href: p.links.github }] : []),
           ...(p.links.other ?? []),
         ]}

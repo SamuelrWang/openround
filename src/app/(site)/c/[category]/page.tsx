@@ -6,11 +6,10 @@ import { issueUrl } from "@/config";
 import { getCategories, getCategory, getStartups, needsInfo, startupsIn, summarize } from "@/data";
 import { CategoryExplorer } from "@/design/tracker-table";
 import { REGIONS, regionOf } from "@/data/regions";
+import { ACTIVE_STAGES, exitLabel } from "@/data/status";
 import { EntityList, money, month } from "@/design/ui-blocks";
 import { Card, CardHead, ChipLinks, Crumbs, PageHead, PageLoading } from "@/design/ui-page";
-import { Button, EmptyState, Page, StageBadge } from "@/design/ui";
-
-const EXPLORER_STAGES = ["Pre-seed", "Seed", "Series A", "Series B", "Series C", "Series D+", "Undisclosed"] as const;
+import { Button, EmptyState, Page, Pill } from "@/design/ui";
 
 export async function generateStaticParams() {
   return (await getCategories()).map((c) => ({ category: c.slug }));
@@ -18,7 +17,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/c/[category]">): Promise<Metadata> {
   const c = await getCategory((await params).category);
-  return { title: c ? `${c.name} startups · Openround` : "Not found" };
+  return { title: c ? `${c.name} startups` : "Not found" };
 }
 
 /** The URL is read inside Suspense, so the shared App Shell stays URL-independent (Partial Prefetching). */
@@ -47,7 +46,7 @@ async function CategoryPageContent({ params }: { params: PageProps<"/c/[category
         {list.length ? (
           <CategoryExplorer
             label={`${category.name} startups`}
-            stages={EXPLORER_STAGES}
+            stages={ACTIVE_STAGES}
             regions={REGIONS}
             rows={list.map((s) => ({ id: s.slug, name: s.name, hue: s.hue, logo: s.logo, hq: s.hq, region: regionOf(s.hq), tags: s.tags.join(" "), oneLiner: s.oneLiner, tier: s.tier, needsInfo: needsInfo(s), stage: s.stage, valuation: s.valuation, raised: s.raised, href: `/s/${s.slug}` }))}
           />
@@ -58,7 +57,7 @@ async function CategoryPageContent({ params }: { params: PageProps<"/c/[category
       {exited.length > 0 && (
         <Card flush>
           <CardHead pad title="Exited" sub={`${exited.length} acquired, listed or shut down`} />
-          <EntityList items={exited.map((s) => ({ name: s.name, href: `/s/${s.slug}`, hue: s.hue, logo: s.logo, sub: s.exit ? `${s.exit.note} · ${month(s.exit.date)}` : s.status, end: <StageBadge stage={s.stage} /> }))} />
+          <EntityList items={exited.map((s) => ({ name: s.name, href: `/s/${s.slug}`, hue: s.hue, logo: s.logo, sub: s.exit ? `${s.exit.note} · ${month(s.exit.date)}` : undefined, end: <Pill tone="outline">{exitLabel(s)}</Pill> }))} />
         </Card>
       )}
     </Page>

@@ -5,7 +5,7 @@ import { PeopleExplorer } from "@/design/directory";
 import { Card, PageHead, PageLoading } from "@/design/ui-page";
 import { Page } from "@/design/ui";
 
-export const metadata: Metadata = { title: "People · Openround" };
+export const metadata: Metadata = { title: "People" };
 
 export default async function PeopleIndex() {
   const rows = await personRows();

@@ -6,10 +6,10 @@
 import { issueUrl } from "@/config";
 import { INVESTOR_LABEL, type InvestorProfile, type PersonProfile, type Startup } from "@/data";
 import { money } from "@/design/ui-blocks";
+import { checkRange, valuationLabel } from "./format";
 
 const cap = (t: string, n: number) => (t.length > n ? `${t.slice(0, n)}…` : t);
 const lines = (xs: (string | number | false | null | undefined)[], max = 15) => xs.filter(Boolean).slice(0, max).join("\n");
-const valuation = (v: number | null, basis: string) => (v === null ? "" : `${money(v)} ${basis === "pre" ? "pre-money" : "post-money"}`);
 
 export function startupEditUrl(s: Startup) {
   const l = s.links;
@@ -30,7 +30,7 @@ export function startupEditUrl(s: Startup) {
       s.rounds.map((r) => {
         const lead = r.participants.filter((p) => p.lead).map((p) => p.investor.name);
         const rest = r.participants.filter((p) => !p.lead).map((p) => p.investor.name);
-        return [r.round, r.date, r.amount !== null ? money(r.amount) : "undisclosed", lead.length && `lead: ${lead.join(", ")}`, rest.length && `with: ${cap(rest.join(", "), 160)}`, valuation(r.valuation, r.basis)].filter(Boolean).join(" · ");
+        return [r.round, r.date, r.amount !== null ? money(r.amount) : "undisclosed", lead.length && `lead: ${lead.join(", ")}`, rest.length && `with: ${cap(rest.join(", "), 160)}`, valuationLabel(r.valuation, r.basis)].filter(Boolean).join(" · ");
       }),
     ),
   });
@@ -38,7 +38,8 @@ export function startupEditUrl(s: Startup) {
 
 export function investorEditUrl(p: InvestorProfile) {
   const t = p.thesis;
-  const check = t && (t.checkMin !== null || t.checkMax !== null) ? `check ${[t.checkMin, t.checkMax].filter((x) => x !== null).map((x) => money(x!)).join("–")}` : "";
+  const range = t ? checkRange(t.checkMin, t.checkMax) : "";
+  const check = range && `check ${range}`;
   return issueUrl("edit-investor.yml", {
     title: `Edit: ${p.investor.name}`,
     page: p.investor.href,
