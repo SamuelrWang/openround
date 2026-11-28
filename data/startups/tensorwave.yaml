@@ -23,12 +23,29 @@ valuation_usd_m: 1550
 total_raised_usd_m: 493
 links:
   website: https://tensorwave.com
+  careers: https://jobs.ashbyhq.com/tensorwave
+  x: https://x.com/tensorwave
+  linkedin: https://www.linkedin.com/company/tensorwave/
+  github: https://github.com/tensorwavecloud
+  youtube: https://www.youtube.com/@TensorWaveCloud/
 ats:
   type: ashby
   board: tensorwave
 last_verified: 2026-11-17
 source: k1
 confidence: high
+review:
+  - "note: No page states a cumulative total after Series B; existing 493 is a sum of 43+100+350 (arithmetic). TechCrunch, citing Crunchbase, put the total at $146.7M after the Series A (May 2025). (https://techcrunch.com/2025/05/14/tensorwave-raises-100m-for-its-amd-powered-ai-cloud/)"
+  - "note: Series B valuation pre/post not stated on the Magnetar page (Magnetar's own announcement, not TensorWave's). (https://www.magnetar.com/insights/tensorwave-raises-350-million-series-b-at-155b-valuation)"
+  - "note: Next Platform calls Tomasik president and CEO; the company about page lists Horton as CEO and Tomasik as President & COO. (https://www.nextplatform.com/compute/2025/05/16/how-is-neocloud-tensorwave-paying-for-its-fairly-large-amd-cluster/1633111)"
+  - "alt: people.jeff-tatarchuk.role = Chief Growth Officer (https://techcrunch.com/2024/10/08/tensorwave-claims-its-amd-powered-cloud-for-ai-will-give-nvidia-a-run-for-its-money/)"
+  - "note: $43M round is a SAFE, staged as round type Other; release writes 'Nexus VP' (Nexus Venture Partners). (https://www.silicon.co.uk/press-release/tensorwave-raises-43m-in-safe-funding-the-largest-in-nevada-startup-history-to-advance-ai-compute-solutions)"
+field_sources:
+  links.careers: tensorwave-about
+  links.x: tensorwave-about
+  links.linkedin: tensorwave-about
+  links.github: tensorwave-about
+  links.youtube: tensorwave-about
 people:
   - person: darrick-horton
     role: Co-founder and CEO
@@ -45,6 +62,21 @@ people:
     founder: true
     source: k2
     confidence: high
+  - person: kathleen-simon
+    role: Chief Financial Officer
+    founder: false
+    source: tensorwave-about
+    confidence: high
+  - person: shawn-novak
+    role: Chief Revenue Officer
+    founder: false
+    source: tensorwave-about
+    confidence: high
+  - person: aaron-baker
+    role: Chief Data Center Officer
+    founder: false
+    source: tensorwave-about
+    confidence: high
 rounds:
   - round: Series B
     date: 2026-06-10
@@ -57,6 +89,7 @@ rounds:
     investors:
       - maverick-silicon
       - nexus-venture-partners
+      - western-frontier
     source: k1
     confidence: high
   - round: Series A
@@ -71,7 +104,33 @@ rounds:
       - prosperity7-ventures
     source: k2
     confidence: high
+  - round: Other
+    date: 2024-10-08
+    amount_usd_m: 43
+    leads:
+      - nexus-venture-partners
+    investors:
+      - maverick-capital
+      - translink-capital
+      - javelin-venture-partners
+      - startupnv
+      - amd-ventures
+    source: business-wire-2024-10
+    confidence: high
 sources:
+  tensorwave-about:
+    url: https://tensorwave.com/about
+    title: TensorWave about
+    publisher: TensorWave
+    kind: company
+    retrieved: 2026-11-28
+  business-wire-2024-10:
+    url: https://www.silicon.co.uk/press-release/tensorwave-raises-43m-in-safe-funding-the-largest-in-nevada-startup-history-to-advance-ai-compute-solutions
+    title: TensorWave raises $43M in SAFE funding
+    publisher: Business Wire (via Silicon UK)
+    kind: company
+    published: 2024-10-08
+    retrieved: 2026-11-28
   k1:
     url: https://www.magnetar.com/insights/tensorwave-raises-350-million-series-b-at-155b-valuation
     title: TensorWave raises $350 million Series B at $1.55B valuation

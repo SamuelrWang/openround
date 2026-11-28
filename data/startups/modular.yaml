@@ -14,7 +14,12 @@ tags:
 founded: 2022
 hq: San Francisco Bay Area
 stage: Series C
-status: active
+status: acquired
+exit:
+  date: 2026-07
+  note: Acquired by Qualcomm in July 2026 (per modular.com/about)
+  source: modular-about
+  confidence: medium
 logo:
   file: logos/startups/modular.svg
   source_url: https://cdn.prod.website-files.com/68c9c3107effc2ea46e1a81f/68c9c3107effc2ea46e1a9b2_favicon.svg
@@ -34,6 +39,13 @@ ats:
 last_verified: 2026-11-17
 source: k1
 confidence: high
+review:
+  - "note: modular.com/about says Modular 'was acquired by Qualcomm in July 2026' and lists leaders with Qualcomm titles; independence and ownership need review (inclusion rule: independent). Status set to acquired from this page only. (https://www.modular.com/about)"
+  - "alt: people.chris-lattner.role = EVP AI Software and Platforms, Qualcomm (https://www.modular.com/about)"
+  - "alt: people.tim-davis.role = SVP & GM of Modular, Qualcomm (https://www.modular.com/about)"
+  - "note: Reuters (via search result, not opened) reported an undisclosed valuation for the 2023 round; The Information reportedly put it at $600M. Not added. (https://techcrunch.com/?p=2586646)"
+  - "note: Series C valuation $1.6B; pre/post not stated on the company page. (https://modular.com/blog/modular-raises-250m-to-scale-ais-unified-compute-layer)"
+  - "note: 2023 round page does not name it Series B; labelled Series B because the Sept 2025 post calls the 2025 round the third financing and seed plus this round are the first two. (https://modular.com/blog/modular-raises-250m-to-scale-ais-unified-compute-layer)"
 people:
   - person: chris-lattner
     role: Co-founder and CEO
@@ -44,6 +56,11 @@ people:
     role: Co-founder
     founder: true
     source: k2
+    confidence: high
+  - person: eric-johnson
+    role: VP of Product Management, Qualcomm
+    founder: false
+    source: modular-about
     confidence: high
 rounds:
   - round: Series C
@@ -61,14 +78,49 @@ rounds:
     source: k1
     confidence: high
   - round: Series B
-    date: 2023-08
+    date: 2023-08-24
     amount_usd_m: 100
     leads:
       - general-catalyst
-    investors: []
-    source: k2
-    confidence: medium
+    investors:
+      - gv
+      - sv-angel
+      - greylock
+      - factory-2
+    source: modular-2023-08
+    confidence: high
+  - round: Seed
+    date: 2022-06-30
+    amount_usd_m: 30
+    leads:
+      - gv
+    investors:
+      - greylock
+      - factory-2
+      - sv-angel
+    source: techcrunch-2022-06
+    confidence: high
 sources:
+  modular-about:
+    url: https://www.modular.com/about
+    title: Modular about
+    publisher: Modular
+    kind: company
+    retrieved: 2026-11-28
+  modular-2023-08:
+    url: https://modular.com/blog/weve-raised-100m-to-fix-ai-infrastructure-for-the-worlds-developers
+    title: We've raised $100M to fix AI infrastructure for the world's developers
+    publisher: Modular
+    kind: company
+    published: 2023-08-24
+    retrieved: 2026-11-28
+  techcrunch-2022-06:
+    url: https://techcrunch.com/2022/06/30/modular-closes-30m-seed-round-to-simplify-the-process-of-developing-ai-systems/
+    title: Modular closes $30 million seed round to simplify the process of developing AI systems
+    publisher: TechCrunch
+    kind: press
+    published: 2022-06-30
+    retrieved: 2026-11-28
   k1:
     url: https://modular.com/blog/modular-raises-250m-to-scale-ais-unified-compute-layer
     title: Modular raises $250M to scale AI's unified compute layer (third round; $380M total)
