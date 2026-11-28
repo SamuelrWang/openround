@@ -1,5 +1,5 @@
 /**
- * npm run data:notability [-- --dry]
+ * npm run data:notability [-- --dry] [--yc <yc.json> | --no-yc]   (YC dump also via YC_DUMP; default data/_staging/discovery/yc.json)
  * The "known" cut (Samuel ruling 2026-11-18): a YC-connected startup (any tier) stays on the site only if known —
  * any one of, each sourced:
  *   1. found via a non-YC source (VC portfolio, other accelerator, ranking, funding news) in found_via
@@ -20,16 +20,20 @@ import { get, host, insertKey, sourceKey } from "./lib/doc";
 import { dataPath, today } from "./lib/yaml";
 
 const dry = process.argv.includes("--dry");
-const YC_DUMP = process.env.YC_DUMP ?? "/private/tmp/claude-501/-Users-samuelwang--claude-spares-spare-OInaJo/c0bae107-d936-44d6-96d7-aed9467e56c8/scratchpad/accelerators/yc.json";
+const ycArg = process.argv.indexOf("--yc");
+const YC_DUMP = (ycArg > 0 ? process.argv[ycArg + 1] : undefined) ?? process.env.YC_DUMP ?? dataPath("_staging", "discovery", "yc.json");
+const noYc = process.argv.includes("--no-yc");
 const now = today();
-const { store } = loadStore();
 
 type Yc = { slug: string; website?: string; team_size?: number | null; top_company?: boolean };
 const yc = new Map<string, Yc>();
 if (existsSync(YC_DUMP)) {
   for (const c of JSON.parse(readFileSync(YC_DUMP, "utf8")) as Yc[]) if (c.website) yc.set(host(c.website), c);
-} else console.warn(`YC dump not found at ${YC_DUMP}; rule 3 uses stored headcount only`);
-
+} else if (!noYc) {
+  console.error(`YC dump not found at ${YC_DUMP}. Rule 3 needs it: pass --yc <path> or YC_DUMP=<path> (or --no-yc to use stored headcount only).`);
+  process.exit(1);
+}
+const { store } = loadStore();
 
 const isYcUrl = (u: string) => /(^|\.)ycombinator\.com$/.test(new URL(u).host);
 type Verdict = { rule: 1 | 2 | 3 | 0; evidence: string; ycTeam?: { count: number; url: string } };
@@ -89,7 +93,8 @@ let redirects = 0;
 if (!dry && cut.length) {
   const listed = new Map<string, string[]>();
   for (const { s, reason } of cut) for (const p of archiveStartup(s.id, reason, now)) listed.set(p, [...(listed.get(p) ?? []), s.id]);
-  const stillUsed = new Set<string>();
+  // A fund partner stays on the firm's team even when their only startup is cut.
+  const stillUsed = new Set<string>(store.people.filter((p) => p.affiliations.length).map((p) => p.id));
   for (const s of store.startups) if (keptIds.has(s.id)) {
     s.people.forEach((p) => stillUsed.add(p.person));
     s.rounds.forEach((r) => [...r.leads, ...r.investors].forEach((x) => stillUsed.add(x)));

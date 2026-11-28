@@ -1,5 +1,5 @@
 /** Minimal-diff YAML editing helpers shared by data:merge, data:promote and data:programs. */
-import { isMap, type Document, type YAMLMap } from "yaml";
+import { isMap, isSeq, type Document, type YAMLMap, type YAMLSeq } from "yaml";
 import { STARTUP_KEY_ORDER } from "../../src/data/files";
 
 export type Prov = { source_url: string; source_title?: string; publisher?: string; source_kind?: string; published?: string; retrieved: string; confidence: "high" | "medium" | "low"; quote?: string };
@@ -62,4 +62,35 @@ export function replaceBatchFounded(d: Document, root: YAMLMap, year: number, p:
   }
   fs.set("founded", sourceKey(d, p));
   return true;
+}
+
+/** Appends lines to a file's review list (no duplicates). */
+export function addReview(d: Document, root: YAMLMap, lines: Iterable<string>, order: string[] = STARTUP_KEY_ORDER) {
+  const list = [...lines];
+  if (!list.length) return;
+  let review = get(root, "review") as YAMLSeq | undefined;
+  if (!isSeq(review)) {
+    insertKey(d, root, "review", [], order);
+    review = get(root, "review") as YAMLSeq;
+  }
+  if (!review.items.length) review.flow = false;
+  const have = new Set(review.items.map((it) => String(plain(it))));
+  for (const t of list) if (!have.has(t)) review.items.push(d.createNode(t));
+}
+
+/** Every `notes: [{text, source_url}]` inside a staged value, as review lines. */
+export function collectNotes(v: unknown, out = new Set<string>()): Set<string> {
+  if (Array.isArray(v)) v.forEach((x) => collectNotes(x, out));
+  else if (v && typeof v === "object")
+    for (const [k, x] of Object.entries(v)) {
+      if (k === "notes" && Array.isArray(x)) for (const n of x as { text: string; source_url?: string }[]) out.add(`note: ${n.text}${n.source_url ? ` (${n.source_url})` : ""}`);
+      else collectNotes(x, out);
+    }
+  return out;
+}
+
+/** Round dates match at the coarser precision, up to the month: "2021" matches "2021-03-10", "2021-03-02" matches "2021-03-20". */
+export function sameRoundDate(a: string, b: string) {
+  const n = Math.min(7, a.length, b.length);
+  return a === b || a.slice(0, n) === b.slice(0, n);
 }

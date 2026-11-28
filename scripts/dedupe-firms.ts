@@ -13,7 +13,7 @@ import { existsSync, readdirSync, readFileSync, renameSync, unlinkSync, writeFil
 import { join } from "node:path";
 import { isMap, isSeq, parseDocument, type Document, type YAMLMap, type YAMLSeq } from "yaml";
 import { INVESTOR_KEY_ORDER } from "../src/data/files";
-import { get, insertKey, normName, plain, sourceKey } from "./lib/doc";
+import { addReview, get, insertKey, normName, plain, sourceKey } from "./lib/doc";
 import { dataPath } from "./lib/yaml";
 
 type Group = { keep: string; drop: string[]; why: string };
@@ -52,7 +52,8 @@ function doc(path: string) {
   return d;
 }
 const ids = (s: unknown) => (isSeq(s) ? (s as YAMLSeq).items.map((it) => String(plain(it))) : []);
-const has = (text: string) => [...to.keys()].some((id) => new RegExp(`(^|[\\s\\[,:-])${id.replace(/[-]/g, "\\-")}($|[\\s\\],])`, "m").test(text));
+const refs = (text: string) => [...to.keys()].filter((id) => new RegExp(`(^|[\\s\\[,:-])${id.replace(/[-]/g, "\\-")}($|[\\s\\],])`, "m").test(text));
+const has = (text: string) => refs(text).length > 0;
 const stats = { startups: 0, people: 0, refs: 0, copied: 0, deleted: 0 };
 
 /* 1. Startups: rounds and programs */
@@ -137,6 +138,10 @@ for (const f of readdirSync(dataPath("people")).filter((x) => x.endsWith(".yaml"
 }
 
 /* 3. Investors: copy what the kept file lacks, then delete the dropped file */
+// A dropped id still named by a file that could not be rewritten (not canonical) is never folded or deleted.
+const blocked = new Map<string, string[]>();
+for (const path of skipped) for (const id of refs(readFileSync(path, "utf8"))) blocked.set(id, [...(blocked.get(id) ?? []), path]);
+const aliases: { name: string; id: string; was: string }[] = [];
 const SCALARS = ["one_liner", "description", "hq", "founded", "aum_usd_m", "portfolio_url", "thesis", "pitch"];
 const deletions: string[] = [];
 const logoMoves: [string, string][] = [];
@@ -146,6 +151,7 @@ for (const g of groups) {
   const kroot = kd.contents as YAMLMap;
   const notes: string[] = [];
   for (const dropId of g.drop) {
+    if (blocked.has(dropId)) continue;
     const dd = doc(dataPath("investors", `${dropId}.yaml`));
     if (!dd) continue;
     const drop = dd.toJSON() as Record<string, unknown> & { sources: Record<string, { url: string; title?: string; publisher?: string; kind?: string; published?: string; retrieved: string }>; field_sources?: Record<string, string>; links?: Record<string, string> };
@@ -235,18 +241,28 @@ for (const g of groups) {
     for (const r of (drop.review as string[] | undefined) ?? []) notes.push(r);
     deletions.push(dataPath("investors", `${dropId}.yaml`));
     open.delete(dataPath("investors", `${dropId}.yaml`));
+    aliases.push({ name: String(drop.name), id: g.keep, was: dropId });
     stats.deleted++;
   }
-  if (notes.length) {
-    let review = get(kroot, "review") as YAMLSeq | undefined;
-    if (!isSeq(review)) {
-      insertKey(kd, kroot, "review", [], INVESTOR_KEY_ORDER);
-      review = get(kroot, "review") as YAMLSeq;
-    }
-    review.flow = false;
-    const have = new Set(review.items.map((it) => String(plain(it))));
-    for (const t of notes) if (!have.has(t)) review.items.push(kd.createNode(t));
-  }
+  addReview(kd, kroot, notes, INVESTOR_KEY_ORDER);
+}
+
+/* 3b. Folded names → data/investor-aliases.yaml, so a later run naming the old firm resolves to the kept one. */
+const aliasPath = dataPath("investor-aliases.yaml");
+const aliasDoc = existsSync(aliasPath) ? parseDocument(readFileSync(aliasPath, "utf8")) : parseDocument("aliases: []\n");
+let aliasSeq = aliasDoc.get("aliases", true) as YAMLSeq | undefined;
+if (!isSeq(aliasSeq)) {
+  aliasDoc.set("aliases", aliasDoc.createNode([]));
+  aliasSeq = aliasDoc.get("aliases", true) as YAMLSeq;
+}
+aliasSeq.flow = false;
+const haveAlias = new Set(aliasSeq.items.map((it) => normName(String((plain(it) as { name?: string }).name ?? ""))));
+let aliasAdded = 0;
+for (const a of aliases) {
+  if (haveAlias.has(normName(a.name))) continue;
+  aliasSeq.items.push(aliasDoc.createNode(a));
+  haveAlias.add(normName(a.name));
+  aliasAdded++;
 }
 
 /* 4. Write */
@@ -254,6 +270,8 @@ if (!dry) {
   for (const [path, d] of open) writeFileSync(path, d.toString({ lineWidth: 0, minContentWidth: 0 }));
   for (const [from, nfile] of logoMoves) if (existsSync(join("public", from))) renameSync(join("public", from), join("public", nfile));
   for (const p of deletions) if (existsSync(p)) unlinkSync(p);
+  if (aliasAdded) writeFileSync(aliasPath, aliasDoc.toString({ lineWidth: 0, minContentWidth: 0 }));
 }
-console.log(`${dry ? "DRY RUN: " : ""}${groups.length} groups, ${stats.deleted} files folded, ${stats.refs} references rewritten in ${stats.startups} startups and ${stats.people} people, ${stats.copied} facts copied.`);
+console.log(`${dry ? "DRY RUN: " : ""}${groups.length} groups, ${stats.deleted} files folded, ${stats.refs} references rewritten in ${stats.startups} startups and ${stats.people} people, ${stats.copied} facts copied, ${aliasAdded} aliases added.`);
 if (skipped.length) console.log(`Skipped (not canonical, fix by hand):\n${skipped.join("\n")}`);
+if (blocked.size) console.log(`Not folded, still referenced by a skipped file (normalise it, then re-run):\n${[...blocked].map(([id, paths]) => `${id}: ${paths.join(", ")}`).join("\n")}`);

@@ -8,6 +8,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { SourceDoc } from "../src/data/files";
 import { loadStore } from "../src/data/store";
+import { host } from "./lib/doc";
 import { dataPath, today } from "./lib/yaml";
 
 interface Task {
@@ -18,13 +19,6 @@ interface Task {
 }
 
 const DATABASES = /wikipedia|crunchbase|pitchbook|dealroom|sacra|cb insights|tracxn|multiples|clay|seedtable|startupintros|getlatka|growjo|owler|zoominfo|craft\.co|contrary/i;
-const host = (u: string) => {
-  try {
-    return new URL(u).host.replace(/^www\./, "");
-  } catch {
-    return "";
-  }
-};
 
 function weakness(s: SourceDoc | undefined, confidence: string): string[] {
   if (!s) return ["no source"];
@@ -51,7 +45,8 @@ for (const d of store.startups) {
   if (d.founded === undefined) add(`${f}#founded`, null, undefined, ["no sourced founding year"]);
   // Website: confirmed when some source, or the logo, came from the company's own domain
   const site = host(d.links.website);
-  const own = Object.values(d.sources).some((s) => host(s.url).endsWith(site)) || (d.logo && host(d.logo.source_url).endsWith(site));
+  const onSite = (u: string) => !!site && (host(u) === site || host(u).endsWith(`.${site}`));
+  const own = Object.values(d.sources).some((s) => onSite(s.url)) || (d.logo && onSite(d.logo.source_url));
   if (!own) add(`${f}#links.website`, d.links.website, undefined, ["website never confirmed by an opened page on that domain"]);
   for (const r of d.rounds) add(`${f}#rounds[${r.round} ${r.date}]`, { amount_usd_m: r.amount_usd_m, valuation_usd_m: r.valuation_usd_m, leads: r.leads, investors: r.investors }, d.sources[r.source], weakness(d.sources[r.source], r.confidence));
   for (const p of d.people) add(`${f}#people[${p.person}]`, { role: p.role, founder: p.founder }, d.sources[p.source], weakness(d.sources[p.source], p.confidence));
