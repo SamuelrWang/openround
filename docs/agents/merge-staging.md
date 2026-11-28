@@ -1,0 +1,20 @@
+# Agent brief: MERGE a staged enrich batch into the YAML (by hand)
+
+Samuel ruling 2026-11-28: staged enrich batches are merged by a Sonnet agent, not `npm run data:merge`. You are the only writer for the files of your batch. Never run `npm run data:merge` (a `--dry` run is fine for validation only), git or a build.
+
+## Input
+`data/_staging/<run-id>/*.json` — `enrich-funding-*.json` and/or `enrich-people-*.json` in the StagingFile shape (`src/data/staging.ts`). Each fact carries `value` plus provenance (`source_url`, `source_title`, `publisher`, `source_kind`, `published`, `retrieved`, `confidence`, `quote`, `notes`).
+
+## Rules
+1. **Edit, don't rewrite.** Change only the keys you add or update. Keep every other line, comment and the key order of `STARTUP_KEY_ORDER` / `PERSON_ORDER` (`src/data/files.ts`; person order: id, name, headline, location, links, source, confidence, field_sources, experience, education, affiliations, media, sources).
+2. **Sources.** Every fact you write cites a key in the same file's `sources:` map: `{ url, title, publisher?, kind, published?, retrieved }` (`kind` = the staged `source_kind`, default `press`; `title` = `source_title` or the URL). Reuse the key if that URL is already there; new keys are short slugs (`techcrunch-2025-06`). Scalar fields record their source in `field_sources.<field>` (links: `field_sources.links.x`).
+3. **Missing field → insert it** with its source. **Existing field with a different value** → keep the better-sourced one (company page > lead investor > SEC > TechCrunch/Reuters/Bloomberg/FT/WSJ/Fortune > other press > database; tie → higher confidence → keep existing). Put the loser in `review:` as `alt: <field> = <value> (<url>)`. Never leave a field empty because sources disagree.
+4. **Rounds.** Match an existing round by `round` + same date or same month. Matched: add missing investors to `investors:`, fix amount/valuation only if the new source is better (old value → `alt:` line). Not matched: insert `{ round, date, amount_usd_m?, valuation_usd_m?, valuation_basis?, leads: [], investors: [], source, confidence }` keeping rounds newest-first. A valuation needs `valuation_basis` (pre/post) from the page, else leave it out.
+5. **Investor ids.** `leads`/`investors` hold ids of files in `data/investors/` (orgs) or `data/people/` (persons). Resolve each staged party by: website domain → `grep -rl "<domain>" data/investors | head`; then exact name → `grep -l "^name: <Name>$" data/investors/*.yaml`; then `data/investor-aliases.yaml` (old name → kept id). Not found → create `data/investors/<slug>.yaml` (copy the shape of an existing thin file: id, name, type, links.website if staged, source: first-seen, confidence, sources: { first-seen: the round's page }). Slug collides with a startup or person id → add `-2`.
+6. **People.** Staged `people[]` → find the person by LinkedIn URL, then exact name in `data/people/`; else create `data/people/<slug>.yaml` (id, name, headline "<role>, <Company>", source, confidence, sources). Add `{ person, role, founder, source, confidence }` to the startup's `people:` if absent. Copy a staged `linkedin`/`x`/`location` onto the person file only when that field is empty, with its own source and `field_sources`.
+7. **Notes** (`notes` on a startup or fact) → append to the startup's `review:` as `note: <text> (<url>)`. Never into description/one_liner.
+8. **Status.** A staged non-active `status` with a page → add `exit: { date, note, source, confidence }` and set `status` (acquired | public | shut-down as the schema allows).
+9. Values, money in US$ millions, dates as staged. Nothing from memory: only what the staging file says.
+
+## Done when
+`npm run -s data:check` prints `0 errors` (fix what you broke; errors in files you did not touch are not yours — list them). Report in ≤ 5 lines: files changed, rounds added, people added, investors created, alt/conflict lines written, any staged fact you skipped and why. List every file path you changed, one per line, at the end of your report under `FILES:`.
