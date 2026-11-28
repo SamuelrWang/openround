@@ -29,6 +29,17 @@ ats:
 last_verified: 2026-11-17
 source: k2
 confidence: medium
+review:
+  - "note: Existing total_raised 302 rests on Sacra (database); no opened page states a total. Round labels 'Series A/B' in the existing record are not stated by any opened page; staged as Other. (https://www.therobotreport.com/the-bot-company-led-by-kyle-vogt-brings-in-another-150m/)"
+  - "note: Bloomberg 2025-10-28: company 'is set to raise $250 million' at more than $4 billion valuation, led by Eclipse; no opened page confirms it closed. Company site now lists Eclipse and Kleiner Perkins among backers. (https://news.bloomberglaw.com/private-equity/cruise-founders-robot-startup-is-in-talks-for-4-billion-value)"
+  - "note: Founding year and HQ: bot.co says team 'based in San Francisco'; no opened page states the founding year. (https://www.bot.co)"
+  - "note: Reuters (sources) says round 'led by Greenoaks'; The Robot Report says 'participation from Greenoaks' and lists Quiet Capital, Patrick Collison, John Collison, Elad Gil, Fifty Years as earlier backers. Company did not confirm amount; source is anonymous-sourced. (https://www.therobotreport.com/the-bot-company-led-by-kyle-vogt-brings-in-another-150m/)"
+  - "note: Source states $150M 'from' these investors; no lead stated. Reuters (AOL) says the earlier round valued the company at $550 million; Spark Capital named there as investor (Hyatt is Spark GP). (https://www.aol.com/news/exclusive-former-cruise-ceo-vogts-194315909.html)"
+  - "note: Holoubek named as founder in TechCrunch 2024-05-13; title not stated. Founding year not on any opened page (YAML 2024); bot.co names no people. (https://techcrunch.com/2024/05/13/cruise-founder-kyle-vogt-is-back-with-a-robot-startup/)"
+  - |-
+    alt: description = The Bot Company states it is building a helpful robot for every home, focusing on automating household chores. It describes itself as a small team of engineers, designers and operators based in San Francisco, with staff from Tesla, Cruise, OpenAI, Google and Pixar.
+
+    It announced in May 2024 with $150 million from investors including Nat Friedman, Daniel Gross, Nabeel Hyatt and Patrick and John Collison, and raised another $150 million including Greenoaks in March 2025 at a $2 billion valuation per Reuters. (https://www.therobotreport.com/the-bot-company-led-by-kyle-vogt-brings-in-another-150m/)
 people:
   - person: kyle-vogt
     role: Founder & CEO
@@ -40,6 +51,11 @@ people:
     founder: true
     source: k1
     confidence: medium
+  - person: luke-holoubek
+    role: Co-founder
+    founder: true
+    source: techcrunch-2024-05
+    confidence: medium
 rounds:
   - round: Series B
     date: 2025-03-24
@@ -50,6 +66,29 @@ rounds:
       - greenoaks
     investors: []
     source: k1
+    confidence: high
+  - round: Other
+    date: 2025-03-21
+    amount_usd_m: 150
+    valuation_usd_m: 2000
+    valuation_basis: post
+    leads:
+      - greenoaks
+    investors: []
+    source: reuters-2025-03
+    confidence: medium
+  - round: Other
+    date: 2024-05-13
+    amount_usd_m: 150
+    leads: []
+    investors:
+      - nat-friedman
+      - daniel-gross
+      - nabeel-hyatt
+      - patrick-collison
+      - john-collison
+      - quiet-capital
+    source: techcrunch-2024-05
     confidence: high
   - round: Series A
     date: "2024"
@@ -80,3 +119,17 @@ sources:
     publisher: Sacra
     kind: database
     retrieved: 2026-11-17
+  reuters-2025-03:
+    url: https://www.aol.com/news/exclusive-former-cruise-ceo-vogts-194315909.html
+    title: Exclusive-Former Cruise CEO Vogt's robotics startup valued at $2 billion in new funding, sources say
+    publisher: Reuters
+    kind: press
+    published: 2025-03-21
+    retrieved: 2026-11-27
+  techcrunch-2024-05:
+    url: https://techcrunch.com/2024/05/13/cruise-founder-kyle-vogt-is-back-with-a-robot-startup/
+    title: Cruise founder Kyle Vogt is back with a robot startup
+    publisher: TechCrunch
+    kind: press
+    published: 2024-05-13
+    retrieved: 2026-11-27

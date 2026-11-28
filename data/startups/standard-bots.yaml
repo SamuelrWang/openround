@@ -31,6 +31,18 @@ ats:
 last_verified: 2026-11-17
 source: fy
 confidence: medium
+review:
+  - "note: Existing total_raised 263 = 63+200 summed; no opened page states a company total. (https://standardbots.com/articles/standard-bots-raises-63m-to-accelerate-ai-in-robotics)"
+  - "note: Founded 2017 rests on an Automate search snippet only; no page opened this session states the founding year. (https://www.automate.org/robotics/industry-insights/how-physical-ai-could-make-industrial-robots-easier-to-deploy/aph)"
+  - "note: Earlier record had Series B $39M from a Bloomberg search snippet (headline: 63 million); company and SiliconAngle state $63M Series B. Bloomberg page not opened. (https://www.bloomberg.com/news/articles/2024-07-12/general-catalyst-amazon-bet-63-million-on-ai-robotics-startup)"
+  - "note: Lead conflict: TNW says General Catalyst and RoboStrategy led; Robot Report says RoboStrategy and other existing investors led. Staged RoboStrategy as lead (named by both SiliconAngle and Robot Report). (https://thenextweb.com/news/standard-bots-200m-1bn-valuation-us-robots)"
+  - "note: Founding year not stated on about page, not staged. Snippets disagree (2011, 2017, 2020); existing 2017 rests on a snippet. HQ: Wikipedia says Glen Cove; YAML has New York. (https://en.wikipedia.org/wiki/Evan_Beard)"
+  - |-
+    alt: description = Standard Bots builds robots under the product names Spark, Core, Thor and Bolt, with the stated mission to expand human capacity with the world's most accessible robots. Its robots are designed and assembled in Glen Cove, New York.
+
+    Evan Beard is co-founder and CEO alongside co-founders David Golden and James Cordle; Zach Tomkinson is President and CCO. (https://standardbots.com/about)
+  - "alt: hq = Glen Cove (https://en.wikipedia.org/wiki/Evan_Beard)"
+  - "alt: Series B 2024-07-12 amount = 39 (https://www.bloomberg.com/news/articles/2024-07-12/general-catalyst-amazon-bet-63-million-on-ai-robotics-startup)"
 people:
   - person: evan-beard
     role: Co-Founder, CEO
@@ -47,6 +59,11 @@ people:
     founder: true
     source: k4
     confidence: medium
+  - person: zach-tomkinson
+    role: President & CCO
+    founder: false
+    source: k4
+    confidence: high
 rounds:
   - round: Series C
     date: 2026-06-09
@@ -61,14 +78,14 @@ rounds:
     confidence: high
   - round: Series B
     date: 2024-07-12
-    amount_usd_m: 39
+    amount_usd_m: 63
     leads:
       - general-catalyst
     investors:
       - amazon-industrial-innovation-fund
       - samsung-next
-    source: k5
-    confidence: medium
+    source: standard-bots-2024-07
+    confidence: high
 sources:
   k1:
     url: https://siliconangle.com/?p=771234
@@ -96,3 +113,10 @@ sources:
     publisher: Automate
     kind: press
     retrieved: 2026-11-17
+  standard-bots-2024-07:
+    url: https://standardbots.com/articles/standard-bots-raises-63m-to-accelerate-ai-in-robotics
+    title: Standard Bots raises $63M to accelerate AI in robotics
+    publisher: Standard Bots
+    kind: company
+    published: 2024-07-12
+    retrieved: 2026-11-27
