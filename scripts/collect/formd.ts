@@ -33,11 +33,12 @@ for (const s of store.startups) {
   const mine = d.hits.hits.filter((h) => h._source.display_names.some((n) => n.toLowerCase().startsWith(legal.toLowerCase())));
   for (const h of mine) {
     const x = h._source;
+    if (!x.ciks[0]) continue;
     const id = `formd:${x.adsh}`;
     if (kept.some((k) => k.id === id)) continue;
-    kept.push({ id, kind: "form_d", title: `${x.form} filed ${x.file_date} · ${x.display_names.join("; ")}`, url: `https://www.sec.gov/Archives/edgar/data/${x.ciks[0]?.replace(/^0+/, "")}/${x.adsh.replace(/-/g, "")}/`, details: "Confirm the issuer, then read offering amount and date of first sale.", found: prev.find((p) => p.id === id)?.found ?? now, status: "new" });
+    kept.push({ id, kind: "form_d", title: `${x.form} filed ${x.file_date} · ${x.display_names.join("; ")}`, url: `https://www.sec.gov/Archives/edgar/data/${x.ciks[0].replace(/^0+/, "")}/${x.adsh.replace(/-/g, "")}/`, details: "Confirm the issuer, then read offering amount and date of first sale.", found: prev.find((p) => p.id === id)?.found ?? now, status: "new" });
   }
   const doc: LeadsDoc = { startup: s.id, items: kept.sort((a, b) => b.title.localeCompare(a.title)) };
-  if (doc.items.length) writeLeads(doc);
+  if (doc.items.length || prev.length) writeLeads(doc);
   console.log(`${s.id}: ${d.hits.hits.length} hits, ${mine.length} name matches`);
 }

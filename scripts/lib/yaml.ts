@@ -1,7 +1,7 @@
 /** Writes data/ YAML with stable key order, block lists (one item per line) and no line folding, so diffs stay small. */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
-import { stringify } from "yaml";
+import { parse, stringify } from "yaml";
 import { STARTUP_KEY_ORDER } from "../../src/data/files";
 import { DATA_DIR } from "../../src/data/store";
 
@@ -22,6 +22,12 @@ function write(path: string, doc: unknown, schema: string) {
 }
 
 export const dataPath = (...p: string[]) => join(process.cwd(), DATA_DIR, ...p);
+
+/** Startup ids in data/core.yaml (npm run data:core), read as strings so ids like "01" stay intact. */
+export function readCoreIds() {
+  const { categories } = parse(readFileSync(dataPath("core.yaml"), "utf8"), { schema: "failsafe" }) as { categories: Record<string, string[]> };
+  return new Set(Object.values(categories).flat());
+}
 
 export function writeStartup(doc: Record<string, unknown> & { id: string }) {
   write(dataPath("startups", `${doc.id}.yaml`), ordered(doc, STARTUP_KEY_ORDER), "startup.schema.json");

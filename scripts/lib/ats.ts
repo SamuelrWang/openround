@@ -18,6 +18,8 @@ export interface Board {
   /** Display name of the board or company, when the API gives one. */
   name?: string;
   jobs: Job[];
+  /** True when a later page failed or the page cap was hit: the list is not the whole board. */
+  partial?: boolean;
 }
 
 const strip = (h: string) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
@@ -90,15 +92,17 @@ export const BOARDS: Record<string, (board: string) => Promise<Board | null>> = 
   async smartrecruiters(b) {
     const jobs: Job[] = [];
     let name: string | undefined;
+    let partial = false;
     for (let offset = 0; offset < 1000; offset += 100) {
       const d = await getJson<{ totalFound: number; content: { id: string; name: string; company?: { name?: string }; department?: { label?: string }; location?: { fullLocation?: string; city?: string; remote?: boolean } }[] }>(`https://api.smartrecruiters.com/v1/companies/${b}/postings?limit=100&offset=${offset}`, { quiet: true });
-      if (!d?.content) return offset ? { name, jobs } : null;
+      if (!d?.content) return offset ? { name, jobs, partial: true } : null;
       name ??= d.content[0]?.company?.name;
       for (const j of d.content) jobs.push({ id: j.id, title: j.name, team: j.department?.label ?? "", location: (j.location?.fullLocation ?? j.location?.city ?? "").replace(/,\s*,/g, ","), remote: Boolean(j.location?.remote), url: `https://jobs.smartrecruiters.com/${b}/${j.id}`, text: "" });
       if (offset + 100 >= d.totalFound) break;
+      if (offset + 100 >= 1000) partial = true;
     }
     // An unknown identifier answers 200 with zero postings: only a board with postings proves it exists.
-    return jobs.length ? { name, jobs } : null;
+    return jobs.length ? { name, jobs, partial } : null;
   },
   /** Freshteam careers widget: <sub>.freshteam.com/hire/widgets/jobs.json. */
   async freshteam(b) {
@@ -123,6 +127,7 @@ export const BOARDS: Record<string, (board: string) => Promise<Board | null>> = 
     const [, tenant, wd, site] = m;
     const host = `https://${tenant}.${wd}.myworkdayjobs.com`;
     const jobs: Job[] = [];
+    let partial = false;
     for (let offset = 0; offset < 600; offset += 20) {
       let d: { total: number; jobPostings: { title: string; externalPath: string; locationsText?: string; remoteType?: string }[] } | null = null;
       try {
@@ -131,11 +136,12 @@ export const BOARDS: Record<string, (board: string) => Promise<Board | null>> = 
       } catch {
         d = null;
       }
-      if (!d?.jobPostings) return offset ? { jobs } : null;
+      if (!d?.jobPostings) return offset ? { jobs, partial: true } : null;
       for (const j of d.jobPostings) jobs.push({ id: j.externalPath.split("_").pop() ?? j.externalPath, title: j.title, team: "", location: j.locationsText ?? "", remote: isRemote(j.locationsText, j.remoteType), url: `${host}/${site}${j.externalPath}`, text: "" });
       if (offset + 20 >= d.total || !d.jobPostings.length) break;
+      if (offset + 20 >= 600) partial = true;
     }
-    return { jobs };
+    return { jobs, partial };
   },
 };
 
