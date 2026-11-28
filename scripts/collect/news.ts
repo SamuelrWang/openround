@@ -9,7 +9,7 @@ import { arg } from "../lib/http";
 import { addNews, fetchNews } from "../lib/news";
 import { readCoreIds, today, writeNews } from "../lib/yaml";
 
-const only = arg("only");
+const only = arg("only")?.split(","); // one id or a comma-separated list
 // --core: only the startups in data/core.yaml (npm run data:core)
 const coreIds = process.argv.includes("--core") ? readCoreIds() : null;
 // --from <id>: resume an interrupted run (skip ids sorting before <id>)
@@ -17,11 +17,15 @@ const fromId = arg("from") ?? null;
 const days = Number(arg("days") ?? 90);
 
 const { store, errors } = loadStore();
-if (errors.length) throw new Error("data/ has errors; run npm run data:check first");
+if (errors.length) {
+  // --only touches just the listed startups, so errors elsewhere (other in-flight edits) need not block it.
+  if (!only) throw new Error("data/ has errors; run npm run data:check first");
+  console.warn(`data/ has ${errors.length} errors; continuing for --only startups`);
+}
 const now = today();
 
 for (const s of store.startups) {
-  if (only && s.id !== only) continue;
+  if (only && !only.includes(s.id)) continue;
   if (coreIds && !coreIds.has(s.id)) continue;
   if (fromId && s.id < fromId) continue;
   const feed = await fetchNews(s, days, now);
