@@ -32,14 +32,19 @@ confidence: medium
 review:
   - "note: PlanetScale about page says founded 2018 by the co-creators and maintainers of Vitess; matches recorded founded 2018. (https://planetscale.com/about)"
   - "note: Photo caption calls Vaidya and Sougoumarane 'co-founders'. Planetscale's July 2021 post says Vaidya moved from CEO to Chief Strategy Officer. (https://planetscale.com/blog/new-ceo-of-planetscale)"
+  - "alt: Series C date = 2021-11-16 (https://techcrunch.com/2021/11/16/planetscale-raises-50m-series-c-as-its-enterprise-database-service-hits-general-availability/)"
+  - "note: Series C date: TechCrunch dates it 2021-11-16; the TFiR page states Nov 24, 2021; the month-level date is kept. (https://tfir.io/planetscale-announces-platform-ga-secures-50m-in-series-c-funding/)"
+  - "note: PlanetScale about page and homepage name no individuals; the Sugu Sougoumarane co-founder entry rests on the existing TechCrunch source. (https://planetscale.com/about)"
 field_sources:
   hq: planetscale
+  founded: planetscale
+  total_raised_usd_m: rd
   links.x: planetscale
 people:
   - person: jiten-vaidya
-    role: Co-founder
+    role: Co-founder, Chief Strategy Officer
     founder: true
-    source: techcrunch
+    source: planetscale-2
     confidence: medium
   - person: sugu-sougoumarane
     role: Co-founder
@@ -57,10 +62,64 @@ rounds:
     amount_usd_m: 50
     leads:
       - kleiner-perkins
+    investors:
+      - andreessen-horowitz
+      - signalfire
+      - insight-partners
+      - tom-preston-werner
+      - jack-altman
+      - max-mullen
+    source: planetscale-ga
+    confidence: high
+  - round: Series B
+    date: 2021-06-23
+    amount_usd_m: 30
+    leads:
+      - insight-partners
+    investors:
+      - andreessen-horowitz
+      - signalfire
+    source: insight-series-b-2021-06
+    confidence: high
+  - round: Series A
+    date: 2019-05-23
+    amount_usd_m: 22
+    leads:
+      - andreessen-horowitz
+    investors:
+      - signalfire
+      - matt-cutts
+      - a16z-cultural-leadership-fund
+    source: techcrunch-2019-05
+    confidence: high
+  - round: Seed
+    date: "2018"
+    amount_usd_m: 3
+    leads: []
     investors: []
-    source: rd
+    source: techcrunch-2019-05
     confidence: medium
 sources:
+  planetscale-ga:
+    url: https://planetscale.com/blog/ga
+    title: PlanetScale GA announcement
+    publisher: PlanetScale
+    kind: company
+    retrieved: 2026-11-28
+  insight-series-b-2021-06:
+    url: https://www.insightpartners.com/ideas/planetscale-announces-30m-series-b-funding-to-accelerate-adoption-of-instantly-provisioned-and-infinitely-scalable-database/
+    title: PlanetScale announces $30M Series B
+    publisher: Insight Partners
+    kind: company
+    published: 2021-06-23
+    retrieved: 2026-11-28
+  techcrunch-2019-05:
+    url: https://techcrunch.com/2019/05/23/planetscale-vitess/
+    title: Andreessen pours $22M into PlanetScale's database-as-a-service
+    publisher: TechCrunch
+    kind: press
+    published: 2019-05-23
+    retrieved: 2026-11-28
   rd:
     url: https://tfir.io/planetscale-announces-platform-ga-secures-50m-in-series-c-funding/
     title: PlanetScale announces platform GA, secures $50M in Series C funding
