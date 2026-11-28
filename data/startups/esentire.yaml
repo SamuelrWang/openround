@@ -16,6 +16,8 @@ logo:
   file: logos/startups/esentire.png
   source_url: https://www.google.com/s2/favicons?domain=www.esentire.com&sz=128
   retrieved: 2026-11-18
+valuation_usd_m: 1100
+total_raised_usd_m: 382
 links:
   website: https://www.esentire.com/
   careers: https://www.esentire.com/company/careers
@@ -35,9 +37,12 @@ review:
   - "note: Mostly a secondary share sale; about $100M new primary capital. Valuation $1.1B USD, basis not stated. (https://betakit.com/esentire-to-be-valued-at-1-1-billion-usd-following-325-million-deal/)"
   - "note: HQ not stated; an employee testimonial mentions Cambridge then Waterloo, Ontario. (https://www.esentire.com/company/leadership)"
   - "not promoted: pre-2016 (founded 2001)"
+  - "note: BetaKit names no lead for the 2022 Growth round (Georgian and CDPQ buy stakes from Warburg Pincus, about $100M primary); the leads on the record are not stated on that page. Total $382M USD over four years is as of Feb 2022; valuation basis not stated. The CDPQ release page failed to load (301 then 404). (https://betakit.com/esentire-to-be-valued-at-1-1-billion-usd-following-325-million-deal/)"
 field_sources:
   founded: esentire-com
   description: esentire
+  valuation_usd_m: betakit-2022-02
+  total_raised_usd_m: betakit-2022-02
   links.careers: esentire-com
   links.x: esentire-com
   links.linkedin: esentire-com
@@ -50,6 +55,16 @@ people:
     confidence: high
   - person: james-c-foster
     role: Chief Executive Officer
+    founder: false
+    source: esentire
+    confidence: high
+  - person: dustin-rigg-hillard
+    role: Chief Product and Technology Officer
+    founder: false
+    source: esentire
+    confidence: high
+  - person: matt-neisler
+    role: Chief Financial Officer
     founder: false
     source: esentire
     confidence: high
@@ -67,10 +82,13 @@ rounds:
   - round: Other
     date: 2019-03-04
     amount_usd_m: 47
-    leads: []
-    investors: []
-    source: pr-newswire-2019-03
-    confidence: medium
+    leads:
+      - warburg-pincus
+    investors:
+      - georgian
+      - edison-partners
+    source: esentire-2019-03
+    confidence: high
 sources:
   esentire-com:
     url: https://www.esentire.com/
@@ -91,10 +109,10 @@ sources:
     kind: press
     published: 2022-02-22
     retrieved: 2026-11-18
-  pr-newswire-2019-03:
-    url: https://news.google.com/rss/search?q=eSentire+raises+investment
-    title: "PR Newswire via Google News: eSentire Raises $47 Million to Provide AI-Powered Managed Detection and Response"
-    publisher: PR Newswire
-    kind: press
+  esentire-2019-03:
+    url: https://www.esentire.com/news-releases/esentire-raises-47-million-to-provide-ai-powered-managed-detection-and-response
+    title: https://www.esentire.com/news-releases/esentire-raises-47-million-to-provide-ai-powered-managed-detection-and-response
+    publisher: eSentire
+    kind: company
     published: 2019-03-04
-    retrieved: 2026-11-18
+    retrieved: 2026-11-28
