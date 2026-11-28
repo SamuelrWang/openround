@@ -22,6 +22,8 @@ links:
   website: https://deepgram.com/
   x: https://www.twitter.com/DeepgramAI
   linkedin: https://www.linkedin.com/company/deepgram
+  github: https://github.com/deepgram
+  careers: https://deepgram.com/careers
 ats:
   type: ashby
   board: deepgram
@@ -40,7 +42,13 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "not promoted: pre-2016 (founded 2015)"
+  - "note: Series C release says 'at a $1.3 billion valuation' without stating pre/post; no round-level valuation recorded (https://deepgram.com/blog/press-release-deepgram-raises-series-c)"
+  - "note: Total 'over $215 million' per TechCrunch (lower bound only); Deepgram boilerplate Nov 2022 said $86M (https://techcrunch.com/2026/01/13/deepgram-raises-130m-at-1-3b-valuation-and-buys-a-yc-ai-startup)"
+  - "note: A TechCrunch snippet attributes the 2022 extension to a Tiger Global lead; Deepgram's release says Madrona led the $47M; Tiger led the Feb 2021 $25M tranche (https://prnewswire.com/news-releases/deepgram-raises-47m-to-define-the-future-of-ai-speech-understanding-301688484.html)"
+  - "note: Homepage and careers page give no founders, HQ or founding year; those rest on the YC page; careers page headline names Ed Anuff as new CPO (https://deepgram.com/careers)"
 field_sources:
+  links.github: y-combinator
+  links.careers: deepgram-careers
   founded: y-combinator
   valuation_usd_m: deepgram-2026-01
   description: y-combinator
@@ -63,6 +71,11 @@ people:
     founder: true
     source: y-combinator
     confidence: medium
+  - person: ed-anuff
+    role: Chief Product Officer
+    founder: false
+    source: deepgram-careers
+    confidence: medium
 rounds:
   - round: Series C
     date: 2026-01-13
@@ -79,11 +92,46 @@ rounds:
       - blackrock
       - alumni-ventures
       - princeville-capital
+      - stanford-university
+      - university-of-michigan
+      - columbia-university
       - twilio
       - servicenow-ventures-2
       - sap
       - citi-ventures
     source: deepgram-2026-01
+    confidence: high
+  - round: Series B
+    date: 2022-11-29
+    amount_usd_m: 47
+    leads:
+      - madrona
+    investors:
+      - alkeon-capital
+    source: deepgram-2022-11
+    confidence: high
+  - round: Series B
+    date: 2021-02-03
+    amount_usd_m: 25
+    leads:
+      - tiger-global
+    investors:
+      - citi-ventures
+      - wing-venture-capital
+      - sap-io
+      - nvidia-inception-gpu-ventures
+    source: venturebeat-2021-02
+    confidence: high
+  - round: Series A
+    date: 2020-03-18
+    amount_usd_m: 12
+    leads:
+      - wing-venture-capital
+    investors:
+      - nvidia
+      - y-combinator
+      - sap
+    source: techcrunch-2020-03
     confidence: high
 programs:
   - program: y-combinator
@@ -104,6 +152,33 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-17
+  deepgram-careers:
+    url: https://deepgram.com/careers
+    title: https://deepgram.com/careers
+    publisher: Deepgram
+    kind: company
+    retrieved: 2026-11-28
+  deepgram-2022-11:
+    url: https://prnewswire.com/news-releases/deepgram-raises-47m-to-define-the-future-of-ai-speech-understanding-301688484.html
+    title: Deepgram raises $47M
+    publisher: PR Newswire (Deepgram)
+    kind: company
+    published: 2022-11-29
+    retrieved: 2026-11-28
+  venturebeat-2021-02:
+    url: https://venturebeat.com/business/deepgram-raises-25-million-to-build-custom-enterprise-speech-recognition-models
+    title: Deepgram raises $25 million
+    publisher: VentureBeat
+    kind: press
+    published: 2021-02-03
+    retrieved: 2026-11-28
+  techcrunch-2020-03:
+    url: https://techcrunch.com/2020/03/18/deepgram-raises-12m-for-enterprise-speech-recognition/amp/
+    title: Deepgram raises $12M
+    publisher: TechCrunch
+    kind: press
+    published: 2020-03-18
+    retrieved: 2026-11-28
   deepgram-2026-01:
     url: https://deepgram.com/learn/press-release-deepgram-raises-series-c
     title: https://deepgram.com/learn/press-release-deepgram-raises-series-c

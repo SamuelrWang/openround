@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
 id: e2b
 name: E2B
+legal_name: FoundryLabs, Inc.
 one_liner: Open-source cloud sandboxes for running AI agent code
 description: |-
   E2B provides open-source, secure cloud sandboxes where AI agents execute code; customers named include Hugging Face, Perplexity, Manus, Groq and LMArena, and it said 88% of the Fortune 100 had signed up by mid-2025.
@@ -28,12 +29,22 @@ ats:
 last_verified: 2026-11-17
 source: fy
 confidence: medium
+review:
+  - "note: Series A post names Scott Johnston (ex-Docker CEO) as an angel; not linked to the existing scott-johnston file (CEO, Fly.io), identity unproven (https://e2b.dev/blog/series-a)"
+  - "note: About page says the team operates from San Francisco and Prague; no single HQ stated (https://e2b.dev/about)"
+field_sources:
+  legal_name: fy
 people:
   - person: vasek-mlejnsky
     role: Co-founder and CEO
     founder: true
     source: k1
     confidence: medium
+  - person: tomas-valenta
+    role: Co-founder
+    founder: true
+    source: fy
+    confidence: high
 rounds:
   - round: Series A
     date: 2025-07-28
@@ -49,8 +60,11 @@ rounds:
   - round: Seed
     date: 2024-10
     amount_usd_m: 11.5
-    leads: []
-    investors: []
+    leads:
+      - decibel-partners
+    investors:
+      - kaya-vc
+      - sunflower-capital
     source: k2
     confidence: medium
 sources:
