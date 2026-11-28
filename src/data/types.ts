@@ -187,7 +187,9 @@ export interface Startup {
   logo: string | null;
   exit: { date: string; note: string; source: Source } | null;
   valuation: number | null;
+  /** Stated total, else the sum of known round amounts (raisedSummed). Null when neither exists. */
   raised: number | null;
+  raisedSummed: boolean;
   links: Links;
   /** Newest first. */
   rounds: FundingRound[];

@@ -234,7 +234,7 @@ function startupRow(ix: Index, s: Startup, fields: readonly StartupField[]) {
   if (f.has("open_roles")) row.open_roles = s.roles.length;
   if (f.has("lead_investors")) row.lead_investors = [...new Set(s.rounds.flatMap((x) => x.participants.filter((p) => p.lead).map((p) => p.investor.slug)))].slice(0, 5);
   if (f.has("url")) row.url = page(`/s/${s.slug}`);
-  if (f.has("sources")) row.sources = { profile: factSource(ix, s.slug), raised: s.raised !== null ? factSource(ix, s.slug, "total_raised_usd_m") : "", valuation: s.valuation !== null ? factSource(ix, s.slug, "valuation_usd_m") : "", founded: s.founded ? factSource(ix, s.slug, "founded") : "" };
+  if (f.has("sources")) row.sources = { profile: factSource(ix, s.slug), raised: s.raised !== null && !s.raisedSummed ? factSource(ix, s.slug, "total_raised_usd_m") : "", valuation: s.valuation !== null ? factSource(ix, s.slug, "valuation_usd_m") : "", founded: s.founded ? factSource(ix, s.slug, "founded") : "" };
   return row;
 }
 

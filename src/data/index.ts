@@ -121,7 +121,8 @@ function build(store: Store): Db {
       logo: d.logo ? `/${d.logo.file}` : null,
       exit: d.exit ? { date: d.exit.date, note: d.exit.note, source: source(d.exit.source) } : null,
       valuation: d.valuation_usd_m ?? null,
-      raised: d.total_raised_usd_m ?? null,
+      raised: d.total_raised_usd_m ?? (rounds.some((r) => r.amount !== null) ? totalRaisedUsdM(null, rounds.map((r) => r.amount)) : null),
+      raisedSummed: d.total_raised_usd_m === undefined && rounds.some((r) => r.amount !== null),
       links: { website: d.links.website, careers: d.links.careers ?? "", x: d.links.x ?? "", linkedin: d.links.linkedin ?? "", instagram: d.links.instagram ?? "", github: d.links.github ?? "", youtube: d.links.youtube ?? "", other: d.links.other ?? [] },
       rounds,
       investors: [...inv.values()].sort((a, b) => b.led.length - a.led.length || b.rounds - a.rounds || a.investor.name.localeCompare(b.investor.name)),
@@ -311,7 +312,7 @@ export async function getStartup(slug: string) {
   return (await db()).startupBySlug.get(slug);
 }
 /** Rank: total raised, then the most recent round. */
-const raisedOf = (s: Startup) => totalRaisedUsdM(s.raised, s.rounds.map((r) => r.amount));
+const raisedOf = (s: Startup) => s.raised ?? 0;
 /** Tracked before discovered; tracked by total raised then latest round; discovered by name. */
 export const byRank = (a: Startup, b: Startup) =>
   (a.tier === b.tier ? 0 : a.tier === "tracked" ? -1 : 1) ||
