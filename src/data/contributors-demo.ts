@@ -23,6 +23,9 @@ const PEOPLE: [string, [number, number, number, number?][]][] = [
   ["noor-h", [[52, 0, 2], [90, 0, 3]]],
 ];
 
+/** The fictional logins, so production can refuse their /u pages (src/proxy.ts). */
+export const DEMO_LOGINS = new Set(PEOPLE.map(([login]) => login));
+
 export function demoContributions(now: Date): Contribution[] {
   return PEOPLE.flatMap(([login, prs]) =>
     prs.map(([ago, added, edited, people = 0]) => ({
