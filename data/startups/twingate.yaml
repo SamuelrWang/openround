@@ -31,6 +31,7 @@ found_via:
     url: https://www.8vc.com/companies
     retrieved: 2026-11-17
 review:
+  - "alt: Series A date = 2020-12-28 (old source: https://news.google.com/rss/search?q=Twingate+raises); Twingate blog dated 2020-10-28. (https://www.twingate.com/blog/twingate-series-a-announcement)"
   - "note: Company about page names Green Bay Ventures as an investor. (https://www.twingate.com/about)"
   - "note: Forbes headline dated 2022-04-14 mentions a $400 million worth for a VPN-replacement startup, but the feed headline does not name Twingate; valuation not recorded. (https://news.google.com/rss/search?q=Twingate+raises)"
   - "note: No founder named on company about page; Google News RSS has a Business Journals piece (Nov 2020) calling it Redwood City-based. Founders not found this session. (https://www.twingate.com/about)"
@@ -73,15 +74,19 @@ rounds:
       - wndrco
       - 8vc
       - signalfire
-    source: business-insider
-    confidence: medium
+    source: pr-newswire-2022-04
+    confidence: high
   - round: Series A
-    date: 2020-12-28
+    date: 2020-10-28
     amount_usd_m: 17
     leads: []
-    investors: []
-    source: business-insider
-    confidence: medium
+    investors:
+      - wndrco
+      - 8vc
+      - green-bay-ventures
+      - signalfire
+    source: twingate-series-a-blog
+    confidence: high
 sources:
   twingate-com:
     url: https://www.twingate.com/
@@ -95,12 +100,13 @@ sources:
     publisher: Twingate
     kind: company
     retrieved: 2026-11-18
-  business-insider:
-    url: https://news.google.com/rss/search?q=Twingate+raises
-    title: "Security Startup Twingate: Pitch Deck for $17 Million Series A"
-    publisher: Business Insider
-    kind: press
-    retrieved: 2026-11-18
+  twingate-series-a-blog:
+    url: https://www.twingate.com/blog/twingate-series-a-announcement
+    title: "Twingate: the Anti-VPN for the Work from Anywhere era"
+    publisher: Twingate
+    kind: company
+    published: 2020-10-28
+    retrieved: 2026-11-29
   pr-newswire-2022-04:
     url: https://prnewswire.com/news-releases/twingate-raises-a-42-million-series-b-led-by-bond-to-accelerate-the-adoption-of-zero-trust-301526056.html
     title: Twingate Raises a $42 Million Series B Led by BOND

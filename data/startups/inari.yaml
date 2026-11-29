@@ -35,6 +35,10 @@ found_via:
     url: https://www.cbinsights.com/research-unicorn-companies
     retrieved: 2026-11-17
 review:
+  - "alt: round date 2022-10-14 -> 2022-10-04, label Other -> Series E (old source: https://news.google.com/rss/search?q=Inari+Agriculture+raises)"
+  - "alt: round date 2021-05-12 -> 2021-05-13, label Other -> Series D (old source: https://news.google.com/rss/search?q=Inari+Agriculture+raises)"
+  - "alt: round date 2018-08-10 -> 2018-08-14, label Other -> Series B (old source: https://news.google.com/rss/search?q=Inari+Agriculture+raises)"
+  - "note: Jan 2025 round labelled Series G by AgFunderNews; new investors ADIA subsidiary and unnamed financial investor not recorded. 2021 Series D co-investors not recorded as ids: Investment Corporation of Dubai. 2022 Series E not recorded: Sage Hill Investors. 2024 round: Rivas Capital not recorded (no matching investor id checked). (https://agfundernews.com/seed-gene-editing-startup-inari-eyes-commercialization-with-144m-round-it-puts-us-in-a-robust-financial-position)"
   - "note: Bloomberg/Boston Globe headlines 2025-01-07: raised equity at $2.17 billion valuation; pre/post not stated so not set on the round. (https://news.google.com/rss/search?q=Inari+Agriculture+raises)"
   - "note: Founded year not found in sources opened; Flagship Pioneering as 2021 investor inferred from 'Flagship-founded' headline only. (https://news.google.com/rss/search?q=Inari+Agriculture+raises)"
   - "note: Other totals: CB Insights $768M over 12 rounds; Forge $724.48M. Valuation history: $1.2B May 2021 (Bloomberg), $1.5B Oct 2022 (Bloomberg), $1.65B Jan 2024 (AgFunderNews). (https://www.cbinsights.com/company/inari-ag/financials)"
@@ -68,42 +72,62 @@ people:
     source: inari-3
     confidence: high
 rounds:
-  - round: Other
+  - round: Series G
     date: 2025-01-07
     amount_usd_m: 144
     leads: []
-    investors: []
-    source: global-aginvesting-2018-08
-    confidence: medium
+    investors:
+      - flagship-pioneering
+      - hanwha
+      - ngs-super
+    source: agfundernews-2025-01
+    confidence: high
   - round: Other
     date: 2024-01-30
     amount_usd_m: 103
     leads: []
-    investors: []
-    source: global-aginvesting-2018-08
-    confidence: medium
-  - round: Other
-    date: 2022-10-14
-    amount_usd_m: 124
-    leads: []
-    investors: []
-    source: global-aginvesting-2018-08
-    confidence: medium
-  - round: Other
-    date: 2021-05-12
-    amount_usd_m: 208
-    leads: []
     investors:
       - flagship-pioneering
-    source: global-aginvesting-2018-08
-    confidence: medium
-  - round: Other
-    date: 2018-08-10
+      - hanwha
+      - cpp-investments
+      - ngs-super
+      - rcm-private-markets-fund
+    source: inari-news-2024-01
+    confidence: high
+  - round: Series E
+    date: 2022-10-04
+    amount_usd_m: 124
+    leads: []
+    investors:
+      - cpp-investments
+      - flagship-pioneering
+      - hanwha
+      - ngs-super
+      - pictet-group
+    source: agfundernews-2022-10
+    confidence: high
+  - round: Series D
+    date: 2021-05-13
+    amount_usd_m: 208
+    leads:
+      - flagship-pioneering
+    investors:
+      - alexandria-venture-investments
+      - g-squared
+      - pavilion-capital
+      - pictet-group
+    source: global-venturing-2021-05
+    confidence: high
+  - round: Series B
+    date: 2018-08-14
     amount_usd_m: 40
     leads: []
-    investors: []
-    source: global-aginvesting-2018-08
-    confidence: medium
+    investors:
+      - acre-venture-partners
+      - alexandria-venture-investments
+      - flagship-pioneering
+    source: global-venturing-2018-08
+    confidence: high
 sources:
   inari-com:
     url: https://inari.com/
@@ -123,13 +147,41 @@ sources:
     publisher: Inari
     kind: company
     retrieved: 2026-11-18
-  global-aginvesting-2018-08:
-    url: https://news.google.com/rss/search?q=Inari+Agriculture+raises
-    title: Inari Raises $40M for Transformational Plant Breeding Tech
-    publisher: Global AgInvesting
-    kind: feed
-    published: 2018-08-10
-    retrieved: 2026-11-18
+  global-venturing-2018-08:
+    url: https://globalventuring.com/blog/2018/08/14/inari-fuels-growth-with-40m-series-b/
+    title: Inari fuels growth with $40m Series B
+    publisher: Global Venturing
+    kind: press
+    published: 2018-08-14
+    retrieved: 2026-11-29
+  global-venturing-2021-05:
+    url: https://globalventuring.com/inari-looks-to-grow-with-208m
+    title: Inari looks to grow with $208m
+    publisher: Global Venturing
+    kind: press
+    published: 2021-05-13
+    retrieved: 2026-11-29
+  agfundernews-2022-10:
+    url: https://agfundernews.com/gene-editing-startup-inari-bags-142m-to-unlock-the-full-potential-of-seeds
+    title: Gene-editing startup Inari bags $124m to unlock the full potential of seeds
+    publisher: AgFunderNews
+    kind: press
+    published: 2022-10-04
+    retrieved: 2026-11-29
+  inari-news-2024-01:
+    url: https://inari.com/news/inari-accelerates-proven-seedesign-platform-for-nature-positive-agriculture-with-103-million-fundraise/
+    title: Inari Accelerates Proven SEEDesign Platform for Nature-Positive Agriculture with $103 Million Fundraise
+    publisher: Inari
+    kind: company
+    published: 2024-01-30
+    retrieved: 2026-11-29
+  agfundernews-2025-01:
+    url: https://agfundernews.com/seed-gene-editing-startup-inari-eyes-commercialization-with-144m-round-it-puts-us-in-a-robust-financial-position
+    title: Seed gene-editing startup Inari eyes commercialization with $144m round
+    publisher: AgFunderNews
+    kind: press
+    published: 2025-01-07
+    retrieved: 2026-11-29
   inari-3:
     url: https://inari.com/leadership
     title: https://inari.com/leadership
