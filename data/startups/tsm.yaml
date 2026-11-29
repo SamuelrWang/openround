@@ -30,6 +30,9 @@ review:
   - "note: Esports Insider headline 2018-01-10: TSM set to receive $25 million investment; not separately recorded as round. (https://news.google.com/rss/search?q=TSM+esports+raises+Series+funding)"
   - "note: Wikipedia: valued at $410M Dec 2020; $210M FTX naming rights deal (2021, ended 2022) is not equity funding. (https://en.wikipedia.org/wiki/TSM_(esports))"
   - "not promoted: pre-2016 (founded 2009)"
+  - "note: 2018 round: GamesBeat calls it a first round raised by Swift, parent of Team SoloMid, and dates it 2018-07-25 (record keeps 2018-07-24 from Forbes, https://news.google.com/rss/search?q=TSM+esports+raises+Series+funding). The Series A label, Bessemer as lead and Andre Iguodala/Steve Young as investors come from search snippets (ESPN, Global Venturing), so the round label stays Other. (https://www.espn.com/gaming/story/_/id/24186304/crossDomain)"
+  - "note: Wikipedia (opened pages 0-100000 chars) mentions no funding rounds; the 2018 round rests on press, not Wikipedia. Wikipedia: $410M valuation Dec 2020 per Forbes estimate; FTX $210M deal is sponsorship, ended Nov 2022. (https://en.wikipedia.org/wiki/TSM_(esports))"
+  - "note: Investor Steve Simon is a different person from steve-simoni (Allen Control Systems); no page identifies him further. (https://gamesbeat.com/esports-firm-team-solomid-raises-37-million-from-stephen-curry-and-others/)"
 field_sources:
   founded: wikipedia
   description: wikipedia
@@ -49,14 +52,28 @@ rounds:
   - round: Other
     date: 2018-07-24
     amount_usd_m: 37
-    leads: []
+    leads:
+      - bessemer-venture-partners
     investors:
       - stephen-curry
       - andre-iguodala
       - steve-young
-    source: forbes-2018-07
-    confidence: medium
+      - ame-cloud-ventures
+      - telstra
+      - yifang-ventures
+      - steve-simon
+      - colin-carrier
+      - jerry-yang
+    source: gamesbeat-2018-07
+    confidence: high
 sources:
+  gamesbeat-2018-07:
+    url: https://gamesbeat.com/esports-firm-team-solomid-raises-37-million-from-stephen-curry-and-others/
+    title: Esports firm Team SoloMid raises $37 million from Stephen Curry and others
+    publisher: GamesBeat
+    kind: press
+    published: 2018-07-25
+    retrieved: 2026-11-28
   tsmshop-com:
     url: https://tsmshop.com/
     title: TSM — one-liner source
@@ -68,11 +85,4 @@ sources:
     title: https://en.wikipedia.org/wiki/TSM_(esports)
     publisher: Wikipedia
     kind: database
-    retrieved: 2026-11-18
-  forbes-2018-07:
-    url: https://news.google.com/rss/search?q=TSM+esports+raises+Series+funding
-    title: Esports Company TSM Raises $37 Million, Investors Include Stephen Curry, Steve Young
-    publisher: Forbes
-    kind: press
-    published: 2018-07-24
     retrieved: 2026-11-18
