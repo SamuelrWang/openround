@@ -33,6 +33,10 @@ found_via:
     url: https://www.breakthroughenergy.org/portfolio
     retrieved: 2026-11-17
 review:
+  - "note: removed Other 2023-08-01 $33M round (Samuel 2026-11-29): only source was a Google News search; FinSMEs and Business Wire pages returned 403, and the DCVC page describes only a $30M Series A in 2022 and the 2024 Series B."
+  - "note: removed Other 2025-03-12 $28M round (Samuel 2026-11-29): duplicate of the Series B2 round, sourced only to a Google News search."
+  - "alt: round 2025-03-12 date = 2025-03-12 and investors japan-energy-capital (old source: https://www.goodwinlaw.com/en/news-and-events/news/2025/03/announcements-technology-vc-goodwin-advises-equilibrium-energy-on-series-b2-funding); Goodwin page is dated March 13, 2025 and names only GS Energy (lead) and NRG Energy plus unnamed investors. Label Series B2 recorded as Series B."
+  - "alt: round 2024-10-15 leads = [] and dcvc in investors (old source: https://pulse2.com/equilibrium-energy-39-million-series-b-raised-to-build-next-generation-clean-power-company); DCVC release says Series B led by DCVC. Added Series A 2022 $30M led by Breakthrough Energy Ventures (same page, year only)."
   - "note: NRG Energy announced a $2.5MM investment in Equilibrium Energy on the same date; unclear whether part of the $28M. (https://news.google.com/rss/search?q=%22Equilibrium+Energy%22+raises)"
   - "note: No founders, founded year or HQ on site or RSS headlines. Launch announcement 2023-08-01 is not stated as founding date. (https://news.google.com/rss/search?q=Equilibrium+Energy+founder+raised)"
   - "note: CB Insights dates the round 2025-03-07 and lists $100.5M total over five rounds. No founding year found on any page. (https://www.cbinsights.com/company/equilibrium-energy/financials)"
@@ -60,40 +64,32 @@ people:
     source: yespress
     confidence: medium
 rounds:
-  - round: Other
-    date: 2025-03-12
-    amount_usd_m: 28
-    leads: []
-    investors:
-      - nrg-energy
-    source: finsmes
-    confidence: medium
   - round: Series B
-    date: 2025-03-12
+    date: 2025-03-13
     amount_usd_m: 28
     leads:
       - gs-energy
     investors:
       - nrg-energy
-      - japan-energy-capital
     source: goodwin-2025-03
     confidence: medium
   - round: Series B
     date: 2024-10-15
-    leads: []
-    investors:
+    leads:
       - dcvc
+    investors:
       - breakthrough-energy-ventures
       - valo-ventures
-    source: pulse-2-0-2024-10
+    source: dcvc-series-b-2024-10
     confidence: medium
     amount_usd_m: 39
-  - round: Other
-    date: 2023-08-01
-    amount_usd_m: 33
-    leads: []
+  - round: Series A
+    date: "2022"
+    amount_usd_m: 30
+    leads:
+      - breakthrough-energy-ventures
     investors: []
-    source: finsmes
+    source: dcvc-series-b-2024-10
     confidence: medium
 sources:
   equilibriumenergy-com:
@@ -108,12 +104,13 @@ sources:
     publisher: Google News (Business Wire)
     kind: feed
     retrieved: 2026-11-18
-  finsmes:
-    url: https://news.google.com/rss/search?q=%22Equilibrium+Energy%22+raises
-    title: Equilibrium Energy Raises $33M in Venture Funding
-    publisher: FinSMEs
-    kind: feed
-    retrieved: 2026-11-18
+  dcvc-series-b-2024-10:
+    url: https://www.dcvc.com/press-releases/equilibrium-energy-signs-new-battery-tolls-enters-california-celebrates-its-market-leading-battery-management-performance-welcomes-new-executive-hires-and-closes-its-series-b-fundraise
+    title: Equilibrium Energy Signs New Battery Tolls, Enters California, Celebrates Its Market-Leading Battery Management Performance, Welcomes New Executive Hires and Closes Its Series B Fundraise
+    publisher: DCVC
+    kind: company
+    published: 2024-10-15
+    retrieved: 2026-11-29
   canary-media:
     url: https://canarymedia.com/articles/energy-storage/tesla-alum-aims-to-build-the-power-company-of-the-future
     title: https://canarymedia.com/articles/energy-storage/tesla-alum-aims-to-build-the-power-company-of-the-future
@@ -138,11 +135,4 @@ sources:
     title: https://www.cbinsights.com/company/equilibrium-energy/financials
     publisher: CB Insights
     kind: database
-    retrieved: 2026-11-23
-  pulse-2-0-2024-10:
-    url: https://pulse2.com/equilibrium-energy-39-million-series-b-raised-to-build-next-generation-clean-power-company
-    title: "Equilibrium Energy: $39 Million (Series B) Raised"
-    publisher: Pulse 2.0
-    kind: press
-    published: 2024-10-20
     retrieved: 2026-11-23

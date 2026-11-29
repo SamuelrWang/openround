@@ -41,6 +41,7 @@ review:
   - "note: $2B+ valuation, pre/post not stated. Aon strategic investment per company page. Founding year not found. (https://www.emed.com/about)"
   - "note: Founded year 2020 inferred from about page; HQ not stated. (https://www.empathy.com/about)"
   - "note: Valuation is a report from unnamed sources for the Mar 2024 Series B ('approaching'); company has not disclosed one. TechCrunch 2024 said total $90M before the $72M Series C. (https://multiples.vc/private-comps/empathy)"
+  - "note: Round investors left off (no matching file or ambiguous): Sumitomo, Latitude (Series B), Shai Wininger (Series A angel), Sempervirens kept as SemperVirens; Series C sources Fortune (Adams Street lead per Fortune)."
 field_sources:
   founded: empathy
   description: empathy
@@ -64,30 +65,63 @@ rounds:
   - round: Series C
     date: 2025-05-29
     amount_usd_m: 72
-    leads: []
-    investors: []
-    source: techcrunch-2021-04
+    leads:
+      - adams-street-partners
+    investors:
+      - general-catalyst
+      - index-ventures
+      - entree-capital
+      - brewer-lane-ventures
+      - sempervirens
+      - liontree
+      - aflac
+      - allianz-group
+      - citi
+      - munich-re
+      - metlife
+      - new-york-life
+      - securian
+      - tiaa
+    source: fortune-2025-05
     confidence: medium
   - round: Series B
     date: 2024-03-12
     amount_usd_m: 47
-    leads: []
-    investors: []
-    source: techcrunch-2021-04
+    leads:
+      - index-ventures
+    investors:
+      - massmutual-ventures
+      - metlife
+      - new-york-life
+      - securian
+      - general-catalyst
+      - entree-capital
+      - brewer-lane-ventures
+    source: techcrunch
     confidence: medium
   - round: Series A
     date: 2021-09-30
     amount_usd_m: 30
-    leads: []
-    investors: []
-    source: techcrunch-2021-04
+    leads:
+      - entree-capital
+    investors:
+      - general-catalyst
+      - aleph
+      - localglobe
+      - primetime-partners
+      - sir-ronald-cohen
+      - john-kim
+      - micha-kaufman
+    source: globes-2021-09
     confidence: medium
   - round: Seed
     date: 2021-04-06
     amount_usd_m: 13
-    leads: []
+    leads:
+      - general-catalyst
+      - aleph
     investors: []
-    source: techcrunch-2021-04
+    source: techcrunch-2021-04-seed
     confidence: medium
 sources:
   empathy-com:
@@ -102,13 +136,27 @@ sources:
     publisher: Empathy
     kind: company
     retrieved: 2026-11-18
-  techcrunch-2021-04:
-    url: https://news.google.com/rss/search?q=Empathy+bereavement+startup+raised
-    title: Empathy launches from stealth with $13M
+  techcrunch-2021-04-seed:
+    url: https://techcrunch.com/2021/04/06/empathy-emerges-from-stealth-with-13m-for-a-digital-assistant-aimed-at-bereaved-families
+    title: Empathy emerges from stealth with $13M for a digital assistant aimed at bereaved families
     publisher: TechCrunch
     kind: press
     published: 2021-04-06
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  globes-2021-09:
+    url: https://en.globes.co.il/en/article-1001385836
+    title: Israeli bereavement support co Empathy raises $30m
+    publisher: Globes
+    kind: press
+    published: 2021-09-30
+    retrieved: 2026-11-29
+  fortune-2025-05:
+    url: https://fortune.com/2025/05/29/exclusive-empathy-raises-72-million-series-c-to-tackle-the-agonizing-logistics-of-death/
+    title: "Exclusive: Empathy raises $72 million Series C to tackle the agonizing logistics of death"
+    publisher: Fortune
+    kind: press
+    published: 2025-05-29
+    retrieved: 2026-11-29
   techcrunch:
     url: https://techcrunch.com/2024/03/12/empathy-berevement-death-ai
     title: https://techcrunch.com/2024/03/12/empathy-berevement-death-ai

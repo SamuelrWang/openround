@@ -53,6 +53,11 @@ review:
   - "note: TNW notes a Form D named neither valuation nor leads. (https://thenextweb.com/news/emerald-ai-150m-funding-data-centre-grid-flexibility)"
   - "note: emerald.ai is a GoDaddy for-sale page; emeraldai.co is the live site (Sivaram TED talk, offices DC/Boston/SF). HQ not stated on site. (https://www.emeraldai.co)"
   - "alt: links.website = https://www.emeraldai.co (https://www.emeraldai.co)"
+  - "note: removed Seed 2026-02-20 $25M round (Samuel 2026-11-29): only source was a Google News search; Axios (paywalled, 403) only reported it as raising, and the completed $25M round is the ESG Today round now recorded."
+  - "alt: round 2026-03-31 label = Seed (old source: https://news.google.com/rss/search?q=Emerald+AI+raised+funding); ESG Today (2026-04-01) calls it a strategic expansion round, no series stated, so label Other and date = page date 2026-04-01 (old date 2026-03-31)"
+  - "note: Series A 2026-08-25 round valuation $1.05B dropped: SiliconANGLE does not say pre or post. Investor 'General Catalyst's scout fund' and individual supporters not in files left off."
+  - "alt: round 2025-07-02 leads = [] (old source: https://news.google.com/rss/search?q=Emerald+AI+raised+funding); Pulse 2.0 says led by Radical Ventures"
+  - "note: added Seed extension 2025-11-02 $18M led by Lowercarbon Capital (Pulse 2.0, https://pulse2.com/emerald-ai-18-million-seed-extension-raised-to-advance-power-flexible-ai-infrastructure/)"
 field_sources:
   description: latitude-media
   hq: google-news-cnbc-business-wire
@@ -71,14 +76,30 @@ rounds:
   - round: Series A
     date: 2026-08-25
     amount_usd_m: 150
-    leads: []
-    investors: []
-    source: pulse-2-0
+    leads:
+      - energize-capital
+      - dcvc
+    investors:
+      - nvidia
+      - samsung-ventures
+      - siemens
+      - ge-vernova
+      - rwe
+      - aramco-ventures
+      - salesforce-ventures
+      - jera-ventures
+      - in-q-tel
+      - radical-ventures
+      - energy-impact-partners
+      - lowercarbon-capital
+      - emerson-collective
+      - earthshot-ventures
+      - john-doerr
+      - tom-steyer
+    source: siliconangle
     confidence: medium
-    valuation_usd_m: 1050
-    valuation_basis: post
-  - round: Seed
-    date: 2026-03-31
+  - round: Other
+    date: 2026-04-01
     amount_usd_m: 25
     leads:
       - energy-impact-partners
@@ -96,23 +117,39 @@ rounds:
     source: esg-today-2026-04
     confidence: medium
   - round: Seed
-    date: 2026-02-20
-    amount_usd_m: 25
-    leads: []
-    investors: []
-    source: pulse-2-0
+    date: 2025-11-02
+    amount_usd_m: 18
+    leads:
+      - lowercarbon-capital
+    investors:
+      - nventures
+      - radical-ventures
+      - salesforce-ventures
+      - national-grid-partners
+      - amplo
+      - earthshot-ventures
+      - founders-you-should-know-fund
+      - trust-ventures
+      - john-doerr
+    source: pulse2-seed-extension
     confidence: medium
   - round: Seed
     date: 2025-07-02
     amount_usd_m: 24.5
-    leads: []
-    investors:
+    leads:
       - radical-ventures
+    investors:
       - nventures
       - amplo
       - crv
       - neotribe
-    source: pulse-2-0
+      - jeff-dean
+      - malcolm-turnbull
+      - fei-fei-li
+      - john-doerr
+      - tom-steyer
+      - chase-lochmiller
+    source: pulse2-seed-2025
     confidence: medium
 sources:
   news-crunchbase-com:
@@ -127,12 +164,20 @@ sources:
     publisher: Google News (CNBC, Business Wire)
     kind: feed
     retrieved: 2026-11-18
-  pulse-2-0:
-    url: https://news.google.com/rss/search?q=Emerald+AI+raised+funding
+  pulse2-seed-2025:
+    url: https://pulse2.com/emerald-ai-24-5-million-seed-raised-for-turning-ai-data-centers-into-grid-allies/
     title: "Emerald AI: $24.5 Million Seed Raised For Turning AI Data Centers Into Grid Allies"
     publisher: Pulse 2.0
-    kind: feed
-    retrieved: 2026-11-18
+    kind: press
+    published: 2025-07-02
+    retrieved: 2026-11-29
+  pulse2-seed-extension:
+    url: https://pulse2.com/emerald-ai-18-million-seed-extension-raised-to-advance-power-flexible-ai-infrastructure/
+    title: "Emerald AI: $18 Million Seed Extension Raised To Advance Power-Flexible AI Infrastructure"
+    publisher: Pulse 2.0
+    kind: press
+    published: 2025-11-02
+    retrieved: 2026-11-29
   latitude-media:
     url: https://www.latitudemedia.com/news/nvidia-and-oracle-tapped-this-startup-to-flex-a-phoenix-data-center/
     title: https://www.latitudemedia.com/news/nvidia-and-oracle-tapped-this-startup-to-flex-a-phoenix-data-center/

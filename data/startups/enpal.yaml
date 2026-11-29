@@ -33,6 +33,8 @@ found_via:
     url: https://www.cbinsights.com/research-unicorn-companies
     retrieved: 2026-11-17
 review:
+  - "alt: round 2025-04-08 leads = tpg, no amount (old source: https://news.google.com/rss/search?q=Enpal+raises); the old source headline described the EUR 215M 2023 round. Company press release (2025-04-07) states EUR 110M growth capital led by TPG Rise Climate; no USD figure, so amount_usd_m omitted; no series stated, label Other; date = release date 2025-04-07"
+  - "alt: round 2023-01-10 label = Other (old source: pv-tech); PV Tech states Series D led by TPG Rise Climate, EUR 215M (about US$230M)"
   - wikidata_name_match
   - "note: Headlines also report EUR 367M securitisation (2026-07-30), EUR 65M asset sale (2026-08-05), USD 75M subsidiary stake sale (2026-08-07), EUR 1.1B refinancing (2024-03-20): debt/asset deals, not equity rounds. (https://news.google.com/rss/search?q=Enpal+raises)"
   - "note: EUR 215M; no USD figure and equity vs debt not stated in headline; amount omitted. (https://news.google.com/rss/search?q=Enpal+raises)"
@@ -69,17 +71,19 @@ people:
     confidence: medium
 rounds:
   - round: Other
-    date: 2025-04-08
+    date: 2025-04-07
     leads:
-      - tpg
-    investors: []
-    source: tech-eu
-    confidence: medium
-  - round: Other
-    date: 2023-01-10
-    leads: []
-    investors:
       - tpg-rise-climate
+    investors:
+      - the-westly-group
+      - ontario-power-generation-pension-fund
+    source: enpal-press-2025-04
+    confidence: medium
+  - round: Series D
+    date: 2023-01-10
+    leads:
+      - tpg-rise-climate
+    investors:
       - hv-capital
       - softbank-vision-fund-ii
       - princeville-climate-technology
@@ -101,12 +105,13 @@ sources:
     publisher: Wikipedia
     kind: database
     retrieved: 2026-11-18
-  tech-eu:
-    url: https://news.google.com/rss/search?q=Enpal+raises
-    title: Solar power systems provider Enpal charges ahead with another EUR 215 million
-    publisher: Tech.eu
-    kind: feed
-    retrieved: 2026-11-18
+  enpal-press-2025-04:
+    url: https://corporate.enpal.com/pressemitteilungen/enpal-raises-eu110-million-to-accelerate-growth-across-new-business-areas
+    title: Enpal raises EUR 110 million to accelerate growth across new business areas
+    publisher: Enpal
+    kind: company
+    published: 2025-04-07
+    retrieved: 2026-11-29
   pv-tech-2023-01:
     url: https://www.pv-tech.org/enpal-looking-to-enter-new-markets-after-securing-us230-million-in-funding-round/
     title: Enpal looking to enter new markets after securing US$230 million in funding round

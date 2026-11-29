@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: tracked
+tier: discovered
 id: encentive
 name: encentive
 one_liner: AI-based energy management platform cutting industrial energy costs and CO2
@@ -29,6 +29,8 @@ found_via:
     url: https://www.generalcatalyst.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "note: tier set to discovered (Samuel 2026-11-29 coordinator rule): the only opened round page (Tech.eu) gives EUR 6.3M with no USD figure, so no round of at least $5M is confirmed; no top accelerator or major-press signal opened."
+  - "alt: round 2025-09-15 amount_usd_m = 7.5 and label Seed (old source: https://seedtable.com/companies/encentive/funding-rounds/seed-2025-09); Seedtable not openable (403) and Tech.eu states EUR 6.3M, no label, no USD, so amount dropped, label Other. Duplicate Google News round merged (old source: https://news.google.com/rss/search?q=encentive+raised)"
   - "note: Amount is EUR 6.3M; no USD figure on page so amount_usd_m omitted. Investors not named in feed. (https://news.google.com/rss/search?q=encentive+raised)"
   - "note: Team page says 'Die Gründer' but names no founders, so founder=false for all. Visible text gives Ehnes COO / Lahrsen CPO; portrait alt text swaps them. (https://www.encentive.de/ueber-uns)"
   - "note: HQ city not on the page; Impressum not read."
@@ -71,12 +73,6 @@ people:
 rounds:
   - round: Other
     date: 2025-09-15
-    leads: []
-    investors: []
-    source: eu-startups
-    confidence: medium
-  - round: Seed
-    date: 2025-09-15
     leads:
       - general-catalyst
     investors:
@@ -86,9 +82,8 @@ rounds:
       - helloworld
       - stefan-mu-ller
       - bernhard-niesner
-    source: seedtable
+    source: tech-eu-2025-09
     confidence: medium
-    amount_usd_m: 7.5
 sources:
   encentive-de:
     url: https://www.encentive.de/
@@ -101,12 +96,6 @@ sources:
     title: https://www.encentive.de/ueber-uns
     publisher: encentive
     kind: company
-    retrieved: 2026-11-18
-  eu-startups:
-    url: https://news.google.com/rss/search?q=encentive+raised
-    title: Germany's encentive is using its recently raised EUR 6.3 million to cut industrial energy costs by up to 20%
-    publisher: EU-Startups
-    kind: feed
     retrieved: 2026-11-18
   ihk-schleswig-holstein:
     url: https://www.ihk.de/schleswig-holstein/ihk-magazin/digitalisierung/ki-mai-2026-encentive-7046208
@@ -121,9 +110,3 @@ sources:
     kind: press
     published: 2025-09-15
     retrieved: 2026-11-18
-  seedtable:
-    url: https://seedtable.com/companies/encentive/funding-rounds/seed-2025-09
-    title: Encentive seed 2025-09
-    publisher: Seedtable
-    kind: database
-    retrieved: 2026-11-23

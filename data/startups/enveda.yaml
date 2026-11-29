@@ -32,6 +32,8 @@ found_via:
     url: https://www.cbinsights.com/research-unicorn-companies
     retrieved: 2026-11-17
 review:
+  - "alt: round 2024-11-21 date = 2024-11-21 (old source: https://www.bloomberg.com/news/articles/2024-11-21/ai-drug-discovery-startup-enveda-raises-130-million, not openable); Pulse 2.0 page states November 24, 2024"
+  - "note: Series E 2026-09-23 had catalio-capital as lead and catalio-capital-management as investor; Pulse 2.0 names Catalio Capital Management as lead. Not added from pages: 'a sovereign wealth fund' (Series E), Lingotto Investment Management (Series D), Series A angel Matthew De Silva."
   - "note: Series E valuation: WSJ headline 'AI Biotech Enveda Doubles in Value to $2 Billion' (pre/post basis not stated, so noted not recorded). (https://www.wsj.com/tech/biotech/ai-biotech-enveda-doubles-in-value-to-2-billion-7be74e94)"
   - "note: Series C leads (Kinnevik, FPV Ventures) from MarcaMoney snippet in feed; Pulse 2.0 lists $150M for Series C, conflicting with $130M (Bloomberg). Other rounds seen in feed: $55M Jun 2024, Series B1 $51M Apr 2023, $68M B equity+debt Dec 2022. (https://news.google.com/rss/search?q=Enveda+raised+Series)"
   - "note: Total raised over $845M per Pulse 2.0 headline. Dealroom snippet gives Series E $201.2M, conflicting. (https://dealroom.co/news/155732-enveda-raises-311m-series-e-to-scale-ai-drug-discovery/)"
@@ -55,34 +57,73 @@ rounds:
     date: 2026-09-23
     amount_usd_m: 311
     leads:
-      - catalio-capital
-    investors:
       - catalio-capital-management
-    source: google-news-feed
+    investors:
+      - durable-capital-partners
+      - iconiq
+      - lightspeed-venture-partners
+      - surveyor-capital
+      - t-rowe-price
+      - digitalis-ventures
+      - alderline-group
+      - baillie-gifford
+      - premji-invest
+      - fpv-ventures
+      - true-ventures
+      - kinnevik
+      - dimension
+      - lifeforce-capital
+      - lux-capital
+    source: pulse-2-0
     confidence: medium
   - round: Series D
     date: 2025-09-04
     amount_usd_m: 150
-    leads: []
-    investors: []
-    source: axios
+    leads:
+      - premji-invest
+    investors:
+      - baillie-gifford
+      - kinnevik
+      - peakline-partners
+      - fpv-ventures
+      - socium-ventures
+      - dimension
+      - level-ventures
+    source: built-in
     confidence: medium
   - round: Series C
-    date: 2024-11-21
+    date: 2024-11-24
     amount_usd_m: 130
     leads:
       - kinnevik
       - fpv-ventures
-    investors: []
-    source: bloomberg
+    investors:
+      - baillie-gifford
+      - premji-invest
+      - lingotto-innovation
+      - lux-capital
+      - dimension-capital
+      - true-ventures
+      - cresset-partners
+      - the-nature-conservancy
+      - henry-kravis
+    source: pulse2-series-c
     confidence: medium
   - round: Series A
     date: 2021-06-22
     amount_usd_m: 51
     leads:
       - lux-capital
-    investors: []
-    source: google-news-feed
+    investors:
+      - two-sigma-ventures
+      - hummingbird-ventures
+      - catalio-capital-management
+      - lifeforce-capital
+      - true-ventures
+      - wireframe-ventures
+      - village-global
+      - chris-gibson
+    source: biospace-series-a
     confidence: medium
 sources:
   enveda-com:
@@ -97,24 +138,20 @@ sources:
     publisher: Enveda
     kind: company
     retrieved: 2026-11-18
-  google-news-feed:
-    url: https://news.google.com/rss/search?q=Enveda+raised+Series
-    title: Enveda Series E $311M (Fierce Biotech, BioPharma Dive, WSJ, Business Wire headlines); Catalio Capital named lead per citybiz/BioWorld
-    publisher: Google News feed
+  pulse2-series-c:
+    url: https://pulse2.com/enveda-130-million-series-c-raised-to-translate-nature-into-new-medicines
+    title: "Enveda: $130 Million (Series C) Raised To Translate Nature Into New Medicines"
+    publisher: Pulse 2.0
     kind: press
-    retrieved: 2026-11-18
-  axios:
-    url: https://www.axios.com/pro/biotech-deals/2025/09/04/enveda-raises-150m-unicorn-status
-    title: Enveda raises $150M, unicorn status
-    publisher: Axios
+    published: 2024-11-24
+    retrieved: 2026-11-29
+  biospace-series-a:
+    url: https://www.biospace.com/enveda-biosciences-closes-51m-series-a-financing-led-by-lux-capital
+    title: Enveda Biosciences Closes $51M Series A Financing Led by Lux Capital
+    publisher: BioSpace
     kind: press
-    retrieved: 2026-11-18
-  bloomberg:
-    url: https://www.bloomberg.com/news/articles/2024-11-21/ai-drug-discovery-startup-enveda-raises-130-million
-    title: AI Drug Discovery Startup Enveda Raises $130 Million
-    publisher: Bloomberg
-    kind: press
-    retrieved: 2026-11-18
+    published: 2021-06-22
+    retrieved: 2026-11-29
   pulse-2-0:
     url: https://pulse2.com/enveda-raises-311-million-series-e-led-by-catalio-capital-management-bringing-total-funding-to-over-845-million/
     title: Enveda Raises $311 Million Series E
