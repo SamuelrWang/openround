@@ -28,6 +28,7 @@ review:
   - "note: Pinscreen homepage returned no text to a plain fetch (JS-rendered); facts rest on a search-result snippet of the company's own page. (https://www.pinscreen.com/?ref=generativemarket)"
   - "not promoted: pre-2016 (founded 2015)"
   - "not promoted: no sourced round"
+  - "note: Only the 2016 seed has an opened page; aggregators (not opened) list later seed entries and about $2M in total. pinscreen.com returns no text to a fetch and pinscreen.com/about timed out; Hao Li's page says a Los Angeles-based startup and lists since 2015 beside CEO and Co-Founder, but does not state a founding year. (https://www.uploadvr.com/pinscreen-1-8-million/)"
 field_sources:
   description: pinscreen
   founded: pinscreen
@@ -37,6 +38,16 @@ people:
     role: CEO and Co-Founder
     founder: true
     source: hao-li
+    confidence: high
+rounds:
+  - round: Seed
+    date: 2016-08-09
+    amount_usd_m: 1.8
+    leads: []
+    investors:
+      - lux-capital
+      - colopl-vr-fund
+    source: uploadvr-2016-08
     confidence: high
 sources:
   pinscreen-com:
@@ -57,3 +68,10 @@ sources:
     publisher: Hao Li
     kind: company
     retrieved: 2026-11-18
+  uploadvr-2016-08:
+    url: https://www.uploadvr.com/pinscreen-1-8-million/
+    title: Pinscreen raises $1.8 million
+    publisher: UploadVR
+    kind: press
+    published: 2016-08-09
+    retrieved: 2026-11-28

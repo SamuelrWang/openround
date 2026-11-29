@@ -19,6 +19,7 @@ logo:
   retrieved: 2026-11-18
 links:
   website: https://picsart.com/
+  careers: https://picsart.com/careers/
   x: https://x.com/picsart
   linkedin: https://www.linkedin.com/company/picsart/
   youtube: https://www.youtube.com/picsart
@@ -39,10 +40,15 @@ review:
   - "note: Founded 2011, before the tracker's 2016 inclusion cutoff. (https://en.wikipedia.org/wiki/Picsart)"
   - "note: Wikipedia lists Miami, Florida and Yerevan, Armenia. (https://en.wikipedia.org/wiki/Picsart)"
   - "not promoted: pre-2016 (founded 2011)"
+  - "alt: links.linkedin = https://www.linkedin.com/company/picsart-photo-studio (https://picsart.com/about-us)"
+  - "note: Wikipedia infobox lists Miami FL and Yerevan; HQ moved to Miami Beach in Feb 2022; valuation about $1.5B in the infobox versus over $1B in the text, neither confirmed by an opened primary page; Wikipedia also lists about $195M cumulative venture funding as of Aug 2021. TechCrunch (2021-08-26) says valuation above $1 billion with no exact figure, so none is recorded. (https://en.wikipedia.org/wiki/Picsart)"
+  - "note: Fortune reported about a $250M valuation for the June 2015 round; TechCrunch says the company declined to comment. A 2019 Series B of about $20M at about $600M is reported by PitchBook per TechCrunch; amount unconfirmed, not recorded. (https://techcrunch.com/2015/06/04/picsart-raises-15m-to-build-a-community-around-photo-editing/)"
+  - "note: BusinessWire release returned 403; a search snippet lists Series C participants Sequoia, DCM, G Squared, Tribe Capital, Siguler Guff and Graph Ventures (not opened, not recorded). (https://www.businesswire.com/news/home/20210826005215/en)"
 field_sources:
   founded: wikipedia
   description: wikipedia
-  hq: wikipedia
+  hq: picsart-about
+  links.careers: picsart-about
   links.x: picsart-com
   links.linkedin: picsart-com
   links.youtube: picsart-com
@@ -69,31 +75,36 @@ rounds:
     leads:
       - softbank-vision-fund-2
     investors: []
-    source: wikipedia
-    confidence: medium
+    source: techcrunch-2021-08
+    confidence: high
   - round: Other
-    date: 2016-04
+    date: 2016-04-20
     amount_usd_m: 20
     leads: []
-    investors: []
-    source: wikipedia
-    confidence: medium
-  - round: Other
-    date: 2015-06
-    amount_usd_m: 15
-    leads: []
     investors:
+      - dcm-ventures
+      - siguler-guff-company
+      - sequoia-capital
       - insight-partners
-    source: wikipedia
-    confidence: medium
+    source: techcrunch-2016-04
+    confidence: high
   - round: Other
-    date: 2015-02
+    date: 2015-06-04
+    amount_usd_m: 15
+    leads:
+      - insight-partners
+    investors:
+      - sequoia-capital
+    source: techcrunch-2015-06
+    confidence: high
+  - round: Other
+    date: 2015-02-05
     amount_usd_m: 10
     leads: []
     investors:
       - sequoia-capital
-    source: wikipedia
-    confidence: medium
+    source: techcrunch-2015-02
+    confidence: high
 sources:
   picsart-com:
     url: https://picsart.com/
@@ -107,3 +118,37 @@ sources:
     publisher: Wikipedia
     kind: database
     retrieved: 2026-11-18
+  picsart-about:
+    url: https://picsart.com/about-us
+    title: https://picsart.com/about-us
+    publisher: Picsart
+    kind: company
+    retrieved: 2026-11-28
+  techcrunch-2021-08:
+    url: https://techcrunch.com/2021/08/26/picsart-raises-130m-from-softbank-becomes-unicorn-on-the-back-of-its-visual-creator-tools/
+    title: Picsart raises $130M from SoftBank, becomes unicorn
+    publisher: TechCrunch
+    kind: press
+    published: 2021-08-26
+    retrieved: 2026-11-28
+  techcrunch-2016-04:
+    url: https://techcrunch.com/2016/04/20/picsart-asia
+    title: PicsArt raises $20M to grow in Asia
+    publisher: TechCrunch
+    kind: press
+    published: 2016-04-20
+    retrieved: 2026-11-28
+  techcrunch-2015-06:
+    url: https://techcrunch.com/2015/06/04/picsart-raises-15m-to-build-a-community-around-photo-editing/
+    title: PicsArt raises $15M to build a community around photo editing
+    publisher: TechCrunch
+    kind: press
+    published: 2015-06-04
+    retrieved: 2026-11-28
+  techcrunch-2015-02:
+    url: https://techcrunch.com/2015/02/05/picsart-10-million
+    title: PicsArt closes $10M from Sequoia
+    publisher: TechCrunch
+    kind: press
+    published: 2015-02-05
+    retrieved: 2026-11-28

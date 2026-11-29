@@ -37,8 +37,9 @@ review:
   - "note: The Business Journals headline (Jan 7 2021) says News Break got a unicorn valuation in $115M funding; no figure stated. (https://news.google.com/rss/search?q=NewsBreak+raises+funding+Particle+Media)"
   - "note: Company LinkedIn page is for Particle Media Inc, the legal operator of NewsBreak. (https://www.newsbreak.com/about-us)"
   - "not promoted: pre-2016 (founded 2015)"
+  - "note: Valuation not disclosed in the company release; unicorn status is per press only. Cumulative totals differ across trackers (not opened). Footer lists About Us and Careers links; exact careers URL not read. (https://www.franciscopartners.com/news/news-break-announces-115m-in-series-c-funding-led-by-francisco-partners)"
 field_sources:
-  founded: wikipedia
+  founded: francisco-partners-2021-01
   description: wikipedia
   hq: wikipedia
   links.x: newsbreak
@@ -49,15 +50,21 @@ people:
     founder: true
     source: wikipedia
     confidence: medium
-rounds:
-  - round: Series C
-    date: 2021-01
-    amount_usd_m: 115
-    leads: []
-    investors:
-      - francisco-partners
+  - person: harry-shum
+    role: Chairman of the board
+    founder: false
     source: wikipedia
     confidence: medium
+rounds:
+  - round: Series C
+    date: 2021-01-07
+    amount_usd_m: 115
+    leads:
+      - francisco-partners
+    investors:
+      - idg-capital
+    source: francisco-partners-2021-01
+    confidence: high
 sources:
   newsbreak-com:
     url: https://www.newsbreak.com/
@@ -83,3 +90,10 @@ sources:
     publisher: NewsBreak
     kind: company
     retrieved: 2026-11-18
+  francisco-partners-2021-01:
+    url: https://www.franciscopartners.com/news/news-break-announces-115m-in-series-c-funding-led-by-francisco-partners
+    title: News Break announces $115M in Series C funding led by Francisco Partners
+    publisher: Francisco Partners
+    kind: company
+    published: 2021-01-07
+    retrieved: 2026-11-28
