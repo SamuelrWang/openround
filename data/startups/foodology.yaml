@@ -31,6 +31,9 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "alt: 2023 round date = 2023-07-21, investors empty (old source: https://news.google.com/rss/search?q=Foodology+Colombia+raised)"
+  - "alt: 2021-10-22 round label = Other, leads/investors empty (old source: https://news.google.com/rss/search?q=Foodology+Colombia+raised)"
+  - "note: Series B page: $50M = $20M equity + $30M debt underwritten by TriplePoint Capital; no equity lead named. 2021 Series A page names 'Jaguar Ventura' (mapped to jaguar-ventures; Wollef is formerly Jaguar Ventures per Finance Colombia naming in 2022)."
   - "note: a16z calls them 'Entrepreneurs' without saying founder; marked founder false. Founded year and HQ not found. Funding headlines: Bloomberg Linea $15M (Oct 2021), TechCrunch/LatamList $50M Series B (Oct 2022). (https://news.google.com/rss/search?q=Foodology+Colombia+founder)"
   - "note: $20M equity + $30M debt (TriplePoint). Totals conflict: CB Insights ~$90M vs $86.5M Finance Colombia. (https://www.financecolombia.com/?p=24767)"
   - "note: CB Insights lists $89.93M over 10 rounds; Boring Business Nerd $52M. Dealroom valuation band $100-250M is a range, not used. (https://www.cbinsights.com/company/foodology/financials)"
@@ -53,12 +56,15 @@ people:
     confidence: medium
 rounds:
   - round: Other
-    date: 2023-07-21
+    date: 2023-07-19
     amount_usd_m: 17
     leads: []
-    investors: []
-    source: finance-colombia-2022-10
-    confidence: medium
+    investors:
+      - andreessen-horowitz
+      - chimera
+      - 30n-ventures
+    source: contxto
+    confidence: high
   - round: Series B
     date: 2022-10-11
     amount_usd_m: 50
@@ -69,15 +75,26 @@ rounds:
       - base-partners
       - chimera
       - triple-point-capital
-    source: finance-colombia-2022-10
-    confidence: medium
-  - round: Other
+      - kayyak-ventures
+      - wollef
+    source: finance-colombia
+    confidence: high
+  - round: Series A
     date: 2021-10-22
     amount_usd_m: 15
-    leads: []
-    investors: []
-    source: finance-colombia-2022-10
-    confidence: medium
+    leads:
+      - andreessen-horowitz
+      - base-partners
+    investors:
+      - kayyak-ventures
+      - jaguar-ventures
+      - pierpaolo-barbieri
+      - nilam-ganenthiran
+      - carlos-garcia
+      - dich-boyce
+      - sujay-tyle
+    source: bloomberg-linea-2021-10
+    confidence: high
 sources:
   foodology-com-co:
     url: https://www.foodology.com.co/
@@ -85,13 +102,13 @@ sources:
     publisher: foodology.com.co
     kind: company
     retrieved: 2026-11-18
-  finance-colombia-2022-10:
-    url: https://news.google.com/rss/search?q=Foodology+Colombia+raised
-    title: Colombian Cloud Kitchen Operator Foodology Raises $50 Million Series B Financing
-    publisher: Finance Colombia
+  bloomberg-linea-2021-10:
+    url: https://www.bloomberglinea.com/english/foodology-raises-us15-million-and-aims-to-conquer-brazil-by-2022/
+    title: Foodology Raises US$15 Million and Aims to Conquer Brazil by 2022
+    publisher: Bloomberg Linea
     kind: press
-    published: 2022-10-11
-    retrieved: 2026-11-18
+    published: 2021-10-22
+    retrieved: 2026-11-29
   andreessen-horowitz:
     url: https://a16z.com/announcement/investing-in-foodology/
     title: https://a16z.com/announcement/investing-in-foodology/
@@ -100,10 +117,11 @@ sources:
     retrieved: 2026-11-18
   finance-colombia:
     url: https://www.financecolombia.com/?p=24767
-    title: https://www.financecolombia.com/?p=24767
+    title: Colombian Cloud Kitchen Operator Foodology Raises $50 Million Series B Financing
     publisher: Finance Colombia
     kind: press
-    retrieved: 2026-11-18
+    published: 2022-10-11
+    retrieved: 2026-11-29
   lavca:
     url: https://www.lavca.org/feature/a-brand-laboratory-interview-with-foodology-co-founder-daniela-izquierdo/
     title: https://www.lavca.org/feature/a-brand-laboratory-interview-with-foodology-co-founder-daniela-izquierdo/
@@ -112,7 +130,8 @@ sources:
     retrieved: 2026-11-18
   contxto:
     url: https://www.contxto.com/en/news/foodology-cloud-kitchen_startup-announces-us17-million-funding/
-    title: https://www.contxto.com/en/news/foodology-cloud-kitchen_startup-announces-us17-million-funding/
+    title: Foodology cloud kitchen startup announces US$17 million funding
     publisher: Contxto
     kind: press
-    retrieved: 2026-11-23
+    published: 2023-07-19
+    retrieved: 2026-11-29

@@ -33,6 +33,8 @@ found_via:
 review:
   - category_unsure
   - needs description
+  - "alt: round label = Other, date = 2023-02-13, investors empty (old source: https://news.google.com/rss/search?q=Fondo+%243M+raises+startup+accounting+Axios)"
+  - "note: FF News page says $3MM = $1.2MM equity (YC, GMO Venture Partners, Liquid2, Transmedia Capital) + $1.8MM non-dilutive from Capchase; Capchase not added as investor. Date is the FF News article date; Axios page could not be opened."
   - "note: Existing founded 2018 came from YC batch (W18); YC page states 2020. Using page value. (https://www.ycombinator.com/companies/fondo)"
   - "note: YC page lists Founded: 2020 while batch is Winter 2018 (existing record uses 2018 from batch); page value used. (https://www.ycombinator.com/companies/fondo)"
   - "note: Total conflicts: Welcome to the Jungle lists $6M. CB Insights also lists a $7M Seed (Nov 2024) not in current data. (https://app.welcometothejungle.com/companies/Fondo)"
@@ -50,13 +52,17 @@ people:
     source: y-combinator
     confidence: medium
 rounds:
-  - round: Other
-    date: 2023-02-13
+  - round: Pre-seed
+    date: 2023-02-24
     amount_usd_m: 3
     leads: []
-    investors: []
-    source: axios-2023-02
-    confidence: medium
+    investors:
+      - y-combinator
+      - gmo-venturepartners
+      - liquid2
+      - transmedia-capital
+    source: ffnews-2023-02
+    confidence: high
 programs:
   - program: y-combinator
     batch: W18
@@ -81,13 +87,13 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  axios-2023-02:
-    url: https://news.google.com/rss/search?q=Fondo+%243M+raises+startup+accounting+Axios
-    title: "Exclusive: Startup accounting firm Fondo raises $3M"
-    publisher: Axios
+  ffnews-2023-02:
+    url: https://ffnews.com/newsarticle/fondo-receives-3mm-in-pre-seed-funding-to-assist-startups-with-taxes/
+    title: Fondo Receives $3MM in Pre-Seed Funding to Assist Startups with Taxes
+    publisher: FF News
     kind: press
-    published: 2023-02-13
-    retrieved: 2026-11-18
+    published: 2023-02-24
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/fondo-1/
     title: https://www.cbinsights.com/company/fondo-1/

@@ -33,6 +33,10 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "alt: 2025-07-30 round label = Other, leads/investors empty (old source: https://news.google.com/rss/search?q=FlyHomes+raises)"
+  - "alt: 2021-06-10 round label = Other, leads/investors empty, source geekwire-2025-07 (old source: https://news.google.com/rss/search?q=FlyHomes+raises)"
+  - "alt: 2018-05-31 leads/investors empty (old source: https://news.google.com/rss/search?q=FlyHomes+raises)"
+  - "note: 2021 Series C page names existing investor 'Canvas Partners'; not matched to an investor id. Al Goldstein (named on the 2025 GeekWire page) not added, no matching people file and no headline on the page."
   - "note: Founding year not stated on about page or news headlines seen; left empty (earliest GeekWire coverage Oct 2017). (https://news.google.com/rss/search?q=flyhomes+founded+seattle)"
   - "note: Total alternatives: Multiples.vc $205M (equity, 5 rounds); CB Insights $342.53M; Caplight $327M. TechCrunch figure is as of June 2021 and predates the 2025 $15M round. (https://multiples.vc/private-comps/flyhomes)"
 field_sources:
@@ -60,27 +64,42 @@ people:
     source: flyhomes
     confidence: high
 rounds:
-  - round: Other
+  - round: Series D
     date: 2025-07-30
     amount_usd_m: 15
     leads: []
-    investors: []
+    investors:
+      - andreessen-horowitz
+      - norwest-venture-partners
+      - canvas-ventures
+      - camber-creek
+      - mark-vadon
     source: geekwire-2025-07
-    confidence: medium
-  - round: Other
+    confidence: high
+  - round: Series C
     date: 2021-06-10
     amount_usd_m: 150
-    leads: []
-    investors: []
-    source: geekwire-2025-07
-    confidence: medium
+    leads:
+      - norwest-venture-partners
+      - battery-ventures
+    investors:
+      - fifth-wall
+      - camber-creek
+      - balyasny-asset-management
+      - spencer-rascoff
+      - andreessen-horowitz
+    source: techcrunch-2021-06
+    confidence: high
   - round: Other
     date: 2018-05-31
     amount_usd_m: 17
-    leads: []
-    investors: []
-    source: geekwire-2025-07
-    confidence: medium
+    leads:
+      - andreessen-horowitz
+    investors:
+      - shasta-ventures
+      - mark-vadon
+    source: geekwire-2018-05
+    confidence: high
 sources:
   flyhomes-com:
     url: https://flyhomes.com/
@@ -107,12 +126,19 @@ sources:
     kind: press
     retrieved: 2026-11-18
   geekwire-2025-07:
-    url: https://news.google.com/rss/search?q=FlyHomes+raises
+    url: https://www.geekwire.com/2025/flyhomes-raises-15m-as-seattle-startup-pivots-real-estate-business-to-buy-before-you-sell-model/
     title: Seattle-area real estate startup Flyhomes raises $15M as it pivots to 'Buy Before You Sell' model
     publisher: GeekWire
     kind: press
     published: 2025-07-30
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  geekwire-2018-05:
+    url: https://www.geekwire.com/2018/flyhomes-lands-17m-purchase-homes-directly-buyers-battling-cash-offers-hot-housing-markets/
+    title: FlyHomes lands $17M to purchase homes directly for buyers battling cash offers in hot housing markets
+    publisher: GeekWire
+    kind: press
+    published: 2018-05-31
+    retrieved: 2026-11-29
   multiples-vc:
     url: https://multiples.vc/private-comps/flyhomes
     title: https://multiples.vc/private-comps/flyhomes

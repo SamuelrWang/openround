@@ -37,6 +37,8 @@ found_via:
 review:
   - category_unsure
   - needs description
+  - "alt: 2025-01-29 round label = Other, leads = [], investors = paypal-ventures (old source: https://news.google.com/rss/search?q=Formance+ledger+raises)"
+  - "alt: 2022-06-20 round leads = [], investors = [] (old source: https://news.google.com/rss/search?q=Formance+ledger+raises); Tech.eu page states no round label, kept Other"
   - "note: Round label and lead not stated in feed; PayPal Newsroom press release same date (https://news.google.com/rss/search?q=Formance+ledger+raises)"
   - "alt: hq = Paris (https://www.ycombinator.com/companies/formance)"
   - "note: Total conflicts: Caplight $24.23M; StartupIntros $27.2M. No valuation disclosed. (https://www.caplight.com/company/formance)"
@@ -55,21 +57,30 @@ people:
     source: y-combinator
     confidence: medium
 rounds:
-  - round: Other
+  - round: Series A
     date: 2025-01-29
     amount_usd_m: 21
-    leads: []
-    investors:
+    leads:
       - paypal-ventures
+      - portage-ventures
+    investors:
+      - y-combinator
+      - hoxton-ventures
+      - axeleo-capital
     source: techcrunch-2025-01
-    confidence: medium
+    confidence: high
   - round: Other
     date: 2022-06-20
     amount_usd_m: 3.1
-    leads: []
-    investors: []
-    source: techcrunch-2025-01
-    confidence: medium
+    leads:
+      - hoxton-ventures
+      - frst
+    investors:
+      - y-combinator
+      - don-hoang
+      - pierre-youenou
+    source: techeu-2022-06
+    confidence: high
 programs:
   - program: y-combinator
     batch: S21
@@ -95,12 +106,19 @@ sources:
     kind: database
     retrieved: 2026-11-18
   techcrunch-2025-01:
-    url: https://news.google.com/rss/search?q=Formance+ledger+raises
+    url: https://techcrunch.com/2025/01/29/formance-raises-21-million-to-build-the-aws-of-fintech-infrastructure
     title: Formance raises $21M to build the AWS for fintech infrastructure
     publisher: TechCrunch
     kind: press
     published: 2025-01-29
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  techeu-2022-06:
+    url: https://tech.eu/2022/06/20/french-fintech-formance-taps-31-million-for-real-time-payment-flows/
+    title: French fintech FORMANCE taps $3.1 million for real-time payment flows
+    publisher: Tech.eu
+    kind: press
+    published: 2022-06-20
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/formance/financials
     title: https://www.cbinsights.com/company/formance/financials

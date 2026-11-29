@@ -32,6 +32,10 @@ found_via:
     url: https://eclipse.capital/all-investments
     retrieved: 2026-11-17
 review:
+  - "alt: Series B leads = [], investors included eclipse-ventures (old source: https://forsightrobotics.com/newsroom/forsight-robotics-leading-the-charge-against-cataracts-with-robotics-3); BioSpace release names Eclipse as lead"
+  - "alt: Series A leads/investors = adani-group only (old source: https://news.google.com/rss/search?q=Forsight+Robotics+raises)"
+  - "alt: Seed date = 2021-03-11, leads = [], investors = eclipse-ventures, mithril-capital (old source: https://news.google.com/rss/search?q=Forsight+Robotics+raises); TechCrunch page dated 2021-03-09 names Eclipse and Mithril as leads"
+  - "note: Series B release also names an undisclosed strategic investor (not added) and other existing investors."
   - "note: Founded year not stated on company pages; seed Mar 2021 reported as launch (CTech 9 Mar 2021 headline on seed for new startup). Left empty. (https://news.google.com/rss/search?q=Forsight+Robotics+raises)"
   - "note: Series B round label from CTech headline 'raises $125M Series B'; leads not named in feed. (https://news.google.com/rss/search?q=Forsight+Robotics+raises)"
   - "note: Founded year and HQ not stated on company pages. Earliest press (CTech, MassDevice, 9 Mar 2021) calls it a new startup; Globes calls it Israeli. No value recorded. (https://news.google.com/rss/search?q=ForSight+Robotics+founded)"
@@ -72,31 +76,37 @@ rounds:
   - round: Series B
     date: 2025-06-24
     amount_usd_m: 125
-    leads: []
-    investors:
+    leads:
       - eclipse-ventures
+    investors:
       - fred-moll
       - adani-group
       - reiya-ventures
-    source: forsight-robotics-2025-06
-    confidence: medium
+    source: biospace
+    confidence: high
   - round: Series A
     date: 2022-07-18
     amount_usd_m: 55
     leads:
       - adani-group
-    investors: []
-    source: calcalist-2022-07
-    confidence: medium
-  - round: Seed
-    date: 2021-03-11
-    amount_usd_m: 10
-    leads: []
     investors:
       - eclipse-ventures
       - mithril-capital
-    source: calcalist-2022-07
-    confidence: medium
+      - provenio-capital
+      - precision-capital
+      - reiya-ventures
+      - ljungstrom-family-office
+    source: hitconsultant-2022-07
+    confidence: high
+  - round: Seed
+    date: 2021-03-09
+    amount_usd_m: 10
+    leads:
+      - eclipse-ventures
+      - mithril-capital
+    investors: []
+    source: techcrunch-2021-03
+    confidence: high
 sources:
   forsightrobotics-com:
     url: https://forsightrobotics.com/
@@ -104,20 +114,20 @@ sources:
     publisher: forsightrobotics.com
     kind: company
     retrieved: 2026-11-18
-  forsight-robotics-2025-06:
-    url: https://forsightrobotics.com/newsroom/forsight-robotics-leading-the-charge-against-cataracts-with-robotics-3
-    title: Startup That Makes Robots For Cataract Surgery Raises $125 Million
-    publisher: ForSight Robotics
-    kind: company
-    published: 2025-06-24
-    retrieved: 2026-11-18
-  calcalist-2022-07:
-    url: https://news.google.com/rss/search?q=Forsight+Robotics+raises
-    title: ForSight Robotics raises $55 million Series A led by Adani Group for ophthalmic robotic surgery
-    publisher: Calcalist
+  hitconsultant-2022-07:
+    url: https://hitconsultant.net/2022/07/18/forsight-robotics-funding
+    title: ForSight Robotics funding
+    publisher: HIT Consultant
     kind: press
     published: 2022-07-18
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  techcrunch-2021-03:
+    url: https://techcrunch.com/2021/03/09/eye-surgery-robotics-startup-forsight-raises-10m/
+    title: Eye surgery robotics startup ForSight raises $10M
+    publisher: TechCrunch
+    kind: press
+    published: 2021-03-09
+    retrieved: 2026-11-29
   forsight-robotics:
     url: https://forsightrobotics.com/about-us/
     title: https://forsightrobotics.com/about-us/
@@ -126,10 +136,11 @@ sources:
     retrieved: 2026-11-18
   biospace:
     url: https://www.biospace.com/press-releases/forsight-robotics-secures-125m-in-series-b-funding-addressing-global-surgeon-shortage-and-exploding-demand-for-ophthalmic-surgery
-    title: https://www.biospace.com/press-releases/forsight-robotics-secures-125m-in-series-b-funding-addressing-global-surgeon-shortage-and-exploding-demand-for-ophthalmic-surgery
+    title: ForSight Robotics secures $125M in Series B funding
     publisher: BioSpace
     kind: company
-    retrieved: 2026-11-18
+    published: 2025-06-24
+    retrieved: 2026-11-29
   medicalstartups:
     url: https://www.medicalstartups.org/startup/forsightrobotics/
     title: https://www.medicalstartups.org/startup/forsightrobotics/

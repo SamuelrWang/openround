@@ -31,6 +31,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "alt: Series B date = 2026-06-03, leads/investors empty (old source: https://news.google.com/rss/search?q=Forage+SNAP+EBT+raises); opened Pulse 2.0 page is dated 2026-06-07"
+  - "alt: 2022 round label = Other, date = 2022-08-05, leads empty (old source: https://news.google.com/rss/search?q=Forage+SNAP+EBT+raises); Built In page states Series A, 2022-08-08, led by Nyca"
   - "note: Existing founded 2021 from YC batch (S21); YC page states 2020. Intuit posted 'Announcing our investment in Forage' (Jun 2026); role in round unclear. (https://news.google.com/rss/search?q=Forage+SNAP+EBT+raises)"
   - "note: PayPal Newsroom press release 'PayPal Ventures Invests in Forage' dated 2022-08-05 (https://news.google.com/rss/search?q=Forage+SNAP+EBT+raises)"
   - "note: YC page lists Founded: 2020; existing record has 2021 from batch year. Page value used. (https://www.ycombinator.com/companies/forage-2)"
@@ -49,20 +51,31 @@ people:
     confidence: medium
 rounds:
   - round: Series B
-    date: 2026-06-03
+    date: 2026-06-07
     amount_usd_m: 40
-    leads: []
-    investors: []
+    leads:
+      - mouro-capital
+    investors:
+      - nyca-partners
+      - paypal-ventures
+      - long-journey-ventures
+      - intuit-ventures
+      - next-ladder-ventures
+      - pivotal-ventures
+      - fjlabs
     source: pulse-2-0-2026-06
-    confidence: medium
-  - round: Other
-    date: 2022-08-05
+    confidence: high
+  - round: Series A
+    date: 2022-08-08
     amount_usd_m: 22
-    leads: []
+    leads:
+      - nyca-partners
     investors:
       - paypal-ventures
-    source: pulse-2-0-2026-06
-    confidence: medium
+      - eo-ventures
+      - apoorva-mehta
+    source: builtin-2022-08
+    confidence: high
 programs:
   - program: y-combinator
     batch: S21
@@ -88,9 +101,16 @@ sources:
     kind: database
     retrieved: 2026-11-18
   pulse-2-0-2026-06:
-    url: https://news.google.com/rss/search?q=Forage+SNAP+EBT+raises
+    url: https://pulse2.com/forage-raises-40-million-series-b-to-scale-ebt-payments-infrastructure-and-consumer-savings-app/
     title: Forage Raises $40 Million Series B To Scale EBT Payments Infrastructure And Consumer Savings App
     publisher: Pulse 2.0
     kind: press
-    published: 2026-06-03
-    retrieved: 2026-11-18
+    published: 2026-06-07
+    retrieved: 2026-11-29
+  builtin-2022-08:
+    url: https://builtin.com/articles/forage-raises-22m-online-grocery-snap
+    title: Forage Raises $22M From Instacart Founder to Make Online Grocers SNAP-Friendly
+    publisher: Built In
+    kind: press
+    published: 2022-08-08
+    retrieved: 2026-11-29

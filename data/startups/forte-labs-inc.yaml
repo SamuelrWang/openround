@@ -33,6 +33,8 @@ found_via:
     url: https://a16zfrontier.com/portfolio/
     retrieved: 2026-11-17
 review:
+  - "alt: Series B leads = [], investors = [] (old source: https://news.google.com/rss/search?q=Forte+blockchain+gaming+raises)"
+  - "note: dropped Series A round valuation (1000, basis post): GamesBeat page says $1B valuation without pre/post (old source: https://news.google.com/rss/search?q=Forte+blockchain+gaming+raises). Series B page also names 'Cosmos' and 'Big Bets (Huuuge Games)', not added (existing ids cosmos-ventures / big-bets look like different firms)."
   - "note: Series A headline states $1B valuation, pre/post not stated. (https://news.google.com/rss/search?q=Forte+blockchain+gaming+raises)"
   - "note: Homepage logo wall (backers, names inferred from filenames): Griffin Gaming Partners, a16z, Animoca, Battery Ventures, Canaan Partners, Galaxy, Tiger Global, Translink Capital, Solana Ventures, Polygon Studios. (https://www.forte.io/)"
   - "note: Feed also has a Blockworks item dated 2026-03-08 with $725M; Forte newsroom dates the Blockworks piece to Nov 2021 (https://www.forte.io/press/), so treated as the same 2021 round. (https://www.forte.io/press/)"
@@ -69,10 +71,20 @@ rounds:
   - round: Series B
     date: 2021-11-12
     amount_usd_m: 725
-    leads: []
-    investors: []
-    source: business-wire-via-google-news-rss-2021-05
-    confidence: medium
+    leads:
+      - sea-capital
+      - kora-management
+    investors:
+      - andreessen-horowitz
+      - polygon-studios
+      - solana-ventures
+      - animoca-brands
+      - overwolf
+      - warner-music-group
+      - playstudios
+      - zventures
+    source: coindesk-2021-11
+    confidence: high
   - round: Series A
     date: 2021-05-20
     amount_usd_m: 185
@@ -83,10 +95,8 @@ rounds:
       - andreessen-horowitz
       - battery-ventures
       - canaan-partners
-    source: business-wire-via-google-news-rss-2021-05
-    confidence: medium
-    valuation_usd_m: 1000
-    valuation_basis: post
+    source: gamesbeat-2021-05
+    confidence: high
 sources:
   forte-io:
     url: https://www.forte.io/
@@ -94,13 +104,20 @@ sources:
     publisher: forte.io
     kind: company
     retrieved: 2026-11-18
-  business-wire-via-google-news-rss-2021-05:
-    url: https://news.google.com/rss/search?q=Forte+blockchain+gaming+raises
-    title: Forte Raises $185M Series A at $1B Valuation Led by Griffin Gaming Partners
-    publisher: Business Wire (via Google News RSS)
-    kind: feed
+  coindesk-2021-11:
+    url: https://www.coindesk.com/business/2021/11/12/big-money-apes-into-blockchain-gaming-with-725m-raise-for-forte/
+    title: Big Money Apes Into Blockchain Gaming With $725M Raise for Forte
+    publisher: CoinDesk
+    kind: press
+    published: 2021-11-12
+    retrieved: 2026-11-29
+  gamesbeat-2021-05:
+    url: https://gamesbeat.com/forte-raises-185m-at-1b-valuation-for-blockchain-game-platform/
+    title: Forte raises $185M at $1B valuation for blockchain game platform
+    publisher: GamesBeat
+    kind: press
     published: 2021-05-20
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   naavik:
     url: https://naavik.co/podcast/forte/
     title: https://naavik.co/podcast/forte/

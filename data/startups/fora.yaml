@@ -34,6 +34,9 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "alt: Series C 2025-04-24 leads = [], investors = [] (old source: https://news.google.com/rss/search?q=Fora+Travel+raises+Series)"
+  - "alt: Series A 2022-08-11 leads = [] (old source: https://news.google.com/rss/search?q=Fora+Travel+raises+Series)"
+  - "note: Skift page (paywalled) gives date, amount and co-leads but cuts off the series letter; 'Series A' label confirmed on AlleyWatch (https://www.alleywatch.com/2022/08/fora-tech-enabled-travel-agency-platform-agents-henley-vazquez/), which has no date."
   - one_liner_from_directory
   - "note: $1B valuation reported, pre/post not stated. (https://techcrunch.com/2026/07/16/ai-powered-travel-agency-fora-hits-unicorn-status-raises-60m/)"
   - "note: Fora site blocked by Vercel checkpoint and no Wikipedia article; search budget exhausted. Nothing sourced collected. Google News headlines mention Henley Vazquez as co-founder and a $60M raise at $1B valuation but no article page was opened. (https://foratravel.com/)"
@@ -77,17 +80,23 @@ rounds:
   - round: Series C
     date: 2025-04-24
     amount_usd_m: 40
-    leads: []
-    investors: []
+    leads:
+      - thrive-capital
+      - insight-partners
+    investors:
+      - forerunner-ventures
+      - heartcore-capital
     source: fortune-2025-04
-    confidence: medium
+    confidence: high
   - round: Series A
     date: 2022-08-11
     amount_usd_m: 13.5
-    leads: []
+    leads:
+      - heartcore-capital
+      - forerunner-ventures
     investors: []
-    source: fortune-2025-04
-    confidence: medium
+    source: skift-2022-08
+    confidence: high
 sources:
   forerunnerventures-com:
     url: https://www.forerunnerventures.com/investments
@@ -103,12 +112,19 @@ sources:
     published: 2026-07-16
     retrieved: 2026-11-18
   fortune-2025-04:
-    url: https://news.google.com/rss/search?q=Fora+Travel+raises+Series
+    url: https://fortune.com/2025/04/24/fora-travel-thrive-series-c-60-million-recession
     title: Travel platform Fora closes $40 million Series C funding round
     publisher: Fortune
     kind: press
     published: 2025-04-24
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  skift-2022-08:
+    url: https://skift.com/2022/08/11/travel-agency-fora-raises-13-5-million-with-aim-to-attract-more-prospective-agents
+    title: Travel Agency Fora Raises $13.5 Million With Aim to Attract More Prospective Agents
+    publisher: Skift
+    kind: press
+    published: 2022-08-11
+    retrieved: 2026-11-29
   fora:
     url: https://foratravel.com/about-us
     title: https://foratravel.com/about-us

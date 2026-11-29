@@ -38,6 +38,11 @@ review:
   - "note: Company about page states Minneapolis HQ and Stanford origin but no founders or year. (https://flywheel.io/about/)"
   - "alt: founded = 2012 (https://limswiki.org/index.php/Vendor:Flywheel_Exchange,_LLC)"
   - "not promoted: pre-2016 (founded 2015)"
+  - "alt: 2026-01-08 round leads = [] (old source: https://news.google.com/rss/search?q=Flywheel.io+medical+imaging+raises)"
+  - "alt: 2023-06-27 Series D investors = microsoft, hewlett-packard-enterprise, gundersen-health-system only (old source: https://news.google.com/rss/search?q=Flywheel.io+medical+imaging+raises)"
+  - "alt: 2021-09-15 Series C leads = [] (old source: https://news.google.com/rss/search?q=Flywheel.io+medical+imaging+raises)"
+  - "note: 2026-01-08 Flywheel release states both $25M ('oversubscribed financing round') and $27.5M (equity financing in December); no round label stated; round amount stored as the stated $25M round (27.5 is total December equity)."
+  - "note: TCB Series D page also names Seraph (not matched to an investor id, ambiguous) and TCB owner Key Investment. MedCity Series C page names no other investors."
 field_sources:
   description: flywheel
   hq: flywheel-io
@@ -59,10 +64,12 @@ people:
 rounds:
   - round: Other
     date: 2026-01-08
-    amount_usd_m: 27.5
-    leads: []
+    amount_usd_m: 25
+    leads:
+      - novalis-lifesciences
+      - 8vc
     investors: []
-    source: business-wire-2021-09
+    source: flywheel-2026-01
     confidence: medium
   - round: Series D
     date: 2023-06-27
@@ -74,15 +81,23 @@ rounds:
       - microsoft
       - hewlett-packard-enterprise
       - gundersen-health-system
-    source: business-wire-2021-09
-    confidence: medium
+      - great-north-ventures
+      - invenshure
+      - 8vc
+      - beringea
+      - intuitive-ventures
+      - iselect-fund
+      - key-investment
+    source: tcb-magazine
+    confidence: high
   - round: Series C
     date: 2021-09-15
     amount_usd_m: 22
-    leads: []
+    leads:
+      - 8vc
     investors: []
-    source: business-wire-2021-09
-    confidence: medium
+    source: medcitynews-2021-09
+    confidence: high
 sources:
   flywheel-io:
     url: https://flywheel.io/
@@ -96,13 +111,20 @@ sources:
     publisher: Flywheel
     kind: company
     retrieved: 2026-11-18
-  business-wire-2021-09:
-    url: https://news.google.com/rss/search?q=Flywheel.io+medical+imaging+raises
-    title: https://news.google.com/rss/search?q=Flywheel.io+medical+imaging+raises
-    publisher: Business Wire
+  flywheel-2026-01:
+    url: https://flywheel.io/2026/01/08/flywheel-reports-record-growth-2025/
+    title: Flywheel reports record growth in 2025
+    publisher: Flywheel
+    kind: company
+    published: 2026-01-08
+    retrieved: 2026-11-29
+  medcitynews-2021-09:
+    url: https://medcitynews.com/2021/09/flywheel-raises-22m-buys-competitor/
+    title: Flywheel raises $22M, buys competitor
+    publisher: MedCity News
     kind: press
     published: 2021-09-15
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   flywheel-2:
     url: https://flywheel.io/leadership/
     title: https://flywheel.io/leadership/
@@ -111,10 +133,11 @@ sources:
     retrieved: 2026-11-18
   tcb-magazine:
     url: https://tcbmag.com/flywheel-lands-54m-series-d-raise/
-    title: https://tcbmag.com/flywheel-lands-54m-series-d-raise/
+    title: Flywheel lands $54M Series D raise
     publisher: TCB Magazine
     kind: press
-    retrieved: 2026-11-18
+    published: 2023-06-27
+    retrieved: 2026-11-29
   stanford-wandell:
     url: https://web.stanford.edu/~wandell/data/papers/20180819-Wandell-SNI-CNI-Flywheel.pdf
     title: https://web.stanford.edu/~wandell/data/papers/20180819-Wandell-SNI-CNI-Flywheel.pdf
