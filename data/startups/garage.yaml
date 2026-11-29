@@ -37,6 +37,8 @@ found_via:
 review:
   - needs description
   - "note: YC page also lists Initialized Capital, Invus Opportunities as investors. (https://www.ycombinator.com/companies/garage-2)"
+  - "alt: Series B leads = [] (old source: https://news.google.com/rss/search?q=Garage+shopgarage+raised)"
+  - "note: Series B date 2026-11-10 = Fortune article date; page gives no separate announcement date. Valuation $225M (basis not stated) not put on the round. (https://fortune.com/2026/11/10/garage-used-fire-trucks-martin-hunt-funding/)"
   - "note: Match to shopgarage.com rests on equipment-marketplace description; Fortune also reported it per YC page. (https://news.google.com/rss/search?q=Garage+shopgarage+raised)"
   - "note: Existing record has founded 2024 from batch year; YC page states 2023 directly. (https://www.ycombinator.com/companies/garage-2)"
   - "note: Fortune reports Series B values Garage at $225M; pre/post basis not stated in snippet. (https://fortune.com/2026/11/10/garage-used-fire-trucks-martin-hunt-funding/)"
@@ -63,9 +65,10 @@ rounds:
   - round: Series B
     date: 2026-11-10
     amount_usd_m: 41
-    leads: []
+    leads:
+      - invus-opportunities
     investors: []
-    source: pr-newswire-2026-11
+    source: fortune
     confidence: medium
   - round: Series A
     date: 2025-08-20
@@ -97,23 +100,17 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  pr-newswire-2026-11:
-    url: https://news.google.com/rss/search?q=Garage+shopgarage+raised
-    title: Garage Raises $41M Series B
-    publisher: PR Newswire
-    kind: press
-    published: 2026-11-10
-    retrieved: 2026-11-18
   techcrunch-2025-08:
     url: https://techcrunch.com/2025/08/20/yc-backed-garage-raises-13-5m-to-help-firefighters-buy-equipment/
     title: YC-backed Garage raises $13.5M to help firefighters buy equipment
     publisher: TechCrunch
     kind: press
     published: 2025-08-20
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   fortune:
     url: https://fortune.com/2026/11/10/garage-used-fire-trucks-martin-hunt-funding/
-    title: https://fortune.com/2026/11/10/garage-used-fire-trucks-martin-hunt-funding/
+    title: Garage used fire trucks funding
     publisher: Fortune
     kind: press
-    retrieved: 2026-11-23
+    published: 2026-11-10
+    retrieved: 2026-11-29

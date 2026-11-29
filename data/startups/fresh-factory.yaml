@@ -29,6 +29,7 @@ review:
   - one_liner_from_directory
   - needs description
   - "note: Directory says founded 2020; existing record had 2022 from batch year. Direct sourced year used. (https://www.ycombinator.com/companies/fresh-factory)"
+  - "note: April 2023 round is described as pre-Series A on the page, so labelled Other. SBI Ven Capital led through a joint fund with Kyobo Securities and NTUitive (not recorded as separate investors). (https://technode.global/2023/04/03/indonesias-fresh-factory-raises-4-15m-in-pre-series-a-funding-led-by-sbi-ven-capital/)"
   - "note: Caplight also lists $9.15M; Seedtable shows no valuation for the rounds (https://www.caplight.com/company/freshfactory)"
 field_sources:
   founded: ycombinator-com
@@ -53,16 +54,25 @@ rounds:
     amount_usd_m: 4.15
     leads:
       - sbi-ven-capital
-    investors: []
-    source: tnglobal
+    investors:
+      - east-ventures
+      - trihill
+      - tap-applied-agri-services
+    source: technode-2023-04
     confidence: medium
   - round: Seed
     date: 2022-06-28
     amount_usd_m: 4.5
     leads:
       - east-ventures
-    investors: []
-    source: ycombinator-com
+    investors:
+      - saratoga-investama-sedaya
+      - trihill
+      - indogen-capital
+      - prasetia-dwidharma
+      - number-capital
+      - y-combinator
+    source: technode-2022-06
     confidence: medium
 programs:
   - program: y-combinator
@@ -82,12 +92,20 @@ sources:
     publisher: ycombinator.com
     kind: database
     retrieved: 2026-11-18
-  tnglobal:
-    url: https://news.google.com/rss/search?q=Fresh+Factory+Indonesia+cold+chain+raises
+  technode-2023-04:
+    url: https://technode.global/2023/04/03/indonesias-fresh-factory-raises-4-15m-in-pre-series-a-funding-led-by-sbi-ven-capital/
     title: Indonesia's Fresh Factory raises $4.15M in pre-Series A funding led by SBI Ven Capital
-    publisher: TNGlobal
+    publisher: TechNode Global
     kind: press
-    retrieved: 2026-11-18
+    published: 2023-04-03
+    retrieved: 2026-11-29
+  technode-2022-06:
+    url: https://technode.global/2022/06/28/indonesias-fresh-factory-secures-4-5m-seed-funding-led-by-east-ventures/
+    title: Indonesia's Fresh Factory secures $4.5M seed funding led by East Ventures
+    publisher: TechNode Global
+    kind: press
+    published: 2022-06-28
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/fresh-factory-1/financials
     title: https://www.cbinsights.com/company/fresh-factory-1/financials

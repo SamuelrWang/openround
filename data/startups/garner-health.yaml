@@ -50,7 +50,7 @@ found_via:
     url: https://www.redpoint.com/companies/
     retrieved: 2026-11-17
 review:
-  - "note: Valuations $2.74B (Series E) and $1.35B (Series D) in headlines, pre/post not stated. Leads for D/E not named in feed. Founder Nick Reber. (https://news.google.com/rss/search?q=Garner+Health+raises)"
+  - "note: Series D date 2026-02-10 = HIT Consultant article date; page states no separate date. Series E date from MedCity News (announced 2026-05-28). Valuations $2.74B (E) and $1.35B (D) in headlines, pre/post not stated. Founder Nick Reber. (https://news.google.com/rss/search?q=Garner+Health+raises)"
   - "note: HQ not confirmed; New York-focused press suggests NYC but no value recorded. (https://news.google.com/rss/search?q=Garner+Health+Nick+Reber+founded)"
   - "note: Total conflict: MedCity ~300M vs Multiples.vc/Simplify ~279M. Series D (2026-02) valuation $1.35B per Fierce Healthcare. (https://multiples.vc/private-comps/garner-health)"
   - "note: Valuation basis (pre/post) not stated in headline; Series D $1.35B. (https://www.fiercehealthcare.com/health-tech/care-navigation-startup-garner-health-scores-118m-series-d-135b-valuation)"
@@ -72,16 +72,27 @@ rounds:
   - round: Series E
     date: 2026-05-28
     amount_usd_m: 100
-    leads: []
-    investors: []
-    source: pr-newswire-2026-05
+    leads:
+      - index-ventures
+    investors:
+      - kleiner-perkins
+      - redpoint
+      - thrive-capital
+      - sequoia-capital
+      - founders-fund
+      - kaiser-permanente-ventures
+    source: medcity-news
     confidence: medium
   - round: Series D
     date: 2026-02-10
     amount_usd_m: 118
-    leads: []
-    investors: []
-    source: pr-newswire-2026-05
+    leads:
+      - kleiner-perkins
+    investors:
+      - redpoint
+      - maverick-ventures
+      - kaiser-permanente-ventures
+    source: hitconsultant-2026-02
     confidence: medium
   - round: Series B
     date: 2021-12-14
@@ -97,9 +108,12 @@ rounds:
   - round: Series A
     date: 2021-02-03
     amount_usd_m: 12.5
-    leads: []
-    investors: []
-    source: pr-newswire-2026-05
+    leads:
+      - founders-fund
+    investors:
+      - maverick-ventures
+      - thrive-capital
+    source: crunchbase-news-2021-02
     confidence: medium
 sources:
   garnerhealth-com:
@@ -108,13 +122,20 @@ sources:
     publisher: garnerhealth.com
     kind: company
     retrieved: 2026-11-18
-  pr-newswire-2026-05:
-    url: https://news.google.com/rss/search?q=Garner+Health+raises
-    title: Garner Health Closes $100 Million Series E at a $2.74B Valuation
-    publisher: PR Newswire
+  hitconsultant-2026-02:
+    url: https://hitconsultant.net/2026/02/10/garner-health-raises-118m-series-d-doctor-ranking/
+    title: Garner Health raises $118M Series D
+    publisher: HIT Consultant
     kind: press
-    published: 2026-05-28
-    retrieved: 2026-11-18
+    published: 2026-02-10
+    retrieved: 2026-11-29
+  crunchbase-news-2021-02:
+    url: https://news.crunchbase.com/health-wellness-biotech/finding-the-best-doctors-garner-health-brings-in-12-5m-series-a-for-recommendation-platform/
+    title: Finding the best doctors, Garner Health brings in $12.5M Series A for recommendation platform
+    publisher: Crunchbase News
+    kind: press
+    published: 2021-02-03
+    retrieved: 2026-11-29
   techcrunch-2021-12:
     url: https://techcrunch.com/2021/12/14/garner-health-raises-45m-series-b-for-totally-objective-doctor-review-service/
     title: Garner Health raises $45M Series B
@@ -133,7 +154,8 @@ sources:
     title: https://medcitynews.com/2026/05/garner-health-quality-providers/
     publisher: MedCity News
     kind: press
-    retrieved: 2026-11-23
+    published: 2026-05-29
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/garner-health
     title: https://www.cbinsights.com/company/garner-health

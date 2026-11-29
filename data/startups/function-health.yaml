@@ -29,7 +29,11 @@ last_verified: 2026-11-17
 source: r
 confidence: medium
 review:
-  - "note: Existing record marks $2.5B as post-money; TechCrunch says valuation basis not stated. Left as recorded. (https://techcrunch.com/2025/11/19/function-health-closes-298m-series-b-at-a-2-5b-valuation-launches-medical-intelligence)"
+  - "alt: Series B valuation_basis = post, valuation_usd_m = 2500 (old source: https://techcrunch.com/2025/11/19/function-health-closes-298m-series-b-at-a-2-5b-valuation-launches-medical-intelligence)"
+  - "alt: Series B investors included samsung-next (not named on the cited TechCrunch page; old source: https://techcrunch.com/2025/11/19/function-health-closes-298m-series-b-at-a-2-5b-valuation-launches-medical-intelligence)"
+  - "note: TechCrunch states Series B valuation of $2.5B without pre/post, so round valuation dropped. Individual Series B backers (NBA players, Anthony Wood) not recorded. (https://techcrunch.com/2025/11/19/function-health-closes-298m-series-b-at-a-2-5b-valuation-launches-medical-intelligence)"
+  - "note: July 2026 $450M growth financing from General Catalyst Customer Value Fund (MedCity News 2026-07-31); no lead named, so recorded as investor; equity vs debt not stated. (https://medcitynews.com/2026/07/general-catalyst-function-health-funding/)"
+  - "alt: Series A leads = [] (old source: https://news.google.com/rss/search?q=Function+Health+raises+Series)"
   - "note: PitchBook headline Feb 19 2025: Redpoint-led round values Function at $2.5B; possible earlier round, page not opened. (https://news.google.com/rss/search?q=Function+Health+raises+Series)"
   - "note: Total raised after Jul 2026 CVF financing not stated on opened pages. (https://news.google.com/rss/search?q=Function+Health+raises+Series)"
   - "note: Headline seen in Google News feed only; financing type (growth/debt-like) not read. (https://news.google.com/rss/search?q=Function+Health+raises+Series)"
@@ -86,30 +90,31 @@ rounds:
   - round: Growth
     date: 2026-07-30
     amount_usd_m: 450
-    leads:
+    leads: []
+    investors:
       - general-catalyst-customer-value-fund
-    investors: []
-    source: athletech-news-2024-06
+    source: medcitynews-cleanup
     confidence: medium
   - round: Series B
     date: 2025-11-19
     amount_usd_m: 298
-    valuation_usd_m: 2500
-    valuation_basis: post
     leads:
       - redpoint
     investors:
       - andreessen-horowitz
+      - aglae-ventures
+      - alumni-ventures
       - battery-ventures
       - nfdg
-      - samsung-next
     source: r
     confidence: medium
   - round: Series A
     date: 2024-06-25
     amount_usd_m: 53
-    leads: []
-    investors: []
+    leads:
+      - andreessen-horowitz-bio-health
+    investors:
+      - a16z-cultural-leadership-fund
     source: athletech-news-2024-06
     confidence: medium
 sources:
@@ -133,12 +138,12 @@ sources:
     kind: company
     retrieved: 2026-11-18
   athletech-news-2024-06:
-    url: https://news.google.com/rss/search?q=Function+Health+raises+Series
+    url: https://athletechnews.com/longevity-startup-function-raises-53m-for-personalized-health-testing/
     title: Longevity Startup Function Raises $53M for Personalized Health Testing
     publisher: Athletech News
-    kind: feed
+    kind: press
     published: 2024-06-25
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   function-health-2:
     url: https://www.functionhealth.com/
     title: https://www.functionhealth.com/
@@ -150,4 +155,5 @@ sources:
     title: https://medcitynews.com/2026/07/general-catalyst-function-health-funding/
     publisher: MedCity News
     kind: press
-    retrieved: 2026-11-28
+    published: 2026-07-31
+    retrieved: 2026-11-29

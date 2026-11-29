@@ -32,6 +32,7 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "note: removed Series B 2024-09-03 $18M round (Samuel 2026-11-29): only source was a PitchBook profile that could not be opened (403); no opened article confirmed the amount. Series A leads and investors from Crunchbase News (Polaris Sports founder not named, not recorded). (https://news.crunchbase.com/startups/gainful-powers-new-hydration-drink-line-with-7-5m-series-a/)"
   - "note: YC page says backed by Y Combinator, BrandProject and Courtside VC (no round attached). (https://www.ycombinator.com/companies/gainful)"
   - "note: Existing record founded 2018 derives from YC batch W18; YC page states 2017. (https://www.ycombinator.com/companies/gainful)"
   - "note: Existing record has founded 2018 from batch year; YC page states 2017 directly. (https://www.ycombinator.com/companies/gainful)"
@@ -50,19 +51,17 @@ people:
     source: y-combinator
     confidence: medium
 rounds:
-  - round: Series B
-    date: 2024-09-03
-    amount_usd_m: 18
-    leads: []
-    investors: []
-    source: pitchbook
-    confidence: medium
   - round: Series A
     date: 2021-01-13
     amount_usd_m: 7.5
-    leads: []
-    investors: []
-    source: forbes-2021-01
+    leads:
+      - brandproject
+      - courtside-ventures
+    investors:
+      - af-ventures
+      - round13-capital
+      - barrel-ventures
+    source: crunchbase-news-2021-01
     confidence: medium
 programs:
   - program: y-combinator
@@ -88,13 +87,13 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  forbes-2021-01:
-    url: https://news.google.com/rss/search?q=Gainful+supplements+raised
-    title: Gainful Raises $7.5 Million In Series A Funding To Expand Personalized Sports Nutrition Business
-    publisher: Forbes
+  crunchbase-news-2021-01:
+    url: https://news.crunchbase.com/startups/gainful-powers-new-hydration-drink-line-with-7-5m-series-a/
+    title: Gainful powers new hydration drink line with $7.5M Series A
+    publisher: Crunchbase News
     kind: press
     published: 2021-01-13
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   pitchbook:
     url: https://pitchbook.com/profiles/company/226709-29
     title: https://pitchbook.com/profiles/company/226709-29

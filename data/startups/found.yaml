@@ -42,6 +42,7 @@ found_via:
     url: https://foundersfund.com/portfolio/
     retrieved: 2026-11-17
 review:
+  - "alt: round label = Other, leads = [] (old source: https://news.google.com/rss/search?q=Found.com+business+banking+raises)"
   - "note: found.com/about lists backers Sequoia Capital, Founders Fund, Lightspeed, Khosla Ventures; not tied to a specific round. (https://found.com/about)"
   - "note: No founder names or HQ found on opened pages (search budget exhausted). (https://found.com/about)"
   - "note: CB Insights lists the Series C as $46M on 2024-06-11 (vs $50M per Found/Fenwick). Found's own page: https://found.com/series-c (https://www.cbinsights.com/company/found-4/financials)"
@@ -79,12 +80,15 @@ rounds:
       - khosla-ventures
     source: fenwick-2024
     confidence: medium
-  - round: Other
+  - round: Series B
     date: 2022-02-17
     amount_usd_m: 60
-    leads: []
-    investors: []
-    source: axios-2022-02
+    leads:
+      - founders-fund
+    investors:
+      - lightspeed-venture-partners
+      - sequoia-capital
+    source: fenwick-2022-02
     confidence: medium
 sources:
   found-com:
@@ -105,13 +109,13 @@ sources:
     publisher: Found
     kind: company
     retrieved: 2026-11-18
-  axios-2022-02:
-    url: https://news.google.com/rss/search?q=Found.com+business+banking+raises
-    title: "Exclusive: Found raises $60 million for self-employed business banking"
-    publisher: Axios
+  fenwick-2022-02:
+    url: https://fenwick.com/insights/experience/fenwick-represents-found-in-60-million-series-b-financing
+    title: Fenwick Represents Found in $60M Series B Financing
+    publisher: Fenwick
     kind: press
     published: 2022-02-17
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   techcrunch:
     url: https://techcrunch.com/2021/05/20/ex-square-execs-launch-found-to-help-the-self-employed-raise-12-75m-from-sequoia/amp/
     title: https://techcrunch.com/2021/05/20/ex-square-execs-launch-found-to-help-the-self-employed-raise-12-75m-from-sequoia/amp/
@@ -123,8 +127,8 @@ sources:
     title: Fenwick Represents Found in $50M Series C Funding
     publisher: Fenwick
     kind: press
-    published: "2024"
-    retrieved: 2026-11-18
+    published: 2024-06-11
+    retrieved: 2026-11-29
   found-3:
     url: https://found.com/series-c
     title: https://found.com/series-c

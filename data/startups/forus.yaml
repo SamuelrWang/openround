@@ -40,7 +40,8 @@ found_via:
     url: https://www.redpoint.com/companies/
     retrieved: 2026-11-17
 review:
-  - "note: Conflict: May 2026 headlines say $160M (Business Wire); Sep 2026 headlines say $150M Series C (Fierce Healthcare, HIT Consultant). May be separate rounds or one round reported twice; both recorded. (https://news.google.com/rss/search?q=Forus+prior+authorization+raises)"
+  - "note: May 2026 $160M round (Pulse 2.0) states no series label; Sep 2026 $150M Series C stated on the company page, with Bain Capital Ventures as lead (valuation basis not stated). (https://forus.com/stories/forus-series-c)"
+  - "alt: Series C investors included sv-angel from a Google News-sourced entry; the forus.com page lists SV Angel too (old source: https://news.google.com/rss/search?q=Forus+prior+authorization+raises)"
   - "note: Company FAQ: 'Tandem is now Forus', rebranded May 2026, no change in ownership. Site says '$300M+ from leading investors'; Backed-by logos include Avra, Human Capital, Neo (not stated as investors in text). (https://forus.com/)"
   - "note: Founded year and founders not found. (https://forus.com/company)"
   - "note: Founders, founded year and HQ not found on pages opened; company page says it was formerly Tandem. (https://forus.com/)"
@@ -65,24 +66,35 @@ rounds:
   - round: Series C
     date: 2026-09-08
     amount_usd_m: 150
-    leads: []
-    investors:
+    leads:
       - bain-capital-ventures
+    investors:
       - thrive-capital
       - general-catalyst
       - accel
       - redpoint
       - boxgroup
       - pear-vc
+      - avra
+      - human-capital
+      - neo
+      - vast-ventures
       - sv-angel
-    source: fierce-healthcare-2026-09
-    confidence: medium
+    source: forus-series-c
+    confidence: high
   - round: Other
     date: 2026-05-12
     amount_usd_m: 160
     leads: []
-    investors: []
-    source: fierce-healthcare-2026-09
+    investors:
+      - thrive-capital
+      - general-catalyst
+      - accel
+      - bain-capital-ventures
+      - redpoint
+      - boxgroup
+      - pear-vc
+    source: pulse2-forus-2026-05
     confidence: medium
 sources:
   forus-com:
@@ -91,13 +103,20 @@ sources:
     publisher: forus.com
     kind: company
     retrieved: 2026-11-18
-  fierce-healthcare-2026-09:
-    url: https://news.google.com/rss/search?q=Forus+prior+authorization+raises
-    title: Forus secures $150M series C to grow AI-powered medication access platform
-    publisher: Fierce Healthcare
-    kind: press
+  forus-series-c:
+    url: https://forus.com/stories/forus-series-c
+    title: Forus series C
+    publisher: Forus
+    kind: company
     published: 2026-09-08
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  pulse2-forus-2026-05:
+    url: https://pulse2.com/forus-raises-160-million-to-build-ai-powered-network-connecting-doctors-pharmacies-payers-and-biopharma/amp/
+    title: Forus Raises $160 Million To Build AI-Powered Network Connecting Doctors, Pharmacies, Payers, And Biopharma
+    publisher: Pulse 2.0
+    kind: press
+    published: 2026-05-12
+    retrieved: 2026-11-29
   yespress:
     url: https://yespress.io/forus
     title: https://yespress.io/forus
