@@ -35,7 +35,7 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
-  - "note: Series A is GBP 12M per UK Tech Investment News, $17M per Tech.eu title; USD used. Series B lead not read. (https://news.google.com/rss/search?q=Causaly+raises+Series+B)"
+  - "note: Series A is GBP 12M per UK Tech Investment News, $17M per Tech.eu title; USD used. Series B lead ICONIQ Growth per Index Ventures. 2021 page names 'Marathon' only; mapped to marathon-ventures. (https://tech.eu/2021/05/20/london-based-biomed-connect-the-dots-platform-causaly-raises-17-million-in-series-a-round)"
   - "note: Totals conflict: CB Insights $90.72M over 6 rounds, ZoomInfo $81.8M, Wellfound $64.8M. No valuation disclosed anywhere found. (https://www.cbinsights.com/company/causaly/financials)"
   - "note: Causaly site footer has a LinkedIn link and no X link. (https://www.causaly.com)"
 field_sources:
@@ -65,18 +65,29 @@ rounds:
   - round: Series B
     date: 2023-07-13
     amount_usd_m: 60
-    leads: []
-    investors: []
-    source: tech-eu-2021-05
-    confidence: medium
+    leads:
+      - iconiq-growth
+    investors:
+      - index-ventures
+      - marathon-ventures
+      - ebrd
+      - pentech
+      - visionaries-club
+      - alex-gorsky
+      - olivier-pomel
+    source: index-ventures-2023-07
+    confidence: high
   - round: Series A
     date: 2021-05-20
     amount_usd_m: 17
     leads:
       - index-ventures
-    investors: []
+    investors:
+      - marathon-ventures
+      - pentech
+      - ebrd
     source: tech-eu-2021-05
-    confidence: medium
+    confidence: high
 sources:
   causaly-com:
     url: https://www.causaly.com/
@@ -91,12 +102,19 @@ sources:
     kind: company
     retrieved: 2026-11-18
   tech-eu-2021-05:
-    url: https://news.google.com/rss/search?q=Causaly+raises+Series+B
-    title: Causaly raises $17 million in Series A round
+    url: https://tech.eu/2021/05/20/london-based-biomed-connect-the-dots-platform-causaly-raises-17-million-in-series-a-round
+    title: London-based BioMed connect-the-dots platform Causaly raises $17 million in Series A round
     publisher: Tech.eu
     kind: press
     published: 2021-05-20
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  index-ventures-2023-07:
+    url: https://www.indexventures.com/perspectives/causaly-raises-60m-to-catalyze-ai-powered-biomedical-research/
+    title: Causaly Raises $60m to Catalyze AI-powered Biomedical Research
+    publisher: Index Ventures
+    kind: press
+    published: 2023-07-13
+    retrieved: 2026-11-29
   clay:
     url: https://www.clay.com/dossier/causaly-funding
     title: https://www.clay.com/dossier/causaly-funding

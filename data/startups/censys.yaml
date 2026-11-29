@@ -38,6 +38,7 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_truncated
+  - "note: removed duplicate Other 2023-10-24 $75M round (Samuel 2026-11-29): same raise as the Series C $50M plus Debt $25M; its only source was a Google News search. Round dated 2020-08-05 relabeled Other to Series A per TechCrunch. (https://techcrunch.com/2020/08/05/censys-internet-device-search-series-a/)"
   - "note: Company page: $70M = $40M Series D + $30M debt. Founded year not confirmed; Wikipedia fetch returned an unrelated radio-station page, ignored. (https://censys.com/newsroom/censys-raises-70-million-in-strategic-funding-to-expand-its-internet-intelligence-platform/)"
   - "note: Founders not named on company page; Wikipedia credits Zakir Durumeric as creator of ZMap/Censys but does not call him a founder of the company. (https://en.wikipedia.org/wiki/Censys)"
   - "note: Wikipedia says Censys was first created in 2015 at the University of Michigan. (https://en.wikipedia.org/wiki/Censys)"
@@ -97,13 +98,6 @@ rounds:
     investors: []
     source: censys-2026-03
     confidence: high
-  - round: Other
-    date: 2023-10-24
-    amount_usd_m: 75
-    leads: []
-    investors: []
-    source: pr-newswire-2023-10
-    confidence: medium
   - round: Series C
     date: 2023-10-24
     amount_usd_m: 50
@@ -112,32 +106,42 @@ rounds:
       - gv
       - greylock
       - intel-capital
-    investors: []
-    source: securityweek-2023-10
-    confidence: medium
+    investors:
+      - ascension-ventures
+      - four-rivers
+      - hamilton-lane
+    source: dbusiness-2023-10
+    confidence: high
   - round: Debt
     date: 2023-10-24
     amount_usd_m: 25
     leads:
       - svb-capital
-    investors: []
-    source: securityweek-2023-10
-    confidence: medium
+    investors:
+      - silicon-valley-bank
+    source: dbusiness-2023-10
+    confidence: high
   - round: Series B
-    date: 2022-01
+    date: 2022-01-27
     amount_usd_m: 35
     leads:
       - intel-capital
-    investors: []
-    source: dbusiness-2022-01
-    confidence: medium
-  - round: Other
+    investors:
+      - gv
+      - decibel-partners
+      - greylock
+    source: intel-capital-2022-01
+    confidence: high
+  - round: Series A
     date: 2020-08-05
     amount_usd_m: 15.5
-    leads: []
-    investors: []
-    source: pr-newswire-2023-10
-    confidence: medium
+    leads:
+      - gv
+      - decibel-partners
+    investors:
+      - greylock
+    source: techcrunch-2020-08
+    confidence: high
 sources:
   censys-com:
     url: https://censys.com/
@@ -158,33 +162,33 @@ sources:
     kind: company
     published: 2026-03-31
     retrieved: 2026-11-18
-  pr-newswire-2023-10:
-    url: https://news.google.com/rss/search?q=Censys+raises+funding
-    title: Censys Secures $75M in New Funding
-    publisher: PR Newswire
-    kind: press
-    published: 2023-10-24
-    retrieved: 2026-11-18
   wdiv-local-4:
     url: https://clickondetroit.com/all-about-ann-arbor/2019/10/24/u-m-researchers-invent-technology-that-scans-the-internet-now-google-is-a-client
     title: https://clickondetroit.com/all-about-ann-arbor/2019/10/24/u-m-researchers-invent-technology-that-scans-the-internet-now-google-is-a-client
     publisher: WDIV Local 4
     kind: press
     retrieved: 2026-11-18
-  securityweek-2023-10:
-    url: https://www.securityweek.com/censys-banks-75m-for-attack-surface-management-technology/
-    title: Censys banks $75M
-    publisher: SecurityWeek
-    kind: press
-    published: 2023-10-24
-    retrieved: 2026-11-18
-  dbusiness-2022-01:
+  dbusiness-2023-10:
     url: https://www.dbusiness.com/daily-news/ann-arbors-censys-secures-75m-in-new-funding-adds-board-member
     title: https://www.dbusiness.com/daily-news/ann-arbors-censys-secures-75m-in-new-funding-adds-board-member
     publisher: DBusiness
     kind: press
-    published: 2022-01
-    retrieved: 2026-11-18
+    published: 2023-10-24
+    retrieved: 2026-11-29
+  intel-capital-2022-01:
+    url: https://www.intelcapital.com/censys-completes-35-million-series-b-funding-round-led-by-intel-capital/
+    title: Censys Completes $35 Million Series B Funding Round Led by Intel Capital
+    publisher: Intel Capital
+    kind: company
+    published: 2022-01-27
+    retrieved: 2026-11-29
+  techcrunch-2020-08:
+    url: https://techcrunch.com/2020/08/05/censys-internet-device-search-series-a/
+    title: Censys, a search engine for internet devices, raises $15.5M Series A
+    publisher: TechCrunch
+    kind: press
+    published: 2020-08-05
+    retrieved: 2026-11-29
   forge-global:
     url: https://forgeglobal.com/censys_ipo
     title: https://forgeglobal.com/censys_ipo

@@ -34,6 +34,9 @@ found_via:
     url: https://www.ycombinator.com/companies/canary-technologies
     retrieved: 2026-11-17
 review:
+  - "alt: round Other 2024-06 label = Other (old source: https://news.google.com/rss/search?q=Canary+Technologies+raises+Series); page says Series C"
+  - "alt: round Other 2022-10 label = Other (old source: https://news.google.com/rss/search?q=Canary+Technologies+raises+Series); page says Series B, lead Insight Partners"
+  - "note: Series D page states valuation about $600M without pre/post; not put on the round. (https://www.canarytechnologies.com/press/canary-raises-series-d)"
   - needs description
   - "note: YC page states founded 2017 (batch S18); overrides batch-derived 2018 (https://www.ycombinator.com/companies/canary-technologies)"
   - "note: Acquired OpenKey Feb 2026 (acquirer, still independent) (https://news.google.com/rss/search?q=Canary+Technologies+raises+Series)"
@@ -59,29 +62,41 @@ people:
     confidence: high
 rounds:
   - round: Series D
-    date: 2025-06
+    date: 2025-06-12
     amount_usd_m: 80
     leads:
       - brighton-park-capital
     investors:
       - insight-partners
-    source: business-insider-via-google-news
-    confidence: medium
-  - round: Other
-    date: 2024-06
-    amount_usd_m: 50
-    leads: []
-    investors:
-      - insight-partners
-    source: business-insider-via-google-news
-    confidence: medium
-  - round: Other
-    date: 2022-10
-    amount_usd_m: 30
-    leads: []
-    investors:
+      - f-prime-capital
+      - thayer-ventures
       - y-combinator
-    source: business-insider-via-google-news
+      - commerce-ventures
+    source: canary-technologies
+    confidence: medium
+  - round: Series C
+    date: 2024-06-12
+    amount_usd_m: 50
+    leads:
+      - insight-partners
+    investors:
+      - f-prime-capital
+      - thayer-ventures
+      - y-combinator
+      - commerce-ventures
+    source: canary-series-c
+    confidence: medium
+  - round: Series B
+    date: 2022-10-27
+    amount_usd_m: 30
+    leads:
+      - insight-partners
+    investors:
+      - f-prime-capital
+      - y-combinator
+      - thayer-ventures
+      - commerce-ventures
+    source: canary-series-b
     confidence: medium
 programs:
   - program: y-combinator
@@ -107,12 +122,20 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  business-insider-via-google-news:
-    url: https://news.google.com/rss/search?q=Canary+Technologies+raises+Series
-    title: https://news.google.com/rss/search?q=Canary+Technologies+raises+Series
-    publisher: Business Insider (via Google News)
-    kind: press
-    retrieved: 2026-11-18
+  canary-series-c:
+    url: https://www.canarytechnologies.com/press/canary-raises-50m-ai-hotel-technology
+    title: Canary Technologies Raises $50M to Accelerate AI Guest Technology in Hospitality
+    publisher: Canary Technologies
+    kind: company
+    published: 2024-06-12
+    retrieved: 2026-11-29
+  canary-series-b:
+    url: https://canarytechnologies.com/press/canary-technologies-raises-30m-in-series-b-funding
+    title: Canary Technologies Raises $30M in Series B Funding
+    publisher: Canary Technologies
+    kind: company
+    published: 2022-10-27
+    retrieved: 2026-11-29
   canary-technologies:
     url: https://www.canarytechnologies.com/press/canary-raises-series-d
     title: https://www.canarytechnologies.com/press/canary-raises-series-d

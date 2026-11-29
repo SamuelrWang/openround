@@ -38,6 +38,7 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_truncated
+  - "note: Series D pre-extension: ARK Invest joined with $20M before the $50M Prime Radiant tranche per search summary; no opened page, not added as a round. Series D Jan 2026 date 2026-01-28 per BioSpace (https://www.biospace.com/drug-delivery/bms-partnered-cellares-raises-257m-for-cell-therapy-manufacturing-expansion); Pulse 2.0 says reported Jan 29."
   - "note: Series D extension of $50M (Prime Radiant) brings Series D to $327M per company site headline dated 2026-06-15. Round names conflict in one Google News item set (Series C $255M in 2023 vs $257M Series D 2026): treated as two rounds. (https://www.cellares.com/)"
   - "note: HQ not labelled on site; mailing address 345 Allerton Ave, South San Francisco. Founded year not stated. Fierce Pharma 2026-08-24: CEO seeks to resize company after loss of a large customer. (https://www.cellares.com/company/)"
   - "note: Founded year not found (Series A debut 2019 per search summary; 2018 unconfirmed). Total $612M per most sources, $617M one aggregator. Fierce says Eclipse alone led; press release says BlackRock and Eclipse co-led. (https://www.fiercepharma.com/manufacturing/cellares-series-d-round-draws-257m-it-readies-commercial-production)"
@@ -76,15 +77,15 @@ rounds:
     leads: []
     investors:
       - prime-radiant-partners
-    source: cellares-com
-    confidence: medium
+    source: pulse-2-0-2026-06
+    confidence: high
   - round: Series D
     date: 2026-01-28
     amount_usd_m: 257
-    leads: []
-    investors:
+    leads:
       - blackrock
       - eclipse-ventures
+    investors:
       - t-rowe-price
       - baillie-gifford
       - duquesne-family-office
@@ -94,16 +95,22 @@ rounds:
       - dc-global-ventures
       - dfj-growth
       - willett-advisors
-    source: pr-newswire-2023-08
-    confidence: medium
+    source: pulse-2-0
+    confidence: high
   - round: Series C
     date: 2023-08-23
     amount_usd_m: 255
-    leads: []
+    leads:
+      - koch-disruptive-technologies
     investors:
       - bristol-myers-squibb
-    source: pr-newswire-2023-08
-    confidence: medium
+      - dfj-growth
+      - willett-advisors
+      - eclipse-ventures
+      - decheng-capital
+      - 8vc
+    source: pharmaphorum-2023-08
+    confidence: high
 sources:
   cellares-com:
     url: https://www.cellares.com/
@@ -111,13 +118,20 @@ sources:
     publisher: cellares.com
     kind: company
     retrieved: 2026-11-18
-  pr-newswire-2023-08:
-    url: https://news.google.com/rss/search?q=Cellares+raises+Series+C
-    title: Cellares Raises $255M Series C to Launch First Integrated Development and Manufacturing Organization (IDMO)
-    publisher: PR Newswire
-    kind: company
+  pharmaphorum-2023-08:
+    url: https://pharmaphorum.com/news/bms-backs-255m-round-contract-cell-maker-cellares
+    title: BMS backs $255m round for contract cell maker Cellares
+    publisher: pharmaphorum
+    kind: press
     published: 2023-08-23
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  pulse-2-0-2026-06:
+    url: https://pulse2.com/cellares-expands-series-d-to-327-million-with-50-million-investment-from-prime-radiant-partners/
+    title: Cellares Expands Series D To $327 Million With $50 Million Investment From Prime Radiant Partners
+    publisher: Pulse 2.0
+    kind: press
+    published: 2026-06-15
+    retrieved: 2026-11-29
   cellares:
     url: https://www.cellares.com/company/
     title: https://www.cellares.com/company/
@@ -129,7 +143,7 @@ sources:
     title: "Cellares: $257 Million Series D Closed"
     publisher: Pulse 2.0
     kind: press
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/cellares
     title: https://www.cbinsights.com/company/cellares

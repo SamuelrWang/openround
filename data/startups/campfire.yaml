@@ -38,6 +38,7 @@ found_via:
     url: https://www.accel.com/companies
     retrieved: 2026-11-17
 review:
+  - "note: dropped Series B valuation $375M post (Samuel 2026-11-29 round-source fix): neither the Campfire release nor Crunchbase News states a valuation; the company-level valuation_usd_m field is left as is, source not confirmed. (https://news.crunchbase.com/venture/ai-fintech-campfire-raise-seriesa-accel-ribbit/)"
   - needs description
   - "note: Crunchbase News headline: Why Accel Led A Round For Fintech Startup Campfire For The Second Time In Under 4 Months (https://news.google.com/rss/search?q=Campfire+Series+B+Accel+Foundation+Capital+$65+million)"
   - "note: Other co-founders not listed on the YC page; only Glasgow named. (https://www.ycombinator.com/companies/campfire-2)"
@@ -63,11 +64,12 @@ rounds:
     amount_usd_m: 65
     leads:
       - accel
-    investors: []
-    source: pr-newswire-crunchbase-news-via-google-news
+      - ribbit-capital
+    investors:
+      - foundation-capital
+      - y-combinator
+    source: campfire-series-b
     confidence: medium
-    valuation_usd_m: 375
-    valuation_basis: post
   - round: Series A
     date: 2025-06-30
     amount_usd_m: 35
@@ -82,9 +84,12 @@ rounds:
   - round: Seed
     date: 2024-03-02
     amount_usd_m: 3.5
-    leads: []
-    investors: []
-    source: pulse-2-0-via-google-news
+    leads:
+      - foundation-capital
+    investors:
+      - y-combinator
+      - twenty-two-ventures
+    source: pulse-2-0-seed
     confidence: medium
 programs:
   - program: y-combinator
@@ -105,24 +110,26 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  pulse-2-0-via-google-news:
-    url: https://news.google.com/rss/search?q=Campfire+accounting+raised
+  pulse-2-0-seed:
+    url: https://pulse2.com/campfire-3-5-million-in-seed-funding-raised-for-modernizing-accounting-software
     title: "Campfire: $3.5 Million In Seed Funding Raised For Modernizing Accounting Software"
-    publisher: Pulse 2.0 (via Google News)
+    publisher: Pulse 2.0
     kind: press
-    retrieved: 2026-11-18
+    published: 2024-03-02
+    retrieved: 2026-11-29
   techcrunch:
     url: https://techcrunch.com/2025/06/30/tiny-ai-erp-startup-campfire-is-winning-so-many-startups-from-netsuite-accel-led-a-35m-series-a/
     title: Tiny AI ERP startup Campfire is winning so many startups from NetSuite, Accel led a $35M Series A
     publisher: TechCrunch
     kind: press
     retrieved: 2026-11-18
-  pr-newswire-crunchbase-news-via-google-news:
-    url: https://news.google.com/rss/search?q=Campfire+Series+B+Accel+Foundation+Capital+$65+million
-    title: Campfire Raises $65 Million Series B to Redefine How Finance Works in the AI Era
-    publisher: PR Newswire / Crunchbase News (via Google News)
-    kind: press
-    retrieved: 2026-11-18
+  campfire-series-b:
+    url: https://campfire.ai/blog/campfire-65-million-series-b-co-led-by-accel-and-ribbit
+    title: Campfire raises $65 million Series B co-led by Accel and Ribbit
+    publisher: Campfire
+    kind: company
+    published: 2025-10-15
+    retrieved: 2026-11-29
   crunchbase-news:
     url: https://news.crunchbase.com/venture/ai-fintech-campfire-raise-seriesa-accel-ribbit/
     title: https://news.crunchbase.com/venture/ai-fintech-campfire-raise-seriesa-accel-ribbit/

@@ -42,7 +42,7 @@ review:
   - "note: Investors for the Series B not found; company site shows logos only. (https://www.bunkerhillhealth.com/)"
   - "note: YC page lists founded 2022 but batch Winter 2019; conflict, 2022 used as the stated founded year. Existing record uses 2019 from batch. (https://www.ycombinator.com/companies/bunkerhill-health)"
   - "note: Existing Series B amount 55 conflicts: Fortune says $25M Series B bringing total funding to $55M; headline $55M is the total. Round amount corrected to 25, total 55. Valuation undisclosed. (https://aiweekly.co/alerts/bunkerhill-health-lands-25m-series-b-for-hospital-ai-agents)"
-  - "alt: Series B 2026-07-16 amount = 25 (https://fortune.com/2026/07/16/bunkerhill-health-raises-55-million-ai-agents-work-inside-hospitals/)"
+  - "alt: Series B 2026-07-16 amount = 55 (old source: https://news.google.com/rss/search?q=Bunkerhill+Health+raises); now 25 per https://fortune.com/2026/07/16/bunkerhill-health-raises-55-million-ai-agents-work-inside-hospitals/)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -62,11 +62,15 @@ people:
 rounds:
   - round: Series B
     date: 2026-07-16
-    amount_usd_m: 55
-    leads: []
-    investors:
+    amount_usd_m: 25
+    leads:
       - khosla-ventures
-    source: fortune
+    investors:
+      - sequoia-capital
+      - felicis
+      - optum-ventures
+      - y-combinator
+    source: fortune-2
     confidence: medium
 programs:
   - program: y-combinator
@@ -87,15 +91,10 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  fortune:
-    url: https://news.google.com/rss/search?q=Bunkerhill+Health+raises
-    title: Bunkerhill Health raises $55 million to put AI agents to work inside hospitals (Fortune via Google News)
-    publisher: Fortune
-    kind: press
-    retrieved: 2026-11-18
   fortune-2:
     url: https://fortune.com/2026/07/16/bunkerhill-health-raises-55-million-ai-agents-work-inside-hospitals/
-    title: https://fortune.com/2026/07/16/bunkerhill-health-raises-55-million-ai-agents-work-inside-hospitals/
+    title: Bunkerhill Health raises $55 million to put AI agents to work inside hospitals
     publisher: Fortune
     kind: press
-    retrieved: 2026-11-23
+    published: 2026-07-16
+    retrieved: 2026-11-29

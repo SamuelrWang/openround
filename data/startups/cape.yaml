@@ -36,6 +36,9 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "alt: round Other 2025-03-19 = $30M, label Other (old source: https://news.google.com/rss/search?q=Cape+wireless+carrier+privacy+raises+Series); TechCrunch says $15M equity added to Series B plus $15M SVB debt facility, split into Series B $15M and Debt $15M"
+  - "alt: round Other 2024-04 = $61M, label Other (old source: https://news.google.com/rss/search?q=Cape+wireless+carrier+privacy+raises+Series); TechCrunch says $61M is cumulative: $21M seed and Series A (stealth as Private Tech, investors not named) plus $40M Series B, so Series B $40M used"
+  - "alt: Series C leads = none, date 2026-03-19 per company blog (old source: https://news.google.com/rss/search?q=Cape+wireless+carrier+privacy+raises+Series); blog says co-led by Bain Capital Ventures and IVP"
   - "note: Company site lists backers: a16z, Bain Capital, IVP, Point72, Costanoa and others; no founding year stated (https://www.cape.co/about)"
   - "note: Dealroom reported ~$900M valuation in April 2026; basis not stated (https://news.google.com/rss/search?q=Cape+wireless+carrier+privacy+raises+Series)"
   - "note: Cape's about page says it was founded by privacy-first innovators but names none; founding year and HQ not found. (https://www.cape.co/about)"
@@ -69,37 +72,49 @@ rounds:
   - round: Series C
     date: 2026-03-19
     amount_usd_m: 100
-    leads: []
-    investors:
+    leads:
       - bain-capital-ventures
       - ivp
+    investors:
       - 01-advisors
       - 137-ventures
       - definition
       - fifth-down-capital
-    source: techcrunch-business-wire-via-google-news
+    source: cape-2
     confidence: medium
-  - round: Other
+  - round: Series B
     date: 2025-03-19
-    amount_usd_m: 30
-    leads: []
-    investors: []
-    source: techcrunch-business-wire-via-google-news
-    confidence: medium
-  - round: Other
-    date: 2024-04
-    amount_usd_m: 61
+    amount_usd_m: 15
     leads: []
     investors:
-      - andreessen-horowitz
       - a
+      - costanoa-ventures
+      - point72-ventures
+      - xyz-venture-capital
+    source: techcrunch
+    confidence: medium
+  - round: Debt
+    date: 2025-03-19
+    amount_usd_m: 15
+    leads:
+      - silicon-valley-bank
+    investors: []
+    source: techcrunch
+    confidence: medium
+  - round: Series B
+    date: 2024-04-18
+    amount_usd_m: 40
+    leads:
+      - a
+      - andreessen-horowitz
+    investors:
       - xyz-venture-capital
       - ex-ante
       - costanoa-ventures
       - point72-ventures
       - forward-deployed-vc
       - karman-ventures
-    source: techcrunch-business-wire-via-google-news
+    source: techcrunch-2024-04
     confidence: medium
 sources:
   cape-co:
@@ -114,12 +129,13 @@ sources:
     publisher: Cape
     kind: company
     retrieved: 2026-11-18
-  techcrunch-business-wire-via-google-news:
-    url: https://news.google.com/rss/search?q=Cape+wireless+carrier+privacy+raises+Series
-    title: https://news.google.com/rss/search?q=Cape+wireless+carrier+privacy+raises+Series
-    publisher: TechCrunch / Business Wire (via Google News)
+  techcrunch-2024-04:
+    url: https://techcrunch.com/2024/04/18/cape-dials-up-61m-from-a16z-more-for-mobile-service-that-doesnt-use-personal-data
+    title: Cape dials up $61M from a16z and more for mobile service that doesn't use personal data
+    publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-18
+    published: 2024-04-18
+    retrieved: 2026-11-29
   cape-2:
     url: https://www.cape.co/blog/announcing-our-series-c
     title: https://www.cape.co/blog/announcing-our-series-c

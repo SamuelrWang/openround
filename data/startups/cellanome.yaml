@@ -53,6 +53,8 @@ review:
   - "note: SEC Form D filed 2026-06-22: first sale 2025-12-23, offering and amount sold $75,930,476 (matches recorded ~$76M Series C; date in file 2026-07-17 differs). Issuer address Foster City, CA. (https://www.sec.gov/Archives/edgar/data/1886462/000090514826003005/primary_doc.xml)"
   - "note: Search-result snippet (page 403 on fetch): DFJ Growth story 'Cellanome: Powering the Era of Cell Biology' describes DFJ Growth as lead of the Series B (Dec 2023 / Jan 2024). Lead not recorded; unopened text. (https://dfjgrowth.com/story/cellanome-powering-the-era-of-cell-biology/)"
   - "note: Round label unstated by Form D; secondary sources call it Series B (aggregators, DFJ Growth page snippet). (https://dfjgrowth.com/story/cellanome-powering-the-era-of-cell-biology/)"
+  - "alt: round date = 2026-07-17 (old source: https://news.google.com/rss/search?q=Cellanome+raises+financing); Series C date now Form D first sale 2025-12-23"
+  - "note: 2023-12-04 round relabeled Other to Series B: Form D (first sale 2023-12-04, $149,999,997) lists Series B Preferred Stock. (https://www.sec.gov/Archives/edgar/data/1886462/000188646224000001/primary_doc.xml)"
   - "note: Valuation conflict: Forge $712.61M post-money (Series C, Dec 2025); Multiples.vc $525M (Jan 2024); Caplight $525M; Dealroom range $250-500M. Totals: CB Insights $289.65M; Forge $307.18M; Caplight $217.75M. (https://multiples.vc/private-comps/cellanome)"
 field_sources:
   description: cellanome-com
@@ -76,13 +78,13 @@ people:
     confidence: high
 rounds:
   - round: Series C
-    date: 2026-07-17
-    amount_usd_m: 76
+    date: 2025-12-23
+    amount_usd_m: 75.9
     leads: []
     investors: []
-    source: dealroom-2026-07
-    confidence: medium
-  - round: Other
+    source: sec-edgar-2026-06
+    confidence: high
+  - round: Series B
     date: 2023-12-04
     amount_usd_m: 150
     leads: []
@@ -96,13 +98,13 @@ sources:
     publisher: cellanome.com
     kind: company
     retrieved: 2026-11-18
-  dealroom-2026-07:
-    url: https://news.google.com/rss/search?q=Cellanome+raises+financing
-    title: Cellanome raises $76M Series C for single-cell biology platform
-    publisher: Dealroom
-    kind: database
-    published: 2026-07-17
-    retrieved: 2026-11-18
+  sec-edgar-2026-06:
+    url: https://www.sec.gov/Archives/edgar/data/1886462/000090514826003005/primary_doc.xml
+    title: Form D, Cellanome, Inc., filed 2026-06-22
+    publisher: SEC EDGAR
+    kind: registry
+    published: 2026-06-22
+    retrieved: 2026-11-29
   cellanome:
     url: https://www.cellanome.com/company
     title: https://www.cellanome.com/company
@@ -127,7 +129,7 @@ sources:
     publisher: SEC EDGAR
     kind: registry
     published: 2024-01-29
-    retrieved: 2026-11-20
+    retrieved: 2026-11-29
   forge-global:
     url: https://forgeglobal.com/cellanome_stock/
     title: https://forgeglobal.com/cellanome_stock/

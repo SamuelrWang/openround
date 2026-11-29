@@ -55,23 +55,30 @@ rounds:
     amount_usd_m: 120
     leads:
       - sixth-street-growth
-    investors: []
-    source: yahoo-finance
+    investors:
+      - oak-hcft
+      - 8vc
+      - y-combinator
+    source: fortune
     confidence: medium
   - round: Series C
     date: 2025-02-12
     amount_usd_m: 52.5
-    leads: []
+    leads:
+      - oak-hcft
     investors: []
-    source: yahoo-finance
+    source: healthcare-it-today-series-c
     confidence: medium
   - round: Series B
     date: 2024-09-11
     amount_usd_m: 29
     leads:
       - 8vc
-    investors: []
-    source: yahoo-finance
+    investors:
+      - first-round-capital
+      - boxgroup
+      - y-combinator
+    source: healthcare-it-today-series-b
     confidence: medium
 programs:
   - program: y-combinator
@@ -92,15 +99,24 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  yahoo-finance:
-    url: https://news.google.com/rss/search?q=%22Candid+Health%22+raises
-    title: Candid Health Announces $29 Million Series B Led by 8VC (Yahoo Finance via Google News)
-    publisher: Yahoo Finance
+  healthcare-it-today-series-b:
+    url: https://www.healthcareittoday.com/2024/10/28/candid-health-announces-29-million-series-b-led-by-8vc-to-transform-revenue-cycle-automation/
+    title: Candid Health Announces $29 Million Series B Led by 8VC to Transform Revenue Cycle Automation
+    publisher: Healthcare IT Today
     kind: press
-    retrieved: 2026-11-18
+    published: 2024-10-28
+    retrieved: 2026-11-29
+  healthcare-it-today-series-c:
+    url: https://www.healthcareittoday.com/2025/03/04/candid-health-raises-52-5-million-series-c-to-enhance-genai-features-expand-revenue-cycle-automation-platform-to-more-providers/
+    title: Candid Health Raises $52.5 Million Series C to Enhance GenAI Features
+    publisher: Healthcare IT Today
+    kind: press
+    published: 2025-03-04
+    retrieved: 2026-11-29
   fortune:
     url: https://www.fortune.com/2026/07/22/candid-health-raises-120-million-to-take-on-americas-280-billion-medical-billing-mess/
-    title: https://www.fortune.com/2026/07/22/candid-health-raises-120-million-to-take-on-americas-280-billion-medical-billing-mess/
+    title: Candid Health raises $120 million to take on America's $280 billion medical billing mess
     publisher: Fortune
     kind: press
-    retrieved: 2026-11-23
+    published: 2026-07-22
+    retrieved: 2026-11-29
