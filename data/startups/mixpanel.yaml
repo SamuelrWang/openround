@@ -39,6 +39,9 @@ review:
   - "note: Series C $1.05B valuation: TechCrunch does not say pre/post, so left off the round (valuation_basis missing). Series B valuation conflicts inside Wikipedia: $865M vs $800M pre-money. (https://en.wikipedia.org/wiki/Mixpanel)"
   - "note: Founded 2009 per Wikipedia: pre-2016 company. (https://en.wikipedia.org/wiki/Mixpanel)"
   - "not promoted: pre-2016 (founded 2009)"
+  - "note: TechCrunch does not say whether the $1.05B Series C valuation is pre or post; basis left off. Total $277M is TechCrunch citing Crunchbase. (https://techcrunch.com/2021/11/15/seven-years-after-last-venture-investment-mixpanel-scores-200m-series-c/)"
+  - "note: Series B valuation: TechCrunch $865M incl. new cash (recorded as post); Wikipedia says $800M pre-money (consistent). TechCrunch does not label the round Series B; it says only 'raised $65 million in new funding'. (https://en.wikipedia.org/wiki/Mixpanel)"
+  - "note: No 2026 acquisition, IPO or new round found in search; status unchanged. (https://ipos.fyi/tracker/mixpanel-ipo)"
 field_sources:
   founded: wikipedia
   valuation_usd_m: techcrunch-2021-11
@@ -56,6 +59,26 @@ people:
     founder: true
     source: wikipedia
     confidence: medium
+  - person: jen-taylor
+    role: Chief Executive Officer
+    founder: false
+    source: mixpanel-about
+    confidence: high
+  - person: anant-gupta
+    role: Chief Technology Officer
+    founder: false
+    source: mixpanel-about
+    confidence: high
+  - person: jennifer-mccord
+    role: Chief Financial Officer
+    founder: false
+    source: mixpanel-about
+    confidence: high
+  - person: annika-garbers
+    role: Chief Product Officer
+    founder: false
+    source: mixpanel-about
+    confidence: high
 rounds:
   - round: Series C
     date: 2021-11-15
@@ -68,20 +91,45 @@ rounds:
   - round: Series B
     date: 2014-12
     amount_usd_m: 65
+    valuation_usd_m: 865
+    valuation_basis: post
     leads:
       - andreessen-horowitz
     investors: []
-    source: wikipedia
+    source: techcrunch-2014-12
     confidence: medium
   - round: Series A
     date: 2012-05
     amount_usd_m: 10.25
     leads:
       - andreessen-horowitz
-    investors: []
-    source: wikipedia
-    confidence: medium
+    investors:
+      - max-levchin
+      - marc-benioff
+      - david-sacks
+    source: techcrunch-2012-05
+    confidence: high
 sources:
+  mixpanel-about:
+    url: https://mixpanel.com/about/
+    title: https://mixpanel.com/about/
+    publisher: Mixpanel
+    kind: company
+    retrieved: 2026-11-28
+  techcrunch-2014-12:
+    url: https://techcrunch.com/?p=1096486
+    title: Mixpanel raises $65M
+    publisher: TechCrunch
+    kind: press
+    published: 2014-12-18
+    retrieved: 2026-11-28
+  techcrunch-2012-05:
+    url: https://techcrunch.com/2012/05/10/mixpanel-andreessen-horowitz
+    title: Mixpanel Raises $10.25M Led By Andreessen Horowitz
+    publisher: TechCrunch
+    kind: press
+    published: 2012-05-10
+    retrieved: 2026-11-28
   mixpanel-com:
     url: https://mixpanel.com/home/
     title: Mixpanel — one-liner source

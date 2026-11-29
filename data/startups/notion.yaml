@@ -20,6 +20,7 @@ logo:
 valuation_usd_m: 10000
 links:
   website: https://www.notion.com/
+  careers: https://www.notion.com/careers
 ats:
   type: ashby
   board: notion
@@ -34,17 +35,24 @@ review:
   - "note: Employee tender offers reported at $11B (Forbes, Dec 2025) and $12B (Bloomberg, Dec 2025); not primary rounds. Latest primary valuation kept at $10B (Oct 2021). (https://news.google.com/rss/search?q=Notion+Labs+raised+valuation)"
   - "note: Wikipedia states $2 billion valuation without pre/post basis; basis recorded as post by assumption of headline valuation. (https://en.wikipedia.org/wiki/Notion_(productivity_software))"
   - "not promoted: pre-2016 (founded 2013)"
+  - "alt: description = Wikipedia-based text: Notion connects docs, projects, meetings and tools so teams and their AI agents work from the same information, with Notion AI and Notion MCP; HQ San Francisco; Wikipedia says it raised $50 million in January 2020 at a $2 billion valuation and $275 million in October 2021 at $10 billion, and acquired Automate.io, Cron and Skiff. (https://en.wikipedia.org/wiki/Notion_(productivity_software))"
+  - "alt: 2020 Index Ventures round date = 2020-01 (https://en.wikipedia.org/wiki/Notion_(productivity_software))"
+  - "alt: Ivan Zhao role = Co-founder (https://en.wikipedia.org/wiki/Notion_(productivity_software))"
+  - "note: Jan 2026: about $270M employee tender (secondary, proceeds to employees, not company) at $11B valuation; GIC new, Sequoia and Index returning. Not a primary round, so valuation_usd_m stays at the Oct 2021 primary figure. (https://www.notion.com/blog/gic-sequoia-index-purchase-notion-shares)"
+  - "note: SiliconANGLE says total raised 'more than $300 million'; no exact total on an opened page. SiliconANGLE gives no pre/post basis for the Oct 2021 $10B valuation (basis post kept from the existing record). TechCrunch dates the Index Ventures round 2020-04-01 and does not state pre/post for the $2B (existing basis kept). (https://techcrunch.com/2020/04/01/notion-hits-2-billion-valuation-in-new-raise)"
+  - "note: Tender offers reported at $11B-$12B (Dec 2025); no acquisition or listing seen on pages opened. Company social links not shown on notion.com pages opened. (https://www.notion.com/)"
 field_sources:
   founded: wikipedia
   valuation_usd_m: wikipedia
   description: notion
   hq: notion
+  links.careers: notion-careers
 people:
   - person: ivan-zhao
-    role: Co-founder
+    role: CEO & Founder
     founder: true
-    source: wikipedia
-    confidence: medium
+    source: notion-careers
+    confidence: high
   - person: akshay-kothari
     role: Co-founder
     founder: true
@@ -83,16 +91,29 @@ rounds:
     source: wikipedia
     confidence: medium
   - round: Other
-    date: 2020-01
+    date: 2020-04-01
     amount_usd_m: 50
     valuation_usd_m: 2000
     valuation_basis: post
     leads: []
     investors:
       - index-ventures
-    source: wikipedia
-    confidence: medium
+    source: techcrunch-2020-04
+    confidence: high
 sources:
+  notion-careers:
+    url: https://www.notion.com/careers
+    title: https://www.notion.com/careers
+    publisher: Notion
+    kind: company
+    retrieved: 2026-11-28
+  techcrunch-2020-04:
+    url: https://techcrunch.com/2020/04/01/notion-hits-2-billion-valuation-in-new-raise
+    title: Notion hits $2 billion valuation in new raise
+    publisher: TechCrunch
+    kind: press
+    published: 2020-04-01
+    retrieved: 2026-11-28
   notion-com:
     url: https://www.notion.com/
     title: Notion — one-liner source
