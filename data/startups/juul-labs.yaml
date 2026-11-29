@@ -30,6 +30,9 @@ found_via:
     url: https://www.coatue.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "alt: round 2018-07 date = 2018-07-10, investors = [] (old source: https://news.google.com/rss/search?q=Juul+Labs+raised); opened Crunchbase News (2018-09-12) says July 2018, $650M, valuation $15B post money, Tiger Global named. Valuation not set on round."
+  - "alt: round 2023-11-13 old source = WSJ 2018 headline via https://news.google.com/rss/search?q=Juul+Labs+raised (wrong round); opened Reuters says about $1.3B raised, filing shows $1.27B of $1.6B offering, equity/debt and investors not stated"
+  - "note: 2019-08-20 round is a bridge round, convertible note, mixture of debt and equity (label Other); date alt 2019-08-19. (https://globalventuring.com/blog/2019/08/20/juul-gets-325m-funding-injection/?format=md)"
   - category_unsure
   - "note: Founded May 2015 per Wikipedia: pre-2016, fails the founded>=2016 inclusion rule. (https://en.wikipedia.org/wiki/Juul)"
   - "note: Valuation $15B stated in headline without pre/post basis; not set on round. (https://news.google.com/rss/search?q=Juul+Labs+raised)"
@@ -68,10 +71,10 @@ rounds:
     amount_usd_m: 1300
     leads: []
     investors: []
-    source: wsj-2018-07
+    source: reuters-investing-2023-11
     confidence: medium
   - round: Other
-    date: 2019-08-19
+    date: 2019-08-20
     amount_usd_m: 325
     leads: []
     investors:
@@ -85,13 +88,14 @@ rounds:
     investors:
       - altria
     source: techcrunch-2018-12
-    confidence: medium
+    confidence: high
   - round: Other
-    date: 2018-07-10
+    date: 2018-07
     amount_usd_m: 650
     leads: []
-    investors: []
-    source: wsj-2018-07
+    investors:
+      - tiger-global
+    source: crunchbase-news-2018-09
     confidence: medium
 sources:
   juullabs-com:
@@ -106,13 +110,20 @@ sources:
     publisher: Wikipedia
     kind: database
     retrieved: 2026-11-18
-  wsj-2018-07:
-    url: https://news.google.com/rss/search?q=Juul+Labs+raised
-    title: Juul Raises $650 Million in Funding That Values E-Cig Startup at $15 Billion
-    publisher: WSJ
+  crunchbase-news-2018-09:
+    url: https://news.crunchbase.com/?p=15508
+    title: FDA's Flavored Tobacco Ban Looms Over Juul
+    publisher: Crunchbase News
     kind: press
-    published: 2018-07-10
-    retrieved: 2026-11-18
+    published: 2018-09-12
+    retrieved: 2026-11-29
+  reuters-investing-2023-11:
+    url: https://investing.com/news/stock-market-news/juul-labs-raises-13-billion-in-funding-3233072
+    title: Juul Labs raises $1.3 billion in funding
+    publisher: Reuters (via Investing.com)
+    kind: press
+    published: 2023-11-13
+    retrieved: 2026-11-29
   global-venturing-2019-08:
     url: https://globalventuring.com/blog/2019/08/20/juul-gets-325m-funding-injection/?format=md
     title: Juul gets $325m funding injection

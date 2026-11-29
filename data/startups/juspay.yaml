@@ -26,6 +26,7 @@ found_via:
     url: https://www.accel.com/companies
     retrieved: 2026-11-17
 review:
+  - "alt: rounds were all sourced to news.google.com/rss/search?q=Juspay+raises+funding. 2026 round date 2026-01-22 -> 2026-01-23 and lead westbridge-capital -> none stated (Entrackr says only 'from WestBridge Capital'; mix of primary and secondary); Series C lead softbank -> softbank-vision-fund-2 (Inc42); Series B date 2020-03 -> 2020-04-07, lead vef (Pulse 2.0)."
   - "note: Livemint cites $460M valuation; pre/post not stated. (https://news.google.com/rss/search?q=Juspay+raises+funding)"
   - "note: Economic Times: valuation over $900M; pre/post not stated. (https://news.google.com/rss/search?q=Juspay+raises+funding)"
   - "note: Reported as Series D extension (follow-on); ~$1.2B valuation pre/post not stated. Mix of primary and secondary per Instagram item. Adda247 called Juspay a unicorn in Apr 2025 at $1B: conflicts with Jan 2026 unicorn reports. (https://news.google.com/rss/search?q=Juspay+raises+funding)"
@@ -53,13 +54,13 @@ people:
     confidence: medium
 rounds:
   - round: Series D
-    date: 2026-01-22
+    date: 2026-01-23
     amount_usd_m: 50
-    leads:
+    leads: []
+    investors:
       - westbridge-capital
-    investors: []
-    source: finsmes-2020-03
-    confidence: medium
+    source: entrackr-2026-01
+    confidence: high
   - round: Series D
     date: 2025-04-07
     amount_usd_m: 60
@@ -68,23 +69,28 @@ rounds:
     investors:
       - softbank
       - accel
-    source: finsmes-2020-03
-    confidence: medium
+    source: entrackr-2025-04
+    confidence: high
   - round: Series C
     date: 2021-12-15
     amount_usd_m: 60
     leads:
-      - softbank
-    investors: []
-    source: finsmes-2020-03
-    confidence: medium
+      - softbank-vision-fund-2
+    investors:
+      - vef
+      - wellington-management
+    source: inc42-2021-12
+    confidence: high
   - round: Series B
-    date: 2020-03
+    date: 2020-04-07
     amount_usd_m: 21.6
-    leads: []
-    investors: []
-    source: finsmes-2020-03
-    confidence: medium
+    leads:
+      - vef
+    investors:
+      - wellington-management
+      - accel
+    source: pulse2-2020-04
+    confidence: high
 sources:
   juspay-io:
     url: https://juspay.io/us
@@ -98,13 +104,34 @@ sources:
     publisher: Juspay
     kind: company
     retrieved: 2026-11-18
-  finsmes-2020-03:
-    url: https://news.google.com/rss/search?q=Juspay+raises+funding
-    title: Juspay Series B (FinSMEs)
-    publisher: FinSMEs
+  entrackr-2026-01:
+    url: https://entrackr.com/news/juspay-raises-50-mn-from-westbridge-capital-at-12-bn-valuation-11023645
+    title: Juspay raises $50 Mn from WestBridge Capital at $1.2 Bn valuation
+    publisher: Entrackr
     kind: press
-    published: 2020-03
-    retrieved: 2026-11-18
+    published: 2026-01-23
+    retrieved: 2026-11-29
+  entrackr-2025-04:
+    url: https://entrackr.com/news/juspay-secures-60-mn-from-kedaara-softbank-and-accel-8934673
+    title: Juspay secures $60 Mn from Kedaara, SoftBank and Accel
+    publisher: Entrackr
+    kind: press
+    published: 2025-04-07
+    retrieved: 2026-11-29
+  inc42-2021-12:
+    url: https://inc42.com/buzz/payment-gateway-juspay-bags-60-mn-funding-from-softbank-existing-investors
+    title: Payment Gateway Startup Juspay Bags $60 Mn Funding From SoftBank, Existing Investors
+    publisher: Inc42
+    kind: press
+    published: 2021-12-15
+    retrieved: 2026-11-29
+  pulse2-2020-04:
+    url: https://pulse2.com/juspay-21-6-million-funding/
+    title: India-Based Payments Gateway Company JusPay Raises $21.6 Million
+    publisher: Pulse 2.0
+    kind: press
+    published: 2020-04-07
+    retrieved: 2026-11-29
   accel:
     url: https://www.accel.com/companies/juspay
     title: https://www.accel.com/companies/juspay
