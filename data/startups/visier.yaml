@@ -19,6 +19,9 @@ logo:
 total_raised_usd_m: 219.5
 links:
   website: https://www.visier.com/
+  linkedin: https://www.linkedin.com/company/visier-analytics/
+  youtube: https://www.youtube.com/@visier_inc
+  careers: https://www.visier.com/company/careers/
 last_verified: 2026-11-17
 source: visier-com
 confidence: high
@@ -32,18 +35,66 @@ review:
   - "note: Valuation $1B USD ($1.2B CAD) reported; pre/post not stated, left off round. Round $154M CAD; $75M USD was secondary. (https://betakit.com/workforce-analytics-startup-visier-secures-154-million-cad-from-goldman-sachs/)"
   - "note: Founded 2010 per company timeline, before 2016 inclusion cutoff; founders not named on the page. HQ appears to be Vancouver but not stated explicitly. (https://www.visier.com/company/)"
   - "not promoted: pre-2016 (founded 2010)"
+  - "note: Series E valuation stated only as 'more than $1 billion' (no exact figure, no pre/post); not staged as a number. (https://www.visier.com/company/news/series-e-funding/)"
+  - "note: Series D headline says 'north of $60 mln' (CAD) but gives US$45M; recorded US$45M. Date is 15 March 2017, not Nov 2026 as an earlier review note guessed. (https://www.privateequityinternational.com/3443679-2/)"
+  - "note: Series E was C$154M with US$75M secondary per BetaKit; company release states US$125M, recorded US$125M from company. (https://www.visier.com/company/news/series-e-funding/)"
+  - "note: Company page timeline places offices in Vancouver (Howe Street 2011, Beatty Street HQ 2017) but states no HQ city explicitly; hq not recorded. (https://www.visier.com/company/)"
 field_sources:
   founded: visier
-  total_raised_usd_m: betakit
+  total_raised_usd_m: visier-series-e
   description: visier
+  links.linkedin: visier
+  links.youtube: visier
+  links.careers: visier
+people:
+  - person: ryan-wong
+    role: Co-founder & Chief Executive Officer
+    founder: true
+    source: visier-leadership
+    confidence: high
+  - person: john-schwarz
+    role: Co-founder & Chairman
+    founder: true
+    source: visier-leadership
+    confidence: high
+  - person: fionna-song
+    role: Chief Financial Officer
+    founder: false
+    source: visier-leadership
+    confidence: high
+  - person: dave-weisbeck
+    role: Chief Product Officer
+    founder: false
+    source: visier-leadership
+    confidence: high
+  - person: steve-holder
+    role: Chief Operating Officer
+    founder: false
+    source: visier-leadership
+    confidence: high
 rounds:
   - round: Series E
     date: 2021-06-29
     amount_usd_m: 125
     leads:
       - goldman-sachs-asset-management
-    investors: []
-    source: betakit
+    investors:
+      - sorenson-ventures
+      - foundation-capital
+      - summit-partners
+      - adams-street-partners
+    source: visier-series-e
+    confidence: high
+  - round: Series D
+    date: 2017-03-15
+    amount_usd_m: 45
+    leads:
+      - sorenson-ventures
+    investors:
+      - foundation-capital
+      - summit-partners
+      - adams-street-partners
+    source: pei-2017-03
     confidence: medium
 sources:
   visier-com:
@@ -64,3 +115,23 @@ sources:
     publisher: BetaKit
     kind: press
     retrieved: 2026-11-18
+  visier-series-e:
+    url: https://www.visier.com/company/news/series-e-funding/
+    title: Visier Series E funding
+    publisher: Visier
+    kind: company
+    published: 2021-06-29
+    retrieved: 2026-11-29
+  pei-2017-03:
+    url: https://www.privateequityinternational.com/3443679-2/
+    title: Visier raises north of $60 mln in Sorenson-led Series D funding
+    publisher: Private Equity International
+    kind: press
+    published: 2017-03-15
+    retrieved: 2026-11-29
+  visier-leadership:
+    url: https://www.visier.com/company/leadership/
+    title: Visier leadership
+    publisher: Visier
+    kind: company
+    retrieved: 2026-11-28
