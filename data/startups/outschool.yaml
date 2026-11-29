@@ -18,8 +18,11 @@ logo:
   file: logos/startups/outschool.svg
   source_url: https://static2.outschool.com/master/public/backend/OS_Favicon_32px.75e56fd0248e0ab17d2405baba9a49df.svg
   retrieved: 2026-11-18
+valuation_usd_m: 3000
 links:
   website: https://outschool.com/
+  x: https://twitter.com/outschool
+  linkedin: https://www.linkedin.com/company/outschool/
 ats:
   type: ashby
   board: outschool
@@ -38,12 +41,21 @@ review:
   - "note: Valued at $3 billion per Education Week (basis not stated). Clay and Multiples (aggregators) say BOND co-led with Tiger Global. (https://www.clay.com/dossier/outschool-funding)"
   - "note: Company's own Series D post redirected to webflow.outschool.com and 404; not read. (https://outschool.com/blog/outschool-secures-110m-in-series-d-round/)"
   - "note: Existing record has founded 2016 from the YC batch year; YC page and Wikipedia both say 2015. (https://en.wikipedia.org/wiki/Outschool)"
+  - "note: Series C lead: TechCrunch says led by Coatue and Tiger Global Management (both recorded as leads); Outschool's own post (not opened, redirects) reportedly says co-led; aggregators vary. (https://techcrunch.com/2021/04/14/outschool-series-c-unicorn/)"
+  - "note: Series C valuation $1.3 billion per TechCrunch, pre/post not stated, so no valuation_basis on the round. Series D valuation $3 billion (top-level field), pre/post not stated. (https://techcrunch.com/2021/10/14/outschools-after-school-enrichment-marketplace-is-now-valued-at-3-billion)"
+  - "note: Series D: TechCrunch (Oct 2021, announcement dated 2021-10-14) names no lead or investors; EdWeek Market Brief says led by Tiger Global with BOND, Lightspeed, USV (recorded). Total raised after Series D not stated on any opened page (TechCrunch: $130M after Series C), so total_raised not recorded; aggregators (CB Insights, not opened) say about $240M. (https://marketbrief.edweek.org/marketplace-k-12/k-12-dealmaking-outschool-raises-110-million-amplify-acquires-mathematics-company/)"
+  - "note: Series A ($8.5M) post at outschool.com/blog returned 404; not recorded. (https://outschool.com/blog/outschool-raises-8-5m-series-a-funding-to-enhance-kids-education)"
+  - "note: Leadership transition: Outschool post (6 Feb 2026) says Amir Nathoo is stepping back as CEO; COO Xueyan Wang and CTO Andy Chiu co-lead while the next CEO is appointed. (https://learner.outschool.com/articles/an-update-from-amir-a-leadership-transition-at-outschool)"
+  - "note: Possible duplicate people: nick-grandy (Outschool post, 'Nick Grandy') and nicholas-grandy (YC page, 'Nicholas Grandy'); no opened page equates them, so kept as two files until confirmed. (https://learner.outschool.com/articles/an-update-from-amir-a-leadership-transition-at-outschool)"
   - "demoted from tracked: pre-2016 (founded 2015)"
   - "not promoted: pre-2016 (founded 2015)"
 field_sources:
   founded: y-combinator
   description: y-combinator
   hq: wikipedia
+  valuation_usd_m: techcrunch-2021-10
+  links.x: y-combinator
+  links.linkedin: y-combinator
 people:
   - person: nicholas-grandy
     role: Founder
@@ -60,6 +72,21 @@ people:
     founder: true
     source: wikipedia
     confidence: medium
+  - person: nick-grandy
+    role: Co-founder
+    founder: true
+    source: outschool-leadership-2026-02
+    confidence: high
+  - person: xueyan-wang
+    role: COO, co-leading
+    founder: false
+    source: outschool-leadership-2026-02
+    confidence: high
+  - person: andy-chiu
+    role: CTO, co-leading
+    founder: false
+    source: outschool-leadership-2026-02
+    confidence: high
 rounds:
   - round: Series D
     date: 2021-10-20
@@ -72,6 +99,15 @@ rounds:
       - union-square-ventures
     source: education-week-2021-10
     confidence: medium
+  - round: Series C
+    date: 2021-04-14
+    amount_usd_m: 75
+    leads:
+      - coatue
+      - tiger-global
+    investors: []
+    source: techcrunch-2021-04
+    confidence: high
   - round: Series B
     date: 2020-09-18
     amount_usd_m: 45
@@ -124,3 +160,24 @@ sources:
     kind: press
     published: 2021-10-20
     retrieved: 2026-11-18
+  techcrunch-2021-04:
+    url: https://techcrunch.com/2021/04/14/outschool-series-c-unicorn/
+    title: https://techcrunch.com/2021/04/14/outschool-series-c-unicorn/
+    publisher: TechCrunch
+    kind: press
+    published: 2021-04-14
+    retrieved: 2026-11-28
+  techcrunch-2021-10:
+    url: https://techcrunch.com/2021/10/14/outschools-after-school-enrichment-marketplace-is-now-valued-at-3-billion
+    title: https://techcrunch.com/2021/10/14/outschools-after-school-enrichment-marketplace-is-now-valued-at-3-billion
+    publisher: TechCrunch
+    kind: press
+    published: 2021-10-14
+    retrieved: 2026-11-28
+  outschool-leadership-2026-02:
+    url: https://learner.outschool.com/articles/an-update-from-amir-a-leadership-transition-at-outschool
+    title: An update from Amir - a leadership transition at Outschool
+    publisher: Outschool
+    kind: company
+    published: 2026-02-06
+    retrieved: 2026-11-28
