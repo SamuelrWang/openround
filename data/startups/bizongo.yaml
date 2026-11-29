@@ -19,6 +19,10 @@ logo:
   retrieved: 2026-11-18
 links:
   website: https://bizongo.com/
+  careers: https://careers.bizongo.com/#!/
+  x: https://twitter.com/B2Bizongo
+  linkedin: https://www.linkedin.com/company/bizongo/
+  youtube: https://www.youtube.com/c/BizongoProductions
 last_verified: 2026-11-17
 source: bizongo-com
 confidence: high
@@ -31,11 +35,22 @@ review:
   - "note: Entrackr/YourStory/ET report an earlier $50M Series E on 2023-10-04 from existing investors; the 2026 item may be a re-report or a later round. Check. (https://news.google.com/rss/search?q=Bizongo+raised)"
   - "note: Business Today reports a $600M valuation; pre/post not stated. (https://news.google.com/rss/search?q=Bizongo+raised)"
   - "note: Founded 2015 per company page: pre-2016, fails inclusion rule. (https://bizongo.com/about-us)"
+  - "alt: round Series E date = 2026-03-28, amount_usd_m = 50, lead schroder-adveq (https://news.google.com/rss/search?q=Bizongo+raised)"
+  - "alt: round Series D (2021-12-20) round = Growth (https://news.google.com/rss/search?q=Bizongo+raised)"
+  - "alt: people.ankit-tomar.role = Co-Founder (https://www.bizongo.com/about-us)"
+  - "alt: people.aniket-deb.role = Co-Founder (https://www.bizongo.com/about-us)"
+  - "note: The Series E dated 2026-03-28 was the same round as the 2023-10-04 one (SiliconIndia and Inc42 date it 2023-10-04); duplicate row removed. Inc42 gives a $980M valuation without pre/post basis, so left off. (https://inc42.com/buzz/vendor-digitisation-startup-bizongo-inches-closer-to-unicorn-valuation-raises-50-mn-funding)"
+  - "note: Inc42 (Aug 2022 article) states a $600M post-money valuation for the Series D; Entrepreneur India page gives none, so left off. (https://inc42.com/buzz/tiger-global-backed-packaging-startup-bizongo-secures-25-mn-to-offer-supply-chain-and-credit-solutions-to-businesses/amp)"
+  - "note: A $4.5M round (2025) appears in search snippets (devdiscourse), not opened. (https://www.devdiscourse.com/article/business/3303715-bizongos-bold-new-chapter-prahlad-krishnamurthi-takes-the-helm-amidst-fresh-funding)"
   - "not promoted: pre-2016 (founded 2015)"
 field_sources:
   description: bizongo
   founded: bizongo
   hq: bizongo
+  links.careers: bizongo
+  links.x: bizongo
+  links.linkedin: bizongo
+  links.youtube: bizongo
 people:
   - person: sachin-agrawal
     role: Co-Founder & CEO
@@ -52,15 +67,17 @@ people:
     founder: true
     source: bizongo
     confidence: high
+  - person: gaurav-singhania
+    role: CFO
+    founder: false
+    source: bizongo
+    confidence: high
+  - person: amol-wanjari
+    role: CTPO
+    founder: false
+    source: bizongo
+    confidence: high
 rounds:
-  - round: Series E
-    date: 2026-03-28
-    amount_usd_m: 50
-    leads:
-      - schroder-adveq
-    investors: []
-    source: siliconindia
-    confidence: medium
   - round: Other
     date: 2025-03-11
     amount_usd_m: 4.5
@@ -71,18 +88,31 @@ rounds:
   - round: Series E
     date: 2023-10-04
     amount_usd_m: 50
-    leads: []
-    investors: []
-    source: siliconindia
-    confidence: medium
-  - round: Growth
-    date: 2021-12-20
-    amount_usd_m: 110
+    leads:
+      - schroder-adveq
+    investors:
+      - international-finance-corporation
+      - chiratae-ventures
+      - b-capital
+      - british-international-investment
+    source: inc42-2023-10
+    confidence: high
+  - round: Debt
+    date: 2022-08-04
+    amount_usd_m: 25
     leads: []
     investors:
+      - mars-growth-capital
+    source: inc42-2022-08
+    confidence: high
+  - round: Series D
+    date: 2021-12-20
+    amount_usd_m: 110
+    leads:
       - tiger-global
-    source: siliconindia
-    confidence: medium
+    investors: []
+    source: entrepreneur-india-2021-12
+    confidence: high
   - round: Series B
     date: 2018-05-02
     amount_usd_m: 22
@@ -102,6 +132,27 @@ rounds:
     source: siliconindia
     confidence: medium
 sources:
+  inc42-2023-10:
+    url: https://inc42.com/buzz/vendor-digitisation-startup-bizongo-inches-closer-to-unicorn-valuation-raises-50-mn-funding
+    title: Vendor Digitisation Startup Bizongo Inches Closer To Unicorn Valuation, Raises $50 Mn Funding
+    publisher: Inc42
+    kind: press
+    published: 2023-10-04
+    retrieved: 2026-11-28
+  inc42-2022-08:
+    url: https://inc42.com/buzz/tiger-global-backed-packaging-startup-bizongo-secures-25-mn-to-offer-supply-chain-and-credit-solutions-to-businesses/amp
+    title: Bizongo secures $25 Mn from Mars Growth Capital
+    publisher: Inc42
+    kind: press
+    published: 2022-08-04
+    retrieved: 2026-11-28
+  entrepreneur-india-2021-12:
+    url: https://india.entrepreneur.com/en-in/finance/bizongo-raises-110-million-in-series-d-round/403690
+    title: Bizongo Raises $110 Million In Series D Round
+    publisher: Entrepreneur India
+    kind: press
+    published: 2021-12-20
+    retrieved: 2026-11-28
   bizongo-com:
     url: https://bizongo.com/
     title: Bizongo — one-liner source
