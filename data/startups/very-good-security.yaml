@@ -32,6 +32,10 @@ review:
   - "note: Amount not stated in headline. (https://news.google.com/rss/search?q=%22Very+Good+Security%22+raises)"
   - "note: Founded 2015 predates the 2016 inclusion cutoff. (https://www.verygoodsecurity.com/about)"
   - "not promoted: pre-2016 (founded 2015)"
+  - "alt: date = 2025-03-26 (https://news.google.com/rss/search?q=%22Very+Good+Security%22+raises)"
+  - "alt: date = 2020-12-18 (https://news.google.com/rss/search?q=%22Very+Good+Security%22+raises)"
+  - "note: Visa strategic investment, amount undisclosed. Earlier record dated this round 2025-03-26, which no opened page supports; Help Net Security (2020-01-17) used; Business Wire release dated 2020-01-15 per search result (page returned 403). (https://www.businesswire.com/news/home/20200115005251/en/)"
+  - "note: Total funding differs: Global Venturing over $105M, CB Insights $104.9M; not recorded. (https://globalventuring.com/blog/2020/12/21/very-good-security-locks-up-60m/?format=md)"
 field_sources:
   description: very-good-security
   founded: very-good-security
@@ -48,21 +52,48 @@ people:
     founder: false
     source: very-good-security
     confidence: high
+  - person: terry-angelos
+    role: Chief Strategy Officer
+    founder: false
+    source: very-good-security
+    confidence: high
+  - person: veronica-fernandez
+    role: Chief Revenue Officer
+    founder: false
+    source: very-good-security
+    confidence: high
+  - person: tim-nguyen
+    role: General Counsel
+    founder: false
+    source: very-good-security
+    confidence: high
+  - person: ashwani-wason
+    role: SVP, Engineering
+    founder: false
+    source: very-good-security
+    confidence: high
+  - person: matt-vanhouten
+    role: SVP, Product
+    founder: false
+    source: very-good-security
+    confidence: high
 rounds:
-  - round: Other
-    date: 2025-03-26
-    leads: []
-    investors:
-      - visa
-    source: business-wire-2020-12
-    confidence: medium
   - round: Series C
-    date: 2020-12-18
+    date: 2020-12-21
     amount_usd_m: 60
     leads:
       - vertex-ventures-us
-    investors: []
-    source: business-wire-2020-12
+    investors:
+      - andreessen-horowitz
+      - goldman-sachs-growth
+    source: vgs-series-c-2020-12
+    confidence: high
+  - round: Other
+    date: 2020-01-15
+    leads: []
+    investors:
+      - visa
+    source: help-net-security-2020-01
     confidence: medium
 sources:
   verygoodsecurity-com:
@@ -77,10 +108,17 @@ sources:
     publisher: Very Good Security
     kind: company
     retrieved: 2026-11-18
-  business-wire-2020-12:
-    url: https://news.google.com/rss/search?q=%22Very+Good+Security%22+raises
-    title: Very Good Security (VGS) Raises $60 Million Series C Led by Vertex Ventures US
-    publisher: Business Wire
+  vgs-series-c-2020-12:
+    url: https://www.verygoodsecurity.com/blog/posts/vgs-raises-60m-series-c-funding
+    title: VGS raises $60M Series C
+    publisher: Very Good Security
+    kind: company
+    published: 2020-12-21
+    retrieved: 2026-11-28
+  help-net-security-2020-01:
+    url: https://www.helpnetsecurity.com/2020/01/17/very-good-security-visa/
+    title: Visa invests in VGS
+    publisher: Help Net Security
     kind: press
-    published: 2020-12-18
-    retrieved: 2026-11-18
+    published: 2020-01-17
+    retrieved: 2026-11-28
