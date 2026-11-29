@@ -30,7 +30,7 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: grapedao.org lists no founders, founding year or HQ. (https://www.grapedao.org/)"
-  - "note: Existing staging/yaml records $1.8M; CoinDesk says $1.8M total = $1.2M VC round + $600K Raydium IDO token sale. Seed round recorded at $1.2M per The Block. (https://hotfix.coindesk.com/business/2021/09/23/grape-network-the-startup-that-broke-solana-raises-18m)"
+  - "note: removed Other 2021-09-23 $1.8M round (Samuel 2026-11-29): only source was a Google News search; CoinDesk opened says the $1.8M total = $1.2M private round (kept as Seed) + $600K public token sale, so it duplicated the Seed. (https://www.coindesk.com/business/2021/09/23/grape-network-the-startup-that-broke-solana-raises-18m)"
   - "not promoted: no inclusion signal"
 field_sources:
   description: grapedao-org
@@ -45,34 +45,25 @@ people:
     source: decrypt
     confidence: medium
 rounds:
-  - round: Other
-    date: 2021-09-23
-    amount_usd_m: 1.8
-    leads: []
-    investors: []
-    source: coindesk-2021-09
-    confidence: medium
   - round: Seed
     date: 2021-09-23
     amount_usd_m: 1.2
     leads:
       - multicoin-capital
-    investors: []
+    investors:
+      - skyvision-capital
+      - definitive-capital
+      - longhash-ventures
+      - double-peak-group
+      - solana-capital
     source: the-block-2021-09
-    confidence: medium
+    confidence: high
 sources:
   grapedao-org:
     url: https://www.grapedao.org/
     title: Grape Network — one-liner source
     publisher: grapedao.org
     kind: company
-    retrieved: 2026-11-18
-  coindesk-2021-09:
-    url: https://news.google.com/rss/search?q=Grape+Protocol+Solana+raise
-    title: Grape Network, the Startup That Broke Solana, Raises $1.8M
-    publisher: CoinDesk
-    kind: press
-    published: 2021-09-23
     retrieved: 2026-11-18
   cb-insights:
     url: https://www.cbinsights.com/company/grape-3/alternatives-competitors

@@ -26,7 +26,9 @@ source: "r"
 confidence: "medium"
 review:
   - "note: Founded year not found on opened pages."
-  - "note: Headline seen in Google News feed only; other investors not read. (https://news.google.com/rss/search?q=Grow+Therapy+raises+Series)"
+  - "alt: Series D valuation_usd_m = 3000 basis post (old source: https://www.bloomberg.com/news/articles/2026-03-03/mental-health-startup-grow-therapy-hits-3-billion-valuation); Bloomberg page returned 403 and BHB reports $3B without pre/post, so round valuation dropped."
+  - "alt: Series C date = 2024-04-08 (old source: https://news.google.com/rss/search?q=Grow+Therapy+raises+Series); cited MedCity article dated 2024-04-11."
+  - "note: Series D: Grow's announcement said Sequoia, SignalFire and Transformation Capital would join, but a BHB editor's note says they did not join the Series D, so not listed. (https://bhbusiness.com/2026/03/03/with-1b-in-revenue-grow-therapy-lands-150m-series-d/)"
   - "note: Company about page names no founders. (https://growtherapy.com/about-us)"
   - "note: A directory lists him as co-founder and COO. (https://www.cbinsights.com/company/grow-therapy/people)"
 field_sources:
@@ -55,21 +57,27 @@ rounds:
   - round: "Series D"
     date: 2026-03-03
     amount_usd_m: 150
-    valuation_usd_m: 3000
-    valuation_basis: "post"
     leads:
       - "tcv"
       - "goldman-sachs-alternatives"
-    source: "r"
-    confidence: "medium"
+    investors:
+      - british-columbia-investment-management-corporation
+      - menlo-ventures
+    source: bhbusiness-grow-series-d
+    confidence: high
   - round: Series C
-    date: 2024-04-08
+    date: 2024-04-11
     amount_usd_m: 88
     leads:
       - sequoia-capital
-    investors: []
-    source: pr-newswire-2024-04
-    confidence: medium
+    investors:
+      - goldman-sachs-alternatives
+      - plus-capital
+      - transformation-capital
+      - signalfire
+      - tcv
+    source: medcitynews-grow-series-c
+    confidence: high
 sources:
   r:
     url: "https://www.bloomberg.com/news/articles/2026-03-03/mental-health-startup-grow-therapy-hits-3-billion-valuation"
@@ -90,13 +98,20 @@ sources:
     publisher: Grow Therapy
     kind: company
     retrieved: 2026-11-18
-  pr-newswire-2024-04:
-    url: https://news.google.com/rss/search?q=Grow+Therapy+raises+Series
-    title: Grow Therapy Raises $88M Sequoia Capital-Led Series C to Advance Effective Mental Healthcare
-    publisher: PR Newswire
-    kind: feed
-    published: 2024-04-08
-    retrieved: 2026-11-18
+  bhbusiness-grow-series-d:
+    url: https://bhbusiness.com/2026/03/03/with-1b-in-revenue-grow-therapy-lands-150m-series-d/
+    title: With $1B in Revenue, Grow Therapy Lands $150M Series D
+    publisher: Behavioral Health Business
+    kind: press
+    published: 2026-03-03
+    retrieved: 2026-11-29
+  medcitynews-grow-series-c:
+    url: https://medcitynews.com/2024/04/grow-therapy-secures-88m-to-expand-mental-health-services/
+    title: Grow Therapy Secures $88M To Expand Mental Health Services
+    publisher: MedCity News
+    kind: press
+    published: 2024-04-11
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/grow-therapy
     title: https://www.cbinsights.com/company/grow-therapy

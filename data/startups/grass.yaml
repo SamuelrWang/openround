@@ -30,6 +30,9 @@ review:
   - "note: Radonjic named only in a headline (CEO of Wynd Labs behind Grass); no founder label, so founder=false. Founded year, HQ not found."
   - "note: Headlines only; the $3.5M round is also reported by dlnews 2023-12-18 as 'Company behind passive income app Grass raises $3.5m'. (https://news.google.com/rss/search?q=Grass+Wynd+Labs+funding)"
   - "not promoted: no sourced founding year"
+  - "note: removed Other 2024-09-21 Hack VC round (Samuel 2026-11-29): duplicate of the Series A; its only source was a Google News search."
+  - "alt: Series A date = 2024-09 (old source: https://blockworks.co/news/grass-data-verification-depin-funding); brevan-howard dropped, page names Brevan Howard Digital only."
+  - "note: 2025-10-08 $10M round described as a bridge round, mainly a token purchase, so label Other. (https://ventureburn.com/grass-10m-depin-ai-data-network/)"
   - "note: Company behind Grass is Wynd Network. Pre-seed led by No Limit Holdings Dec 2022 (amount not stated; total $4.5M after seed). Series A amount undisclosed; unconfirmed insider report of ~$1B valuation not recorded. $10M item described as bridge round, mainly token purchase; its date is as recorded... (https://blockworks.co/news/depin-grass-raise-polychain-tribe)"
   - "note: Search snippet: Wynd Labs (company behind Grass) is San Francisco based, founded 2022; Andrej Radonjic described as founder and CEO of Wynd Labs, project founded with two other co-founders (unnamed). Not recorded as Grass founded year. (https://blockworks.co/news/blockchain-artificial-intelligence-fundraise)"
   - "note: The $10M round is described as a bridge round, mainly a token purchase, not Series A. Series A amount undisclosed; search summary did not date it. (https://ventureburn.com/grass-10m-depin-ai-data-network/)"
@@ -54,40 +57,37 @@ rounds:
   - round: Other
     date: 2025-10-08
     amount_usd_m: 10
-    leads: []
-    investors:
+    leads:
       - polychain-capital
       - tribe-capital
-    source: blockworks-2023-12
-    confidence: medium
-  - round: Other
-    date: 2024-09-21
-    leads:
-      - hack-vc
     investors: []
-    source: blockworks-2023-12
-    confidence: medium
+    source: ventureburn-grass-bridge
+    confidence: high
   - round: Series A
-    date: 2024-09
+    date: 2024-09-23
     leads:
       - hack-vc
     investors:
       - polychain-capital
       - delphi-digital
       - lattice-2
-      - brevan-howard
       - brevan-howard-digital
-    source: blockworks-2024-09
-    confidence: medium
+    source: chaincatcher-grass-series-a
+    confidence: high
   - round: Seed
     date: 2023-12-19
     amount_usd_m: 3.5
-    leads: []
-    investors:
+    leads:
       - polychain-capital
       - tribe-capital
-    source: blockworks-2023-12
-    confidence: medium
+    investors:
+      - bitscale-capital
+      - big-brain-holdings
+      - advisors-anonymous
+      - typhon-v
+      - mozaik
+    source: ai-insider-grass-seed
+    confidence: high
 sources:
   grass-io:
     url: https://www.grass.io/
@@ -101,20 +101,27 @@ sources:
     publisher: Phemex (via Google News)
     kind: press
     retrieved: 2026-11-18
-  blockworks-2023-12:
-    url: https://news.google.com/rss/search?q=Grass+Wynd+Labs+funding
-    title: Wynd Network raises $3.5M from Polychain, Tribe and more for decentralized AI project
-    publisher: Blockworks
+  ventureburn-grass-bridge:
+    url: https://ventureburn.com/grass-10m-depin-ai-data-network/
+    title: Grass Raises $10 Million to Expand Its Decentralised Internet and AI Data Infrastructure
+    publisher: Ventureburn
+    kind: press
+    published: 2025-10-08
+    retrieved: 2026-11-29
+  chaincatcher-grass-series-a:
+    url: https://chaincatcher.com/en/article/2144282
+    title: The AI and data project Grass has completed its Series A financing, led by Hack VC
+    publisher: ChainCatcher
+    kind: press
+    published: 2024-09-23
+    retrieved: 2026-11-29
+  ai-insider-grass-seed:
+    url: https://theaiinsider.tech/2023/12/19/company-behind-passive-income-app-grass-raises-3-5m/
+    title: Company Behind Passive Income App Grass Raises $3.5M
+    publisher: The AI Insider
     kind: press
     published: 2023-12-19
-    retrieved: 2026-11-18
-  blockworks-2024-09:
-    url: https://blockworks.co/news/grass-data-verification-depin-funding
-    title: "Funding Roundup: HackVC leads funding round for DePIN Grass"
-    publisher: Blockworks
-    kind: press
-    published: 2024-09
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   blockworks:
     url: https://blockworks.co/news/blockchain-artificial-intelligence-fundraise
     title: https://blockworks.co/news/blockchain-artificial-intelligence-fundraise

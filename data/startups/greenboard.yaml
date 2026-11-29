@@ -40,6 +40,8 @@ review:
   - "note: Fortune headline says $15.5M; Business Wire/FinTech Global/Pulse 2.0 say $20M; company wire preferred. (https://news.google.com/rss/search?q=Greenboard+compliance+raises+General+Catalyst)"
   - "note: YC page states founded 2023; existing 2024 was from batch year. Using 2023. (https://www.ycombinator.com/companies/greenboard)"
   - "note: Series A amount conflict: recorded $20M; Fortune headline says $15.5M Series A ($20M total incl. $4.5M seed). (https://fortune.com/2026/05/12/greenboard-raises-15-5-million-series-a-to-keep-compliance-from-slowing-down-business/)"
+  - "alt: Series A amount_usd_m = 20, no leads (old source: https://news.google.com/rss/search?q=Greenboard+compliance+raises+General+Catalyst); Fortune and FinTech Global both state $15.5M Series A inside $20M total."
+  - "alt: Seed date = 2024-05-08 (old source: https://news.google.com/rss/search?q=Greenboard+compliance+raises+General+Catalyst); FinTech Global article dated 2024-05-09."
   - "note: No X link on company site (only LinkedIn in JSON-LD, already recorded). (https://www.greenboard.com/)"
 field_sources:
   founded: y-combinator
@@ -61,19 +63,32 @@ people:
 rounds:
   - round: Series A
     date: 2026-05-12
-    amount_usd_m: 20
-    leads: []
-    investors: []
-    source: business-wire-2026-05
-    confidence: medium
-  - round: Seed
-    date: 2024-05-08
-    amount_usd_m: 4.5
-    leads: []
-    investors:
+    amount_usd_m: 15.5
+    leads:
       - base10-partners
-    source: business-wire-2026-05
-    confidence: medium
+    investors:
+      - y-combinator
+      - general-catalyst
+      - commerce-ventures
+      - transpose-platform
+      - liquid2
+    source: fortune-greenboard-series-a
+    confidence: high
+  - round: Seed
+    date: 2024-05-09
+    amount_usd_m: 4.5
+    leads:
+      - base10-partners
+    investors:
+      - y-combinator
+      - general-catalyst
+      - wayfinder-ventures
+      - liquid2
+      - twenty-two-ventures
+      - rogue-capital
+      - transpose-platform
+    source: fintech-global-greenboard-seed
+    confidence: high
 programs:
   - program: y-combinator
     batch: W24
@@ -93,13 +108,20 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  business-wire-2026-05:
-    url: https://news.google.com/rss/search?q=Greenboard+compliance+raises+General+Catalyst
-    title: Greenboard Raises $20M to Make Everyone a Compliance Champion
-    publisher: Business Wire
-    kind: company
+  fortune-greenboard-series-a:
+    url: https://fortune.com/2026/05/12/greenboard-raises-15-5-million-series-a-to-keep-compliance-from-slowing-down-business/
+    title: Greenboard raises $15.5 million to keep compliance from slowing down business in the AI era
+    publisher: Fortune
+    kind: press
     published: 2026-05-12
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  fintech-global-greenboard-seed:
+    url: https://fintech.global/2024/05/09/base10-partners-leads-4-5m-funding-round-in-greenboard/
+    title: Base10 partners leads $4.5M funding round in Greenboard
+    publisher: FinTech Global
+    kind: press
+    published: 2024-05-09
+    retrieved: 2026-11-29
   fintech-global:
     url: https://fintech.global/2026/05/13/greenboard-raises-20m-to-launch-ai-compliance-tool/
     title: https://fintech.global/2026/05/13/greenboard-raises-20m-to-launch-ai-compliance-tool/

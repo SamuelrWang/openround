@@ -40,6 +40,8 @@ review:
   - "note: Round name not stated in headline. (https://news.google.com/rss/search?q=Gradial+raises+funding)"
   - "note: Founders not named in sources opened; a 2024 GeekWire headline says SpaceX and Microsoft vets founded it. Founding year not found. (https://news.google.com/rss/search?q=Gradial+AI+marketing+founder+raised)"
   - "note: Round headlines: GeekWire 2025-03-17 $13M; PR Newswire 2025-12-03 $35M; Pulse 2.0 2026-06-21 $65M Series C. Articles not opened. (https://news.google.com/rss/search?q=Gradial+AI+marketing+founder+raised)"
+  - "alt: round label = Other for the 2024-02-28 $5.4M round, now Seed (old source: https://news.google.com/rss/search?q=Gradial+raises+funding)"
+  - "note: Series A 2025-03-17 article lists DLA Piper among investors alongside Pruven Capital, General Advance and Outsiders Fund. (https://www.geekwire.com/2025/seattle-startup-gradial-raises-13m-for-ai-marketing-tech-that-automates-content-operations/)"
   - "note: Co-founders pictured by GeekWire: Anish Chadalavada, Deip Kumar, Doug Tallmadge, Anup Chamrajnagar. Founding year not stated; Gradial blog says co-founded 3 years before June 2026. (https://www.geekwire.com/2026/gradial-raises-65m-as-startup-sees-rapid-growth-around-agentic-tools-for-enterprise-marketing/)"
   - "note: Search snippet states a $675M valuation (pre/post not stated, source not opened); company page says valuation not disclosed. Totals reported as >$120M (Axios) / ~$118M / ~$110M. (https://axios.com/2026/06/18/gradial-ai-agents-marketing)"
   - "note: Company blog page shows January 14, 2026; press (PR Newswire, GeekWire 2025 URL, CMSWire) date it 2025-12-03. (https://www.geekwire.com/2025/seattle-startup-gradial-raises-35m-to-boost-agentic-tools-that-automate-enterprise-marketing/)"
@@ -83,39 +85,47 @@ rounds:
   - round: Series C
     date: 2026-06-18
     amount_usd_m: 65
-    leads: []
-    investors:
+    leads:
       - insight-partners
+    investors:
       - vmg-partners
       - madrona
       - pruven-capital
-    source: geekwire-2
-    confidence: medium
+    source: geekwire-4
+    confidence: high
   - round: Series B
     date: 2025-12-03
     amount_usd_m: 35
-    leads: []
-    investors:
+    leads:
       - vmg-partners
+    investors:
       - madrona
       - pruven-capital
-    source: geekwire-2
-    confidence: medium
+    source: geekwire-series-b
+    confidence: high
   - round: Series A
     date: 2025-03-17
     amount_usd_m: 13
-    leads: []
+    leads:
+      - madrona
     investors:
       - pruven-capital
-    source: geekwire-2
-    confidence: medium
-  - round: Other
+      - general-advance
+      - outsiders-fund
+      - dla-piper
+    source: geekwire-series-a
+    confidence: high
+  - round: Seed
     date: 2024-02-28
     amount_usd_m: 5.4
-    leads: []
-    investors: []
-    source: geekwire-2
-    confidence: medium
+    leads:
+      - madrona
+    investors:
+      - general-advance
+      - outsiders-fund
+      - space-capital
+    source: geekwire-3
+    confidence: high
 sources:
   gradial-com:
     url: https://gradial.com/
@@ -135,24 +145,34 @@ sources:
     publisher: Gradial
     kind: company
     retrieved: 2026-11-18
-  geekwire-2:
-    url: https://news.google.com/rss/search?q=Gradial+raises+funding
-    title: SpaceX and Microsoft vets raise $5.4M for Gradial (GeekWire)
+  geekwire-series-b:
+    url: https://www.geekwire.com/2025/seattle-startup-gradial-raises-35m-to-boost-agentic-tools-that-automate-enterprise-marketing/
+    title: Seattle startup Gradial raises $35M to boost agentic tools that automate enterprise marketing
     publisher: GeekWire
     kind: press
-    retrieved: 2026-11-18
+    published: 2025-12-03
+    retrieved: 2026-11-29
+  geekwire-series-a:
+    url: https://www.geekwire.com/2025/seattle-startup-gradial-raises-13m-for-ai-marketing-tech-that-automates-content-operations/
+    title: Seattle startup Gradial raises $13M for AI marketing tech that automates content operations
+    publisher: GeekWire
+    kind: press
+    published: 2025-03-17
+    retrieved: 2026-11-29
   geekwire-3:
     url: https://www.geekwire.com/2024/spacex-and-microsoft-vets-raise-5-4m-for-gradial-a-seattle-startup-using-generative-ai-for-marketing/
-    title: https://www.geekwire.com/2024/spacex-and-microsoft-vets-raise-5-4m-for-gradial-a-seattle-startup-using-generative-ai-for-marketing/
+    title: SpaceX and Microsoft vets raise $5.4M for Gradial, a Seattle startup using generative AI for marketing
     publisher: GeekWire
     kind: press
-    retrieved: 2026-11-18
+    published: 2024-02-28
+    retrieved: 2026-11-29
   geekwire-4:
     url: https://www.geekwire.com/2026/gradial-raises-65m-as-startup-sees-rapid-growth-around-agentic-tools-for-enterprise-marketing/
-    title: https://www.geekwire.com/2026/gradial-raises-65m-as-startup-sees-rapid-growth-around-agentic-tools-for-enterprise-marketing/
+    title: Gradial raises $65M as startup sees rapid growth around agentic tools for enterprise marketing
     publisher: GeekWire
     kind: press
-    retrieved: 2026-11-18
+    published: 2026-06-18
+    retrieved: 2026-11-29
   axios:
     url: https://axios.com/2026/06/18/gradial-ai-agents-marketing
     title: https://axios.com/2026/06/18/gradial-ai-agents-marketing

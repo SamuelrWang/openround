@@ -34,6 +34,7 @@ review:
   - needs description
   - "note: YC page: founded 2021 (batch W22); existing record had 2022 from batch year. (https://www.ycombinator.com/companies/govdash)"
   - "note: YC page states 2021; batch is W22. (https://www.ycombinator.com/companies/govdash)"
+  - "alt: Series A date = 2024-01-24, no leads/investors (old source: https://www.ycombinator.com/companies/govdash)"
   - "note: ZoomInfo $40M; Caplight $42M; CB Insights $52.42M. (https://www.zoominfo.com/financial/realize-inc/5000023765)"
 field_sources:
   founded: y-combinator
@@ -62,17 +63,23 @@ rounds:
   - round: Series B
     date: 2026-01-15
     amount_usd_m: 30
-    leads: []
-    investors: []
-    source: pulse-2-0
-    confidence: medium
+    leads:
+      - mucker-capital
+      - british-columbia-investment-management-corporation
+    investors:
+      - northzone
+      - y-combinator
+    source: govdash-series-b-pulse2
+    confidence: high
   - round: Series A
-    date: 2024-01-24
+    date: 2024-04-16
     amount_usd_m: 10
-    leads: []
-    investors: []
-    source: y-combinator
-    confidence: medium
+    leads:
+      - northzone
+    investors:
+      - y-combinator
+    source: govdash-series-a-release
+    confidence: high
 programs:
   - program: y-combinator
     batch: W22
@@ -97,12 +104,20 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  pulse-2-0:
-    url: https://news.google.com/rss/search?q=GovDash+raises
-    title: "GovDash: $30 Million Series B Raised (Pulse 2.0); Axios; SiliconANGLE"
+  govdash-series-b-pulse2:
+    url: https://pulse2.com/govdash-30-million-series-b/
+    title: "GovDash: $30 Million Series B Raised To Help Companies Win And Manage Government Contracts With AI"
     publisher: Pulse 2.0
     kind: press
-    retrieved: 2026-11-18
+    published: 2026-01-15
+    retrieved: 2026-11-29
+  govdash-series-a-release:
+    url: https://www.govdash.com/blog/govdash-raises-10m-series-a-funding-round
+    title: GovDash Raises $10M Series A Funding Round
+    publisher: GovDash
+    kind: company
+    published: 2024-04-16
+    retrieved: 2026-11-29
   pitchbook:
     url: https://pitchbook.com/profiles/company/515917-81
     title: https://pitchbook.com/profiles/company/515917-81

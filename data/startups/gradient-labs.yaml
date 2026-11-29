@@ -39,6 +39,9 @@ review:
   - "note: One directory lists 2022. (https://simplify.jobs/c/Gradient-Labs)"
   - "alt: Series A 2026-06-01 amount = 26 (https://news.google.com/rss/search?q=Gradient+Labs+AI+raises)"
   - "note: Seed Aug 2024 reported as GBP 2.8m (UKTN, led by LocalGlobe, Puzzle Ventures + angels); page gives no USD figure so amount left out. Series A: blog title says $26M (raised/increased), earlier press $13M Series A Jul 2025; not resolved here. (https://uktech.news/ai/ex-monzo-gradient-labs-seed-20240821)"
+  - "alt: Series A 2026-06-01 amount_usd_m = 13, no leads (old source: https://news.google.com/rss/search?q=Gradient+Labs+AI+raises)"
+  - "note: 2026-06-01 round amount left empty; company post says it increased its Series A to $26M total and does not state the new-money amount. (https://gradient-labs.ai/blog/weve-raised-26m-to-bring-autonomous-customer-operations-to-financial-services)"
+  - "note: Seed reported as GBP 2.8m; USD figure not given. (https://uktech.news/ai/ex-monzo-gradient-labs-seed-20240821)"
   - "note: No LinkedIn/X links on company site. (https://gradient-labs.ai/)"
 field_sources:
   description: gradient-labs
@@ -63,11 +66,10 @@ people:
 rounds:
   - round: Series A
     date: 2026-06-01
-    amount_usd_m: 13
-    leads: []
-    investors:
+    leads:
       - octopus-ventures
       - commerzventures
+    investors:
       - redpoint
       - exceptional-capital
     source: gradient-labs-2026-06
@@ -75,21 +77,23 @@ rounds:
   - round: Series A
     date: 2025-07-08
     amount_usd_m: 13
-    leads: []
-    investors:
+    leads:
       - redpoint
+    investors:
       - exceptional-capital
       - liquid2
       - localglobe
       - puzzle-ventures
-    source: pulse-2-0-2026-06
-    confidence: medium
+    source: gradient-labs-series-a-2025
+    confidence: high
   - round: Seed
     date: 2024-08-21
-    leads: []
-    investors: []
-    source: pulse-2-0-2026-06
-    confidence: medium
+    leads:
+      - localglobe
+    investors:
+      - puzzle-ventures
+    source: uktn-gradient-labs-seed
+    confidence: high
 sources:
   gradient-labs-ai:
     url: https://gradient-labs.ai/
@@ -109,17 +113,24 @@ sources:
     publisher: Google News
     kind: press
     retrieved: 2026-11-18
-  pulse-2-0-2026-06:
-    url: https://news.google.com/rss/search?q=Gradient+Labs+AI+raises
-    title: Gradient Labs Raises $26 Million To Build Specialist AI Agents For Financial Services
-    publisher: Pulse 2.0
-    kind: press
-    published: 2026-06-01
-    retrieved: 2026-11-18
   gradient-labs-2026-06:
     url: https://gradient-labs.ai/blog/weve-raised-26m-to-bring-autonomous-customer-operations-to-financial-services
-    title: https://gradient-labs.ai/blog/weve-raised-26m-to-bring-autonomous-customer-operations-to-financial-services
+    title: We've raised $26M to build specialist AI agents for finance
     publisher: Gradient Labs
     kind: company
     published: 2026-06-01
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  gradient-labs-series-a-2025:
+    url: https://gradient-labs.ai/blog/series-a-announcement
+    title: $13M Series A to scale customer operations
+    publisher: Gradient Labs
+    kind: company
+    published: 2025-07-08
+    retrieved: 2026-11-29
+  uktn-gradient-labs-seed:
+    url: https://uktech.news/ai/ex-monzo-gradient-labs-seed-20240821
+    title: Ex-Monzo staff's AI startup Gradient Labs secures £2.8m in seed funding
+    publisher: UKTN
+    kind: press
+    published: 2024-08-21
+    retrieved: 2026-11-29
