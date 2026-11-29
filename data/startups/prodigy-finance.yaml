@@ -35,6 +35,9 @@ review:
   - "note: Also $110M loan capital in 2015. (https://en.wikipedia.org/wiki/Prodigy_Finance)"
   - "note: Pre-2016 company (founded 2007) per its own about page; inclusion rule may fail. (https://prodigyfinance.com/about-us/)"
   - "not promoted: pre-2016 (founded 2007)"
+  - "note: Mint (Mar 2025) reported Leap in late-stage talks to acquire Prodigy; no page found confirming completion, so status stays active. (https://www.magzter.com/en/stories/newspaper/Mint-Kolkata/LEAP-NEARS-PRODIGY-BUYOUT)"
+  - "note: The US DFC financing of up to $310M is debt (Nov 2024), recorded as a Debt round, not equity. (https://www.marcamoney.com/prodigy-finance-secures-310-million-from-dfc)"
+  - "alt: rounds Series C date = 2017-08-22 (https://en.wikipedia.org/wiki/Prodigy_Finance)"
 field_sources:
   founded: prodigy-finance
   description: prodigy-finance
@@ -59,17 +62,42 @@ people:
     founder: false
     source: prodigy-finance
     confidence: high
+  - person: guy-austin
+    role: Chief Risk Officer
+    founder: false
+    source: prodigy-finance
+    confidence: high
+  - person: nicole-de-rauville
+    role: Global General Counsel
+    founder: false
+    source: prodigy-finance
+    confidence: high
 rounds:
+  - round: Debt
+    date: 2024-11
+    amount_usd_m: 310
+    leads: []
+    investors:
+      - u-s-international-development-finance-corporation-dfc
+    source: marcamoney-2024-11
+    confidence: medium
   - round: Series C
-    date: 2017-08-22
+    date: 2017-08-21
     amount_usd_m: 40
     leads:
       - index-ventures
     investors:
       - balderton-capital
       - alphacode
-    source: wikipedia-2017-08
-    confidence: medium
+    source: indexventures-2017-08
+    confidence: high
+  - round: Debt
+    date: 2017-08-21
+    amount_usd_m: 200
+    leads: []
+    investors: []
+    source: indexventures-2017-08
+    confidence: high
   - round: Other
     date: "2015"
     amount_usd_m: 12.5
@@ -91,6 +119,20 @@ sources:
     publisher: Prodigy Finance
     kind: company
     retrieved: 2026-11-18
+  indexventures-2017-08:
+    url: https://www.indexventures.com/perspectives/lending-platform-prodigy-finance-raises-240m-to-support-fast-growing-community-of/
+    title: Lending platform Prodigy Finance raises $240M
+    publisher: Index Ventures
+    kind: company
+    published: 2017-08-21
+    retrieved: 2026-11-28
+  marcamoney-2024-11:
+    url: https://www.marcamoney.com/prodigy-finance-secures-310-million-from-dfc
+    title: Prodigy Finance secures $310 million from DFC
+    publisher: Marca Money
+    kind: press
+    published: 2024-11-10
+    retrieved: 2026-11-28
   wikipedia-2017-08:
     url: https://en.wikipedia.org/wiki/Prodigy_Finance
     title: "Prodigy Finance (Wikipedia): $40M Series C equity round led by Index Ventures, plus $200M debt"

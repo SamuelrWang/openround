@@ -18,8 +18,10 @@ logo:
   source_url: https://plaid.com/assets/img/favicons/apple-touch-icon.png
   retrieved: 2026-11-18
 valuation_usd_m: 8000
+total_raised_usd_m: 1300
 links:
   website: https://plaid.com/
+  careers: https://plaid.com/careers/
   x: https://twitter.com/plaid
   linkedin: https://www.linkedin.com/company/plaid-/
   github: https://github.com/plaid
@@ -52,11 +54,16 @@ review:
   - "note: Employee share sale / tender offer at $8B valuation, not a primary raise. (https://news.google.com/rss/search?q=plaid+raises+series)"
   - "note: Founded 2013 (infobox) vs 2012 (history section) on the same Wikipedia page; both before the 2016 cutoff. Flag pre-2016. (https://en.wikipedia.org/wiki/Plaid_(company))"
   - "not promoted: pre-2016 (founded 2013)"
+  - "note: Feb 2026 deal is an employee tender offer per Crunchbase News (size undisclosed); fintech.global calls it a private funding round per Bloomberg. Used as valuation point only; the $8B basis is not stated. (https://news.crunchbase.com/fintech/plaid-completes-tender-offer-8b-valuation)"
+  - "note: Series D amount: Plaid release said $430M, Plaid later told The Block $425M (TechCrunch says $425M). (https://www.theblock.co/linked/100816/plaid-announces-430-million-raise-following-failed-visa-merger)"
+  - "note: 2025 round: staged page names Fidelity Management and Research; the existing investor id fidelity is kept (same investor family, not split). (https://techcrunch.com/2025/04/03/fintech-plaid-raises-575m-at-6-1b-valuation-says-it-will-not-go-public-in-2025)"
 field_sources:
   founded: wikipedia
-  valuation_usd_m: crunchbase-news
+  valuation_usd_m: crunchbase-news-2026-02
+  total_raised_usd_m: crunchbase-news-2026-02
   description: wikipedia
   hq: wikipedia
+  links.careers: plaid
   links.x: plaid
   links.linkedin: plaid
   links.github: plaid
@@ -81,23 +88,29 @@ rounds:
   - round: Other
     date: 2025-04-03
     amount_usd_m: 575
-    leads: []
-    investors:
+    valuation_usd_m: 6100
+    valuation_basis: post
+    leads:
       - franklin-templeton
+    investors:
       - fidelity
       - blackrock
       - nea
       - ribbit-capital
     source: techcrunch-2025-04
-    confidence: medium
+    confidence: high
   - round: Series D
     date: 2021-04-07
     amount_usd_m: 425
+    valuation_usd_m: 13400
+    valuation_basis: post
     leads:
       - altimeter-capital
-    investors: []
+    investors:
+      - silver-lake
+      - ribbit-capital
     source: techcrunch-via-wikipedia-2021-04
-    confidence: medium
+    confidence: high
   - round: Series C
     date: 2018-12-11
     amount_usd_m: 250
@@ -180,6 +193,13 @@ sources:
     kind: press
     published: 2025-04-03
     retrieved: 2026-11-18
+  crunchbase-news-2026-02:
+    url: https://news.crunchbase.com/fintech/plaid-completes-tender-offer-8b-valuation
+    title: Plaid completes tender offer at $8B valuation
+    publisher: Crunchbase News
+    kind: press
+    published: 2026-02-26
+    retrieved: 2026-11-28
   techcrunch-via-wikipedia-2026-02:
     url: https://techcrunch.com/2026/02/26/plaid-valued-at-8b-in-employee-share-sale/
     title: Plaid valued at $8B in employee share sale

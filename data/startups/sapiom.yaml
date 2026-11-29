@@ -14,6 +14,7 @@ tags:
 founded: 2025
 hq: San Francisco
 stage: Series A
+total_raised_usd_m: 50
 logo:
   file: logos/startups/sapiom.svg
   source_url: https://www.sapiom.ai/favicon.svg
@@ -36,7 +37,12 @@ review:
   - "note: TechCrunch 2026-02-05 headline says $15M; Pulse 2.0 says $15.75M. Using Pulse figure. (https://news.google.com/rss/search?q=Sapiom+Ilan+Zerbib+founded)"
   - "note: Memeburn headline names Anthropic as a backer; lead not named."
   - "note: Founded year 2025 inferred from article saying he launched Sapiom 'last summer' in a Feb 2026 piece. (https://techcrunch.com/2026/02/05/sapiom-raises-15m-to-help-ai-agents-buy-their-own-tech-tools/)"
+  - "alt: rounds Seed amount_usd_m = 15.75 (https://news.google.com/rss/search?q=Sapiom+Ilan+Zerbib+founded)"
+  - "alt: rounds Seed date = 2026-02-08 (https://news.google.com/rss/search?q=Sapiom+Ilan+Zerbib+founded)"
+  - "note: Series A lead (Dragonfly) comes from Pulse 2.0; the Business Wire release dated 2026-08-05 returned 403 on fetch. Dealroom snippet (not opened) lists a $140M valuation; not recorded. (https://pulse2.com/sapiom-raises-35-million-series-a-to-scale-ai-agent-infrastructure/)"
+  - "note: Total raised $50M per Pulse 2.0, including the $15M seed. Sapiom site lists no founder, team, HQ or social links. (https://pulse2.com/sapiom-raises-35-million-series-a-to-scale-ai-agent-infrastructure/)"
 field_sources:
+  total_raised_usd_m: pulse2-2026-08
   description: techcrunch
   founded: techcrunch
   hq: techcrunch
@@ -51,19 +57,43 @@ rounds:
   - round: Series A
     date: 2026-08-05
     amount_usd_m: 35
-    leads: []
+    leads:
+      - dragonfly-capital
     investors:
       - anthropic-2
-    source: pulse-2-0-via-google-news-2026-02
+      - accel
+      - gradient-ventures
+      - coinbase-ventures
+      - operator-collective
+      - formus-capital
+      - vaneck
+      - okta-ventures
+      - menlo-ventures
+      - array-ventures
+    source: pulse2-2026-08
     confidence: medium
   - round: Seed
-    date: 2026-02-08
-    amount_usd_m: 15.75
-    leads: []
-    investors: []
-    source: pulse-2-0-via-google-news-2026-02
-    confidence: medium
+    date: 2026-02-05
+    amount_usd_m: 15
+    leads:
+      - accel
+    investors:
+      - okta-ventures
+      - gradient-ventures
+      - array-ventures
+      - menlo-ventures
+      - anthropic-2
+      - coinbase-ventures
+    source: techcrunch
+    confidence: high
 sources:
+  pulse2-2026-08:
+    url: https://pulse2.com/sapiom-raises-35-million-series-a-to-scale-ai-agent-infrastructure/
+    title: Sapiom Raises $35 Million Series A To Scale AI Agent Infrastructure
+    publisher: Pulse 2.0
+    kind: press
+    published: 2026-08-06
+    retrieved: 2026-11-28
   sapiom-ai:
     url: https://www.sapiom.ai/
     title: Sapiom — one-liner source
@@ -75,11 +105,4 @@ sources:
     title: https://techcrunch.com/2026/02/05/sapiom-raises-15m-to-help-ai-agents-buy-their-own-tech-tools/
     publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-18
-  pulse-2-0-via-google-news-2026-02:
-    url: https://news.google.com/rss/search?q=Sapiom+Ilan+Zerbib+founded
-    title: "Sapiom: $15.75 Million Seed Funding Closed To Give AI Agents Trusted Access To The API Economy"
-    publisher: Pulse 2.0 (via Google News)
-    kind: press
-    published: 2026-02-08
     retrieved: 2026-11-18

@@ -47,6 +47,9 @@ review:
   - "note: Founded before 2016: fails the founded >= 2016 inclusion rule. (https://en.wikipedia.org/wiki/Revolut)"
   - "not promoted: pre-2016 (founded 2015)"
   - "not promoted: no inclusion signal"
+  - "note: 2024-08-16 secondary valued Revolut at $45B per TechCrunch, amount not stated; 2021 Series E at $33B per TechCrunch; neither page states pre/post, so no round valuation recorded. (https://techcrunch.com/2024/08/16/uk-neobank-revolut-valued-at-45b-after-secondary-market-sale)"
+  - "note: TechCrunch says the 2020 Series D closed at $580M; a search snippet (not opened) said $500M; no Series D round recorded. (https://techcrunch.com/2021/07/15/revolut-confirms-a-fresh-800m-in-funding-at-a-33b-valuation-to-supercharge-its-financial-services-superapp/amp)"
+  - "note: 2026-11-04 secondary at about $2,017 per share and $115B valuation; amount not disclosed, no fresh capital. (https://tech.eu/2026/11/04/revolut-confirms-115bn-valuation-after-completing-secondary-sale/)"
 field_sources:
   valuation_usd_m: tech-eu
   description: wikipedia
@@ -61,6 +64,11 @@ people:
   - person: vlad-yatsenko
     role: Founder
     founder: true
+    source: wikipedia
+    confidence: medium
+  - person: martin-gilbert
+    role: Chairman
+    founder: false
     source: wikipedia
     confidence: medium
 rounds:
@@ -89,7 +97,39 @@ rounds:
       - t-rowe-price
     source: tech-eu-2
     confidence: high
+  - round: Other
+    date: 2024-08-16
+    leads:
+      - coatue
+      - tiger-global
+      - d1-capital-partners
+    investors: []
+    source: techcrunch-2024-08
+    confidence: high
+  - round: Series E
+    date: 2021-07-15
+    amount_usd_m: 800
+    leads:
+      - softbank-vision-fund-2
+      - tiger-global
+    investors: []
+    source: techcrunch-2021-07
+    confidence: high
 sources:
+  techcrunch-2024-08:
+    url: https://techcrunch.com/2024/08/16/uk-neobank-revolut-valued-at-45b-after-secondary-market-sale
+    title: UK neobank Revolut valued at $45B after secondary market sale
+    publisher: TechCrunch
+    kind: press
+    published: 2024-08-16
+    retrieved: 2026-11-28
+  techcrunch-2021-07:
+    url: https://techcrunch.com/2021/07/15/revolut-confirms-a-fresh-800m-in-funding-at-a-33b-valuation-to-supercharge-its-financial-services-superapp/amp
+    title: Revolut confirms a fresh $800M in funding at a $33B valuation
+    publisher: TechCrunch
+    kind: press
+    published: 2021-07-15
+    retrieved: 2026-11-28
   indexventures-com:
     url: https://www.indexventures.com/companies/revolut/
     title: Revolut — one-liner source
