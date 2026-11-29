@@ -36,6 +36,8 @@ found_via:
 review:
   - wikidata_name_match
   - needs description
+  - "alt: Series B label = Other; date = 2021-11-26 (old source: https://news.google.com/rss/search?q=Aspire+aspireapp+raises+series)"
+  - "note: Series B $158M is equity plus debt; the page does not give the split. Lead is an undisclosed global growth equity firm; AFG and angel investors named on the page are not recorded. (https://aspireapp.com/en-sg/blog/aspire-raises-us-158-million-series-b-round)"
   - "note: Series C $100M (Feb 2023) per Vulcan Post headline; 2021 $158M round name not stated in snippet. (https://news.google.com/rss/search?q=Aspire+aspireapp+raises+series)"
   - "note: ZoomInfo says $290.5M, Multiples.vc $200M, Clay $190.5M; totals differ by debt counting. No valuation found. (https://www.zoominfo.com/financial/aspire/473134207)"
 field_sources:
@@ -60,19 +62,29 @@ rounds:
   - round: Series C
     date: 2023-02-13
     amount_usd_m: 100
-    leads: []
-    investors:
+    leads:
       - lightspeed-venture-partners
       - sequoia-capital-southeast-asia
+    investors:
+      - paypal
+      - tencent
+      - lgt-capital-partners
     source: techcrunch-2023-02
-    confidence: medium
-  - round: Other
-    date: 2021-11-26
+    confidence: high
+  - round: Series B
+    date: 2021-09-27
     amount_usd_m: 158
     leads: []
-    investors: []
-    source: techcrunch-2023-02
-    confidence: medium
+    investors:
+      - dst-global-partners
+      - ce-innovation-fund
+      - b-capital-group
+      - fasanara-capital
+      - hummingbird-ventures
+      - massmutual-ventures
+      - picus-capital
+    source: aspire-series-b-2021-09
+    confidence: high
 programs:
   - program: y-combinator
     batch: W18
@@ -93,12 +105,19 @@ sources:
     kind: database
     retrieved: 2026-11-18
   techcrunch-2023-02:
-    url: https://news.google.com/rss/search?q=Aspire+aspireapp+raises+series
+    url: https://techcrunch.com/2023/02/13/aspire-100m-seriesc
     title: Singapore-based neobank Aspire raises $100M from Lightspeed and Sequoia SEA
     publisher: TechCrunch
-    kind: feed
+    kind: press
     published: 2023-02-13
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  aspire-series-b-2021-09:
+    url: https://aspireapp.com/en-sg/blog/aspire-raises-us-158-million-series-b-round
+    title: Aspire raises US$158 Million series B round to double down on its All-in-one Finance OS for growing businesses in South East Asia
+    publisher: Aspire
+    kind: company
+    published: 2021-09-27
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/aspire-financial-technologies/financials
     title: https://www.cbinsights.com/company/aspire-financial-technologies/financials
