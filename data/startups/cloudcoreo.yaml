@@ -29,6 +29,7 @@ found_via:
     url: https://www.madrona.com/companies/
     retrieved: 2026-11-17
 review:
+  - "alt: rounds 2022-05-25 label = Other (old source: https://news.google.com/rss/search?q=Clozd+%2452M+Series+B+win-loss); TechCrunch page says Series A led by Greycroft (the round belongs to Clozd, see entity mismatch notes)"
   - "note: Site clozd.com does not mention CloudCoreo; likely renamed to Clozd per portfolio page. Founded 2017 from site JSON-LD foundingDate. (https://www.clozd.com/)"
   - "note: Record name CloudCoreo but site is Clozd; Clozd pages never mention CloudCoreo. Name/site mismatch to verify. (https://www.clozd.com/about-us)"
   - "note: NAME/ENTITY MISMATCH: this record's site, founders and rounds are Clozd (founded 2017, Lehi UT). A different company named CloudCoreo (cloud security, <10 staff) was announced as acquired by VMware on 2018-02-15. Record should likely be renamed Clozd or CloudCoreo separated; the $52M round and $56.2M total belong to Clozd. (https://siliconangle.com/blog/2018/02/15/vmware-buys-cloudcoreo-improve-cloud-application-security/)"
@@ -55,13 +56,16 @@ people:
     source: clozd
     confidence: medium
 rounds:
-  - round: Other
+  - round: Series A
     date: 2022-05-25
     amount_usd_m: 52
-    leads: []
-    investors: []
+    leads:
+      - greycroft
+    investors:
+      - madrona
+      - album-vc
     source: techcrunch
-    confidence: medium
+    confidence: high
 sources:
   clozd-com:
     url: https://www.clozd.com/
@@ -82,8 +86,9 @@ sources:
     kind: company
     retrieved: 2026-11-18
   techcrunch:
-    url: https://news.google.com/rss/search?q=Clozd+%2452M+Series+B+win-loss
+    url: https://techcrunch.com/2022/05/25/clozd-nabs-52m-to-help-sales-teams-analyze-wins-and-losses
     title: Clozd nabs $52M to help sales teams analyze wins and losses
     publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-18
+    published: 2022-05-25
+    retrieved: 2026-11-29

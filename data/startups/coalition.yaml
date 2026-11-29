@@ -33,6 +33,10 @@ found_via:
     url: https://www.felicis.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "alt: rounds Series F leads = allianz-x (old source: https://news.google.com/rss/search?q=Coalition+cyber+insurance+raises+Series); Coalition release lists Allianz X, Valor Equity Partners and Kinetic Partners as participants and names no lead"
+  - "alt: rounds 2021-09-28 label = Other, no leads (old source: https://news.google.com/rss/search?q=Coalition+cyber+insurance+raises+Series); Coalition release says Series E co-led by Durable Capital, T. Rowe Price Associates and Whale Rock Capital"
+  - "note: 2021-03-17 $175M round: VentureBeat does not name a series, label kept Other; Index Ventures leads. (https://venturebeat.com/2021/03/17/cybersecurity-insurance-company-coalition-raises-175m-to-secure-the-modern-enterprise/)"
+  - "alt: rounds 2025-03-03 investors = ms-ad (old source: https://news.google.com/rss/search?q=Coalition+cyber+insurance+raises+Series); Coalition page names Mitsui Sumitomo Insurance Co., Ltd. (MSI), a member of MS&AD Insurance Group"
   - "note: Valuations with no pre/post stated: $890M (May 2020), $1.75B (Mar 2021), $5B (Jul 2022); kept off rounds. Founder Joshua Motta (CEO). Founded year not found. (https://www.coalitioninc.com/about)"
   - "note: Founded year and HQ not stated on company pages. (https://www.coalitioninc.com/about)"
   - "note: Round valuation $5B: basis not read; field not set strictly. Total equity raised over $755M per Coalition release via Insurance Journal vs over $775M per SiliconANGLE. (https://siliconangle.com/2022/07/08/cyber-insurance-startup-coalition-valued-5b-latest-250m-funding-round/)"
@@ -69,40 +73,47 @@ rounds:
     amount_usd_m: 30
     leads: []
     investors:
-      - ms-ad
-    source: crunchbase-news-2020-05
-    confidence: medium
+      - mitsui-sumitomo-insurance
+    source: coalition-msad-2025-03
+    confidence: high
   - round: Series F
     date: 2022-07-08
     amount_usd_m: 250
-    leads:
-      - allianz-x
+    leads: []
     investors:
+      - allianz-x
       - valor-equity-partners
       - kinetic-partners
-    source: crunchbase-news-2020-05
-    confidence: medium
-  - round: Other
+    source: coalition-2
+    confidence: high
+  - round: Series E
     date: 2021-09-28
     amount_usd_m: 205
-    leads: []
+    leads:
+      - durable-capital
+      - t-rowe-price-associates
+      - whale-rock
     investors: []
-    source: crunchbase-news-2020-05
-    confidence: medium
+    source: coalition-series-e
+    confidence: high
   - round: Other
     date: 2021-03-17
     amount_usd_m: 175
-    leads: []
+    leads:
+      - index-ventures
     investors: []
-    source: crunchbase-news-2020-05
-    confidence: medium
+    source: venturebeat-2021-03
+    confidence: high
   - round: Series C
     date: 2020-05-20
     amount_usd_m: 90
-    leads: []
-    investors: []
-    source: crunchbase-news-2020-05
-    confidence: medium
+    leads:
+      - valor-equity-partners
+    investors:
+      - greyhound-capital
+      - felicis
+    source: techcrunch-2020-05
+    confidence: high
 sources:
   coalitioninc-com:
     url: https://www.coalitioninc.com/
@@ -116,13 +127,34 @@ sources:
     publisher: Coalition
     kind: company
     retrieved: 2026-11-18
-  crunchbase-news-2020-05:
-    url: https://news.google.com/rss/search?q=Coalition+cyber+insurance+raises+Series
-    title: Coalition Secures $90M Series C At $890M Valuation To Grow Cyber Insurance Platform
-    publisher: Crunchbase News
+  techcrunch-2020-05:
+    url: https://techcrunch.com/2020/05/20/cybersecurity-insurance-startup-coalition-raises-90m-series-c/
+    title: Cybersecurity insurance startup Coalition raises $90M Series C
+    publisher: TechCrunch
     kind: press
     published: 2020-05-20
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  venturebeat-2021-03:
+    url: https://venturebeat.com/2021/03/17/cybersecurity-insurance-company-coalition-raises-175m-to-secure-the-modern-enterprise/
+    title: Cybersecurity insurance company Coalition raises $175M to secure the modern enterprise
+    publisher: VentureBeat
+    kind: press
+    published: 2021-03-17
+    retrieved: 2026-11-29
+  coalition-series-e:
+    url: https://www.coalitioninc.com/announcements/Coalition-Closes-205-Million-Series-E-Valuing-the-Cyber-Insurance-Provider-At-More-Than-3-5-Billion
+    title: Coalition Closes $205 Million Series E, Valuing the Cyber Insurance Provider At More Than $3.5 Billion
+    publisher: Coalition
+    kind: company
+    published: 2021-09-28
+    retrieved: 2026-11-29
+  coalition-msad-2025-03:
+    url: https://www.coalitioninc.com/announcements/expanded-partnership-with-msad-equity-investment
+    title: Coalition and MS&AD Insurance Group Expand Strategic Partnership with Equity Investment
+    publisher: Coalition
+    kind: company
+    published: 2025-03-03
+    retrieved: 2026-11-29
   insurance-journal-2022-07:
     url: https://amp.insurancejournal.com/news/national/2022/07/08/675125.htm
     title: https://amp.insurancejournal.com/news/national/2022/07/08/675125.htm

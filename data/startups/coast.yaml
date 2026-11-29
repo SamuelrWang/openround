@@ -34,6 +34,9 @@ found_via:
     url: https://www.accel.com/companies
     retrieved: 2026-11-17
 review:
+  - "alt: rounds 2026-10-22 label = Other (old source: https://news.google.com/rss/search?q=Coast+fleet+fuel+card+coastpay+raises); Pulse 2.0 page dated 2026-10-22 calls it growth equity led by Thomvest Ventures. Existing investors named on that page (ICONIQ Growth, Accel, Insight Partners, etc.) not added as participants"
+  - "alt: rounds Series B leads = none (old source: https://news.google.com/rss/search?q=Coast+fleet+fuel+card+coastpay+raises); Coast blog says led by ICONIQ Growth"
+  - "alt: rounds 2022-02-17 label = Other (old source: https://news.google.com/rss/search?q=Coast+fleet+fuel+card+coastpay+raises); TechCrunch says Series A co-led by Accel and Insight Partners"
   - has_parent
   - wikidata_name_match
   - "note: Headline says a separate $25M raise ~Mar 2024 (4 months before Jul 2024); no dated source seen, not added. Review flag 'wikidata_name_match/has_parent' unverified; legal entity K-Dimensional Holdings Inc. Founded year not found. (https://coastpay.com/about)"
@@ -56,35 +59,52 @@ people:
     source: coast
     confidence: high
 rounds:
-  - round: Other
+  - round: Growth
     date: 2026-10-22
     amount_usd_m: 35
     leads:
       - thomvest-ventures
-    investors: []
-    source: techcrunch-2022-02
-    confidence: medium
+    investors:
+      - intuit-ventures
+      - small-world-capital
+      - alpha-square-group
+    source: pulse2-coast-growth-2026-10
+    confidence: high
   - round: Series B
     date: 2024-07-18
     amount_usd_m: 40
-    leads: []
-    investors:
+    leads:
       - iconiq-growth
+    investors:
       - thomvest
       - accel
       - insight-partners
       - vesey-ventures
       - avid-ventures
       - synchrony
-    source: techcrunch-2022-02
-    confidence: medium
-  - round: Other
+    source: coast
+    confidence: high
+  - round: Series A
     date: 2022-02-17
     amount_usd_m: 27.5
-    leads: []
-    investors: []
+    leads:
+      - accel
+      - insight-partners
+    investors:
+      - avid-ventures
+      - better-tomorrow-ventures
+      - boxgroup
+      - flexport
+      - the-fintech-fund
+      - max-levchin
+      - william-hockey
+      - itai-damti
+      - ryan-petersen
+      - jason-gardner
+      - laura-spiekerman
+      - tommy-nicholas
     source: techcrunch-2022-02
-    confidence: medium
+    confidence: high
 sources:
   coastpay-com:
     url: https://coastpay.com/
@@ -93,12 +113,19 @@ sources:
     kind: company
     retrieved: 2026-11-18
   techcrunch-2022-02:
-    url: https://news.google.com/rss/search?q=Coast+fleet+fuel+card+coastpay+raises
+    url: https://techcrunch.com/2022/02/17/coast-lands-27-5m-from-vc-firms-slew-of-founders-to-provide-expense-management-to-fleet-operators/
     title: Coast lands $27.5M from VC firms, slew of founders to provide expense management to fleet operators
     publisher: TechCrunch
     kind: press
     published: 2022-02-17
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  pulse2-coast-growth-2026-10:
+    url: https://pulse2.com/coast-raises-35-million-in-growth-equity-led-by-thomvest-ventures-to-expand-financial-platform-for-field-service-businesses/
+    title: Coast Raises $35 Million In Growth Equity Led By Thomvest Ventures
+    publisher: Pulse 2.0
+    kind: press
+    published: 2026-10-22
+    retrieved: 2026-11-29
   coast:
     url: https://coastpay.com/blog/coast-series-b-funding-news
     title: https://coastpay.com/blog/coast-series-b-funding-news

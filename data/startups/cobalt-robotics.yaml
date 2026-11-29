@@ -41,6 +41,7 @@ found_via:
     url: https://www.coatue.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "alt: rounds Series A date = 2018-08-16, label Other (old source: https://news.google.com/rss/search?q=Cobalt+Robotics+raises+Series); CNBC page dated 2018-03-30 states $13M Series A led by Sequoia Capital"
   - category_unsure
   - "note: Headline 'Investor Dean Drako acquires Cobalt Robotics' (The Robot Report, 2024-06-05). Not independent per this headline; confirm acquirer and whether it still counts as independent. (https://news.google.com/rss/search?q=Cobalt+Robotics+raises+Series)"
   - "note: cobaltai.com describes Cobalt Monitoring Intelligence, an AI security-monitoring product; category_unsure stands. (https://www.cobaltai.com/)"
@@ -81,20 +82,25 @@ people:
     source: techcrunch
     confidence: medium
 rounds:
-  - round: Other
+  - round: Series B
     date: 2019-06-25
     amount_usd_m: 35
-    leads: []
+    leads:
+      - coatue
     investors: []
-    source: the-robot-report-2024-06
-    confidence: medium
-  - round: Other
-    date: 2018-08-16
+    source: robot-report-series-b
+    confidence: high
+  - round: Series A
+    date: 2018-03-30
     amount_usd_m: 13
-    leads: []
-    investors: []
-    source: the-robot-report-2024-06
-    confidence: medium
+    leads:
+      - sequoia-capital
+    investors:
+      - storm-ventures
+      - founders-fund
+      - bloomberg-beta
+    source: cnbc-series-a
+    confidence: high
 sources:
   cobaltai-com:
     url: https://www.cobaltai.com/
@@ -102,6 +108,20 @@ sources:
     publisher: cobaltai.com
     kind: company
     retrieved: 2026-11-18
+  robot-report-series-b:
+    url: https://www.therobotreport.com/cobalt-robotics-raises-35m-for-security-robots/
+    title: Cobalt Robotics raises $35M for security robots
+    publisher: The Robot Report
+    kind: press
+    published: 2019-06-25
+    retrieved: 2026-11-29
+  cnbc-series-a:
+    url: https://www.cnbc.com/2018/03/30/cobalt-raises-13-million-to-bring-security-robots-to-the-office.html
+    title: Cobalt raises $13 million to bring security robots to the office
+    publisher: CNBC
+    kind: press
+    published: 2018-03-30
+    retrieved: 2026-11-29
   the-robot-report-2024-06:
     url: https://news.google.com/rss/search?q=Cobalt+Robotics+raises+Series
     title: https://news.google.com/rss/search?q=Cobalt+Robotics+raises+Series

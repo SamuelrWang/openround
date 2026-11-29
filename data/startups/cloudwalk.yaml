@@ -27,6 +27,9 @@ found_via:
     url: https://www.coatue.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "alt: rounds label = Debt for 2026-04-23, 2025-11-06, 2024-12-05, 2024-05-23 FIDC rounds (old source: https://news.google.com/rss/search?q=Cloudwalk+InfinitePay+raises); LatamList pages describe FIDC receivables-fund issuances and do not call them debt, so label set to Other"
+  - "alt: rounds Series C valuation_usd_m = 2150 post (old source: https://www.businesswire.com/news/home/20211117005797/en); FT Partners page does not state a valuation, round valuation dropped"
+  - "alt: rounds Series B date = 2021-05 (old source: https://www.businesswire.com/news/home/20211117005797/en); FT Partners page dates it May 11, 2021"
   - "note: Wikipedia 'CloudWalk' is a different (Chinese) company; nothing taken from it. Rounds above are FIDC receivable-backed debt for Brazil's InfinitePay owner; equity rounds and founded year not found (cloudwalk.io lacks it). (https://en.wikipedia.org/wiki/CloudWalk)"
   - "note: No founders, founded year or HQ found on cloudwalk.io; Wikipedia CloudWalk page is a different company (facial recognition) and was ignored. (https://en.wikipedia.org/wiki/CloudWalk)"
   - "note: Founded year conflict: 2013 (Forge, Wikipedia mirror) vs 2019 (Finsiders, InfinitePay launch). (https://finsidersbrasil.com.br/noticias/na-era-do-breakeven-a-cloudwalk-mostra-resultado/)"
@@ -45,28 +48,46 @@ people:
     source: wikipedia
     confidence: medium
 rounds:
-  - round: Debt
+  - round: Other
     date: 2026-04-23
     amount_usd_m: 1100
-    leads: []
-    investors: []
-    source: latamlist-2024-05
+    leads:
+      - bradesco-bbi
+    investors:
+      - itau-bba
+      - btg-pactual
+      - banco-safra
+      - ubs-bb
+      - bv
+    source: latamlist-2026-04
     confidence: medium
-  - round: Debt
+  - round: Other
     date: 2025-11-06
     amount_usd_m: 780
     leads: []
-    investors: []
-    source: latamlist-2024-05
+    investors:
+      - itau-bba
+      - bradesco-bbi
+      - ubs-bb
+      - btg-pactual
+      - banco-santander
+      - banco-safra
+      - banco-votorantim
+    source: latamlist-2025-11
     confidence: medium
-  - round: Debt
+  - round: Other
     date: 2024-12-05
     amount_usd_m: 444
     leads: []
-    investors: []
-    source: latamlist-2024-05
+    investors:
+      - itau-bba
+      - bradesco-bbi
+      - btg-pactual
+      - bb-investimentos
+      - banco-safra
+    source: latamlist-2024-12
     confidence: medium
-  - round: Debt
+  - round: Other
     date: 2024-05-23
     amount_usd_m: 313
     leads: []
@@ -76,15 +97,21 @@ rounds:
   - round: Series C
     date: 2021-11-17
     amount_usd_m: 150
-    valuation_usd_m: 2150
-    valuation_basis: post
     leads:
       - coatue
-    investors: []
-    source: business-wire-2021-05
-    confidence: medium
+    investors:
+      - dst-global
+      - a-star-capital
+      - the-hive-brazil
+      - plug-and-play
+      - valor-capital-group
+      - gokul-rajaram
+      - larry-fitzgerald-jr
+      - kelvin-beachum
+    source: ft-partners-cloudwalk-series-c
+    confidence: high
   - round: Series B
-    date: 2021-05
+    date: 2021-05-11
     amount_usd_m: 190
     leads:
       - coatue
@@ -93,8 +120,8 @@ rounds:
       - fis
       - the-hive-brazil
       - valor-capital-group
-    source: business-wire-2021-05
-    confidence: medium
+    source: ft-partners-cloudwalk-series-b
+    confidence: high
 sources:
   cloudwalk-io:
     url: https://www.cloudwalk.io/
@@ -109,24 +136,52 @@ sources:
     kind: company
     retrieved: 2026-11-18
   latamlist-2024-05:
-    url: https://news.google.com/rss/search?q=Cloudwalk+InfinitePay+raises
+    url: https://latamlist.com/cloudwalk-raises-313m-to-finance-anticipation-of-receivables/
     title: CloudWalk raises $313M to finance anticipation of receivables
     publisher: LatamList
     kind: press
     published: 2024-05-23
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  latamlist-2024-12:
+    url: https://latamlist.com/cloudwalk-raises-444m-to-fund-merchant-payment-advances/
+    title: CloudWalk raises $444M to fund merchant payment advances
+    publisher: LatamList
+    kind: press
+    published: 2024-12-05
+    retrieved: 2026-11-29
+  latamlist-2025-11:
+    url: https://latamlist.com/cloudwalk-raises-780m-through-fidc/
+    title: CloudWalk raises $780M through FIDC
+    publisher: LatamList
+    kind: press
+    published: 2025-11-06
+    retrieved: 2026-11-29
+  latamlist-2026-04:
+    url: https://latamlist.com/cloudwalk-raises-1-1b-through-fidc-issuance/
+    title: CloudWalk raises $1.1B through FIDC issuance
+    publisher: LatamList
+    kind: press
+    published: 2026-04-23
+    retrieved: 2026-11-29
+  ft-partners-cloudwalk-series-b:
+    url: https://www.ftpartners.com/transactions/cloudwalk
+    title: CloudWalk Series B transaction
+    publisher: FT Partners
+    kind: press
+    published: 2021-05-11
+    retrieved: 2026-11-29
+  ft-partners-cloudwalk-series-c:
+    url: https://www.ftpartners.com/transactions/cloudwalk-seriesc
+    title: CloudWalk Series C transaction
+    publisher: FT Partners
+    kind: press
+    published: 2021-11-17
+    retrieved: 2026-11-29
   cloudwalk-2:
     url: https://www.cloudwalk.io/press
     title: https://www.cloudwalk.io/press
     publisher: CloudWalk
     kind: company
-    retrieved: 2026-11-18
-  business-wire-2021-05:
-    url: https://www.businesswire.com/news/home/20211117005797/en
-    title: https://www.businesswire.com/news/home/20211117005797/en
-    publisher: Business Wire
-    kind: press
-    published: 2021-05
     retrieved: 2026-11-18
   wikipedia:
     url: https://en.wikipedia.org/wiki/CloudWalk_(company)
