@@ -15,10 +15,11 @@ founded: 2013
 hq: San Francisco, California
 status: shut-down
 exit:
-  date: 2024-01-21
+  date: "2024-01-21"
   note: Chapter 7 bankruptcy cases
   source: marketscreener-2024-01
   confidence: medium
+total_raised_usd_m: 74.6
 links:
   website: https://www.tempoautomation.com/
 last_verified: 2026-11-17
@@ -39,7 +40,13 @@ review:
   - "not promoted: exited (shut-down)"
   - "not promoted: pre-2016 (founded 2013)"
   - "not promoted: no sourced round"
+  - "note: Exit date 2024-01-21 is unverified (it is the MarketScreener article date). A search-result docket listing says Chapter 7 petitions were filed in Dec 2023 (case 1:23-bk-11969, Delaware); the page returned 403 when opened. Status shut-down kept. (https://www.inforuptcy.com/browse-filings/delaware-bankruptcy-court/1:23-bk-11969/bankruptcy-case-tempo-automation-holdings-inc)"
+  - "note: Wikipedia says delisted from Nasdaq Oct 2023 and mentions no bankruptcy; existing exit note rests on MarketScreener. (https://en.wikipedia.org/wiki/Tempo_Automation)"
+  - "note: Total raised $74.6M is 'according to Crunchbase' as of the May 2019 Series C, so it predates later events. (https://venturebeat.com/business/tempo-automation-raises-45-million-to-rapidly-prototype-printed-circuit-boards)"
+  - "note: Wikipedia dates the Series A 2015; press dates it June 2016. (https://en.wikipedia.org/wiki/Tempo_Automation)"
+  - "note: Company site holds only a tagline and contact form, no leadership. Joy Weiss named President and CEO in 2019 per Wikipedia. (https://en.wikipedia.org/wiki/Tempo_Automation)"
 field_sources:
+  total_raised_usd_m: venturebeat-2019-05
   founded: sec-2023
   status: marketscreener-2024-01
   description: wikipedia
@@ -60,7 +67,79 @@ people:
     founder: true
     source: wikipedia
     confidence: medium
+  - person: joy-weiss
+    role: President and CEO (appointed 2019)
+    founder: false
+    source: wikipedia
+    confidence: medium
+rounds:
+  - round: Series C
+    date: 2019-05-14
+    amount_usd_m: 45
+    leads:
+      - point72-ventures
+    investors:
+      - lockheed-martin
+      - lux-capital
+      - uncork-capital
+      - cendana-capital
+      - golden-seeds
+    source: embedded-computing-2019-05
+    confidence: high
+  - round: Series B
+    date: 2018-04-17
+    amount_usd_m: 20
+    leads:
+      - point72-ventures
+    investors:
+      - lux-capital
+      - uncork-capital
+      - ame-cloud-ventures
+      - industry-ventures
+      - dolby-family-ventures
+      - cendana-capital
+    source: prnewswire-2018-04
+    confidence: high
+  - round: Series A
+    date: 2016-06-29
+    amount_usd_m: 8
+    leads:
+      - lux-capital
+    investors:
+      - uncork-capital
+      - ame
+      - bolt
+    source: techcrunch-2016-06
+    confidence: high
 sources:
+  embedded-computing-2019-05:
+    url: https://embeddedcomputing.com/application/industrial/tempo-automation-raises-45-million-series-c-round-led-by-point72-ventures-adds-strategic-investment-from-lockheed-martin
+    title: https://embeddedcomputing.com/application/industrial/tempo-automation-raises-45-million-series-c-round-led-by-point72-ventures-adds-strategic-investment-from-lockheed-martin
+    publisher: Embedded Computing Design (press release)
+    kind: press
+    published: 2019-05-14
+    retrieved: 2026-11-28
+  prnewswire-2018-04:
+    url: https://www.prnewswire.com/news-releases/tempo-closes-20m-series-b-to-build-new-connected-factory-in-san-francisco-for-electronics-manufacturing-300631029.html
+    title: Tempo Closes $20M Series B
+    publisher: PR Newswire
+    kind: press
+    published: 2018-04-17
+    retrieved: 2026-11-28
+  techcrunch-2016-06:
+    url: https://techcrunch.com/2016/06/29/tempo-automation
+    title: Prototype manufacturer Tempo Automation gets $8M Series A
+    publisher: TechCrunch
+    kind: press
+    published: 2016-06-29
+    retrieved: 2026-11-28
+  venturebeat-2019-05:
+    url: https://venturebeat.com/business/tempo-automation-raises-45-million-to-rapidly-prototype-printed-circuit-boards
+    title: https://venturebeat.com/business/tempo-automation-raises-45-million-to-rapidly-prototype-printed-circuit-boards
+    publisher: VentureBeat
+    kind: press
+    published: 2019-05-14
+    retrieved: 2026-11-28
   tempoautomation-com:
     url: https://www.tempoautomation.com/
     title: Tempo Automation — one-liner source

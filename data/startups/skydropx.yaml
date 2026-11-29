@@ -40,6 +40,11 @@ review:
   - "note: YC page states founded 2015, which is before 2016 (pre-2016); record uses batch year 2018. (https://www.ycombinator.com/companies/skydropx)"
   - "demoted from tracked: pre-2016 (founded 2015)"
   - "not promoted: pre-2016 (founded 2015)"
+  - "note: TechCrunch (2021) says founded 2014, HQ Mexico City, and $7M raised after YC 2018 (no date or investors given); record keeps founded 2015 and HQ Monterrey from YC. (https://techcrunch.com/2021/10/26/skydropx-taps-new-funding-to-expand-logistics-automation-across-latin-america)"
+  - "alt: round Series A date = 2021-10-26 (https://techcrunch.com/2021/10/26/skydropx-taps-new-funding-to-expand-logistics-automation-across-latin-america)"
+  - "note: Lowenstein dates the Series A closing 2021-11-10 and does not say who led; record keeps 2021-11-10 from LatamList. (https://www.lowenstein.com/news-insights/firm-news/lowenstein-represents-645-ventures-in-series-a-investment-in-logistics-management-platform-skydropx)"
+  - "note: Search snippets, not opened: Contxto says $27M raised before Series A; SeedTable $25M. (https://contxto.com/?p=69671)"
+  - "note: Company homepage returned HTTP 403 when fetched; website not opened. (https://www.skydropx.com/)"
 field_sources:
   founded: ycombinator-com
   description: ycombinator-com
@@ -58,14 +63,27 @@ people:
     founder: true
     source: ycombinator-com
     confidence: medium
+  - person: oscar-victorin
+    role: Co-founder
+    founder: true
+    source: techcrunch-2021-10
+    confidence: medium
+  - person: daniel-alvarado
+    role: Co-founder
+    founder: true
+    source: techcrunch-2021-10
+    confidence: medium
 rounds:
   - round: Series A
     date: 2021-11-10
     amount_usd_m: 20
-    leads: []
+    leads:
+      - base10-partners
+      - cometa
+      - 645-ventures
     investors: []
-    source: latamlist-2021-11
-    confidence: medium
+    source: techcrunch-2021-10
+    confidence: high
 programs:
   - program: y-combinator
     batch: S18
@@ -78,6 +96,13 @@ headcount:
     source: ycombinator-com
     confidence: high
 sources:
+  techcrunch-2021-10:
+    url: https://techcrunch.com/2021/10/26/skydropx-taps-new-funding-to-expand-logistics-automation-across-latin-america
+    title: Skydropx taps new funding to expand logistics automation across Latin America
+    publisher: TechCrunch
+    kind: press
+    published: 2021-10-26
+    retrieved: 2026-11-28
   ycombinator-com:
     url: https://www.ycombinator.com/companies/skydropx
     title: SkydropX — one-liner source
