@@ -29,6 +29,7 @@ found_via:
     url: https://lsvp.com/companies/
     retrieved: 2026-11-17
 review:
+  - "note: 2021-12-08 $5M round is Pre-Series A per Business Today; stored as Other. (https://www.businesstoday.in/amp/latest/corporate/story/exponent-energy-raises-5-million-in-a-pre-series-a-round-314830-2021-12-08)"
   - "note: Feb 2026: Exponent One EV financing arm launched with $2M pre-seed from AdvantEdge Founders (YourStory); separate arm, not a company round. (https://news.google.com/rss/search?q=%22Exponent+Energy%22+raises)"
   - "note: TDK Ventures cited as participant by EVreporter only. (https://news.google.com/rss/search?q=%22Exponent+Energy%22+raises)"
   - "note: Dealroom (2026-06-13) labels it Series A of $21.1M; Entrackr calls it Series B2; Rs 200 crore ~ $21M. Used Dealroom USD figure. (https://news.google.com/rss/search?q=%22Exponent+Energy%22+raises)"
@@ -38,7 +39,10 @@ review:
   - "note: Called Series B2 or B+ by outlets; Rs 200 crore."
   - "note: Whalesbook reports Sanjay Byalal Jagannath resigned as co-founder; date not visible. (https://www.whalesbook.com/news/English/other/Exponent-Energy-Co-Founder-Departs-Amid-Series-B-Raise/6a167a0eb2fe84beaa14d801)"
   - "note: Existing record says no founded year, launch in 2021; this snippet says 2020. (https://indianstartupnews.com/stories/bengalurus-exponent-energy-disrupts-ev-market-with-15-minute-charging-innovation-8917389)"
-  - "note: Pre-seed 2021-09-29 amount not stated; Venture Intelligence dates a YourNest-led round Sep-21, press reports $5M in Dec 2021 (recorded as Seed 2021-12-08). (https://news.ventureintelligence.com/private-equity/ev-infra-startup-exponent-energy-raises-%245-m-from-yournest-vc%2C-3one4-capital%2C-others)"
+  - "note: 2021-09-29 round: Inc42 says only 'raised funds' from YourNest, 3one4, AdvantEdge and angels; no amount or round label, so labelled Other. 2021-12-08 $5M round is called pre-Series A by Business Today; recorded as Seed (nearest valid label), no lead stated. (https://www.businesstoday.in/amp/latest/corporate/story/exponent-energy-raises-5-million-in-a-pre-series-a-round-314830-2021-12-08)"
+  - "alt: round label = Series B for the June 2026 round (old source: https://news.google.com/rss/search?q=%22Exponent+Energy%22+raises); pv magazine and DealStreetAsia state no label, labelled Other"
+  - "alt: round date = 2026-06-10 for the June 2026 round (old source: https://www.dealstreetasia.com/stories/360-one-tdk-exponent-energy-485114); pv magazine India page dated 11 June 2026"
+  - "note: removed duplicate Other 2026-06-10 $21.1M round (Samuel 2026-11-29): same round as above, only source was a Google News search. 2023 Series B also names Pawan Munjal family office (no investor id). (https://inc42.com/buzz/ev-rapid-charging-startup-exponent-energy-bags-26-4-mn-from-eight-roads-ventures-others/)"
   - "note: Company says $65.7M raised to date; no valuation found. (https://india.entrepreneur.com/business-news/including-this-raise-the-bengaluru-based-exponent-energy-has-raised-usd-65-7-million-to-date)"
   - "note: Homepage has no LinkedIn or X link. (https://www.exponent.energy/)"
 field_sources:
@@ -64,16 +68,7 @@ people:
     confidence: medium
 rounds:
   - round: Other
-    date: 2026-06-10
-    amount_usd_m: 21.1
-    leads:
-      - 360-one-asset
-      - tdk-ventures
-    investors: []
-    source: evreporter-via-google-news-feed-2026-06
-    confidence: medium
-  - round: Series B
-    date: 2026-06-10
+    date: 2026-06-11
     amount_usd_m: 21.1
     leads:
       - 360-one-asset
@@ -84,8 +79,9 @@ rounds:
       - lightspeed-venture-partners
       - 3one4-capital
       - advantedge
-    source: dealstreetasia
-    confidence: medium
+      - yournest
+    source: pv-magazine-india-2026-06
+    confidence: high
   - round: Series B
     date: 2023-12-14
     amount_usd_m: 26.4
@@ -93,29 +89,42 @@ rounds:
       - eight-roads-ventures
     investors:
       - tdk-ventures
-    source: evreporter-via-google-news-feed-2026-06
-    confidence: medium
+      - lightspeed-venture-partners
+      - yournest
+      - 3one4-capital
+      - advantedge
+    source: inc42-series-b-2023
+    confidence: high
   - round: Series A
     date: 2022-08-17
     amount_usd_m: 13
     leads:
       - lightspeed-venture-partners
-    investors: []
-    source: evreporter-via-google-news-feed-2026-06
-    confidence: medium
-  - round: Seed
+    investors:
+      - yournest
+      - 3one4-capital
+      - advantedge
+    source: entrepreneur-series-a-2022
+    confidence: high
+  - round: Other
     date: 2021-12-08
     amount_usd_m: 5
     leads: []
-    investors: []
-    source: evreporter-via-google-news-feed-2026-06
-    confidence: medium
-  - round: Pre-seed
+    investors:
+      - yournest
+      - 3one4-capital
+      - advantedge
+      - motherson-group
+    source: businesstoday-pre-series-a-2021
+    confidence: high
+  - round: Other
     date: 2021-09-29
     leads: []
     investors:
       - yournest
-    source: evreporter-via-google-news-feed-2026-06
+      - 3one4-capital
+      - advantedge
+    source: inc42-yournest-2021-09
     confidence: medium
 sources:
   exponent-energy:
@@ -137,6 +146,41 @@ sources:
     publisher: Autocar Professional / CarAndBike (via Google News)
     kind: feed
     retrieved: 2026-11-18
+  pv-magazine-india-2026-06:
+    url: https://www.pv-magazine-india.com/?p=15416
+    title: Exponent Energy raises ₹200 crore ($21.1 million) to build the energy backbone for India's electric commercial mobility
+    publisher: pv magazine India
+    kind: press
+    published: 2026-06-11
+    retrieved: 2026-11-29
+  inc42-series-b-2023:
+    url: https://inc42.com/buzz/ev-rapid-charging-startup-exponent-energy-bags-26-4-mn-from-eight-roads-ventures-others/
+    title: EV rapid charging startup Exponent Energy bags $26.4 Mn from Eight Roads Ventures, others
+    publisher: Inc42
+    kind: press
+    published: 2023-12-14
+    retrieved: 2026-11-29
+  entrepreneur-series-a-2022:
+    url: https://india.entrepreneur.com/?p=27506
+    title: Exponent Energy Raises $13 Million In Series A Round Led by Lightspeed
+    publisher: Entrepreneur India
+    kind: press
+    published: 2022-08-17
+    retrieved: 2026-11-29
+  businesstoday-pre-series-a-2021:
+    url: https://www.businesstoday.in/amp/latest/corporate/story/exponent-energy-raises-5-million-in-a-pre-series-a-round-314830-2021-12-08
+    title: Exponent Energy raises $5 million in a pre-Series A round
+    publisher: Business Today
+    kind: press
+    published: 2021-12-08
+    retrieved: 2026-11-29
+  inc42-yournest-2021-09:
+    url: https://inc42.com/buzz/former-ather-execs-ev-startup-exponent-energy-raises-funds-from-yournest-others
+    title: Former Ather Execs' EV Startup Exponent Energy Raises Funds From YourNest, Others
+    publisher: Inc42
+    kind: press
+    published: 2021-09-29
+    retrieved: 2026-11-29
   dealstreetasia:
     url: https://www.dealstreetasia.com/stories/360-one-tdk-exponent-energy-485114
     title: https://www.dealstreetasia.com/stories/360-one-tdk-exponent-energy-485114

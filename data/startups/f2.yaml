@@ -35,7 +35,9 @@ found_via:
 review:
   - category_unsure
   - needs description
-  - "note: AlleyWatch (2026-06-10) and Dealroom (2026-06-11) report $14M seed; picked Business Wire $24M as company release (https://news.google.com/rss/search?q=F2+AI+credit+private+markets+raises)"
+  - "alt: round amount = 24 for the June 2026 round (old source: https://news.google.com/rss/search?q=F2+AI+credit+private+markets+raises); Pulse 2.0 says $24M is total equity capital and the seed round is $14M"
+  - "alt: round label = Seed for the 2025-09-16 $10M round (old source: https://news.google.com/rss/search?q=F2+AI+credit+private+markets+raises); PR Newswire states no stage, labelled Other"
+  - "note: 2025-09-16 $10M round described as led by Arc's existing investors including NFX, Left Lane Capital and Y Combinator (no single lead named). Golub Capital $5M (2026-09-28): instrument not stated, labelled Other. (https://alternativecreditinvestor.com/2026/09/28/golub-bets-5m-on-ai-credit-firm-f2/)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -55,22 +57,30 @@ rounds:
     leads: []
     investors:
       - golub-capital
-    source: pr-newswire-2025-09
-    confidence: medium
-  - round: Other
-    date: 2026-06-10
-    amount_usd_m: 24
-    leads: []
-    investors: []
-    source: pr-newswire-2025-09
-    confidence: medium
+    source: alternativecreditinvestor-2026-09
+    confidence: high
   - round: Seed
+    date: 2026-06-10
+    amount_usd_m: 14
+    leads:
+      - highlandx
+    investors:
+      - left-lane-capital
+      - nfx
+      - y-combinator
+      - torch-capital
+    source: pulse2-2026-06
+    confidence: high
+  - round: Other
     date: 2025-09-16
     amount_usd_m: 10
     leads: []
-    investors: []
+    investors:
+      - nfx
+      - left-lane-capital
+      - y-combinator
     source: pr-newswire-2025-09
-    confidence: medium
+    confidence: high
 programs:
   - program: y-combinator
     batch: S25
@@ -96,9 +106,23 @@ sources:
     kind: database
     retrieved: 2026-11-18
   pr-newswire-2025-09:
-    url: https://news.google.com/rss/search?q=F2+AI+credit+private+markets+raises
+    url: https://www.prnewswire.com/news-releases/f2-spins-out-of-arc-with-10-million-equity-round-emerging-as-the-ai-leader-in-private-markets-302557013.html
     title: F2 Spins Out of Arc with $10 Million Equity Round, Emerging as the AI Leader in Private Markets
     publisher: PR Newswire
     kind: company
     published: 2025-09-16
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  pulse2-2026-06:
+    url: https://pulse2.com/f2-raises-24-million-to-expand-ai-platform-for-private-credit-and-commercial-banks/
+    title: F2 Raises $24 Million To Expand AI Platform For Private Credit And Commercial Banks
+    publisher: Pulse 2.0
+    kind: press
+    published: 2026-06-10
+    retrieved: 2026-11-29
+  alternativecreditinvestor-2026-09:
+    url: https://alternativecreditinvestor.com/2026/09/28/golub-bets-5m-on-ai-credit-firm-f2/
+    title: Golub bets $5m on AI credit firm F2
+    publisher: Alternative Credit Investor
+    kind: press
+    published: 2026-09-28
+    retrieved: 2026-11-29

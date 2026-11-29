@@ -31,7 +31,11 @@ found_via:
     url: https://www.accel.com/companies
     retrieved: 2026-11-17
 review:
-  - "note: 2021 valuation $3.75B and 2022 valuation $8B stated in headlines without pre/post basis, so left off the rounds. (https://news.google.com/rss/search?q=FalconX+funding+Series)"
+  - "note: Avon Ventures (affiliated with FMR LLC, Fidelity parent, per the round page) mapped to existing fidelity-avon-ventures."
+  - "note: 2021 Series C $3.75B valuation: release does not say pre or post, so dropped from the round. 2022 Series D $8B post-money kept (The Block states $3.75B pre, $8B post). (https://www.theblock.co/amp/post/153249/falconx-more-than-doubles-its-valuation-to-8-billion-in-150-million-round)"
+  - "alt: round date = 2021-08-13 for the Series C (old source: https://www.sttinfo.fi/tiedote/69915672/falconx-raises-210m-following-30x-yoy-revenue-growth-now-valued-at-375-billion?publisherId=58763726); release page states 10 August 2021"
+  - "alt: round date = 2020-05-15 for the $17M round (old source: https://news.google.com/rss/search?q=FalconX+funding+Series); FalconX release is dated 13 May 2020 and states no round label, labelled Other"
+  - "note: removed duplicate Other 2022-06-22 $150M and Other 2021-08-13 $210M rounds (Samuel 2026-11-29): same rounds as the Series D and Series C above."
   - "note: CoinDesk 2026-05-28 headline: FalconX confidentially filed for IPO with SEC (status note, not confirmed public). (https://news.google.com/rss/search?q=FalconX+funding+Series)"
   - "note: Blockworks headline dated 2026-03-14 'FalconX Valuation Doubles to $8B'; Reuters dated 2022-06-22; feed dates may be unreliable. Company site says '7+ years' of operation, founder Raghu Yarlagadda; no founding year stated. (https://www.falconx.io/about)"
   - "note: About page says experience 'over the past 7+ years' (not an exact founding year); HQ not found. (https://www.falconx.io/about-us)"
@@ -56,15 +60,6 @@ people:
     source: mergerlinks
     confidence: medium
 rounds:
-  - round: Other
-    date: 2022-06-22
-    leads: []
-    investors: []
-    source: the-block-2022-06-2
-    confidence: medium
-    amount_usd_m: 150
-    valuation_usd_m: 8000
-    valuation_basis: post
   - round: Series D
     date: 2022-06-22
     amount_usd_m: 150
@@ -73,32 +68,47 @@ rounds:
     leads:
       - gic
       - b-capital-group
-    investors: []
+    investors:
+      - thoma-bravo
+      - wellington-management
+      - adams-street-partners
+      - tiger-global
     source: the-block-2022-06
-    confidence: medium
-  - round: Other
-    date: 2021-08-13
-    amount_usd_m: 210
-    leads: []
-    investors: []
-    source: brave-new-coin-2020-05
-    confidence: medium
+    confidence: high
   - round: Series C
-    date: 2021-08-13
+    date: 2021-08-10
     amount_usd_m: 210
-    valuation_usd_m: 3750
-    valuation_basis: post
-    leads: []
-    investors: []
+    leads:
+      - altimeter-capital
+      - sapphire-ventures
+    investors:
+      - b-capital-group
+      - tiger-global
+      - mirae-asset
+      - amex-ventures
+      - accel
+      - accomplice
+      - coinbase-ventures
+      - cmt-digital
+      - flybridge-capital
+      - lightspeed-venture-partners
+      - fidelity-avon-ventures
     source: business-wire-2021-08
-    confidence: medium
+    confidence: high
   - round: Other
-    date: 2020-05-15
+    date: 2020-05-13
     amount_usd_m: 17
     leads: []
-    investors: []
-    source: brave-new-coin-2020-05
-    confidence: medium
+    investors:
+      - accel
+      - accomplice
+      - coinbase-ventures
+      - fenbushi-capital
+      - flybridge-capital
+      - lightspeed-venture-partners
+      - fidelity-avon-ventures
+    source: falconx-17m-2020
+    confidence: high
 sources:
   falconx-io:
     url: https://www.falconx.io/
@@ -112,13 +122,13 @@ sources:
     publisher: FalconX
     kind: company
     retrieved: 2026-11-18
-  brave-new-coin-2020-05:
-    url: https://news.google.com/rss/search?q=FalconX+funding+Series
-    title: FalconX closes US$17M funding round
-    publisher: Brave New Coin
-    kind: press
-    published: 2020-05-15
-    retrieved: 2026-11-18
+  falconx-17m-2020:
+    url: https://www.falconx.io/newsroom/falconx-raises-17m-in-financing-to-build-the-future-of-digital-asset-trading
+    title: FalconX raises $17M in financing to build the future of digital-asset trading
+    publisher: FalconX
+    kind: company
+    published: 2020-05-13
+    retrieved: 2026-11-29
   yourstory:
     url: https://yourstory.com/companies/falconx
     title: https://yourstory.com/companies/falconx
@@ -137,8 +147,8 @@ sources:
     title: FalconX raises $210M following 30x YoY revenue growth, now valued at $3.75 billion
     publisher: Business Wire
     kind: company
-    published: 2021-08-13
-    retrieved: 2026-11-18
+    published: 2021-08-10
+    retrieved: 2026-11-29
   mergerlinks:
     url: https://app.mergerlinks.com/companies/falconx/team
     title: https://app.mergerlinks.com/companies/falconx/team
@@ -150,11 +160,4 @@ sources:
     title: https://siliconangle.com/2022/06/22/institutional-crypto-assets-platform-falconx-raises-150m-8b-valuation
     publisher: SiliconANGLE
     kind: press
-    retrieved: 2026-11-23
-  the-block-2022-06-2:
-    url: https://www.theblock.co/news/business/2022-06-22-falconx-more-than-doubles-its-valuation-to-8-billion-in-150-million-round-153249
-    title: FalconX more than doubles its valuation to $8 billion in $150 million round
-    publisher: The Block
-    kind: press
-    published: 2022-06-22
     retrieved: 2026-11-23

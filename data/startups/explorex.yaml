@@ -34,6 +34,9 @@ review:
   - category_unsure
   - needs description
   - "note: YourStory May 23, 2022 reported a separate $1.5M funding boost (details not retrieved). HQ Bengaluru per YC page. (https://www.ycombinator.com/companies/explorex)"
+  - "alt: round date = 2022-10-11 (old source: https://news.google.com/rss/search?q=Explorex+restaurant+OS+raises); Inc42 page dated 12 Oct 2022"
+  - "alt: round investors = y-combinator (old source: https://news.google.com/rss/search?q=Explorex+restaurant+OS+raises); Inc42 does not name YC as a participant in this round"
+  - "note: Seed $5M 2022-10-12 'led by' Taher Savliwala, Kevin Lin, James Park (Fitbit CEO), Harpreet Rai, Liron Shapira per Inc42; James Park left off because data/people/james-park.yaml is not confirmed as the Fitbit CEO. (https://inc42.com/buzz/yc-backed-explorex-bags-5-mn-funding-to-help-restaurants-digitise-operations)"
   - "note: CB Insights $11.98M over 5 rounds; CompanyCheck $10.13M; GetLatka $6M. No valuation disclosed. (https://www.cbinsights.com/company/explorex/financials)"
 field_sources:
   founded: y-combinator
@@ -55,13 +58,16 @@ people:
     confidence: medium
 rounds:
   - round: Seed
-    date: 2022-10-11
+    date: 2022-10-12
     amount_usd_m: 5
-    leads: []
-    investors:
-      - y-combinator
-    source: yourstory-2022-10
-    confidence: medium
+    leads:
+      - taher-savliwala
+      - kevin-lin
+      - harpreet-rai
+      - liron-shapira
+    investors: []
+    source: inc42
+    confidence: high
 programs:
   - program: y-combinator
     batch: S20
@@ -86,16 +92,10 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  yourstory-2022-10:
-    url: https://news.google.com/rss/search?q=Explorex+restaurant+OS+raises
-    title: Y Combinator backed Explorex raises $5M in seed round
-    publisher: YourStory
-    kind: press
-    published: 2022-10-11
-    retrieved: 2026-11-18
   inc42:
     url: https://inc42.com/buzz/yc-backed-explorex-bags-5-mn-funding-to-help-restaurants-digitise-operations
-    title: https://inc42.com/buzz/yc-backed-explorex-bags-5-mn-funding-to-help-restaurants-digitise-operations
+    title: YC-backed Explorex bags $5 Mn funding to help restaurants digitise operations
+    published: 2022-10-12
     publisher: Inc42
     kind: press
     retrieved: 2026-11-26

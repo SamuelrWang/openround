@@ -31,7 +31,8 @@ found_via:
     url: https://www.bvp.com/portfolio
     retrieved: 2026-11-17
 review:
-  - "note: Headline states $50M valuation; basis not stated (https://news.google.com/rss/search?q=Farther+wealth+management+raises+Series)"
+  - "note: Series A $50M valuation was in a headline only; basis not stated on opened page, not set on round. (https://www.farther.com/post/farther-raises-15-million)"
+  - "note: Series C and Series A pages list existing investors; only those named as participating in the 2022 round are on Series A; Series C investors left empty as the page does not say who took part. (https://www.farther.com/post/farther-secures-72-million-series-c-from-capitalg-and-viewpoint-ventures-to-continue-revolutionizing-wealth-management)"
   - "note: RIABiz/FinTech Futures describe ~$1B+ unicorn valuation; basis not stated (https://news.google.com/rss/search?q=Farther+wealth+management+raises+Series)"
   - "note: General Atlantic release calls Farther 'now a unicorn' with no exact valuation; Dealroom headline says ~$1B; basis not stated. (https://www.generalatlantic.com/media-article/farther-raises-150-million-series-d-led-by-general-atlantic-to-scale-intelligent-wealth-management/)"
 field_sources:
@@ -60,24 +61,45 @@ rounds:
     leads:
       - general-atlantic
     investors: []
-    source: techcrunch-2022-08
-    confidence: medium
+    source: general-atlantic
+    confidence: high
   - round: Series C
     date: 2024-10-10
     amount_usd_m: 72
+    valuation_usd_m: 542
+    valuation_basis: post
     leads:
       - capitalg
       - viewpoint-ventures
     investors: []
-    source: techcrunch-2022-08
+    source: farther-2024-10
+    confidence: high
+  - round: Series B
+    date: 2023-10-02
+    amount_usd_m: 31
+    leads:
+      - lightspeed-venture-partners
+    investors:
+      - bessemer-venture-partners
+      - cota-capital
+      - khosla-ventures
+      - massmutual-ventures
+      - moneta-vc
+    source: institutionalinvestor-2023-10
     confidence: medium
   - round: Series A
     date: 2022-08-11
     amount_usd_m: 15
-    leads: []
-    investors: []
-    source: techcrunch-2022-08
-    confidence: medium
+    leads:
+      - bessemer-venture-partners
+    investors:
+      - khosla-ventures
+      - massmutual-ventures
+      - moneta-vc
+      - context-ventures
+      - cota-capital
+    source: farther-2022-08
+    confidence: high
 sources:
   farther-com:
     url: https://www.farther.com/
@@ -91,13 +113,27 @@ sources:
     publisher: Farther
     kind: company
     retrieved: 2026-11-18
-  techcrunch-2022-08:
-    url: https://news.google.com/rss/search?q=Farther+wealth+management+raises+Series
-    title: Farther, a wealth tech firm, banks $15M Series A as valuation hits $50M
-    publisher: TechCrunch
-    kind: press
+  farther-2022-08:
+    url: https://www.farther.com/post/farther-raises-15-million
+    title: Farther raises $15 million
+    publisher: Farther
+    kind: company
     published: 2022-08-11
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  farther-2024-10:
+    url: https://www.farther.com/post/farther-secures-72-million-series-c-from-capitalg-and-viewpoint-ventures-to-continue-revolutionizing-wealth-management
+    title: Farther Secures $72 Million Series C From CapitalG and Viewpoint Ventures to Continue Revolutionizing Wealth Management
+    publisher: Farther
+    kind: company
+    published: 2024-10-10
+    retrieved: 2026-11-29
+  institutionalinvestor-2023-10:
+    url: https://www.institutionalinvestor.com/index.php/article/2c9oyg4z03je3tmwodqm8/ria-intel/wealthtech-startup-raises-31-million-series-b
+    title: https://www.institutionalinvestor.com/index.php/article/2c9oyg4z03je3tmwodqm8/ria-intel/wealthtech-startup-raises-31-million-series-b
+    publisher: Institutional Investor
+    kind: press
+    published: 2023-10-02
+    retrieved: 2026-11-29
   farther-2:
     url: https://www.farther.com/about-us
     title: https://www.farther.com/about-us

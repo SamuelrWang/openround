@@ -31,6 +31,11 @@ found_via:
     url: https://www.cbinsights.com/research-unicorn-companies
     retrieved: 2026-11-17
 review:
+  - "alt: Debt 2024-03 amount = 50, date = 2024-03-20, investor morgan-stanley (old source: https://news.google.com/rss/search?q=Fetch+Rewards+raises+series); the opened Fetch release says only that Morgan Stanley Private Credit first provided debt in March 2024, no amount. (https://business.fetch.com/newsroom/morgan-stanley-private-credit-strategic-growth-capital-investment-in-fetch)"
+  - "note: Debt 2025-09-16 upsized the facility to $110M aggregate; incremental amount not stated, so no amount on the round. (https://business.fetch.com/newsroom/morgan-stanley-private-credit-strategic-growth-capital-investment-in-fetch)"
+  - "alt: round 2020-12 label = Other, date = 2020-12-08, lead = iconiq (old source: https://news.google.com/rss/search?q=Fetch+Rewards+raises+series); PR Newswire says Series C led by ICONIQ Growth, dated 2020-12-07"
+  - "note: 2022-04 $240M is equity plus debt per Hamilton Lane (split not stated); valuation over $2.5B with no pre/post, not set on round. (https://hamiltonlane.com/en-us/news/fetch-rewards-fundraising-led-by-hl)"
+  - "note: Series D 2021-04-01 amount is 'over $210 million' per PYMNTS; recorded as 210. (https://pymnts.com/news/investment-tracker/2021/loyalty-app-fetch-rewards-seals-210-million-dollars-led-by-softbank-vision-fund-2)"
   - "note: WSJ headline 2020-12-04: 'Valued at More Than $600 Million After Iconiq-Led Round'; pre/post not stated. (https://news.google.com/rss/search?q=Fetch+Rewards+raises+series)"
   - "note: BizTimes/SiliconANGLE headlines: valuation over $2.5B; pre/post not stated. (https://news.google.com/rss/search?q=Fetch+Rewards+raises+series)"
   - "note: No opened page names founders, founding year or HQ; Wikipedia article URLs tried returned 404. (https://business.fetch.com/about-us)"
@@ -58,33 +63,85 @@ rounds:
     leads:
       - morgan-stanley-private-credit
     investors: []
-    source: getlatka-2025-11
-    confidence: medium
+    source: fetch-newsroom-2025-09
+    confidence: high
   - round: Debt
-    date: 2024-03-20
-    amount_usd_m: 50
-    leads: []
-    investors:
-      - morgan-stanley
-    source: getlatka-2025-11
+    date: 2024-03
+    leads:
+      - morgan-stanley-private-credit
+    investors: []
+    source: fetch-newsroom-2025-09
     confidence: medium
   - round: Other
     date: 2022-04-07
     amount_usd_m: 240
     leads:
       - hamilton-lane
-    investors: []
-    source: getlatka-2025-11
+    investors:
+      - archer-venture-capital
+      - nielseniq
+      - televisaunivision
+      - yieldstreet
+      - softbank-vision-fund-2
+      - iconiq-growth
+      - dst-global
+      - greycroft
+      - gaingels
+      - headline
+    source: hamilton-lane-2022-04
+    confidence: high
+  - round: Series D
+    date: 2021-04-01
+    amount_usd_m: 210
+    leads:
+      - softbank-vision-fund-2
+    investors:
+      - iconiq
+      - dst-global
+      - greycroft
+      - e-ventures
+    source: pymnts-2021-04
     confidence: medium
-  - round: Other
-    date: 2020-12-08
+  - round: Series C
+    date: 2020-12-07
     amount_usd_m: 80
     leads:
-      - iconiq
-    investors: []
-    source: getlatka-2025-11
-    confidence: medium
+      - iconiq-growth
+    investors:
+      - dst-global
+      - greycroft
+      - e-ventures
+    source: prnewswire-2020-12
+    confidence: high
 sources:
+  fetch-newsroom-2025-09:
+    url: https://business.fetch.com/newsroom/morgan-stanley-private-credit-strategic-growth-capital-investment-in-fetch
+    title: https://business.fetch.com/newsroom/morgan-stanley-private-credit-strategic-growth-capital-investment-in-fetch
+    publisher: Fetch
+    kind: company
+    published: 2025-09-16
+    retrieved: 2026-11-29
+  hamilton-lane-2022-04:
+    url: https://hamiltonlane.com/en-us/news/fetch-rewards-fundraising-led-by-hl
+    title: Fetch Rewards Raises $240 Million in a Round Led By Hamilton Lane To Continue Fueling Aggressive Growth
+    publisher: Hamilton Lane
+    kind: company
+    published: 2022-04-07
+    retrieved: 2026-11-29
+  pymnts-2021-04:
+    url: https://pymnts.com/news/investment-tracker/2021/loyalty-app-fetch-rewards-seals-210-million-dollars-led-by-softbank-vision-fund-2
+    title: Loyalty App Fetch Rewards Seals $210 Million Led By SoftBank Vision Fund 2
+    publisher: PYMNTS
+    kind: press
+    published: 2021-04-01
+    retrieved: 2026-11-29
+  prnewswire-2020-12:
+    url: https://www.prnewswire.com/news-releases/fetch-rewards-closes-80-million-round-of-funding-led-by-iconiq-growth-with-dst-global-participating-301187176.html
+    title: https://www.prnewswire.com/news-releases/fetch-rewards-closes-80-million-round-of-funding-led-by-iconiq-growth-with-dst-global-participating-301187176.html
+    publisher: PR Newswire
+    kind: press
+    published: 2020-12-07
+    retrieved: 2026-11-29
   fetch-com:
     url: https://fetch.com/
     title: Fetch — one-liner source

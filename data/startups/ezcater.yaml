@@ -36,6 +36,8 @@ review:
   - "note: Wikipedia gives a valuation of $700 million after this round; pre/post not stated. (https://en.wikipedia.org/wiki/EzCater)"
   - "note: Wikipedia calls it Series D-1 at a $1.25 billion valuation; pre/post not stated. (https://en.wikipedia.org/wiki/EzCater)"
   - "note: GIC and SoftBank named in The Business Times headline 2021-12-16. (https://news.google.com/rss/search?q=ezCater+raises+series)"
+  - "note: 2014 $4M round also names LaunchPad as participant; left off because the page gives no further identity and several firms use that name. (https://techcrunch.com/?p=987945)"
+  - "note: 2017-01 $35M round: press release states no round label, labelled Other. (https://www.ezcater.com/company/press-release/ezcater-raises-35m-iconiq-capital-insight-venture-partners-strengthening-position-leading-online-marketplace-21b-business-catering-market/)"
   - "note: Founding year and HQ not stated on opened ezCater pages. (https://www.ezcater.com/company/about-us)"
   - "note: Google News headline 'Stefania Mallett Steps Down as ezCater CEO' (Food On Demand, 2023-07-11), via RSS search. (https://news.google.com/rss/search?q=ezCater+founders)"
   - "alt: total_raised_usd_m = 250 (https://news.google.com/rss/search?q=ezCater+raises+series)"
@@ -111,10 +113,12 @@ rounds:
   - round: Other
     date: 2017-01-11
     amount_usd_m: 35
-    leads: []
-    investors: []
-    source: getlatka-2026-08
-    confidence: medium
+    leads:
+      - iconiq
+    investors:
+      - insight-partners
+    source: ezcater-2017-01
+    confidence: high
   - round: Series C
     date: 2015-10-06
     amount_usd_m: 28
@@ -127,9 +131,12 @@ rounds:
     date: 2014-04-15
     amount_usd_m: 4
     leads: []
-    investors: []
-    source: getlatka-2026-08
-    confidence: medium
+    investors:
+      - jill-preotle
+      - chris-cuddy
+      - breton-capital-management
+    source: techcrunch-2014-04
+    confidence: high
 sources:
   ezcater-2021-12:
     url: https://ezcater.com/company/press-release/ezcater-raises-100-million-to-scale-corporate-food-solutions-and-redefine-food-for-work
@@ -171,13 +178,20 @@ sources:
     publisher: Wikipedia
     kind: database
     retrieved: 2026-11-18
-  getlatka-2026-08:
-    url: https://news.google.com/rss/search?q=ezCater+raises+series
-    title: https://news.google.com/rss/search?q=ezCater+raises+series
-    publisher: GetLatka
-    kind: database
-    published: 2026-08-24
-    retrieved: 2026-11-18
+  ezcater-2017-01:
+    url: https://www.ezcater.com/company/press-release/ezcater-raises-35m-iconiq-capital-insight-venture-partners-strengthening-position-leading-online-marketplace-21b-business-catering-market/
+    title: ezCater Raises $35M from ICONIQ Capital and Insight Venture Partners
+    publisher: ezCater
+    kind: company
+    published: 2017-01-11
+    retrieved: 2026-11-29
+  techcrunch-2014-04:
+    url: https://techcrunch.com/?p=987945
+    title: ezCater Raises $4 million To Expand Its Online Catering Marketplace
+    publisher: TechCrunch
+    kind: press
+    published: 2014-04-15
+    retrieved: 2026-11-29
   ezcater:
     url: https://www.ezcater.com/company/about-us
     title: https://www.ezcater.com/company/about-us

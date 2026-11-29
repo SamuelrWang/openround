@@ -45,7 +45,7 @@ review:
   - "not promoted: pre-2016 (founded 2013)"
   - "alt: exit.date = 2026-11-18 (retrieval date of the earlier Axios / PR Newswire item, not the deal date; https://news.google.com/rss/search?q=Fictiv+Misumi+acquire)"
   - "note: Acquisition announced 2025-04-17 (MoFo: signed, all-cash, $350M subject to closing adjustments); TCT Magazine dated 2025-06-16 reports completion; exit date 2025-06-18 is the join date per the Fictiv page. (https://www.mofo.com/resources/news/250417-mofo-advises-fictiv-on-agreement-to-join-misumi)"
-  - "note: The 2018-05-08 $15M round (Forbes via Google News RSS) was not re-opened this session; a search snippet (unopened) calls it Series B. The Series E round was previously sourced to the 2018 Forbes item; it now cites the Fictiv Series E release. (https://news.google.com/rss/search?q=Fictiv+raises+funding)"
+  - "alt: 2018-05-08 round label = Other, no leads or investors (old source: https://news.google.com/rss/search?q=Fictiv+raises+funding); GlobeNewswire release opened 2026-11-29 states Series B led by Sinovation Ventures"
   - "note: HQ: the Series E release is datelined San Francisco and lists an Oakland, CA address; no page states HQ explicitly. (https://blog.fictiv.com/articles/fictiv-secures-100-million-in-series-e-funding)"
 field_sources:
   founded: fictiv
@@ -123,12 +123,19 @@ rounds:
       - tandon-group
     source: techcrunch-2019-03
     confidence: high
-  - round: Other
+  - round: Series B
     date: 2018-05-08
     amount_usd_m: 15
-    leads: []
-    investors: []
-    source: forbes-2018-05
+    leads:
+      - sinovation-ventures
+    investors:
+      - accel
+      - intel-capital
+      - bill-gates
+      - fjlabs
+      - tandon-group
+      - stanford-startx-fund
+    source: globenewswire-2018-05
     confidence: medium
 sources:
   fictiv-com:
@@ -149,13 +156,13 @@ sources:
     publisher: Axios / PR Newswire
     kind: press
     retrieved: 2026-11-18
-  forbes-2018-05:
-    url: https://news.google.com/rss/search?q=Fictiv+raises+funding
-    title: Fictiv, The Airbnb Of Manufacturing, Raises $15 Million For Expansion In The U.S. And China
-    publisher: Forbes
+  globenewswire-2018-05:
+    url: https://rss.globenewswire.com/news-release/2018/05/08/1498940/0/en/Fictiv-Raises-15M-Series-B-Funding-Led-by-Sinovation-Ventures-to-Radically-Improve-Manufacturing-Access-and-Workflow-Globally.html
+    title: Fictiv Raises 15M Series B Funding Led by Sinovation Ventures to Radically Improve Manufacturing Access and Workflow Globally
+    publisher: GlobeNewswire
     kind: press
     published: 2018-05-08
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   fictiv-joins-misumi:
     url: https://www.fictiv.com/articles/fictiv-officially-joins-misumi
     title: https://www.fictiv.com/articles/fictiv-officially-joins-misumi
