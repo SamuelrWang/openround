@@ -33,8 +33,11 @@ review:
   - "note: Series D extension at ~$13B valuation. Wikipedia gives conflicting amounts ($400M vs $1B); Crunchbase News headline says $1B: news.google.com Crunchbase News Aug 23 2022. Amount left off. (https://en.wikipedia.org/wiki/Celonis)"
   - "note: Wikipedia lists rounds: $27.5M Series A 2016, $50M B 2018 at $1B, $290M C 2019 at $2.5B, $1B D 2021 at $11B, D extension 2022 ~ $13B. Founder roles taken from the Wikipedia founders line. (https://en.wikipedia.org/wiki/Celonis)"
   - "not promoted: pre-2016 (founded 2011)"
+  - "note: Aug 2022 company release: valuation 'nearly $13 billion' post-money; exact figure not stated, so not recorded as a number. Also a $600M credit facility (debt, not recorded). (https://www.celonis.com/news/press/celonis-secures-one-billion-to-help-customers-fight-economic-and-supply-change-challenges)"
+  - "note: Celonis site does not state HQ explicitly (Munich listed first among offices); HQ rests on TechCrunch wording 'Munich-based'. No social links found in fetched pages. (https://www.celonis.com/company/)"
+  - "note: Valuations $2.5B (Series C 2019) and $1B (Series B 2018) are from press headlines; pre/post not stated, so not recorded on the rounds. (https://venturebeat.com/business/celonis-raises-290-million-for-ai-powered-process-mining-at-2-5-billion-valuation)"
 field_sources:
-  founded: wikipedia
+  founded: celonis-company
   description: wikipedia
   hq: wikipedia
 people:
@@ -53,25 +56,51 @@ people:
     founder: true
     source: wikipedia
     confidence: medium
+  - person: carsten-thoma
+    role: Executive Chairman and President
+    founder: false
+    source: celonis-media
+    confidence: high
 rounds:
   - round: Series D
     date: 2022-08-23
+    amount_usd_m: 400
     leads:
       - qatar-investment-authority
-    investors: []
-    source: bloomberg
-    confidence: medium
+    investors:
+      - activant-capital
+      - neuberger-berman
+      - alta-park-capital
+      - commonfund-capital
+      - arena-holdings
+      - t-rowe-price
+      - franklin-templeton
+      - durable-capital-partners
+      - tcv
+      - 83north
+      - accel
+      - sator-grove
+    source: celonis-2022-08
+    confidence: high
   - round: Series D
     date: 2021-06-02
     amount_usd_m: 1000
-    leads: []
-    investors: []
-    source: forbes
-    confidence: medium
+    valuation_usd_m: 11000
+    valuation_basis: post
+    leads:
+      - durable-capital-partners
+      - t-rowe-price
+    investors:
+      - franklin-templeton
+      - splunk-ventures
+      - arena-holdings
+    source: celonis-2021-06
+    confidence: high
   - round: Series C
     date: 2019-11
     amount_usd_m: 290
-    leads: []
+    leads:
+      - arena-holdings
     investors: []
     source: venturebeat
     confidence: medium
@@ -79,9 +108,11 @@ rounds:
     date: 2018-06
     amount_usd_m: 50
     leads: []
-    investors: []
+    investors:
+      - accel
+      - 83north
     source: techcrunch-2
-    confidence: medium
+    confidence: high
   - round: Series A
     date: 2016-06
     amount_usd_m: 27.5
@@ -122,15 +153,29 @@ sources:
     publisher: VentureBeat
     kind: press
     retrieved: 2026-11-18
-  forbes:
-    url: https://www.forbes.com/sites/alexkonrad/2021/06/02/celonis-process-mining-raises-at-11-billion-valuation
-    title: Celonis raises $1B at $11B valuation
-    publisher: Forbes
-    kind: press
-    retrieved: 2026-11-18
-  bloomberg:
-    url: https://www.bloomberg.com/news/articles/2022-08-23/qatar-leads-investment-round-in-celonis-at-13-billion-valuation
-    title: Qatar leads investment round in Celonis at $13 billion valuation
-    publisher: Bloomberg
-    kind: press
-    retrieved: 2026-11-18
+  celonis-company:
+    url: https://www.celonis.com/company/
+    title: https://www.celonis.com/company/
+    publisher: Celonis
+    kind: company
+    retrieved: 2026-11-28
+  celonis-media:
+    url: https://www.celonis.com/press/media-resources/
+    title: https://www.celonis.com/press/media-resources/
+    publisher: Celonis
+    kind: company
+    retrieved: 2026-11-28
+  celonis-2022-08:
+    url: https://www.celonis.com/news/press/celonis-secures-one-billion-to-help-customers-fight-economic-and-supply-change-challenges
+    title: Celonis secures one billion to help customers fight economic and supply chain challenges
+    publisher: Celonis
+    kind: company
+    published: 2022-08-23
+    retrieved: 2026-11-28
+  celonis-2021-06:
+    url: https://www.celonis.com/press/celonis-announces-1-billion-round-to-meet-industry-wide-demand-for-execution-management
+    title: Celonis announces $1 billion round to meet industry-wide demand for execution management
+    publisher: Celonis
+    kind: company
+    published: 2021-06-02
+    retrieved: 2026-11-28
