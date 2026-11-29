@@ -40,9 +40,13 @@ review:
   - "note: Series A 2018-11 exists per Startupintros; amount not seen (https://startupintros.com/news/2018-11-01-automox-series-a)"
   - "note: Founding year: 2015 per search snippet; the 2017 press release marks company formation announcement. Site says cloud-native endpoint management since 2015. (https://www.automox.com/)"
   - "note: A search result says Justin Talerico became CEO in 2025; unconfirmed, Prassl described as former CEO. (https://www.crunchbase.com/person/jay-prassl)"
+  - "alt: founded = 2016 (https://www.builtincolorado.com/articles/boulder-automox-raises-9-million-series-a-funding)"
+  - "note: Automox site says cloud-native endpoint management 'since 2015'; Built In Colorado (Nov 2018) says 2016. Company site used. (https://www.automox.com/)"
+  - "note: SecurityWeek says total funding was $42M after the Series B. (https://www.securityweek.com/patch-management-company-automox-raises-30-million/)"
+  - "note: Justin Talerico named CEO in an Automox release; the release is datelined Austin, TX and states no HQ, so Boulder, Colorado is kept. (https://www.automox.com/resources/news/automox-announces-new-ceo)"
   - "not promoted: pre-2016 (founded 2015)"
 field_sources:
-  founded: built-in-colorado
+  founded: automox-com
   total_raised_usd_m: automox-2021-04
   description: pr-newswire
   hq: pr-newswire
@@ -61,6 +65,11 @@ people:
     founder: true
     source: built-in-colorado
     confidence: medium
+  - person: justin-talerico
+    role: Chief Executive Officer
+    founder: false
+    source: automox-new-ceo
+    confidence: high
 rounds:
   - round: Series C
     date: 2021-04-27
@@ -83,6 +92,17 @@ rounds:
       - techoperators
       - crowdstrike
     source: securityweek-2020-02
+    confidence: medium
+  - round: Series A
+    date: 2018-11-13
+    amount_usd_m: 9.3
+    leads:
+      - techoperators
+    investors:
+      - crv
+      - bluenote-ventures
+      - tom-noonan
+    source: built-in-colorado
     confidence: medium
 sources:
   automox-com:
@@ -110,6 +130,12 @@ sources:
     publisher: PR Newswire
     kind: press
     retrieved: 2026-11-18
+  automox-new-ceo:
+    url: https://www.automox.com/resources/news/automox-announces-new-ceo
+    title: https://www.automox.com/resources/news/automox-announces-new-ceo
+    publisher: Automox
+    kind: company
+    retrieved: 2026-11-28
   securityweek-2020-02:
     url: https://www.securityweek.com/patch-management-company-automox-raises-30-million/
     title: https://www.securityweek.com/patch-management-company-automox-raises-30-million/
