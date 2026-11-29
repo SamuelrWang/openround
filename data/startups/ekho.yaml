@@ -32,6 +32,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "alt: round label = Other, amount_usd_m = 17.3, date = 2025-07-16, leads = [] (old source: https://news.google.com/rss/search?q=Ekho+vehicle+commerce+raised); Ekho post dated 2025-07-08 says '$17.3M in total funding, including a $15M Series A led by Activant Capital', so the round is recorded as the $15M Series A."
+  - "note: Individual angels named on the Ekho post (Steve Rayman, Ryan Davis, Billy Blaustein, Jimmy Douglas, Severin Hacker, Albert Cheng, Bob Meese, Jorge Mazal) not added as investors."
   - "note: YC page names Activant, JPMorgan Payments, Winnebago Industries and Y Combinator as 2025 investors. (https://www.ycombinator.com/companies/ekho)"
   - "note: No valuation stated in any source found (CB Insights blank; Seedtable paywalled). Company blog announces $17.3M raise. (https://ekho.com/blog/ekho-raises-17-3m-from-activant-jpmorgan-payments-winnebago-and-yc)"
 field_sources:
@@ -52,16 +54,19 @@ people:
     source: y-combinator
     confidence: high
 rounds:
-  - round: Other
-    date: 2025-07-16
-    amount_usd_m: 17.3
-    leads: []
-    investors:
+  - round: Series A
+    date: 2025-07-08
+    amount_usd_m: 15
+    leads:
       - activant-capital
+    investors:
       - jpmorgan-payments
       - winnebago-industries
       - y-combinator
-    source: motorcycle-powersports-news-2025-07
+      - riverpark-ventures
+      - westcott-investment-group
+      - funding-secured
+    source: ekho-series-a-2025-07
     confidence: medium
 programs:
   - program: y-combinator
@@ -87,10 +92,10 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  motorcycle-powersports-news-2025-07:
-    url: https://news.google.com/rss/search?q=Ekho+vehicle+commerce+raised
-    title: Ekho Raises $17.3 Million to Power the Future of Vehicle Commerce
-    publisher: Motorcycle & Powersports News
-    kind: press
-    published: 2025-07-16
-    retrieved: 2026-11-18
+  ekho-series-a-2025-07:
+    url: https://ekho.com/blog/ekho-raises-17-3m-from-activant-jpmorgan-payments-winnebago-and-yc
+    title: Ekho raises $17.3M from Activant, JPMorgan Payments, Winnebago and YC
+    publisher: Ekho
+    kind: company
+    published: 2025-07-08
+    retrieved: 2026-11-29

@@ -23,6 +23,9 @@ last_verified: 2026-11-17
 source: "r"
 confidence: "medium"
 review:
+  - "alt: Series A (2025) date = 2025-06-16 (old source: Fierce Healthcare https://www.fiercehealthcare.com/ai-and-machine-learning/ellipsis-health-banks-45m-ai-care-manager-backed-salesforce-khosla-ventures, not opened, 403); PR Newswire release dated 2025-06-12 names Salesforce, Khosla Ventures and CVS Health Ventures as leads."
+  - "alt: 2021 round label = Other, date = 2021-09-02, leads = [] (old source: https://news.google.com/rss/search?q=Ellipsis+Health+raises); PR Newswire release dated 2021-08-31 states Series A led by SJF Ventures."
+  - "note: Not added as investors (name not clearly matching an existing file or individuals): Collier, E12 (2025 round); Luminous Ventures (2021 round, existing file is Luminous VC); angels Akhil Paul, Divesh Makan, Gary Loveman, Helmy Eltoukhy, Joanne Bradford, Richard Socher, Ricardo Villela Marino."
   - "note: Nov 2026 headlines: Ellipsis Health acquires Kouper Health (Ellipsis is acquirer; no status change). (https://news.google.com/rss/search?q=Ellipsis+Health+raises)"
   - "note: Headline seen in Google News feed only; leads/investors/series not read. (https://news.google.com/rss/search?q=Ellipsis+Health+raises)"
   - "note: Founded year not stated; about page says Founded in San Francisco. (https://www.ellipsishealth.com/about)"
@@ -59,20 +62,33 @@ people:
     confidence: high
 rounds:
   - round: "Series A"
-    date: 2025-06-16
+    date: 2025-06-12
     amount_usd_m: 45
     leads:
       - "salesforce-ventures"
       - "khosla-ventures"
       - "cvs-health-ventures"
-    source: "r"
+    investors:
+      - mitsui-global-investments
+      - ame-cloud-ventures
+    source: prnewswire-ellipsis-2025-06
     confidence: "medium"
-  - round: Other
-    date: 2021-09-02
+  - round: Series A
+    date: 2021-08-31
     amount_usd_m: 26
-    leads: []
-    investors: []
-    source: mercom-capital-group-2021-09
+    leads:
+      - sjf-ventures
+    investors:
+      - able-partners
+      - alumni-ventures
+      - gaingels
+      - generator-ventures
+      - greycroft
+      - khosla-ventures
+      - time-ventures
+      - springtide-ventures
+      - what-if-ventures
+    source: prnewswire-ellipsis-2021-08
     confidence: medium
 sources:
   r:
@@ -88,10 +104,17 @@ sources:
     publisher: Ellipsis Health
     kind: company
     retrieved: 2026-11-18
-  mercom-capital-group-2021-09:
-    url: https://news.google.com/rss/search?q=Ellipsis+Health+raises
-    title: Ellipsis Health Raises $26 Million for Voice Biomarker App
-    publisher: Mercom Capital Group
-    kind: feed
-    published: 2021-09-02
-    retrieved: 2026-11-18
+  prnewswire-ellipsis-2025-06:
+    url: https://www.prnewswire.com/news-releases/ellipsis-health-unveils-sage-the-emotionally-intelligent-ai-care-manager-backed-by-45m-from-salesforce-khosla-ventures-and-cvs-ventures-302479581.html
+    title: Ellipsis Health unveils Sage, the emotionally intelligent AI care manager, backed by $45M from Salesforce, Khosla Ventures and CVS Ventures
+    publisher: PR Newswire
+    kind: press
+    published: 2025-06-12
+    retrieved: 2026-11-29
+  prnewswire-ellipsis-2021-08:
+    url: https://www.prnewswire.com/news-releases/ellipsis-health-secures-26-million-in-series-a-funding-to-harness-the-unique-power-of-voice-to-pioneer-a-new-clinical-standard-in-mental-health-care-301366217.html
+    title: Ellipsis Health secures $26 million in Series A funding to harness the unique power of voice to pioneer a new clinical standard in mental health care
+    publisher: PR Newswire
+    kind: press
+    published: 2021-08-31
+    retrieved: 2026-11-29

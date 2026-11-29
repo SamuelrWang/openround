@@ -35,6 +35,9 @@ found_via:
     url: https://www.generalcatalyst.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "alt: 2024-10-07 round label = Other, leads = [] (old source: https://news.google.com/rss/search?q=Eleanor+Health+raised+series); BHB page states Series D equity round led by General Catalyst."
+  - "alt: Series C date = 2022-04-12 (old source: https://news.google.com/rss/search?q=Eleanor+Health+raised+series); BHB page byline dated 2022-04-07; leads General Catalyst, investors added from that page."
+  - "note: removed Other 2024-02-26 $22M round (Samuel 2026-11-29): the 22M appears only as a February 2024 SEC filing showing 22M secured of the targeted 30M Series D (per BHB), so it is part of the Series D, not a separate round; no page opened states it as its own round."
   - "note: Founded year not found on any page opened. (https://www.eleanorhealth.com/about)"
   - "note: Founding year and HQ not found on pages opened. (https://www.eleanorhealth.com/meet-the-team)"
   - "note: Series C $50M led by General Catalyst April 2022; multiples.vc dates it Jan 2023 (not used). (https://www.businesswire.com/news/home/20220407005715/en/Eleanor-Health-Raises-50-Million-to-Combat-Historic-Mental-Health-Crisis-and-Expand-Proven-Value-Based-Care-Model-for-Addiction-and-Mental-Health/)"
@@ -70,27 +73,30 @@ people:
     source: marketscreener
     confidence: medium
 rounds:
-  - round: Other
+  - round: Series D
     date: 2024-10-07
     amount_usd_m: 30
-    leads: []
-    investors: []
-    source: fierce-healthcare-2022-04
-    confidence: medium
-  - round: Other
-    date: 2024-02-26
-    amount_usd_m: 22
-    leads: []
-    investors: []
-    source: fierce-healthcare-2022-04
+    leads:
+      - general-catalyst
+    investors:
+      - town-hall-ventures
+      - echo-health-ventures
+      - northpond-ventures
+      - rethink-impact
+      - emerson-collective
+    source: bhbusiness-eleanor-2024-10
     confidence: medium
   - round: Series C
-    date: 2022-04-12
+    date: 2022-04-07
     amount_usd_m: 50
     leads:
       - general-catalyst
-    investors: []
-    source: fierce-healthcare-2022-04
+    investors:
+      - warburg-pincus
+      - town-hall-ventures
+      - northpond-ventures
+      - rethink-impact
+    source: bhbusiness-eleanor-2022-04
     confidence: medium
 sources:
   eleanorhealth-com:
@@ -99,13 +105,20 @@ sources:
     publisher: eleanorhealth.com
     kind: company
     retrieved: 2026-11-18
-  fierce-healthcare-2022-04:
-    url: https://news.google.com/rss/search?q=Eleanor+Health+raised+series
-    title: General Catalyst leads addiction startup Eleanor Health's $50M series C
-    publisher: Fierce Healthcare
+  bhbusiness-eleanor-2022-04:
+    url: https://bhbusiness.com/?p=3407
+    title: https://bhbusiness.com/?p=3407
+    publisher: Behavioral Health Business
     kind: press
-    published: 2022-04-12
-    retrieved: 2026-11-18
+    published: 2022-04-07
+    retrieved: 2026-11-29
+  bhbusiness-eleanor-2024-10:
+    url: https://bhbusiness.com/2024/10/07/value-based-sud-company-eleanor-health-raises-30m/
+    title: Value-based SUD company Eleanor Health raises $30M
+    publisher: Behavioral Health Business
+    kind: press
+    published: 2024-10-07
+    retrieved: 2026-11-29
   eleanor-health:
     url: https://www.eleanorhealth.com/meet-the-team
     title: https://www.eleanorhealth.com/meet-the-team

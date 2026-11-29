@@ -35,6 +35,7 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "alt: Seed leads = [] (old source: https://news.google.com/rss/search?q=Edison+Scientific+raises); SiliconANGLE page names Triatomic Capital and Spark Capital as leads (plus an unnamed US institutional biotech investor) and lists Pillar VC, Susa Ventures, Striker Venture Partners, Hawktail Management, Olive Tree Capital Advisors as other investors."
   - "note: FutureHouse spinout (Tech Funding News). Lead investors not named in the feeds seen. (https://news.google.com/rss/search?q=Edison+Scientific+raises)"
   - "note: Founded year/HQ not stated; FutureHouse non-profit began 2023, Edison is its spinout. (https://edisonscientific.com/team)"
   - "note: Reported ~$250M valuation, pre/post not stated. (https://www.caproasia.com/2025/12/19/united-states-futurehouse-spinout-ai-commercial-startup-edison-scientific-raised-70-million-in-seed-funding-at-250-million-valuation-futurehouse-co-founded-in-2023-as-non-profit-ai-research-lab-by/)"
@@ -62,11 +63,16 @@ rounds:
   - round: Seed
     date: 2025-12-18
     amount_usd_m: 70
-    leads: []
-    investors:
+    leads:
       - spark-capital
       - triatomic-capital
-    source: endpoints-news
+    investors:
+      - pillar-vc
+      - susa-ventures
+      - striker-venture-partners
+      - hawktail
+      - olive-tree-capital
+    source: siliconangle-edison-2025-12
     confidence: medium
 sources:
   edisonscientific-com:
@@ -75,12 +81,13 @@ sources:
     publisher: edisonscientific.com
     kind: company
     retrieved: 2026-11-18
-  endpoints-news:
-    url: https://news.google.com/rss/search?q=Edison+Scientific+raises
-    title: FutureHouse spinoff Edison raises $70M seed for its AI-doing-science platform
-    publisher: Endpoints News
+  siliconangle-edison-2025-12:
+    url: https://siliconangle.com/2025/12/18/edison-scientific-raises-70m-build-autonomous-ai-scientists-research
+    title: Edison Scientific raises $70M to build autonomous AI scientists for research
+    publisher: SiliconANGLE
     kind: press
-    retrieved: 2026-11-18
+    published: 2025-12-18
+    retrieved: 2026-11-29
   edison-scientific:
     url: https://edisonscientific.com/team
     title: https://edisonscientific.com/team

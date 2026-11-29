@@ -26,6 +26,9 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "alt: 2023 round date = 2023-01-30 (old source: https://news.google.com/rss/search?q=Eden+Farm+Indonesia+raises); TechNode page dated 2023-01-31 calls it a 'Pre-Series B bridge round', kept as Other. Led by TMI, AppWorks and AC Ventures per page."
+  - "alt: 2021 round label = Other, date = 2021-11-07, leads = [] (old source: https://news.google.com/rss/search?q=Eden+Farm+Indonesia+raises); TechNode page dated 2021-11-08 states Series A co-led by AppWorks and AC Ventures."
+  - "alt: Seed date = 2019-09-05, investors = y-combinator (old source: https://news.google.com/rss/search?q=Eden+Farm+Indonesia+raises); DealStreetAsia page dated 2019-09-03 names only Global Founders Capital as lead, no other investors visible (body behind registration wall). YC participation stays under programs."
   - one_liner_from_directory
   - needs description
   - "note: YC page states founded 2017 and website https://edenfarm.id/; recorded founded 2019 (batch basis). (https://www.ycombinator.com/companies/eden-farm)"
@@ -54,28 +57,42 @@ people:
     confidence: high
 rounds:
   - round: Other
-    date: 2023-01-30
+    date: 2023-01-31
     amount_usd_m: 13.5
-    leads: []
-    investors:
+    leads:
+      - telkomsel-mitra-inovasi
+      - appworks
       - ac-ventures
-    source: tech-in-asia-2019-09
+    investors:
+      - decart-ventures
+      - fubon-capital
+      - trihill
+      - ocbc-nisp-ventura
+      - nakhla-ventures
+      - capria-ventures
+    source: technode-edenfarm-2023-01
     confidence: medium
-  - round: Other
-    date: 2021-11-07
+  - round: Series A
+    date: 2021-11-08
     amount_usd_m: 19
-    leads: []
-    investors: []
-    source: tech-in-asia-2019-09
+    leads:
+      - appworks
+      - ac-ventures
+    investors:
+      - trihill
+      - ocbc-ventures
+      - investible
+      - corin-capital
+      - global-founders-capital
+    source: technode-edenfarm-2021-11
     confidence: medium
   - round: Seed
-    date: 2019-09-05
+    date: 2019-09-03
     amount_usd_m: 1.7
-    leads: []
-    investors:
+    leads:
       - global-founders-capital
-      - y-combinator
-    source: tech-in-asia-2019-09
+    investors: []
+    source: dealstreetasia-eden-farm-2019-09
     confidence: medium
 programs:
   - program: y-combinator
@@ -95,13 +112,27 @@ sources:
     publisher: ycombinator.com
     kind: database
     retrieved: 2026-11-18
-  tech-in-asia-2019-09:
-    url: https://news.google.com/rss/search?q=Eden+Farm+Indonesia+raises
-    title: Agritech startup Eden Farm bags $1.7m from Global Founders, Y Combinator, others
-    publisher: Tech in Asia
+  dealstreetasia-eden-farm-2019-09:
+    url: https://media.dealstreetasia.com/stories/eden-farm-seed-round-global-founders-capital-152178
+    title: Indonesian startup Eden Farm closes $1.7m seed round led by Global Founders Capital
+    publisher: DealStreetAsia
     kind: press
-    published: 2019-09-05
-    retrieved: 2026-11-18
+    published: 2019-09-03
+    retrieved: 2026-11-29
+  technode-edenfarm-2023-01:
+    url: https://technode.global/2023/01/31/indonesias-edenfarm-raises-13-5m-funding-led-by-tmi-appworks-ac-ventures/
+    title: Indonesia's EdenFarm raises $13.5M funding led by TMI, AppWorks, AC Ventures
+    publisher: TechNode Global
+    kind: press
+    published: 2023-01-31
+    retrieved: 2026-11-29
+  technode-edenfarm-2021-11:
+    url: https://technode.global/2021/11/08/indonesias-eden-farm-closes-19m-series-a-financing-from-appworks-and-ac-ventures-to-scale-up-its-food-ecosystem/
+    title: Indonesia's Eden Farm closes $19M Series A financing from AppWorks and AC Ventures to scale-up its food ecosystem
+    publisher: TechNode Global
+    kind: press
+    published: 2021-11-08
+    retrieved: 2026-11-29
   edenfarm:
     url: https://www.edenfarm.id/blog/telkomsel's-tmi-leads-pre-series-b-funding-in-indonesia's-largest-agritech-platform-edenfarm/
     title: https://www.edenfarm.id/blog/telkomsel's-tmi-leads-pre-series-b-funding-in-indonesia's-largest-agritech-platform-edenfarm/

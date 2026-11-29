@@ -31,6 +31,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "alt: 2021 round label = Other, date = 2021-07-29, amount_usd_m = 21, investors = globo-ventures, igah-ventures (old source: https://news.google.com/rss/search?q=EmCasa+raises+Brazil+real+estate); InfoMoney page dated 2021-07-21 states a R$110M Series B with no USD figure, so the USD amount was dropped; it names no lead (startups.com.br names Globo Ventures as lead, Igah Ventures as co-lead)."
+  - "alt: 2020-09-25 round source = Contxto Google News search (old source: https://news.google.com/rss/search?q=EmCasa+raises+Brazil+real+estate); Global Private Capital page states BRL 20M (about USD 3.5M), no round label."
   - "note: No founders, founding year or HQ address on company site or /sobre; site says '+7' years of experience. (https://www.emcasa.com/sobre)"
   - "note: Founded conflict: 2017 (Gustavo Vaz launched, per search summary) vs 2018 (CB Insights, co-founders Lucas Cardozo and Gabriel Laet); Dealroom https://dealroom.co/companies/emcasa/. Caplight also lists Jan 2018 $1M (Canary, Pear) and Dec 2018 Series A. (https://www.caplight.com/company/emcasa)"
   - "note: R$20M (~US$3.5M per Contxto/Global Private Capital https://www.globalprivatecapital.org/?p=24141) (https://www.globalprivatecapital.org/?p=24141)"
@@ -60,14 +62,19 @@ people:
     source: rio-times
     confidence: medium
 rounds:
-  - round: Other
-    date: 2021-07-29
-    amount_usd_m: 21
+  - round: Series B
+    date: 2021-07-21
     leads: []
     investors:
       - globo-ventures
       - igah-ventures
-    source: contxto-2020-09
+      - flybridge
+      - maya-capital
+      - monashees
+      - onevc
+      - pear-vc
+      - next-billion-ventures
+    source: infomoney-emcasa-2021-07
     confidence: medium
   - round: Other
     date: 2020-09-25
@@ -79,7 +86,7 @@ rounds:
       - pear-vc
       - next-billion-ventures
       - meli-fund
-    source: contxto-2020-09
+    source: globalprivatecapital-emcasa-2020-09
     confidence: medium
 sources:
   emcasa-com:
@@ -88,13 +95,20 @@ sources:
     publisher: emcasa.com
     kind: company
     retrieved: 2026-11-18
-  contxto-2020-09:
-    url: https://news.google.com/rss/search?q=EmCasa+raises+Brazil+real+estate
-    title: EmCasa closes US$3.5 million to consolidate real estate platform in Sao Paulo and Rio
-    publisher: Contxto
+  globalprivatecapital-emcasa-2020-09:
+    url: https://www.globalprivatecapital.org/?p=24141
+    title: https://www.globalprivatecapital.org/?p=24141
+    publisher: Global Private Capital
     kind: press
     published: 2020-09-25
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  infomoney-emcasa-2021-07:
+    url: https://www.infomoney.com.br/negocios/emcasa-site-de-imoveis-que-aposta-em-corretores-com-salario-fixo-recebe-r-110-milhoes/
+    title: EmCasa, site de imóveis que aposta em corretores com salário fixo, recebe R$ 110 milhões
+    publisher: InfoMoney
+    kind: press
+    published: 2021-07-21
+    retrieved: 2026-11-29
   bloomberg-linea:
     url: https://www.bloomberglinea.com/2021/11/23/brazilian-proptech-emcasa-expands-to-11-new-cities/
     title: https://www.bloomberglinea.com/2021/11/23/brazilian-proptech-emcasa-expands-to-11-new-cities/

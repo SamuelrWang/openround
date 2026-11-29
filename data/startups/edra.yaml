@@ -34,6 +34,8 @@ found_via:
     url: https://www.8vc.com/companies
     retrieved: 2026-11-17
 review:
+  - "alt: Series A leads = [], investors incl. hubspot-ventures (old source: https://news.google.com/rss/search?q=Edra+AI+raises+funding); Tech.eu page names Sequoia as lead with 8VC and A*, no HubSpot Ventures, so it was dropped from this round."
+  - "alt: EQT Ventures round date = 2026-11-17 (old source: https://news.google.com/rss/search?q=Edra+AI+raises+funding); Placera page says 16 November (year only in its URL), $10M from EQT Ventures, no round label stated, kept as Other."
   - wikidata_name_match
   - wikidata_name_match_would_drop_pre_2016
   - "note: edra.ai lists Sequoia, 8VC and A* as backers. Founders Eugen Alpeza and Yannis Karamanlakis (ex-Palantir) per Sequoia post. Founded year not stated. (https://sequoiacap.com/article/partnering-with-edra-context-for-agents-at-scale/)"
@@ -62,22 +64,21 @@ people:
     confidence: medium
 rounds:
   - round: Other
-    date: 2026-11-17
+    date: 2026-11-16
     amount_usd_m: 10
     leads: []
     investors:
       - eqt-ventures
-    source: tech-eu
+    source: placera-edra-eqt-2026-11
     confidence: medium
   - round: Series A
     date: 2026-03-19
     amount_usd_m: 30
-    leads: []
-    investors:
+    leads:
       - sequoia-capital
+    investors:
       - 8vc
       - a
-      - hubspot-ventures
     source: tech-eu
     confidence: medium
 sources:
@@ -88,11 +89,19 @@ sources:
     kind: company
     retrieved: 2026-11-18
   tech-eu:
-    url: https://news.google.com/rss/search?q=Edra+AI+raises+funding
+    url: https://tech.eu/2026/03/19/edra-raises-309m-series-a-to-turn-enterprise-data-into-self-improving-ai-agents/
     title: Sequoia-backed Edra raises $30M Series A to turn enterprise data into self-improving AI agents
     publisher: Tech.eu
     kind: press
-    retrieved: 2026-11-18
+    published: 2026-03-19
+    retrieved: 2026-11-29
+  placera-edra-eqt-2026-11:
+    url: https://www.placera.se/telegram/eqt-eqt-ventures-investerar-10-miljoner-dollar-i-ai-bolaget-edra-20261116
+    title: EQT Ventures investerar 10 miljoner dollar i AI-bolaget Edra
+    publisher: Placera
+    kind: press
+    published: 2026-11-16
+    retrieved: 2026-11-29
   yespress:
     url: https://yespress.io/edra.md
     title: https://yespress.io/edra.md

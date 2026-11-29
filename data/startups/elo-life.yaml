@@ -31,6 +31,8 @@ found_via:
     url: https://www.dcvc.com/companies
     retrieved: 2026-11-17
 review:
+  - "alt: 2024-01-24 round label = Other, leads = [], investors = [] (old source: https://news.google.com/rss/search?q=%22Elo+Life%22+raised+financing); TechCrunch page calls it a Series A extension (Series A2), jointly led by DCVC Bio and Novo Holdings; recorded as Series A."
+  - "alt: 2023-02-15 Series A leads = [] (old source: https://news.google.com/rss/search?q=%22Elo+Life%22+raised+financing); PR Newswire release says led by existing investors AccelR8, Novo Holdings and DCVC Bio."
   - "note: vegconomist headline gives $24.7M for the Series A vs $24.5M in AgFunder/Food Dive; recorded $24.5M. Round name of the 2024 raise not stated in headline. Leads/investors not in feed. (https://news.google.com/rss/search?q=%22Elo+Life%22+raised+financing)"
   - "note: No founders or founding year stated on pages opened. (https://elolife.com/who-we-are/)"
   - "note: Spun out of Precision BioSciences in 2021 per search snippets; follow-on Series A2 $20.5M brings total to $45M. (https://fooddive.com/news/elo-life-systems-molecular-farming-monk-fruit-banana/642909)"
@@ -63,22 +65,27 @@ people:
     source: elo-life-systems
     confidence: high
 rounds:
-  - round: Other
+  - round: Series A
     date: 2024-01-24
     amount_usd_m: 20.5
-    leads: []
-    investors: []
-    source: agfundernews-via-google-news
+    leads:
+      - dcvc-bio
+      - novo-holdings
+    investors:
+      - hanwha-next-generation-opportunity-fund
+      - accelr8
+      - alexandria-venture-investments
+    source: techcrunch-elo-life-2024-01
     confidence: medium
   - round: Series A
     date: 2023-02-15
     amount_usd_m: 24.5
-    leads: []
-    investors:
+    leads:
       - accelr8
       - novo-holdings
       - dcvc-bio
-    source: agfundernews-via-google-news
+    investors: []
+    source: prnewswire-elo-life-2023-02
     confidence: medium
 sources:
   elolife-com:
@@ -93,12 +100,20 @@ sources:
     publisher: Elo Life Systems
     kind: company
     retrieved: 2026-11-18
-  agfundernews-via-google-news:
-    url: https://news.google.com/rss/search?q=%22Elo+Life%22+raised+financing
-    title: Elo Life Systems raises $24.5m to support new sweetener, disease-resistant Cavendish banana (AgFunderNews headline)
-    publisher: AgFunderNews via Google News
+  prnewswire-elo-life-2023-02:
+    url: https://prnewswire.com/news-releases/elo-life-systems-closes-series-a-round-raising-a-total-of-24-5-million-achieves-strategic-milestones-with-its-natural-sweetener-and-appoints-independent-board-member-301747047.html
+    title: Elo Life Systems closes Series A round raising a total of $24.5 million
+    publisher: PR Newswire
     kind: press
-    retrieved: 2026-11-18
+    published: 2023-02-15
+    retrieved: 2026-11-29
+  techcrunch-elo-life-2024-01:
+    url: https://techcrunch.com/2024/01/24/elo-life-systems-20-5m-monk-fruit-sweetener-food-tech
+    title: https://techcrunch.com/2024/01/24/elo-life-systems-20-5m-monk-fruit-sweetener-food-tech
+    publisher: TechCrunch
+    kind: press
+    published: 2024-01-24
+    retrieved: 2026-11-29
   wral-techwire:
     url: https://wraltechwire.com/2023/02/15/thats-sweet-durham-food-tech-startup-elo-life-systems-lands-24-5m/
     title: Durham food tech startup Elo Life Systems lands $24.5M
