@@ -34,6 +34,7 @@ found_via:
 review:
   - "not promoted: pre-2016 (founded 2015)"
   - "not promoted: no inclusion signal"
+  - "note: Search snippets (unopened, databases) mention a Dec 2025 debt round of about $140M (Neuberger Berman) and a 2017 $6M round led by Santander InnoVentures and ITOCHU; not recorded. Database totals conflict (ZoomInfo about $347M, CB Insights $589.42M); none used. (https://www.cbinsights.com/company/payjoy/financials)"
 field_sources:
   founded: payjoy
   description: payjoy
@@ -56,13 +57,46 @@ people:
     founder: false
     source: payjoy
     confidence: high
+  - person: bill-yialamas
+    role: Chief Financial Officer
+    founder: false
+    source: payjoy
+    confidence: high
+  - person: nick-zakrasek
+    role: President, Product Development
+    founder: false
+    source: payjoy
+    confidence: high
 rounds:
+  - round: Series C
+    date: 2023-09-05
+    amount_usd_m: 150
+    leads:
+      - warburg-pincus
+    investors:
+      - invus
+      - citi-ventures
+      - union-square-ventures
+      - greylock
+    source: payjoy-funding-2023-09
+    confidence: high
+  - round: Debt
+    date: 2023-09-05
+    amount_usd_m: 210
+    leads:
+      - citi
+    investors: []
+    source: payjoy-funding-2023-09
+    confidence: high
   - round: Series B
     date: 2019-05-23
     amount_usd_m: 20
-    leads: []
-    investors: []
-    source: reuters-via-google-news-2019-05
+    leads:
+      - greylock
+    investors:
+      - core-innovation-capital
+      - union-square-ventures
+    source: global-venturing-2019-05
     confidence: medium
 sources:
   payjoy-com:
@@ -77,6 +111,20 @@ sources:
     publisher: PayJoy
     kind: company
     retrieved: 2026-11-18
+  payjoy-funding-2023-09:
+    url: https://new-live-upstream.payjoy.com/press/payjoy-announces-360m-in-funding-to-support-growth
+    title: PayJoy Announces $360M in Funding to Support Growth
+    publisher: PayJoy
+    kind: company
+    published: 2023-09-05
+    retrieved: 2026-11-28
+  global-venturing-2019-05:
+    url: https://globalventuring.com/blog/2019/05/23/payjoy-calls-in-20m/?format=md
+    title: PayJoy calls in $20m
+    publisher: Global Venturing
+    kind: press
+    published: 2019-05-23
+    retrieved: 2026-11-28
   reuters-via-google-news-2019-05:
     url: https://news.google.com/rss/search?q=PayJoy+raises
     title: U.S. smartphone financing tech startup PayJoy raises $20 million

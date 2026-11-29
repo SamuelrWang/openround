@@ -40,14 +40,19 @@ found_via:
     url: https://lsvp.com/companies/
     retrieved: 2026-11-17
 review:
-  - "note: Series B reported as $112M (company blog, others) vs $115M (Tech.eu). Recorded $115M. (https://payhawk.com/en-eu/blog/payhawk-raises-112-million-in-the-second-largest-series-b-in-central-and-eastern-europe)"
+  - "note: Series B reported as $112M (company blog, others) vs $115M (Tech.eu). Recorded $112M from the company's own announcement (merge 2026-11-28); the 2022 extension post calls the first tranche $115M. (https://payhawk.com/en-eu/blog/payhawk-raises-112-million-in-the-second-largest-series-b-in-central-and-eastern-europe)"
+  - "alt: round Series B 2021-11-23 amount_usd_m = 115 (https://tech.eu/brief/payhawk-continues-to-spread-its-wings-raises-112-million-in-new-capital/)"
+  - "alt: round Series C 2026-11-18 lead = goldman-sachs (https://tech.eu/2026/11/18/goldman-sachs-leads-280m-funding-round-in-payhawk)"
+  - "note: Series C is subject to customary regulatory approvals per the press release; the $2B valuation basis (pre/post) is not stated. (https://am.gs.com/en-int/advisors/news/press-release/2026/payhawk-series-c-investment-goldman-sachs-alternatives)"
+  - "note: Series A of $20M (about seven months before Nov 2021) is mentioned without lead or date, and snippets disagree on the lead (QED vs Greenoaks); not recorded. (https://payhawk.com/blog/payhawk-raises-112-million-in-the-second-largest-series-b-in-central-and-eastern-europe)"
+  - "note: A search snippet says the leadership page lists Konstantin Dzhengozov (also spelled Djengozov) as co-founder and CFO; the team page opened did not list him, so not recorded. (https://payhawk.com/team)"
   - "note: Valuations: $570M (Series B, 2021) and $1B (extension, 2022) stated without pre/post basis; not placed on rounds. (https://ffnews.com/newsarticle/payhawk-becomes-first-ever-bulgarian-unicorn-after-raising-100m/)"
   - "note: Series C valuation $2bn stated without basis. BusinessCloud gives GBP figures (GBP213M, GBP1.5bn). (https://businesscloud.co.uk/news/londons-payhawk-valued-at-1-5bn-by-fresh-funding/)"
   - "note: Series C subject to standard regulatory approvals per search coverage. (https://www.finextra.com/newsarticle/48775/goldman-sachs-leads-280m-series-c-for-payhawk)"
 field_sources:
   founded: payhawk
-  valuation_usd_m: tech-eu-2026-11
-  total_raised_usd_m: tech-eu-2026-11
+  valuation_usd_m: gsam-series-c
+  total_raised_usd_m: gsam-series-c
   description: payhawk
   hq: payhawk
   links.careers: payhawk-com
@@ -80,12 +85,22 @@ people:
     founder: false
     source: payhawk
     confidence: high
+  - person: radoslav-georgiev
+    role: Chief Efficiency Officer
+    founder: false
+    source: payhawk-team
+    confidence: high
+  - person: maor-fishman
+    role: General Counsel
+    founder: false
+    source: payhawk-team
+    confidence: high
 rounds:
   - round: Series C
     date: 2026-11-18
     amount_usd_m: 280
     leads:
-      - goldman-sachs
+      - growth-equity-at-goldman-sachs-alternatives
     investors:
       - qed
       - greenoaks
@@ -96,8 +111,10 @@ rounds:
       - cogito-capital
       - invus
       - inveready
-    source: tech-eu-2026-11
-    confidence: medium
+      - tomas-okmanas
+      - didac-lee
+    source: gsam-series-c
+    confidence: high
   - round: Series B
     date: 2022-03-01
     amount_usd_m: 100
@@ -108,18 +125,23 @@ rounds:
       - endeavor-catalyst
       - hubspot-ventures
       - jigsaw-vc
-    source: ff-news-2022-03
-    confidence: medium
+      - greenoaks
+      - qed-investors
+      - bek-ventures
+    source: payhawk-series-b-ext
+    confidence: high
   - round: Series B
     date: 2021-11-23
-    amount_usd_m: 115
+    amount_usd_m: 112
     leads:
       - greenoaks
     investors:
       - qed-investors
       - earlybird-digital-east
-    source: tech-eu-2021-11
-    confidence: medium
+      - eleven-ventures
+      - bek-ventures
+    source: payhawk-series-b
+    confidence: high
 sources:
   payhawk-com:
     url: https://payhawk.com/en-us
@@ -133,6 +155,33 @@ sources:
     publisher: Payhawk
     kind: company
     retrieved: 2026-11-18
+  payhawk-team:
+    url: https://payhawk.com/team
+    title: https://payhawk.com/team
+    publisher: Payhawk
+    kind: company
+    retrieved: 2026-11-28
+  gsam-series-c:
+    url: https://am.gs.com/en-int/advisors/news/press-release/2026/payhawk-series-c-investment-goldman-sachs-alternatives
+    title: Payhawk Series C investment, Goldman Sachs Alternatives
+    publisher: Goldman Sachs Asset Management
+    kind: company
+    published: 2026-11-18
+    retrieved: 2026-11-28
+  payhawk-series-b-ext:
+    url: https://payhawk.com/blog/payhawk-becomes-first-ever-bulgarian-unicorn-after-raising-100m-in-a-lightspeed-led-series-b-extension/
+    title: Payhawk becomes first ever Bulgarian unicorn after raising $100m in a Lightspeed-led Series B extension
+    publisher: Payhawk
+    kind: company
+    published: 2022-03-01
+    retrieved: 2026-11-28
+  payhawk-series-b:
+    url: https://payhawk.com/blog/payhawk-raises-112-million-in-the-second-largest-series-b-in-central-and-eastern-europe
+    title: Payhawk raises $112 million in the second largest Series B in Central and Eastern Europe
+    publisher: Payhawk
+    kind: company
+    published: 2021-11-23
+    retrieved: 2026-11-28
   tech-eu-2026-11:
     url: https://tech.eu/2026/11/18/goldman-sachs-leads-280m-funding-round-in-payhawk
     title: https://tech.eu/2026/11/18/goldman-sachs-leads-280m-funding-round-in-payhawk
