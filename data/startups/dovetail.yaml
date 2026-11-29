@@ -38,6 +38,7 @@ found_via:
     url: https://www.accel.com/companies
     retrieved: 2026-11-17
 review:
+  - "alt: Series A date = 2022-01-20 (old source: https://news.google.com/rss/search?q=Dovetail+customer+insights+raises+Series); TechCrunch dated 2022-01-19, names Accel as lead and no other investors"
   - "note: Series A amount conflict: FinSMEs $63M vs Startup Daily/SmartCompany $87M (likely AUD vs USD, unconfirmed). Used $63M. (https://news.google.com/rss/search?q=Dovetail+customer+insights+raises+Series)"
   - "note: Aug 2021 raise of $5M AUD (Business Wire) not recorded as USD round; Reuters 2022-01-19: valued $700M, currency/basis unstated. (https://news.google.com/rss/search?q=Dovetail+customer+insights+raises+Series)"
   - "note: Headline says 'north of $700M'; 700 is the stated floor (https://www.businesswire.com/news/home/20220119005269/en/Customer-Research-Platform-Dovetail-Valued-North-of-700-Million-Following-63-Million-Series-A-Led-by-Accel)"
@@ -64,20 +65,23 @@ people:
     confidence: medium
 rounds:
   - round: Series A
-    date: 2022-01-20
+    date: 2022-01-19
     amount_usd_m: 63
-    leads: []
+    leads:
+      - accel
     investors: []
-    source: newswire-com-2020-02
-    confidence: medium
+    source: techcrunch-2022-01
+    confidence: high
   - round: Seed
     date: 2020-02
     amount_usd_m: 4
     leads:
       - blackbird-ventures
-    investors: []
-    source: newswire-com-2020-02
-    confidence: medium
+    investors:
+      - felicis
+      - didier-elzinga
+    source: dovetail-blog-2020-02
+    confidence: high
 sources:
   dovetail-com:
     url: https://dovetail.com/
@@ -91,13 +95,20 @@ sources:
     publisher: Wikipedia
     kind: database
     retrieved: 2026-11-18
-  newswire-com-2020-02:
-    url: https://news.google.com/rss/search?q=Dovetail+customer+insights+raises+Series
-    title: Profitable Software Startup Dovetail Raises $4M in Seed Funding, Led by Blackbird Ventures
-    publisher: newswire.com
-    kind: press
+  dovetail-blog-2020-02:
+    url: https://dovetail.com/blog/why-we-raised-4m-seed-2020/
+    title: Why we raised a $4M seed round
+    publisher: dovetail.com
+    kind: company
     published: 2020-02
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  techcrunch-2022-01:
+    url: https://techcrunch.com/2022/01/19/dovetail-raises-63m-to-grow-its-researcher-focused-software-business/
+    title: Dovetail raises $63M to grow its researcher-focused software business
+    publisher: TechCrunch
+    kind: press
+    published: 2022-01-19
+    retrieved: 2026-11-29
   business-wire:
     url: https://www.businesswire.com/news/home/20220119005269/en/Customer-Research-Platform-Dovetail-Valued-North-of-700-Million-Following-63-Million-Series-A-Led-by-Accel
     title: https://www.businesswire.com/news/home/20220119005269/en/Customer-Research-Platform-Dovetail-Valued-North-of-700-Million-Following-63-Million-Series-A-Led-by-Accel

@@ -34,6 +34,9 @@ last_verified: 2026-11-17
 source: rd
 confidence: medium
 review:
+  - "alt: Series D 2021 lead/investors = blackrock (lead), global-reserve-group (old source: https://venturebeat.com/business/dragos-raises-200m-to-protect-industrial-customers-from-cyberattacks); VentureBeat names neither, only Koch Disruptive Technologies as lead"
+  - "alt: 2018 round date = 2018-11-14 (old source: https://news.google.com/rss/search?q=Dragos+raised); SecurityWeek page dated November 15, 2018, Fortune (https://fortune.com/2018/11/14/dragos-raise-funding-venture-capital-energy-grid-security/) dated 2018-11-14"
+  - "alt: 2017 round investors = datatribe only (old source: https://news.google.com/rss/search?q=Dragos+raised); CyberScoop names Energy Impact Partners, Allegis Capital and DataTribe as leads"
   - "note: Accenture announced 2026-06-18 it will acquire a majority stake in Dragos (combined ~$4.175B with runZero and NetRise); expected close Aug/Sep 2026, closing not confirmed. Status left as is. (https://fintech.global/2026/06/19/accenture-acquires-dragos-in-4-17bn-ot-security-bet/)"
   - "note: Existing total $440M vs SecurityWeek $360M after the 2021 round (before the 2023 extension). (https://www.securityweek.com/dragos-becomes-first-industrial-cybersecurity-unicorn-after-raising-200-million/)"
   - "note: Valuation $1.7B per press release, basis not stated."
@@ -94,13 +97,12 @@ rounds:
     source: rd
     confidence: medium
   - round: Series D
-    date: 2021-10
+    date: 2021-10-28
     amount_usd_m: 200
     valuation_usd_m: 1700
     valuation_basis: post
     leads:
       - koch-disruptive-technologies
-      - blackrock
     investors:
       - emerson
       - hewlett-packard-enterprise
@@ -110,35 +112,46 @@ rounds:
       - energy-impact-partners
       - national-grid-partners
       - schweitzer-engineering-labs
-      - global-reserve-group
       - rockwell-automation
     source: d
-    confidence: medium
-  - round: Other
+    confidence: high
+  - round: Series C
     date: 2020-12-08
     amount_usd_m: 110
-    leads: []
-    investors:
-      - koch-disruptive-technologies
-      - aramco-ventures
+    leads:
       - national-grid-partners
-    source: cyberscoop-2020-12
-    confidence: medium
-  - round: Other
-    date: 2018-11-14
+      - koch-disruptive-technologies
+    investors:
+      - aramco-ventures
+      - hewlett-packard-enterprise
+      - allegis-cyber
+      - canaan-partners
+      - datatribe
+      - energy-impact-partners
+      - schweitzer-engineering-labs
+    source: securityweek-2020-12
+    confidence: high
+  - round: Series B
+    date: 2018-11-15
     amount_usd_m: 37
-    leads: []
-    investors: []
-    source: cyberscoop-2020-12
-    confidence: medium
-  - round: Other
+    leads:
+      - canaan-partners
+    investors:
+      - emerson
+      - national-grid-partners
+      - schweitzer-engineering-labs
+    source: securityweek-2018-11
+    confidence: high
+  - round: Series A
     date: 2017-08-14
     amount_usd_m: 10
-    leads: []
-    investors:
+    leads:
+      - energy-impact-partners
+      - allegis-capital
       - datatribe
-    source: cyberscoop-2020-12
-    confidence: medium
+    investors: []
+    source: cyberscoop-2017-08
+    confidence: high
 sources:
   rd:
     url: https://techcrunch.com/2023/09/18/dragos-raises-74m-to-secure-industrial-control-systems/amp
@@ -166,13 +179,27 @@ sources:
     publisher: Dragos
     kind: company
     retrieved: 2026-11-18
-  cyberscoop-2020-12:
-    url: https://news.google.com/rss/search?q=Dragos+raised
-    title: "CyberScoop via Google News: Dragos raises $110 million from Koch Industries, Saudi Aramco, National Grid investment arms"
-    publisher: CyberScoop
+  securityweek-2020-12:
+    url: https://www.securityweek.com/industrial-cybersecurity-firm-dragos-raises-110-million/
+    title: Industrial Cybersecurity Firm Dragos Raises $110 Million
+    publisher: SecurityWeek
     kind: press
     published: 2020-12-08
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  securityweek-2018-11:
+    url: https://www.securityweek.com/industrial-cybersecurity-firm-dragos-raises-37-million/
+    title: Industrial Cybersecurity Firm Dragos Raises $37 Million
+    publisher: SecurityWeek
+    kind: press
+    published: 2018-11-15
+    retrieved: 2026-11-29
+  cyberscoop-2017-08:
+    url: https://cyberscoop.com/dragos-series-a-round-cybersecurity-ics/
+    title: ICS-focused cybersecurity startup Dragos raises $10M to protect electric grid
+    publisher: CyberScoop
+    kind: press
+    published: 2017-08-14
+    retrieved: 2026-11-29
   dragos-3:
     url: https://www.dragos.com/about/
     title: https://www.dragos.com/about/

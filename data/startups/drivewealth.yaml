@@ -30,6 +30,8 @@ found_via:
     url: https://www.accel.com/companies
     retrieved: 2026-11-17
 review:
+  - "note: Series C page names 'Fidelity International Strategic Ventures' as new investor; mapped to fidelity-international. (https://www.wilmerhale.com/en/insights/news/20201027-wilmerhale-represents-drivewealth-in-56-7-million-series-c-funding)"
+  - "alt: 2018-04-04 round label = Other (old source: https://news.google.com/rss/search?q=DriveWealth+raises+funding); FinTech Global states Series B"
   - "note: Founded year not found this session. (https://news.google.com/rss/search?q=DriveWealth+raises+funding)"
   - "note: PR Newswire $2.85B valuation, Reuters nearly $3B; pre/post not stated. Investors not read. (https://news.google.com/rss/search?q=DriveWealth+raises+funding)"
   - "note: Business Insider 2020-12-04 says Point72 Ventures led (https://news.google.com/rss/search?q=DriveWealth+raises+funding)"
@@ -53,10 +55,10 @@ rounds:
   - round: Series D
     date: 2021-08-20
     amount_usd_m: 450
-    leads: []
-    investors:
+    leads:
       - insight-partners
       - accel
+    investors:
       - greyhound-capital
       - softbank-vision-fund-2
       - fidelity-international
@@ -64,22 +66,32 @@ rounds:
       - ftx
       - flight-deck
       - point72-ventures
-    source: pr-newswire-2021-08
-    confidence: medium
+    source: insight-partners-2021-08
+    confidence: high
   - round: Series C
     date: 2020-10-27
     amount_usd_m: 56.7
-    leads: []
-    investors: []
-    source: pr-newswire-2021-08
-    confidence: medium
-  - round: Other
+    leads:
+      - point72-ventures
+    investors:
+      - raptor-group
+      - sbi-holdings
+      - route-66-ventures
+      - mouro-capital
+      - fidelity-international
+    source: wilmerhale-2020-10
+    confidence: high
+  - round: Series B
     date: 2018-04-04
     amount_usd_m: 21
-    leads: []
-    investors: []
-    source: pr-newswire-2021-08
-    confidence: medium
+    leads:
+      - raptor-group
+      - sbi-holdings
+      - point72-ventures
+    investors:
+      - route-66-ventures
+    source: fintech-global-2018-04
+    confidence: high
 sources:
   drivewealth-com:
     url: https://www.drivewealth.com/
@@ -87,13 +99,27 @@ sources:
     publisher: drivewealth.com
     kind: company
     retrieved: 2026-11-18
-  pr-newswire-2021-08:
-    url: https://news.google.com/rss/search?q=DriveWealth+raises+funding
-    title: DriveWealth Raises $450 Million Series D
-    publisher: PR Newswire
+  insight-partners-2021-08:
+    url: https://www.insightpartners.com/ideas/drivewealth-raises-450m-series-d-valuing-the-company-at-2-85b/
+    title: DriveWealth raises $450M Series D valuing the company at $2.85B
+    publisher: Insight Partners
     kind: press
     published: 2021-08-20
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  wilmerhale-2020-10:
+    url: https://www.wilmerhale.com/en/insights/news/20201027-wilmerhale-represents-drivewealth-in-56-7-million-series-c-funding
+    title: WilmerHale Represents DriveWealth in $56.7 Million Series C Funding
+    publisher: WilmerHale
+    kind: press
+    published: 2020-10-27
+    retrieved: 2026-11-29
+  fintech-global-2018-04:
+    url: https://fintech.global/2018/04/04/drivewealth-closes-21m-series-b-funding-round/
+    title: DriveWealth closes $21m Series B funding round
+    publisher: FinTech Global
+    kind: press
+    published: 2018-04-04
+    retrieved: 2026-11-29
   yourstory:
     url: https://yourstory.com/companies/drivewealth
     title: https://yourstory.com/companies/drivewealth

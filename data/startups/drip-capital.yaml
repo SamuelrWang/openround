@@ -34,6 +34,10 @@ found_via:
     url: https://initialized.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "alt: Other 2024-09-05 amount = 113 (old source: https://techcrunch.com/2024/09/05/drip-capital-a-fintech-that-provides-working-capital-to-smbs-picks-up-113m/); TechCrunch says $113M = $23M equity from GMO Payment Gateway and SMBC plus $90M debt, so the equity part is recorded as $23M and the debt part as the separate Debt round (date 2024-09-06 from Pulse 2.0 changed to 2024-09-05)"
+  - "alt: Series C 2021 investors = peak-xv-partners (old source: https://news.google.com/rss/search?q=Drip+Capital+raises); PR Newswire says only 'Sequoia' (India or global unstated), left off; lead TI Platform per PR Newswire"
+  - "alt: 2018-06-21 round label = Series A, investor y-combinator (old source: https://news.google.com/rss/search?q=Drip+Capital+raises); TechCrunch (2018-06-20) states $20M round with Accel, Wing VC and Sequoia India, no label, no lead; Sequoia India mapped to peak-xv-partners"
+  - "note: Oct 2021 PR Newswire also states $135M warehouse debt facilities ($100M Barclays, $35M East West Bank increase); not recorded as a round. (https://prnewswire.com/news-releases/drip-capital-raises-175m-to-build-a-tech-enabled-global-trade-facilitation-platform-301411115.html)"
   - "note: Founded year not found this session. (https://news.google.com/rss/search?q=Drip+Capital+raises)"
   - "note: Debt facility; headline only (https://news.google.com/rss/search?q=Drip+Capital+raises)"
   - "note: $23M equity (GMO Payment Gateway, SMBC) plus $90M debt led by IFC and East West Bank (https://techcrunch.com/2024/09/05/drip-capital-a-fintech-that-provides-working-capital-to-smbs-picks-up-113m/)"
@@ -72,52 +76,48 @@ rounds:
     leads: []
     investors:
       - td-bank
-    source: the-economic-times-2025-10
-    confidence: medium
+    source: drip-capital-press-td-bank
+    confidence: high
   - round: Debt
-    date: 2024-09-06
+    date: 2024-09-05
     amount_usd_m: 90
     leads:
       - international-finance-corporation
       - east-west-bank
     investors: []
-    source: pulse-2-0-2024-09
-    confidence: medium
+    source: techcrunch-2024-09
+    confidence: high
   - round: Other
     date: 2024-09-05
-    amount_usd_m: 113
+    amount_usd_m: 23
     leads: []
     investors:
       - gmo-payment-gateway
       - sumitomo-mitsui-banking-corporation
-      - international-finance-corporation
-      - east-west-bank
     source: techcrunch-2024-09
     confidence: high
   - round: Series C
     date: 2021-10-28
     amount_usd_m: 40
-    leads: []
-    investors:
+    leads:
       - ti-platform
+    investors:
       - accel
-      - peak-xv-partners
       - wing-venture-capital
       - irongrey
       - gc1-holdings
-    source: the-economic-times-2025-10
-    confidence: medium
-  - round: Series A
-    date: 2018-06-21
+    source: prnewswire-2021-10
+    confidence: high
+  - round: Other
+    date: 2018-06-20
     amount_usd_m: 20
     leads: []
     investors:
       - accel
       - peak-xv-partners
       - wing-venture-capital
-      - y-combinator
-    source: the-economic-times-2025-10
-    confidence: medium
+    source: techcrunch-2018-06
+    confidence: high
 sources:
   dripcapital-com:
     url: https://www.dripcapital.com/
@@ -131,13 +131,27 @@ sources:
     publisher: Google News
     kind: press
     retrieved: 2026-11-18
-  the-economic-times-2025-10:
-    url: https://news.google.com/rss/search?q=Drip+Capital+raises
-    title: Drip Capital secures $50 million from TD Bank
-    publisher: The Economic Times
-    kind: press
+  drip-capital-press-td-bank:
+    url: https://www.dripcapital.com/en-in/resources/press-releases/Drip-Capital-Secures-US$50-Million-from-TD-Bank
+    title: Drip Capital Secures US$50 Million from TD Bank to Expand SMB Trade Finance Globally
+    publisher: dripcapital.com
+    kind: company
     published: 2025-10-30
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  prnewswire-2021-10:
+    url: https://prnewswire.com/news-releases/drip-capital-raises-175m-to-build-a-tech-enabled-global-trade-facilitation-platform-301411115.html
+    title: Drip Capital Raises $175M to Build a Tech-Enabled Global Trade Facilitation Platform
+    publisher: PR Newswire
+    kind: press
+    published: 2021-10-28
+    retrieved: 2026-11-29
+  techcrunch-2018-06:
+    url: https://techcrunch.com/2018/06/20/drip-capital-helps-exporters-access-working-capital
+    title: Drip Capital helps exporters access working capital
+    publisher: TechCrunch
+    kind: press
+    published: 2018-06-20
+    retrieved: 2026-11-29
   techcrunch-2024-09:
     url: https://techcrunch.com/2024/09/05/drip-capital-a-fintech-that-provides-working-capital-to-smbs-picks-up-113m/
     title: Drip Capital picks up $113M
@@ -156,13 +170,6 @@ sources:
     title: https://en.wikipedia.org/wiki/Drip_Capital
     publisher: Wikipedia
     kind: database
-    retrieved: 2026-11-18
-  pulse-2-0-2024-09:
-    url: https://pulse2.com/drip-capital-trade-finance-platform-raises-113-million
-    title: https://pulse2.com/drip-capital-trade-finance-platform-raises-113-million
-    publisher: Pulse 2.0
-    kind: press
-    published: 2024-09-06
     retrieved: 2026-11-18
   fintech-futures:
     url: https://www.fintechfutures.com/?p=15264959
