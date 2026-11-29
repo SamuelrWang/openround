@@ -32,6 +32,9 @@ found_via:
     url: https://www.accel.com/companies
     retrieved: 2026-11-17
 review:
+  - "alt: leads = [accel] for Series B (old source: https://news.google.com/rss/search?q=AgroStar+raises+funding); Inc42 names Accel India, mapped to accel-india"
+  - "note: 2025-04 round dated 2025-04-08 in earlier record; opened Entrepreneur India article is dated 2025-04-09, round label and lead not stated, date left as recorded. (https://india.entrepreneur.com/news-and-trends/accel-backed-agrostar-secures-usd-67-mn-funding/489751)"
+  - "note: Series D lead not named by Business Today; new investors Evolvence, Schroders Capital, Hero Enterprises, CDC. (https://www.businesstoday.in/latest/story/agri-tech-start-up-agrostar-raises-70-million-eyes-omnichannel-growth-314728-2021-12-07)"
   - "note: Indian Startup Times (2025-04-09) headline gives valuation of $293M; basis not stated, so left off the round. (https://news.google.com/rss/search?q=AgroStar+raises+funding)"
   - "note: Entrackr 2025-12-11 headline calls this Series E ('valuation remains flat in Series E'); series not stated by lead source. Date per multiple outlets 2025-11-20. (https://news.google.com/rss/search?q=AgroStar+raises+funding)"
   - "note: Founders and founding year not on the corporate page fetched; no source this session. (https://corporate.agrostar.in/)"
@@ -93,34 +96,50 @@ rounds:
     leads: []
     investors:
       - accel-india
-    source: yourstory-2017-03
-    confidence: medium
+      - evolvence-india
+      - chiratae-ventures
+      - hero-enterprise
+      - bertelsmann-india-investments
+      - aavishkaar-capital
+    source: entrepreneur-india-2025-04
+    confidence: high
   - round: Series D
     date: 2021-12-07
     amount_usd_m: 70
     leads: []
     investors:
       - evolvence-india
-      - cdc-group
+      - schroders-capital
       - hero-enterprise
-    source: yourstory-2017-03
-    confidence: medium
+      - cdc-group
+      - aavishkaar-capital
+      - accel-india
+      - bertelsmann-india-investments
+      - chiratae-ventures
+      - rabo-frontier-ventures
+    source: business-today-2021-12
+    confidence: high
   - round: Series C
     date: 2019-03-13
     amount_usd_m: 27
     leads:
       - bertelsmann-india-investments
-    investors: []
-    source: yourstory-2017-03
-    confidence: medium
+    investors:
+      - accel-india
+      - chiratae-ventures
+      - aavishkaar-capital
+    source: techcrunch-2019-03
+    confidence: high
   - round: Series B
     date: 2017-03-07
     amount_usd_m: 10
     leads:
-      - accel
-    investors: []
-    source: yourstory-2017-03
-    confidence: medium
+      - accel-india
+    investors:
+      - idg-ventures-india
+      - aavishkaar-capital
+    source: inc42-agrostar-series-b
+    confidence: high
 sources:
   entrackr-2025-11:
     url: https://entrackr.com/news/agrostar-raises-30-mn-led-by-just-climate-10791229
@@ -147,10 +166,31 @@ sources:
     publisher: Inc42
     kind: press
     retrieved: 2026-11-18
-  yourstory-2017-03:
-    url: https://news.google.com/rss/search?q=AgroStar+raises+funding
-    title: Pune-based AgroStar raises Series B funding of $10M led by Accel Partners
-    publisher: YourStory
+  entrepreneur-india-2025-04:
+    url: https://india.entrepreneur.com/news-and-trends/accel-backed-agrostar-secures-usd-67-mn-funding/489751
+    title: Accel-Backed AgroStar Secures USD 6.7 Mn Funding
+    publisher: Entrepreneur India
+    kind: press
+    published: 2025-04-09
+    retrieved: 2026-11-29
+  business-today-2021-12:
+    url: https://www.businesstoday.in/latest/story/agri-tech-start-up-agrostar-raises-70-million-eyes-omnichannel-growth-314728-2021-12-07
+    title: Agri-tech start-up AgroStar raises $70 million, eyes omnichannel growth
+    publisher: Business Today
+    kind: press
+    published: 2021-12-07
+    retrieved: 2026-11-29
+  techcrunch-2019-03:
+    url: https://techcrunch.com/2019/03/13/agrostar-gets-27m-series-c-to-give-more-indian-farmers-increase-crop-production-with-data-analytics/
+    title: AgroStar gets $27M Series C to give more Indian farmers increased crop production with data analytics
+    publisher: TechCrunch
+    kind: press
+    published: 2019-03-13
+    retrieved: 2026-11-29
+  inc42-agrostar-series-b:
+    url: https://inc42.com/flash-feed/agrostar-series-b
+    title: Pune Based Agritech Startup AgroStar Bags $10 Mn From Accel India, Others
+    publisher: Inc42
     kind: press
     published: 2017-03-07
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29

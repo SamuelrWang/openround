@@ -26,6 +26,8 @@ found_via:
     url: https://www.dcvc.com/companies
     retrieved: 2026-11-17
 review:
+  - "note: removed Series A 2024-11-27 $16M round (Samuel 2026-11-29): only source was a Google News search; the $16M Series A release (PR Newswire, 2023-11-02, $15.9M led by Aqualateral) is the same round already recorded as Series A 2023-11-16, no 2024 round found. (https://prnewswire.com/news-releases/aclarity-secures-16m-in-series-a-funding-to-deploy-low-energy-pfas-forever-chemical-destruction-solution-301974789.html)"
+  - "alt: date = 2022-04-08 for the seed (old source: https://news.google.com/rss/search?q=Aclarity+PFAS+raised); release dated 2022-04-07"
   - "note: Founded year not stated on opened pages. Pulse 2.0 names Julie Bliss Mullen as founder and CEO. (https://pulse2.com/aclarity-pfas-leader-company-closes-15-9-million/)"
   - "note: Headline-only. Pulse 2.0/Waste Today report $15.9M in Nov 2023, labelled Series A; this Nov 2024 UMass headline says $16M Series A. May be the same round re-reported or an extension; unresolved. (https://news.google.com/rss/search?q=Aclarity+PFAS+raised)"
   - "note: No founder named on the team page and no founding year stated on the site. (https://www.aclaritywater.com/our-team/)"
@@ -61,13 +63,6 @@ people:
     confidence: medium
 rounds:
   - round: Series A
-    date: 2024-11-27
-    amount_usd_m: 16
-    leads: []
-    investors: []
-    source: forbes-via-google-news-rss
-    confidence: medium
-  - round: Series A
     date: 2023-11-16
     amount_usd_m: 15.9
     leads:
@@ -81,12 +76,16 @@ rounds:
     source: pulse-2-0-2023-11
     confidence: medium
   - round: Seed
-    date: 2022-04-08
+    date: 2022-04-07
     amount_usd_m: 3.3
-    leads: []
-    investors: []
-    source: forbes-via-google-news-rss
-    confidence: medium
+    leads:
+      - burnt-island-ventures
+    investors:
+      - dcvc
+      - massventures
+      - umass-maroon-fund
+    source: aclarity-seed-release
+    confidence: high
 sources:
   aclaritywater-com:
     url: https://www.aclaritywater.com/
@@ -94,12 +93,13 @@ sources:
     publisher: aclaritywater.com
     kind: company
     retrieved: 2026-11-18
-  forbes-via-google-news-rss:
-    url: https://news.google.com/rss/search?q=Aclarity+PFAS+raised
-    title: Aclarity Closes $3.3 Million Seed Round To Deploy PFAS Destruction Technology
-    publisher: Forbes (via Google News RSS)
+  aclarity-seed-release:
+    url: https://www.prnewswire.com/news-releases/aclarity-receives-investment-to-deploy-their-pfas-destruction-technology-to-eliminate-cancerous-chemicals-from-water-301519602.html
+    title: Aclarity Receives Investment to Deploy Their PFAS Destruction Technology to Eliminate Cancerous Chemicals from Water
+    publisher: PR Newswire
     kind: press
-    retrieved: 2026-11-18
+    published: 2022-04-07
+    retrieved: 2026-11-29
   pulse-2-0-2023-11:
     url: https://pulse2.com/aclarity-pfas-leader-company-closes-15-9-million/
     title: "Aclarity: PFAS Leader Company Closes $15.9 Million"

@@ -35,6 +35,8 @@ found_via:
     url: https://lsvp.com/companies/
     retrieved: 2026-11-17
 review:
+  - "note: 2017 seed also names angels Venk Krishnan, Kris Gopalakrishnan, Hemendra Kothari, Atul Nishar, Rajeev Gupta; not added as entities. SAIF Partners mapped to elevation-capital via data/investor-aliases.yaml. (https://inc42.com/buzz/acko-insurance-30mn-varun)"
+  - "note: Series D page (Outlook India) does not label the round Series D; label kept from earlier record. Opened page names General Atlantic and Multiples as leads, CPPIB and Lightspeed Growth new, Intact Ventures and Munich Re Ventures existing. (https://www.outlookindia.com/business/business-news-insurance-provider-acko-raises-255-million-in-fresh-funding-reaches-11-billion-in-valuation-news-398986)"
   - "note: Oct 2024 $120M secondary deal (Inc42) and Jan 2026 IPO plans reported in same feed. Not recorded as rounds. (https://news.google.com/rss/search?q=Acko+raises+funding)"
   - "note: Economic Times headline says valuation $1.1B; basis not stated. (https://news.google.com/rss/search?q=Acko+raises+funding)"
   - "alt: hq = Bengaluru (https://en.wikipedia.org/wiki/Acko_General_Insurance)"
@@ -60,16 +62,24 @@ rounds:
     leads:
       - general-atlantic
       - multiples-alternate-asset-management
-    investors: []
-    source: general-atlantic-2021-10
-    confidence: medium
+    investors:
+      - cpp-investments
+      - lightspeed-venture-partners
+      - intact-ventures
+      - munich-re-ventures
+    source: outlook-india-2021-10
+    confidence: high
   - round: Seed
     date: 2017-05-23
     amount_usd_m: 30
     leads: []
-    investors: []
-    source: general-atlantic-2021-10
-    confidence: medium
+    investors:
+      - catamaran-ventures
+      - nuventures
+      - accel
+      - elevation-capital
+    source: inc42-acko-seed-2017
+    confidence: high
 sources:
   acko-com:
     url: https://www.acko.com/
@@ -83,13 +93,13 @@ sources:
     publisher: Wikipedia
     kind: database
     retrieved: 2026-11-18
-  general-atlantic-2021-10:
-    url: https://news.google.com/rss/search?q=Acko+raises+funding
-    title: Acko raises USD 255mn in Series D round led by General Atlantic and Multiples
-    publisher: General Atlantic
+  inc42-acko-seed-2017:
+    url: https://inc42.com/buzz/acko-insurance-30mn-varun
+    title: "Acko: New Insurance Startup By Coverfox Co-Founder Varun Dua Bags $30 Mn Seed Funding"
+    publisher: Inc42
     kind: press
-    published: 2021-10-28
-    retrieved: 2026-11-18
+    published: 2017-05-23
+    retrieved: 2026-11-29
   outlook-india-2021-10:
     url: https://www.outlookindia.com/business/business-news-insurance-provider-acko-raises-255-million-in-fresh-funding-reaches-11-billion-in-valuation-news-398986
     title: https://www.outlookindia.com/business/business-news-insurance-provider-acko-raises-255-million-in-fresh-funding-reaches-11-billion-in-valuation-news-398986

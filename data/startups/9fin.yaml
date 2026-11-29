@@ -33,6 +33,8 @@ found_via:
     url: https://www.cbinsights.com/research-unicorn-companies
     retrieved: 2026-11-17
 review:
+  - "alt: date = 2022-12-08 (old source: https://news.google.com/rss/search?q=9fin+raises); company release says 9 December 2022 and labels the round Series A+, schema label Series A kept"
+  - "alt: leads = [] (old source: https://news.google.com/rss/search?q=9fin+raises); Series C lead HarbourVest per Tech.eu, Series B lead Highland Europe, Series A+ lead Spark Capital"
   - "note: Founded year, founders and investors not found this session (Wikipedia page 404). (https://news.google.com/rss/search?q=9fin+raises)"
   - "note: Headline states $1.3B valuation; pre/post not stated, so not set on the round. Investors not read this session. (https://news.google.com/rss/search?q=9fin+raises)"
   - "note: Headline round name is Series A+ (https://news.google.com/rss/search?q=9fin+raises)"
@@ -67,30 +69,42 @@ rounds:
   - round: Series C
     date: 2026-03-31
     amount_usd_m: 170
-    leads: []
-    investors:
+    leads:
       - harbourvest
+    investors:
       - cpp-investments
       - highland-europe
       - spark-capital
       - redalpine
       - seedcamp
-    source: yahoo-finance-via-google-news-2026-03
-    confidence: medium
+    source: tech-eu-9fin-series-c
+    confidence: high
   - round: Series B
     date: 2024-12-02
     amount_usd_m: 50
-    leads: []
-    investors: []
-    source: yahoo-finance-via-google-news-2026-03
-    confidence: medium
+    leads:
+      - highland-europe
+    investors:
+      - spark-capital
+      - redalpine
+      - seedcamp
+      - 500-startups
+      - ilavska-vuillermoz-capital
+    source: 9fin-series-b
+    confidence: high
   - round: Series A
-    date: 2022-12-08
+    date: 2022-12-09
     amount_usd_m: 23
-    leads: []
-    investors: []
-    source: yahoo-finance-via-google-news-2026-03
-    confidence: medium
+    leads:
+      - spark-capital
+    investors:
+      - redalpine
+      - ai-seed
+      - seedcamp
+      - 500-startups
+      - ilavska-vuillermoz-capital
+    source: 9fin-series-a-plus
+    confidence: high
 sources:
   9fin-com:
     url: https://9fin.com/
@@ -104,13 +118,27 @@ sources:
     publisher: 9fin
     kind: company
     retrieved: 2026-11-18
-  yahoo-finance-via-google-news-2026-03:
-    url: https://news.google.com/rss/search?q=9fin+raises
-    title: 9fin raises $170M Series C at $1.3B valuation to scale AI platform for debt markets
-    publisher: Yahoo Finance (via Google News)
+  tech-eu-9fin-series-c:
+    url: https://tech.eu/2026/03/31/london-headquartered-fintech-9fin-raises-170m-reaching-a-1-3bn-valuation/
+    title: London-headquartered fintech 9fin raises $170M, reaching a $1.3bn valuation
+    publisher: Tech.eu
     kind: press
     published: 2026-03-31
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  9fin-series-b:
+    url: https://9fin.com/insights/9fin-raises-50m-build-generation-debt-capital-markets-technology
+    title: 9fin raises $50m to build next generation of debt capital markets technology
+    publisher: 9fin
+    kind: company
+    published: 2024-12-02
+    retrieved: 2026-11-29
+  9fin-series-a-plus:
+    url: https://9fin.com/insights/9fin-raises-23-million-series-a
+    title: 9fin raises $23 Million Series A+
+    publisher: 9fin
+    kind: company
+    published: 2022-12-09
+    retrieved: 2026-11-29
   paperjam:
     url: https://en.paperjam.lu/article/ilavska-vuillermoz-capitals-portfolio-company-9fin-becomes-a-unicorn
     title: https://en.paperjam.lu/article/ilavska-vuillermoz-capitals-portfolio-company-9fin-becomes-a-unicorn
