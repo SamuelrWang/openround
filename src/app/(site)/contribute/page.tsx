@@ -19,7 +19,7 @@ const WAYS = [
   { title: "Request removal", sub: "Your own people page", icon: UserX, href: issueUrl("removal.yml"), cta: "Request" },
 ] as const;
 
-const SOURCE_SUB = { github: "Merged PRs · updated hourly", git: "Data commits · until the repo is public", none: undefined, demo: "Preview · fictional, dev only" } as const;
+const SOURCE_SUB = { github: "Merged PRs · updated hourly", git: "Data commits · until the repo is public", none: undefined, demo: "Sample contributors · preview" } as const;
 
 /** Rows link to the contributor's profile: /u/<login> for real people, the sample profile for the dev demo. */
 const withProfiles = (b: Boards, demo: boolean): Boards => {

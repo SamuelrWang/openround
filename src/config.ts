@@ -35,3 +35,11 @@ export const MCP_NAME = SITE_NAME.toLowerCase();
  * (src/saved/) until then.
  */
 export const PROFILE_LIVE = process.env.NODE_ENV !== "production";
+
+/**
+ * Contributor preview (Samuel 2026-11-28, to see the flow on the live site before anyone has contributed): while
+ * true and the real board is empty, production shows the fictional sample contributors (src/data/contributors-demo.ts)
+ * on /contribute, their /u/<login> pages, and one credited History row on the Replit page, all labelled as
+ * samples. Set to false before launch; real contributors replace the samples automatically either way.
+ */
+export const CONTRIB_PREVIEW = true;

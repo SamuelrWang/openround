@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { GitPullRequest } from "lucide-react";
-import { issueUrl, PROFILE_LIVE } from "@/config";
+import { CONTRIB_PREVIEW, issueUrl, PROFILE_LIVE } from "@/config";
 import { Card, CardHead, Crumbs, PageLoading } from "@/design/ui-page";
 import { Button, Page, Pill, Row } from "@/design/ui";
 import { getMockProfile, PROFILES } from "../../_profile/mock-profile";
@@ -17,7 +17,7 @@ export function generateStaticParams() {
 async function resolve(handle: string) {
   const real = await realProfile(handle);
   if (real) return { kind: "real" as const, ...real };
-  const mock = PROFILE_LIVE ? getMockProfile(handle) : null;
+  const mock = PROFILE_LIVE || CONTRIB_PREVIEW ? getMockProfile(handle) : null;
   return mock ? { kind: "mock" as const, info: mock } : null;
 }
 

@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { PROFILE_LIVE } from "@/config";
+import { CONTRIB_PREVIEW, PROFILE_LIVE } from "@/config";
 import { DEMO_LOGINS } from "@/data/contributors-demo";
 import { slugIndex } from "@/data/slugs";
 
@@ -16,7 +16,7 @@ export function proxy(request: NextRequest) {
   if (process.env.NODE_ENV !== "production") return NextResponse.next();
   const [, kind, slug] = request.nextUrl.pathname.split("/");
   // /profile and the sample people are dev-only; a real contributor's /u/<login> is public (it 404s itself if unknown).
-  if (!PROFILE_LIVE && (kind === "profile" || (kind === "u" && DEMO_LOGINS.has(slug)))) return notFound(request);
+  if (!PROFILE_LIVE && (kind === "profile" || (kind === "u" && !CONTRIB_PREVIEW && DEMO_LOGINS.has(slug)))) return notFound(request);
   if (kind === "u") return NextResponse.next();
   const idx = slugIndex();
   if (!idx) return NextResponse.next();
