@@ -29,6 +29,8 @@ found_via:
     url: https://www.luxcapital.com/companies
     retrieved: 2026-11-17
 review:
+  - "alt: round label = Other (old source: https://news.google.com/rss/search?q=Kallyope+financing; $112M 2020-03-30 round is the Series C per PR Newswire, dated 2020-03-25)"
+  - "note: Series D page also names new investors Hartford Healthcare Endowment, Parkwood LLC, Tao Capital; not added because existing investor files (Hartford HealthCare, Parkwood Corporation, Tao Capital / Tao Capital Partners) cannot be matched with certainty. Series A page says 'Illumina'; mapped to illumina. 2018 $66M Series B not added (page not opened). (https://www.biospace.com/kallyope-raises-236m-series-d-financing-to-fuel-expansion-of-novel-gut-brain-axis-therapeutic-programs)"
   - "note: Kallyope rebranded as TriGemX Bio (Oct 2026) and announced a business combination with TCGX Acquisition Corp. (SPAC) on 2026-10-19, so it is heading to public listing. Site is NYC-based. Founding year not stated. (https://trigemxbio.com/news/)"
   - "note: Recorded website trigemxbio.com is TriGemX Bio, which does not mention Kallyope on opened pages; rename not confirmed. Google News (2026-10-19) reports TriGemX Bio SPAC deal with TCGX Acquisition Corp (Fierce Biotech, Endpoints) i.e. may soon be public. Founders and founded year not found. (https://news.google.com/rss/search?q=Kallyope+TrigemX+Bio+founded)"
   - "note: Kallyope rebranded TriGemX Bio (Oct 2026); $94M round has no series label. SPAC merger with TCGX Acquisition Corp announced 2026-10-19 (~$246M expected proceeds, close expected Q1 2027), so heading public. Series D details from search summary of Business Wire release; total raised ~ $480M per same. (https://www.citybiz.co/?p=920351)"
@@ -87,34 +89,51 @@ rounds:
   - round: Series D
     date: 2022-02-15
     amount_usd_m: 236
-    leads: []
-    investors:
+    leads:
       - mubadala-investment-company
       - the-column-group
+    investors:
       - alexandria-venture-investments
       - casdin-capital
       - euclidean-capital
       - illumina-ventures
       - lux-capital
       - polaris-partners
-      - two-sigma
+      - two-sigma-ventures
       - bill-gates
-    source: biopharma-dive-2015-12
-    confidence: medium
-  - round: Other
-    date: 2020-03-30
+      - stepstone-group
+      - dns-capital
+    source: biospace-kallyope-series-d-2022-02
+    confidence: high
+  - round: Series C
+    date: 2020-03-25
     amount_usd_m: 112
     leads: []
-    investors: []
-    source: biopharma-dive-2015-12
-    confidence: medium
+    investors:
+      - the-column-group
+      - lux-capital
+      - polaris-partners
+      - euclidean-capital
+      - two-sigma-ventures
+      - illumina-ventures
+      - alexandria-venture-investments
+      - bill-gates
+      - casdin-capital
+      - greenspring-associates
+    source: prnewswire-kallyope-series-c-2020-03
+    confidence: high
   - round: Series A
     date: 2015-12-11
     amount_usd_m: 44
     leads: []
-    investors: []
+    investors:
+      - lux-capital
+      - polaris-partners
+      - the-column-group
+      - illumina
+      - alexandria-venture-investments
     source: biopharma-dive-2015-12
-    confidence: medium
+    confidence: high
 sources:
   trigemxbio-com:
     url: https://trigemxbio.com/
@@ -123,12 +142,26 @@ sources:
     kind: company
     retrieved: 2026-11-18
   biopharma-dive-2015-12:
-    url: https://news.google.com/rss/search?q=Kallyope+financing
-    title: Kallyope raises $44M in Series A to launch NYC-based 'gut-brain' biotech
+    url: https://www.biopharmadive.com/news/kallyope-raises-44m-in-series-a-to-launch-nyc-based-gut-brain-biotech/410695/
+    title: "Kallyope raises $44M in Series A to launch NYC-based 'gut-brain' biotech"
     publisher: BioPharma Dive
     kind: press
     published: 2015-12-11
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  prnewswire-kallyope-series-c-2020-03:
+    url: https://www.prnewswire.com/news-releases/kallyope-inc-announces-112m-series-c-financing-to-support-first-clinical-trials-and-advance-portfolio-of-programs-targeting-the-gut-brain-axis-301029250.html
+    title: Kallyope Inc. announces a $112M Series C financing to fund its first clinical trials and advance its gut-brain axis programs
+    publisher: PR Newswire (company release)
+    kind: company
+    published: 2020-03-25
+    retrieved: 2026-11-29
+  biospace-kallyope-series-d-2022-02:
+    url: https://www.biospace.com/kallyope-raises-236m-series-d-financing-to-fuel-expansion-of-novel-gut-brain-axis-therapeutic-programs
+    title: Kallyope Raises $236M Series D Financing to Fuel Expansion of Novel Gut-Brain Axis Therapeutic Programs
+    publisher: BioSpace
+    kind: press
+    published: 2022-02-15
+    retrieved: 2026-11-29
   trigemx-bio-2026-10:
     url: https://trigemxbio.com/trigemx-bio-announces-94m-financing-and-initiation-of-phase-3-trials-for-elismetrep-a-potential-first-in-class-treatment-for-migraine/
     title: TriGemX Bio announces $94M financing and initiation of Phase 3 trials for elismetrep

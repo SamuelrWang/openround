@@ -37,6 +37,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - wikidata_name_match
+  - "alt: round = one Other round $125M 2026-02-03 (old source: https://news.google.com/rss/search?q=Kindred+home+swap+raised); split into Series B $40M and Series C $85M per VCA Online. 2022 round labelled Seed (TechCrunch); old file said Other."
+  - "note: 2022 Seed page also names angel Eric Wu (Opendoor CEO and co-founder); not added because existing person file eric-wu cannot be matched with certainty. (https://techcrunch.com/2022/04/21/opendoor-alums-raise-7-75m-for-kindred-a-home-swapping-network-it-says-makes-travel-dramatically-more-affordable/)"
   - "note: Headline only; round name and investors not seen. (https://news.google.com/rss/search?q=Kindred+home+swap+raised)"
   - "note: Also reported by PhocusWire and Skift on 2026-02-03/04; investors and round name not seen (article pages blocked). (https://news.google.com/rss/search?q=Kindred+home+swap+raised)"
   - "note: No valuation stated in Skift, PhocusWire or Pulse 2.0 coverage of the $125M raise ($40M Series B co-led by NEA and Dylan Field + $85M Series C led by Index Ventures). (https://skift.com/2026/02/04/kindred-raised-125-million-in-funding-to-expand-home-swapping-platform/)"
@@ -58,13 +60,23 @@ people:
     source: techcrunch-2
     confidence: medium
 rounds:
-  - round: Other
+  - round: Series C
     date: 2026-02-03
-    amount_usd_m: 125
-    leads: []
+    amount_usd_m: 85
+    leads:
+      - index-ventures
     investors: []
-    source: techcrunch-2022-04
-    confidence: medium
+    source: vcaonline-kindred-2026-02
+    confidence: high
+  - round: Series B
+    date: 2026-02-03
+    amount_usd_m: 40
+    leads:
+      - nea
+      - dylan-field
+    investors: []
+    source: vcaonline-kindred-2026-02
+    confidence: high
   - round: Series A
     date: 2023-04-19
     amount_usd_m: 15
@@ -79,13 +91,20 @@ rounds:
       - dylan-field
     source: techcrunch
     confidence: high
-  - round: Other
+  - round: Seed
     date: 2022-04-21
     amount_usd_m: 7.75
-    leads: []
-    investors: []
-    source: techcrunch-2022-04
-    confidence: medium
+    leads:
+      - andreessen-horowitz
+    investors:
+      - bessemer-venture-partners
+      - caffeinated-capital
+      - elad-gil
+      - payal-kadakia
+      - rohan-seth
+      - adena-hefets
+    source: techcrunch-2
+    confidence: high
 sources:
   livekindred-com:
     url: https://livekindred.com/
@@ -95,7 +114,7 @@ sources:
     retrieved: 2026-11-18
   techcrunch:
     url: https://techcrunch.com/2023/04/19/opendoor-alums-raise-15m-for-kindred-a-home-swapping-network/
-    title: https://techcrunch.com/2023/04/19/opendoor-alums-raise-15m-for-kindred-a-home-swapping-network/
+    title: Opendoor alums raise $15M for Kindred, a home-swapping network
     publisher: TechCrunch
     kind: press
     retrieved: 2026-11-18
@@ -105,10 +124,10 @@ sources:
     publisher: TechCrunch
     kind: press
     retrieved: 2026-11-18
-  techcrunch-2022-04:
-    url: https://news.google.com/rss/search?q=Kindred+home+swap+raised
-    title: Opendoor alums raise $7.75M for Kindred, a home-swapping network
-    publisher: TechCrunch
+  vcaonline-kindred-2026-02:
+    url: https://www.vcaonline.com/news/2026020319/kindred-announces-125m-in-funding-as-modern-home-swapping-breaks-into-the-travel-mainstream/
+    title: Kindred Announces $125M in Funding as Modern Home Swapping Breaks Into the Travel Mainstream
+    publisher: Venture Capital Access Online
     kind: press
-    published: 2022-04-21
-    retrieved: 2026-11-18
+    published: 2026-02-03
+    retrieved: 2026-11-29

@@ -40,6 +40,9 @@ review:
   - "note: Max Laurent and Arjun Chand not confirmed as founders by any page seen. (https://www.ypog.law/en/press/ypog-advises-li.fi-on-17.5-million-series-a-financing-round)"
   - "alt: hq = Berlin, Germany (https://www.cbinsights.com/company/lifi)"
   - "note: Valuation not disclosed; CEO declined to comment. Dealroom estimate band $100-250M only. (https://fortune.com/2025/12/11/exclusive-crypto-startup-li-fi-raises-29-million/)"
+  - "note: removed duplicate Series A 2023-05 $17.5M round entry (Samuel 2026-11-29): same round as 2023-04-03, its source page (Pulse 2.0) is the 2025 $29M extension article."
+  - "note: the 2025-12-11 $29M round is a Series A extension per Invest in Berlin; labelled Series A. Date differs on Pulse 2.0 (2025-12-14)."
+  - "note: 2023 Series A page lists investor 'Factor' without a firm name; not added. Also lists nearly 20 angels."
 field_sources:
   description: li-fi
   links.careers: li-fi
@@ -59,26 +62,28 @@ rounds:
   - round: Series A
     date: 2025-12-11
     amount_usd_m: 29
-    leads: []
-    investors:
+    leads:
       - multicoin-capital
       - coinfund
-    source: pr-newswire-2023-04
-    confidence: medium
-  - round: Series A
-    date: 2023-05
-    amount_usd_m: 17.5
-    leads: []
     investors: []
-    source: pulse-2-0
-    confidence: medium
+    source: invest-in-berlin
+    confidence: high
   - round: Series A
     date: 2023-04-03
     amount_usd_m: 17.5
-    leads: []
-    investors: []
+    leads:
+      - coinfund
+      - superscrypt
+    investors:
+      - bloccelerate-vc
+      - l1-digital
+      - circle
+      - perridon
+      - theta-capital
+      - three-point-capital
+      - abra
     source: pr-newswire-2023-04
-    confidence: medium
+    confidence: high
 sources:
   li-fi:
     url: https://li.fi/
@@ -87,12 +92,12 @@ sources:
     kind: company
     retrieved: 2026-11-18
   pr-newswire-2023-04:
-    url: https://news.google.com/rss/search?q=Li.Fi+raised+Series+A
+    url: https://prnewswire.com/news-releases/lifi-raises-17-5-million-series-a-to-help-traditional-finance-build-on-defi-301788542.html
     title: LI.FI raises $17.5 million Series A to help traditional finance build on DeFi
     publisher: PR Newswire
     kind: press
     published: 2023-04-03
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   dealroom:
     url: https://dealroom.co/companies/li-fi/
     title: https://dealroom.co/companies/li-fi/
@@ -101,9 +106,10 @@ sources:
     retrieved: 2026-11-18
   invest-in-berlin:
     url: https://invest-in.berlin/n/berlins-lifi-raises-29m-to-unify-crypto-markets/
-    title: https://invest-in.berlin/n/berlins-lifi-raises-29m-to-unify-crypto-markets/
+    title: Berlin's LI.FI Raises $29M to Unify Crypto Markets
     publisher: Invest in Berlin
     kind: press
+    published: 2025-12-11
     retrieved: 2026-11-18
   pulse-2-0:
     url: https://pulse2.com/li-fi-protocol-29-million-series-a-extension/

@@ -34,6 +34,8 @@ review:
   - "note: Dealroom headline dated 2026-09-21 in feed; date may be a database listing date. Investors not stated. (https://news.google.com/rss/search?q=Lendflow+raises)"
   - "note: Existing founded 2021 is the YC batch year; YC profile bio says Lendflow launched 2019, used as better direct statement. (https://www.ycombinator.com/companies/lendflow)"
   - "note: Total conflicts: ZoomInfo $25.8M, Owler $27.9M, PremierAlts $33.0M with $60.8M estimated valuation (https://www.premieralts.com/companies/lendflow/valuation); no company-stated valuation. Series A was $10.8M announced 2021-10-13 per PR Newswire, led by Underscore VC; recorded Series A dated 2026-09- (https://prnewswire.com/news-releases/lendflow-closes-10-8-million-series-a-financing-to-turn-any-company-into-a-fintech-301398795.html)"
+  - "alt: Series A date = 2026-09-21, amount_usd_m = 10 (old source: https://news.google.com/rss/search?q=Lendflow+raises); PR Newswire states $10.8M announced 2021-10-13"
+  - "note: Fintech.global 2025-05-19 reports $15M growth capital from Trinity Capital without saying debt or equity; not added as a round."
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -54,12 +56,20 @@ people:
     confidence: medium
 rounds:
   - round: Series A
-    date: 2026-09-21
-    amount_usd_m: 10
-    leads: []
-    investors: []
-    source: dealroom-via-google-news-2026-09
-    confidence: medium
+    date: 2021-10-13
+    amount_usd_m: 10.8
+    leads:
+      - underscore-vc
+    investors:
+      - uncorrelated-ventures
+      - y-combinator
+      - 2048-ventures
+      - knoll-ventures
+      - i2bf
+      - hack-vc
+      - navitas-capital
+    source: prnewswire-2021-10
+    confidence: high
 programs:
   - program: y-combinator
     batch: W21
@@ -84,13 +94,13 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  dealroom-via-google-news-2026-09:
-    url: https://news.google.com/rss/search?q=Lendflow+raises
-    title: Lendflow lands $10M Series A to embed finance into vertical SaaS
-    publisher: Dealroom (via Google News)
+  prnewswire-2021-10:
+    url: https://prnewswire.com/news-releases/lendflow-closes-10-8-million-series-a-financing-to-turn-any-company-into-a-fintech-301398795.html
+    title: Lendflow Closes $10.8 Million Series A Financing to Turn Any Company into a Fintech
+    publisher: PR Newswire
     kind: press
-    published: 2026-09-21
-    retrieved: 2026-11-18
+    published: 2021-10-13
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/lendflow/financials
     title: https://www.cbinsights.com/company/lendflow/financials

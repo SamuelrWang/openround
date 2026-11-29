@@ -29,6 +29,7 @@ found_via:
     url: https://www.ycombinator.com/companies/karat-financial
     retrieved: 2026-11-17
 review:
+  - "note: Series B $70M = $40M equity (led by SignalFire) plus $30M debt (led by TriplePoint Capital) per TechCrunch; page calls $70M the round. Series A and Seed pages name no lead other than USV for Series A. (https://techcrunch.com/2023/07/19/karat-a-startup-building-financial-tools-for-content-creators-raises-70m/)"
   - needs description
   - "note: FinTech Futures dated 2025-04-22 repeats $26M Series A; used 2021 (Tubefilter, Banking Dive, Business Journals). PR Newswire 2019-05-15 'Karat Raises $28 Million ... Led by Tiger Global' may be a different Karat; not used. (https://news.google.com/rss/search?q=Karat+Financial+raises)"
   - "note: Forbes: investors include celebrities such as Will Smith and unnamed VCs; not recorded. IMDb item dated 2025-06-02 repeats $70M Series B. (https://news.google.com/rss/search?q=Karat+Financial+raises)"
@@ -54,24 +55,41 @@ rounds:
   - round: Series B
     date: 2023-07-19
     amount_usd_m: 70
-    leads: []
-    investors: []
-    source: tubefilter-2020-06
-    confidence: medium
+    leads:
+      - signalfire
+      - triplepoint-capital
+    investors:
+      - union-square-ventures
+      - crv
+      - ggv-capital
+      - commerce-ventures
+      - dreamers-vc
+      - biz-stone
+      - steve-chen
+    source: techcrunch-karat-series-b-2023-07
+    confidence: high
   - round: Series A
     date: 2021-07-01
     amount_usd_m: 26
-    leads: []
-    investors: []
-    source: tubefilter-2020-06
-    confidence: medium
+    leads:
+      - union-square-ventures
+    investors:
+      - ggv-capital
+      - signalfire
+    source: techcrunch-karat-series-a-2021-07
+    confidence: high
   - round: Seed
     date: 2020-06-25
     amount_usd_m: 4.6
     leads: []
-    investors: []
+    investors:
+      - kevin-lin
+      - signalfire
+      - y-combinator
+      - crv
+      - coatue
     source: tubefilter-2020-06
-    confidence: medium
+    confidence: high
 programs:
   - program: y-combinator
     batch: W20
@@ -97,12 +115,26 @@ sources:
     kind: database
     retrieved: 2026-11-18
   tubefilter-2020-06:
-    url: https://news.google.com/rss/search?q=Karat+Financial+raises
-    title: Fintech Startup 'Karat' Raises $4.6 Million
+    url: https://tubefilter.com/2020/06/25/karat-raises-4-6-million-credit-card-creators/
+    title: "Fintech Startup 'Karat' Raises $4.6 Million To Launch Credit Card Exclusively For Digital Creators"
     publisher: Tubefilter
     kind: press
     published: 2020-06-25
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  techcrunch-karat-series-a-2021-07:
+    url: https://techcrunch.com/2021/07/01/a-bank-for-the-creator-economy-karat-raises-26m-in-series-a-funding
+    title: "A bank for the creator economy, Karat Financial raises $26M in Series A funding"
+    publisher: TechCrunch
+    kind: press
+    published: 2021-07-01
+    retrieved: 2026-11-29
+  techcrunch-karat-series-b-2023-07:
+    url: https://techcrunch.com/2023/07/19/karat-a-startup-building-financial-tools-for-content-creators-raises-70m/
+    title: Karat, a startup building financial tools for content creators, raises $70M
+    publisher: TechCrunch
+    kind: press
+    published: 2023-07-19
+    retrieved: 2026-11-29
   clay:
     url: https://clay.com/dossier/karat-financial-funding
     title: https://clay.com/dossier/karat-financial-funding

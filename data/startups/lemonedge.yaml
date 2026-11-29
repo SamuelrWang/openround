@@ -35,6 +35,9 @@ review:
   - "note: HQ not stated; distributed team. (https://www.lemonedge.com/about)"
   - "note: No valuation found. Totals elsewhere: PitchBook $42.3M, ZoomInfo $6.5M. (https://www.cbinsights.com/company/lemonedge/financials)"
   - "note: Press reports this $4M seed in Feb 2022; recorded date 2021-06-14 may be wrong. Finextra: https://finextra.com/pressarticle/91306/lemonedge-seals-4-million-funding-round-led-by-blackstone"
+  - "alt: Series A date = 2026-07-29 (old source: https://news.google.com/rss/search?q=LemonEdge+raises); Pulse 2.0 page is dated 2026-07-31"
+  - "alt: Seed 2021-06-14 amount = 4 and lead/investors = sidekick-partners / blackstone-innovations-investments (old source: https://www.crowdfundinsider.com/2022/02/186481-uk-fintech-lemonedge-finalizes-4m-seed-round-led-by-blackstone-innovation-investments/); split into the 2021 $2.5M seed (UKTN page, headline GBP 1.77M, body states $2.5M) and the 2022-02-04 $4M seed led by Blackstone Innovation Investments"
+  - "note: Series A leads per Pulse 2.0: Blackstone Innovations Investments led; BNY and Sidekick Partners joined."
 field_sources:
   links.website: lemonedge-com
   founded: lemonedge
@@ -50,23 +53,36 @@ people:
     confidence: high
 rounds:
   - round: Series A
-    date: 2026-07-29
+    date: 2026-07-31
     amount_usd_m: 21
-    leads: []
+    leads:
+      - blackstone-innovations-investments
     investors:
-      - blackstone
       - bny
-    source: uk-tech-investment-news-via-google-news-2021-06
-    confidence: medium
+      - sidekick-partners
+    source: pulse-2-0
+    confidence: high
+  - round: Seed
+    date: 2022-02-04
+    amount_usd_m: 4
+    leads:
+      - blackstone-innovations-investments
+    investors:
+      - sidekick-partners
+      - lauren-iaslovits
+      - tikhon-bernstam
+    source: crowdfund-insider-2022-02
+    confidence: high
   - round: Seed
     date: 2021-06-14
+    amount_usd_m: 2.5
     leads:
       - sidekick-partners
     investors:
-      - blackstone-innovations-investments
-    source: crowdfund-insider-2022-02
-    confidence: medium
-    amount_usd_m: 4
+      - tikhon-bernstam
+      - lauren-iaslovits
+    source: uk-tech-news-2021-06
+    confidence: high
 sources:
   lemonedge-com:
     url: https://www.lemonedge.com/
@@ -80,18 +96,19 @@ sources:
     publisher: LemonEdge
     kind: company
     retrieved: 2026-11-18
-  uk-tech-investment-news-via-google-news-2021-06:
-    url: https://news.google.com/rss/search?q=LemonEdge+raises
-    title: Blue Water Software (t/a LemonEdge) secures GBP 1.77 million Seed led by Sidekick Partners
-    publisher: UK Tech Investment News (via Google News)
+  uk-tech-news-2021-06:
+    url: https://www.uktechnews.info/?p=7638
+    title: Blue Water Software (t/a LemonEdge) secures £1.77 million Seed investment led by Sidekick Partners
+    publisher: UK Tech News
     kind: press
     published: 2021-06-14
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   pulse-2-0:
     url: https://pulse2.com/lemonedge-raises-21-million-series-a-funding-round-to-modernize-private-markets-infrastructure/
-    title: https://pulse2.com/lemonedge-raises-21-million-series-a-funding-round-to-modernize-private-markets-infrastructure/
+    title: LemonEdge Raises $21 Million Series A Funding Round To Modernize Private Markets Infrastructure
     publisher: Pulse 2.0
     kind: press
+    published: 2026-07-31
     retrieved: 2026-11-19
   crowdfund-insider-2022-02:
     url: https://www.crowdfundinsider.com/2022/02/186481-uk-fintech-lemonedge-finalizes-4m-seed-round-led-by-blackstone-innovation-investments/
