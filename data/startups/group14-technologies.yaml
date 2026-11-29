@@ -39,6 +39,13 @@ review:
   - "note: Series D extension, EUR 150M per Pulse 2.0; investor undisclosed. (https://pulse2.com/group14-technologies-raises-e150-million-series-d-extension-to-build-battery-materials-plant-in-spain/)"
   - "note: Founded 2015 per Wikipedia: pre-2016, fails the founded >=2016 inclusion rule. (https://en.wikipedia.org/wiki/Group14_Technologies)"
   - "not promoted: pre-2016 (founded 2015)"
+  - "note: Total raised is stated only as a floor: more than $1 billion in equity (Reuters via The Star, 2025-08-20; company figure over $1B per securities.io/valueaddvc), so total_raised_usd_m is not set. (https://www.thestar.com.my/tech/tech-news/2025/08/20/porsche-backed-group14-closes-new-funding-takes-control-of-jv039s-battery-material-plant)"
+  - "note: Series D total 'more than $665 million' (company statement via valueaddvc) does not reconcile with $463M + $169M of about $632M. (https://valueaddvc.com/pulse/group14-technologies-169m-series-d-extension-2026)"
+  - "alt: rounds 2022-05 date = 2022-05-06 (https://www.esgtoday.com/porsche-leads-400-million-capital-raise-for-battery-tech-startup-group14/)"
+  - "note: Series C was a $400M first close (2022-05-04) plus a $214M extension (2022-12-14), making $614M in total. (https://group14.technology/?p=1147)"
+  - "note: Series D lead SK, Inc. also confirmed by Reuters via The Star (2025-08-20); an S&P headline (search result, unopened) says $436M instead of $463M. The company page and Pulse 2.0 date it 2025-08-20/21. (https://www.cooley.com/news/coverage/2025/2025-08-20-group14-technologies-closes-%24463-million-series-d-and-acquisition-of-bam-factory)"
+  - "note: securities.io dates the Series D extension 2026-10-29 (Pulse 2026-10-30); investor undisclosed (single new investor per Pulse 2.0). (https://www.securities.io/group14-closes-150m-series-d-extension-for-spain-battery-plant/)"
+  - "note: Company about page names only Luebbe and Costantino as founders and states no founding year (timeline begins 2015); Aaron Feaver (co-founder per Wikipedia) is not on that page. (https://group14.technology/about/)"
 field_sources:
   founded: wikipedia
   description: wikipedia
@@ -56,6 +63,46 @@ people:
   - person: rick-costantino
     role: CTO, Co-Founder
     founder: true
+    source: group14-technologies
+    confidence: high
+  - person: mike-willis
+    role: CFO
+    founder: false
+    source: group14-technologies
+    confidence: high
+  - person: chris-piercy
+    role: CCO
+    founder: false
+    source: group14-technologies
+    confidence: high
+  - person: angie-peterson
+    role: CPO
+    founder: false
+    source: group14-technologies
+    confidence: high
+  - person: kiseon-park
+    role: CEO, Group14 Korea
+    founder: false
+    source: group14-technologies
+    confidence: high
+  - person: don-kersey
+    role: SVP, Manufacturing
+    founder: false
+    source: group14-technologies
+    confidence: high
+  - person: reza-zehtaban
+    role: VP, Silane
+    founder: false
+    source: group14-technologies
+    confidence: high
+  - person: chris-timmons
+    role: SVP, Operations
+    founder: false
+    source: group14-technologies
+    confidence: high
+  - person: andy-mcdowell
+    role: VP, EH&S
+    founder: false
     source: group14-technologies
     confidence: high
   - person: aaron-feaver
@@ -86,7 +133,19 @@ rounds:
     source: pulse-2-0-2025-08
     confidence: high
   - round: Series C
-    date: 2022-05-06
+    date: 2022-12-14
+    amount_usd_m: 214
+    leads: []
+    investors:
+      - microsoft-climate-innovation-fund
+      - lightrock-climate-impact-fund
+      - moore-strategic-ventures
+      - oman-investment-authority
+      - molicel
+    source: group14-2022-12
+    confidence: high
+  - round: Series C
+    date: 2022-05-04
     amount_usd_m: 400
     leads:
       - porsche-ag
@@ -96,9 +155,23 @@ rounds:
       - riverstone-holdings
       - vsquared-ventures
       - moore-strategic-ventures
-    source: esg-today-2022-05
+    source: group14-2022-05
     confidence: high
 sources:
+  group14-2022-12:
+    url: https://group14.technology/?p=1147
+    title: Group14 closes additional $214M to complete $614M Series C
+    publisher: Group14 Technologies
+    kind: company
+    published: 2022-12-14
+    retrieved: 2026-11-28
+  group14-2022-05:
+    url: https://group14.technology/?p=1152
+    title: Group14 Series C $400M
+    publisher: Group14 Technologies
+    kind: company
+    published: 2022-05-04
+    retrieved: 2026-11-28
   group14-technology:
     url: https://group14.technology/
     title: Group14 Technologies — one-liner source
