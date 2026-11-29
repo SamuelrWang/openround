@@ -27,6 +27,9 @@ found_via:
     url: https://www.ycombinator.com/companies/handle
     retrieved: 2026-11-17
 review:
+  - "alt: Series B date = 2026-05-22 (old source: https://news.google.com/rss/search?q=Handle.com+lien+raised)"
+  - "alt: Other round date = 2024-02-08, investors suffolk-technologies only (old source: https://news.google.com/rss/search?q=Handle.com+lien+raised); Feb 8 Suffolk release not openable (403), re-sourced to the opened March 6, 2024 release naming Amex Ventures and Suffolk Technologies, amount undisclosed."
+  - "note: WEX named as new strategic Series B investor on source page but not added; page says only WEX, not WEX Venture Capital. (https://www.thesaasnews.com/news/handle-com-raises-27m-series-b)"
   - category_unsure
   - needs description
   - "note: YC page dates the Series B May 22, 2026; Dealroom headline via Google News dated May 23, 2026 (https://www.ycombinator.com/companies/handle)"
@@ -56,27 +59,34 @@ people:
     confidence: medium
 rounds:
   - round: Series B
-    date: 2026-05-22
+    date: 2026-05
     amount_usd_m: 27
     leads:
       - marbruck
-    investors: []
-    source: dealroom-2026-05
+    investors:
+      - energize-capital
+      - suffolk-technologies
+      - liquid2
+      - rxr
+    source: thesaasnews-2026-05
     confidence: medium
   - round: Other
-    date: 2024-02-08
+    date: 2024-03-06
     leads: []
     investors:
       - suffolk-technologies
-    source: dealroom-2026-05
-    confidence: medium
+      - amex-ventures
+    source: venturebeat-2024-03
+    confidence: high
   - round: Series A
     date: 2022-03-23
     amount_usd_m: 10
-    leads: []
+    leads:
+      - energize-capital
+      - ironspring-ventures
     investors: []
-    source: dealroom-2026-05
-    confidence: medium
+    source: venturebeat-2022-03
+    confidence: high
 programs:
   - program: y-combinator
     batch: W19
@@ -101,13 +111,27 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  dealroom-2026-05:
-    url: https://news.google.com/rss/search?q=Handle.com+lien+raised
-    title: Handle raises $27M Series B led by Marbruck to scale construction payments
-    publisher: Dealroom
-    kind: database
-    published: 2026-05-23
-    retrieved: 2026-11-18
+  thesaasnews-2026-05:
+    url: https://www.thesaasnews.com/news/handle-com-raises-27m-series-b
+    title: Handle.com Raises $27M Series B
+    publisher: The SaaS News
+    kind: press
+    published: 2026-05
+    retrieved: 2026-11-29
+  venturebeat-2024-03:
+    url: https://venturebeat.com/business/innovative-construction-payments-software-handle-com-secure-investments-from-amex-ventures-suffolk-technologies
+    title: Innovative Construction Payments Software Handle.com Secure Investments from Amex Ventures, Suffolk Technologies
+    publisher: VentureBeat
+    kind: press
+    published: 2024-03-06
+    retrieved: 2026-11-29
+  venturebeat-2022-03:
+    url: https://venturebeat.com/business/handle-com-raises-10m-series-a-to-power-payment-compliance-for-the-construction-industry
+    title: Handle.com Raises $10M Series A to Power Payment Compliance for the Construction Industry
+    publisher: VentureBeat
+    kind: press
+    published: 2022-03-23
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/handle
     title: https://www.cbinsights.com/company/handle

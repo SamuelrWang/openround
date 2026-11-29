@@ -35,6 +35,7 @@ found_via:
     url: https://www.firstround.com/companies
     retrieved: 2026-11-17
 review:
+  - "alt: single Series A round = $38M (old source: https://news.google.com/rss/search?q=Healthleap+raises+seed); HIT Consultant splits it into $8M Seed (co-led Sequoia and First Round) and $30M Series A (led Hummingbird)"
   - "note: Disrupt Africa (2026-10-19) calls the $38M 'seed, Series A funding'; labelled Series A here. Described as South Africa-founded (Tech In Africa 2026-11-05). Founded year not found; investors not named in feed. (https://news.google.com/rss/search?q=Healthleap+raises+seed)"
   - "note: Founder status inferred from 2022 TechCrunch pre-seed article listing the three as the team; company site names no founders (https://techcrunch.com/2022/01/06/healthleap-raises-1-1m-pre-seed-to-reduce-malnutrition-in-hospitals-with-clinical-ai-assistant/)"
   - "note: Current HQ city not found; may have relocated since 2022"
@@ -69,18 +70,29 @@ people:
 rounds:
   - round: Series A
     date: 2026-10-07
-    amount_usd_m: 38
-    leads: []
+    amount_usd_m: 30
+    leads:
+      - hummingbird-ventures
     investors: []
-    source: techcrunch-2022-01
-    confidence: medium
+    source: hitconsultant-2026-10
+    confidence: high
+  - round: Seed
+    date: 2026-10-07
+    amount_usd_m: 8
+    leads:
+      - sequoia-capital
+      - first-round-capital
+    investors: []
+    source: hitconsultant-2026-10
+    confidence: high
   - round: Pre-seed
     date: 2022-01-06
     amount_usd_m: 1.1
-    leads: []
+    leads:
+      - fifty-years
     investors: []
-    source: techcrunch-2022-01
-    confidence: medium
+    source: techcrunch
+    confidence: high
 sources:
   healthleap-ai:
     url: https://healthleap.ai/
@@ -90,17 +102,18 @@ sources:
     retrieved: 2026-11-18
   techcrunch:
     url: https://techcrunch.com/2022/01/06/healthleap-raises-1-1m-pre-seed-to-reduce-malnutrition-in-hospitals-with-clinical-ai-assistant/
-    title: https://techcrunch.com/2022/01/06/healthleap-raises-1-1m-pre-seed-to-reduce-malnutrition-in-hospitals-with-clinical-ai-assistant/
-    publisher: TechCrunch
-    kind: press
-    retrieved: 2026-11-18
-  techcrunch-2022-01:
-    url: https://news.google.com/rss/search?q=Healthleap+raises+seed
     title: HealthLeap raises $1.1M pre-seed to reduce malnutrition in hospitals with clinical AI assistant
     publisher: TechCrunch
     kind: press
     published: 2022-01-06
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  hitconsultant-2026-10:
+    url: https://hitconsultant.net/2026/10/07/healthleap-raises-38m-series-a-sequoia-first-round-clinical-ai-inpatient-screening/
+    title: Healthleap Raises $38M for Clinical AI Screening Platform Targeting Overlooked Inpatient Conditions
+    publisher: HIT Consultant
+    kind: press
+    published: 2026-10-07
+    retrieved: 2026-11-29
   pulse-2-0:
     url: https://pulse2.com/healthleap-raises-38-million-to-expand-ai-platform-for-detecting-undiagnosed-conditions/
     title: https://pulse2.com/healthleap-raises-38-million-to-expand-ai-platform-for-detecting-undiagnosed-conditions/

@@ -26,6 +26,12 @@ last_verified: 2026-11-17
 source: r
 confidence: medium
 review:
+  - "alt: Series D date = 2024-07-23 (old source: https://www.axios.com/pro/health-tech-deals/2024/07/23/therapy-enabler-headway-100-million, not openable)"
+  - "alt: Series D valuation_usd_m = 2300, valuation_basis = post (old source: https://www.axios.com/pro/health-tech-deals/2024/07/23/therapy-enabler-headway-100-million); Pulse 2.0 gives $2.3B but does not say pre or post, so dropped"
+  - "alt: Series C date = 2023-10-05 (old source: https://news.google.com/rss/search?q=Headway+therapy+raised+funding)"
+  - "alt: Series B date = 2021-05, leads = thrive-capital (old source: https://www.axios.com/pro/health-tech-deals/2024/07/23/therapy-enabler-headway-100-million); a16z led per Crunchbase News"
+  - "alt: round label = Other for the 2020 round (old source: https://news.google.com/rss/search?q=Headway+therapy+raised+funding); sources call it Series A"
+  - "note: Series A page names GFC only by that abbreviation; matched to the single existing investor file gfc. (https://bhbusiness.com/2020/11/18/therapist-matching-startup-headway-raises-26m/)"
   - "note: No 2025-2026 Headway round found in Google News RSS feed (only unrelated UK charity item). (https://news.google.com/rss/search?q=Headway+therapy+raised+funding)"
   - "note: Reuters headline says $1 billion valuation; pre/post basis not stated in the feed, so valuation not recorded as a field. (https://news.google.com/rss/search?q=Headway+therapy+raised+funding)"
   - "note: Series label not stated in headline. (https://news.google.com/rss/search?q=Headway+therapy+raised+funding)"
@@ -42,10 +48,8 @@ people:
     confidence: medium
 rounds:
   - round: Series D
-    date: 2024-07-23
+    date: 2024-07-25
     amount_usd_m: 100
-    valuation_usd_m: 2300
-    valuation_basis: post
     leads:
       - spark-capital
     investors:
@@ -53,30 +57,43 @@ rounds:
       - accel
       - andreessen-horowitz
       - forerunner-ventures
-    source: r
-    confidence: medium
+    source: pulse2-2024-07
+    confidence: high
   - round: Series C
-    date: 2023-10-05
+    date: 2023-10-06
     amount_usd_m: 125
-    leads: []
-    investors: []
-    source: reuters-via-google-news-rss-2023-10
-    confidence: medium
+    leads:
+      - spark-capital
+    investors:
+      - thrive-capital
+      - accel
+      - andreessen-horowitz
+      - hcsc
+    source: citybiz-2023-10
+    confidence: high
   - round: Series B
-    date: 2021-05
+    date: 2021-05-04
     amount_usd_m: 70
     leads:
+      - andreessen-horowitz
+    investors:
       - thrive-capital
-    investors: []
-    source: r
-    confidence: medium
-  - round: Other
+      - gv
+      - accel
+    source: crunchbase-news-2021-05
+    confidence: high
+  - round: Series A
     date: 2020-11-18
     amount_usd_m: 26
-    leads: []
-    investors: []
-    source: reuters-via-google-news-rss-2023-10
-    confidence: medium
+    leads:
+      - thrive-capital
+      - gv
+    investors:
+      - accel
+      - gfc
+      - ia-ventures
+    source: bhbusiness-2020-11
+    confidence: high
 sources:
   r:
     url: https://www.axios.com/pro/health-tech-deals/2024/07/23/therapy-enabler-headway-100-million
@@ -85,13 +102,34 @@ sources:
     kind: press
     published: 2024-07-23
     retrieved: 2026-11-17
-  reuters-via-google-news-rss-2023-10:
-    url: https://news.google.com/rss/search?q=Headway+therapy+raised+funding
-    title: US mental health startup Headway raises $125 million at $1 billion valuation
-    publisher: Reuters (via Google News RSS)
+  pulse2-2024-07:
+    url: https://pulse2.com/headway-100-million-in-series-d-closed-at-2-3-billion-valuation-to-build-new-mental-healthcare-system
+    title: "Headway: $100 Million In Series D Closed At $2.3 Billion Valuation To Build New Mental Healthcare System"
+    publisher: Pulse 2.0
     kind: press
-    published: 2023-10-05
-    retrieved: 2026-11-18
+    published: 2024-07-25
+    retrieved: 2026-11-29
+  citybiz-2023-10:
+    url: https://www.citybiz.co/article/475537/headway-closes-on-125-million-series-c-led-by-spark-capital/
+    title: Headway Closes on $125 Million Series C Led by Spark Capital
+    publisher: citybiz
+    kind: press
+    published: 2023-10-06
+    retrieved: 2026-11-29
+  crunchbase-news-2021-05:
+    url: https://news.crunchbase.com/health-wellness-biotech/andreessen-horowitz-leads-headways-70m-series-b-for-footprint-expansion/
+    title: Andreessen Horowitz Leads Headway's $70M Series B For Footprint Expansion
+    publisher: Crunchbase News
+    kind: press
+    published: 2021-05-04
+    retrieved: 2026-11-29
+  bhbusiness-2020-11:
+    url: https://bhbusiness.com/2020/11/18/therapist-matching-startup-headway-raises-26m/
+    title: Therapist Matching Startup Headway Raises $26M
+    publisher: Behavioral Health Business
+    kind: press
+    published: 2020-11-18
+    retrieved: 2026-11-29
   headway:
     url: https://headway.co/blog/authors/andrew-adams
     title: https://headway.co/blog/authors/andrew-adams

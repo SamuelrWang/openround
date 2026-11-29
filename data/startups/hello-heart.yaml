@@ -34,6 +34,8 @@ found_via:
     url: https://www.ivp.com/portfolio/
     retrieved: 2026-11-17
 review:
+  - "alt: round label = Series B, date = 2019-07 for the $12M round (old source: https://startupintros.com/news/2019-07-01-hello-heart-series-b); no opened page states the Series B label, so recorded as Other with date from the VentureBeat page"
+  - "alt: Series D investors = stripes, maven-ventures, bluerun-ventures, ivp, resolute-ventures (old source: https://news.google.com/rss/search?q=Hello+Heart+raises+funding); Hello Heart release names only Stripes, so only Stripes (lead) kept"
   - "note: Founded year not stated on opened pages; founders Maayan Cohen and Ziv Meltzer per company about page https://www.helloheart.com/about. Lead investors not named in feed. (https://news.google.com/rss/search?q=Hello+Heart+raises+funding)"
   - "note: Founded year and HQ not stated on company site (offices listed in Menlo Park, New York, Austin, Tel Aviv); left empty (https://www.helloheart.com/about)"
   - "note: Total raised varies: $136M (other source) vs $138M (Clay). (https://zoominfo.com/financial/hello-heart-inc/412906586)"
@@ -68,37 +70,45 @@ rounds:
   - round: Series D
     date: 2022-05-02
     amount_usd_m: 70
-    leads: []
-    investors:
+    leads:
       - stripes
-      - maven-ventures
-      - bluerun-ventures
-      - ivp
-      - resolute-ventures
-    source: globes-2018-03
-    confidence: medium
+    investors: []
+    source: hello-heart-press-2022-05
+    confidence: high
   - round: Series C
     date: 2021-05-26
     amount_usd_m: 45
-    leads: []
-    investors: []
-    source: globes-2018-03
-    confidence: medium
-  - round: Series B
-    date: 2019-07
+    leads:
+      - ivp
+    investors:
+      - khosla-ventures
+      - bluerun-ventures
+      - maven-ventures
+      - resolute-ventures
+    source: venturebeat-2021-05
+    confidence: high
+  - round: Other
+    date: 2019-07-30
     amount_usd_m: 12
     leads:
       - khosla-ventures
-    investors: []
-    source: startupintros-2019-07
-    confidence: medium
+    investors:
+      - bluerun-ventures
+      - maven-ventures
+      - resolute-ventures
+    source: venturebeat-2019-07
+    confidence: high
   - round: Other
     date: 2018-03-07
     amount_usd_m: 9
-    leads: []
-    investors: []
+    leads:
+      - bluerun-ventures
+    investors:
+      - maven-ventures
+      - resolute-ventures
+      - wti
     source: globes-2018-03
-    confidence: medium
+    confidence: high
 sources:
   helloheart-com:
     url: https://www.helloheart.com/
@@ -113,12 +123,33 @@ sources:
     kind: company
     retrieved: 2026-11-18
   globes-2018-03:
-    url: https://news.google.com/rss/search?q=Hello+Heart+raises+funding
+    url: https://en.globes.co.il/en/article-israeli-mobile-health-app-co-hello-heart-raises-9m-1001226876
     title: Israeli health app co Hello Heart raises $9m
     publisher: Globes
     kind: press
     published: 2018-03-07
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  hello-heart-press-2022-05:
+    url: https://www.helloheart.com/press/hello-heart-closes-70m-series-d-funding-following-significant-increase-in-employers-market-demand-for-heart-health-solutions
+    title: Hello Heart Closes $70M Series D Funding Following Significant Increase in Employers Market Demand for Heart Health Solutions
+    publisher: Hello Heart
+    kind: company
+    published: 2022-05-02
+    retrieved: 2026-11-29
+  venturebeat-2021-05:
+    url: https://venturebeat.com/business/hello-heart-completes-45m-investment-to-fuel-growth-and-expand-digital-heart-health
+    title: Hello Heart Completes $45M Investment to Fuel Growth and Expand Digital Heart Health
+    publisher: VentureBeat
+    kind: press
+    published: 2021-05-26
+    retrieved: 2026-11-29
+  venturebeat-2019-07:
+    url: https://venturebeat.com/business/hello-heart-raises-12-million-to-improve-employees-heart-disease-outcomes
+    title: Hello Heart raises $12 million to treat those with heart disease
+    publisher: VentureBeat
+    kind: press
+    published: 2019-07-30
+    retrieved: 2026-11-29
   clay:
     url: https://www.clay.com/dossier/hello-heart-funding
     title: https://www.clay.com/dossier/hello-heart-funding
@@ -130,11 +161,4 @@ sources:
     title: https://yespress.io/hello-heart
     publisher: Yespress
     kind: database
-    retrieved: 2026-11-18
-  startupintros-2019-07:
-    url: https://startupintros.com/news/2019-07-01-hello-heart-series-b
-    title: Hello Heart Series B
-    publisher: Startupintros
-    kind: database
-    published: 2019-07
     retrieved: 2026-11-18
