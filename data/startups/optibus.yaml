@@ -16,6 +16,7 @@ logo:
   file: logos/startups/optibus.png
   source_url: https://media.optibus.com/file/2019/02/03141705/fav-1-200x200.png
   retrieved: 2026-11-18
+valuation_usd_m: 1300
 total_raised_usd_m: 260
 links:
   website: https://optibus.com/
@@ -32,10 +33,15 @@ review:
   - "note: Investors not named in sources seen"
   - "note: Valuation $1.3B stated, pre/post not stated; round name not stated (https://news.google.com/rss/search?q=Optibus+raises)"
   - "note: Founded 2014, so pre-2016; kept per Samuel's launch-plan decision to keep pre-2016 startups. HQ not stated on company pages. (https://optibus.com/about-us/)"
+  - "note: About page states no HQ (only 7 offices worldwide); hq left empty. (https://optibus.com/about-us/)"
+  - "note: Series D (2022-05-16) lead not stated on the page; valuation basis not stated, so no valuation on the round. (https://techcrunch.com/2022/05/16/optibus-taps-100m-at-a-1-3b-valuation-for-its-ai-based-mass-transit-operations-platform/)"
+  - "note: Series B lead per VentureBeat is Insight Venture Partners (mapped to insight-partners); Alibaba described as strategic investment. (https://venturebeat.com/ai/optibus-raises-40-million-for-ai-that-optimizes-bus-routes/)"
+  - "note: Staged 'Dynamic Loop' matched to existing investors/dynamic-loop-capital by name only. (https://www.prnewswire.com/il/news-releases/optibus-raises-107-million-and-launches-geospatial-suite-to-help-cities-shape-the-future-of-urban-mobility-301244273.html)"
   - "not promoted: pre-2016 (founded 2014)"
   - "not promoted: no inclusion signal"
 field_sources:
   founded: optibus
+  valuation_usd_m: techcrunch-2022-05
   total_raised_usd_m: optibus
   description: optibus
   links.careers: optibus
@@ -51,20 +57,72 @@ people:
     founder: true
     source: optibus
     confidence: high
+  - person: omri-cohen
+    role: Chief Product Officer
+    founder: false
+    source: optibus
+    confidence: high
+  - person: rotem-landa
+    role: Chief Financial Officer
+    founder: false
+    source: optibus
+    confidence: high
+  - person: hilla-porat-goldshtein
+    role: Chief People Officer
+    founder: false
+    source: optibus
+    confidence: high
+  - person: uri-shalit
+    role: SVP R&D
+    founder: false
+    source: optibus
+    confidence: high
+  - person: ehud-rokach
+    role: Chairman
+    founder: false
+    source: optibus
+    confidence: high
 rounds:
-  - round: Other
+  - round: Series D
     date: 2022-05-16
     amount_usd_m: 100
     leads: []
-    investors: []
-    source: calcalist
+    investors:
+      - insight-partners
+      - bessemer-venture-partners
+      - verizon-ventures
+      - pitango-first
+      - pitango-growth
+      - tencent
+      - somv-momentum
+    source: techcrunch-2022-05
     confidence: medium
   - round: Series C
     date: 2021-03-10
     amount_usd_m: 107
-    leads: []
-    investors: []
-    source: calcalist
+    leads:
+      - bessemer-venture-partners
+      - insight-partners
+    investors:
+      - verizon-ventures
+      - pitango
+      - new-era-capital-partners
+      - dynamic-loop-capital
+      - blue-red-partners
+    source: prnewswire-2021-03
+    confidence: high
+  - round: Series B
+    date: 2018-12-12
+    amount_usd_m: 40
+    leads:
+      - insight-partners
+    investors:
+      - alibaba
+      - verizon-ventures
+      - pitango
+      - new-era-capital-partners
+      - sir-ronald-cohen
+    source: venturebeat-2018-12
     confidence: medium
 sources:
   optibus-com:
@@ -85,3 +143,24 @@ sources:
     publisher: Calcalist
     kind: press
     retrieved: 2026-11-18
+  techcrunch-2022-05:
+    url: https://techcrunch.com/2022/05/16/optibus-taps-100m-at-a-1-3b-valuation-for-its-ai-based-mass-transit-operations-platform/
+    title: Optibus taps $100M at a $1.3B valuation
+    publisher: TechCrunch
+    kind: press
+    published: 2022-05-16
+    retrieved: 2026-11-28
+  prnewswire-2021-03:
+    url: https://www.prnewswire.com/il/news-releases/optibus-raises-107-million-and-launches-geospatial-suite-to-help-cities-shape-the-future-of-urban-mobility-301244273.html
+    title: Optibus Raises $107 Million and Launches Geospatial Suite
+    publisher: PR Newswire
+    kind: company
+    published: 2021-03-10
+    retrieved: 2026-11-28
+  venturebeat-2018-12:
+    url: https://venturebeat.com/ai/optibus-raises-40-million-for-ai-that-optimizes-bus-routes/
+    title: https://venturebeat.com/ai/optibus-raises-40-million-for-ai-that-optimizes-bus-routes/
+    publisher: VentureBeat
+    kind: press
+    published: 2018-12-12
+    retrieved: 2026-11-28
