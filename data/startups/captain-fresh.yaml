@@ -33,6 +33,10 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "alt: round Other 2025-01 (no amount, old source: https://news.google.com/rss/search?q=Captain+Fresh+raised+funding) replaced by Entrepreneur India pre-IPO round INR 250 crore (initial tranche of planned USD 100M), article dated 2025-02-03; no USD figure on page, so amount_usd_m empty; 'led by existing investors', none named as leads"
+  - "alt: duplicate rounds removed (Google News / Clay sourced): Other 2024-02 $25M (BII, Nekkanti leads) duplicated Series C 2024-02; Series C 2022-03 $50M and Series C 2022 $50M (clay) duplicated the Series C below. Entrepreneur India (2024-02) names Nekkanti and BII without a single lead, so both kept as investors. (old source: https://news.google.com/rss/search?q=Captain+Fresh+raised+funding)"
+  - "alt: Series B date = 2021-12 (old source: https://news.google.com/rss/search?q=Captain+Fresh+raised+funding); Aqua Asia Pacific says announced 22 Dec 2021, 'Series B seed round' wording; label Series B kept"
+  - "note: Aug 2020 round is a $2.3M pre-Series A per ITLN (labelled Other). Mar 2021 $3M seed round added (z47.com). Series A page also lists angels (Asish Mohapatra, Ruchi Kalra, Jitendra Gupta, Souvik Sengupta, Rajesh Yabaji, Revant Bhate, Ramakanth Sharma, Amrish Rau) and ADB Ventures on cap table; angels not added as investors. (https://z47.com/news/matrix-backed-captain-fresh-raises-12m-in-a-series-a-investment-round-led-by-accel)"
   - "note: Feed shows later debt rounds (Blue Earth Capital Mar 2026, Trifecta Apr 2025, VentureSoul Jan 2025) and IPO plans; INR only. (https://news.google.com/rss/search?q=Captain+Fresh+raised+funding)"
   - "note: Valuation reported ~$500M, basis not stated, left off (https://news.google.com/rss/search?q=Captain+Fresh+raised+funding)"
   - "note: Seafoodnews reported $29M for same; INR figure, USD not given by feed (https://news.google.com/rss/search?q=Captain+Fresh+raised+funding)"
@@ -60,80 +64,89 @@ people:
     confidence: medium
 rounds:
   - round: Other
-    date: 2025-01
+    date: 2025-02-03
     leads: []
     investors: []
-    source: vccircle-2020-08
-    confidence: medium
-  - round: Other
-    date: 2024-02
-    amount_usd_m: 25
-    leads:
-      - british-international-investment
-      - nekkanti-seafoods-group
-    investors: []
-    source: vccircle-2020-08
+    source: entrepreneur-2025-02
     confidence: medium
   - round: Series C
-    date: 2024-02
+    date: 2024-02-16
     amount_usd_m: 25
     leads: []
     investors:
       - nekkanti-seafoods-group
       - british-international-investment
-    source: yourstory-2024-02
+    source: entrepreneur-2024-02
     confidence: medium
   - round: Series C
-    date: 2023-09
+    date: 2023-09-05
     amount_usd_m: 20
     leads:
       - sbi-investment
       - evolvence-capital
-    investors: []
-    source: yourstory
-    confidence: medium
-  - round: Series C
-    date: 2022-03
-    amount_usd_m: 50
-    leads: []
-    investors: []
-    source: vccircle-2020-08
-    confidence: medium
-  - round: Series C
-    date: "2022"
-    amount_usd_m: 50
-    leads: []
     investors:
       - accel
+      - z47
       - prosus-ventures
-      - incubate-fund-india
       - tiger-global
-    source: clay-2022
+    source: entrackr-2023-09
+    confidence: medium
+  - round: Series C
+    date: 2022-03-07
+    amount_usd_m: 50
+    leads:
+      - prosus-ventures
+      - tiger-global
+    investors:
+      - accel
+      - z47
+      - ankur-capital
+      - incubate-fund-india
+    source: z47-2022-03
     confidence: medium
   - round: Series B
-    date: 2021-12
+    date: 2021-12-22
     amount_usd_m: 40
     leads:
       - tiger-global
       - prosus-ventures
-    investors: []
-    source: vccircle-2020-08
+    investors:
+      - z47
+      - accel
+      - ankur-capital
+      - incubate-fund-india
+    source: aquaasiapac-2021-12
     confidence: medium
   - round: Series A
-    date: 2021-07
+    date: 2021-07-19
     amount_usd_m: 12
     leads:
       - accel
+    investors:
       - z47
-    investors: []
-    source: vccircle-2020-08
+      - ankur-capital
+      - incubate-fund-india
+    source: z47-2021-07
+    confidence: medium
+  - round: Seed
+    date: 2021-03-10
+    amount_usd_m: 3
+    leads:
+      - z47
+      - ankur-capital
+    investors:
+      - incubate-fund-india
+      - adb-ventures
+    source: z47-2021-03
     confidence: medium
   - round: Other
-    date: 2020-08
+    date: 2020-08-17
+    amount_usd_m: 2.3
     leads:
       - ankur-capital
-    investors: []
-    source: vccircle-2020-08
+    investors:
+      - incubate-fund-india
+    source: itln-2020-08
     confidence: medium
 sources:
   captainfresh-in:
@@ -142,32 +155,67 @@ sources:
     publisher: captainfresh.in
     kind: company
     retrieved: 2026-11-18
-  vccircle-2020-08:
-    url: https://news.google.com/rss/search?q=Captain+Fresh+raised+funding
-    title: https://news.google.com/rss/search?q=Captain+Fresh+raised+funding
-    publisher: VCCircle
+  entrepreneur-2025-02:
+    url: https://india.entrepreneur.com/news-and-trends/captain-fresh-secures-inr-250-cr-in-pre-ipo-round-led-by/486481
+    title: Captain Fresh Secures INR 250 Cr in Pre-IPO Round Led by Existing Investors
+    publisher: Entrepreneur India
     kind: press
-    published: 2020-08
-    retrieved: 2026-11-18
+    published: 2025-02-03
+    retrieved: 2026-11-29
+  entrepreneur-2024-02:
+    url: https://india.entrepreneur.com/news-and-trends/fish-and-seafood-tech-startup-captain-fresh-secures-usd-25/469853
+    title: Fish and Seafood Tech Startup Captain Fresh Secures USD 25 M in Extended Series C Round
+    publisher: Entrepreneur India
+    kind: press
+    published: 2024-02-16
+    retrieved: 2026-11-29
+  entrackr-2023-09:
+    url: https://entrackr.com/2023/09/captain-fresh-secures-20-mn-in-extended-series-c-round
+    title: Captain Fresh secures $20 Mn in extended Series C round
+    publisher: Entrackr
+    kind: press
+    published: 2023-09-05
+    retrieved: 2026-11-29
+  z47-2022-03:
+    url: https://z47.com/news/matrix-backed-captain-fresh-raises-50-mm-in-series-c-investment-from-prosus-ventures-and-tiger-global
+    title: Matrix backed Captain Fresh raises $50 MM in Series C investment from Prosus Ventures and Tiger Global
+    publisher: Z47
+    kind: company
+    published: 2022-03-07
+    retrieved: 2026-11-29
+  aquaasiapac-2021-12:
+    url: https://aquaasiapac.com/2021/12/22/indian-b2b-seafood-startup-nets-usd40m-series-b-seed-round/
+    title: Indian B2B seafood startup nets USD40m Series B seed round
+    publisher: Aqua Asia Pacific
+    kind: press
+    published: 2021-12-22
+    retrieved: 2026-11-29
+  z47-2021-07:
+    url: https://z47.com/news/matrix-backed-captain-fresh-raises-12m-in-a-series-a-investment-round-led-by-accel
+    title: Matrix-backed Captain Fresh raises $12M in a Series A investment round led by Accel
+    publisher: Z47
+    kind: company
+    published: 2021-07-19
+    retrieved: 2026-11-29
+  z47-2021-03:
+    url: https://z47.com/news/captain-fresh-raises-3m-co-led-by-matrix-partners-india-ankur-capital
+    title: Captain Fresh raises $3M co-led by Matrix Partners India & Ankur Capital
+    publisher: Z47
+    kind: company
+    published: 2021-03-10
+    retrieved: 2026-11-29
+  itln-2020-08:
+    url: https://www.itln.in/captain-fresh-raises-23-mn-preseries-a-funding-led-by-ankur-capital-supply-chain
+    title: Captain Fresh raises $2.3 mn pre-Series A funding led by Ankur Capital
+    publisher: Indian Transport & Logistics News
+    kind: press
+    published: 2020-08-17
+    retrieved: 2026-11-29
   yourstory:
     url: https://yourstory.com/2023/09/captain-fresh-secures-20-million-for-global-expansion
     title: https://yourstory.com/2023/09/captain-fresh-secures-20-million-for-global-expansion
     publisher: YourStory
     kind: press
-    retrieved: 2026-11-18
-  clay-2022:
-    url: https://www.clay.com/dossier/captain-fresh-funding
-    title: https://www.clay.com/dossier/captain-fresh-funding
-    publisher: Clay
-    kind: database
-    published: "2022"
-    retrieved: 2026-11-18
-  yourstory-2024-02:
-    url: https://nextjs-prod.yourstory.com/2024/02/seafood-startup-captain-fresh-raises-funding-sbi-investment-evolvence-capital
-    title: https://nextjs-prod.yourstory.com/2024/02/seafood-startup-captain-fresh-raises-funding-sbi-investment-evolvence-capital
-    publisher: YourStory
-    kind: press
-    published: 2024-02
     retrieved: 2026-11-18
   seafoodsource:
     url: https://www.seafoodsource.com/news/business-finance/seven-years-in-captain-fresh-ceo-utham-gowda-s-vision-focused-on-boosting-seafood-s-image

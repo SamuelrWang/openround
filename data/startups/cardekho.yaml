@@ -32,6 +32,10 @@ found_via:
     url: https://www.cbinsights.com/research-unicorn-companies
     retrieved: 2026-11-17
 review:
+  - "note: removed 2024-12-11 $60M round (Samuel 2026-11-29): raised by CarDekho SEA, the Southeast Asia unit, not this company; Navis Capital and Dragon Fund invested there. 2016 round page names no lead. (https://entrackr.com/news/cardekho-sea-raises-60-mn-from-navis-capital-partners-and-dragon-fund-8427053)"
+  - "alt: Series E amount_usd_m = 250 (old source: https://leapfroginvest.com/press-release/cardekho-raises-250mn-in-pre-ipo-round-reaches-unicorn-status-with-1-2bn-valuation-2/); page says $250mn pre-IPO round = $200mn Series E equity + $50mn debt, so split into Series E $200M and Debt $50M"
+  - "alt: Series D, Series C, 2016, Series B and Series A rounds previously sourced to Google News search or Inc42 database; now opened pages (Ping An, AVCJ, CarDekho news). Series D investors per Ping An: Sequoia Capital, Hillhouse. 2016 round amount undisclosed on opened pages (YourStory reported $15M, unconfirmed)."
+  - "note: 2024-12 $60M round was raised by CarDekho SEA (Southeast Asia unit of CarDekho Group), per Entrackr; kept as Other. (https://entrackr.com/news/cardekho-sea-raises-60-mn-from-navis-capital-partners-and-dragon-fund-8427053)"
   - "note: Founded year not confirmed from an opened page (search snippet: CarDekho.com launched March 2008, GirnarSoft 2006/2007; Wikipedia CarDekho_Group page 404). (https://en.wikipedia.org/wiki/CarDekho_Group)"
   - "note: Google News RSS headlines (articles not opened): Series B $50M Jan 2015 Hillhouse/Tybourne/Sequoia; Series C $110M Jan 2019 Axis Bank at $400-500M (Livemint); CarDekho SEA $60M Dec 2024 Navis Capital Partners, Dragon Fund (Entrackr/Inc42); Carrum Series A Jan 2026 Uber. (https://news.google.com/rss/search?q=CarDekho+raised+funding)"
   - "note: Valuation $1.2bn stated, pre/post not stated, so left off. Round includes $50M debt. (https://leapfroginvest.com/press-release/cardekho-raises-250mn-in-pre-ipo-round-reaches-unicorn-status-with-1-2bn-valuation-2/)"
@@ -68,16 +72,16 @@ people:
     source: outlook-business
     confidence: medium
 rounds:
-  - round: Other
-    date: 2024-12
-    amount_usd_m: 60
+  - round: Debt
+    date: 2021-10-13
+    amount_usd_m: 50
     leads: []
     investors: []
-    source: inc42
+    source: leapfrog-investments-2021-10
     confidence: medium
   - round: Series E
     date: 2021-10-13
-    amount_usd_m: 250
+    amount_usd_m: 200
     leads:
       - leapfrog-investments
     investors:
@@ -90,46 +94,51 @@ rounds:
     source: leapfrog-investments-2021-10
     confidence: high
   - round: Series D
-    date: 2019-12
+    date: 2019-12-05
     amount_usd_m: 70
     leads:
       - ping-an-global-voyager-fund
-    investors: []
-    source: inc42
+    investors:
+      - sequoia-capital
+      - hillhouse-capital
+    source: ping-an-2019-12
     confidence: medium
   - round: Series C
-    date: 2019-01
+    date: 2019-01-04
     amount_usd_m: 110
     leads: []
     investors:
+      - peak-xv-partners
+      - hillhouse-capital
+      - capitalg
       - axis-bank
-    source: cardekho-2013-11
+    source: avcj-2019-01
     confidence: medium
   - round: Other
-    date: 2016-03
+    date: 2016-03-21
     leads: []
     investors:
       - google-capital
       - hillhouse-capital
-    source: cardekho-2013-11
+    source: cardekho-news-2016-03
     confidence: medium
   - round: Series B
-    date: 2015-01
+    date: 2015-01-29
     amount_usd_m: 50
-    leads: []
-    investors:
+    leads:
       - hillhouse-capital
+    investors:
       - tybourne-capital-management
       - sequoia-capital
-    source: cardekho-2013-11
+    source: avcj-2015-01
     confidence: medium
   - round: Series A
-    date: 2013-11
+    date: 2013-11-27
     amount_usd_m: 15
     leads: []
     investors:
       - sequoia-capital
-    source: cardekho-2013-11
+    source: cardekho-news-2013-11
     confidence: medium
 sources:
   cardekho-com:
@@ -151,13 +160,48 @@ sources:
     kind: company
     published: 2021-10-13
     retrieved: 2026-11-18
-  cardekho-2013-11:
-    url: https://news.google.com/rss/search?q=CarDekho+raised+funding
-    title: https://news.google.com/rss/search?q=CarDekho+raised+funding
-    publisher: CarDekho
+  entrackr-2024-12:
+    url: https://entrackr.com/news/cardekho-sea-raises-60-mn-from-navis-capital-partners-and-dragon-fund-8427053
+    title: CarDekho SEA raises $60 Mn from Navis Capital Partners and Dragon Fund
+    publisher: Entrackr
     kind: press
-    published: 2013-11
-    retrieved: 2026-11-18
+    published: 2024-12-11
+    retrieved: 2026-11-29
+  ping-an-2019-12:
+    url: https://group.pingan.com/media/news/News-2019/Ping-An-Completes-First-Venture-Investment-in-India-to-Enhance-Auto-Services-Ecosystem.html
+    title: Ping An Completes First Venture Investment in India to Enhance Auto Services Ecosystem
+    publisher: Ping An
+    kind: company
+    published: 2019-12-06
+    retrieved: 2026-11-29
+  avcj-2019-01:
+    url: https://www.avcj.com/avcj/news/3013162/indias-cardekho-secures-usd110m-series-c
+    title: India's CarDekho secures USD110m Series C
+    publisher: AVCJ
+    kind: press
+    published: 2019-01-04
+    retrieved: 2026-11-29
+  cardekho-news-2016-03:
+    url: https://www.cardekho.com/india-car-news/girnar-software-bags-funding-from-google-capital-18215.htm
+    title: Girnar Software bags funding from Google Capital
+    publisher: CarDekho
+    kind: company
+    published: 2016-03-21
+    retrieved: 2026-11-29
+  avcj-2015-01:
+    url: https://www.avcj.com/avcj/news/56822/hillhouse-leads-series-b-for-india-auto-portal-cardekho
+    title: Hillhouse leads Series B for India auto portal CarDekho
+    publisher: AVCJ
+    kind: press
+    published: 2015-01-29
+    retrieved: 2026-11-29
+  cardekho-news-2013-11:
+    url: https://www.cardekho.com/india-car-news/girnar-software-owner-of-market-leading-portals-cardekhocom-and-pricedekhocom-raises-usd-15-million-in-series-a-funding-from-sequoia-capital-11776.htm
+    title: Girnar Software, owner of market leading portals CarDekho.com and PriceDekho.com, raises USD 15 million in Series A funding from Sequoia Capital
+    publisher: CarDekho
+    kind: company
+    published: 2013-11-27
+    retrieved: 2026-11-29
   inc42:
     url: https://inc42.com/company/cardekho/funding/
     title: https://inc42.com/company/cardekho/funding/

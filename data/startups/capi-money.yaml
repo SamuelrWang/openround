@@ -34,6 +34,8 @@ found_via:
 review:
   - needs description
   - "note: YC page: founded 2023, London HQ, founders Mitch Riley, Scott Liddle. (https://www.ycombinator.com/companies/capi-money)"
+  - "alt: Series A amount_usd_m = 17.9, date 2025-02 (old source: https://news.google.com/rss/search?q=Capi+Money+raised+funding); opened page gives EUR 17.2M only, no USD, so amount_usd_m left empty"
+  - "note: Series A investors per StartupRise: Creandum lead; Janngo.africa, Y Combinator, Firstminute Capital, 4Cities, The Raba Partnership, Kara Investments, Algorithmic Strategies, Rebel Fund, Pioneer Fund, and Maiora (left off, ambiguous with maiora-capital / maiora-rebel-ventures). (https://startuprise.co.uk/capi-money-secures-e17-2-mn-series-a-funding/)"
   - "note: EU-Startups headline gives EUR 17.2M for same date; USD figure used. Africa Private Equity News 2025-02-24 labels it Series A. (https://news.google.com/rss/search?q=Capi+Money+raised+funding)"
   - "note: Company homepage says it raised a $14.5M Series A led by Creandum in April 2025; press gives EUR 17.2M / $17.9M for Feb 2025 (Launch Base Africa). Possible equity vs total mismatch; no valuation or total raised stated anywhere found. (https://capimoney.com/)"
 field_sources:
@@ -54,11 +56,20 @@ people:
     confidence: medium
 rounds:
   - round: Series A
-    date: 2025-02
-    amount_usd_m: 17.9
-    leads: []
-    investors: []
-    source: launch-base-africa-2025-02
+    date: 2025-02-19
+    leads:
+      - creandum
+    investors:
+      - janngo-capital
+      - y-combinator
+      - firstminute-capital
+      - four-cities-capital
+      - the-raba-partnership
+      - kara-investments
+      - algorithmic-strategies
+      - rebel-fund
+      - pioneer-fund
+    source: startuprise-2025-02
     confidence: medium
 programs:
   - program: y-combinator
@@ -84,10 +95,10 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  launch-base-africa-2025-02:
-    url: https://news.google.com/rss/search?q=Capi+Money+raised+funding
-    title: Capi Money Raises $17.9M to Help African Importers Settle Invoices in 48 Hours
-    publisher: Launch Base Africa
+  startuprise-2025-02:
+    url: https://startuprise.co.uk/capi-money-secures-e17-2-mn-series-a-funding/
+    title: Capi Money Secures €17.2 Million in Series A Round Funding
+    publisher: StartupRise
     kind: press
-    published: 2025-02
-    retrieved: 2026-11-18
+    published: 2025-02-19
+    retrieved: 2026-11-29

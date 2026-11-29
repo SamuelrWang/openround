@@ -41,6 +41,10 @@ review:
   - "note: Founded year and HQ not stated on company pages; left out. (https://capitolis.com/company/leadership/)"
   - "note: Globes dates founding to 2016; most sources say 2017. (https://en.globes.co.il/en/article-israeli-fintech-co-capitolis-raises-90m-1001365745)"
   - "note: Series D $110M Mar 2022 at $1.6B valuation per search summary; pre/post not stated, no source page opened. (https://en.globes.co.il/en/article-fintech-co-capitolis-raises-40m-1001307995)"
+  - "alt: Series E amount_usd_m = 220, date 2026-10 (old source: https://news.google.com/rss/search?q=Capitolis+raises+funding); Pulse 2.0 says $220M total financing = $120M Series E equity at $1.9B valuation (pre/post not stated, valuation not recorded) plus debt not itemised on the page"
+  - "alt: Seed date = 2017 (old source: https://www.indexventures.com/perspectives/capitolis-secures-29-million-financing-from-index-ventures-and-sequoia-capital/); page published 2018-03-06 describes a prior $9M seed without a date, so 2018-03 (announcement) used"
+  - "alt: Series D, Series C, 2020-09 and 2024-11 rounds previously sourced to a Google News search; leads/investors/dates now from opened articles (Series D valuation $1.6B pre/post not stated, not recorded)"
+  - "note: 2025-08 $56M round is a 'strategic financing round' per Globes, labelled Other; Globes lists Canapi, 9Yards, Greenfield as returning Series D VCs. (https://en.globes.co.il/en/article-1001518290)"
   - "note: multiples.vc lists $120M Series E Oct 2026; uncorroborated. (https://multiples.vc/private-comps/capitolis)"
   - "note: CB Insights lists founded 2016; TheOrg claims 2013 (outlier). Most sources say January 2017. (https://www.cbinsights.com/company/capitolis)"
   - "note: Total raised conflicts: Globes/Calcalist $350M as of Aug 2025 (before Oct 2026 round); PitchBook $336M (https://pitchbook.com/profiles/company/186757-66), CB Insights $337.84M (https://www.cbinsights.com/company/capitolis/financials). Reuters gives valuation as about $2B. Existing Series E round ... (https://capitolis.com/)"
@@ -70,79 +74,120 @@ people:
     confidence: medium
 rounds:
   - round: Series E
-    date: 2026-10
-    amount_usd_m: 220
-    leads: []
-    investors: []
-    source: calcalistech-com-2020-09
+    date: 2026-10-06
+    amount_usd_m: 120
+    leads:
+      - citi
+    investors:
+      - bank-of-america
+      - nomura
+      - tradeweb
+      - barclays
+      - bnp-paribas
+      - jpmorgan-chase
+      - state-street
+      - ubs
+    source: pulse2-2026-10
     confidence: medium
   - round: Other
-    date: 2025-08
+    date: 2025-08-06
     amount_usd_m: 56
     leads: []
     investors:
       - bnp-paribas
       - barclays
       - jpmorgan-chase
-    source: calcalistech-com-2020-09
-    confidence: medium
-  - round: Other
-    date: 2024-11
-    amount_usd_m: 20
-    leads: []
-    investors:
       - citi
       - morgan-stanley
       - state-street
       - ubs
-    source: calcalistech-com-2020-09
+      - canapi-ventures
+      - 9yards-capital
+      - greenfield-partners
+    source: globes-2025-08
+    confidence: medium
+  - round: Other
+    date: 2024-11-25
+    amount_usd_m: 20
+    leads:
+      - citi
+    investors:
+      - morgan-stanley
+      - state-street
+      - ubs
+    source: globes-2024-11
     confidence: medium
   - round: Series D
-    date: 2022-03
+    date: 2022-03-22
     amount_usd_m: 110
-    leads: []
-    investors: []
-    source: calcalistech-com-2020-09
+    leads:
+      - canapi-ventures
+      - 9yards-capital
+      - svb-capital
+    investors:
+      - andreessen-horowitz
+      - index-ventures
+      - sequoia-capital
+      - s-capital
+      - spark-capital
+      - citi
+      - state-street
+      - jpmorgan-chase
+    source: techcrunch-2022-03
     confidence: medium
   - round: Series C
-    date: 2021-03
+    date: 2021-03-30
     amount_usd_m: 90
     leads:
       - andreessen-horowitz
-    investors: []
-    source: calcalistech-com-2020-09
+    investors:
+      - index-ventures
+      - sequoia-capital
+      - s-capital
+      - spark-capital
+      - svb-capital
+      - citi
+      - jpmorgan-chase
+      - state-street
+    source: techcrunch-2021-03
     confidence: medium
   - round: Other
-    date: 2020-09
+    date: 2020-09-10
     amount_usd_m: 11
     leads: []
-    investors: []
-    source: calcalistech-com-2020-09
+    investors:
+      - citi
+      - jpmorgan-chase
+      - state-street
+    source: calcalist-2020-09
     confidence: medium
   - round: Series B
-    date: 2019-11
+    date: 2019-11-20
     amount_usd_m: 40
     leads:
       - spark-capital
       - svb-capital
-    investors: []
+    investors:
+      - index-ventures
+      - sequoia-capital
+      - s-capital
     source: index-ventures-2019-11
     confidence: medium
   - round: Series A
-    date: 2018-03
+    date: 2018-03-06
     amount_usd_m: 20
     leads:
       - index-ventures
     investors: []
-    source: business-wire-2018-03
+    source: index-ventures-2018-03
     confidence: medium
   - round: Seed
-    date: "2017"
+    date: 2018-03
     amount_usd_m: 9
     leads:
       - sequoia-capital
     investors: []
-    source: index-ventures-2017
+    source: index-ventures-2018-03
     confidence: medium
 sources:
   capitolis-com:
@@ -157,13 +202,40 @@ sources:
     publisher: Capitolis
     kind: company
     retrieved: 2026-11-18
-  calcalistech-com-2020-09:
-    url: https://news.google.com/rss/search?q=Capitolis+raises+funding
+  calcalist-2020-09:
+    url: https://www.calcalistech.com/ctech/articles/0,7340,L-3849126,00.html
     title: Israeli Fintech company Capitolis raises $11 million from three financial powerhouses
-    publisher: calcalistech.com
+    publisher: Calcalist
     kind: press
-    published: 2020-09
-    retrieved: 2026-11-18
+    published: 2020-09-10
+    retrieved: 2026-11-29
+  pulse2-2026-10:
+    url: https://pulse2.com/capitolis-raises-220-million-including-120-million-series-e-at-1-9-billion-valuation/
+    title: Capitolis Raises $220 Million, Including $120 Million Series E At $1.9 Billion Valuation
+    publisher: Pulse 2.0
+    kind: press
+    published: 2026-10-11
+    retrieved: 2026-11-29
+  globes-2024-11:
+    url: https://en.globes.co.il/en/article-1001495015
+    title: Global banks invest $20m in Israeli fintech co Capitolis
+    publisher: Globes
+    kind: press
+    retrieved: 2026-11-29
+  techcrunch-2022-03:
+    url: https://techcrunch.com/2022/03/22/capitolis-valued-at-1-6b-after-raising-110m-for-new-tech-to-update-capital-markets-trading
+    title: Capitolis valued at $1.6B after raising $110M for new tech to update capital markets trading
+    publisher: TechCrunch
+    kind: press
+    published: 2022-03-22
+    retrieved: 2026-11-29
+  techcrunch-2021-03:
+    url: https://techcrunch.com/2021/03/30/capitolis-lands-a16z-led-90m-series-c-for-fintech-saas-platform/amp/
+    title: Capitolis lands a16z-led $90M Series C for fintech SaaS platform
+    publisher: TechCrunch
+    kind: press
+    published: 2021-03-30
+    retrieved: 2026-11-29
   capitolis-2:
     url: https://capitolis.com/company/
     title: https://capitolis.com/company/
@@ -182,27 +254,20 @@ sources:
     publisher: MergerLinks
     kind: database
     retrieved: 2026-11-18
-  index-ventures-2017:
+  index-ventures-2018-03:
     url: https://www.indexventures.com/perspectives/capitolis-secures-29-million-financing-from-index-ventures-and-sequoia-capital/
-    title: https://www.indexventures.com/perspectives/capitolis-secures-29-million-financing-from-index-ventures-and-sequoia-capital/
+    title: Capitolis secures $29 million financing from Index Ventures and Sequoia Capital
     publisher: Index Ventures
     kind: company
-    published: "2017"
-    retrieved: 2026-11-18
-  business-wire-2018-03:
-    url: https://businesswire.com/news/home/20180305006115/en/Capitolis-Secures-29-million-Financing-Index-Ventures
-    title: https://businesswire.com/news/home/20180305006115/en/Capitolis-Secures-29-million-Financing-Index-Ventures
-    publisher: Business Wire
-    kind: press
-    published: 2018-03
-    retrieved: 2026-11-18
+    published: 2018-03-06
+    retrieved: 2026-11-29
   index-ventures-2019-11:
     url: https://indexventures.com/perspectives/fintech-startup-capitolis-secures-40-million-financing
-    title: https://indexventures.com/perspectives/fintech-startup-capitolis-secures-40-million-financing
+    title: Fintech startup Capitolis secures $40 million financing
     publisher: Index Ventures
     kind: company
-    published: 2019-11
-    retrieved: 2026-11-18
+    published: 2019-11-20
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/investor/capitolis
     title: https://www.cbinsights.com/investor/capitolis
