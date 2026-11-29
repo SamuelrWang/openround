@@ -32,6 +32,7 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "note: removed duplicate Other 2023-01-06 $21.5M round (Samuel 2026-11-29): same round as the Series B; its source was a Google News search. Series B lead changed from aaa to avanta-ventures (TechCrunch body: Avanta Ventures, venture arm of CSAA Insurance Group; headline says AAA). Old Other 2021-04-15 $12.5M round is the Series A led by Madrona per GeekWire. (https://geekwire.com/2021/uber-vets-raise-12-5m-real-estate-property-management-startup-doorstead/)"
   - "note: The Business Journals 2023-01-06 headline gives $21M vs TechCrunch $21.5M; used TechCrunch. (https://news.google.com/rss/search?q=Doorstead+raises)"
   - "note: Founders, founded year and HQ not obtained: GeekWire/Crunchbase fetches returned 403; search budget spent. Left empty. (https://www.geekwire.com/2021/uber-vets-raise-12-5m-real-estate-property-management-startup-doorstead/)"
   - "note: Founded 2019 and founders from search summary of GeekWire/TechCrunch (TechCrunch 2019-10-07 article on Doorstead); direct fetch returned 403 (https://techcrunch.com/2019/10/07/doorstead-property-management)"
@@ -56,32 +57,25 @@ people:
     source: geekwire
     confidence: medium
 rounds:
-  - round: Other
-    date: 2023-01-06
-    amount_usd_m: 21.5
-    leads: []
-    investors: []
-    source: geekwire-2021-04
-    confidence: medium
   - round: Series B
     date: 2023-01-06
     amount_usd_m: 21.5
     leads:
-      - aaa
-    investors:
       - avanta-ventures
+    investors:
       - metaprop
       - m13
       - madrona
     source: techcrunch
-    confidence: medium
-  - round: Other
+    confidence: high
+  - round: Series A
     date: 2021-04-15
     amount_usd_m: 12.5
-    leads: []
+    leads:
+      - madrona
     investors: []
-    source: geekwire-2021-04
-    confidence: medium
+    source: geekwire
+    confidence: high
   - round: Seed
     date: "2019"
     amount_usd_m: 3.3
@@ -102,13 +96,6 @@ sources:
     title: https://www.doorstead.com/about
     publisher: Doorstead
     kind: company
-    retrieved: 2026-11-18
-  geekwire-2021-04:
-    url: https://news.google.com/rss/search?q=Doorstead+raises
-    title: Uber vets raise $12.5M for real estate property management startup Doorstead
-    publisher: GeekWire
-    kind: press
-    published: 2021-04-15
     retrieved: 2026-11-18
   geekwire:
     url: https://geekwire.com/2021/uber-vets-raise-12-5m-real-estate-property-management-startup-doorstead/

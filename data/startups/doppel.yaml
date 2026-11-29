@@ -42,6 +42,7 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_truncated
+  - "alt: Series A date = 2024-01-25 (old source: https://news.google.com/rss/search?q=Doppel+raises+Series); opened company page has dateline January 23, 2024. Page also names individual investors (Frederic Kerrest, Emilio Escobar, Andy Ozment and others), not added. (https://doppel.com/blog/14m-series-a-press-release)"
   - "note: Series B valuation $205M per SiliconANGLE, pre/post not stated, left off. (https://siliconangle.com/2025/05/02/doppel-raises-35m-social-engineering-detection-platform/)"
   - "note: Series C valuation 'more than $600 million', pre/post not stated, left off. (https://fortune.com/2025/11/19/exclusive-doppel-raises-70-million-series-c-at-more-than-600-million-valuation-to-fight-ai-powered-social-engineering-attacks/)"
   - "note: Series A leads and investors not stated in headline snippet. (https://news.google.com/rss/search?q=Doppel+raises+Series)"
@@ -95,12 +96,16 @@ rounds:
     source: siliconangle-2025-05
     confidence: high
   - round: Series A
-    date: 2024-01-25
+    date: 2024-01-23
     amount_usd_m: 14
-    leads: []
-    investors: []
-    source: finsmes-via-google-news-rss-2024-01
-    confidence: medium
+    leads:
+      - andreessen-horowitz
+    investors:
+      - strategic-cyber-ventures
+      - south-park-commons
+      - sv-angel
+    source: doppel-series-a-2024-01
+    confidence: high
 programs:
   - program: south-park-commons
     source: south-park-commons
@@ -124,13 +129,13 @@ sources:
     publisher: Doppel
     kind: company
     retrieved: 2026-11-18
-  finsmes-via-google-news-rss-2024-01:
-    url: https://news.google.com/rss/search?q=Doppel+raises+Series
-    title: https://news.google.com/rss/search?q=Doppel+raises+Series
-    publisher: FinSMEs (via Google News RSS)
-    kind: feed
-    published: 2024-01-25
-    retrieved: 2026-11-18
+  doppel-series-a-2024-01:
+    url: https://doppel.com/blog/14m-series-a-press-release
+    title: Doppel is the Official Social Engineering Defense Partner of the San Francisco 49ers
+    publisher: Doppel
+    kind: company
+    published: 2024-01-23
+    retrieved: 2026-11-29
   siliconangle-2025-05:
     url: https://siliconangle.com/2025/05/02/doppel-raises-35m-social-engineering-detection-platform/
     title: https://siliconangle.com/2025/05/02/doppel-raises-35m-social-engineering-detection-platform/

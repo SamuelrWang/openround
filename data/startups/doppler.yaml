@@ -40,6 +40,8 @@ found_via:
     url: https://www.abstract.com/companies-list/
     retrieved: 2026-11-17
 review:
+  - "alt: Series A date = 2022-04-27 and label Other (old source: https://news.google.com/rss/search?q=Doppler+secrets+raised); Doppler blog dated April 26, 2022 states $20M Series A led by CRV"
+  - "note: 2021 $6.5M round: SiliconANGLE and VentureBeat call it a round of funding, no series named, led by GV; date 2021-03-04 matches VentureBeat article date. (https://venturebeat.com/business/doppler-expands-secrets-management-to-the-enterprise-with-6-5m-in-funding)"
   - wikidata_name_match
   - wikidata_name_match_would_drop_pre_2016
   - "note: A 2026-01-29 PR Newswire item (Doppler, $9M led by Pantera Capital, onchain asset launch infrastructure) is a different company with the same name; nothing taken. (https://news.google.com/rss/search?q=Doppler+secrets+raised)"
@@ -67,29 +69,39 @@ people:
     source: doppler
     confidence: high
 rounds:
-  - round: Other
-    date: 2022-04-27
+  - round: Series A
+    date: 2022-04-26
     amount_usd_m: 20
-    leads: []
-    investors: []
-    source: forbes-2020-10
-    confidence: medium
+    leads:
+      - crv
+    investors:
+      - gv
+      - sequoia-capital
+      - y-combinator
+    source: doppler-series-a-2022-04
+    confidence: high
   - round: Other
     date: 2021-03-04
     amount_usd_m: 6.5
-    leads: []
-    investors: []
-    source: forbes-2020-10
+    leads:
+      - gv
+    investors:
+      - y-combinator
+      - sequoia-capital
+    source: siliconangle-2021-03
     confidence: medium
   - round: Seed
     date: 2020-10-06
     amount_usd_m: 2.3
-    leads: []
-    investors:
+    leads:
       - sequoia-capital
+    investors:
       - kleiner-perkins
-    source: forbes-2020-10
-    confidence: medium
+      - abstract-ventures
+      - soma-capital
+      - nat-friedman
+    source: doppler-seed-2020-10
+    confidence: high
 sources:
   doppler-com:
     url: https://www.doppler.com/
@@ -103,13 +115,27 @@ sources:
     publisher: Doppler
     kind: company
     retrieved: 2026-11-18
-  forbes-2020-10:
-    url: https://news.google.com/rss/search?q=Doppler+secrets+raised
-    title: "Forbes via Google News: Doppler raised $2.3 million"
-    publisher: Forbes
-    kind: press
+  doppler-seed-2020-10:
+    url: https://www.doppler.com/blog/press-release
+    title: Doppler press release, October 2020 ($2.3M seed)
+    publisher: Doppler
+    kind: company
     published: 2020-10-06
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  siliconangle-2021-03:
+    url: https://siliconangle.com/?p=540448
+    title: Doppler $6.5M funding round led by GV (SiliconANGLE, March 5 2021)
+    publisher: SiliconANGLE
+    kind: press
+    published: 2021-03-05
+    retrieved: 2026-11-29
+  doppler-series-a-2022-04:
+    url: https://www.doppler.com/blog/series-a-announcement
+    title: Doppler $20M Series A announcement
+    publisher: Doppler
+    kind: company
+    published: 2022-04-26
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/doppler-technologies
     title: https://www.cbinsights.com/company/doppler-technologies
