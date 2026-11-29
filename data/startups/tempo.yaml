@@ -32,6 +32,10 @@ review:
   - "note: The Information (2021-04-02): SoftBank to invest more than $100M; lead not stated by Business Wire headline. (https://news.google.com/rss/search?q=Tempo+fit+home+gym+raised)"
   - "note: Bloomberg headline states $250M valuation with no pre/post basis; left off round. (https://news.google.com/rss/search?q=Tempo+fit+home+gym+raised)"
   - "note: YC page 'tempo' lists founded 2014 (pre-2016); founder name matches Tempo CEO Moawia Eldeeb in Athletech News Nov 2023 headline, but identity of YC page with tempo.fit not independently confirmed. (https://news.google.com/rss/search?q=Tempo+fit+home+gym+founder+Moawia+Eldeeb)"
+  - "note: Founded year conflicts: YC page says 2014 (Winter 2015 batch); TechCrunch Apr 2021 says five-year-old with the concept coming in 2015; Business Wire says 2015. YC 2014 kept. The YC page lists website https://tempo.fit/, matching the company, which resolves the earlier identity doubt. (https://techcrunch.com/2021/04/13/home-gym-startup-tempo-raises-220m-to-meet-surge-in-demand-for-its-workout-device)"
+  - "note: TechCrunch (opened) names SoftBank as lead of the $220M Series C; valuation not stated. Crunchbase News says roughly $300M raised since the 2015 founding per Crunchbase data. (https://techcrunch.com/2021/04/13/home-gym-startup-tempo-raises-220m-to-meet-surge-in-demand-for-its-workout-device)"
+  - "note: Athletech News also lists Tishman Speyer as strategic investor and partner in the 2020-07 Series B (page dated 2020-07-31). (https://athletechnews.com/tempo-announces-60m-in-new-funding-to-expand-its-pioneering-home-fitness-system-and-accelerate-nationwide-sales-after-unprecedented-growth/)"
+  - "note: Series A ($17.5M, Feb 2020) and valuations appear only in unopened snippets; not recorded. Business Wire pages returned 403. (https://www.businesswire.com/news/home/20210413005688/en)"
   - "not promoted: pre-2016 (founded 2014)"
   - "not promoted: no inclusion signal"
 field_sources:
@@ -50,20 +54,33 @@ people:
     source: y-combinator
     confidence: medium
 rounds:
-  - round: Other
+  - round: Series C
     date: 2021-04-13
     amount_usd_m: 220
-    leads: []
-    investors: []
-    source: business-wire
+    leads:
+      - softbank-vision-fund-2
+    investors:
+      - steadfast-capital-ventures
+      - dcm
+      - general-catalyst
+      - norwest-venture-partners
+      - bling-capital
+    source: crunchbase-news-2021-04
     confidence: medium
-  - round: Other
+  - round: Series B
     date: 2020-07-29
     amount_usd_m: 60
-    leads: []
-    investors: []
-    source: business-wire
-    confidence: medium
+    leads:
+      - norwest-venture-partners
+      - general-catalyst
+    investors:
+      - founders-fund
+      - signalfire
+      - dcm
+      - y-combinator
+      - bling-capital
+    source: techcrunch-2020-07
+    confidence: high
 sources:
   tempo-fit:
     url: https://tempo.fit/
@@ -83,3 +100,17 @@ sources:
     publisher: Business Wire
     kind: press
     retrieved: 2026-11-18
+  crunchbase-news-2021-04:
+    url: https://news.crunchbase.com/health-wellness-biotech/home-fitness-studio-tempo-gets-stronger-with-220m-series-c/
+    title: Home fitness studio Tempo gets stronger with $220M Series C
+    publisher: Crunchbase News
+    kind: press
+    published: 2021-04-13
+    retrieved: 2026-11-28
+  techcrunch-2020-07:
+    url: https://techcrunch.com/2020/07/29/mirror-competitor-tempo-raises-a-60m-series-b/
+    title: Mirror competitor Tempo raises a $60M Series B
+    publisher: TechCrunch
+    kind: press
+    published: 2020-07-29
+    retrieved: 2026-11-28

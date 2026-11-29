@@ -16,6 +16,7 @@ logo:
   file: logos/startups/sword-health.png
   source_url: https://www.google.com/s2/favicons?domain=swordhealth.com&sz=128
   retrieved: 2026-11-18
+valuation_usd_m: 4000
 links:
   website: https://swordhealth.com/
 last_verified: 2026-11-17
@@ -31,19 +32,28 @@ found_via:
 review:
   - one_liner_from_directory
   - "note: Bloomberg 2026-01-28: 'Sword Buys Kaia Health, Plans Fresh $500 Million Funding Round' (planned, not completed). (https://news.google.com/rss/search?q=Sword+Health+raises+Series)"
-  - "note: $4B valuation, pre/post not stated. (https://news.google.com/rss/search?q=Sword+Health+raises+Series)"
-  - "note: $3B valuation, pre/post not stated. (https://news.google.com/rss/search?q=Sword+Health+raises+Series)"
-  - "note: Headline gives $1.8B valuation (MobiHealthNews says $2B), basis unstated. This is a later extension of Series C per Fierce 2021-06-30 $85M Series C. (https://news.google.com/rss/search?q=Sword+Health+raises+Series)"
-  - "note: Founded 2015 is pre-2016 per Wikipedia; also reported acquiring Headspace in 2026 and Surgery Hero in 2025. (https://en.wikipedia.org/wiki/Sword_Health)"
+  - "note: $4B valuation, pre/post not stated, so not set on the 2025-06-17 round; top-level valuation 4000 is from HIT Consultant (basis not stated). (https://hitconsultant.net/2026/09/16/sword-acquires-headspace-300m-all-cash-ai-care-mental-health-platform/)"
+  - "note: Headline gives $1.8B valuation (MobiHealthNews says $2B), basis unstated. Goodwin: primary round valued $1.8B, $2B after the $26M secondary; basis not stated, left off the round. (https://www.goodwinlaw.com/en/news-and-events/news/2021/12/12_22-sword-health-raises-$163-million-and-reaches)"
+  - "alt: Series C 2021-11-22 amount = 189 (https://news.google.com/rss/search?q=Sword+Health+raises+Series)"
+  - "note: The $189M figure is $163M primary plus $26M secondary; Goodwin and MobiHealth call it Series D, so the old Series C label was replaced. (https://www.goodwinlaw.com/en/news-and-events/news/2021/12/12_22-sword-health-raises-$163-million-and-reaches)"
+  - "note: 2024-06-04 $130M is $100M secondary plus $30M primary per TechCrunch; series label not stated and lead not named. (https://techcrunch.com/2024/06/04/sword-healths-raises-130m-valuation-3b-ai-physical-therapy)"
+  - "alt: round of 2019-04-16 = Series A (https://news.google.com/rss/search?q=Sword+Health+raises+Series)"
+  - "note: The opened TechCrunch page for 2019-04-16 says $8M from Khosla Ventures plus undisclosed angels and does not show a Series A label, so the round is recorded as Other. (https://techcrunch.com/?p=1812987)"
+  - "note: Series B 2021-02-01 lead is stated as Todd Cozzens, managing partner at Transformation Capital, recorded as the firm; cumulative total stated $50M. (https://hitconsultant.net/2021/02/01/sword-health-virtual-msk-solution-funding)"
+  - "note: Series C 2021-06-30 valuation only 'above $500 million', exact figure not shared; not recorded. (https://techcrunch.com/2021/06/30/sword-health-closes-on-85-million-series-c-for-virtual-msk-care)"
+  - "note: Sword signed a definitive agreement to acquire Headspace (all-cash, up to $300M), closing expected by start of Q4 2026; announced only, not confirmed closed, so status not changed. (https://hitconsultant.net/2026/09/16/sword-acquires-headspace-300m-all-cash-ai-care-mental-health-platform/)"
+  - "note: swordhealth.com returned HTTP 429 to every fetch; website, socials and careers not confirmed from the company page. Total raised conflicts across sources (tech.eu 'over $300M' in 2025, TechCrunch 2024 $340M) and is not recorded. (https://tech.eu/2025/06/17/sword-health-raises-40m-at-4b-valuation-to-expand-ai-first-care-into-mental-health/)"
+  - "note: Founded 2015 is pre-2016 per Wikipedia (page carries an LLM-text notice); also reported acquiring Headspace in 2026 and Surgery Hero in 2025. (https://en.wikipedia.org/wiki/Sword_Health)"
   - "not promoted: pre-2016 (founded 2015)"
 field_sources:
   description: wikipedia
   founded: wikipedia
+  valuation_usd_m: hitconsultant-2026-09
 people:
   - person: virgi-lio-bento
-    role: Co-founder
+    role: Founder and CEO
     founder: true
-    source: wikipedia
+    source: hitconsultant-2026-09
     confidence: medium
   - person: ma-rcio-colunas
     role: Co-founder
@@ -66,38 +76,83 @@ rounds:
     amount_usd_m: 40
     leads:
       - general-catalyst
-    investors: []
-    source: reuters-2025-06
+    investors:
+      - khosla-ventures
+      - comcast-ventures
+      - lince-capital
+      - oxy-capital
+      - armilar
+      - indico-capital
+      - shilling
+    source: techeu-2025-06
     confidence: medium
   - round: Other
     date: 2024-06-04
     amount_usd_m: 130
+    valuation_usd_m: 3000
+    valuation_basis: post
     leads: []
-    investors: []
-    source: reuters-2025-06
-    confidence: medium
-  - round: Series C
-    date: 2021-11-22
-    amount_usd_m: 189
-    leads: []
-    investors: []
-    source: reuters-2025-06
+    investors:
+      - khosla-ventures
+      - general-catalyst
+      - bond
+      - founders-fund
+    source: techcrunch-2024-06
+    confidence: high
+  - round: Series D
+    date: 2021-11
+    amount_usd_m: 163
+    leads:
+      - sapphire-ventures
+    investors:
+      - sozo-ventures
+      - willoughby-capital
+      - adq
+      - localglobe
+      - general-catalyst
+      - khosla-ventures
+      - founders-fund
+      - bond
+      - transformation-capital
+      - green-innovations
+    source: goodwin-2021-12
     confidence: medium
   - round: Series C
     date: 2021-06-30
     amount_usd_m: 85
-    leads: []
-    investors: []
-    source: reuters-2025-06
+    leads:
+      - general-catalyst
+    investors:
+      - bond
+      - highmark-ventures
+      - bpea
+      - khosla-ventures
+      - founders-fund
+      - transformation-capital
+      - green-innovations
+    source: techcrunch-2021-06
+    confidence: high
+  - round: Series B
+    date: 2021-02-01
+    amount_usd_m: 25
+    leads:
+      - transformation-capital
+    investors:
+      - khosla-ventures
+      - founders-fund
+      - green-innovations
+      - vesalius-biocapital
+      - faber
+    source: hitconsultant-2021-02
     confidence: medium
-  - round: Series A
+  - round: Other
     date: 2019-04-16
     amount_usd_m: 8
     leads:
       - khosla-ventures
     investors: []
-    source: reuters-2025-06
-    confidence: medium
+    source: techcrunch-2019-04
+    confidence: high
 sources:
   khoslaventures-com:
     url: https://www.khoslaventures.com/portfolio
@@ -118,3 +173,52 @@ sources:
     kind: press
     published: 2025-06-17
     retrieved: 2026-11-18
+  techeu-2025-06:
+    url: https://tech.eu/2025/06/17/sword-health-raises-40m-at-4b-valuation-to-expand-ai-first-care-into-mental-health/
+    title: Sword Health raises $40M at $4B valuation to expand AI-first care into mental health
+    publisher: Tech.eu
+    kind: press
+    published: 2025-06-17
+    retrieved: 2026-11-28
+  techcrunch-2024-06:
+    url: https://techcrunch.com/2024/06/04/sword-healths-raises-130m-valuation-3b-ai-physical-therapy
+    title: Sword Health raises $130M at $3B valuation
+    publisher: TechCrunch
+    kind: press
+    published: 2024-06-04
+    retrieved: 2026-11-28
+  goodwin-2021-12:
+    url: https://www.goodwinlaw.com/en/news-and-events/news/2021/12/12_22-sword-health-raises-$163-million-and-reaches
+    title: Sword Health raises $163 million and reaches $2 billion valuation
+    publisher: Goodwin
+    kind: press
+    published: 2021-12-22
+    retrieved: 2026-11-28
+  techcrunch-2021-06:
+    url: https://techcrunch.com/2021/06/30/sword-health-closes-on-85-million-series-c-for-virtual-msk-care
+    title: Sword Health closes on $85 million Series C for virtual MSK care
+    publisher: TechCrunch
+    kind: press
+    published: 2021-06-30
+    retrieved: 2026-11-28
+  hitconsultant-2021-02:
+    url: https://hitconsultant.net/2021/02/01/sword-health-virtual-msk-solution-funding
+    title: SWORD Health raises $25M Series B
+    publisher: HIT Consultant
+    kind: press
+    published: 2021-02-01
+    retrieved: 2026-11-28
+  techcrunch-2019-04:
+    url: https://techcrunch.com/?p=1812987
+    title: Sword Health raises $8 million from Khosla Ventures
+    publisher: TechCrunch
+    kind: press
+    published: 2019-04-16
+    retrieved: 2026-11-28
+  hitconsultant-2026-09:
+    url: https://hitconsultant.net/2026/09/16/sword-acquires-headspace-300m-all-cash-ai-care-mental-health-platform/
+    title: Sword acquires Headspace for up to $300M all-cash
+    publisher: HIT Consultant
+    kind: press
+    published: 2026-09-16
+    retrieved: 2026-11-28
