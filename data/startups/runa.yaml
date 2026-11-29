@@ -21,6 +21,9 @@ logo:
   retrieved: 2026-11-18
 links:
   website: https://runahr.com/
+  careers: https://equipo.runahr.com/
+  x: https://twitter.com/runahr
+  linkedin: https://www.linkedin.com/company/runahr
 last_verified: 2026-11-17
 source: runahr-com
 confidence: high
@@ -33,10 +36,18 @@ review:
   - wikidata_name_match
   - needs description
   - "note: Amount not seen. Feed headline names RunaHR; matched to Runa (runahr.com). (https://news.google.com/rss/search?q=runa+payroll+latin+america+raises)"
+  - "alt: round date = 2018-06-22 (https://news.google.com/rss/search?q=runa+payroll+latin+america+raises)"
+  - "note: Search-result snippets (Seedtable, Startupeable) say a 2019-06 Series A was led by Ribbit Capital, no amount; no opened page confirms it (Seedtable returned 403), so not added. (https://seedtable.com/companies/runa/funding-rounds/series-a-2019-06)"
+  - "note: Runa press page names Salesforce, Hi Ventures and House Fund among backers without round attribution. (https://runahr.com/en/press/)"
+  - "note: LAVCA release also names angels (Gmail founder, Dropbox CTO, Zenefits CTO) and executives of Rappi, Nubank, Cabify and WeWork LatAm without individual names; not added. (https://www.lavca.org/salesforce-ventures-makes-inaugural-latam-investment-in-runahr/)"
+  - "note: Company page (runahr.com/mx) names no founders or HQ; founder and HQ rest on the YC page only. (https://runahr.com/mx/)"
 field_sources:
   founded: y-combinator
   description: y-combinator
   hq: y-combinator
+  links.careers: runa-mx
+  links.x: y-combinator
+  links.linkedin: y-combinator
 people:
   - person: courtney-mccolgan
     role: CEO
@@ -44,13 +55,15 @@ people:
     source: y-combinator
     confidence: medium
 rounds:
-  - round: Other
-    date: 2018-06-22
+  - round: Seed
+    date: 2018-06-05
+    amount_usd_m: 3.5
     leads: []
     investors:
       - salesforce-ventures
-    source: latamlist
-    confidence: medium
+      - y-combinator
+    source: lavca-2018-06
+    confidence: high
 programs:
   - program: y-combinator
     batch: W18
@@ -81,3 +94,16 @@ sources:
     publisher: LatamList
     kind: press
     retrieved: 2026-11-18
+  lavca-2018-06:
+    url: https://www.lavca.org/salesforce-ventures-makes-inaugural-latam-investment-in-runahr/
+    title: Salesforce Ventures makes inaugural LatAm investment in RunaHR
+    publisher: LAVCA
+    kind: press
+    published: 2018-06-05
+    retrieved: 2026-11-28
+  runa-mx:
+    url: https://runahr.com/mx/
+    title: Runa
+    publisher: Runa
+    kind: company
+    retrieved: 2026-11-28
