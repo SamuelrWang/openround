@@ -13,8 +13,10 @@ logo:
   file: logos/startups/the-farmer-s-dog.png
   source_url: https://www.thefarmersdog.com/favicons/android-chrome-512x512.png
   retrieved: 2026-11-18
+valuation_usd_m: 2500
 links:
   website: https://www.thefarmersdog.com/
+  careers: https://www.thefarmersdog.com/careers
 ats:
   type: greenhouse
   board: thefarmersdog
@@ -31,9 +33,19 @@ review:
   - "note: No investors named in headlines; later rounds not found in feed. Wikipedia page for the pet-food company not found at tried URL. (https://news.google.com/rss/search?q=Farmer%27s+Dog+raises+funding)"
   - "note: About page also names a second co-founder, Jonathan, with no surname; omitted. Founded 2014 is before the 2016 inclusion cutoff. (https://www.thefarmersdog.com/about-us)"
   - "not promoted: pre-2016 (founded 2014)"
+  - "alt: round = Other 2017-05 amount 8 (https://news.google.com/rss/search?q=Farmer%27s+Dog+raises+funding)"
+  - "alt: amount_usd_m = 1.9 for the 2016-05 seed, dated 2016-05-20 (https://siliconvalleyinvestclub.com/companies/thefarmersdog/)"
+  - "note: The 2016-05 seed lead (Forerunner Ventures) and investors (SV Angel, Collaborative Fund) are from a database page only; WSJ headline (3 May 2016) says $2M, the database says $1.9M. (https://siliconvalleyinvestclub.com/companies/thefarmersdog/)"
+  - "note: The former 'Other 2017-05 $8M' row is the same round as the Series A ($8.1M, 18 May 2017). (https://prnewswire.com/news-releases/the-farmers-dog-raises-81-million-series-a-financing-to-redefine-pet-food-300459797.html)"
+  - "note: Series C/D/E amounts, dates and valuations rest on one database page only; no company or press page opened states them. Valuation $2.5B is the post-money per that page, not confirmed by company or press. (https://siliconvalleyinvestclub.com/companies/thefarmersdog/)"
+  - "note: Funding totals conflict on that database page ($268M total raised over 6 rounds vs $103M in a 2025 profile vs $168M public market data); no total recorded. (https://siliconvalleyinvestclub.com/companies/thefarmersdog/)"
+  - "note: Fast Company headline reports $49M for the Series B; Insight Partners, Forbes, AlleyWatch and Business Insider say $39M. (https://www.insightpartners.com/ideas/the-farmers-dog-raises-39-million-in-the-largest-series-b-round-for-a-pet-startup/)"
+  - "note: About page names co-founder Brett Podolsky and a second co-founder with first name Jonathan only; founded 2014 stated in the meta description; no HQ stated. (https://www.thefarmersdog.com/about-us)"
 field_sources:
   description: thefarmersdog-com
   founded: the-farmer-s-dog
+  valuation_usd_m: svic-farmers-dog
+  links.careers: the-farmer-s-dog
 people:
   - person: brett-podolsky
     role: Co-founder
@@ -41,25 +53,62 @@ people:
     source: the-farmer-s-dog
     confidence: high
 rounds:
+  - round: Series E
+    date: 2022-06-08
+    amount_usd_m: 100
+    valuation_usd_m: 2500
+    valuation_basis: post
+    leads: []
+    investors: []
+    source: svic-farmers-dog
+    confidence: medium
+  - round: Series D
+    date: 2021-03-26
+    amount_usd_m: 65
+    valuation_usd_m: 1560
+    valuation_basis: post
+    leads: []
+    investors: []
+    source: svic-farmers-dog
+    confidence: medium
+  - round: Series C
+    date: 2019-12-17
+    amount_usd_m: 54.05
+    valuation_usd_m: 575.83
+    valuation_basis: post
+    leads: []
+    investors: []
+    source: svic-farmers-dog
+    confidence: medium
   - round: Series B
     date: 2019-01-15
     amount_usd_m: 39
-    leads: []
-    investors: []
-    source: wsj
-    confidence: medium
-  - round: Other
-    date: 2017-05
-    amount_usd_m: 8
-    leads: []
-    investors: []
-    source: wsj
-    confidence: medium
+    leads:
+      - insight-partners
+    investors:
+      - shasta-ventures
+      - forerunner-ventures
+    source: insight-partners-2019-01
+    confidence: high
+  - round: Series A
+    date: 2017-05-18
+    amount_usd_m: 8.1
+    leads:
+      - shasta-ventures
+    investors:
+      - forerunner-ventures
+      - collaborative-fund
+      - sv-angel
+    source: prnewswire-2017-05
+    confidence: high
   - round: Seed
     date: 2016-05
     amount_usd_m: 2
-    leads: []
-    investors: []
+    leads:
+      - forerunner-ventures
+    investors:
+      - sv-angel
+      - collaborative-fund
     source: wsj
     confidence: medium
 sources:
@@ -81,3 +130,23 @@ sources:
     publisher: WSJ
     kind: press
     retrieved: 2026-11-18
+  svic-farmers-dog:
+    url: https://siliconvalleyinvestclub.com/companies/thefarmersdog/
+    title: https://siliconvalleyinvestclub.com/companies/thefarmersdog/
+    publisher: Silicon Valley Investclub
+    kind: database
+    retrieved: 2026-11-28
+  insight-partners-2019-01:
+    url: https://www.insightpartners.com/ideas/the-farmers-dog-raises-39-million-in-the-largest-series-b-round-for-a-pet-startup/
+    title: https://www.insightpartners.com/ideas/the-farmers-dog-raises-39-million-in-the-largest-series-b-round-for-a-pet-startup/
+    publisher: Insight Partners
+    kind: company
+    published: 2019-01-15
+    retrieved: 2026-11-28
+  prnewswire-2017-05:
+    url: https://prnewswire.com/news-releases/the-farmers-dog-raises-81-million-series-a-financing-to-redefine-pet-food-300459797.html
+    title: https://prnewswire.com/news-releases/the-farmers-dog-raises-81-million-series-a-financing-to-redefine-pet-food-300459797.html
+    publisher: PR Newswire
+    kind: press
+    published: 2017-05-18
+    retrieved: 2026-11-28

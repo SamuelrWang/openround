@@ -17,6 +17,7 @@ logo:
   file: logos/startups/signifyd.png
   source_url: https://cdn-ildoljb.nitrocdn.com/vSKigOOHrZqFiVPRhEqAJeXKpatdBZnF/assets/images/optimized/rev-e893bec/www.signifyd.com/wp-content/uploads/2026/09/cropped-favicon-black-signifyd5-192x192.png
   retrieved: 2026-11-18
+valuation_usd_m: 1340
 links:
   website: https://www.signifyd.com/
   careers: https://www.signifyd.com/careers/
@@ -36,10 +37,16 @@ review:
   - "note: Article states 'a $1.34bn valuation' with no pre/post basis, so omitted."
   - "alt: hq = San Jose, CA (https://www.signifyd.com/about/)"
   - "not promoted: pre-2016 (founded 2011)"
+  - "note: Series D (2018-05-29) lead is Premji Invest per the company blog; the file had no lead. (https://www.signifyd.com/blog/100-million-series-d-funding/)"
+  - "note: Series E lead Owl Rock per the company; a snippet said PremjiInvest. Law360 snippet (not opened) said $250M, while Signifyd and Global Venturing say $205M. Valuation $1.34B pre/post not stated, left off the round. (https://globalventuring.com/blog/2021/04/16/signifyd-secures-205m-in-series-e-round)"
+  - "note: 2016-09-08 round label not stated on the TechCrunch page. (https://techcrunch.com/?p=1382379)"
+  - "note: About page (2026) lists Premji Invest among current backers and shows the company active; no acquisition found on pages opened. Founded 2011 per Wikipedia. About page gives no founding year and no X or LinkedIn links. (https://www.signifyd.com/about/)"
+  - "note: Co-founder 'Mike Liberty' on the staged about page is the existing michael-liberty (same Signifyd co-founder row, same page). (https://www.signifyd.com/about/)"
 field_sources:
   founded: wikipedia
   hq: signifyd
   description: signifyd
+  valuation_usd_m: signifyd-2021-04
   links.careers: signifyd
 people:
   - person: rajesh-ramanand
@@ -67,6 +74,11 @@ people:
     founder: false
     source: signifyd
     confidence: high
+  - person: emily-mikailli
+    role: Chief People Officer
+    founder: false
+    source: signifyd
+    confidence: high
 rounds:
   - round: Series E
     date: 2021-04-15
@@ -77,23 +89,42 @@ rounds:
       - fis
       - cpp-investments
       - neuberger-berman-investment-advisers
-    source: global-venturing-2021-04
-    confidence: medium
+    source: signifyd-2021-04
+    confidence: high
   - round: Series D
-    date: "2018"
+    date: 2018-05-29
     amount_usd_m: 100
-    leads: []
-    investors: []
-    source: wikipedia
-    confidence: medium
+    leads:
+      - premji-invest
+    investors:
+      - bain-capital-ventures
+      - menlo-ventures
+      - american-express-ventures
+      - ia-ventures
+      - allegis-cyber
+      - resolute-ventures
+    source: signifyd-blog-2018-05
+    confidence: high
   - round: Series C
-    date: 2017-05
+    date: 2017-05-04
     amount_usd_m: 56
     leads:
       - bain-capital-ventures
-    investors: []
-    source: wikipedia
-    confidence: medium
+    investors:
+      - menlo-ventures
+      - american-express-ventures
+    source: techcrunch-2017-05
+    confidence: high
+  - round: Other
+    date: 2016-09-08
+    amount_usd_m: 19
+    leads: []
+    investors:
+      - menlo-ventures
+      - triplepoint-capital
+      - american-express-ventures
+    source: techcrunch-2016-09
+    confidence: high
 sources:
   signifyd-com:
     url: https://www.signifyd.com/
@@ -120,3 +151,31 @@ sources:
     kind: press
     published: 2021-04-16
     retrieved: 2026-11-18
+  signifyd-2021-04:
+    url: https://www.signifyd.com/?p=17067
+    title: Signifyd press release Series E
+    publisher: Signifyd
+    kind: company
+    published: 2021-04-15
+    retrieved: 2026-11-28
+  signifyd-blog-2018-05:
+    url: https://www.signifyd.com/blog/100-million-series-d-funding/
+    title: $100 million Series D funding
+    publisher: Signifyd
+    kind: company
+    published: 2018-05-29
+    retrieved: 2026-11-28
+  techcrunch-2017-05:
+    url: https://techcrunch.com/2017/05/04/signifyd-raises-56-million-for-e-commerce-fraud-protection/
+    title: Signifyd raises $56 million for e-commerce fraud protection
+    publisher: TechCrunch
+    kind: press
+    published: 2017-05-04
+    retrieved: 2026-11-28
+  techcrunch-2016-09:
+    url: https://techcrunch.com/?p=1382379
+    title: Signifyd raises $19 million to help with online fraud protection
+    publisher: TechCrunch
+    kind: press
+    published: 2016-09-08
+    retrieved: 2026-11-28

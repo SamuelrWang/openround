@@ -18,9 +18,11 @@ logo:
   file: logos/startups/tovala.png
   source_url: https://www.tovala.com/icon-512x512.png
   retrieved: 2026-11-18
+total_raised_usd_m: 68.6
 links:
   website: https://www.tovala.com/
   x: https://twitter.com/tovalafood
+  github: https://github.com/tovala
 last_verified: 2026-11-17
 source: tovala-com
 confidence: high
@@ -35,16 +37,29 @@ review:
   - "note: YC page gives founded 2015; existing record used 2016 from the YC batch year. YC founder Q&A mentions a co-founder named Bryan with no surname. (https://www.ycombinator.com/companies/tovala)"
   - "demoted from tracked: pre-2016 (founded 2015)"
   - "not promoted: pre-2016 (founded 2015)"
+  - "note: The 'Other 2026-03-02 $30M' round is unsourced: it came from a news-feed headline and its source key points at the 2020 Series B feed; no page opened this session states a 2026 round (Wikipedia lists rounds only through the 2021 Series C). Kept as on file, not re-sourced. (https://en.wikipedia.org/wiki/Tovala)"
+  - "note: Wikipedia itemised rounds sum to about $59.5M vs its stated $68.6M total as of 2024; the remaining amount is not broken down; the total is from Wikipedia only, not stated by the company or a news page. (https://en.wikipedia.org/wiki/Tovala)"
+  - "note: Wikipedia names co-founders David Rabie (CEO) and Bryan Wilcox (CTO); the YC founder Q&A names a co-founder Bryan with no surname. (https://en.wikipedia.org/wiki/Tovala)"
+  - "note: TechCrunch 2017-12-18 does not name the series (Wikipedia calls it Series A). (https://techcrunch.com/?p=1579516)"
+  - "note: Series B page also names previous backers Gordon Segal, New Stack Ventures and the University of Chicago; total raised after the round just under $42M. (https://techcrunch.com/2020/06/02/chicagos-tovala-gobbles-up-20m-for-its-smart-ovenmeal-kit-service)"
+  - "note: Series C: Built In dated 2021-02-05; the Business Wire release is dated 4 Feb 2021 (HTTP 403, not opened), so the earlier date stays. (https://www.businesswire.com/news/home/20210204005257/en/Tovala-Raises-30M-Series-C-to-Fuel-Growth-of-Industry-changing-Food-Technology-Brand)"
 field_sources:
   founded: y-combinator
   hq: y-combinator
   description: y-combinator
+  total_raised_usd_m: wikipedia
   links.x: y-combinator
+  links.github: y-combinator
 people:
   - person: david-rabie
     role: Founder/CEO
     founder: true
     source: y-combinator
+    confidence: medium
+  - person: bryan-wilcox
+    role: CTO
+    founder: true
+    source: wikipedia
     confidence: medium
 rounds:
   - round: Other
@@ -59,9 +74,11 @@ rounds:
     amount_usd_m: 30
     leads:
       - left-lane-capital
-    investors: []
-    source: business-wire
-    confidence: medium
+    investors:
+      - comcast-ventures
+      - joe-mansueto
+    source: builtin-2021-02
+    confidence: high
   - round: Series B
     date: 2020-06-02
     amount_usd_m: 20
@@ -71,17 +88,22 @@ rounds:
       - comcast-ventures
       - ourcrowd
       - rich-products-ventures
+      - origin-ventures
       - pritzker-group-venture-capital
-    source: business-wire
-    confidence: medium
+    source: techcrunch-2020-06
+    confidence: high
   - round: Series A
-    date: "2017"
+    date: 2017-12-18
     amount_usd_m: 9.2
     leads:
       - origin-ventures
-    investors: []
-    source: wikipedia
-    confidence: medium
+    investors:
+      - pritzker-group-venture-capital
+      - joe-mansueto
+      - larry-levy
+      - y-combinator
+    source: techcrunch-2017-12
+    confidence: high
 programs:
   - program: y-combinator
     batch: W16
@@ -118,3 +140,24 @@ sources:
     publisher: Business Wire
     kind: press
     retrieved: 2026-11-18
+  builtin-2021-02:
+    url: https://builtin.com/articles/tovala-raises-30m-hiring
+    title: https://builtin.com/articles/tovala-raises-30m-hiring
+    publisher: Built In Chicago
+    kind: press
+    published: 2021-02-05
+    retrieved: 2026-11-28
+  techcrunch-2020-06:
+    url: https://techcrunch.com/2020/06/02/chicagos-tovala-gobbles-up-20m-for-its-smart-ovenmeal-kit-service
+    title: https://techcrunch.com/2020/06/02/chicagos-tovala-gobbles-up-20m-for-its-smart-ovenmeal-kit-service
+    publisher: TechCrunch
+    kind: press
+    published: 2020-06-02
+    retrieved: 2026-11-28
+  techcrunch-2017-12:
+    url: https://techcrunch.com/?p=1579516
+    title: https://techcrunch.com/?p=1579516
+    publisher: TechCrunch
+    kind: press
+    published: 2017-12-18
+    retrieved: 2026-11-28
