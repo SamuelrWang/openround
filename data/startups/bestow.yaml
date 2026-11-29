@@ -31,6 +31,9 @@ found_via:
     url: https://www.abstract.com/companies-list/
     retrieved: 2026-11-17
 review:
+  - "alt: round Series D 2025-05 leads = goldman-sachs, investors smith-point-capital, goldman-sachs-alternatives (old source: https://news.google.com/rss/search?q=Bestow+life+insurance+raised+Series); TechCrunch says Goldman Sachs Alternatives and Smith Point Capital co-led"
+  - "alt: round Other 2018-08 $15M label/date = Other, 2018-08 (old source: https://news.google.com/rss/search?q=Bestow+life+insurance+raised+Series); Dallas Innovates says Series A, 2018-05-22, led by Valar Ventures"
+  - "note: Series B 2020-04-23 is the article date; article says the round was completed in February 2020. (https://dallasinnovates.com/bestow-closes-50m-series-b-and-launches-its-own-nonprofit-to-assist-those-in-financial-distress/)"
   - "note: Founding year not found on any page opened; left empty. (https://www.bestow.com/about)"
   - "note: The Business Journals headline: 'co-led by Goldman Sachs'. (https://news.google.com/rss/search?q=Bestow+life+insurance+raised+Series)"
   - "note: Valuation undisclosed; company said it roughly doubled since the Series C. (https://techcrunch.com/2025/05/13/insurtech-bestow-lands-120m-series-d-from-goldman-sachs-smith-point-capital)"
@@ -61,14 +64,19 @@ rounds:
     date: 2025-05
     amount_usd_m: 120
     leads:
-      - goldman-sachs
-    investors:
-      - smith-point-capital
       - goldman-sachs-alternatives
-    source: dallas-innovates-2018-08
-    confidence: medium
+      - smith-point-capital
+    investors:
+      - breyer-capital
+      - valar-ventures
+      - nea
+      - core-innovation-ventures
+      - morpheus-ventures
+      - sammons-financial
+    source: techcrunch
+    confidence: high
   - round: Series C
-    date: 2020-12
+    date: 2020-12-16
     amount_usd_m: 70
     leads: []
     investors:
@@ -78,22 +86,32 @@ rounds:
       - core-innovation-ventures
       - morpheus-ventures
       - sammons-financial
-    source: dallas-innovates-2018-08
-    confidence: medium
+    source: prnewswire-2020-12
+    confidence: high
   - round: Series B
-    date: 2020-04
+    date: 2020-04-23
     amount_usd_m: 50
-    leads: []
-    investors: []
-    source: dallas-innovates-2018-08
-    confidence: medium
-  - round: Other
-    date: 2018-08
+    leads:
+      - valar-ventures
+    investors:
+      - nea
+      - morpheus-ventures
+      - core-innovation-capital
+      - sammons-financial
+    source: dallas-innovates-2020-04
+    confidence: high
+  - round: Series A
+    date: 2018-05-22
     amount_usd_m: 15
-    leads: []
-    investors: []
-    source: dallas-innovates-2018-08
-    confidence: medium
+    leads:
+      - valar-ventures
+    investors:
+      - nea
+      - core-innovation-capital
+      - 8vc
+      - morpheus-ventures
+    source: dallas-innovates-2018-05
+    confidence: high
 sources:
   bestow-com:
     url: https://www.bestow.com/
@@ -107,13 +125,27 @@ sources:
     publisher: Bestow
     kind: company
     retrieved: 2026-11-18
-  dallas-innovates-2018-08:
-    url: https://news.google.com/rss/search?q=Bestow+life+insurance+raised+Series
-    title: Dallas Insurance Startup Bestow Expands to 32 States After $15M Funding Round
+  prnewswire-2020-12:
+    url: https://prnewswire.com/news-releases/bestow-announces-70-million-in-series-c-funding-301193431.html
+    title: Bestow Announces $70 Million in Series C Funding
+    publisher: PR Newswire
+    kind: press
+    published: 2020-12-16
+    retrieved: 2026-11-29
+  dallas-innovates-2020-04:
+    url: https://dallasinnovates.com/bestow-closes-50m-series-b-and-launches-its-own-nonprofit-to-assist-those-in-financial-distress/
+    title: Bestow Closes $50M Series B and Launches its Own Nonprofit to Assist Those in Financial Distress
     publisher: Dallas Innovates
     kind: press
-    published: 2018-08
-    retrieved: 2026-11-18
+    published: 2020-04-23
+    retrieved: 2026-11-29
+  dallas-innovates-2018-05:
+    url: https://dallasinnovates.com/?p=61726
+    title: Bestow Inc. Raises $15M in Series A Funding Round
+    publisher: Dallas Innovates
+    kind: press
+    published: 2018-05-22
+    retrieved: 2026-11-29
   techcrunch:
     url: https://techcrunch.com/2025/05/13/insurtech-bestow-lands-120m-series-d-from-goldman-sachs-smith-point-capital
     title: https://techcrunch.com/2025/05/13/insurtech-bestow-lands-120m-series-d-from-goldman-sachs-smith-point-capital

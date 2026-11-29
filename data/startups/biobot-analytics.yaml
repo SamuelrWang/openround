@@ -34,6 +34,10 @@ found_via:
     url: https://www.dcvc.com/companies
     retrieved: 2026-11-17
 review:
+  - "note: Series A investor 'American Family Insurance for Corporate and Social Impact' mapped to amfam-institute-impact-fund (named 'AmFam Institute Impact Fund' by GovTech); may be the same entity, not confirmed. (https://biobot.io/press-release/biobot-analytics-raises-20m-series-a-to-expand-its-wastewater-epidemiology-data-platform/)"
+  - "note: Seed $4.2M is the latest of five seed rounds totalling $6.7M per GovTech; SEC filing 2020-04-17. (https://www.govtech.com/biz/Biobot-Analytics-Pulls-42M-for-Sewage-Testing-Technology.html)"
+  - "note: Added June 2025 round from company release; amount and label not stated on page. (https://biobot.io/press-release/biobot-analytics-announces-new-funding-round-led-by-valor-equity-partners-expands-board-of-directors/)"
+  - "alt: round date = 2021-10 (old source: https://www.ycombinator.com/companies/biobot-analytics)"
   - one_liner_truncated
   - needs description
   - "note: Founded 2017 per YC page and Wikipedia; existing record has 2018 (batch-based). Prefer sourced 2017. (https://en.wikipedia.org/wiki/Biobot_Analytics)"
@@ -60,20 +64,39 @@ people:
     source: biobot-analytics
     confidence: high
 rounds:
+  - round: Other
+    date: 2025-06-18
+    leads:
+      - valor-equity-partners
+    investors:
+      - atreides-management
+      - hyperplane
+    source: biobot-valor-2025-06
+    confidence: high
   - round: Series A
-    date: 2021-10
+    date: 2021-10-22
     amount_usd_m: 20
-    leads: []
-    investors: []
-    source: y-combinator
-    confidence: medium
+    leads:
+      - thursday-ventures
+    investors:
+      - the-engine
+      - amfam-institute-impact-fund
+      - plum-alley
+      - anne-wojcicki
+      - tom-knight
+    source: biobot-series-a-2021-10
+    confidence: high
   - round: Seed
     date: 2020-04
     amount_usd_m: 4.2
-    leads: []
-    investors: []
-    source: google-news-govtech-forbes-2020-04
-    confidence: medium
+    leads:
+      - the-engine
+    investors:
+      - amfam-institute-impact-fund
+      - y-combinator
+      - dcvc
+    source: govtech-2020-04
+    confidence: high
 programs:
   - program: y-combinator
     batch: W18
@@ -99,13 +122,27 @@ sources:
     publisher: Biobot Analytics
     kind: company
     retrieved: 2026-11-18
-  google-news-govtech-forbes-2020-04:
-    url: https://news.google.com/rss/search?q=Biobot+Analytics+raised
+  govtech-2020-04:
+    url: https://www.govtech.com/biz/Biobot-Analytics-Pulls-42M-for-Sewage-Testing-Technology.html
     title: Biobot Analytics Pulls $4.2M for Sewage Testing Technology
-    publisher: Google News (GovTech, Forbes)
-    kind: feed
+    publisher: GovTech
+    kind: press
     published: 2020-04-29
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  biobot-series-a-2021-10:
+    url: https://biobot.io/press-release/biobot-analytics-raises-20m-series-a-to-expand-its-wastewater-epidemiology-data-platform/
+    title: Biobot Analytics Raises $20M Series A to Expand Its Wastewater Epidemiology Data Platform
+    publisher: Biobot Analytics
+    kind: company
+    published: 2021-10-22
+    retrieved: 2026-11-29
+  biobot-valor-2025-06:
+    url: https://biobot.io/press-release/biobot-analytics-announces-new-funding-round-led-by-valor-equity-partners-expands-board-of-directors/
+    title: Biobot Analytics announces new funding round led by Valor Equity Partners, expands board of directors
+    publisher: Biobot Analytics
+    kind: company
+    published: 2025-06-18
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/biobot-labs/financials
     title: https://www.cbinsights.com/company/biobot-labs/financials

@@ -35,6 +35,10 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "alt: round Series B 2026-01 leads = [] (old source: https://news.google.com/rss/search?q=Benepass+raises)"
+  - "alt: round Seed 2021-09 $12M label = Seed (old source: https://news.google.com/rss/search?q=Benepass+raises); Pulse 2.0 calls it Series A led by Threshold Ventures, page dated 2021-10-03, month kept 2021-09 (announcement date per search results only)"
+  - "note: added Seed 2020-05-26 $2.4M led by Gradient Ventures (TechCrunch page opened). Elysium Ventures and Polymath named as investors there; not recorded (no confident investor ids). (https://techcrunch.com/?p=1992533)"
+  - "note: Series B 2026-01 date: company blog post dated 2026-01-20, press release 2026-01-21; 2026-01-21 used. (https://benepass.com/blog/benepass-raises-40m-series-b-to-help-employers-redesign-benefits-for-rising-healthcare-costs)"
   - "note: Round name not stated in feed; reported as $12M raise. (https://news.google.com/rss/search?q=Benepass+raises)"
   - "note: Series not stated in feed. (https://news.google.com/rss/search?q=Benepass+raises)"
   - "note: YC page states founded 2019; existing record had 2020 from the W20 batch year. YC page used. (https://www.ycombinator.com/companies/benepass)"
@@ -64,26 +68,54 @@ people:
     confidence: medium
 rounds:
   - round: Series B
-    date: 2026-01
+    date: 2026-01-21
     amount_usd_m: 40
-    leads: []
-    investors: []
-    source: alleywatch-2021-09
-    confidence: medium
+    leads:
+      - centana-growth-partners
+    investors:
+      - fow-partners
+      - portage-ventures
+      - threshold-ventures
+    source: benepass-series-b-2026-01
+    confidence: high
   - round: Other
-    date: 2024-01
+    date: 2024-01-31
     amount_usd_m: 20
-    leads: []
-    investors: []
-    source: alleywatch-2021-09
-    confidence: medium
-  - round: Seed
+    leads:
+      - portage-ventures
+      - clocktower-technology-ventures
+    investors:
+      - workday-ventures
+      - threshold-ventures
+      - gradient-ventures
+    source: pulse-2-0-2024-01
+    confidence: high
+  - round: Series A
     date: 2021-09
     amount_usd_m: 12
-    leads: []
-    investors: []
-    source: alleywatch-2021-09
-    confidence: medium
+    leads:
+      - threshold-ventures
+    investors:
+      - modern-venture-partners
+      - operator-partners
+      - alumni-ventures
+      - gradient-ventures
+      - global-founders-capital
+    source: pulse-2-0-2021-10
+    confidence: high
+  - round: Seed
+    date: 2020-05-26
+    amount_usd_m: 2.4
+    leads:
+      - gradient-ventures
+    investors:
+      - global-founders-capital
+      - y-combinator
+      - soma-capital
+      - amino-capital
+      - altair-capital
+    source: techcrunch-2020-05
+    confidence: high
 programs:
   - program: y-combinator
     batch: W20
@@ -108,13 +140,34 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  alleywatch-2021-09:
-    url: https://news.google.com/rss/search?q=Benepass+raises
-    title: Benepass Raises $12M for its Employee Benefits Card and Management Platform
-    publisher: AlleyWatch
+  benepass-series-b-2026-01:
+    url: https://benepass.com/blog/benepass-raises-40m-series-b-to-help-employers-redesign-benefits-for-rising-healthcare-costs
+    title: Benepass Raises $40M Series B to Help Employers Redesign Benefits for Rising Healthcare Costs
+    publisher: Benepass
+    kind: company
+    published: 2026-01-21
+    retrieved: 2026-11-29
+  pulse-2-0-2024-01:
+    url: https://pulse2.com/modern-benefits-company-benepass-raises-20-million/
+    title: Modern Benefits Company Benepass Raises $20 Million
+    publisher: Pulse 2.0
     kind: press
-    published: 2021-09
-    retrieved: 2026-11-18
+    published: 2024-01-31
+    retrieved: 2026-11-29
+  pulse-2-0-2021-10:
+    url: https://pulse2.com/modern-benefits-platform-benepass-raises-12-million/
+    title: Modern Benefits Platform Benepass Raises $12 Million
+    publisher: Pulse 2.0
+    kind: press
+    published: 2021-10-03
+    retrieved: 2026-11-29
+  techcrunch-2020-05:
+    url: https://techcrunch.com/?p=1992533
+    title: Benepass raises $2.4M seed round
+    publisher: TechCrunch
+    kind: press
+    published: 2020-05-26
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/benepass/financials
     title: https://www.cbinsights.com/company/benepass/financials

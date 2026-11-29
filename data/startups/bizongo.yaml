@@ -31,6 +31,9 @@ found_via:
     url: https://www.accel.com/companies
     retrieved: 2026-11-17
 review:
+  - "note: 2025-03 $4.5M round: page does not name the round label; stated valuation USD 980M without pre/post basis, left off. (https://www.theweek.in/wire-updates/business/2025/03/11/dcm50-biz-bizongo-appt.html)"
+  - "alt: round label = Other for 2016-11-05 round (old source: https://news.google.com/rss/search?q=Bizongo+raised); Inc42 states Series A"
+  - "note: Series E amount is 'nearly $50 Mn' per Inc42; 2022-08 $25M is a credit line from Mars Growth Capital per Inc42. (https://inc42.com/buzz/vendor-digitisation-startup-bizongo-inches-closer-to-unicorn-valuation-raises-50-mn-funding)"
   - "note: Moneycontrol Apr 2025: auditors flagged potential fraud; The Arc Web Sep 2024: marketplace and fintech arms separated amid probe. (https://news.google.com/rss/search?q=Bizongo+raised)"
   - "note: Entrackr/YourStory/ET report an earlier $50M Series E on 2023-10-04 from existing investors; the 2026 item may be a re-report or a later round. Check. (https://news.google.com/rss/search?q=Bizongo+raised)"
   - "note: Business Today reports a $600M valuation; pre/post not stated. (https://news.google.com/rss/search?q=Bizongo+raised)"
@@ -82,9 +85,13 @@ rounds:
     date: 2025-03-11
     amount_usd_m: 4.5
     leads: []
-    investors: []
-    source: siliconindia
-    confidence: medium
+    investors:
+      - accel
+      - b-capital
+      - international-finance-corporation
+      - chiratae-ventures
+    source: the-week-2025-03
+    confidence: high
   - round: Series E
     date: 2023-10-04
     amount_usd_m: 50
@@ -118,19 +125,21 @@ rounds:
     amount_usd_m: 22
     leads:
       - b-capital
-      - ifc
-    investors: []
-    source: siliconindia
-    confidence: medium
-  - round: Other
+      - international-finance-corporation
+    investors:
+      - accel
+      - idg-ventures
+    source: inc42-2018-05
+    confidence: high
+  - round: Series A
     date: 2016-11-05
     amount_usd_m: 3
-    leads: []
-    investors:
+    leads:
       - idg-ventures
       - accel
-    source: siliconindia
-    confidence: medium
+    investors: []
+    source: inc42-2016-11
+    confidence: high
 sources:
   inc42-2023-10:
     url: https://inc42.com/buzz/vendor-digitisation-startup-bizongo-inches-closer-to-unicorn-valuation-raises-50-mn-funding
@@ -165,9 +174,24 @@ sources:
     publisher: Bizongo
     kind: company
     retrieved: 2026-11-18
-  siliconindia:
-    url: https://news.google.com/rss/search?q=Bizongo+raised
-    title: Bizongo secures $50 million in Series-E funding round led by Schroder Adveq
-    publisher: Siliconindia
+  the-week-2025-03:
+    url: https://www.theweek.in/wire-updates/business/2025/03/11/dcm50-biz-bizongo-appt.html
+    title: Bizongo elevates Prahlad Krishnamurthi as CEO, raises USD 4.5 mn in funding
+    publisher: The Week (PTI)
     kind: press
-    retrieved: 2026-11-18
+    published: 2025-03-11
+    retrieved: 2026-11-29
+  inc42-2018-05:
+    url: https://inc42.com/features/b2b-online-marketplace-bizongo-closes-series-b-with-22-mn-from-b-capital-ifc-and-others
+    title: With Latest $22 Mn Funding Mumbai Based Bizongo Aims To Disrupt The $40 Bn Packaging Industry With Tech
+    publisher: Inc42
+    kind: press
+    published: 2018-05-02
+    retrieved: 2026-11-29
+  inc42-2016-11:
+    url: https://inc42.com/buzz/bizongo-funding/
+    title: Bizongo Raises $3 Mn In Series A Funding From IDG Ventures and Accel Partners
+    publisher: Inc42
+    kind: press
+    published: 2016-11-05
+    retrieved: 2026-11-29

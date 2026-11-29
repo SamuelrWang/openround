@@ -35,6 +35,8 @@ found_via:
     url: https://www.cbinsights.com/research-unicorn-companies
     retrieved: 2026-11-17
 review:
+  - "alt: round Series C 2022-02-22 leads = [] (old source: https://news.google.com/rss/search?q=Beyond+Identity+raises+funding); SiliconANGLE page opened says Evolution Equity Partners led"
+  - "note: removed Other 2020-04-29 $30M and Other 2020 $30M rounds (Samuel 2026-11-29): sources were a Google News search and a company page that gives no round details; replaced by one Series A 2020-04-14 $30M co-led by Koch Disruptive Technologies and NEA (SecurityWeek page opened)."
   - "note: Round type not stated in headline; headline snippet only, investors not retrieved. (https://news.google.com/rss/search?q=Beyond+Identity+raises+funding)"
   - "note: Launch press release dated 2020-04-14 (GlobeNewswire headline); no stated founding year found, so founded left empty. Forbes headline 2023-06-27 names TJ Jermoluk and Jim Clark as starters. (https://news.google.com/rss/search?q=Beyond+Identity+founded+co-founder)"
   - "note: Homepage names Dan Le as founder and CEO while 2020 coverage names Clark and Jermoluk; roles not reconciled. (https://www.beyondidentity.com/)"
@@ -72,30 +74,25 @@ rounds:
   - round: Series C
     date: 2022-02-22
     amount_usd_m: 100
-    leads: []
-    investors:
+    leads:
       - evolution-equity-partners
+    investors:
       - nea
       - jim-clark
       - potentum-partners
       - expanding-capital
       - hbam
-    source: securityweek-2022-02
-    confidence: medium
-  - round: Other
-    date: 2020-04-29
+    source: siliconangle
+    confidence: high
+  - round: Series A
+    date: 2020-04-14
     amount_usd_m: 30
-    leads: []
+    leads:
+      - koch-disruptive-technologies
+      - nea
     investors: []
-    source: securityweek-2022-02
-    confidence: medium
-  - round: Other
-    date: "2020"
-    amount_usd_m: 30
-    leads: []
-    investors: []
-    source: beyond-identity-2020
-    confidence: medium
+    source: securityweek-2020-04
+    confidence: high
 sources:
   beyondidentity-com:
     url: https://www.beyondidentity.com/
@@ -103,13 +100,13 @@ sources:
     publisher: beyondidentity.com
     kind: company
     retrieved: 2026-11-18
-  securityweek-2022-02:
-    url: https://news.google.com/rss/search?q=Beyond+Identity+raises+funding
-    title: Beyond Identity Becomes Unicorn With $100 Million Series C Funding Round
+  securityweek-2020-04:
+    url: https://www.securityweek.com/silicon-valley-legends-launch-beyond-identity-quest-eliminate-passwords/
+    title: Silicon Valley Legends Launch Beyond Identity in Quest to Eliminate Passwords
     publisher: SecurityWeek
     kind: press
-    published: 2022-02-22
-    retrieved: 2026-11-18
+    published: 2020-04-14
+    retrieved: 2026-11-29
   globenewswire-via-google-news:
     url: https://news.google.com/rss/search?q=Beyond+Identity+founded+co-founder
     title: https://news.google.com/rss/search?q=Beyond+Identity+founded+co-founder
@@ -133,11 +130,4 @@ sources:
     title: https://www.beyondidentity.com/news/beyond-identity-raises-75-million
     publisher: Beyond Identity
     kind: company
-    retrieved: 2026-11-18
-  beyond-identity-2020:
-    url: https://www.beyondidentity.com/announcements/these-former-netscape-execs-helped-create-the-password-as-we-know-it-their-new-startup-beyond-identity-now-raised-30-million-to-kill-passwords-forever
-    title: Former Netscape execs' startup Beyond Identity raised $30 million
-    publisher: Beyond Identity
-    kind: company
-    published: "2020"
     retrieved: 2026-11-18

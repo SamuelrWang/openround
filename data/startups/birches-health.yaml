@@ -29,6 +29,9 @@ found_via:
     url: https://www.generalcatalyst.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "alt: Series A amount_usd_m = 10 (old source: https://www.axios.com/pro/health-tech-deals/2025/09/16/exclusive-birches-health-raises-10m-for-gambling-addiction-care); paywalled, could not open, so amount removed"
+  - "alt: Seed investors = will-ventures, haystack-ventures, defy-vc (old source: https://news.google.com/rss/search?q=Birches+Health+$20M+Series+A+led+by); opened pages do not assign investors per round"
+  - "note: removed Other 2025-09 $20M round (Samuel 2026-11-29): the $20M is the combined Seed + Series A total, already covered by the two rounds; its only source was a Google News search. (https://natlawreview.com/press-releases/birches-health-announces-20m-investment-alleycorp-general-catalyst-and-will)"
   - "note: Gaming America (2026-01-05) calls it Series A and Seed; series not confirmed. Founded year and founders not found. (https://news.google.com/rss/search?q=Birches+Health+raises+funding)"
   - "note: Founder not named on site; news headline 'Birches Health founder speaks on responsible gambling' (CDC Gaming, Jun 2024) does not name them. (https://news.google.com/rss/search?q=Birches+Health+gambling+founder)"
   - "note: $20M round Sept 2025: AlleyCorp, General Catalyst, Will Ventures (citybiz headline). (https://news.google.com/rss/search?q=Birches+Health+gambling+founder)"
@@ -63,29 +66,15 @@ rounds:
       - defy-vc
       - haystack-ventures
       - operator-partners
-    source: axios-pro-2025-09
-    confidence: medium
-    amount_usd_m: 10
-  - round: Other
-    date: 2025-09
-    amount_usd_m: 20
-    leads: []
-    investors:
-      - alleycorp
-      - general-catalyst
-      - will-ventures
-    source: citybiz-behavioral-health-business-2025-09
-    confidence: medium
+    source: natlawreview-2025-09
+    confidence: high
   - round: Seed
     date: 2023-12
     leads:
       - general-catalyst
-    investors:
-      - will-ventures
-      - haystack-ventures
-      - defy-vc
+    investors: []
     source: behavioral-health-business-2025-09
-    confidence: medium
+    confidence: high
 sources:
   bircheshealth-com:
     url: https://bircheshealth.com/
@@ -93,13 +82,13 @@ sources:
     publisher: bircheshealth.com
     kind: company
     retrieved: 2026-11-18
-  citybiz-behavioral-health-business-2025-09:
-    url: https://news.google.com/rss/search?q=Birches+Health+$20M+Series+A+led+by
+  natlawreview-2025-09:
+    url: https://natlawreview.com/press-releases/birches-health-announces-20m-investment-alleycorp-general-catalyst-and-will
     title: Birches Health Announces $20M Investment From AlleyCorp, General Catalyst, and Will Ventures
-    publisher: citybiz / Behavioral Health Business
-    kind: feed
+    publisher: National Law Review (press release)
+    kind: press
     published: 2025-09-16
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/birches-health
     title: https://www.cbinsights.com/company/birches-health
@@ -132,11 +121,4 @@ sources:
     publisher: HIT Consultant
     kind: press
     published: 2025-09-17
-    retrieved: 2026-11-23
-  axios-pro-2025-09:
-    url: https://www.axios.com/pro/health-tech-deals/2025/09/16/exclusive-birches-health-raises-10m-for-gambling-addiction-care
-    title: "Exclusive: Birches Health raises $10M for gambling addiction care"
-    publisher: Axios Pro
-    kind: press
-    published: 2025-09-16
     retrieved: 2026-11-23

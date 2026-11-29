@@ -29,6 +29,7 @@ found_via:
     url: https://www.ycombinator.com/companies/bitstack
     retrieved: 2026-11-17
 review:
+  - "note: removed Other 2025-12-02 round (Samuel 2026-11-29): duplicate of the Series A of the same date (EUR 12.9M / $15M); its only source was a Google News search. (https://bitstack-app.com/en/news/bitstack-raises-15-million-to-become-europes-leading-bitcoin-savings-platform)"
   - needs description
   - "note: YC page news item dated 2024-12-12 says Bitstack raised EUR 5 million; no USD figure given so amount omitted. (https://www.ycombinator.com/companies/bitstack)"
   - "note: EUR 12.9M; no USD figure seen so amount omitted. (https://news.google.com/rss/search?q=Bitstack+bitcoin+app+raises)"
@@ -52,12 +53,6 @@ people:
     source: y-combinator
     confidence: medium
 rounds:
-  - round: Other
-    date: 2025-12-02
-    leads: []
-    investors: []
-    source: eu-startups-via-google-news-rss-2025-12
-    confidence: medium
   - round: Series A
     date: 2025-12-02
     amount_usd_m: 15
@@ -73,10 +68,16 @@ rounds:
     confidence: high
   - round: Other
     date: 2024-12-12
-    leads: []
-    investors: []
-    source: y-combinator
-    confidence: medium
+    leads:
+      - stillmark
+    investors:
+      - serena
+      - plug-and-play
+      - y-combinator
+      - founders-future
+      - station-f
+    source: bitstack-seed-2024-12
+    confidence: high
 programs:
   - program: y-combinator
     batch: S22
@@ -101,16 +102,17 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  eu-startups-via-google-news-rss-2025-12:
-    url: https://news.google.com/rss/search?q=Bitstack+bitcoin+app+raises
-    title: Paris-based Bitstack expands its Bitcoin savings suite with fresh EUR 12.9 million funding round
-    publisher: EU-Startups (via Google News RSS)
-    kind: feed
-    published: 2025-12-02
-    retrieved: 2026-11-18
   bitstack:
     url: https://bitstack-app.com/en/news/bitstack-raises-15-million-to-become-europes-leading-bitcoin-savings-platform
     title: https://bitstack-app.com/en/news/bitstack-raises-15-million-to-become-europes-leading-bitcoin-savings-platform
     publisher: Bitstack
     kind: company
-    retrieved: 2026-11-23
+    published: 2025-12-02
+    retrieved: 2026-11-29
+  bitstack-seed-2024-12:
+    url: https://bitstack-app.com/en/news/bitstack-raises-5-million-euros-to-reinvent-the-bank-of-tomorrow
+    title: Bitstack raises 5 million euros to reinvent the bank of tomorrow
+    publisher: Bitstack
+    kind: company
+    published: 2024-12-12
+    retrieved: 2026-11-29
