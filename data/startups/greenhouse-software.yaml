@@ -19,6 +19,8 @@ logo:
   retrieved: 2026-11-18
 links:
   website: https://www.greenhouse.com/
+  linkedin: https://www.linkedin.com/company/greenhouse-inc-/
+  youtube: https://www.youtube.com/channel/UCwLlhrx5lFssgTwKCHEuC8g
 ats:
   type: greenhouse
   board: greenhouse
@@ -34,10 +36,20 @@ review:
   - "note: Founded 2012 is pre-2016; Samuel keeps pre-2016 startups in the core list per launch plan. (https://en.wikipedia.org/wiki/Greenhouse_Software)"
   - "alt: hq = New York (https://en.wikipedia.org/wiki/Greenhouse_Software)"
   - "not promoted: pre-2016 (founded 2012)"
+  - "alt: Series D date = 2018 (https://en.wikipedia.org/wiki/Greenhouse_Software)"
+  - "alt: Series C date = 2015-08 (https://en.wikipedia.org/wiki/Greenhouse_Software)"
+  - "alt: Series B date = 2015-03 (https://en.wikipedia.org/wiki/Greenhouse_Software)"
+  - "note: TPG deal figures: AlleyWatch says about $500M total, about $450M to buy shares from existing holders, about $47M new equity via a related TPG fund, reported valuation $820M (basis not stated); the TPG release states no amount. Still private, TPG majority-owned. (https://alleywatch.com/2021/01/greenhouse-job-recruitment-platform-acquired-tpg-growth/)"
+  - "note: Total raised before TPG: Riverwood release says more than $110M (2018); AlleyWatch says $157.1M reported equity funding. Neither stated as the current total. (https://www.riverwoodcapital.com/rwcm_news/greenhouse-secures-50m-growth-investment-from-riverwood-capital/)"
+  - "note: TPG release says New York City with offices in San Francisco, Denver, Dublin. (https://www.tpg.com/news-and-insights/tpg-growth-and-rise-fund-make-major-investment-greenhouse)"
+  - "note: Leadership page names only Daniel Chait as co-founder; Jon Stross (existing record, Wikipedia) is not on the page. The company page does not state founded year or HQ and names TPG Growth and The Rise Fund as backers. (https://www.greenhouse.com/leadership)"
+  - "note: 2015-03 Series B investor Social Capital kept as social-capital-partnership (existing id); a separate investors/social-capital.yaml also exists, relation not confirmed."
 field_sources:
   founded: wikipedia
-  hq: wikipedia
+  hq: tpg-2021-01
   description: wikipedia
+  links.linkedin: greenhouse-company
+  links.youtube: greenhouse-company
 people:
   - person: daniel-chait
     role: Co-founder
@@ -49,6 +61,21 @@ people:
     founder: true
     source: wikipedia
     confidence: medium
+  - person: sagar-patel
+    role: Chief Technology Officer
+    founder: false
+    source: greenhouse-leadership
+    confidence: high
+  - person: paul-todgham
+    role: Chief Financial Officer
+    founder: false
+    source: greenhouse-leadership
+    confidence: high
+  - person: meredith-johnson
+    role: Chief Product Officer
+    founder: false
+    source: greenhouse-leadership
+    confidence: high
 rounds:
   - round: Other
     date: 2021-01-14
@@ -56,25 +83,27 @@ rounds:
     leads: []
     investors:
       - tpg-growth
-    source: wikipedia
-    confidence: medium
+      - the-rise-fund
+    source: alleywatch-2021-01
+    confidence: high
   - round: Series D
-    date: "2018"
+    date: 2018-07-13
     amount_usd_m: 50
     leads: []
-    investors: []
-    source: wikipedia
-    confidence: medium
+    investors:
+      - riverwood-capital
+    source: riverwood-2018-07
+    confidence: high
   - round: Series C
-    date: 2015-08
+    date: 2015-08-24
     amount_usd_m: 35
     leads:
       - thrive-capital
     investors: []
-    source: wikipedia
-    confidence: medium
+    source: techcrunch-2015-08
+    confidence: high
   - round: Series B
-    date: 2015-03
+    date: 2015-03-11
     amount_usd_m: 13.6
     leads:
       - benchmark
@@ -82,8 +111,8 @@ rounds:
       - social-capital-partnership
       - felicis
       - resolute-ventures
-    source: wikipedia
-    confidence: medium
+    source: techcrunch-2015-03
+    confidence: high
   - round: Series A
     date: 2014-08
     amount_usd_m: 7.5
@@ -116,3 +145,50 @@ sources:
     publisher: Wikipedia
     kind: database
     retrieved: 2026-11-18
+  tpg-2021-01:
+    url: https://www.tpg.com/news-and-insights/tpg-growth-and-rise-fund-make-major-investment-greenhouse
+    title: https://www.tpg.com/news-and-insights/tpg-growth-and-rise-fund-make-major-investment-greenhouse
+    publisher: TPG
+    kind: company
+    published: 2021-01-14
+    retrieved: 2026-11-28
+  greenhouse-company:
+    url: https://www.greenhouse.com/company
+    title: https://www.greenhouse.com/company
+    publisher: Greenhouse
+    kind: company
+    retrieved: 2026-11-28
+  greenhouse-leadership:
+    url: https://www.greenhouse.com/leadership
+    title: https://www.greenhouse.com/leadership
+    publisher: Greenhouse
+    kind: company
+    retrieved: 2026-11-28
+  alleywatch-2021-01:
+    url: https://alleywatch.com/2021/01/greenhouse-job-recruitment-platform-acquired-tpg-growth/
+    title: Greenhouse acquired by TPG Growth
+    publisher: AlleyWatch
+    kind: press
+    published: 2021-01
+    retrieved: 2026-11-28
+  riverwood-2018-07:
+    url: https://www.riverwoodcapital.com/rwcm_news/greenhouse-secures-50m-growth-investment-from-riverwood-capital/
+    title: Greenhouse secures $50M growth investment from Riverwood Capital
+    publisher: Riverwood Capital
+    kind: company
+    published: 2018-07-13
+    retrieved: 2026-11-28
+  techcrunch-2015-08:
+    url: https://techcrunch.com/?p=1199768
+    title: Hiring Software Juggernaut Greenhouse Swallows $35M Series C
+    publisher: TechCrunch
+    kind: press
+    published: 2015-08-24
+    retrieved: 2026-11-28
+  techcrunch-2015-03:
+    url: https://techcrunch.com/?p=1131011
+    title: Greenhouse Rakes In $13.6M B From Benchmark
+    publisher: TechCrunch
+    kind: press
+    published: 2015-03-11
+    retrieved: 2026-11-28

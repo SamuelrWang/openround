@@ -39,10 +39,17 @@ review:
   - "note: Founded 2006 (Lincoln, Nebraska) per Wikipedia, so pre-2016. Founders David Graff, Brian Kaiser, John Wirtz. (https://en.wikipedia.org/wiki/Hudl)"
   - "note: Founded 2006 (pre-2016); not an inclusion-eligible startup by age but Samuel keeps pre-2016 in core list. (https://en.wikipedia.org/wiki/Hudl)"
   - "not promoted: pre-2016 (founded 2006)"
+  - "alt: 2020-05 investor = bain-capital (https://en.wikipedia.org/wiki/Hudl)"
+  - "alt: 2017-07 round source = Wikipedia, which named Accel as lead; the Hudl blog does not say who led (https://en.wikipedia.org/wiki/Hudl)"
+  - "note: 2020 round: Bain release says Bain Capital Tech Opportunities with existing investors, terms undisclosed. Nelnet 8-K (2020-05-20) says Nelnet participated in an equity raise by Hudl and expected a $50-60M pre-tax gain; no round size. Database snippets give $120M, not recorded. (https://www.sec.gov/Archives/edgar/data/1258602/000125860220000047/nni-20200520.htm)"
+  - "note: 2017 round: Hudl blog does not say who led; VentureBeat and Wikipedia say existing investors, Multiples and ZoomInfo say Nelnet (snippets). Existing lead accel kept. (https://www.hudl.com/blog/hudl-raises-30mm-to-bring-cutting-edge-sports-analytics-to-teams-around-the-world)"
+  - "note: 2015 round is labeled Series A by Global Venturing and Series C by Sports Business Daily; recorded as Other. (https://hudl.com/blog/hudl-raises-72-5m-led-by-accel-and-nelnet-to-change-the-face-of-sports)"
+  - "note: About page does not state founded year or HQ and has no LinkedIn link. (https://www.hudl.com/about)"
+  - "note: CFO Kevin Lewis (leadership page) is recorded as kevin-lewis-2; the existing kevin-lewis is a Spring Labs founder and is not confirmed to be the same person. (https://www.hudl.com/about/leadership)"
 field_sources:
-  founded: wikipedia
+  founded: bain-2020-05
   description: hudl
-  hq: wikipedia
+  hq: bain-2020-05
   links.careers: hudl
   links.x: hudl
   links.youtube: hudl
@@ -62,43 +69,52 @@ people:
     founder: true
     source: hudl-2
     confidence: high
+  - person: matt-mueller
+    role: President
+    founder: false
+    source: hudl-2
+    confidence: high
+  - person: kevin-lewis-2
+    role: Chief Financial Officer
+    founder: false
+    source: hudl-2
+    confidence: high
 rounds:
   - round: Other
-    date: 2020-05
+    date: 2020-05-21
     leads: []
     investors:
-      - bain-capital
-    source: wikipedia
-    confidence: medium
+      - bain-capital-tech-opportunities
+      - nelnet
+    source: bain-2020-05
+    confidence: high
   - round: Other
-    date: 2017-07
+    date: 2017-07-06
     amount_usd_m: 30
     leads:
       - accel
     investors:
       - nelnet
-    source: wikipedia
-    confidence: medium
+      - jeff-raikes
+      - tricia-raikes
+    source: hudl-blog-2017-07
+    confidence: high
   - round: Other
-    date: 2015-04
+    date: 2015-04-02
     amount_usd_m: 72.5
     leads:
       - accel
-    investors: []
-    source: wikipedia
-    confidence: medium
+      - nelnet
+    investors:
+      - jeff-raikes
+    source: hudl-blog-2015-04
+    confidence: high
 sources:
   hudl-com:
     url: https://www.hudl.com/
     title: Hudl — one-liner source
     publisher: hudl.com
     kind: company
-    retrieved: 2026-11-18
-  wikipedia:
-    url: https://en.wikipedia.org/wiki/Hudl
-    title: https://en.wikipedia.org/wiki/Hudl
-    publisher: Wikipedia
-    kind: database
     retrieved: 2026-11-18
   hudl:
     url: https://www.hudl.com/about
@@ -112,3 +128,24 @@ sources:
     publisher: Hudl
     kind: company
     retrieved: 2026-11-18
+  bain-2020-05:
+    url: https://www.baincapital.com/news/hudl-global-leader-sports-performance-analysis-solutions-announces-growth-investment-bain
+    title: Hudl announces growth investment from Bain Capital Tech Opportunities
+    publisher: Bain Capital
+    kind: company
+    published: 2020-05-21
+    retrieved: 2026-11-28
+  hudl-blog-2017-07:
+    url: https://www.hudl.com/blog/hudl-raises-30mm-to-bring-cutting-edge-sports-analytics-to-teams-around-the-world
+    title: Hudl raises $30MM
+    publisher: Hudl
+    kind: company
+    published: 2017-07-06
+    retrieved: 2026-11-28
+  hudl-blog-2015-04:
+    url: https://hudl.com/blog/hudl-raises-72-5m-led-by-accel-and-nelnet-to-change-the-face-of-sports
+    title: Hudl raises $72.5M led by Accel and Nelnet
+    publisher: Hudl
+    kind: company
+    published: 2015-04-02
+    retrieved: 2026-11-28
