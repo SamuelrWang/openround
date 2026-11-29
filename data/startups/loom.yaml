@@ -13,10 +13,17 @@ tags:
   - video-messaging
 founded: 2015
 hq: San Francisco, CA
+status: acquired
+exit:
+  date: "2023-11-30"
+  note: Acquired by Atlassian (completion announced via Business Wire release)
+  source: stocktitan-2023-11
+  confidence: medium
 logo:
   file: logos/startups/loom.png
   source_url: https://cdn.loom.com/assets/favicons-loom/android-chrome-192x192.png
   retrieved: 2026-11-18
+valuation_usd_m: 1530
 links:
   website: https://www.loom.com/
 last_verified: 2026-11-17
@@ -37,10 +44,16 @@ review:
   - "note: Series C valuation $1.53B per Wikipedia; pre/post not stated. Second Series B est. valuation $350M. (https://en.wikipedia.org/wiki/Loom_(company))"
   - "note: Acquired by Atlassian 2023-11-30 ($975M per Wikipedia); likely exited, not independent. Founded 2015 is pre-2016. (https://en.wikipedia.org/wiki/Loom,_Inc.)"
   - "not promoted: pre-2016 (founded 2015)"
+  - "note: Atlassian announced the deal on 2023-10-12; the price is not on the announcement blog page opened. The $975M figure is from a Wilson Sonsini search snippet only (page not opened). Exit date 2023-11-30 comes from a copy of the completion release on Stock Titan; the Business Wire original returned 403. (https://www.atlassian.com/blog/announcements/atlassian-acquires-loom)"
+  - "note: Series A date: Loom's blog says Feb 19 2019; Global Venturing says it closed late 2018 (not opened). (https://www.atlassian.com/blog/loom/loom-raises-11mm-series-a)"
+  - "note: Total funding reached $73M after Series B Plus (2020), before the $130M Series C, so the total at acquisition is higher; no page states a later total, so total_raised is left empty. The Series B Plus page gives no date; 2020-05 kept from the existing record. (https://www.atlassian.com/blog/loom/why-we-raised-a-30m-series-b-from-sequoia)"
+  - "note: loom.com/about returned 404; the founders in the data rest on Wikipedia only, no company page opened names them. An Atlassian acquisition post (dated 2023-10-12) is co-authored by Joe Thomas and Vinay Hiremath, with no roles stated. (https://www.atlassian.com/blog/loom/loom-atlassian)"
 field_sources:
   founded: wikipedia
   description: wikipedia-2
   hq: wikipedia-2
+  status: stocktitan-2023-11
+  valuation_usd_m: trainingindustry-2021-05
 people:
   - person: vinay-hiremath
     role: Co-Founder
@@ -59,38 +72,59 @@ people:
     confidence: medium
 rounds:
   - round: Series C
-    date: 2021-05
+    date: 2021-05-20
     amount_usd_m: 130
     leads:
       - andreessen-horowitz
-    investors: []
-    source: wikipedia
-    confidence: medium
+    investors:
+      - iconiq-growth
+      - kleiner-perkins
+      - sequoia-capital
+      - coatue
+      - general-catalyst
+    source: loom-series-c
+    confidence: high
   - round: Series B
     date: 2020-05
     amount_usd_m: 28.75
-    leads: []
-    investors:
+    leads:
       - sequoia-capital
       - coatue
-    source: wikipedia
-    confidence: medium
+    investors:
+      - kleiner-perkins
+      - general-catalyst
+      - slack-fund
+      - jay-simons
+      - dylan-field
+    source: loom-series-b-plus
+    confidence: high
   - round: Series B
-    date: 2019-11
+    date: 2019-11-26
     amount_usd_m: 30
     leads:
       - sequoia-capital
-    investors: []
-    source: wikipedia
-    confidence: medium
+    investors:
+      - kleiner-perkins
+      - dylan-field
+      - mathilde-collin
+      - kevin-systrom
+      - mike-krieger
+    source: techcrunch-2019-11
+    confidence: high
   - round: Series A
-    date: 2019-02
+    date: 2019-02-19
     amount_usd_m: 11
     leads:
       - kleiner-perkins
-    investors: []
-    source: wikipedia
-    confidence: medium
+    investors:
+      - general-catalyst
+      - point-nine
+      - 1517-fund
+      - daniel-gross
+      - dylan-field
+      - jared-leto
+    source: loom-series-a
+    confidence: high
   - round: Seed
     date: 2016-10
     amount_usd_m: 0.6
@@ -118,3 +152,44 @@ sources:
     publisher: Wikipedia
     kind: database
     retrieved: 2026-11-18
+  stocktitan-2023-11:
+    url: https://www.stocktitan.net/news/TEAM/atlassian-completes-acquisition-of-evk7dfavrlcs.html
+    title: Atlassian completes acquisition of Loom
+    publisher: Business Wire via Stock Titan
+    kind: press
+    published: 2023-11-30
+    retrieved: 2026-11-28
+  trainingindustry-2021-05:
+    url: https://trainingindustry.com/press-release/remote-learning/loom-raises-130-million-to-scale-video-messaging-for-hybrid-work-quadruples-valuation-to-1-53-billion/
+    title: Loom raises $130 million to scale video messaging for hybrid work, quadruples valuation to $1.53 billion
+    publisher: Training Industry (Loom press release)
+    kind: press
+    published: 2021-05-20
+    retrieved: 2026-11-28
+  loom-series-c:
+    url: https://www.atlassian.com/blog/loom/loom-series-c
+    title: Loom Series C announcement
+    publisher: Loom
+    kind: company
+    published: 2021-05-20
+    retrieved: 2026-11-28
+  loom-series-b-plus:
+    url: https://www.atlassian.com/blog/loom/why-we-raised-a-30m-series-b-from-sequoia
+    title: Why we raised a $30M Series B from Sequoia
+    publisher: Loom (hosted on Atlassian blog)
+    kind: company
+    retrieved: 2026-11-28
+  techcrunch-2019-11:
+    url: https://techcrunch.com/2019/11/26/loom-enterprise-video
+    title: Loom enterprise video
+    publisher: TechCrunch
+    kind: press
+    published: 2019-11-26
+    retrieved: 2026-11-28
+  loom-series-a:
+    url: https://www.atlassian.com/blog/loom/loom-raises-11mm-series-a
+    title: Loom raises $11M Series A
+    publisher: Loom
+    kind: company
+    published: 2019-02-19
+    retrieved: 2026-11-28

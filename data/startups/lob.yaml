@@ -21,6 +21,10 @@ total_raised_usd_m: 82.3
 links:
   website: https://www.lob.com/
   careers: https://www.lob.com/careers
+  linkedin: https://www.linkedin.com/company/lob/
+  youtube: https://www.youtube.com/channel/UCIAlGcbmWlL2aF5NcjqVHBA
+  x: https://twitter.com/lob
+  github: https://github.com/lob
 ats:
   type: greenhouse
   board: lob
@@ -37,12 +41,20 @@ review:
   - "note: YC page conflicts on location: description says San Francisco, profile says New York City, NY. Chose San Francisco. (https://www.ycombinator.com/companies/lob)"
   - "note: Forbes 30 Under 30 2016 item names Leore Avidar as Lob co-founder (headline only, not recorded as person). (https://news.google.com/rss/search?q=Lob.com+co-founder+Leore+Avidar)"
   - "not promoted: pre-2016 (founded 2013)"
+  - "note: Totals differ: VentureBeat 2017 says $29.4M to date; TechCrunch and the Lob release (2021) say $80M after Series C; the Lob about page says $82.3M (kept); a CB Insights snippet says $79.4M. (https://www.lob.com/news/lob-raises-50-million-in-series-c-funding-to-scale-its-direct-mail-platform)"
+  - "note: The 2017 round is labelled Series B on Lob's own blog; TechCrunch 2021 and the Lob 2021 release do not label it. TechCrunch's 2013 seed article lists Polaris Partners among the seed investors. (https://lob.com:443/blog/series-b-and-address-verification)"
+  - "note: A Series A (about $7M, Sept 2014, Polaris Partners per a Clay snippet; a ZoomInfo snippet names Floodgate, Polaris, First Round) was seen only in search snippets, pages not opened, not recorded. (https://www.clay.com/dossier/lob-funding)"
+  - "note: Lob about page names no founder and no founding year; founder Harry Zhang and 2013 come from the YC profile only. The YC page's description says San Francisco while its sidebar says New York City; the careers page says remote first. HQ left as recorded. (https://www.ycombinator.com/companies/lob)"
 field_sources:
   total_raised_usd_m: lob
   description: lob
   founded: y-combinator
   hq: y-combinator
   links.careers: lob
+  links.linkedin: lob
+  links.youtube: lob
+  links.x: y-combinator
+  links.github: y-combinator
 people:
   - person: harry-zhang
     role: Founder
@@ -51,6 +63,16 @@ people:
     confidence: medium
   - person: ryan-ferrier
     role: CEO
+    founder: false
+    source: lob
+    confidence: high
+  - person: david-pickel
+    role: Chief Operating Officer
+    founder: false
+    source: lob
+    confidence: high
+  - person: michael-senftleber
+    role: Chief Technology Officer
     founder: false
     source: lob
     confidence: high
@@ -63,7 +85,48 @@ rounds:
     investors: []
     source: techcrunch-2021-02
     confidence: high
+  - round: Series B
+    date: 2017-05-31
+    amount_usd_m: 20
+    leads:
+      - yc-continuity
+    investors:
+      - floodgate
+      - polaris-partners
+      - first-round-capital
+      - initialized-capital
+    source: lob-blog-series-b
+    confidence: high
+  - round: Seed
+    date: 2013-11-04
+    amount_usd_m: 2.4
+    leads: []
+    investors:
+      - polaris-partners
+      - kevin-hale
+      - dalton-caldwell
+      - sam-altman
+      - joshua-schachter
+      - alexis-ohanian
+      - paul-buchheit
+      - garry-tan
+    source: techcrunch-2013-11
+    confidence: high
 sources:
+  lob-blog-series-b:
+    url: https://lob.com:443/blog/series-b-and-address-verification
+    title: Series B and address verification
+    publisher: Lob
+    kind: company
+    published: 2017-05-31
+    retrieved: 2026-11-28
+  techcrunch-2013-11:
+    url: https://techcrunch.com/?p=909771
+    title: Cloud Printing & Shipping Service Lob Raises $2.4 Million Seed Round
+    publisher: TechCrunch
+    kind: press
+    published: 2013-11-04
+    retrieved: 2026-11-28
   lob-com:
     url: https://www.lob.com/
     title: LOB — one-liner source

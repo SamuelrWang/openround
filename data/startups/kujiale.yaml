@@ -13,12 +13,19 @@ tags:
   - 3d
 founded: 2011
 hq: Hangzhou
+status: public
+exit:
+  date: "2026-04-17"
+  note: Parent Manycore Tech (Qunhe) listed on the Hong Kong Stock Exchange, ticker 68
+  source: wikipedia
+  confidence: medium
 logo:
   file: logos/startups/kujiale.png
   source_url: https://qhstaticssl.kujiale.com/newt/100312/image/vndmicrosofticon/1591705519753/kjl.ico
   retrieved: 2026-11-18
 links:
   website: https://www.kujiale.com/
+  careers: https://www.kujiale.com/activities/hr
 last_verified: 2026-11-17
 source: kujiale-com
 confidence: high
@@ -32,10 +39,16 @@ review:
   - "note: Wikipedia states Manycore (Kujiale) completed a Hong Kong Stock Exchange IPO on 17 April 2026 (ticker 68), so it appears to be public; consider excluding or marking status. (https://en.wikipedia.org/wiki/Kujiale)"
   - "not promoted: pre-2016 (founded 2011)"
   - "not promoted: no inclusion signal"
+  - "note: Status public rests on Wikipedia only (Manycore IPO on the Hong Kong Stock Exchange, 17 April 2026, ticker 68); confirm with an HKEX or company page. Kujiale homepage shows copyright 2011-2026, no HQ or team. (https://en.wikipedia.org/wiki/Manycore_Tech)"
+  - "note: Crunchbase News says the Oct 2019 round amount was not disclosed by the company (DealStreetAsia had reported $100M), so the round amount is left out. (https://news.crunchbase.com/startups/kujiale-raises-100m-at-1b-valuation-to-grow-home-design-platform/)"
+  - "note: Series D investors named 'Shunwei Capital Partners' and 'Granite Global Ventures' are mapped to the existing files shunwei-capital and granite-asia (granite-asia's record says it began as Granite Global Ventures); 'Hearst Capital' and 'Linear Venture Corporation' are new files, Hearst Capital possibly the same as hearst-ventures (not proven). (https://www.marbridgeconsulting.com/marbridgedaily/2018-03-09/article/108726/vr_home_interior_design_platform_kujiale_completes_usd_100_mln_series_d)"
+  - "note: Aggregator snippets (CB Insights, Caplight) list a Series E of about $200M in Nov 2021; pages not opened, not recorded. (https://www.cbinsights.com/company/kujiale/financials)"
 field_sources:
   founded: wikipedia
   description: wikipedia-2
   hq: wikipedia-2
+  status: wikipedia
+  links.careers: kujiale-com
 people:
   - person: huang-xiaohuang
     role: Chairman
@@ -55,11 +68,38 @@ people:
 rounds:
   - round: Other
     date: 2019-10-25
-    leads: []
-    investors: []
+    leads:
+      - hillhouse-capital
+    investors:
+      - ggv-capital
+      - idg-capital-partners
+      - matrix-partners
     source: crunchbase-news
     confidence: medium
+  - round: Series D
+    date: 2018-03-09
+    amount_usd_m: 100
+    valuation_usd_m: 600
+    valuation_basis: post
+    leads:
+      - shunwei-capital
+    investors:
+      - pavilion-capital
+      - idg-capital-partners
+      - granite-asia
+      - yunqi-partners
+      - hearst-capital
+      - linear-venture-corporation
+    source: marbridge-2018-03
+    confidence: medium
 sources:
+  marbridge-2018-03:
+    url: https://www.marbridgeconsulting.com/marbridgedaily/2018-03-09/article/108726/vr_home_interior_design_platform_kujiale_completes_usd_100_mln_series_d
+    title: VR Home Interior Design Platform Kujiale Completes USD 100 Mln Series D
+    publisher: Marbridge Daily
+    kind: press
+    published: 2018-03-09
+    retrieved: 2026-11-28
   kujiale-com:
     url: https://www.kujiale.com/
     title: Kujiale — one-liner source

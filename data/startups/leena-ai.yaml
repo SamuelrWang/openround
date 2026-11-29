@@ -35,6 +35,8 @@ review:
   - category_unsure
   - needs description
   - "note: YC page does not state founded year; kept batch-year 2018. $30M raise (Sep 28 2021 headline) shown on YC page, B Capital named; round label not stated. Total is 'over $40M'. (https://www.ycombinator.com/companies/leena-ai)"
+  - "note: The existing record listed Elad Gil among the 2021 round's investors per the YC page; Entrepreneur India and VentureBeat name Bessemer as lead with Greycroft and B Capital, and a ZoomInfo snippet names B Capital as lead (not opened). Elad Gil is kept as an investor from the YC page. (https://india.entrepreneur.com/finance/leena-ai-raises-30-mn-series-b-round-led-by-bessemer/388110)"
+  - "note: Series A date: Leena AI blog and Entrepreneur say 2020-11-03; TechCrunch dated 2020-11-02. The seed investors are not named; TechCrunch says the $2M seed came in Sept 2018 after Y Combinator. About-page footer lists 132 West 31st Street, New York, plus San Francisco, Gurugram and Bengaluru offices with no explicit HQ label. (https://leena.ai/blog/series-a-funding)"
 field_sources:
   founded: leena-ai-2
   total_raised_usd_m: y-combinator
@@ -59,17 +61,41 @@ people:
     founder: true
     source: leena-ai-2
     confidence: high
+  - person: tony-nigro
+    role: Chief Revenue Officer
+    founder: false
+    source: leena-ai-2
+    confidence: high
 rounds:
-  - round: Other
+  - round: Series B
     date: 2021-09-28
     amount_usd_m: 30
-    leads: []
+    leads:
+      - bessemer-venture-partners
     investors:
       - b-capital
-      - bessemer-venture-partners
       - greycroft
       - elad-gil
-    source: y-combinator
+    source: entrepreneur-2021-09
+    confidence: high
+  - round: Series A
+    date: 2020-11-03
+    amount_usd_m: 8
+    leads:
+      - greycroft
+    investors:
+      - jim-moffatt
+      - alan-patricof
+      - adam-miller
+      - samir-bodas
+    source: leena-ai-blog-2020-11
+    confidence: high
+  - round: Seed
+    date: 2018-09
+    amount_usd_m: 2
+    leads: []
+    investors: []
+    source: techcrunch-2020-11
     confidence: medium
 programs:
   - program: y-combinator
@@ -101,3 +127,24 @@ sources:
     publisher: Leena AI
     kind: company
     retrieved: 2026-11-18
+  entrepreneur-2021-09:
+    url: https://india.entrepreneur.com/finance/leena-ai-raises-30-mn-series-b-round-led-by-bessemer/388110
+    title: Leena AI Raises $30 Mn Series B Round Led By Bessemer Venture Partners
+    publisher: Entrepreneur India
+    kind: press
+    published: 2021-09-28
+    retrieved: 2026-11-28
+  leena-ai-blog-2020-11:
+    url: https://leena.ai/blog/series-a-funding
+    title: Leena AI accelerates hiring and product enhancement with $8M Series A funding
+    publisher: Leena AI
+    kind: company
+    published: 2020-11-03
+    retrieved: 2026-11-28
+  techcrunch-2020-11:
+    url: https://techcrunch.com/2020/11/02/leena-ai-nabs-8m-series-as-it-expands-from-chatbots-to-hr-service-platform
+    title: Leena AI nabs $8M Series A as it expands from chatbots to HR service platform
+    publisher: TechCrunch
+    kind: press
+    published: 2020-11-02
+    retrieved: 2026-11-28
