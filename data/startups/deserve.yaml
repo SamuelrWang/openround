@@ -35,6 +35,13 @@ review:
   - "note: Founding year conflict: one source says founded 2014 as SelfScore (FinTech Futures snippet). 2013 kept per Alumni Ventures page. (https://www.fintechfutures.com/venture-capital-funding/selfscore-rebrands-as-deserve-raises-12m-funding)"
   - "note: American Banker describes Deserve as Palo Alto, California-based (snippet, not opened). (https://www.americanbanker.com/articles/deserve-valuation-tops-500-million-as-mastercard-ally-ventures-invest)"
   - "not promoted: pre-2016 (founded 2013)"
+  - "note: TechCrunch gives about $100 million raised to date as of Nov 2019; the $50M Series D came later, so total_raised_usd_m is not set from it. (https://techcrunch.com/?p=1907911)"
+  - "note: Round-label conflict: TechCrunch calls the Nov 2019 $50M round Series C and fintech.global calls the Aug 2018 $17M round Series C; both kept as reported. (https://techcrunch.com/?p=1907911)"
+  - "note: Aug 2018 lead: fintech.global says led by an unnamed strategic investor; other outlets name Sallie Mae. No lead recorded. (https://fintech.global/2018/08/28/deserve-raises-17m-for-series-c-to-support-its-scaling/)"
+  - "note: American Banker headline says valuation tops $500M (basis not stated); not recorded. (https://www.americanbanker.com/articles/deserve-valuation-tops-500-million-as-mastercard-ally-ventures-invest)"
+  - "note: Series D leads Mission Holdings, Mastercard and Ally Ventures per FinTech Global; Finance Magnates names no lead. (https://fintech.global/2021/06/25/deserve-seeks-credit-card-stack-modernisation-with-50m-series-d/)"
+  - "note: Intuit acquired key technology and select team members from Deserve (closed April 18, 2025); a technology and talent deal, not stated as a purchase of the company, so status unchanged. (https://www.intuit.com/blog/news-social/accelerating-money-innovation-with-deserve-technology-platform-and-talent/)"
+  - "note: Staged Alumni Venture Group read as alumni-ventures (same firm per existing merge note on that file)."
 field_sources:
   description: fintech-futures
   founded: alumni-ventures
@@ -48,7 +55,10 @@ rounds:
   - round: Series D
     date: 2021-06-25
     amount_usd_m: 50
-    leads: []
+    leads:
+      - mission-holdings
+      - mastercard
+      - ally-ventures
     investors:
       - goldman-sachs-asset-management
       - sallie-mae
@@ -67,7 +77,27 @@ rounds:
       - mission-holdings
     source: electronic-payments-international-2019-11
     confidence: medium
+  - round: Series C
+    date: 2018-08-28
+    amount_usd_m: 17
+    leads: []
+    investors:
+      - accel
+      - aspect-ventures
+      - pelion-ventures
+      - mission-holdings
+      - alumni-ventures
+      - gdp-venture
+    source: fintech-global-2018-08
+    confidence: medium
 sources:
+  fintech-global-2018-08:
+    url: https://fintech.global/2018/08/28/deserve-raises-17m-for-series-c-to-support-its-scaling/
+    title: https://fintech.global/2018/08/28/deserve-raises-17m-for-series-c-to-support-its-scaling/
+    publisher: FinTech Global
+    kind: press
+    published: 2018-08-28
+    retrieved: 2026-11-28
   deserve-com:
     url: https://deserve.com/
     title: Deserve — one-liner source

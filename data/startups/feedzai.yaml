@@ -19,6 +19,10 @@ logo:
   retrieved: 2026-11-18
 links:
   website: https://www.feedzai.com/
+  careers: https://careers.feedzai.com
+  x: https://twitter.com/feedzai
+  linkedin: https://www.linkedin.com/company/feedzai
+  youtube: https://youtube.com/channel/UCOq3vS9kjwdW9TAD72PpkIg
 ats:
   type: greenhouse
   board: feedzai
@@ -36,10 +40,19 @@ review:
   - "note: Investor names from Wikipedia; no lead identified. $2B valuation basis not stated (https://en.wikipedia.org/wiki/Feedzai)"
   - "note: Founded 2011, so Feedzai is outside the 2016+ inclusion window (pre_2016). (https://en.wikipedia.org/wiki/Feedzai)"
   - "not promoted: pre-2016 (founded 2011)"
+  - "alt: round label = Series E for the 2025-10 round (https://news.google.com/rss/search?q=Feedzai+raises+funding)"
+  - "note: Feedzai's own Oct 2025 release gives no series label (staged as Other) and says valuation 'more than $2 billion' (no exact figure, not recorded). (https://www.prnewswire.com/in/news-releases/feedzai-accelerates-ai-led-financial-crime-prevention-with-new-investment-round-that-grows-companys-valuation-to-2-billion-302573224.html)"
+  - "note: Series D release says it 'values Feedzai well above $1 billion' (no exact figure or basis). Dateline San Mateo, California & Lisbon, Portugal; existing HQ Coimbra from Wikipedia not confirmed. (https://www.feedzai.com/pressrelease/feedzai-raises-200-million-growth-investment-led-by-kkr)"
+  - "note: Series C page: $82 million raised in total from nine major investors as of Oct 2017; Oak HC/FT, Capital One Growth Ventures and Citi Ventures named as backers, not explicitly in this round. Staged Capital One Growth Ventures read as capital-one-ventures (website growthventures.capitalone.com). (https://www.feedzai.com/pressrelease/feedzai-raises-50-million-in-series-c-funding-as-ai-fraud-prevention-platform-expands-globally/)"
+  - "note: Search results only (not opened): Series B 2015 $17.5M led by Oak HC/FT; founding year 2008 vs 2009 conflict. Leadership page names two co-founders (Sebastiao, Bizarro); Wikipedia also lists Paulo Marques, not confirmed by company page. (https://www.ftpartners.com/transactions/feedzai2)"
 field_sources:
   founded: wikipedia
   description: wikipedia
   hq: wikipedia
+  links.careers: feedzai
+  links.x: feedzai
+  links.linkedin: feedzai
+  links.youtube: feedzai
 people:
   - person: nuno-sebastiao
     role: Co-Founder, Chairman, and CEO
@@ -51,8 +64,23 @@ people:
     founder: true
     source: feedzai
     confidence: high
+  - person: pedro-barata
+    role: Chief Product Officer
+    founder: false
+    source: feedzai
+    confidence: high
+  - person: diogo-guerra
+    role: Chief Technology Officer
+    founder: false
+    source: feedzai
+    confidence: high
+  - person: david-larson
+    role: Chief Financial Officer
+    founder: false
+    source: feedzai
+    confidence: high
 rounds:
-  - round: Series E
+  - round: Other
     date: 2025-10-02
     amount_usd_m: 75
     leads: []
@@ -60,17 +88,53 @@ rounds:
       - lince-capital
       - iberis-capital
       - explorer-investments
-    source: reuters-2021-03
-    confidence: medium
+      - oxy-capital
+      - buenavista-equity-partners
+    source: feedzai-pr-2025-10
+    confidence: high
   - round: Series D
     date: 2021-03-24
     amount_usd_m: 200
     leads:
       - kkr
-    investors: []
-    source: reuters-2021-03
-    confidence: medium
+    investors:
+      - sapphire-ventures
+      - citi-ventures
+    source: feedzai-pr-2021-03
+    confidence: high
+  - round: Series C
+    date: 2017-10-17
+    amount_usd_m: 50
+    leads: []
+    investors:
+      - sapphire-ventures
+      - oak-hcft
+      - capital-one-ventures
+      - citi-ventures
+    source: feedzai-pr-2017-10
+    confidence: high
 sources:
+  feedzai-pr-2025-10:
+    url: https://www.prnewswire.com/in/news-releases/feedzai-accelerates-ai-led-financial-crime-prevention-with-new-investment-round-that-grows-companys-valuation-to-2-billion-302573224.html
+    title: https://www.prnewswire.com/in/news-releases/feedzai-accelerates-ai-led-financial-crime-prevention-with-new-investment-round-that-grows-companys-valuation-to-2-billion-302573224.html
+    publisher: Feedzai (PR Newswire)
+    kind: company
+    published: 2025-10-02
+    retrieved: 2026-11-28
+  feedzai-pr-2021-03:
+    url: https://www.feedzai.com/pressrelease/feedzai-raises-200-million-growth-investment-led-by-kkr
+    title: https://www.feedzai.com/pressrelease/feedzai-raises-200-million-growth-investment-led-by-kkr
+    publisher: Feedzai
+    kind: company
+    published: 2021-03-24
+    retrieved: 2026-11-28
+  feedzai-pr-2017-10:
+    url: https://www.feedzai.com/pressrelease/feedzai-raises-50-million-in-series-c-funding-as-ai-fraud-prevention-platform-expands-globally/
+    title: https://www.feedzai.com/pressrelease/feedzai-raises-50-million-in-series-c-funding-as-ai-fraud-prevention-platform-expands-globally/
+    publisher: Feedzai
+    kind: company
+    published: 2017-10-17
+    retrieved: 2026-11-28
   feedzai-com:
     url: https://www.feedzai.com/
     title: Feedzai — one-liner source

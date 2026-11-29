@@ -13,6 +13,12 @@ tags:
   - direct-debit
 founded: 2011
 hq: London
+status: acquired
+exit:
+  date: 2026-09-01
+  note: Mollie completed its acquisition of GoCardless; GoCardless continues as a Mollie company led by co-founder Hiroki Takeuchi.
+  source: mollie-2026-09
+  confidence: high
 logo:
   file: logos/startups/gocardless.svg
   source_url: https://framerusercontent.com/images/HGclCakwkjXTJWerSl9H76gCo.svg
@@ -35,6 +41,10 @@ review:
   - "note: Wikipedia states $2.1B valuation for this round without pre/post basis; not set on round. (https://news.google.com/rss/search?q=GoCardless+raises+funding)"
   - "note: Founded 2011, which is before 2016, so it falls under the pre-2016 inclusion rule. (https://en.wikipedia.org/wiki/GoCardless)"
   - "not promoted: pre-2016 (founded 2011)"
+  - "note: Mollie release gives completion on 1 Sept 2026 (deal announced 2025-12-11 per search result); price reported as about EUR1.1bn (NL Times) / EUR1.05B (Wikipedia), not recorded. (https://mollie.com/news/mollie-and-gocardless)"
+  - "note: Series G valuation 'USD2.1 billion' basis not stated; first close $192M, full close expected later in 2022 subject to approvals, so no round valuation set. (https://gocardless.com/blog/gocardless-secures-312m-to-accelerate-growth-in-open-banking/)"
+  - "note: Series F: TechCrunch says valuation 'just over $970 million' (not exact, not recorded) and $240M raised to date; GoCardless blog also says $240m to date as of Dec 2020, so total_raised_usd_m not set (later $312M Series G). Series E ($75M, 2019) seen only in a search snippet, not recorded. (https://techcrunch.com/?p=2088104)"
+  - "note: Series B page shows only 'Last edited Jun 2024'; date 2014-01-28 from TechCrunch. Series D: GoCardless blog and TechCrunch give $22.5M and the same four investors but no round label or lead; label and lead from Unquote. (https://techcrunch.com/2014/01/28/yc-alum-gocardless-raises-another-7m-aims-to-be-the-stripe-of-direct-debit-payments)"
 field_sources:
   founded: wikipedia
   description: wikipedia
@@ -56,36 +66,80 @@ people:
     source: wikipedia
     confidence: medium
 rounds:
-  - round: Other
+  - round: Series G
     date: 2022-02-08
     amount_usd_m: 312
-    leads: []
-    investors: []
-    source: the-telegraph-2020-12
-    confidence: medium
-  - round: Other
-    date: 2020-12
+    leads:
+      - permira
+    investors:
+      - blackrock-private-equity-partners
+    source: gocardless-blog-2022-02
+    confidence: high
+  - round: Series F
+    date: 2020-12-17
     amount_usd_m: 95
-    leads: []
+    leads:
+      - bain-capital-ventures
     investors: []
-    source: the-telegraph-2020-12
+    source: techcrunch-2020-12
     confidence: medium
   - round: Series D
-    date: "2017"
+    date: 2017-09-19
     amount_usd_m: 22.5
-    leads: []
-    investors: []
-    source: wikipedia
+    leads:
+      - accel
+    investors:
+      - balderton-capital
+      - notion-capital
+      - passion-capital
+    source: unquote-2017-09
     confidence: medium
   - round: Series B
-    date: "2014"
+    date: 2014-01-28
     amount_usd_m: 7
     leads:
       - balderton-capital
-    investors: []
-    source: wikipedia
-    confidence: medium
+    investors:
+      - accel
+      - passion-capital
+    source: gocardless-blog-2014-01
+    confidence: high
 sources:
+  mollie-2026-09:
+    url: https://mollie.com/news/mollie-and-gocardless
+    title: https://mollie.com/news/mollie-and-gocardless
+    publisher: Mollie
+    kind: company
+    published: 2026-09-01
+    retrieved: 2026-11-28
+  gocardless-blog-2022-02:
+    url: https://gocardless.com/blog/gocardless-secures-312m-to-accelerate-growth-in-open-banking/
+    title: https://gocardless.com/blog/gocardless-secures-312m-to-accelerate-growth-in-open-banking/
+    publisher: GoCardless
+    kind: company
+    published: 2022-02-08
+    retrieved: 2026-11-28
+  techcrunch-2020-12:
+    url: https://techcrunch.com/?p=2088104
+    title: GoCardless raises another $95M as it bets on open banking alongside its recurring payments network
+    publisher: TechCrunch
+    kind: press
+    published: 2020-12-17
+    retrieved: 2026-11-28
+  unquote-2017-09:
+    url: https://www.unquote.com/uk/official-record/3006657/accel-leads-usd225m-series-d-for-gocardless
+    title: https://www.unquote.com/uk/official-record/3006657/accel-leads-usd225m-series-d-for-gocardless
+    publisher: Unquote
+    kind: press
+    published: 2017-09-20
+    retrieved: 2026-11-28
+  gocardless-blog-2014-01:
+    url: https://gocardless.com/blog/series-b-funding
+    title: https://gocardless.com/blog/series-b-funding
+    publisher: GoCardless
+    kind: company
+    published: 2014-01-28
+    retrieved: 2026-11-28
   gocardless-com:
     url: https://gocardless.com/
     title: GoCardless — one-liner source
