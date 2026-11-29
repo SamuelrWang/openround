@@ -34,6 +34,10 @@ review:
   - "note: YC page says founded 2012 (pre-2016); existing record had 2021 from batch year. Pre-2016 flag for inclusion rules. (https://www.ycombinator.com/companies/poliglota)"
   - "demoted from tracked: pre-2016 (founded 2012)"
   - "not promoted: pre-2016 (founded 2012)"
+  - "note: 2021-06 round: La Tercera (2021-06-01) calls it recent and gives no close date; says valuation about USD 50M (basis not stated, so left off); other participants not named. (https://www.latercera.com/pulso-pm/noticia/fondo-de-universidad-de-harvard-invierte-en-startup-chilena-poliglota/HIDEOTHPFRC2XJE5MTUGZYWONU/)"
+  - "note: 2025-04 round: closed April 2025 via Broota crowdfunding; Forbes Chile corroborates USD 1.5M with Chile Global Ventures, family offices and business leaders. (https://forbes.cl/negocios/2025-05-15/poliglota-cierra-nueva-ronda-para-crecer-en-mexico-y-estados-unidos-con-foco-en-inteligencia-artificial/)"
+  - "note: Forbes Chile 2023-01-12: Broota crowdfunding round USD 600k, near 700k, company valued about USD 50M (basis not stated); round total not final on the page, not recorded. (https://forbes.cl/negocios/2023-01-12/poliglota-startup-inversiones-broota-crowdfunding/)"
+  - "note: Emol mentions a prior round of USD 2M also involving Broota, funds and private debt, no date. Aggregators disagree on total (CB Insights 4.98M, Caplight 9.35M); no page states a total. (https://www.emol.com/noticias/Economia/2025/05/15/1166401/poliglota-levanta-us-15-millones.html)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -55,6 +59,29 @@ people:
     role: CPO & Co-founder
     founder: true
     source: y-combinator
+    confidence: medium
+rounds:
+  - round: Other
+    date: 2025-04
+    amount_usd_m: 1.5
+    leads: []
+    investors:
+      - chile-global-ventures
+      - inversiones-ensenada
+      - bleeker-group-sl
+      - inversiones-lorenzo-di-pontti
+      - evanston-inversiones
+      - diego-hurtado
+      - alejandro-perez
+    source: emol-2025-05
+    confidence: high
+  - round: Other
+    date: 2021-06
+    amount_usd_m: 2.5
+    leads: []
+    investors:
+      - harvard-management-company
+    source: la-tercera-2021-06
     confidence: medium
 programs:
   - program: y-combinator
@@ -80,3 +107,17 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
+  la-tercera-2021-06:
+    url: https://www.latercera.com/pulso-pm/noticia/fondo-de-universidad-de-harvard-invierte-en-startup-chilena-poliglota/HIDEOTHPFRC2XJE5MTUGZYWONU/
+    title: https://www.latercera.com/pulso-pm/noticia/fondo-de-universidad-de-harvard-invierte-en-startup-chilena-poliglota/HIDEOTHPFRC2XJE5MTUGZYWONU/
+    publisher: La Tercera
+    kind: press
+    published: 2021-06-01
+    retrieved: 2026-11-28
+  emol-2025-05:
+    url: https://www.emol.com/noticias/Economia/2025/05/15/1166401/poliglota-levanta-us-15-millones.html
+    title: https://www.emol.com/noticias/Economia/2025/05/15/1166401/poliglota-levanta-us-15-millones.html
+    publisher: Emol
+    kind: press
+    published: 2025-05-15
+    retrieved: 2026-11-28
