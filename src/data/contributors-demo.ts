@@ -23,6 +23,9 @@ const PEOPLE: [string, [number, number, number, number?][]][] = [
   ["noor-h", [[52, 0, 2], [90, 0, 3]]],
 ];
 
+/** The preview's sample History row on a real page (CONTRIB_PREVIEW): how a credited contribution reads there. */
+export const DEMO_HISTORY = { file: "data/startups/replit.yaml", login: "mira-k", date: "2026-11-27", subject: "Sample contribution: Series D round sourced" };
+
 /** The fictional logins, so production can refuse their /u pages (src/proxy.ts). */
 export const DEMO_LOGINS = new Set(PEOPLE.map(([login]) => login));
 

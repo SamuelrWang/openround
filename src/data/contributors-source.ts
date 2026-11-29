@@ -11,7 +11,7 @@
  */
 import { execFileSync } from "node:child_process";
 import { cacheLife } from "next/cache";
-import { REPO_BRANCH, REPO_URL } from "../config";
+import { CONTRIB_PREVIEW, REPO_BRANCH, REPO_URL } from "../config";
 import { demoContributions } from "./contributors-demo";
 import { boards, EXCLUDE, markerAuthor, recentByAuthor, type Author, type Boards, type Contribution, type FileChange, type RecentItem } from "./contributors";
 
@@ -185,8 +185,8 @@ export async function getLeaderboard(): Promise<Leaderboard> {
       board = build("none", [], now);
     }
   }
-  // Dev preview only: fictional contributors while the real board is empty. Never in a build.
-  if (process.env.NODE_ENV === "development" && board.boards.all.length === 0) return build("demo", demoContributions(now), now);
+  // Sample contributors while the real board is empty: always in dev, in production while CONTRIB_PREVIEW is on.
+  if ((process.env.NODE_ENV === "development" || CONTRIB_PREVIEW) && board.boards.all.length === 0) return build("demo", demoContributions(now), now);
   return board;
 }
 

@@ -30,18 +30,20 @@ try {
   partial = true;
 }
 
-type Change = { sha: string; date: string; author: string; subject: string };
+/** `by`: the issue author credited on a contribution-processor commit (Contrib-Issue trailer + noreply co-author). */
+type Change = { sha: string; date: string; author: string; subject: string; by?: string };
 const files: Record<string, { total: number; changes: Change[] }> = {};
 try {
-  const log = git("log", "--no-merges", "--format=%x1e%H%x1f%aI%x1f%an%x1f%s", "--name-only", "--", "data/startups", "data/investors", "data/people");
+  const log = git("log", "--no-merges", "--format=%x1e%H%x1f%aI%x1f%an%x1f%s%x1f%(trailers:key=Contrib-Issue,key=Co-authored-by,separator=%x1d)%x1f", "--name-only", "--", "data/startups", "data/investors", "data/people");
   for (const block of log.split("\x1e").slice(1)) {
-    const [head, ...paths] = block.split("\n");
-    const [sha, date, author, subject] = head.split("\x1f");
+    const [sha, date, author, subject, trailers, rest = ""] = block.split("\x1f");
+    const paths = rest.split("\n");
+    const by = /Contrib-Issue:/i.test(trailers) ? /Co-authored-by:[^<]*<(?:\d+\+)?([A-Za-z0-9-]+)@users\.noreply\.github\.com>/i.exec(trailers)?.[1] : undefined;
     for (const p of paths) {
       if (!/^data\/(startups|investors|people)\/[a-z0-9-]+\.yaml$/.test(p)) continue;
       const f = (files[p] ??= { total: 0, changes: [] });
       f.total++;
-      if (f.changes.length < KEEP) f.changes.push({ sha, date: date.slice(0, 10), author, subject });
+      if (f.changes.length < KEEP) f.changes.push({ sha, date: date.slice(0, 10), author, subject, ...(by ? { by } : {}) });
     }
   }
 } catch {
