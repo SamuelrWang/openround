@@ -4,9 +4,9 @@ id: abra
 name: Abra
 one_liner: Digital asset wealth management for institutions and private clients
 description: |-
-  Abra is a crypto wallet, exchange and digital asset services firm with offices in several countries. It offers wealth management for high-net-worth investors, prime brokerage for digital asset trading and lending, and treasury services for companies holding Bitcoin.
+  Abra develops technology and strategies for digital-asset wealth management, serving institutions, advisors and individuals.
 
-  Wikipedia says Abra was founded in 2014 in Silicon Valley by Bill Barhydt.
+  The company's site says it has been operating since 2014.
 category: fintech
 tags:
   - digital-assets
@@ -19,6 +19,9 @@ logo:
   retrieved: 2026-11-18
 links:
   website: https://www.abra.com/
+  x: https://x.com/AbraGlobal
+  linkedin: https://www.linkedin.com/company/abra/
+  youtube: https://www.youtube.com/@AbraGlobal
 last_verified: 2026-11-17
 source: abra-com
 confidence: high
@@ -32,35 +35,99 @@ review:
   - "note: Founded 2014 is pre-2016: fails inclusion rule (founded >=2016). (https://en.wikipedia.org/wiki/Abra_(company))"
   - "alt: hq = Mountain View (https://en.wikipedia.org/wiki/Abra_(company))"
   - "not promoted: pre-2016 (founded 2014)"
+  - "note: SPAC deal announced 2026-03-16 (New Providence Acquisition Corp. III, $750M pre-money, Nasdaq ABRX); requires shareholder approval and is not completed per the page, so status is unchanged. (https://www.theblock.co/news/deals/2026-03-16-abra-to-go-public-via-spac-merger-at-750-million-valuation-393721)"
+  - "note: Fortune says Abra raised 'more than $85 million since 2014' (not an exact total, so total_raised_usd_m not set). (https://fortune.com/2021/09/15/crypto-wealth-abra-raises-55-million-digital-asset-boom/)"
+  - "note: abra.com states 2014 (pre-2016 founding) and names no HQ; recorded HQ rests on Wikipedia. (https://www.abra.com/)"
+  - "note: Fortune page does not name the 2021 round as Series C (Blockworks and CoinDesk titles do, not opened); Abra did not disclose a valuation. (https://fortune.com/2021/09/15/crypto-wealth-abra-raises-55-million-digital-asset-boom/)"
+  - "note: Bitcoin Magazine says total funding was nearly $35M after the 2017 Series B; other outlets say Silver8 Capital, HCM International and $30M+ (search results, not opened). (https://bitcoinmagazine.com/business/abra-closes-16m-funding-and-looks-venture-consumer-product-space)"
+  - "alt: description = Abra is a crypto wallet, exchange and digital asset services firm with offices in several countries; it offers wealth management for high-net-worth investors, prime brokerage and treasury services for companies holding Bitcoin. Wikipedia says Abra was founded in 2014 in Silicon Valley by Bill Barhydt. (https://en.wikipedia.org/wiki/Abra_(company))"
+  - "alt: Series C source = Bloomberg headline 'Crypto Platform Abra Raises $55 Million in Series C Funding' (https://news.google.com/rss/search?q=Abra+Bill+Barhydt+raises)"
 field_sources:
-  founded: wikipedia
+  founded: abra-com
   hq: wikipedia
-  description: wikipedia
+  description: abra-com
+  links.x: abra-com
+  links.linkedin: abra-com
+  links.youtube: abra-com
 people:
   - person: bill-barhydt
     role: Founder and CEO
     founder: true
     source: wikipedia
     confidence: medium
+  - person: genni-combes
+    role: Chief Financial Officer
+    founder: false
+    source: abra-about
+    confidence: high
+  - person: dan-perry
+    role: Chief Marketing Officer
+    founder: false
+    source: abra-about
+    confidence: high
+  - person: daryl-puryear
+    role: Chief Technology Officer
+    founder: false
+    source: abra-about
+    confidence: high
+  - person: deepak-ghosh
+    role: Chief Product Officer
+    founder: false
+    source: abra-about
+    confidence: high
+  - person: nicole-trudeau
+    role: Chief Legal Officer
+    founder: false
+    source: abra-about
+    confidence: high
+  - person: marissa-kim
+    role: Head of Asset Management
+    founder: false
+    source: abra-about
+    confidence: high
+  - person: eddie-chung
+    role: Head of Business & Corporate Development
+    founder: false
+    source: abra-about
+    confidence: high
 rounds:
   - round: Series C
     date: 2021-09-15
     amount_usd_m: 55
-    leads: []
+    leads:
+      - ignia
+      - blockchain-capital
     investors:
       - american-express-ventures
-      - blockchain-capital
       - kingsway-capital
       - cmt-digital-ventures
-    source: bloomberg-2021-09
-    confidence: medium
+    source: fortune-2021-09
+    confidence: high
+  - round: Series B
+    date: 2017-10-23
+    amount_usd_m: 16
+    leads:
+      - hcm
+    investors:
+      - silver-capital
+      - ignia
+      - arbor-ventures
+      - american-express-ventures
+      - jungle-ventures
+      - lerer-hippeau
+      - rre-ventures
+    source: bitcoin-magazine-2017-10
+    confidence: high
   - round: Series A
-    date: 2015-09
+    date: 2015-09-10
     amount_usd_m: 12
     leads: []
-    investors: []
-    source: wikipedia
-    confidence: medium
+    investors:
+      - arbor-ventures
+      - rre-ventures
+      - first-round-capital
+    source: techcrunch-2015-09
+    confidence: high
 sources:
   abra-com:
     url: https://www.abra.com/
@@ -74,10 +141,30 @@ sources:
     publisher: Wikipedia
     kind: database
     retrieved: 2026-11-18
-  bloomberg-2021-09:
-    url: https://news.google.com/rss/search?q=Abra+Bill+Barhydt+raises
-    title: Crypto Platform Abra Raises $55 Million in Series C Funding
-    publisher: Bloomberg
+  fortune-2021-09:
+    url: https://fortune.com/2021/09/15/crypto-wealth-abra-raises-55-million-digital-asset-boom/
+    title: https://fortune.com/2021/09/15/crypto-wealth-abra-raises-55-million-digital-asset-boom/
+    publisher: Fortune
     kind: press
     published: 2021-09-15
-    retrieved: 2026-11-18
+    retrieved: 2026-11-28
+  bitcoin-magazine-2017-10:
+    url: https://bitcoinmagazine.com/business/abra-closes-16m-funding-and-looks-venture-consumer-product-space
+    title: https://bitcoinmagazine.com/business/abra-closes-16m-funding-and-looks-venture-consumer-product-space
+    publisher: Bitcoin Magazine
+    kind: press
+    published: 2017-10-23
+    retrieved: 2026-11-28
+  techcrunch-2015-09:
+    url: https://techcrunch.com/2015/09/10/abra-raises-12m-in-series-a-funding-for-its-bitcoin-based-remittance-service
+    title: https://techcrunch.com/2015/09/10/abra-raises-12m-in-series-a-funding-for-its-bitcoin-based-remittance-service
+    publisher: TechCrunch
+    kind: press
+    published: 2015-09-10
+    retrieved: 2026-11-28
+  abra-about:
+    url: https://www.abra.com/about/
+    title: https://www.abra.com/about/
+    publisher: Abra
+    kind: company
+    retrieved: 2026-11-28

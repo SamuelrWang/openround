@@ -36,15 +36,23 @@ review:
   - "note: Round ~$200M incl. debt; $80M Series C equity. Valuation over $700M, basis unstated. (https://en.wikipedia.org/wiki/Addi_(company))"
   - "note: LatamList 2019-06 headline says $12.6M Series A. (https://news.google.com/rss/search?q=Addi+Colombia+raises)"
   - "alt: hq = Bogotá (https://en.wikipedia.org/wiki/Addi_(company))"
+  - "note: Business Wire-syndicated listing and Fintech Futures snippet say $86M for the Series D; Pulse 2.0 says $85M, which is kept. BTG Pactual is described as co-lead; valuation not disclosed. (https://pulse2.com/addi-raises-85-million-series-d-led-by-citius/)"
+  - "note: Dec 2021 round: Bloomberg title (search result, not opened) calls it Series C with a valuation above $700M; the Gunderson Dettmer page names no series and gives no equity/debt split. Debt of $125M mostly from Goldman Sachs per Crowdfund Insider. (https://www.bloomberg.com/news/articles/2021-12-20/softbank-group-gic-back-colombia-fintech-s-200-million-round)"
+  - "note: Valuation $700M 'now stands at' per Crowdfund Insider, basis unstated, so not set on the round. (https://www.crowdfundinsider.com/2021/12/184809-bogotas-bnpl-fintech-addi-secures-200m-to-support-business-expansion-efforts/)"
+  - "note: TechCrunch Sept 2021: $220M raised since Sept 2018 inception, including $140M equity and over $80M debt (as of Sept 2021). (https://techcrunch.com/2021/09/08/addi-raises-75m-to-advance-buy-now-pay-later-in-latam-nearly-triples-valuation)"
+  - "note: Global Venturing says $12.6M Series A led by Andreessen Horowitz with Monashees; Addi's own post (403, not opened) reportedly $12.6M. (https://globalventuring.com/corporate/addi-lifts-series-b-round-to-140m/?format=md)"
+  - "note: Founding year 2018 rests on press ('since its establishment in 2018'); co.addi.com states none. (https://thepaypers.com/payments/news/addi-raises-usd-86-million-in-funding)"
+  - "alt: Series C date = 2021-12-23 (https://en.wikipedia.org/wiki/Addi_(company))"
+  - "alt: Series A date = 2019-04 (https://en.wikipedia.org/wiki/Addi_(company))"
 field_sources:
-  founded: wikipedia
+  founded: techcrunch-2021-09
   hq: wikipedia
   description: wikipedia
 people:
   - person: santiago-sua-rez
-    role: Co-founder
+    role: Co-founder and CEO
     founder: true
-    source: wikipedia
+    source: future-nexus
     confidence: medium
   - person: daniel-vallejo
     role: Co-founder
@@ -68,22 +76,91 @@ rounds:
       - monashees
     source: business-wire-2026-07
     confidence: medium
+  - round: Debt
+    date: 2026-04
+    amount_usd_m: 150
+    leads:
+      - jp-morgan
+    investors: []
+    source: pulse2-2026-07
+    confidence: medium
   - round: Series C
-    date: 2021-12-23
+    date: 2021-12-20
     amount_usd_m: 80
     leads:
       - gic
     investors:
       - softbank-latin-america-fund
-    source: wikipedia
+    source: gunder-2021-12
+    confidence: medium
+  - round: Series B
+    date: 2021-09-08
+    amount_usd_m: 75
+    leads:
+      - greycroft
+    investors:
+      - ggv-capital
+      - citius
+      - intersection-growth-partners
+      - union-square-ventures
+      - andreessen-horowitz
+      - endeavor-catalyst
+      - foundation-capital
+      - monashees
+      - quona-capital
+    source: techcrunch-2021-09
+    confidence: high
+  - round: Series B
+    date: 2021-05
+    amount_usd_m: 35
+    leads:
+      - union-square-ventures
+    investors:
+      - 8vc
+      - andreessen-horowitz
+      - citius
+      - endeavor-catalyst
+      - foundation-capital
+      - the-marathon-fund
+      - monashees
+      - quona-capital
+      - hans-tung
+      - huey-lin
+    source: globalventuring-2021-09
+    confidence: medium
+  - round: Debt
+    date: 2021-05
+    amount_usd_m: 30
+    leads: []
+    investors:
+      - architect-capital
+    source: techcrunch-2021-09
+    confidence: high
+  - round: Series A
+    date: 2020-05
+    amount_usd_m: 15
+    leads:
+      - quona-capital
+    investors: []
+    source: globalventuring-2021-09
     confidence: medium
   - round: Series A
-    date: 2019-04
+    date: 2019-06-11
     amount_usd_m: 12.5
     leads:
       - andreessen-horowitz
     investors: []
-    source: wikipedia
+    source: techcrunch-2019-06
+    confidence: high
+  - round: Seed
+    date: "2018"
+    amount_usd_m: 2.3
+    leads: []
+    investors:
+      - andreessen-horowitz
+      - monashees
+      - village-global
+    source: globalventuring-2021-09
     confidence: medium
 sources:
   co-addi-com:
@@ -105,3 +182,44 @@ sources:
     kind: press
     published: 2026-07-01
     retrieved: 2026-11-18
+  pulse2-2026-07:
+    url: https://pulse2.com/addi-raises-85-million-series-d-led-by-citius/
+    title: https://pulse2.com/addi-raises-85-million-series-d-led-by-citius/
+    publisher: Pulse 2.0
+    kind: press
+    published: 2026-07-01
+    retrieved: 2026-11-28
+  gunder-2021-12:
+    url: https://www.gunder.com/en/news-insights/client-news/addi-raises-200m-debt-and-equity-financing
+    title: https://www.gunder.com/en/news-insights/client-news/addi-raises-200m-debt-and-equity-financing
+    publisher: Gunderson Dettmer
+    kind: press
+    published: 2021-12-20
+    retrieved: 2026-11-28
+  techcrunch-2021-09:
+    url: https://techcrunch.com/2021/09/08/addi-raises-75m-to-advance-buy-now-pay-later-in-latam-nearly-triples-valuation
+    title: https://techcrunch.com/2021/09/08/addi-raises-75m-to-advance-buy-now-pay-later-in-latam-nearly-triples-valuation
+    publisher: TechCrunch
+    kind: press
+    published: 2021-09-08
+    retrieved: 2026-11-28
+  globalventuring-2021-09:
+    url: https://globalventuring.com/corporate/addi-lifts-series-b-round-to-140m/?format=md
+    title: https://globalventuring.com/corporate/addi-lifts-series-b-round-to-140m/?format=md
+    publisher: Global Venturing
+    kind: press
+    published: 2021-09-09
+    retrieved: 2026-11-28
+  techcrunch-2019-06:
+    url: https://techcrunch.com/2019/06/11/colombian-point-of-sale-lender-addi-nabs-12-5-million-from-andreessen-horowitz
+    title: https://techcrunch.com/2019/06/11/colombian-point-of-sale-lender-addi-nabs-12-5-million-from-andreessen-horowitz
+    publisher: TechCrunch
+    kind: press
+    published: 2019-06-11
+    retrieved: 2026-11-28
+  future-nexus:
+    url: https://www.heyfuturenexus.com/inside-addis-mission-to-build-a-fairer-financial-system-in-colombia/
+    title: https://www.heyfuturenexus.com/inside-addis-mission-to-build-a-fairer-financial-system-in-colombia/
+    publisher: Future Nexus
+    kind: press
+    retrieved: 2026-11-28
