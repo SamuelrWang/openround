@@ -29,11 +29,24 @@ ats:
 last_verified: 2026-11-17
 source: k1
 confidence: high
+review:
+  - "alt: round Seed 2025-02 Golden Falcon Capital role = investor, date 2025-02 (Dealroom; HIT Consultant says led by Golden Falcon, 2025-02-18) (https://dealroom.co/companies/subsense/)"
+  - "note: HIT Consultant calls the Dec 2025 round an 'additional $10M' without a round name; the company site milestones call the $27M total a Seed round. Golden Falcon Capital is the only investor named. (https://www.subsense-bci.com/)"
+  - "note: Founded 2022 appears only on Dealroom (database); no page opened (company site, press release) states the founding year. (https://dealroom.co/companies/subsense/)"
+  - "note: Artem Sokolov (Subsense co-founder, Golden Falcon GP) shares a name with an existing person file headlined CEO and Founder, Humanoid; same person not proven on any page, so a separate file artem-sokolov-2 was created. (https://www.biospace.com/press-releases/subsense-emerges-from-stealth-with-17m-in-seed-funding-for-a-non-surgical-brain-computer-interface)"
+field_sources:
+  total_raised_usd_m: k1
+  hq: biospace-2025-02
 people:
   - person: tetiana-aleksandrova
     role: CEO and Co-Founder
     founder: true
     source: k1
+    confidence: high
+  - person: artem-sokolov-2
+    role: Co-founder; General Partner at Golden Falcon Capital
+    founder: true
+    source: biospace-2025-02
     confidence: high
 rounds:
   - round: Seed
@@ -45,13 +58,13 @@ rounds:
     source: k2
     confidence: high
   - round: Seed
-    date: 2025-02
+    date: 2025-02-18
     amount_usd_m: 17
-    leads: []
-    investors:
+    leads:
       - golden-falcon-capital
-    source: k3
-    confidence: medium
+    investors: []
+    source: hitconsultant-2025-02
+    confidence: high
 sources:
   k1:
     url: https://www.subsense-bci.com/
@@ -66,6 +79,20 @@ sources:
     kind: press
     published: 2025-12-11
     retrieved: 2026-11-17
+  hitconsultant-2025-02:
+    url: https://hitconsultant.net/2025/02/18/subsense-emerges-from-stealth-with-17m-to-develop-non-surgical-brain-computer-interface
+    title: Subsense emerges from stealth with $17M to develop non-surgical brain-computer interface
+    publisher: HIT Consultant
+    kind: press
+    published: 2025-02-18
+    retrieved: 2026-11-28
+  biospace-2025-02:
+    url: https://www.biospace.com/press-releases/subsense-emerges-from-stealth-with-17m-in-seed-funding-for-a-non-surgical-brain-computer-interface
+    title: Subsense emerges from stealth with $17M in seed funding for a non-surgical brain-computer interface
+    publisher: BioSpace (company press release)
+    kind: press
+    published: 2025-02-18
+    retrieved: 2026-11-28
   k3:
     url: https://dealroom.co/companies/subsense/
     title: Subsense profile (founded 2022; seed Feb 2025 $17M)

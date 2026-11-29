@@ -22,13 +22,23 @@ logo:
   source_url: https://science.xyz/favicon.svg
   retrieved: 2026-11-17
 valuation_usd_m: 1500
-total_raised_usd_m: 489
+total_raised_usd_m: 490
 links:
   website: https://science.xyz
   careers: https://science.xyz/careers
 last_verified: 2026-11-17
 source: k2
 confidence: high
+review:
+  - "alt: total_raised_usd_m = 489 (Crunchbase News, as of March 2026) (https://news.crunchbase.com/venture/braintech-ai-startup-science-neuralink-alums-seriesc/)"
+  - "note: 490 is the total before the $400M Series D (TechCrunch, includes the $230M Series C); no page opened states a total after Series D. (https://techcrunch.com/2026/03/05/science-corp-closes-230m-round-as-it-pushes-to-get-its-brain-implant-to-patients/)"
+  - "note: Series D valuation of $3.5B is per an unnamed source, not confirmed by the company, pre/post not stated; not recorded as valuation_usd_m (still the Series C $1.5B post). (https://techcrunch.com/?p=3189451)"
+  - "note: Series D lead conflict: SiliconANGLE describes Khosla Ventures as lead; TechCrunch names no lead. Khosla recorded as investor, lead left empty. (https://siliconangle.com/2026/11/17/brain-implant-technology-startup-science-corp-raises-400m-to-bring-its-medical-devices-to-market/)"
+  - "note: Series C valuation not disclosed by the company; $1.5B post per TechCrunch (corrected from pre-money). Crunchbase News page metadata says $1.25B; Dealroom range $1.25B-$1.5B (search snippet). (https://news.crunchbase.com/venture/braintech-ai-startup-science-neuralink-alums-seriesc/)"
+  - "note: April 2025 round: Bloomberg paywalled, headline only; Longevity.Technology (2025-04-15) says more than $100 million led by Khosla, type not specified. Crunchbase reportedly calls it a convertible note (snippet only, not opened). (https://longevity.technology/news/science-corp-lands-big-funding-round-to-advance-bci-technology/)"
+  - "note: Company pages state no founded year and link no LinkedIn or X profiles; existing 2021 kept. (https://science.xyz)"
+field_sources:
+  total_raised_usd_m: techcrunch-2026-03
 people:
   - person: max-hodak
     role: Co-founder
@@ -40,7 +50,40 @@ people:
     founder: true
     source: k2
     confidence: high
+  - person: emma-zhou
+    role: Co-Founder, Director of BCI Research
+    founder: true
+    source: science-company
+    confidence: high
+  - person: darius-shahida
+    role: President
+    founder: false
+    source: science-company
+    confidence: high
+  - person: nevada-sanchez
+    role: Executive Vice President of Engineering
+    founder: false
+    source: science-company
+    confidence: high
+  - person: frank-brodie
+    role: Chief Medical Officer, Ophthalmology
+    founder: false
+    source: science-company
+    confidence: high
 rounds:
+  - round: Series D
+    date: 2026-11-17
+    amount_usd_m: 400
+    leads: []
+    investors:
+      - khosla-ventures
+      - ackman-oxman-institute
+      - tenet-healthcare
+      - 885-capital
+      - y-combinator
+      - plc-neurotech
+    source: techcrunch-2026-11
+    confidence: high
   - round: Series C
     date: 2026-03
     amount_usd_m: 230
@@ -78,3 +121,23 @@ sources:
     kind: press
     published: 2025-04-14
     retrieved: 2026-11-17
+  techcrunch-2026-11:
+    url: https://techcrunch.com/?p=3189451
+    title: Science Corp Series D (TechCrunch, Tim Fernholz)
+    publisher: TechCrunch
+    kind: press
+    published: 2026-11-17
+    retrieved: 2026-11-28
+  techcrunch-2026-03:
+    url: https://techcrunch.com/2026/03/05/science-corp-closes-230m-round-as-it-pushes-to-get-its-brain-implant-to-patients/
+    title: Science Corp closes $230M round as it pushes to get its brain implant to patients
+    publisher: TechCrunch
+    kind: press
+    published: 2026-03-05
+    retrieved: 2026-11-28
+  science-company:
+    url: https://science.xyz/company/
+    title: Science Corporation company page
+    publisher: Science Corporation
+    kind: company
+    retrieved: 2026-11-28
