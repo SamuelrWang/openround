@@ -42,6 +42,10 @@ review:
   - one_liner_truncated
   - "note: Company about page says Series A led by Greylock; Pulse 2.0 does not state round or lead. Investor 'Maverick' as written by Pulse 2.0. (https://www.mandolin.com/about)"
   - "note: Pulse 2.0 does not say whether Rustagi is a co-founder; recorded as non-founder. (https://pulse2.com/mandolin-40-million-secured-for-enhancing-access-to-life-saving-therapies/)"
+  - "alt: round Series A date = 2025-06-26 (https://pulse2.com/mandolin-40-million-secured-for-enhancing-access-to-life-saving-therapies/)"
+  - "note: Rustagi recorded as co-founder & COO per Greylock portfolio page (supersedes the Pulse 2.0 note above). (https://greylock.com/portfolio/mandolin/)"
+  - "note: Company post: seed co-led by SignalFire and Maverick with Timeless, SV Angel and founders of Vercel, Decagon, Yahoo; seed amount/date not stated, so no seed round added. Investor list beyond Greylock matches Pulse 2.0 (dated 2025-06-26). (https://mandolin.com/post/40-million-to-obliterate-specialty-drug-paperwork)"
+  - "note: Company about page footer: Coral Automation, Inc., San Francisco; says $40M Series A led by Greylock. Some aggregators call the $40M seed+Series A combined (search results). (https://www.mandolin.com/about)"
 field_sources:
   founded: pulse-2-0
   hq: mandolin-com
@@ -55,13 +59,13 @@ people:
     source: pulse-2-0
     confidence: medium
   - person: rohit-rustagi
-    role: COO
-    founder: false
-    source: pulse-2-0
+    role: Co-founder & COO
+    founder: true
+    source: greylock-mandolin
     confidence: medium
 rounds:
   - round: Series A
-    date: 2025-06-26
+    date: 2025-06-25
     amount_usd_m: 40
     leads:
       - greylock
@@ -71,9 +75,22 @@ rounds:
       - sv-angel
       - jerry-yang
       - guillermo-rauch
-    source: pulse-2-0
-    confidence: medium
+    source: mandolin-post-2025-06
+    confidence: high
 sources:
+  mandolin-post-2025-06:
+    url: https://mandolin.com/post/40-million-to-obliterate-specialty-drug-paperwork
+    title: $40 million to obliterate specialty drug paperwork
+    publisher: Mandolin
+    kind: company
+    published: 2025-06-25
+    retrieved: 2026-11-28
+  greylock-mandolin:
+    url: https://greylock.com/portfolio/mandolin/
+    title: Mandolin at Greylock
+    publisher: Greylock
+    kind: press
+    retrieved: 2026-11-28
   mandolin-com:
     url: https://www.mandolin.com/
     title: Mandolin — one-liner source

@@ -37,6 +37,11 @@ review:
   - "note: Founded 2013, before the 2016 inclusion cutoff (pre-2016). (https://en.wikipedia.org/wiki/Oura_(company))"
   - "note: Wikipedia gives HQ as Oulu, Finland and San Francisco, US. (https://en.wikipedia.org/wiki/Oura_(company))"
   - "not promoted: pre-2016 (founded 2013)"
+  - "note: Status stays active: Nasdaq IPO postponed 2026-09-29, still private; no listing. (https://techcrunch.com/2026/09/29/oura-shelves-its-2-2b-ipo-citing-uncertainty-in-the-market/)"
+  - "note: Series D $200M included Dexcom $75M per TechCrunch; search snippets disagree whether Dexcom's $75M is inside or in addition to the $200M (Fierce vs Wareable, not opened). Series D pre/post not stated and no lead stated on the page, so no valuation recorded on the round. (https://techcrunch.com/2024/12/19/oura-closes-200m-round-bringing-its-valuation-to-5-2b)"
+  - "note: Series E pre/post of ~$11B valuation not stated; 'Series E' label not on the TechCrunch page (Fierce headline says Series E, not opened). (https://techcrunch.com/2025/10/14/smart-ring-maker-oura-raises-900m-from-fidelity)"
+  - "note: Staged Series E lead 'Fidelity Management & Research Company' and Series D investor of that name: existing lead kept as fidelity, Series D uses fidelity-management-research-company. Staged 'Square' (Series C, 2021) recorded as separate investor square-2; may be the company now named Block, no page proves it. (https://techcrunch.com/2021/05/04/fitness-ring-maker-oura-raises-100m/amp/)"
+  - "note: Company site pages opened (home, our-story, about-us) show no founders, leadership, socials or careers links. (https://ouraring.com/)"
 field_sources:
   founded: wikipedia
   valuation_usd_m: mobihealthnews
@@ -69,23 +74,75 @@ rounds:
     amount_usd_m: 900
     leads:
       - fidelity
-    investors: []
-    source: mobihealthnews
-    confidence: medium
-  - round: Other
+    investors:
+      - iconiq
+      - whale-rock
+      - atreides
+    source: techcrunch-2025-10-oura
+    confidence: high
+  - round: Series D
     date: 2024-12-19
     amount_usd_m: 200
     leads: []
-    investors: []
-    source: mobihealthnews
-    confidence: medium
+    investors:
+      - fidelity-management-research-company
+      - dexcom
+    source: techcrunch-2024-12-oura
+    confidence: high
   - round: Other
     date: 2022-04-06
     leads: []
     investors: []
     source: mobihealthnews
     confidence: medium
+  - round: Series C
+    date: 2021-05-04
+    amount_usd_m: 100
+    leads:
+      - the-chernin-group
+      - elysian-park
+    investors:
+      - temasek
+      - jazz-venture-partners
+      - eisai
+      - forerunner-ventures
+      - square-2
+      - msd-capital
+      - marc-benioff
+      - lifeline-ventures
+      - metaplanet-holdings
+      - next-ventures
+    source: techcrunch-2021-05-oura
+    confidence: high
 sources:
+  techcrunch-2025-10-oura:
+    url: https://techcrunch.com/2025/10/14/smart-ring-maker-oura-raises-900m-from-fidelity
+    title: Smart ring maker Oura raises $900M from Fidelity
+    publisher: TechCrunch
+    kind: press
+    published: 2025-10-14
+    retrieved: 2026-11-28
+  techcrunch-2024-12-oura:
+    url: https://techcrunch.com/2024/12/19/oura-closes-200m-round-bringing-its-valuation-to-5-2b
+    title: Oura closes $200M round, bringing its valuation to $5.2B
+    publisher: TechCrunch
+    kind: press
+    published: 2024-12-19
+    retrieved: 2026-11-28
+  techcrunch-2021-05-oura:
+    url: https://techcrunch.com/2021/05/04/fitness-ring-maker-oura-raises-100m/amp/
+    title: Fitness ring maker Oura raises $100M
+    publisher: TechCrunch
+    kind: press
+    published: 2021-05-04
+    retrieved: 2026-11-28
+  techcrunch-2026-09-oura-ipo:
+    url: https://techcrunch.com/2026/09/29/oura-shelves-its-2-2b-ipo-citing-uncertainty-in-the-market/
+    title: Oura shelves its $2.2B IPO citing uncertainty in the market
+    publisher: TechCrunch
+    kind: press
+    published: 2026-09-29
+    retrieved: 2026-11-28
   ouraring-com:
     url: https://ouraring.com/
     title: OURA — one-liner source

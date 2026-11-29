@@ -36,6 +36,11 @@ review:
   - "note: Founded year not stated on any opened page; Series A in Oct 2015 suggests pre-2016 but no founding page found. Wikipedia page 404. (https://news.google.com/rss/search?q=Health+Gorilla+raised+funding)"
   - "note: HQ city not stated; page says founded in Silicon Valley (https://healthgorilla.com/home/company/about-us)"
   - "not promoted: pre-2016 (founded 2014)"
+  - "alt: Series B lead = SignalFire (https://signalfire.com/portfolio/health-gorilla)"
+  - "note: Existing 'Other' 2022-03-07 $50M relabelled Series C per company post; SignalFire portfolio page claims it led Series B, conflicting with company/press co-lead by IA Capital and Nationwide Ventures (search result, not opened). (https://signalfire.com/portfolio/health-gorilla)"
+  - "note: Staged 'Harris Barton' (type other) matched to harris-barton-asset-management by name only. (https://www.biospace.com/b-health-gorilla-b-announces-2-4m-series-a-launches-nationwide-clinical-network-to-solve-key-healthcare-issues-drive-better-consumer-health)"
+  - "note: Founded year not stated on any opened funding page; 2014 seed (TechCrunch) shows company existed in Aug 2014. (https://techcrunch.com/2014/08/21/health-gorilla-seed)"
+  - "note: About page lists board: Steve Yaskin (Co-founder & Advisor), Robert Watson (Exec Chairman), Chris Scoggins (SignalFire), Matt Perlman (IA Capital); no CEO or HQ city stated. (https://healthgorilla.com/home/company/about-us)"
 field_sources:
   description: health-gorilla
   founded: health-gorilla-2
@@ -55,29 +60,49 @@ people:
     source: health-gorilla-2
     confidence: high
 rounds:
-  - round: Other
+  - round: Series C
     date: 2022-03-07
     amount_usd_m: 50
-    leads: []
-    investors: []
-    source: pr-newswire-2015-10
-    confidence: medium
+    leads:
+      - signalfire
+    investors:
+      - epsilon-health-investors
+      - ia-capital
+      - nationwide-ventures
+    source: health-gorilla-series-c
+    confidence: high
   - round: Series B
     date: 2021-03-02
     amount_usd_m: 15
     leads:
       - ia-capital
-      - nationwide
-    investors: []
-    source: pr-newswire-2015-10
-    confidence: medium
+      - nationwide-ventures
+    investors:
+      - aflac-ventures
+      - epsilon-health-investors
+      - true-ventures
+    source: fenwick-2021-03
+    confidence: high
   - round: Series A
     date: 2015-10-13
     amount_usd_m: 2.4
-    leads: []
+    leads:
+      - data-collective-vc
+    investors:
+      - true-ventures
+      - harris-barton-asset-management
+      - orfin-ventures
+      - venture-investment-associates
+    source: biospace-2015-10
+    confidence: high
+  - round: Seed
+    date: 2014-08-21
+    amount_usd_m: 1.2
+    leads:
+      - true-ventures
     investors: []
-    source: pr-newswire-2015-10
-    confidence: medium
+    source: techcrunch-2014-08
+    confidence: high
 sources:
   healthgorilla-com:
     url: https://healthgorilla.com/
@@ -97,6 +122,34 @@ sources:
     publisher: Health Gorilla
     kind: company
     retrieved: 2026-11-18
+  techcrunch-2014-08:
+    url: https://techcrunch.com/2014/08/21/health-gorilla-seed
+    title: Health Gorilla Bags $1.2M To Grow Its Online Diagnostic Test Marketplace
+    publisher: TechCrunch
+    kind: press
+    published: 2014-08-21
+    retrieved: 2026-11-28
+  biospace-2015-10:
+    url: https://www.biospace.com/b-health-gorilla-b-announces-2-4m-series-a-launches-nationwide-clinical-network-to-solve-key-healthcare-issues-drive-better-consumer-health
+    title: Health Gorilla announces $2.4M Series A
+    publisher: BioSpace (press release)
+    kind: press
+    published: 2015-10-13
+    retrieved: 2026-11-28
+  fenwick-2021-03:
+    url: https://www.fenwick.com/insights/experience/fenwick-represents-health-gorilla-in-15-million-series-b
+    title: Fenwick represents Health Gorilla in $15 million Series B
+    publisher: Fenwick
+    kind: press
+    published: 2021-03-02
+    retrieved: 2026-11-28
+  health-gorilla-series-c:
+    url: https://healthgorilla.com/blog/health-gorilla-secures-50-million-in-series-c-funding
+    title: Health Gorilla Secures $50 million in Series C Funding
+    publisher: Health Gorilla
+    kind: company
+    published: 2022-03-07
+    retrieved: 2026-11-28
   pr-newswire-2015-10:
     url: https://news.google.com/rss/search?q=Health+Gorilla+raised+funding
     title: Health Gorilla Announces $2.4M Series A, Launches Nationwide 'Clinical Network'
