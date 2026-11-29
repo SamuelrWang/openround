@@ -38,6 +38,9 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: Founders per company site: Dr. Angela Fitch and Brooke Boyarsky Pratt (https://www.knownwell.co/about). Launched Jan 2023 per Business Wire headline, so founded year likely 2022-2023 but not stated; left out. a16z backing per Business Insider headline Dec 2023. (https://news.google.com/rss/search?q=Knownwell+obesity+primary+care+raises)"
+  - "alt: round date = 2025-10-24 for the $25M round (old source: https://news.google.com/rss/search?q=Knownwell+obesity+primary+care+raises)"
+  - "alt: round date = 2023-12-21 for the $20M Series A, label = Other, lead = none (old source: https://news.google.com/rss/search?q=Knownwell+obesity+primary+care+raises)"
+  - "note: $25M round has no series label on HLTH page, kept as Other."
   - "note: Directory sources list Needham, MA as HQ. (https://komo.ai/directory/knownwell)"
   - "note: Round date/label conflict: PitchBook dates a $4.5M Series A to 2022-12-16; CB Insights lists Seed VC 2023-01-19. Company says total funding over $50M after Series B; PremierAlts says $50.6M. No valuation disclosed (PremierAlts $107.5M unsourced). (https://pitchbook.com/profiles/company/517977-37)"
 field_sources:
@@ -60,29 +63,34 @@ people:
     confidence: high
 rounds:
   - round: Other
-    date: 2025-10-24
+    date: 2025-10-22
     amount_usd_m: 25
     leads:
       - cvs-health-ventures
-    investors: []
-    source: business-wire-2023-01
-    confidence: medium
-  - round: Other
-    date: 2023-12-21
-    amount_usd_m: 20
-    leads: []
     investors:
-      - andreessen-horowitz
-    source: business-wire-2023-01
+      - massmutual-catalyst
+      - intermountain-ventures
+      - a16z-bio-health
+      - flare-capital-partners
+    source: hlth-2025-10
     confidence: medium
-  - round: Other
+  - round: Series A
+    date: 2023-12-19
+    amount_usd_m: 20
+    leads:
+      - andreessen-horowitz
+    investors:
+      - flare-capital-partners
+    source: healthcareittoday-2024-01
+    confidence: medium
+  - round: Seed
     date: 2023-01-19
     leads:
       - flare-capital-partners
     investors:
       - flybridge-ltv-operator-fund
       - oxeon
-    source: zoominfo
+    source: foley-2023-01
     confidence: medium
     amount_usd_m: 4.5
 sources:
@@ -92,13 +100,27 @@ sources:
     publisher: knownwell.co
     kind: company
     retrieved: 2026-11-18
-  business-wire-2023-01:
-    url: https://news.google.com/rss/search?q=Knownwell+obesity+primary+care+raises
-    title: Knownwell Launches with Funding Led by Flare Capital Partners to Change the Shape of Healthcare
-    publisher: Business Wire
+  hlth-2025-10:
+    url: https://hlth.com/insights/news/knownwell-secures-25m-in-oversubscribed-funding-round-led-by-cvs-health-ventures-2025-10-22
+    title: Knownwell Secures $25M in Oversubscribed Funding Round Led by CVS Health Ventures
+    publisher: HLTH
+    kind: press
+    published: 2025-10-22
+    retrieved: 2026-11-29
+  healthcareittoday-2024-01:
+    url: https://www.healthcareittoday.com/2024/01/15/knownwell-raises-20m-series-a-from-a16z-to-scale-the-first-patient-centered-healthcare-home-for-those-with-overweight-and-obesity/
+    title: knownwell's $20M Series A, led by a16z, to scale a patient-centered healthcare home for people with overweight and obesity
+    publisher: Healthcare IT Today
+    kind: press
+    published: 2024-01-15
+    retrieved: 2026-11-29
+  foley-2023-01:
+    url: https://www.foley.com/news/2023/01/foley-legal-adviser-knownwell-seed-raise/
+    title: Foley Serves as Legal Adviser to knownwell in $4.5M Seed Raise
+    publisher: Foley & Lardner
     kind: press
     published: 2023-01-19
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   knownwell:
     url: https://www.knownwell.co/about
     title: https://www.knownwell.co/about
@@ -115,11 +137,5 @@ sources:
     url: https://www.cbinsights.com/company/knownwell/financials
     title: https://www.cbinsights.com/company/knownwell/financials
     publisher: CB Insights
-    kind: database
-    retrieved: 2026-11-26
-  zoominfo:
-    url: https://www.zoominfo.com/financial/knownwell/566137165
-    title: How Much Did Knownwell Raise?
-    publisher: ZoomInfo
     kind: database
     retrieved: 2026-11-26

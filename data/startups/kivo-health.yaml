@@ -34,6 +34,8 @@ found_via:
 review:
   - needs description
   - "note: Founded 2021 per YC page; batch-derived 2023 superseded. Round date from Yahoo Finance/citybiz headlines (Oct 27, 2026). (https://news.google.com/rss/search?q=Kivo+Health+pulmonary+rehab+raises)"
+  - "alt: round date = 2026-10-27 (old source: https://news.google.com/rss/search?q=Kivo+Health+pulmonary+rehab+raises)"
+  - "note: HIT Consultant also lists Heuristic Capital as participant; left off because slug heuristic-capital-partners is not confirmed to be the same firm."
   - "alt: hq = Seattle (https://www.ycombinator.com/companies/kivo-health)"
   - "note: Total is stated as institutional funding only; CB Insights/Caplight show lower totals predating the 2026 round. (https://www.cbinsights.com/company/kivo-1/financials)"
 field_sources:
@@ -54,12 +56,15 @@ people:
     confidence: medium
 rounds:
   - round: Series A
-    date: 2026-10-27
+    date: 2026-10-26
     amount_usd_m: 10
     leads:
       - allumia-ventures
-    investors: []
-    source: citybiz-2026-10
+    investors:
+      - corewell-health-ventures
+      - y-combinator
+      - massmutual-ventures
+    source: hit-consultant
     confidence: medium
 programs:
   - program: y-combinator
@@ -85,16 +90,10 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  citybiz-2026-10:
-    url: https://news.google.com/rss/search?q=Kivo+Health+pulmonary+rehab+raises
-    title: Oversubscribed $10M Series A led by Allumia Ventures for virtual COPD care
-    publisher: citybiz
-    kind: press
-    published: 2026-10-27
-    retrieved: 2026-11-18
   hit-consultant:
     url: https://hitconsultant.net/2026/10/26/kivo-health-raises-10m-series-a-allumia-ventures-virtual-copd-rehab/
-    title: https://hitconsultant.net/2026/10/26/kivo-health-raises-10m-series-a-allumia-ventures-virtual-copd-rehab/
+    title: Kivo Health Secures $10M to Scale Virtual Pulmonary Rehab
     publisher: HIT Consultant
     kind: press
-    retrieved: 2026-11-26
+    published: 2026-10-26
+    retrieved: 2026-11-29

@@ -34,6 +34,9 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "alt: InDrive round date = 2024-12-27 (old source: https://news.google.com/rss/search?q=%22Krave+Mart%22+raises); opened page is dated 2025-03-20 and gives no closing date"
+  - "alt: 2023-11-11 round amount = 6 (old source: https://news.google.com/rss/search?q=%22Krave+Mart%22+raises); Bloomberg Law page states $6.25 million, no label or lead"
+  - "note: Bloomberg Law also names Keisuke Honda as investor in the 2023 round; not added (person, not firm)."
   - needs description
   - "note: Profit by Pakistan Today headline 2026-03-14 'InDrive just bought Krave Mart' suggests acquisition; headline only, status unconfirmed. (https://news.google.com/rss/search?q=%22Krave+Mart%22+raises)"
   - "note: Another Profit item (2025-03-20) reports 'InDrive invests $10mn in Krave Mart'; not recorded as a separate round (may be the same or a tranche). (https://news.google.com/rss/search?q=%22Krave+Mart%22+raises)"
@@ -70,7 +73,7 @@ people:
     confidence: medium
 rounds:
   - round: Other
-    date: 2024-12-27
+    date: 2025-03-20
     leads: []
     investors:
       - indrive
@@ -79,17 +82,33 @@ rounds:
     amount_usd_m: 10
   - round: Other
     date: 2023-11-11
-    amount_usd_m: 6
+    amount_usd_m: 6.25
     leads: []
-    investors: []
-    source: profit-by-pakistan-today-2026-03
+    investors:
+      - y-combinator
+      - zayn-capital
+      - jam-fund
+      - rebel-fund
+      - decart-ventures
+      - conjunction-capital
+    source: bloomberg-law-krave-2023-11
     confidence: medium
   - round: Pre-seed
     date: 2021-12-15
     amount_usd_m: 6
-    leads: []
-    investors: []
-    source: profit-by-pakistan-today-2026-03
+    leads:
+      - msa-capital
+      - ru-net
+      - global-founders-capital
+      - zayn-capital
+    investors:
+      - saison-capital
+      - 92ventures
+      - 2am-vc
+      - mehta-ventures
+      - jeddar-capital
+      - lakson-investment
+    source: dawn-krave-mart-2021
     confidence: medium
 programs:
   - program: y-combinator
@@ -128,6 +147,20 @@ sources:
     publisher: CB Insights
     kind: database
     retrieved: 2026-11-26
+  bloomberg-law-krave-2023-11:
+    url: https://news.bloomberglaw.com/private-equity/pakistan-grocery-startup-raises-funds-as-it-nears-profitability
+    title: Pakistan Startup Raises Funds in Quest for Profitability (1)
+    publisher: Bloomberg Law
+    kind: press
+    published: 2023-11-11
+    retrieved: 2026-11-29
+  dawn-krave-mart-2021:
+    url: https://dawn.com/news/1663972/pakistani-q-commerce-startup-krave-mart-raises-6m-in-pre-seed-funding
+    title: Pakistani q-commerce startup Krave Mart raises $6m in pre-seed funding
+    publisher: Dawn
+    kind: press
+    published: 2021-12-15
+    retrieved: 2026-11-29
   profit-by-pakistan-today-2025-03:
     url: https://profit.pakistantoday.com.pk/2025/03/20/indrive-invests-10mn-in-pakistans-krave-mart-to-accelerate-super-app-ambition-in-emerging-markets/
     title: InDrive invests $10mn in Pakistan's Krave Mart

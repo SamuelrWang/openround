@@ -39,6 +39,8 @@ review:
   - "note: Total raised conflicts: $314M (Crunchbase via Fierce Healthcare), $514M/$515M (CB Insights) , $585.6M (StockAnalysis). Series E $220M Mar 2021 led by Tiger Global at $3.3B valuation per company. (https://www.fiercehealthcare.com/tech/healthcare-map-maker-komodo-health-nets-220m-to-build-out-data-analytics)"
   - "note: HQ conflict: ZoomInfo, Dealroom and Built In list San Francisco. (https://dealroom.co/companies/komodo-health/)"
   - "not promoted: pre-2016 (founded 2014)"
+  - "alt: round date = 2020-02-04, label = Other, no amount (old source: https://news.google.com/rss/search?q=Komodo+Health+raises+funding)"
+  - "note: 2022-12-13 $200M round: leads Coatue and Dragoneer, label Other, per aggregator page only (StartupIntros, citing TechCrunch); no primary page opened."
 field_sources:
   total_raised_usd_m: getlatka-2021-07
   description: komodo-health
@@ -59,16 +61,20 @@ rounds:
   - round: Other
     date: 2022-12-13
     amount_usd_m: 200
-    leads: []
+    leads:
+      - coatue
+      - dragoneer
     investors: []
-    source: getlatka-2021-07
-    confidence: medium
-  - round: Other
-    date: 2020-02-04
-    leads: []
-    investors:
+    source: startupintros-komodo-2022
+    confidence: low
+  - round: Series C
+    date: 2020-01-09
+    amount_usd_m: 50
+    leads:
       - andreessen-horowitz
-    source: getlatka-2021-07
+    investors:
+      - oak-hcft
+    source: mckesson-komodo-series-c
     confidence: medium
 sources:
   komodohealth-com:
@@ -84,6 +90,20 @@ sources:
     kind: database
     published: 2021-07-04
     retrieved: 2026-11-18
+  startupintros-komodo-2022:
+    url: https://auth.startupintros.com/news/2022-12-13-komodo-health-other-equity
+    title: Komodo Health - $200M Venture Round
+    publisher: StartupIntros
+    kind: database
+    published: 2022-12-13
+    retrieved: 2026-11-29
+  mckesson-komodo-series-c:
+    url: https://ventures.mckesson.com/komodo-health-50m-series-c/
+    title: Komodo Health Secures $50 Million in Series C Funding Led by Andreessen Horowitz, Joined by Oak HC/FT
+    publisher: McKesson Ventures
+    kind: press
+    published: 2020-01-09
+    retrieved: 2026-11-29
   komodo-health:
     url: https://www.komodohealth.com/about-us/
     title: https://www.komodohealth.com/about-us/

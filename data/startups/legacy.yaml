@@ -33,7 +33,11 @@ found_via:
     url: https://www.ycombinator.com/companies/legacy
     retrieved: 2026-11-17
 review:
+  - "note: removed 2024-12-19 $50M row (Samuel 2026-11-29): only Signalbase/Dealroom trackers report it and CB Insights totals ~$47.75M, so it may be cumulative. The 2022-05 $25M round is titled Series B by Business Wire (403, not opened); cited page gives no label, kept Other. (https://www.businesswire.com/news/home/20220512005459/en/Legacy-Secures-25M-Series-B-to-Scale-Sperm-Fertility-Offerings)"
   - needs description
+  - "alt: $50M round date = 2026-07-01 (old source: https://news.google.com/rss/search?q=Legacy+sperm+freezing+raised); Signal Base page dated 2024-12-19, no label, investors not mapped (ambiguous Bain Capital)"
+  - "note: $50M figure may be a cumulative total rather than a new round; only aggregator page found (low confidence)."
+  - "alt: $25M round date = 2022-05-12, label = Series B (old source: https://news.google.com/rss/search?q=Legacy+sperm+freezing+raised); Femtech Insider page dated 2022-05-17 states no series label; lists FirstMark Capital, Section 32, TQ Ventures as existing investors (participation not stated)"
   - "note: YC page: founders Khaled Kteily and Sarah Steinle, New York City, founded 2019. 2026 $50M round type unstated (headline only). (https://www.ycombinator.com/companies/legacy)"
   - "note: Other totals: company says $45M after Series B; ZoomInfo $46M; sp-edge $47.2M. (https://sp-edge.com/companies/655840)"
 field_sources:
@@ -57,25 +61,21 @@ people:
     confidence: medium
 rounds:
   - round: Other
-    date: 2026-07-01
-    amount_usd_m: 50
-    leads: []
-    investors: []
-    source: business-insider-2021-04
-    confidence: medium
-  - round: Series B
-    date: 2022-05-12
+    date: 2022-05-17
     amount_usd_m: 25
-    leads: []
-    investors: []
-    source: business-insider-2021-04
+    leads:
+      - bain-capital-ventures
+    investors:
+      - valor-equity-partners
+    source: femtechinsider-legacy-2022-05
     confidence: medium
   - round: Series A
     date: 2021-04-14
     amount_usd_m: 10
-    leads: []
+    leads:
+      - firstmark-capital
     investors: []
-    source: business-insider-2021-04
+    source: biospace-legacy-series-a
     confidence: medium
 programs:
   - program: y-combinator
@@ -101,13 +101,27 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  business-insider-2021-04:
-    url: https://news.google.com/rss/search?q=Legacy+sperm+freezing+raised
-    title: Legacy sperm testing and storage startup raised $10 million Series A
-    publisher: Business Insider
+  biospace-legacy-series-a:
+    url: https://www.biospace.com/legacy-raises-10m-series-a-to-make-male-fertility-services-accessible-to-all
+    title: Legacy Raises $10M Series A to Make Male Fertility Services Accessible to All
+    publisher: BioSpace
     kind: press
     published: 2021-04-14
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  femtechinsider-legacy-2022-05:
+    url: https://femtechinsider.com/legacy-series-b/
+    title: Legacy Raises $25M with Plans to Go Hybrid and Invest in Growth
+    publisher: Femtech Insider
+    kind: press
+    published: 2022-05-17
+    retrieved: 2026-11-29
+  signalbase-legacy-2024-12:
+    url: https://www.trysignalbase.com/news/funding/legacy-secures-50-million-in-funding-to-expand-access-to-at-home-fertility-services
+    title: Legacy Secures $50 Million in Funding to Expand Access to At-Home Fertility Services
+    publisher: Signal Base
+    kind: database
+    published: 2024-12-19
+    retrieved: 2026-11-29
   axios:
     url: https://www.axios.com/pro/health-tech-deals/2022/05/12/sperm-focused-fertility-startup-legacy-banks-25m
     title: https://www.axios.com/pro/health-tech-deals/2022/05/12/sperm-focused-fertility-startup-legacy-banks-25m

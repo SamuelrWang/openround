@@ -31,6 +31,10 @@ found_via:
     url: https://pulse2.com/ledgebrook-65-million-series-c-raised-for-insurance-tech-platform/
     retrieved: 2026-11-17
 review:
+  - "alt: $200M round leads = allianz-x, investors = rockefeller-capital-management (old source: https://news.google.com/rss/search?q=Ledgebrook+raises+Series); Pulse 2.0 says co-led by both"
+  - "alt: Series C date = 2025-06-24, investors = none (old source: https://news.google.com/rss/search?q=Ledgebrook+raises+Series); Pulse 2.0 dated 2025-06-26"
+  - "alt: Series A date = 2024-03-28, lead = afv (old source: https://news.google.com/rss/search?q=Ledgebrook+raises+Series); FinTech Global states only March 2024"
+  - "note: Series B $17M Sep 2024 added from Pulse 2.0 page. Series C page names Hummingbird Nomads as new investor; not added, no matching investor file."
   - "note: $65M figure from Insurance Journal and Pulse 2.0; PR Newswire release snippet gave no amount. (https://news.google.com/rss/search?q=Ledgebrook+raises+Series)"
   - "note: Round name not stated in snippet. Series B not found. (https://news.google.com/rss/search?q=Ledgebrook+raises+Series)"
   - "note: Founding year and HQ not found in pages opened. (https://www.ledgebrook.com/about)"
@@ -59,25 +63,42 @@ rounds:
     amount_usd_m: 200
     leads:
       - allianz-x
-    investors:
       - rockefeller-capital-management
-    source: the-insurer-via-google-news-2024-03
+    investors: []
+    source: pulse-2-0-200m
     confidence: medium
   - round: Series C
-    date: 2025-06-24
+    date: 2025-06-26
     amount_usd_m: 65
     leads:
       - stephens-group
-    investors: []
-    source: the-insurer-via-google-news-2024-03
+    investors:
+      - duquesne-family-office
+      - brand-foundry-ventures
+      - floating-point
+      - american-family-ventures
+    source: pulse-2-0
+    confidence: medium
+  - round: Series B
+    date: 2024-09-13
+    amount_usd_m: 17
+    leads:
+      - duquesne-family-office
+    investors:
+      - stephens-group
+      - brand-foundry-ventures
+      - american-family-ventures
+    source: pulse-2-0-series-b
     confidence: medium
   - round: Series A
-    date: 2024-03-28
+    date: 2024-03
     amount_usd_m: 24
     leads:
-      - afv
-    investors: []
-    source: the-insurer-via-google-news-2024-03
+      - american-family-ventures
+    investors:
+      - brand-foundry-ventures
+      - floating-point
+    source: fintech-global-series-b
     confidence: medium
 sources:
   ledgebrook-com:
@@ -88,17 +109,31 @@ sources:
     retrieved: 2026-11-18
   pulse-2-0:
     url: https://pulse2.com/ledgebrook-65-million-series-c-raised-for-insurance-tech-platform/
-    title: https://pulse2.com/ledgebrook-65-million-series-c-raised-for-insurance-tech-platform/
+    title: "Ledgebrook: $65 Million Series C Raised For Insurance Tech Platform"
     publisher: Pulse 2.0
     kind: press
-    retrieved: 2026-11-18
-  the-insurer-via-google-news-2024-03:
-    url: https://news.google.com/rss/search?q=Ledgebrook+raises+Series
-    title: Ledgebrook $24M Series A led by AFV
-    publisher: The Insurer (via Google News)
+    published: 2025-06-26
+    retrieved: 2026-11-29
+  pulse-2-0-200m:
+    url: https://pulse2.com/ledgebrook-raises-200-million-in-primary-equity-financing-co-led-by-allianz-x-and-rockefeller-capital-management/
+    title: Ledgebrook Raises $200 Million In Primary Equity Financing Co-Led By Allianz X And Rockefeller Capital Management
+    publisher: Pulse 2.0
     kind: press
-    published: 2024-03-28
-    retrieved: 2026-11-18
+    published: 2026-10-07
+    retrieved: 2026-11-29
+  pulse-2-0-series-b:
+    url: https://pulse2.com/ledgebrook-insurance-technology-company-secures-17-million-series-b
+    title: "Ledgebrook: Insurance Technology Company Secures $17 Million (Series B)"
+    publisher: Pulse 2.0
+    kind: press
+    published: 2024-09-13
+    retrieved: 2026-11-29
+  fintech-global-series-b:
+    url: https://fintech.global/insurtech100/?p=22036
+    title: US InsurTech Ledgebrook secures $17m Series B to accelerate growth
+    publisher: FinTech Global
+    kind: press
+    retrieved: 2026-11-29
   ledgebrook:
     url: https://www.ledgebrook.com/about
     title: https://www.ledgebrook.com/about

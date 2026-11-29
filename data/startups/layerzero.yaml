@@ -39,6 +39,9 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_from_directory
+  - "note: removed duplicate Other 2022-03-30 $135M round (same round as the Series A; CoinDesk calls it a Series A extension, The Block calls it Series A+, label kept Series A) (Samuel 2026-11-29)."
+  - "alt: Series B investors = andreessen-horowitz, okx-ventures, opensea-ventures (not named on The Block page; old source: https://news.google.com/rss/search?q=LayerZero+Labs+raised); page states no lead, 33 investors"
+  - "note: Series A page also names Uniswap Labs as investor (not added, no matching investor file); Series B page names Christie's (no investor file)."
   - "note: Valuations ($1B 2022, $3B 2023) stated without pre/post basis; left off rounds. $3B in Reuters/Fortune/TechCrunch 4 Apr 2023. (https://news.google.com/rss/search?q=LayerZero+Labs+raised)"
   - "note: Blockworks headline 12 Mar 2026: '$6.3M Series A led by Binance Labs and Multicoin Capital' conflicts with later-stage data; likely a stale aggregator item, not recorded. (https://news.google.com/rss/search?q=LayerZero+Labs+raised)"
   - "note: Founded year and HQ not on site. The Logic (Jun 2023) profiles 'Vancouver's Pellegrino'; HQ not confirmed. (https://news.google.com/rss/search?q=LayerZero+Labs+CEO+Bryan+Pellegrino+co-founder)"
@@ -77,21 +80,12 @@ rounds:
     amount_usd_m: 120
     leads: []
     investors:
-      - andreessen-horowitz
       - a16z-crypto
       - circle-ventures
-      - okx-ventures
-      - opensea-ventures
+      - opensea-2
       - samsung-next
       - sequoia-capital
-    source: siliconangle-2022-03
-    confidence: medium
-  - round: Other
-    date: 2022-03-30
-    amount_usd_m: 135
-    leads: []
-    investors: []
-    source: siliconangle-2022-03
+    source: the-block
     confidence: medium
   - round: Series A
     date: 2022-03-30
@@ -100,8 +94,11 @@ rounds:
       - sequoia-capital
       - andreessen-horowitz
       - ftx-ventures
-    investors: []
-    source: the-block-2022-03
+    investors:
+      - coinbase-ventures
+      - paypal-ventures
+      - tiger-global
+    source: coindesk-2022-03
     confidence: medium
 sources:
   multicoin-capital:
@@ -116,13 +113,13 @@ sources:
     publisher: LayerZero
     kind: company
     retrieved: 2026-11-18
-  siliconangle-2022-03:
-    url: https://news.google.com/rss/search?q=LayerZero+Labs+raised
-    title: Blockchain interoperability protocol startup LayerZero raises $135M on $1B valuation
-    publisher: SiliconANGLE
+  coindesk-2022-03:
+    url: https://www.coindesk.com/business/2022/03/30/a16z-ftx-and-sequoia-lead-155m-round-for-layerzero-at-1b-valuation/amp/
+    title: A16z, FTX and Sequoia Lead $135M Round for LayerZero at $1B Valuation
+    publisher: CoinDesk
     kind: press
     published: 2022-03-30
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   google-news-phemex:
     url: https://news.google.com/rss/search?q=LayerZero+Labs+CEO+Bryan+Pellegrino+co-founder
     title: https://news.google.com/rss/search?q=LayerZero+Labs+CEO+Bryan+Pellegrino+co-founder
@@ -147,13 +144,6 @@ sources:
     publisher: Crunchbase News
     kind: press
     retrieved: 2026-11-18
-  the-block-2022-03:
-    url: https://www.theblock.co/post/139947/layerzero-raises-135-million-from-sequoia-capital-a16z-and-ftx-ventures
-    title: LayerZero raises $135 million from Sequoia Capital, a16z and FTX Ventures
-    publisher: The Block
-    kind: press
-    published: 2022-03-30
-    retrieved: 2026-11-18
   unh-today:
     url: https://www.unh.edu/unhtoday/node/19444
     title: https://www.unh.edu/unhtoday/node/19444
@@ -162,7 +152,8 @@ sources:
     retrieved: 2026-11-18
   the-block:
     url: https://www.theblock.co/post/224762/layerzero-series-b
-    title: https://www.theblock.co/post/224762/layerzero-series-b
+    title: LayerZero reaches $3 billion valuation in Series B funding round
     publisher: The Block
     kind: press
-    retrieved: 2026-11-26
+    published: 2023-04-04
+    retrieved: 2026-11-29

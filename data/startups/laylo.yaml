@@ -34,6 +34,8 @@ found_via:
 review:
   - category_unsure
   - needs description
+  - "alt: 2022-10-12 round amount_usd_m = 3 (old source: https://fundediq.co/laylo-laylo-com-funding/); Tubefilter states no round amount, so left off"
+  - "alt: 2021 round date = 2021-07-26, label = Other (old source: https://news.google.com/rss/search?q=Laylo+raises+Series)"
   - "note: YC page states founded 2017 (batch-derived value is 2020); direct year preferred. Total raised 'over $8m' per MBW headline 2022-10-12. (https://news.google.com/rss/search?q=Laylo+raises+Series)"
   - "note: LA Business Journal headline 2021-07-27: 'Laylo Raises $3 Million From Eldridge-Led Group'; amount from headline only."
   - "note: YC page states founded 2017; existing record 2016/2020 from batch year. Direct sourced year preferred. (https://www.ycombinator.com/companies/laylo)"
@@ -61,22 +63,22 @@ people:
 rounds:
   - round: Other
     date: 2022-10-12
-    leads: []
-    investors:
+    leads:
       - eldridge
+    investors:
       - lvrn-management
       - third-prime-ventures
       - moment-ventures
-    source: fundediq-2022-10
+    source: tubefilter
     confidence: medium
-    amount_usd_m: 3
-  - round: Other
-    date: 2021-07-26
+  - round: Seed
+    date: 2021-07-27
     amount_usd_m: 3
     leads:
       - eldridge
-    investors: []
-    source: business-wire-2021-07
+    investors:
+      - y-combinator
+    source: la-business-journal-2021-07
     confidence: medium
 programs:
   - program: y-combinator
@@ -102,23 +104,17 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  business-wire-2021-07:
-    url: https://news.google.com/rss/search?q=Laylo+raises+Series
-    title: Laylo Announces Strategic Investment Round Led by Eldridge
-    publisher: Business Wire
+  la-business-journal-2021-07:
+    url: https://labusinessjournal.com/?p=99822
+    title: Laylo Raises $3 Million From Eldridge-Led Group
+    publisher: Los Angeles Business Journal
     kind: press
-    published: 2021-07-26
-    retrieved: 2026-11-18
+    published: 2021-07-27
+    retrieved: 2026-11-29
   tubefilter:
     url: https://www.tubefilter.com/2022/10/12/laylo-crm-merch-drops-drop-culture-funding-round/
-    title: https://www.tubefilter.com/2022/10/12/laylo-crm-merch-drops-drop-culture-funding-round/
+    title: "Laylo has raised $8 million to power 'the dopest drop experiences around the world' (Exclusive)"
     publisher: Tubefilter
     kind: press
-    retrieved: 2026-11-23
-  fundediq-2022-10:
-    url: https://fundediq.co/laylo-laylo-com-funding/
-    title: Laylo funding
-    publisher: FundedIQ
-    kind: database
     published: 2022-10-12
-    retrieved: 2026-11-23
+    retrieved: 2026-11-29
