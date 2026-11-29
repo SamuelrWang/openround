@@ -37,6 +37,10 @@ review:
   - "note: AgFunderNews reports $89M and Techcircle $90M for the same deal; YourStory/Siliconindia report $100M (https://news.google.com/rss/search?q=Ninjacart+raised)"
   - "note: Business Standard reports $35M; investors Accel US and Syngenta per VCCircle/Business Standard (https://news.google.com/rss/search?q=Ninjacart+raised)"
   - "not promoted: pre-2016 (founded 2015)"
+  - "note: Series C: Inc42 says $89M from Tiger Global in April 2019 plus $10M added 2019-06-21 to close at about $100M; the $10M closing tranche and its investors are merged into the existing Series C record ($100M, 2019-04-24); the April $89M tranche page was not opened. (https://inc42.com/buzz/ninjacart-series-c-round-tiger-global-steadview-capital/)"
+  - "note: 2021-12 valuation reported USD 750-800M (Economic Times via KrASIA), basis not stated, so not recorded. (https://kr-asia.com/flipkart-and-walmart-lead-indias-biggest-agritech-funding-with-usd-145-million-check-for-ninjacart)"
+  - "note: Series B cumulative total $43.02M (INR 310 Cr) per Inc42 at 2018-12; Business Standard reports $35M led by Accel US and Syngenta (search snippet only, not opened). Series B investors Accel US, Accel India and Syngenta Ventures kept as separate ids next to the existing accel and syngenta ids; relation not confirmed. (https://inc42.com/buzz/ninjacart-raises-34-6-mn-in-series-b-funding-round-to-fuel-its-expansion-plans)"
+  - "note: 2020-10 and 2021-12 rounds name no series (round not named); the 2021-12 lead entries are Flipkart and Walmart. (https://india.entrepreneur.com/finance/ninjacart-raises-145-million-from-flipkart-india-walmart/402500)"
 field_sources:
   founded: ninjacart
   description: ninjacart
@@ -70,6 +74,11 @@ people:
     founder: false
     source: ninjacart
     confidence: high
+  - person: dennis-john
+    role: General Counsel
+    founder: false
+    source: ninjacart
+    confidence: high
 rounds:
   - round: Other
     date: 2026-07-02
@@ -90,12 +99,34 @@ rounds:
       - stic
     source: vccircle-2022-05
     confidence: medium
+  - round: Other
+    date: 2021-12-14
+    amount_usd_m: 145
+    leads:
+      - flipkart
+      - walmart
+    investors: []
+    source: entrepreneur-india-2021-12
+    confidence: high
+  - round: Other
+    date: 2020-10-14
+    amount_usd_m: 30
+    leads: []
+    investors:
+      - walmart
+      - flipkart
+    source: globalventuring-2020-10
+    confidence: high
   - round: Series C
     date: 2019-04-24
     amount_usd_m: 100
     leads:
       - tiger-global
-    investors: []
+    investors:
+      - tanglin-venture-fund
+      - steadview-capital
+      - abg-capital
+      - trifecta-capital
     source: vccircle-2022-05
     confidence: medium
   - round: Series B
@@ -105,8 +136,18 @@ rounds:
     investors:
       - accel
       - syngenta
-    source: vccircle-2022-05
-    confidence: medium
+      - accel-us
+      - syngenta-ventures
+      - neoplux
+      - jo-hirao
+      - hr-capital
+      - trifecta-capital
+      - accel-india
+      - nandan-nilekani
+      - mistletoe
+      - qualcomm-ventures
+    source: inc42-2018-12
+    confidence: high
   - round: Series A
     date: 2016-03-07
     amount_usd_m: 3
@@ -142,3 +183,24 @@ sources:
     kind: press
     published: 2022-05-18
     retrieved: 2026-11-18
+  entrepreneur-india-2021-12:
+    url: https://india.entrepreneur.com/finance/ninjacart-raises-145-million-from-flipkart-india-walmart/402500
+    title: https://india.entrepreneur.com/finance/ninjacart-raises-145-million-from-flipkart-india-walmart/402500
+    publisher: Entrepreneur India
+    kind: press
+    published: 2021-12-14
+    retrieved: 2026-11-28
+  globalventuring-2020-10:
+    url: https://globalventuring.com/blog/2020/10/14/ninjacart-puts-away-30m/?format=md
+    title: https://globalventuring.com/blog/2020/10/14/ninjacart-puts-away-30m/?format=md
+    publisher: Global Venturing
+    kind: press
+    published: 2020-10-14
+    retrieved: 2026-11-28
+  inc42-2018-12:
+    url: https://inc42.com/buzz/ninjacart-raises-34-6-mn-in-series-b-funding-round-to-fuel-its-expansion-plans
+    title: https://inc42.com/buzz/ninjacart-raises-34-6-mn-in-series-b-funding-round-to-fuel-its-expansion-plans
+    publisher: Inc42
+    kind: press
+    published: 2018-12-12
+    retrieved: 2026-11-28

@@ -16,6 +16,7 @@ hq: San Francisco
 stage: Series D+
 links:
   website: https://www.quince.com/
+  careers: https://www.quince.com/careers
 last_verified: 2026-11-17
 source: quince-com
 confidence: high
@@ -37,10 +38,17 @@ review:
   - "note: Article text has no date; month taken from search snippets (Jan 2025); URL path suggests 2025-02-04. A tear sheet gives ~$2B valuation, unconfirmed."
   - "note: Wikipedia also lists Zunu Mittal as co-founder; other search results list Swagat Tripathy. Not confirmed on a primary page. (https://en.wikipedia.org/wiki/Quince_(company))"
   - "note: Wikipedia infobox says 2018; its History section says founded 2019 as Last Brand, renamed Quince June 2020. (https://en.wikipedia.org/wiki/Quince_(company))"
+  - "note: Total raised not recorded: Sacra (database, medium) and Crunchbase give $461.5M, which predates the $500M Series E and is stale. (https://sacra.com/c/quince/)"
+  - "note: Series B $77M (Wellington-led per Sacra and Insight job page snippets, about May 2023 per aggregator snippets; Sacra: brought total funding at the time to $141.5M) not recorded: no opened page gives a date or lead. (https://sacra.com/c/quince/)"
+  - "note: Series D: Crunchbase News says valuation more than $4.5 billion (basis not stated, left off) and Iconiq reportedly led; Bloomberg first reported the deal on 2025-07-28. Series D investors added from the staged page. (https://news.crunchbase.com/e-commerce/iconiq-investment-doubles-quince-valuation/)"
+  - "note: Series C: FashionUnited page text has no date; staged date 2025-02-04 is inferred from the URL, existing 2025-01 kept. (https://fashionunited.uk/news/business/quince-secures-120-million-us-dollars-in-funding/2025020479973)"
+  - "note: Series A investors: Sacra lists FJ Labs where Glossy lists Lugard Road/Luxor Capital; Glossy also says a prior $14M raise before the 2018 launch, no round details. Lugard Road/Luxor Capital kept as its own investor file, separate from luxor-capital (relation not confirmed). (https://sacra.com/c/quince/)"
+  - "note: quince.com/about-us names no founders, year or HQ; Zunu Mittal added as co-founder from Wikipedia only. (https://en.wikipedia.org/wiki/Quince_(company))"
 field_sources:
   founded: crunchbase-news-2025-07
   description: quince
   hq: wikipedia
+  links.careers: quince
 people:
   - person: sid-gupta
     role: Co-founder, CEO
@@ -56,6 +64,11 @@ people:
     role: Co-founder
     founder: true
     source: techcrunch
+    confidence: medium
+  - person: zunu-mittal
+    role: Co-founder
+    founder: true
+    source: wikipedia
     confidence: medium
 rounds:
   - round: Series E
@@ -80,7 +93,12 @@ rounds:
     amount_usd_m: 200
     leads:
       - iconiq
-    investors: []
+    investors:
+      - insight-partners
+      - wellington-management
+      - founders-fund
+      - 8vc
+      - fjlabs
     source: crunchbase-news-2025-07
     confidence: medium
   - round: Series C
@@ -95,6 +113,18 @@ rounds:
       - 8vc
     source: fashionunited-2025-02
     confidence: medium
+  - round: Series A
+    date: 2021-11-30
+    amount_usd_m: 50
+    leads:
+      - insight-partners
+    investors:
+      - founders-fund
+      - basis-set-ventures
+      - lugard-road-luxor-capital
+      - 8vc
+    source: glossy-2021-11
+    confidence: high
 sources:
   quince-com:
     url: https://www.quince.com/
@@ -141,3 +171,10 @@ sources:
     publisher: TechCrunch
     kind: press
     retrieved: 2026-11-18
+  glossy-2021-11:
+    url: https://www.glossy.co/fashion/direct-from-manufacturer-retailer-quince-raises-50-million-for-hiring-and-category-growth
+    title: https://www.glossy.co/fashion/direct-from-manufacturer-retailer-quince-raises-50-million-for-hiring-and-category-growth
+    publisher: Glossy
+    kind: press
+    published: 2021-11-30
+    retrieved: 2026-11-28

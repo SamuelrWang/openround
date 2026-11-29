@@ -19,6 +19,8 @@ logo:
   retrieved: 2026-11-18
 links:
   website: https://www.kavak.com/
+  careers: https://www.kavak.com/ae/careers
+  linkedin: https://www.linkedin.com/company/kavakcom
 last_verified: 2026-11-17
 source: kavak-com
 confidence: high
@@ -42,16 +44,34 @@ review:
   - "note: Wikipedia gives founded 2016 (Mexico City, founder Carlos García Ottati); company page says 2014 and that it opened in Mexico City in 2016. (https://en.wikipedia.org/wiki/Kavak_(company))"
   - "alt: founded = 2016 (https://en.wikipedia.org/wiki/Kavak_(company))"
   - "not promoted: pre-2016 (founded 2014)"
+  - "alt: founded = 2016 (https://www.kavak.com/ae/about-us)"
+  - "note: Staged page says founded in Mexico City, 2016 (about-us); the 2014 company-page value was not seen on pages opened in this run; kept 2014 as the existing sourced value. (https://www.kavak.com/ae/about-us)"
+  - "note: TechCrunch 2021 also says since the company's 2016 founding. (https://techcrunch.com/2021/09/21/mexicos-kavak-raises-700m-for-its-used-car-marketplace-doubling-its-valuation-to-8-7b)"
+  - "note: Series D (April 2021) $4B valuation is only a prior-round reference in the Series E article, basis not stated; investors not named. (https://techcrunch.com/2021/09/21/mexicos-kavak-raises-700m-for-its-used-car-marketplace-doubling-its-valuation-to-8-7b)"
+  - "note: Growth round closed March 2025 per the article, published 2025-04-16; $2.2B valuation not stored because pre/post is not stated. (https://latamlist.com/kavak-raises-127m-in-down-round-drops-valuation-to-2-2b)"
+  - "note: Series E investor SEA linked to existing sea-2 by exact name only; identity not confirmed by the page. (https://techcrunch.com/2021/09/21/mexicos-kavak-raises-700m-for-its-used-car-marketplace-doubling-its-valuation-to-8-7b)"
 field_sources:
   founded: kavak-com
   description: wikipedia
   hq: wikipedia
+  links.careers: kavak-careers
+  links.linkedin: kavak-about-us
 people:
   - person: carlos-garci-a-ottati
     role: Founder and CEO
     founder: true
     source: wikipedia
     confidence: medium
+  - person: roger-laughlin
+    role: Co-founder
+    founder: true
+    source: kavak-founders-blog
+    confidence: high
+  - person: loreanne-garcia
+    role: Co-founder
+    founder: true
+    source: kavak-founders-blog
+    confidence: high
 rounds:
   - round: Series F
     date: 2026-02-17
@@ -75,6 +95,30 @@ rounds:
       - general-atlantic
     investors: []
     source: latamlist-2025-04
+    confidence: medium
+  - round: Series E
+    date: 2021-09-21
+    amount_usd_m: 700
+    valuation_usd_m: 8700
+    valuation_basis: post
+    leads:
+      - general-catalyst
+    investors:
+      - tiger-global
+      - spruce-house
+      - d1
+      - sea-2
+      - founders-fund
+      - ribbit-capital
+      - softbank
+    source: techcrunch-2021-09
+    confidence: high
+  - round: Series D
+    date: 2021-04
+    amount_usd_m: 485
+    leads: []
+    investors: []
+    source: techcrunch-2021-09
     confidence: medium
 sources:
   kavak-com:
@@ -103,3 +147,28 @@ sources:
     kind: press
     published: 2025-04-16
     retrieved: 2026-11-18
+  techcrunch-2021-09:
+    url: https://techcrunch.com/2021/09/21/mexicos-kavak-raises-700m-for-its-used-car-marketplace-doubling-its-valuation-to-8-7b
+    title: https://techcrunch.com/2021/09/21/mexicos-kavak-raises-700m-for-its-used-car-marketplace-doubling-its-valuation-to-8-7b
+    publisher: TechCrunch
+    kind: press
+    published: 2021-09-21
+    retrieved: 2026-11-28
+  kavak-about-us:
+    url: https://www.kavak.com/ae/about-us
+    title: https://www.kavak.com/ae/about-us
+    publisher: Kavak
+    kind: company
+    retrieved: 2026-11-28
+  kavak-careers:
+    url: https://www.kavak.com/ae/careers
+    title: https://www.kavak.com/ae/careers
+    publisher: Kavak
+    kind: company
+    retrieved: 2026-11-28
+  kavak-founders-blog:
+    url: https://www.kavak.com/mx/blog/que-significa-kavak-kavak
+    title: https://www.kavak.com/mx/blog/que-significa-kavak-kavak
+    publisher: Kavak
+    kind: company
+    retrieved: 2026-11-28

@@ -15,14 +15,15 @@ founded: 2009
 hq: San Francisco
 status: public
 exit:
-  date: 2026-11-18
-  note: went public on April 18, 2019, at $19 per share
-  source: wikipedia
-  confidence: medium
+  date: 2019-04-18
+  note: Went public on April 18, 2019, at $19 per share; NYSE ticker PINS.
+  source: fortune-2019-04
+  confidence: high
 logo:
   file: logos/startups/pinterest.png
   source_url: https://s.pinimg.com/images/favicon_red_192.png
   retrieved: 2026-11-18
+total_raised_usd_m: 764
 links:
   website: https://www.pinterest.com/
 ats:
@@ -45,12 +46,33 @@ review:
   - "note: Public (NYSE: PINS) since 2019 and founded 2009: fails inclusion rules. (https://en.wikipedia.org/wiki/Pinterest)"
   - "not promoted: exited (public)"
   - "not promoted: pre-2016 (founded 2009)"
+  - "alt: exit.date = 2026-11-18 (https://en.wikipedia.org/wiki/Pinterest)"
+  - "note: Exit date corrected from 2026-11-18 (a retrieval date) to the IPO date 2019-04-18 stated in the existing exit note; Fortune (2019-04-17) reports the IPO priced above the target range, NYSE: PINS, about $1.4 billion raised. The April 18 trading date is from Wikipedia, not the Fortune page. (https://fortune.com/2019/04/17/pinterest-ipo-pricing/)"
+  - "note: total_raised_usd_m 764 is as of 2015-03 (TechCrunch), before the 2019 IPO. (https://techcrunch.com/2015/03/16/pinterest-raises-367-million-pushing-it-past-1-billion-raised-in-all)"
+  - "note: 2015-03-16 round: TechCrunch says $367M raised so far, open to another $211M; the $11B valuation was confirmed by the company, pre/post not stated, so left off the round; lead and investors not named on the page. (https://techcrunch.com/2015/03/16/pinterest-raises-367-million-pushing-it-past-1-billion-raised-in-all)"
+  - "note: 2014-05 round: Fortune does not name the round or lead; about $5 billion valuation, basis not stated, left off. The 2012 round valuation of $1.5B reported by WSJ per search results was not confirmed by Pinterest and is not recorded. (https://fortune.com/2014/05/16/pinterest-raises-200-million-now-worth-5-billion/)"
 field_sources:
   founded: wikipedia
   description: wikipedia
   hq: wikipedia
-  status: wikipedia
+  status: fortune-2019-04
+  total_raised_usd_m: techcrunch-2015-03
 people:
+  - person: bill-ready
+    role: Chief Executive Officer
+    founder: false
+    source: pinterest-newsroom
+    confidence: high
+  - person: matt-madrigal
+    role: Chief Technology Officer
+    founder: false
+    source: pinterest-newsroom
+    confidence: high
+  - person: lee-brown
+    role: Chief Business Officer
+    founder: false
+    source: pinterest-newsroom
+    confidence: high
   - person: ben-silbermann
     role: Co-founder
     founder: true
@@ -67,6 +89,20 @@ people:
     source: wikipedia
     confidence: medium
 rounds:
+  - round: Series G
+    date: 2015-03-16
+    amount_usd_m: 367
+    leads: []
+    investors: []
+    source: techcrunch-2015-03
+    confidence: high
+  - round: Other
+    date: 2014-05-16
+    amount_usd_m: 200
+    leads: []
+    investors: []
+    source: fortune-2014-05
+    confidence: high
   - round: Other
     date: 2012-05
     amount_usd_m: 100
@@ -76,8 +112,8 @@ rounds:
       - andreessen-horowitz
       - bessemer-venture-partners
       - firstmark-capital
-    source: wikipedia
-    confidence: medium
+    source: rakuten-2012-05
+    confidence: high
   - round: Series A
     date: 2011-01
     amount_usd_m: 10
@@ -99,3 +135,37 @@ sources:
     publisher: Wikipedia
     kind: database
     retrieved: 2026-11-18
+  fortune-2019-04:
+    url: https://fortune.com/2019/04/17/pinterest-ipo-pricing/
+    title: https://fortune.com/2019/04/17/pinterest-ipo-pricing/
+    publisher: Fortune
+    kind: press
+    published: 2019-04-17
+    retrieved: 2026-11-28
+  techcrunch-2015-03:
+    url: https://techcrunch.com/2015/03/16/pinterest-raises-367-million-pushing-it-past-1-billion-raised-in-all
+    title: https://techcrunch.com/2015/03/16/pinterest-raises-367-million-pushing-it-past-1-billion-raised-in-all
+    publisher: TechCrunch
+    kind: press
+    published: 2015-03-16
+    retrieved: 2026-11-28
+  fortune-2014-05:
+    url: https://fortune.com/2014/05/16/pinterest-raises-200-million-now-worth-5-billion/
+    title: https://fortune.com/2014/05/16/pinterest-raises-200-million-now-worth-5-billion/
+    publisher: Fortune
+    kind: press
+    published: 2014-05-16
+    retrieved: 2026-11-28
+  rakuten-2012-05:
+    url: https://global.rakuten.com/corp/news/press/2012/0517_01.html
+    title: https://global.rakuten.com/corp/news/press/2012/0517_01.html
+    publisher: Rakuten
+    kind: company
+    published: 2012-05-17
+    retrieved: 2026-11-28
+  pinterest-newsroom:
+    url: https://newsroom.pinterest.com/company
+    title: https://newsroom.pinterest.com/company
+    publisher: Pinterest
+    kind: company
+    retrieved: 2026-11-28
