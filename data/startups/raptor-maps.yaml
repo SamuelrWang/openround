@@ -37,6 +37,11 @@ review:
   - "note: PV Tech headline 'Raptor Maps closes US$22m Series B' dated 2022-04-14 corroborates. (https://news.google.com/rss/search?q=Raptor+Maps+raised)"
   - "demoted from tracked: pre-2016 (founded 2015)"
   - "not promoted: pre-2016 (founded 2015)"
+  - "alt: Series C date = 2024-12-12 (https://news.google.com/rss/search?q=Raptor+Maps+raised)"
+  - "note: Series C page metadata publish date differs from the Dec 10, 2024 dateline. (https://raptormaps.com/blog-posts/raptor-maps-closes-35-million-series-c-financing-to-drive-next-generation-solar-asset-management-solutions)"
+  - "note: Series C names MKB; treated as MacKinnon, Bennett & Co. (MKB), per the 2022 Series B page. (https://www.renewableenergymagazine.com/pv_solar/raptor-maps-raises-22-million-to-advance-20220413)"
+  - "note: About page states no founding year; says 'Founded by two MIT engineers'. YC page says 2015. (https://raptormaps.com/about)"
+  - "note: Total raised not stated on company pages; CB Insights ~$63M and Clay $62.2M are aggregator snippets, unopened. (https://www.cbinsights.com/company/raptor-maps/financials)"
 field_sources:
   founded: y-combinator
   description: raptor-maps
@@ -61,19 +66,33 @@ people:
     confidence: high
 rounds:
   - round: Series C
-    date: 2024-12-12
+    date: 2024-12-10
     amount_usd_m: 35
-    leads: []
-    investors: []
-    source: google-news-energetica-india-headline-2024-12
-    confidence: medium
+    leads:
+      - maverix-private-equity
+    investors:
+      - mackinnon-bennett-co
+      - blue-bear-capital
+      - congruent-ventures
+      - buoyant-ventures
+      - y-combinator
+    source: raptor-maps-series-c-2024-12
+    confidence: high
   - round: Series B
     date: 2022-04-13
     amount_usd_m: 22
-    leads: []
-    investors: []
-    source: y-combinator
-    confidence: medium
+    leads:
+      - mackinnon-bennett-co
+    investors:
+      - microsoft-climate-innovation-fund
+      - blue-bear-capital
+      - dnv
+      - buoyant-ventures
+      - congruent-ventures
+      - data-point-capital
+      - engie-new-ventures
+    source: renewable-energy-magazine-2022-04
+    confidence: high
 programs:
   - program: y-combinator
     batch: S16
@@ -106,3 +125,17 @@ sources:
     kind: feed
     published: 2024-12-12
     retrieved: 2026-11-18
+  raptor-maps-series-c-2024-12:
+    url: https://raptormaps.com/blog-posts/raptor-maps-closes-35-million-series-c-financing-to-drive-next-generation-solar-asset-management-solutions
+    title: Raptor Maps Closes $35 Million Series C Financing
+    publisher: Raptor Maps
+    kind: company
+    published: 2024-12-10
+    retrieved: 2026-11-28
+  renewable-energy-magazine-2022-04:
+    url: https://www.renewableenergymagazine.com/pv_solar/raptor-maps-raises-22-million-to-advance-20220413
+    title: Raptor Maps raises $22 million to advance analytics insights
+    publisher: Renewable Energy Magazine
+    kind: press
+    published: 2022-04-13
+    retrieved: 2026-11-28

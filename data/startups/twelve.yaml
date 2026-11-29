@@ -43,6 +43,16 @@ review:
   - "note: Company site lists a credit facility of up to $45M (Nomura, Endurance Capital) for AirPlant One, undated: https://www.twelve.co/ . Existing record lists Techstars participation. No founding year on pages seen; formerly Opus 12. (https://www.twelve.co/)"
   - "note: Wikipedia says launched 2014 as Obtainium, officially founded 2015. (https://en.wikipedia.org/wiki/Twelve_(company))"
   - "not promoted: pre-2016 (founded 2015)"
+  - "alt: Series C extension amount_usd_m = 83 (https://www.esgtoday.com/twelve-raises-83-million-to-transform-captured-co2-into-clean-fuels/)"
+  - "alt: Series C extension date = 2025-02-18 (https://www.esgtoday.com/twelve-raises-83-million-to-transform-captured-co2-into-clean-fuels/)"
+  - "alt: 2024-09-19 round lead = TPG Rise Climate (project equity); existing lead tpg kept per the headline wording (https://www.twelve.co/post/twelve-announces-645-million-in-funding-led-by-tpg-to-transform-co2-in-jet-fuel-and-e-chemicals-a-s)"
+  - "alt: Series B date = 2022-07-04 (ESG Today published date; the Business Wire release is dated 2022-06-29 per a search result, unopened, 403) (https://www.esgtoday.com/carbon-transformation-startup-twelve-raises-130-million-to-turn-captured-co2-into-products/)"
+  - "note: Existing 2025-05-06 Other round (United Airlines Ventures) has no opened source; its source key points to a 2021 Series A feed headline. Not re-staged, needs verification. (https://www.twelve.co/post/building-a-world-made-from-air-twelve-secures-83-million-in-additional-series-c-project-funding)"
+  - "note: 2024-09-19 package: $400M project equity (TPG Rise Climate) + ~$200M Series C + $45M credit facilities; page post date shows 2024-11-12. (https://www.twelve.co/post/twelve-announces-645-million-in-funding-led-by-tpg-to-transform-co2-in-jet-fuel-and-e-chemicals-a-s)"
+  - "note: Series C extension: Twelve says $85M (2025-03-11); ESG Today says $83M (2025-02-18). Company figure used. (https://www.esgtoday.com/twelve-raises-83-million-to-transform-captured-co2-into-clean-fuels/)"
+  - "note: Search snippets: one report ~$728M total, Clay >=$934M; no opened page states a cumulative total. (https://www.clay.com/dossier/twelve-funding)"
+  - "note: Company site pages opened name no founders or leadership; founders rest on Wikipedia (founded 2015, launched as Obtainium 2014). (https://en.wikipedia.org/wiki/Twelve_(company))"
+  - "note: Staged investor names 'Elementum vc' (2024) and 'Elementum Ventures' (2022) both recorded as elementum-ventures. (https://www.twelve.co/post/twelve-announces-645-million-in-funding-led-by-tpg-to-transform-co2-in-jet-fuel-and-e-chemicals-a-s)"
 field_sources:
   description: twelve
   founded: wikipedia
@@ -74,27 +84,63 @@ rounds:
     source: business-wire-2021-07
     confidence: medium
   - round: Series C
-    date: 2025-02-18
-    amount_usd_m: 83
+    date: 2025-03-11
+    amount_usd_m: 85
     leads: []
-    investors: []
-    source: business-wire-2021-07
-    confidence: medium
+    investors:
+      - dcvc
+      - tpg
+      - pulse-fund
+      - smbc
+      - amazon-climate-pledge-fund
+      - mitsui-co
+      - development-bank-of-japan
+      - japan-hydrogen-fund
+      - greycroft
+      - 2551-capital
+      - tgvp
+      - mol-switch
+      - csc-leasing
+      - fundamental-advisors
+    source: twelve-2025-03
+    confidence: high
   - round: Other
     date: 2024-09-19
     amount_usd_m: 645
     leads:
       - tpg
-    investors: []
-    source: business-wire-2021-07
-    confidence: medium
+    investors:
+      - capricorn-investment-group
+      - pulse-fund
+      - fifth-wall
+      - northstar-vc
+      - toppan-global-venture-partners
+      - alaska-star-ventures
+      - dcvc
+      - munich-re-ventures
+      - emerson-collective
+      - microsoft-climate-innovation-fund
+      - carbon-direct-capital
+      - elementum-ventures
+      - fundamental-renewables
+      - sumitomo-mitsui-banking-corporation
+    source: twelve-2024-09
+    confidence: high
   - round: Series B
     date: 2022-06-29
     amount_usd_m: 130
-    leads: []
-    investors: []
-    source: business-wire-2021-07
-    confidence: medium
+    leads:
+      - dcvc
+    investors:
+      - capricorn-technology-impact-fund
+      - carbon-direct-capital-management
+      - breakout-ventures
+      - munich-re-ventures
+      - elementum-ventures
+      - microsoft-climate-innovation-fund
+      - chan-zuckerberg-initiative
+    source: esg-today-2022-07
+    confidence: high
   - round: Series A
     date: 2021-07-08
     amount_usd_m: 57
@@ -133,6 +179,27 @@ sources:
     publisher: Wikipedia
     kind: database
     retrieved: 2026-11-18
+  twelve-2025-03:
+    url: https://twelve.co/post/building-a-world-made-from-air-twelve-secures-83-million-in-additional-series-c-project-funding
+    title: Twelve secures $85 million in additional Series C and project funding
+    publisher: Twelve
+    kind: company
+    published: 2025-03-11
+    retrieved: 2026-11-28
+  twelve-2024-09:
+    url: https://www.twelve.co/post/twelve-announces-645-million-in-funding-led-by-tpg-to-transform-co2-in-jet-fuel-and-e-chemicals-a-s
+    title: Twelve announces $645 million in funding led by TPG
+    publisher: Twelve
+    kind: company
+    published: 2024-09-19
+    retrieved: 2026-11-28
+  esg-today-2022-07:
+    url: https://www.esgtoday.com/carbon-transformation-startup-twelve-raises-130-million-to-turn-captured-co2-into-products/
+    title: Carbon Transformation Startup Twelve Raises $130 Million
+    publisher: ESG Today
+    kind: press
+    published: 2022-07-04
+    retrieved: 2026-11-28
   business-wire-2021-07:
     url: https://news.google.com/rss/search?q=Twelve+carbon+transformation+raises+Series
     title: Twelve, Formerly Opus 12, Secures $57 Million in Series A Funding Led by Capricorn and Carbon Direct
