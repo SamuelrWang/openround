@@ -34,6 +34,10 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "note: removed Other 2026-10-28 round, FullBloom (Samuel 2026-11-29): only source was a Google News search, no opened page confirmed it."
+  - "alt: round 2021-02 date = 2021-02-14, amount_usd_m = 1.8 (old source: https://news.google.com/rss/search?q=Daybreak+Health+raises+Series+A); Startupintros page states $2M announced 2021-02-01"
+  - "alt: round 2022-03 date = 2022-03-01 (old source: https://www.axios.com/2022/03/01/daybreak-series-a-closes); new date is the Behavioral Health Business publish date, page states no round date"
+  - "note: Series B page says Y Combinator among investors; leads and investors from MedCity News."
   - "note: Series A (Crunchbase headline Apr 26 2022) amount not found. Seed round name unverified. (https://news.google.com/rss/search?q=Daybreak+Health+raises+Series+A)"
   - "note: Strategic investment; amount not stated; FullBloom type unverified."
   - "alt: hq = San Francisco (https://www.ycombinator.com/companies/daybreak-health)"
@@ -57,35 +61,43 @@ people:
     source: y-combinator
     confidence: medium
 rounds:
-  - round: Other
-    date: 2026-10-28
-    leads: []
-    investors:
-      - fullbloom
-    source: citybiz-2021-02
-    confidence: medium
   - round: Series B
     date: 2023-08-08
     amount_usd_m: 13
-    leads: []
-    investors: []
-    source: citybiz-2021-02
+    leads:
+      - union-square-ventures
+    investors:
+      - lux-capital
+      - lightspeed-venture-partners
+      - maven-ventures
+      - y-combinator
+    source: medcitynews-2023-08
     confidence: medium
   - round: Series A
-    date: 2022-03-01
+    date: 2022-03-13
     amount_usd_m: 10
     leads:
       - lightspeed-venture-partners
     investors:
       - maven-ventures
-    source: axios
+      - alexi-robichaux
+      - brian-grey
+      - deborah-quazzo
+    source: bhbusiness-2022-03
     confidence: medium
   - round: Seed
-    date: 2021-02-14
-    amount_usd_m: 1.8
-    leads: []
-    investors: []
-    source: citybiz-2021-02
+    date: 2021-02-01
+    amount_usd_m: 2
+    leads:
+      - maven-ventures
+    investors:
+      - b-capital-group
+      - ali-tamaseb
+      - resolute-ventures
+      - anne-wojcicki
+      - liron-petrushka
+      - yoni-assia
+    source: startupintros-2021-02
     confidence: medium
 programs:
   - program: y-combinator
@@ -111,23 +123,31 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  citybiz-2021-02:
-    url: https://news.google.com/rss/search?q=Daybreak+Health+raises+Series+A
-    title: https://news.google.com/rss/search?q=Daybreak+Health+raises+Series+A
-    publisher: citybiz
+  startupintros-2021-02:
+    url: https://startupintros.com/news/2021-02-01-daybreak-health-seed
+    title: Seed funding round for Daybreak Health raising $2M in February 2021
+    publisher: Startupintros
+    kind: database
+    published: 2021-02-01
+    retrieved: 2026-11-29
+  medcitynews-2023-08:
+    url: https://medcitynews.com/2023/08/mental-healthcare-youth-investment/
+    title: Daybreak Health Snags $13M For School-Based Mental Health Services
+    publisher: MedCity News
     kind: press
-    published: 2021-02-14
-    retrieved: 2026-11-18
+    published: 2023-08-08
+    retrieved: 2026-11-29
+  bhbusiness-2022-03:
+    url: https://bhbusiness.com/2022/03/13/school-focused-mental-health-startup-daybreak-health-secures-10m-investment/
+    title: School-Focused Mental Health Startup Daybreak Health Secures $10M Investment
+    publisher: Behavioral Health Business
+    kind: press
+    published: 2022-03-13
+    retrieved: 2026-11-29
   mobihealthnews-2023-08:
     url: https://www.mobihealthnews.com/news/daybreak-health-garners-13m-to-scale-youth-mental-health-platform
     title: https://www.mobihealthnews.com/news/daybreak-health-garners-13m-to-scale-youth-mental-health-platform
     publisher: MobiHealthNews
     kind: press
     published: 2023-08-09
-    retrieved: 2026-11-26
-  axios:
-    url: https://www.axios.com/2022/03/01/daybreak-series-a-closes
-    title: "Scoop: Mental health startup earns (Series) A+"
-    publisher: Axios
-    kind: press
     retrieved: 2026-11-26

@@ -30,6 +30,10 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "alt: round 2024-12 date = 2024-12-18 (old source: https://news.google.com/rss/search?q=Curefoods+raised+funding); new date is the Restaurant India publish date, page states no separate round date"
+  - "alt: round 2023-04 amount_usd_m = 36 (old source: https://business-standard.com/amp/companies/start-ups/curefoods-raises-rs-300-cr-in-round-led-by-binny-bansal-s-investment-fund-123040600535_1.html); Inc42 says INR 300 Cr (around $37 Mn)"
+  - "note: 2022-01 round $62M = $52M equity + $10M debt (Alteria, BlackSoil, Trifecta) per Inc42; no series label stated, so Other"
+  - "note: 2025-09 round USD 18M stated by Entrepreneur India (pre-IPO placement)"
   - "note: CNBC TV18 2026-06-08: Curefoods delays IPO plans amid West Asia uncertainty, explores private fundraise (still private). Filed DRHP June 2025 (Entrackr). (https://news.google.com/rss/search?q=Curefoods+raised+funding)"
   - "note: Entrackr headline same day: 'Curefoods' valuation nears $400 Mn in Series C round' (no pre/post stated). (https://news.google.com/rss/search?q=Curefoods+raised+funding)"
   - "note: USD figure not stated in headline; VCCircle headline says '$36 mn round'. (https://news.google.com/rss/search?q=Curefoods+raised+funding)"
@@ -55,17 +59,18 @@ people:
 rounds:
   - round: Other
     date: 2025-09-26
+    amount_usd_m: 18
     leads: []
     investors:
-      - 3state-ventures
-    source: livemint-2022-01
+      - three-state-ventures
+    source: entrepreneur-2025-09
     confidence: medium
   - round: Series D
-    date: 2024-12-18
+    date: 2024-12-19
     amount_usd_m: 40
     leads: []
     investors: []
-    source: livemint-2022-01
+    source: restaurantindia-2024-12
     confidence: medium
   - round: Other
     date: 2024-03-18
@@ -73,7 +78,7 @@ rounds:
     leads: []
     investors:
       - three-state-ventures
-    source: livemint-2022-01
+    source: inc42-2024-03
     confidence: medium
   - round: Other
     date: 2023-04-06
@@ -81,15 +86,18 @@ rounds:
       - three-state-ventures
     investors:
       - iron-pillar
-    source: business-standard
+      - chiratae-ventures
+      - ask-finance
+      - winter-capital
+    source: inc42-2023-04
     confidence: medium
-    amount_usd_m: 36
+    amount_usd_m: 37
   - round: Series C
     date: 2022-06-02
     amount_usd_m: 50
     leads: []
     investors: []
-    source: livemint-2022-01
+    source: businesstoday-2022-06
     confidence: medium
   - round: Other
     date: 2022-01-12
@@ -98,7 +106,13 @@ rounds:
     investors:
       - iron-pillar
       - binny-bansal
-    source: livemint-2022-01
+      - chiratae-ventures
+      - accel
+      - sixteenth-street-capital
+      - alteria-capital
+      - blacksoil-capital
+      - trifecta-capital
+    source: inc42-2022-01
     confidence: medium
 sources:
   curefoods-in:
@@ -107,13 +121,48 @@ sources:
     publisher: curefoods.in
     kind: company
     retrieved: 2026-11-18
-  livemint-2022-01:
-    url: https://news.google.com/rss/search?q=Curefoods+raised+funding
-    title: Curefoods raises $62 mn from Iron Pillar, Binny Bansal, others
-    publisher: Livemint
+  inc42-2022-01:
+    url: https://inc42.com/buzz/ankit-nagoris-cloud-kitchen-startup-curefoods-bags-62-mn
+    title: "Ankit Nagori's Cloud Kitchen Startup Curefoods Bags $62 Mn"
+    publisher: Inc42
     kind: press
     published: 2022-01-12
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  businesstoday-2022-06:
+    url: https://businesstoday.in/latest/corporate/story/curefoods-raises-50-mn-funding-in-its-series-c-round-336118-2022-06-02
+    title: Curefoods raises $50 mn funding in its Series C round
+    publisher: Business Today
+    kind: press
+    published: 2022-06-02
+    retrieved: 2026-11-29
+  inc42-2023-04:
+    url: https://inc42.com/buzz/curefoods-raises-inr-300-cr-funding-debut-offline-segment/
+    title: "Binny Bansal's Three State Ventures Leads INR 300 Cr Funding In Curefoods"
+    publisher: Inc42
+    kind: press
+    published: 2023-04-06
+    retrieved: 2026-11-29
+  inc42-2024-03:
+    url: https://inc42.com/buzz/binny-bansal-doubles-down-on-curefoods-with-25-mn
+    title: Binny Bansal Doubles Down On Curefoods With INR 200 Cr
+    publisher: Inc42
+    kind: press
+    published: 2024-03-18
+    retrieved: 2026-11-29
+  restaurantindia-2024-12:
+    url: https://www.restaurantindia.in/news/tag/eatfit
+    title: Curefoods Raises $40 MN in Series-D Funding from New, Existing Investors
+    publisher: Restaurant India
+    kind: press
+    published: 2024-12-19
+    retrieved: 2026-11-29
+  entrepreneur-2025-09:
+    url: https://india.entrepreneur.com/news-and-trends/curefoods-secures-inr-160-cr-pre-ipo-investment-from-binny/497597
+    title: "Curefoods Secures INR 160 Cr Pre-IPO Investment from Binny Bansal's 3State Ventures"
+    publisher: Entrepreneur India
+    kind: press
+    published: 2025-09-26
+    retrieved: 2026-11-29
   channeliam:
     url: https://en.channeliam.com/2024/11/27/curefoods-series-d-funding
     title: https://en.channeliam.com/2024/11/27/curefoods-series-d-funding
@@ -125,10 +174,4 @@ sources:
     title: https://inc42.com/company/curefoods/funding/
     publisher: Inc42
     kind: database
-    retrieved: 2026-11-23
-  business-standard:
-    url: https://business-standard.com/amp/companies/start-ups/curefoods-raises-rs-300-cr-in-round-led-by-binny-bansal-s-investment-fund-123040600535_1.html
-    title: https://business-standard.com/amp/companies/start-ups/curefoods-raises-rs-300-cr-in-round-led-by-binny-bansal-s-investment-fund-123040600535_1.html
-    publisher: Business Standard
-    kind: press
     retrieved: 2026-11-23

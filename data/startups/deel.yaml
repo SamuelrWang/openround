@@ -37,6 +37,11 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "alt: round Series B amount_usd_m = 48, date = 2020-09 (old source: https://en.wikipedia.org/wiki/Deel_(company)); TechCrunch states $30M on 2020-09-09 ($48M was cumulative funding per search results)"
+  - "alt: round Series D investors = dst-global (old source: https://news.google.com/rss/search?q=Deel+raises+valuation); DST not named on the TechCrunch page"
+  - "alt: round Series C leads = [] (old source: https://news.google.com/rss/search?q=Deel+raises+valuation); TechCrunch says YC Continuity Fund led"
+  - "note: 2022-05 round label not stated by TechCrunch (Other); Emerson Collective described as lead per anonymous sources cited by Axios; valuation $12B pre/post not stated, left off."
+  - "alt: round Series A date = 2020-05 (old source: https://en.wikipedia.org/wiki/Deel_(company)); PYMNTS states 2020-05-21"
   - "note: Feb 2025 $300M was a secondary transaction (>$12B valuation), not a primary round. (https://news.google.com/rss/search?q=Deel+raises+valuation)"
   - "note: Total raised not stated by any page; GetLatka snippet says $979.1M. (https://news.google.com/rss/search?q=Deel+raises+valuation)"
   - "note: $1.25B valuation in title; pre/post not stated, left off round. (https://news.google.com/rss/search?q=Deel+raises+valuation)"
@@ -77,9 +82,13 @@ rounds:
   - round: Other
     date: 2022-05-11
     amount_usd_m: 50
-    leads: []
-    investors: []
-    source: globes-via-google-news-rss
+    leads:
+      - emerson-collective
+    investors:
+      - andreessen-horowitz
+      - spark-capital
+      - y-combinator
+    source: techcrunch-2022-05
     confidence: medium
   - round: Series D
     date: 2021-10-18
@@ -87,32 +96,49 @@ rounds:
     leads:
       - coatue
     investors:
-      - dst-global
-    source: globes-via-google-news-rss
+      - altimeter-capital
+      - andreessen-horowitz
+      - neo
+      - spark-capital
+      - yc-continuity-fund
+    source: techcrunch-2021-10
     confidence: medium
   - round: Series C
     date: 2021-04-21
     amount_usd_m: 156
-    leads: []
+    leads:
+      - yc-continuity-fund
     investors:
       - andreessen-horowitz
-    source: globes-via-google-news-rss
+      - spark-capital
+      - dara-khosrowshahi
+      - lachy-groom
+      - jeffrey-katzenberg
+      - jeff-wilke
+      - anthony-schiller
+    source: techcrunch-2021-04
     confidence: medium
   - round: Series B
-    date: 2020-09
-    amount_usd_m: 48
+    date: 2020-09-09
+    amount_usd_m: 30
     leads:
       - spark-capital
-    investors: []
-    source: wikipedia
+    investors:
+      - y-combinator
+      - nat-friedman
+      - ryan-petersen
+      - john-zimmer
+      - william-hockey
+      - alexis-ohanian
+    source: techcrunch-2020-09
     confidence: medium
   - round: Series A
-    date: 2020-05
+    date: 2020-05-21
     amount_usd_m: 14
     leads:
       - andreessen-horowitz
     investors: []
-    source: wikipedia
+    source: pymnts-2020-05
     confidence: medium
 programs:
   - program: y-combinator
@@ -139,12 +165,41 @@ sources:
     publisher: Wikipedia
     kind: database
     retrieved: 2026-11-18
-  globes-via-google-news-rss:
-    url: https://news.google.com/rss/search?q=Deel+raises+valuation
-    title: Global payroll co Deel raises $156m at $1.25b valuation
-    publisher: Globes (via Google News RSS)
+  techcrunch-2022-05:
+    url: https://techcrunch.com/2022/05/11/fueled-by-the-remote-work-revolution-deel-more-than-doubles-valuation-to-12b-with-new-raise
+    title: Fueled by the remote work revolution, Deel more than doubles valuation to $12B with new raise
+    publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-18
+    published: 2022-05-11
+    retrieved: 2026-11-29
+  techcrunch-2021-10:
+    url: https://techcrunch.com/2021/10/18/with-customers-like-coinbase-and-shopify-remote-hiring-startup-deel-raises-425m-at-a-5-5b-valuation
+    title: With customers like Coinbase and Shopify, remote hiring startup Deel raises $425M at a $5.5B valuation
+    publisher: TechCrunch
+    kind: press
+    published: 2021-10-18
+    retrieved: 2026-11-29
+  techcrunch-2021-04:
+    url: https://techcrunch.com/2021/04/21/remote-hiring-startup-deel-raises-156m-at-a-1-25b-valuation-after-20x-growth-in-2020
+    title: Remote hiring startup Deel raises $156M at a $1.25B valuation after 20x growth in 2020
+    publisher: TechCrunch
+    kind: press
+    published: 2021-04-21
+    retrieved: 2026-11-29
+  techcrunch-2020-09:
+    url: https://techcrunch.com/2020/09/09/deel-nabs-30m-more-for-payroll-compliance-and-other-tools-to-run-global-workforces/
+    title: Deel nabs $30M more for payroll, compliance and other tools to run global workforces
+    publisher: TechCrunch
+    kind: press
+    published: 2020-09-09
+    retrieved: 2026-11-29
+  pymnts-2020-05:
+    url: https://www.pymnts.com/?p=831256
+    title: Deel Raises $14M In Series A For Remote Worker Payroll Services
+    publisher: PYMNTS
+    kind: press
+    published: 2020-05-21
+    retrieved: 2026-11-29
   techcrunch:
     url: https://techcrunch.com/2025/10/16/deel-hits-17-3b-valuation-after-raising-300m-from-big-name-vcs/
     title: Deel hits $17.3B valuation after raising $300M from big-name VCs

@@ -32,6 +32,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "alt: round Grant date = 2019-12-30 (old source: https://news.google.com/rss/search?q=Dayra+Egypt+raises); new date is the Enterprise article date"
+  - "alt: round 2021-03 label = Other (old source: https://news.google.com/rss/search?q=Dayra+Egypt+raises); Enterprise states pre-seed with equity and debt, no lead named"
   - "note: Founded 2020 per YC page; existing record 2021 came from batch year. (https://www.ycombinator.com/companies/dayra)"
   - "note: Investors not named in feed. (https://news.google.com/rss/search?q=Dayra+Egypt+raises)"
   - "note: Existing record uses 2021 from the YC batch year; YC page states founded 2020, which is used here. (https://www.ycombinator.com/companies/dayra)"
@@ -50,19 +52,23 @@ people:
     source: y-combinator
     confidence: medium
 rounds:
-  - round: Other
+  - round: Pre-seed
     date: 2021-03-11
     amount_usd_m: 3
     leads: []
-    investors: []
-    source: ventureburn-via-google-news-2021-03
+    investors:
+      - efg-ev-fintech
+      - efg-hermes
+      - tanmiya-capital-ventures
+    source: enterprise-2021-03
     confidence: medium
   - round: Grant
-    date: 2019-12-30
+    date: 2019-12-31
     amount_usd_m: 0.015
     leads: []
-    investors: []
-    source: ventureburn-via-google-news-2021-03
+    investors:
+      - y-combinator
+    source: enterprise-2019-12
     confidence: medium
 programs:
   - program: y-combinator
@@ -88,13 +94,20 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  ventureburn-via-google-news-2021-03:
-    url: https://news.google.com/rss/search?q=Dayra+Egypt+raises
-    title: Egyptian fintech Dayra secures $3-million
-    publisher: Ventureburn (via Google News)
+  enterprise-2021-03:
+    url: https://enterpriseam.com/egypt/2021/03/11/fintech-startup-dayra-raises-usd-3-mn-in-pre-seed-funding-round/
+    title: Fintech startup Dayra raises USD 3 mn in pre-seed funding round
+    publisher: Enterprise
     kind: press
     published: 2021-03-11
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  enterprise-2019-12:
+    url: https://enterpriseam.com/egypt/2019/12/31/egyptian-startup-dayra-lands-usd-15k-grant-from-y-combinator
+    title: Egyptian startup Dayra lands USD 15k grant from Y Combinator
+    publisher: Enterprise
+    kind: press
+    published: 2019-12-31
+    retrieved: 2026-11-29
   wamda:
     url: https://www.wamda.com/en/2021/03/dayra-raises-3-million-pre-seed-investment-joins-y-combinator
     title: https://www.wamda.com/en/2021/03/dayra-raises-3-million-pre-seed-investment-joins-y-combinator
