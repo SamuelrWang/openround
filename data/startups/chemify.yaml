@@ -35,6 +35,9 @@ review:
   - "note: Grant package is GBP22M: GBP16M ($21.6M) Scottish Enterprise plus GBP6M ($8.1M) UK Government; amount recorded is the Scottish Enterprise share. Some outlets give GBP15M or GBP20M. Series B extended to GBP51.9M ($70M). (https://globaltradealert.org/state-act/100527-united-kingdom-scotland-scottish-enterprise-awards-chemify-gbp-16-million-in-grant-funding)"
   - "note: No valuation disclosed; Dealroom range $250-500M. Totals: CB Insights $94.6M, ZoomInfo $93M, Seedtable $86M. (https://www.cbinsights.com/company/chemify/financials)"
   - "note: Chemify site footer has LinkedIn and no X link. (https://chemify.io)"
+  - "alt: Grant amount_usd_m = 21.6 (old source: https://streamlinefeed.co.ke/news/glasgow-spinout-chemify-secures-22-million-state-funding-package)"
+  - "alt: Round 2023 label = Other, date = 2023-08-01 (old source: https://siliconcanals.com/glasgows-chemify-raises-43m/)"
+  - "note: Series A 2023 page also names Horizon Ventures, Rocketship Ventures and Eos; not matched to a single investor file, left off. Series B page names Eos as existing backer, left off. (https://tech.eu/2023/08/03/chemify-43m-chemistry)"
 field_sources:
   founded: chemify-io
   description: chemify
@@ -64,22 +67,32 @@ rounds:
     leads: []
     investors:
       - scottish-enterprise
-    source: streamline-feed
-    confidence: medium
-    amount_usd_m: 21.6
+    source: globaltradealert-2026-09
+    confidence: high
+    amount_usd_m: 21.5
   - round: Series B
     date: 2025-10-21
     amount_usd_m: 50
-    leads: []
-    investors: []
-    source: bbc-2023-08
-    confidence: medium
-  - round: Other
-    date: 2023-08-01
-    leads: []
-    investors: []
-    source: silicon-canals-2023-08
-    confidence: medium
+    leads:
+      - wing-venture-capital
+      - insight-partners
+    investors:
+      - 8vc
+      - triatomic-capital
+      - blueyard-capital
+      - rockspring
+    source: insight-partners-chemify-2025-10
+    confidence: high
+  - round: Series A
+    date: 2023-08-03
+    leads:
+      - triatomic-capital
+    investors:
+      - possible-ventures
+      - alix-ventures
+      - blueyard-capital
+    source: tech-eu-2023-08
+    confidence: high
     amount_usd_m: 43
 sources:
   chemify-io:
@@ -94,23 +107,30 @@ sources:
     publisher: Chemify
     kind: company
     retrieved: 2026-11-18
-  bbc-2023-08:
-    url: https://news.google.com/rss/search?q=Chemify+raises
-    title: Glasgow firm Chemify raises 33m pounds to 'digitise' chemistry
-    publisher: BBC
+  globaltradealert-2026-09:
+    url: https://globaltradealert.org/state-act/100527-united-kingdom-scotland-scottish-enterprise-awards-chemify-gbp-16-million-in-grant-funding
+    title: Scottish Enterprise awards Chemify GBP 16 million in grant funding
+    publisher: Global Trade Alert
+    kind: database
+    published: 2026-09-16
+    retrieved: 2026-11-29
+  insight-partners-chemify-2025-10:
+    url: https://www.insightpartners.com/ideas/chemify-raises-more-than-50-million-in-oversubscribed-series-b-to-drive-global-expansion-of-digital-chemistry-and-discovery/
+    title: Chemify Raises More Than $50 Million in Oversubscribed Series B to Drive Global Expansion of Digital Chemistry and Discovery
+    publisher: Insight Partners
     kind: press
-    published: 2023-08-01
-    retrieved: 2026-11-18
+    published: 2025-10-21
+    retrieved: 2026-11-29
   streamline-feed:
     url: https://streamlinefeed.co.ke/news/glasgow-spinout-chemify-secures-22-million-state-funding-package
     title: https://streamlinefeed.co.ke/news/glasgow-spinout-chemify-secures-22-million-state-funding-package
     publisher: Streamline Feed
     kind: press
     retrieved: 2026-11-23
-  silicon-canals-2023-08:
-    url: https://siliconcanals.com/glasgows-chemify-raises-43m/
-    title: Glasgow's Chemify raises $43M
-    publisher: Silicon Canals
+  tech-eu-2023-08:
+    url: https://tech.eu/2023/08/03/chemify-43m-chemistry
+    title: Chemify, a University of Glasgow spinout, secures $43 million in Series A funding
+    publisher: Tech.eu
     kind: press
-    published: 2023-08-01
-    retrieved: 2026-11-23
+    published: 2023-08-03
+    retrieved: 2026-11-29

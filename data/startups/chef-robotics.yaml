@@ -39,6 +39,9 @@ review:
   - "note: Company page shows investor logos only (Kleiner Perkins, Bloomberg Beta, avataar, DCG and others); not confirmed in text, not recorded. (https://www.chefrobotics.ai/company)"
   - "note: AgFunderNews says $43M; Entrackr says $43.1M. Used $43. (https://news.google.com/rss/search?q=Chef+Robotics+raises)"
   - "note: Luis Rayas described as one of the founding engineers, not as founder; marked founder false. (https://www.chefrobotics.ai/company)"
+  - "alt: Series A amount_usd_m = 43 (old source: https://news.google.com/rss/search?q=Chef+Robotics+raises)"
+  - "note: Series A $43.1M = $20.6M equity + $22.5M equipment financing debt per AgFunderNews; Tau Partners named as investor not matched to an investor file, left off. (https://agfundernews.com/breaking-chef-robotics-raises-43m-series-a-to-scale-ai-enabled-robotics-in-meal-assembly)"
+  - "note: Jan 2024 $14.75M round is a combined equity/debt round, no lead stated, labelled Other. (https://techcrunch.com/2024/01/26/chef-robotics-eyes-commercial-kitchens-with-a-14-75m-raise)"
   - "note: AgFunderNews says $65.6M raised since 2019; not recorded as total. (https://agfundernews.com/breaking-chef-robotics-raises-43m-series-a-to-scale-ai-enabled-robotics-in-meal-assembly)"
   - "note: No valuation disclosed; Dealroom range $50-100M is an estimate. Company-stated total $65.6M ($38.8M equity + $26.75M SVB financing) per snippet. (https://dealroom.co/companies/chef-robotics/)"
   - "note: ZoomInfo total $50.9M, TipRanks $64M. (https://www.zoominfo.com/financial/chef-robotics-inc/475531060)"
@@ -64,19 +67,37 @@ people:
 rounds:
   - round: Series A
     date: 2025-03-31
-    amount_usd_m: 43
+    amount_usd_m: 43.1
     leads:
       - avataar-ventures
-    investors: []
-    source: agfundernews-entrackr-2025-03
-    confidence: medium
+    investors:
+      - construct-capital
+      - bloomberg-beta
+      - promus-ventures
+      - mfv-partners
+      - interwoven-ventures
+      - hcvc
+      - mac-venture-capital
+      - red-and-blue-ventures
+      - siddhi-capital
+      - bold-capital-partners
+    source: agfundernews
+    confidence: high
   - round: Other
     date: 2024-01-26
     amount_usd_m: 14.75
     leads: []
-    investors: []
-    source: agfundernews-entrackr-2025-03
-    confidence: medium
+    investors:
+      - mac-venture-capital
+      - mfv-partners
+      - interwoven-ventures
+      - alumni-ventures
+      - construct-capital
+      - kleiner-perkins
+      - promus-ventures
+      - red-and-blue-ventures
+    source: techcrunch-2024-01
+    confidence: high
 sources:
   chefrobotics-ai:
     url: https://www.chefrobotics.ai/
@@ -90,19 +111,20 @@ sources:
     publisher: Chef Robotics
     kind: company
     retrieved: 2026-11-18
-  agfundernews-entrackr-2025-03:
-    url: https://news.google.com/rss/search?q=Chef+Robotics+raises
-    title: Chef Robotics raises $43.1 Mn led by Avataar Ventures
-    publisher: AgFunderNews / Entrackr
+  techcrunch-2024-01:
+    url: https://techcrunch.com/2024/01/26/chef-robotics-eyes-commercial-kitchens-with-a-14-75m-raise
+    title: Chef Robotics eyes commercial kitchens with $14.75M raise
+    publisher: TechCrunch
     kind: press
-    published: 2025-03-31
-    retrieved: 2026-11-18
+    published: 2024-01-26
+    retrieved: 2026-11-29
   agfundernews:
     url: https://agfundernews.com/breaking-chef-robotics-raises-43m-series-a-to-scale-ai-enabled-robotics-in-meal-assembly
     title: https://agfundernews.com/breaking-chef-robotics-raises-43m-series-a-to-scale-ai-enabled-robotics-in-meal-assembly
     publisher: AgFunderNews
     kind: press
-    retrieved: 2026-11-18
+    published: 2025-03-31
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/chef-robotics/financials
     title: https://www.cbinsights.com/company/chef-robotics/financials

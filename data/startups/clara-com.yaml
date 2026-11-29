@@ -32,6 +32,12 @@ found_via:
     url: https://www.generalcatalyst.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "alt: round 2026-11-10 label = Other, amount_usd_m = 105 (old source: https://news.google.com/rss/search?q=Clara+Mexico+corporate+cards+raises); page: $65M Series C plus renewal of a $40M growth financing facility from General Catalyst Customer Value Fund, only the $65M Series C recorded (https://www.gunder.com/en/news-insights/client-news/clara-raises-dollar105-million-in-equity-and-growth-financing)"
+  - "note: removed Series B 2025-03-26 $70M round (Samuel 2026-11-29): only source was a Google News search; the $70M Series B is the Dec 2021 round (Coatue), now recorded with date 2021-12-06. (https://www.gunder.com/news/clara-raises-70m-series-b-financing/)"
+  - "alt: 2021 Series B date = 2025-03-26 (old source: https://news.google.com/rss/search?q=Clara+Mexico+corporate+cards+raises)"
+  - "alt: round 2021-05 date = 2021-05-31 (old source: https://news.google.com/rss/search?q=Clara+Mexico+corporate+cards+raises); TechCrunch page also states a $50M revolving debt facility alongside the $30M, not recorded as a separate round, and no label; TechCrunch 2023 says DST Global Partners led the Series A (https://techcrunch.com/2023/04/26/spend-management-clara-fintech-latin-america)"
+  - "alt: round 2023-03 date = 2023-03-13 (old source: https://news.google.com/rss/search?q=Clara+Mexico+corporate+cards+raises); fintech.global article dated 2023-03-14 says Clara reportedly raised $90m debt from Accial Capital"
+  - "note: Series C 2026 page also names Nascent VC as new investor (not matched to one investor file, left off). 2023 Series B extension page names Fluent Ventures (no investor file, left off); 2025 $80M equity page (Contxto) names more investors incl. Alter Global, Coatue, DST Global, Evolution Ventures, Moore Strategic Ventures, Notable Capital. (https://www.contxto.com/en/funding/clara-raises-80-million-to-strengthen-its-presence-in-latin-america/)"
   - "note: Wikipedia (Clara) lists 2025 raise of $80M; FinTech Futures says $70M Series B Mar 2025 and Bloomberg $80M Apr 2025: may be separate rounds or same event, both recorded. Founded 2020 by Gerry Giacoman Colyer and Diego Garcia Escobedo, Mexico City; HQ moved to Sao Paulo 2023. (https://en.wikipedia.org/wiki/Clara_(company))"
   - "note: Clara about page: founded 2020 in Mexico City; HQ listed as São Paulo. (https://clara.com/about)"
   - "note: $1B valuation from 2021 Series B (Fintech Futures); 2023 extension valuation undisclosed. Wellfound lists total $108.5M (outdated). (https://fintechfutures.com/?p=15242515)"
@@ -55,56 +61,96 @@ people:
     source: clara
     confidence: high
 rounds:
-  - round: Other
+  - round: Series C
     date: 2026-11-10
-    amount_usd_m: 105
-    leads: []
-    investors: []
-    source: latamlist-2021-05
-    confidence: medium
+    amount_usd_m: 65
+    leads:
+      - citius
+      - kaszek
+      - deg
+    investors:
+      - acrew-capital
+      - citi-ventures
+      - coatue
+      - commerce-ventures
+      - dst-global-partners
+      - gaingels
+      - general-catalyst
+      - mana-ventures
+      - monashees
+      - notable-capital
+      - cmt-digital
+      - michael-gilroy
+    source: gunderson-clara-2026-11
+    confidence: high
   - round: Debt
     date: 2025-11-27
     amount_usd_m: 70
     leads: []
-    investors: []
-    source: latamlist-2021-05
-    confidence: medium
+    investors:
+      - bbva-spark
+      - covalto
+      - ifc
+    source: latamlist-2025-11
+    confidence: high
   - round: Other
     date: 2025-04-29
     amount_usd_m: 80
     leads: []
-    investors: []
-    source: latamlist-2021-05
-    confidence: medium
-  - round: Series B
-    date: 2025-03-26
-    amount_usd_m: 70
-    leads: []
-    investors: []
-    source: latamlist-2021-05
-    confidence: medium
+    investors:
+      - citi-ventures
+      - kaszek
+      - general-catalyst
+    source: gunderson-clara-2025-04
+    confidence: high
   - round: Series B
     date: 2023-04-26
     amount_usd_m: 60
     leads:
       - ggv-capital
-    investors: []
-    source: latamlist-2021-05
-    confidence: medium
+    investors:
+      - acrew-capital
+      - citius
+      - citi-ventures
+      - endeavor-catalyst
+      - ethos-vc
+      - commerce-ventures
+      - goanna-capital
+      - bayhouse-capital
+      - monashees
+      - coatue
+      - picus-capital
+      - dst-global-partners
+      - alter-global
+      - general-catalyst
+    source: techcrunch
+    confidence: high
   - round: Debt
-    date: 2023-03-13
+    date: 2023-03-14
     amount_usd_m: 90
     leads: []
+    investors:
+      - accial-capital
+    source: fintech-global-2023-03
+    confidence: high
+  - round: Series B
+    date: 2021-12-06
+    amount_usd_m: 70
+    leads:
+      - coatue
     investors: []
-    source: latamlist-2021-05
-    confidence: medium
+    source: gunderson-clara-2021-12
+    confidence: high
   - round: Other
-    date: 2021-05-31
+    date: 2021-05-26
     amount_usd_m: 30
     leads: []
-    investors: []
-    source: latamlist-2021-05
-    confidence: medium
+    investors:
+      - dst-global-partners
+      - monashees
+      - general-catalyst
+    source: techcrunch-2021-05
+    confidence: high
 sources:
   clara-com:
     url: https://www.clara.com/
@@ -124,13 +170,48 @@ sources:
     publisher: Clara
     kind: company
     retrieved: 2026-11-18
-  latamlist-2021-05:
-    url: https://news.google.com/rss/search?q=Clara+Mexico+corporate+cards+raises
-    title: Corporate spend management startup Clara raises $30M
+  techcrunch-2021-05:
+    url: https://techcrunch.com/2021/05/26/latam-focused-corporate-spend-startup-clara-raises-30m-months-after-its-last-round
+    title: LatAm-focused corporate spend startup Clara raises $30M months after its last round
+    publisher: TechCrunch
+    kind: press
+    published: 2021-05-26
+    retrieved: 2026-11-29
+  gunderson-clara-2021-12:
+    url: https://www.gunder.com/news/clara-raises-70m-series-b-financing/
+    title: Clara Raises $70M Series B Financing
+    publisher: Gunderson Dettmer
+    kind: press
+    published: 2021-12-06
+    retrieved: 2026-11-29
+  fintech-global-2023-03:
+    url: https://fintech.global/2023/03/14/mexican-fintech-unicorn-clara-secures-debt-line/
+    title: Mexican FinTech unicorn Clara secures debt line
+    publisher: Fintech Global
+    kind: press
+    published: 2023-03-14
+    retrieved: 2026-11-29
+  gunderson-clara-2025-04:
+    url: https://www.gunder.com/en/news-insights/client-news/latin-american-fintech-clara-announces-dollar80-million-financing
+    title: Latin American Fintech Clara Announces $80 Million Financing
+    publisher: Gunderson Dettmer
+    kind: press
+    published: 2025-04-29
+    retrieved: 2026-11-29
+  latamlist-2025-11:
+    url: https://latamlist.com/clara-raises-70m-in-debt/
+    title: Clara raises $70M in debt
     publisher: LatamList
     kind: press
-    published: 2021-05-31
-    retrieved: 2026-11-18
+    published: 2025-11-27
+    retrieved: 2026-11-29
+  gunderson-clara-2026-11:
+    url: https://www.gunder.com/en/news-insights/client-news/clara-raises-dollar105-million-in-equity-and-growth-financing
+    title: Clara Raises $105 Million in Equity and Growth Financing
+    publisher: Gunderson Dettmer
+    kind: press
+    published: 2026-11-10
+    retrieved: 2026-11-29
   techcrunch:
     url: https://techcrunch.com/2023/04/26/spend-management-clara-fintech-latin-america
     title: https://techcrunch.com/2023/04/26/spend-management-clara-fintech-latin-america

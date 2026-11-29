@@ -37,6 +37,8 @@ review:
   - wikidata_name_match
   - wikidata_name_match_would_drop_pre_2016
   - one_liner_truncated
+  - "alt: Series C leads = norwest-venture-partners, citius (old source: https://india.entrepreneur.com/?p=86763); opened Series C page names Norwest as lead only"
+  - "alt: round dates were month-only (2025-09, 2022-03, 2021-06, 2021-03); now the publish dates shown on the opened pages"
   - "note: Also in feed: Series A $11M led by Accel (Mar 2021, YourStory) and Series B $22.5M with General Catalyst and Jungle Ventures (Jun 2021, Entrackr); headlines only. Founded year not found. (https://news.google.com/rss/search?q=CityMall+raises+funding+Accel+Series)"
   - "note: Founders and founding year not stated; CIN U52190HR2020PTC086114 suggests 2020 incorporation but the page does not call it a founding year. (https://citymall.live/about-us)"
   - "note: Total raised ranges $159M-$165M. Series D amount $47M vs $41M CB Insights. Valuation ~ $320M flat, basis not stated. (https://www.cbinsights.com/company/citymall/financials)"
@@ -65,7 +67,7 @@ people:
     confidence: medium
 rounds:
   - round: Series D
-    date: 2025-09
+    date: 2025-09-02
     amount_usd_m: 47
     leads:
       - accel
@@ -76,34 +78,44 @@ rounds:
       - elevation-capital
       - norwest-venture-partners
       - jungle-ventures
-    source: entrackr-vccircle-via-google-news-rss-2025-09
-    confidence: medium
+    source: entrepreneur-india-2025-09
+    confidence: high
   - round: Series C
-    date: 2022-03
+    date: 2022-03-30
     amount_usd_m: 75
     leads:
       - norwest-venture-partners
-      - citius
-    investors: []
-    source: entrepreneur-india-2022-03
-    confidence: medium
-  - round: Series B
-    date: 2021-06
-    amount_usd_m: 22.5
-    leads: []
     investors:
       - general-catalyst
+      - citius
       - jungle-ventures
-    source: entrackr-vccircle-via-google-news-rss-2025-09
-    confidence: medium
+      - accel
+      - waterbridge
+      - elevation-capital
+    source: entrepreneur-india-2022-03
+    confidence: high
+  - round: Series B
+    date: 2021-06-22
+    amount_usd_m: 22.5
+    leads:
+      - general-catalyst
+      - jungle-ventures
+    investors:
+      - accel
+      - elevation-capital
+      - waterbridge
+    source: entrepreneur-india-2021-06
+    confidence: high
   - round: Series A
-    date: 2021-03
+    date: 2021-03-25
     amount_usd_m: 11
     leads:
       - accel
-    investors: []
-    source: entrackr-vccircle-via-google-news-rss-2025-09
-    confidence: medium
+    investors:
+      - elevation-capital
+      - waterbridge
+    source: inc42-2021-03
+    confidence: high
 sources:
   citymall-live:
     url: https://citymall.live/
@@ -116,13 +128,6 @@ sources:
     title: https://citymall.live/about-us
     publisher: CityMall
     kind: company
-    retrieved: 2026-11-18
-  entrackr-vccircle-via-google-news-rss-2025-09:
-    url: https://news.google.com/rss/search?q=CityMall+raises+funding+Accel+Series
-    title: https://news.google.com/rss/search?q=CityMall+raises+funding+Accel+Series
-    publisher: Entrackr / VCCircle (via Google News RSS)
-    kind: press
-    published: 2025-09
     retrieved: 2026-11-18
   selectedfirms:
     url: https://selectedfirms.co/news/meesho-rival-citymall-raises-47m-to-boost-private-label-growth
@@ -137,12 +142,33 @@ sources:
     kind: database
     retrieved: 2026-11-18
   entrepreneur-india-2022-03:
-    url: https://india.entrepreneur.com/?p=86763
-    title: https://india.entrepreneur.com/?p=86763
+    url: https://india.entrepreneur.com/news-and-trends/citymall-raises-75-million-in-series-c-led-by-norwest/423446
+    title: Citymall Raises $75 Million in Series C Led by Norwest Venture Partners
     publisher: Entrepreneur India
     kind: press
-    published: 2022-03
-    retrieved: 2026-11-18
+    published: 2022-03-30
+    retrieved: 2026-11-29
+  entrepreneur-india-2025-09:
+    url: https://india.entrepreneur.com/news-and-trends/accel-leads-usd-47-mn-investment-in-citymall/496598
+    title: Accel Leads USD 47 Mn Investment in CityMall
+    publisher: Entrepreneur India
+    kind: press
+    published: 2025-09-02
+    retrieved: 2026-11-29
+  entrepreneur-india-2021-06:
+    url: https://india.entrepreneur.com/finance/citymall-raises-225-mn-in-series-b-funding-led-by-general/375286
+    title: CityMall Raises $22.5 Mn In Series B Funding Led By General Catalyst And Jungle Ventures
+    publisher: Entrepreneur India
+    kind: press
+    published: 2021-06-22
+    retrieved: 2026-11-29
+  inc42-2021-03:
+    url: https://inc42.com/buzz/citymall-bags-11-mn-series-a-to-expand-social-commerce-base
+    title: CityMall Bags $11 Mn Series A To Expand Social Commerce Base
+    publisher: Inc42
+    kind: press
+    published: 2021-03-25
+    retrieved: 2026-11-29
   general-catalyst:
     url: https://generalcatalyst.com/stories/our-investment-in-citymall-community-group-buying
     title: https://generalcatalyst.com/stories/our-investment-in-citymall-community-group-buying
