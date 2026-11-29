@@ -39,6 +39,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_truncated
+  - "alt: 2022-03-14 round label = Other, amount = 30 (old source: https://news.google.com/rss/search?q=House+Rx+medically+integrated+dispensing+raised); HIT Consultant page says $25M new financing, Series A, total funding $30M."
+  - "note: removed duplicate Other 2025-11-12 $55M round (Samuel 2026-11-29): same event as the Series B, only source was a Google News search. Series B $55M is described as equity and debt with no split. (https://www.citybiz.co/article/771030/house-rx-raises-55-million-in-series-b-led-by-nea-and-town-hall-ventures/)"
   - "note: Founding year not found on houserx.com/about (names Ogi Kavazovic CEO & Co-Founder); investors for both rounds not in feed. (https://www.houserx.com/about)"
   - "note: Founded year and HQ not stated on company pages; no other source reachable this session. (https://www.houserx.com/about)"
   - "note: $55M = $35M equity + $25M debt per search summary (sums to $60M; reported as stated). (https://pulse2.com/house-rx-raises-55-million-to-accelerate-ai-based-in-clinic-pharmacy-expansion)"
@@ -75,13 +77,6 @@ people:
     source: hit-consultant
     confidence: medium
 rounds:
-  - round: Other
-    date: 2025-11-12
-    amount_usd_m: 55
-    leads: []
-    investors: []
-    source: pr-newswire-2022-03
-    confidence: medium
   - round: Series B
     date: 2025-11-12
     amount_usd_m: 55
@@ -94,27 +89,21 @@ rounds:
       - bessemer-venture-partners
       - silicon-valley-bank
     source: citybiz
-    confidence: medium
-  - round: Other
+    confidence: high
+  - round: Series A
     date: 2022-03-14
-    amount_usd_m: 30
-    leads: []
+    amount_usd_m: 25
+    leads:
+      - bessemer-venture-partners
     investors: []
-    source: pr-newswire-2022-03
-    confidence: medium
+    source: hit-consultant
+    confidence: high
 sources:
   houserx-com:
     url: https://www.houserx.com/
     title: House Rx — one-liner source
     publisher: houserx.com
     kind: company
-    retrieved: 2026-11-18
-  pr-newswire-2022-03:
-    url: https://news.google.com/rss/search?q=House+Rx+medically+integrated+dispensing+raised
-    title: House Rx Secures $30 Million in Financing to Improve the Specialty Pharmacy Experience for Patients and Their Care Teams
-    publisher: PR Newswire
-    kind: press
-    published: 2022-03-14
     retrieved: 2026-11-18
   house-rx:
     url: https://www.houserx.com/about

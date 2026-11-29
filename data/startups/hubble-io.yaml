@@ -30,6 +30,9 @@ found_via:
     retrieved: 2026-11-17
 review:
   - wikidata_name_match
+  - "alt: Sept 2022 $5M round leads = none, investors = multicoin-capital (old source: https://news.google.com/rss/search?q=Hubble+Protocol+Solana+raises)"
+  - "alt: Seed date = 2021-12, investors = spartan (old source: https://cointelegraph.com/press-releases/hubble-nets-36m-funding-to-develop-solanas-defi-and-stablecoin-hub)"
+  - "note: Sept 2022 round called a strategic round by The Block, recorded as Other; Jan 2022 $10M round has no label on CoinDesk. Investor CMS named on all three pages not added, firm ambiguous with CMS Holdings. (https://www.theblock.co/news/markets/2022-09-08-hubble-protocol-raises-5-million-in-a-strategic-round-led-by-multicoin-capital-168543)"
   - "note: Founding year not found. app.hubbleprotocol.io returned only a title. (https://app.hubbleprotocol.io/borrow)"
   - "note: Existing file lists a $10M Jan 2022 round (CoinDesk) separate from the $3.6M Dec 2021 pre-IDO round; search summary says $5M round brought total to $15M. (https://www.coindesk.com/business/2022/01/18/solana-based-defi-project-hubble-protocol-raises-10m/)"
   - "note: Founded year not stated in any result; one profile says project initiated 2021 by Marius Ciubotariu, not recorded. (https://solanacompass.com/learn/Lightspeed/kamino-20-building-solanas-economic-hub-marius-ciubotariu-mark-hull)"
@@ -56,20 +59,41 @@ rounds:
   - round: Other
     date: 2022-09-08
     amount_usd_m: 5
-    leads: []
-    investors:
+    leads:
       - multicoin-capital
-    source: yahoo-finance-2022-01
-    confidence: medium
+    investors:
+      - defiance-capital
+      - delphi-digital
+      - digital-currency-group
+      - crypto-com-capital
+      - parafi-capital
+      - jump-capital
+      - decentral-park-capital
+      - spartan-group
+      - defi-alliance
+      - mechanism-capital
+    source: the-block
+    confidence: high
   - round: Other
     date: 2022-01-18
     amount_usd_m: 10
     leads: []
-    investors: []
-    source: yahoo-finance-2022-01
-    confidence: medium
+    investors:
+      - three-arrows-capital
+      - defiance-capital
+      - delphi-digital
+      - digital-currency-group
+      - crypto-com-capital
+      - parafi-capital
+      - jump-capital
+      - decentral-park-capital
+      - spartan-group
+      - defi-alliance
+      - mechanism-capital
+    source: coindesk-2022-01
+    confidence: high
   - round: Seed
-    date: 2021-12
+    date: 2021-12-16
     amount_usd_m: 3.6
     leads: []
     investors:
@@ -77,10 +101,13 @@ rounds:
       - jump-capital
       - three-arrows-capital
       - defiance-capital
-      - spartan
+      - spartan-group
       - mechanism-capital
-    source: cointelegraph-press-release-2021-12
-    confidence: medium
+      - defi-alliance
+      - decentral-park-capital
+      - digital-strategies
+    source: yahoo-finance-2021-12
+    confidence: high
 sources:
   app-hubbleprotocol-io:
     url: https://app.hubbleprotocol.io/borrow
@@ -94,31 +121,32 @@ sources:
     publisher: Decrypt (via Google News)
     kind: press
     retrieved: 2026-11-18
-  yahoo-finance-2022-01:
-    url: https://news.google.com/rss/search?q=Hubble+Protocol+Solana+raises
+  coindesk-2022-01:
+    url: https://www.coindesk.com/business/2022/01/18/solana-based-defi-project-hubble-protocol-raises-10m/
     title: Solana-Based DeFi Project Hubble Protocol Raises $10M
-    publisher: Yahoo Finance
+    publisher: CoinDesk
     kind: press
     published: 2022-01-18
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  yahoo-finance-2021-12:
+    url: https://finance.yahoo.com/news/hubble-protocol-nets-3-6m-114200803.html
+    title: Hubble Protocol Nets $3.6M Seed Funding from Delphi Digital, Three Arrows Capital & Others to Develop Solana's DeFi and Stablecoin Hub
+    publisher: Yahoo Finance
+    kind: press
+    published: 2021-12-16
+    retrieved: 2026-11-29
   the-block:
     url: https://www.theblock.co/news/markets/2022-09-08-hubble-protocol-raises-5-million-in-a-strategic-round-led-by-multicoin-capital-168543
-    title: https://www.theblock.co/news/markets/2022-09-08-hubble-protocol-raises-5-million-in-a-strategic-round-led-by-multicoin-capital-168543
+    title: Hubble Protocol raises $5 million in a strategic round led by Multicoin Capital
     publisher: The Block
     kind: press
-    retrieved: 2026-11-18
+    published: 2022-09-08
+    retrieved: 2026-11-29
   solana-compass:
     url: https://solanacompass.com/learn/Lightspeed/how-kamino-became-solanas-largest-lending-protocol-marius-ciubotariu
     title: https://solanacompass.com/learn/Lightspeed/how-kamino-became-solanas-largest-lending-protocol-marius-ciubotariu
     publisher: Solana Compass
     kind: press
-    retrieved: 2026-11-18
-  cointelegraph-press-release-2021-12:
-    url: https://cointelegraph.com/press-releases/hubble-nets-36m-funding-to-develop-solanas-defi-and-stablecoin-hub
-    title: Hubble nets $3.6M funding to develop Solana's DeFi and stablecoin hub
-    publisher: Cointelegraph (press release)
-    kind: press
-    published: 2021-12
     retrieved: 2026-11-18
   coindesk:
     url: https://hotfix.coindesk.com/business/2022/09/08/hubble-protocol-raises-5m-to-expand-solana-based-defi-protocol

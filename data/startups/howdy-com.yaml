@@ -32,6 +32,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_from_directory
+  - "alt: 2023-01-10 round leads = none, investors = none (old source: https://news.google.com/rss/search?q=Howdy.com+raises+LATAM+engineers)"
+  - "note: PR Newswire body gives total raised $21M versus $18M in headline; $105M valuation has no pre or post basis, not stored on rounds. (https://www.prnewswire.com/news-releases/howdy-extends-series-a-by-5-million-bringing-total-to-18-million-following-a-full-rebrand-301717111.html)"
   - needs description
   - "note: Series A extension of $5M; Series A total $18M. Investors not named in feed. (https://news.google.com/rss/search?q=Howdy.com+raises+LATAM+engineers)"
   - "note: YC page says founded 2018 vs 2021 derived from W21 batch; used 2018. (https://www.ycombinator.com/companies/howdy-com)"
@@ -59,18 +61,20 @@ rounds:
   - round: Series A
     date: 2023-01-10
     amount_usd_m: 5
-    leads: []
-    investors: []
+    leads:
+      - obvious-ventures
+    investors:
+      - greycroft
     source: pr-newswire
-    confidence: medium
+    confidence: high
   - round: Series A
-    date: 2022-08
+    date: "2022-08"
     amount_usd_m: 13
     leads:
       - greycroft
     investors: []
-    source: seedtable
-    confidence: medium
+    source: pr-newswire
+    confidence: high
 programs:
   - program: y-combinator
     batch: W21
@@ -90,11 +94,12 @@ sources:
     kind: database
     retrieved: 2026-11-18
   pr-newswire:
-    url: https://news.google.com/rss/search?q=Howdy.com+raises+LATAM+engineers
+    url: https://www.prnewswire.com/news-releases/howdy-extends-series-a-by-5-million-bringing-total-to-18-million-following-a-full-rebrand-301717111.html
     title: Howdy Extends Series A by $5 Million, Bringing Total to $18 Million Following a Full Rebrand
     publisher: PR Newswire
     kind: press
-    retrieved: 2026-11-18
+    published: 2023-01-10
+    retrieved: 2026-11-29
   caplight:
     url: https://www.caplight.com/company/howdy
     title: https://www.caplight.com/company/howdy
@@ -105,11 +110,5 @@ sources:
     url: https://www.cbinsights.com/company/austin-software/financials
     title: https://www.cbinsights.com/company/austin-software/financials
     publisher: CB Insights
-    kind: database
-    retrieved: 2026-11-26
-  seedtable:
-    url: https://seedtable.com/companies/howdy-com/funding-rounds/series-a-2022-08
-    title: Howdy (Astro) Series A Aug 2022
-    publisher: Seedtable
     kind: database
     retrieved: 2026-11-26
