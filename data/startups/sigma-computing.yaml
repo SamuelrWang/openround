@@ -17,9 +17,13 @@ logo:
   file: logos/startups/sigma-computing.png
   source_url: https://www.sigmacomputing.com/sigma-apple-touch-icon.png
   retrieved: 2026-11-18
-total_raised_usd_m: 560
+valuation_usd_m: 1500
+total_raised_usd_m: 581
 links:
   website: https://www.sigmacomputing.com/
+  x: https://x.com/sigmacomputing
+  linkedin: https://www.linkedin.com/company/sigmacomputing
+  youtube: https://www.youtube.com/@sigmacomputing
 ats:
   type: greenhouse
   board: sigmacomputing
@@ -34,11 +38,19 @@ review:
   - "note: Wikipedia: $1.5B valuation (2025), basis not stated, so left off rounds; Series A 2014 $8M listed there too (not added). (https://en.wikipedia.org/wiki/Sigma_Computing)"
   - "note: Founded 2014 (pre-2016): fails inclusion founding-year rule; Samuel keeps pre-2016 per launch plan. (https://en.wikipedia.org/wiki/Sigma_Computing)"
   - "not promoted: pre-2016 (founded 2014)"
+  - "alt: total_raised_usd_m = 560 (https://en.wikipedia.org/wiki/Sigma_Computing)"
+  - "note: Existing total 560 from Wikipedia; TechCrunch states $581M after Series D and Sigma's Series C release states $381.3M to date (+200 = 581.3). (https://www.sigmacomputing.com/announcements/sigma-raises-200-million-in-series-d-funding)"
+  - "note: Series D valuation stated as 60% above Series C by Sigma's release; $1.5B per TechCrunch. (https://www.sigmacomputing.com/announcements/sigma-raises-200-million-in-series-d-funding)"
+  - "note: Series B 2018 leads: Wikipedia lists Sutter Hill Ventures and Altimeter Capital as investors without naming a lead; existing file recorded both as leads, not confirmed by an opened page. (https://en.wikipedia.org/wiki/Sigma_(analytics_company))"
 field_sources:
   founded: wikipedia
-  total_raised_usd_m: wikipedia
+  total_raised_usd_m: techcrunch-2024-05
+  valuation_usd_m: techcrunch-2024-05
   description: sigma-computing
   hq: wikipedia
+  links.x: sigma-about
+  links.linkedin: sigma-about
+  links.youtube: sigma-about
 people:
   - person: rob-woollen
     role: CTO and Co-founder
@@ -55,22 +67,50 @@ people:
     founder: false
     source: sigma-computing
     confidence: high
+  - person: christina-liu
+    role: CFO
+    founder: false
+    source: sigma-about
+    confidence: high
 rounds:
   - round: Series D
-    date: "2024"
+    date: 2024-05-16
     amount_usd_m: 200
-    leads: []
-    investors: []
-    source: wikipedia
-    confidence: medium
+    valuation_usd_m: 1500
+    valuation_basis: post
+    leads:
+      - spark-capital
+      - avenir-growth
+    investors:
+      - newview-capital
+      - snowflake-ventures
+      - sutter-hill-ventures
+      - d1-capital-partners
+      - xn
+      - altimeter-capital
+    source: sigma-series-d
+    confidence: high
   - round: Series C
-    date: "2021"
+    date: 2021-12-16
     amount_usd_m: 300
     leads:
       - d1-capital-partners
-    investors: []
-    source: wikipedia
-    confidence: medium
+      - xn
+    investors:
+      - sutter-hill-ventures
+      - altimeter-capital
+      - snowflake-ventures
+    source: sigma-series-c
+    confidence: high
+  - round: Series B
+    date: 2019-11-13
+    amount_usd_m: 30
+    leads: []
+    investors:
+      - altimeter-capital
+      - sutter-hill-ventures
+    source: sigma-series-b2
+    confidence: high
   - round: Series B
     date: "2018"
     amount_usd_m: 20
@@ -79,6 +119,13 @@ rounds:
       - altimeter-capital
     investors: []
     source: wikipedia
+    confidence: medium
+  - round: Series A
+    date: "2014"
+    amount_usd_m: 8
+    leads: []
+    investors: []
+    source: wikipedia-2
     confidence: medium
 sources:
   sigmacomputing-com:
@@ -99,3 +146,43 @@ sources:
     publisher: Sigma Computing
     kind: company
     retrieved: 2026-11-18
+  techcrunch-2024-05:
+    url: https://techcrunch.com/2024/05/16/sigma-is-building-a-suite-of-collaborative-data-analytics-tools/
+    title: https://techcrunch.com/2024/05/16/sigma-is-building-a-suite-of-collaborative-data-analytics-tools/
+    publisher: TechCrunch
+    kind: press
+    published: 2024-05-16
+    retrieved: 2026-11-28
+  sigma-about:
+    url: https://www.sigmacomputing.com/about
+    title: https://www.sigmacomputing.com/about
+    publisher: Sigma Computing
+    kind: company
+    retrieved: 2026-11-28
+  sigma-series-d:
+    url: https://www.sigmacomputing.com/announcements/sigma-raises-200-million-in-series-d-funding
+    title: Sigma Raises $200 Million in Series D Funding
+    publisher: Sigma Computing
+    kind: company
+    published: 2024-05-16
+    retrieved: 2026-11-28
+  sigma-series-c:
+    url: https://www.sigmacomputing.com/announcements/sigma-series-c-announcement
+    title: https://www.sigmacomputing.com/announcements/sigma-series-c-announcement
+    publisher: Sigma Computing
+    kind: company
+    published: 2021-12-16
+    retrieved: 2026-11-28
+  sigma-series-b2:
+    url: https://www.sigmacomputing.com/announcements/30-million-in-momentum-driven-finance-round
+    title: https://www.sigmacomputing.com/announcements/30-million-in-momentum-driven-finance-round
+    publisher: Sigma Computing
+    kind: company
+    published: 2019-11-13
+    retrieved: 2026-11-28
+  wikipedia-2:
+    url: https://en.wikipedia.org/wiki/Sigma_(analytics_company)
+    title: https://en.wikipedia.org/wiki/Sigma_(analytics_company)
+    publisher: Wikipedia
+    kind: database
+    retrieved: 2026-11-28
