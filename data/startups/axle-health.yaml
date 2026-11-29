@@ -36,7 +36,8 @@ found_via:
 review:
   - needs description
   - "note: Existing record founded 2021 from YC W21 batch; YC page states 2020. Using 2020. (https://www.ycombinator.com/companies/axle-health)"
-  - "note: Investors not named in feed. (https://news.google.com/rss/search?q=Axle+Health+home+health+scheduling+raised)"
+  - "note: Seed lead unclear: Home Care Magazine says Pear VC led the seed, with TRAC VC leading an additional round; a search summary of HIT Consultant says TRAC VC led. Leads left empty. (https://homecaremag.com/news/axle-health-raises-42m-scale-home-health-care-software-platform)"
+  - "alt: Seed source = y-combinator (YC directory page shows only a headline, no round label or investors); seed date kept 2024-02-22 (headline date), Home Care Magazine is dated 2024-02-27."
   - "note: Existing record says founded 2021 (YC batch year); YC page states 2020; used 2020. Job postings list Santa Monica HQ. (https://www.ycombinator.com/companies/axle-health)"
   - "alt: hq = Los Angeles (https://www.ycombinator.com/companies/axle-health)"
   - "note: Simplify lists 16.8M; Seedtable says Series A brought total to 14.6M. No valuation found. (https://seedtable.com/companies/axle-health/funding-rounds/series-a-2025-05)"
@@ -57,16 +58,22 @@ rounds:
   - round: Series A
     date: 2025-05-22
     amount_usd_m: 10
-    leads: []
-    investors: []
+    leads:
+      - f-prime-capital
+    investors:
+      - y-combinator
+      - pear-vc
+      - lightbank
     source: pr-newswire
-    confidence: medium
+    confidence: high
   - round: Seed
     date: 2024-02-22
     amount_usd_m: 4.2
     leads: []
-    investors: []
-    source: y-combinator
+    investors:
+      - pear-vc
+      - trac-vc
+    source: homecaremag-2024-02
     confidence: medium
 programs:
   - program: y-combinator
@@ -93,11 +100,19 @@ sources:
     kind: database
     retrieved: 2026-11-18
   pr-newswire:
-    url: https://news.google.com/rss/search?q=Axle+Health+home+health+scheduling+raised
-    title: Axle Health Secures $10M in Series A Financing (PR Newswire via Google News)
+    url: https://www.prnewswire.com/news-releases/axle-health-secures-10m-in-series-a-financing-to-revolutionize-home-health-operations-302462151.html
+    title: Axle Health Secures $10M in Series A Financing to Revolutionize Home Health Operations
     publisher: PR Newswire
     kind: press
-    retrieved: 2026-11-18
+    published: 2025-05-22
+    retrieved: 2026-11-29
+  homecaremag-2024-02:
+    url: https://homecaremag.com/news/axle-health-raises-42m-scale-home-health-care-software-platform
+    title: Axle Health raises $4.2M to scale home health care software platform
+    publisher: Home Care Magazine
+    kind: press
+    published: 2024-02-27
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/axle-health/financials
     title: https://www.cbinsights.com/company/axle-health/financials

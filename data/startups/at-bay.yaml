@@ -31,6 +31,8 @@ found_via:
     url: https://lsvp.com/companies/
     retrieved: 2026-11-17
 review:
+  - "alt: Series D date = 2021-07-27 (old source: https://news.google.com/rss/search?q=At-Bay+cyber+insurance+raises); Series B date = 2020-02-20; Series A date = 2018-05-10, leads = khosla-ventures; Series B leads = [], investors = munich-re-ventures"
+  - "note: Series C investor list not named on opened press release page (https://www.at-bay.com/press-releases/closing-series-c/); kept from earlier record."
   - "note: Series D $1.35B valuation (Reuters/Business Wire/Globes, Jul 2021) with no pre/post stated. (https://news.google.com/rss/search?q=At-Bay+cyber+insurance+raises)"
   - "note: Possible Munich Re acquisition of At-Bay (about $575M, Aug 2026) appears in news feed; status may be acquired, verify. (https://news.google.com/rss/search?q=At-Bay+cyber+insurance+raises)"
   - "note: Munich Re agreed to acquire At-Bay at $575M enterprise value (reported 2026-08-19), closing expected Q1 2027; status acquired pending close. (https://www.reinsurancene.ws/munich-re-agrees-to-acquire-cyber-insurtech-at-bay-in-575m-deal/)"
@@ -59,15 +61,25 @@ rounds:
     date: 2021-10-14
     amount_usd_m: 20
     leads: []
-    investors: []
-    source: calcalist-2017-11
+    investors:
+      - ion-crossover-partners
+    source: securityweek-series-d-ext
     confidence: medium
   - round: Series D
-    date: 2021-07-27
+    date: 2021-07-28
     amount_usd_m: 185
-    leads: []
-    investors: []
-    source: calcalist-2017-11
+    leads:
+      - icon-ventures
+      - lightspeed-venture-partners
+    investors:
+      - khosla-ventures
+      - m12
+      - acrew-capital
+      - qumra-capital
+      - munich-re-ventures
+      - shlomo-kramer
+      - glilot-capital
+    source: securityweek-series-d
     confidence: medium
     valuation_usd_m: 1350
     valuation_basis: post
@@ -86,26 +98,35 @@ rounds:
     confidence: high
     amount_usd_m: 34
   - round: Series B
-    date: 2020-02-20
+    date: 2020-02-21
     amount_usd_m: 34
-    leads: []
-    investors:
+    leads:
+      - acrew-capital
       - munich-re-ventures
-    source: calcalist-2017-11
+    investors:
+      - khosla-ventures
+      - lightspeed-venture-partners
+      - shlomo-kramer
+    source: fintech-global-series-b
     confidence: medium
   - round: Series A
-    date: 2018-05-10
+    date: 2018-05-09
     amount_usd_m: 13
     leads:
       - khosla-ventures
+      - lightspeed-venture-partners
+      - shlomo-kramer
     investors: []
-    source: calcalist-2017-11
+    source: insurance-journal-series-a
     confidence: medium
   - round: Seed
     date: 2017-11-19
     amount_usd_m: 6
-    leads: []
-    investors: []
+    leads:
+      - lightspeed-venture-partners
+    investors:
+      - shlomo-kramer
+      - localglobe
     source: calcalist-2017-11
     confidence: medium
 sources:
@@ -122,12 +143,40 @@ sources:
     kind: company
     retrieved: 2026-11-18
   calcalist-2017-11:
-    url: https://news.google.com/rss/search?q=At-Bay+cyber+insurance+raises
+    url: https://www.calcalistech.com/ctech/articles/0,7340,L-3725354,00.html
     title: Cyber Insurance Startup At-Bay Raises $6 Million
     publisher: Calcalist
-    kind: feed
+    kind: press
     published: 2017-11-19
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  securityweek-series-d:
+    url: https://www.securityweek.com/cyber-insurance-firm-bay-raises-185-million-135-billion-valuation
+    title: Cyber Insurance Firm At-Bay Raises $185 Million at $1.35 Billion Valuation
+    publisher: SecurityWeek
+    kind: press
+    published: 2021-07-28
+    retrieved: 2026-11-29
+  securityweek-series-d-ext:
+    url: https://www.securityweek.com/cyber-insurance-firm-bay-announces-20-million-series-d-extension
+    title: Cyber Insurance Firm At-Bay Announces $20 Million Series D Extension
+    publisher: SecurityWeek
+    kind: press
+    published: 2021-10-14
+    retrieved: 2026-11-29
+  fintech-global-series-b:
+    url: https://fintech.global/2020/02/21/cyber-insurance-startup-at-bay-collects-34m-in-its-series-b/
+    title: Cyber insurance startup At-Bay collects $34m in its Series B
+    publisher: FinTech Global
+    kind: press
+    published: 2020-02-21
+    retrieved: 2026-11-29
+  insurance-journal-series-a:
+    url: https://www.insurancejournal.com/news/national/2018/05/09/488738.htm
+    title: At-Bay Series A $13M
+    publisher: Insurance Journal
+    kind: press
+    published: 2018-05-09
+    retrieved: 2026-11-29
   reinsurance-news-2026-08:
     url: https://www.reinsurancene.ws/munich-re-agrees-to-acquire-cyber-insurtech-at-bay-in-575m-deal/
     title: https://www.reinsurancene.ws/munich-re-agrees-to-acquire-cyber-insurtech-at-bay-in-575m-deal/

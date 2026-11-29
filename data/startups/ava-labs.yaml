@@ -35,8 +35,11 @@ found_via:
     url: https://initialized.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "note: removed 2022-04 $350M round (Samuel 2026-11-29): Decrypt reports it only as sought, citing an unconfirmed Bloomberg report; no completed raise on an opened page. (https://decrypt.co/97814?amp=1)"
   - "note: No page opened states founding year; Wikipedia says founded after May 2018 whitepaper. Left empty. (https://en.wikipedia.org/wiki/Avalanche_(blockchain_platform))"
   - "note: $5.25B valuation, pre/post not stated. RSS dates this item 2023-09-23; Bloomberg 2022-04-13 and Crypto Times 2022-04-15 suggest April 2022, used here. Blockworks 2026-03-05: reportedly new raise at $5.25B. (https://news.google.com/rss/search?q=Ava+Labs+raised+funding)"
+  - "alt: round = Series A, date = 2019-01 (old source: https://startupintros.com/news/ava-labs-series-a-2019-01); CoinDesk 2019-05-16 states $6M undisclosed round in February with no label, so label set to Other."
+  - "note: 2022-04 $350M round: Decrypt (2022-04-14) reports it as Bloomberg-sourced, unconfirmed by the company, no investors named; kept at low confidence. (https://decrypt.co/97814?amp=1)"
   - "note: Wikipedia attributes this private AVAX sale to the Avalanche Foundation, not Ava Labs; reported as led by Polychain Capital and Three Arrows Capital. Also a July 2020 public sale of $42M. (https://en.wikipedia.org/wiki/Avalanche_(blockchain_platform))"
   - "note: Founding year and HQ not stated on opened pages (Wikipedia: no founding year; says AVAX protocol first described May 2018). (https://en.wikipedia.org/wiki/Ava_Labs)"
   - "note: Wikipedia: two unnamed doctoral students co-founded with Sirer; not named on opened pages. (https://en.wikipedia.org/wiki/Ava_Labs)"
@@ -44,7 +47,7 @@ review:
   - "note: A directory lists a Manhattan address (New York, NY 10036); Brooklyn per a 2020 CoinDesk-syndicated article. (https://www.realworkfromanywhere.com/company/Ava%20Labs)"
   - "note: ZoomInfo $292.5M; PitchBook $356M (https://pitchbook.com/profiles/company/267522-40)"
 field_sources:
-  valuation_usd_m: coinmarketcap-via-google-news-rss
+  valuation_usd_m: decrypt
   description: wikipedia
   links.x: avalabs-org
   links.linkedin: avalabs-org
@@ -79,28 +82,27 @@ people:
     confidence: medium
 rounds:
   - round: Other
-    date: 2022-04
-    amount_usd_m: 350
-    leads: []
-    investors: []
-    source: coinmarketcap-via-google-news-rss
-    confidence: medium
-  - round: Other
     date: 2021-09
     amount_usd_m: 230
     leads:
       - polychain-capital
       - three-arrows-capital
     investors: []
-    source: wikipedia-2021-09
-    confidence: medium
-  - round: Series A
-    date: 2019-01
+    source: decrypt
+    confidence: high
+  - round: Other
+    date: 2019-02
     amount_usd_m: 6
     leads: []
-    investors: []
-    source: startupintros
-    confidence: medium
+    investors:
+      - andreessen-horowitz
+      - polychain-capital
+      - balaji-srinivasan
+      - metastable
+      - initialized-capital
+      - ramtin-naimi
+    source: coindesk-2019-05
+    confidence: high
 sources:
   avalabs-org:
     url: https://www.avalabs.org/
@@ -108,24 +110,11 @@ sources:
     publisher: avalabs.org
     kind: company
     retrieved: 2026-11-18
-  coinmarketcap-via-google-news-rss:
-    url: https://news.google.com/rss/search?q=Ava+Labs+raised+funding
-    title: Ava Labs Raises $350 Million at a $5.25 Billion Valuation
-    publisher: CoinMarketCap (via Google News RSS)
-    kind: feed
-    retrieved: 2026-11-18
   wikipedia:
     url: https://en.wikipedia.org/wiki/Ava_Labs
     title: https://en.wikipedia.org/wiki/Ava_Labs
     publisher: Wikipedia
     kind: database
-    retrieved: 2026-11-18
-  wikipedia-2021-09:
-    url: https://en.wikipedia.org/wiki/Avalanche_(blockchain_platform)
-    title: Avalanche (blockchain platform)
-    publisher: Wikipedia
-    kind: database
-    published: 2021-09
     retrieved: 2026-11-18
   ava-labs:
     url: https://www.avalabs.org/team
@@ -145,12 +134,13 @@ sources:
     publisher: CoinDesk (syndicated)
     kind: press
     retrieved: 2026-11-18
-  startupintros:
-    url: https://startupintros.com/news/ava-labs-series-a-2019-01
-    title: Series A funding round for Ava Labs raising $6M in January 2019
-    publisher: startupintros
-    kind: database
-    retrieved: 2026-11-18
+  coindesk-2019-05:
+    url: https://www.coindesk.com/markets/2019/05/16/ava-labs-exits-stealth-launches-blockchain-testnet-based-on-avalanche-protocol
+    title: Ava Labs exits stealth, launches blockchain testnet based on Avalanche protocol
+    publisher: CoinDesk
+    kind: press
+    published: 2019-05-16
+    retrieved: 2026-11-29
   decrypt:
     url: https://decrypt.co/97814?amp=1
     title: https://decrypt.co/97814?amp=1
