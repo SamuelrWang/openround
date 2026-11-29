@@ -40,7 +40,10 @@ review:
   - "note: Founding year not found on any opened page (collective.com home/about, Pulse 2.0, news feed). Founder: Hooman Radfar (co-founder and CEO). Legal entity Collective Hub, Inc. (https://pulse2.com/collective-raises-100-million-to-build-ai-financial-os-for-solo-businesses/)"
   - "note: GetLatka estimates ~$102M raised (estimate, not used). (https://news.google.com/rss/search?q=Collective.com+raises+funding+self-employed)"
   - "note: Founding year and HQ not stated on collective.com or the Pulse 2.0 article; left empty. (https://pulse2.com/collective-raises-100-million-to-build-ai-financial-os-for-solo-businesses/)"
-  - "note: $60M is a growth facility (debt) from General Catalyst Customer Value Fund, classed Other. (https://www.fintechfutures.com/venture-capital-funding/collective-scores-100m-in-equity-and-debt)"
+  - "note: $60M is a growth facility from General Catalyst Customer Value Fund; page does not call it debt or loan, so label Other (was Debt). (https://pulse2.com/collective-raises-100-million-to-build-ai-financial-os-for-solo-businesses/)"
+  - "note: removed Other 2026-10-29 $60M round (Samuel 2026-11-29): duplicate of the $60M growth facility; only source was a page that could not be opened (fintechfutures, HTTP 403)."
+  - "alt: Series A investors = expa, qed-investors, gradient-ventures (old source: https://news.google.com/rss/search?q=Collective.com+raises+funding+self-employed); TechCrunch 2021 page names only General Catalyst (lead), Sound Ventures and angels, not added (identity unverified)."
+  - "alt: 2023-07 round leads = [] (old source: https://news.google.com/rss/search?q=Collective.com+raises+funding+self-employed)"
   - "note: Earlier: $8.65M seed Sep 2020, $20M Series A May 2021, $50M Jul 2023 per search summary. (https://finsmes.com/2023/07/collective-raises-50m-in-funding.html)"
   - "note: Founders per search: Ugur Kaner, Bugra Akcay, Hooman Radfar. (https://aiweekly.co/alerts/collective-lands-100m-to-run-solo-business-finance-with-ai)"
   - "note: Clay lists a different founder set (adds Morgan McKendry); treated as unreliable. (https://clay.com/dossier/collective-funding)"
@@ -82,7 +85,7 @@ rounds:
       - sempervirens
     source: pulse-2-0
     confidence: high
-  - round: Debt
+  - round: Other
     date: 2026-10-30
     amount_usd_m: 60
     leads: []
@@ -91,32 +94,28 @@ rounds:
     source: pulse-2-0
     confidence: high
   - round: Other
-    date: 2026-10-29
-    amount_usd_m: 60
-    leads:
-      - general-catalyst
-    investors: []
-    source: fintech-futures-2026-10
-    confidence: medium
-  - round: Other
     date: 2023-07-11
     amount_usd_m: 50
-    leads: []
+    leads:
+      - gradient-ventures
+      - innovius-capital
+      - the-general-partnership
+      - general-catalyst
+      - qed-investors
+      - expa
+      - better-tomorrow-ventures
     investors: []
     source: techcrunch-2023-07
-    confidence: medium
+    confidence: high
   - round: Series A
     date: 2021-05-12
     amount_usd_m: 20
-    leads: []
-    investors:
+    leads:
       - general-catalyst
+    investors:
       - sound-ventures
-      - expa
-      - qed-investors
-      - gradient-ventures
-    source: techcrunch-2023-07
-    confidence: medium
+    source: techcrunch-2021-05
+    confidence: high
 sources:
   collective-com:
     url: https://www.collective.com/
@@ -131,12 +130,19 @@ sources:
     kind: press
     retrieved: 2026-11-18
   techcrunch-2023-07:
-    url: https://news.google.com/rss/search?q=Collective.com+raises+funding+self-employed
+    url: https://techcrunch.com/2023/07/11/collective-a-financial-management-platform-for-freelancers-raises-50m
     title: Collective, a financial management platform for freelancers, raises $50M
     publisher: TechCrunch
-    kind: feed
+    kind: press
     published: 2023-07-11
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  techcrunch-2021-05:
+    url: https://techcrunch.com/2021/05/12/collective-a-back-office-for-the-self-employed-raises-20m-from-ashton-kutchers-vc
+    title: "Collective, a back office for the self-employed, raises $20M from Ashton Kutcher's VC"
+    publisher: TechCrunch
+    kind: press
+    published: 2021-05-12
+    retrieved: 2026-11-29
   traded:
     url: https://traded.co/vc/deal/collective-secures-100-million-in-series-b-funding-co-led-by-general-catalyst-and-qed-investors/
     title: https://traded.co/vc/deal/collective-secures-100-million-in-series-b-funding-co-led-by-general-catalyst-and-qed-investors/
@@ -148,13 +154,6 @@ sources:
     title: https://www.fintechfutures.com/venture-capital-funding/collective-scores-100m-in-financing
     publisher: FinTech Futures
     kind: press
-    retrieved: 2026-11-18
-  fintech-futures-2026-10:
-    url: https://www.fintechfutures.com/venture-capital-funding/collective-scores-100m-in-equity-and-debt
-    title: https://www.fintechfutures.com/venture-capital-funding/collective-scores-100m-in-equity-and-debt
-    publisher: FinTech Futures
-    kind: press
-    published: 2026-10-29
     retrieved: 2026-11-18
   startup-researcher:
     url: https://www.startupresearcher.com/news/collective-secures-usd100-million-to-expand-ai-financial-services

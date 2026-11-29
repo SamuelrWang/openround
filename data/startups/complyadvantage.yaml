@@ -31,6 +31,10 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: Headline dates conflict: FinTech Futures item dated 2025-03-30 and ComplyAdvantage items dated 2021-11-26 both read $50M; feed dates are unreliable and may be republications of the 2020 round. Treat 2025 and 2021 $50M items as unconfirmed duplicates. Reported total $88.2M (GetLatka headline). (https://news.google.com/rss/search?q=ComplyAdvantage+raises+funding)"
+  - "note: removed Series C 2025-03-30 $50M round (Samuel 2026-11-29): only source was a Google News search, no opened page confirmed it (duplicate of the 2020 Series C)."
+  - "alt: Series C 2020 date = 2020-07-28, leads = [] with Ontario Teachers as plain investor (old source: https://news.google.com/rss/search?q=ComplyAdvantage+raises+funding)"
+  - "alt: 2019 round label = Other, date = 2019-01-30 (old source: https://news.google.com/rss/search?q=ComplyAdvantage+raises+funding)"
+  - "alt: 2021-05 round investor = goldman-sachs (old source: https://news.google.com/rss/search?q=ComplyAdvantage+raises+funding); page says Goldman Sachs Growth Equity"
   - "note: Founding year not stated on about page; founder Charles Delingpole; investors listed on about page: Balderton, Index Ventures, Ontario Teachers', Goldman Sachs, a16z. Feed lists a 2015 Crunchbase profile and 2016 raise, suggesting pre-2016 founding. (https://complyadvantage.com/about-us/)"
   - "note: Founding year and HQ not found on opened pages; Wikipedia fetches returned 404."
   - "note: Founded 2014 per Tech.eu; founded before 2016 so fails the founded >=2016 rule. (https://tech.eu/brief/complyadvantage-series-c/)"
@@ -55,44 +59,39 @@ people:
     confidence: low
 rounds:
   - round: Series C
-    date: 2025-03-30
-    amount_usd_m: 50
-    leads: []
-    investors: []
-    source: complyadvantage-2021-05
-    confidence: medium
-  - round: Series C
     date: 2021-05-20
     amount_usd_m: 20
-    leads: []
-    investors:
-      - goldman-sachs
-    source: complyadvantage-2021-05
-    confidence: medium
+    leads:
+      - goldman-sachs-growth-equity
+    investors: []
+    source: fintech-global-2021-05
+    confidence: high
   - round: Series C
-    date: 2020-07-28
+    date: 2020-07-27
     amount_usd_m: 50
-    leads: []
-    investors:
+    leads:
       - ontario-teachers-pension-plan
+    investors:
       - index-ventures
       - balderton-capital
-    source: complyadvantage-2021-05
-    confidence: medium
-  - round: Other
-    date: 2019-01-30
+    source: otpp-2020-07
+    confidence: high
+  - round: Series B
+    date: 2019-01-31
     amount_usd_m: 30
-    leads: []
+    leads:
+      - index-ventures
     investors: []
-    source: complyadvantage-2021-05
-    confidence: medium
+    source: fintech-global-2019-01
+    confidence: high
   - round: Series A
     date: 2016-10-13
     amount_usd_m: 8.2
-    leads: []
+    leads:
+      - balderton-capital
     investors: []
-    source: business-wire-2016-10
-    confidence: medium
+    source: techcrunch-2016-10
+    confidence: high
 sources:
   complyadvantage-com:
     url: https://complyadvantage.com/
@@ -106,13 +105,34 @@ sources:
     publisher: ComplyAdvantage
     kind: company
     retrieved: 2026-11-18
-  complyadvantage-2021-05:
-    url: https://news.google.com/rss/search?q=ComplyAdvantage+raises+funding
-    title: ComplyAdvantage Extends Series C Round To $70 Million With New Goldman Sachs Investment
-    publisher: ComplyAdvantage
-    kind: feed
+  fintech-global-2021-05:
+    url: https://fintech.global/2021/05/20/complyadvantage-boosts-market-consolidation-with-70m-series-c/
+    title: ComplyAdvantage boosts market consolidation with $70m Series C
+    publisher: FinTech Global
+    kind: press
     published: 2021-05-20
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  otpp-2020-07:
+    url: https://www.otpp.com/news/article/a/1118918
+    title: https://www.otpp.com/news/article/a/1118918
+    publisher: Ontario Teachers' Pension Plan
+    kind: company
+    published: 2020-07-27
+    retrieved: 2026-11-29
+  fintech-global-2019-01:
+    url: https://fintech.global/2019/01/31/complyadvantage-raises-30m-in-series-b-round-rebrands-as-mimiro/
+    title: ComplyAdvantage raises $30m in Series B round, rebrands as Mimiro
+    publisher: FinTech Global
+    kind: press
+    published: 2019-01-31
+    retrieved: 2026-11-29
+  techcrunch-2016-10:
+    url: https://techcrunch.com/2016/10/13/complyadvantage
+    title: https://techcrunch.com/2016/10/13/complyadvantage
+    publisher: TechCrunch
+    kind: press
+    published: 2016-10-13
+    retrieved: 2026-11-29
   tech-eu:
     url: https://tech.eu/brief/complyadvantage-series-c/
     title: https://tech.eu/brief/complyadvantage-series-c/
@@ -124,11 +144,4 @@ sources:
     title: https://theglobalcity.uk/insights/case-studies/complyadvantage
     publisher: The Global City
     kind: press
-    retrieved: 2026-11-18
-  business-wire-2016-10:
-    url: https://businesswire.com/news/home/20161013005280/en/RegTech-Firm-ComplyAdvantage-Raises-8.2-Million-Series
-    title: RegTech Firm ComplyAdvantage Raises 8.2 Million Series
-    publisher: Business Wire
-    kind: press
-    published: 2016-10-13
     retrieved: 2026-11-18

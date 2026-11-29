@@ -35,6 +35,7 @@ review:
   - "note: YC page says founded 2021; data file has 2022 from batch year. (https://www.ycombinator.com/companies/cofactr)"
   - "note: AlleyWatch headline 2024-12-16 says $17.2M. Investors not seen; YC page names Bain Capital Ventures as backer without round attribution. (https://news.google.com/rss/search?q=Cofactr+raises)"
   - "note: Record has founded 2022 from batch year; YC page states 2021. (https://www.ycombinator.com/companies/cofactr)"
+  - "alt: Series A amount_usd_m = 17 (old source: https://news.google.com/rss/search?q=Cofactr+raises)"
   - "note: Other aggregators differ: Clay $28.35M, Startup Intros $23M, ZoomInfo $17M (https://www.clay.com/dossier/cofactr-funding)"
 field_sources:
   founded: y-combinator
@@ -57,11 +58,16 @@ people:
 rounds:
   - round: Series A
     date: 2024-12-12
-    amount_usd_m: 17
-    leads: []
-    investors: []
-    source: business-wire-via-google-news-2024-12
-    confidence: medium
+    amount_usd_m: 17.2
+    leads:
+      - bain-capital-ventures
+    investors:
+      - y-combinator
+      - floating-point
+      - broom-ventures
+      - dnx-ventures
+    source: dronelife-2024-12
+    confidence: high
 programs:
   - program: y-combinator
     batch: W22
@@ -86,13 +92,13 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  business-wire-via-google-news-2024-12:
-    url: https://news.google.com/rss/search?q=Cofactr+raises
-    title: "Google News: Cofactr announces a $17M Series A (Business Wire, 2024-12-12)"
-    publisher: Business Wire via Google News
+  dronelife-2024-12:
+    url: https://dronelife.com/2024/12/12/cofactr-secures-17m-to-address-supply-chain-challenges-in-hardware-manufacturing/
+    title: Cofactr secures $17M to address supply chain challenges in hardware manufacturing
+    publisher: DroneLife
     kind: press
     published: 2024-12-12
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/cofactr-1/financials
     title: https://www.cbinsights.com/company/cofactr-1/financials

@@ -38,6 +38,7 @@ review:
   - category_unsure
   - "note: Founders and founding year not found; investors not named in feed headlines. Series A press release on PR Newswire dated 2026-03-18. (https://news.google.com/rss/search?q=Condor+Software+clinical+trial+finance+raises)"
   - "note: No founders or founding year found on site or news feed. (https://condorsoftware.com/)"
+  - "alt: Series A leads = [] with insight-partners as plain investor (old source: https://news.google.com/rss/search?q=Condor+Software+clinical+trial+finance+raises)"
   - "alt: hq = San Diego (https://condorsoftware.com/)"
   - "note: Company blog says started five years ago (~2021) vs CB Insights 2020. Series A led by Insight Partners. (https://condorsoftware.com/blog/better-visibility-better-decisions-better-outcomes-unveiling-our-24-million-series-a-funding-round)"
   - "note: Caplight lists founding year 2022; most sources 2020. (https://www.caplight.com/company/condorsoftware)"
@@ -66,30 +67,23 @@ rounds:
   - round: Series A
     date: 2026-03-18
     amount_usd_m: 24
-    leads: []
-    investors:
+    leads:
       - insight-partners
+    investors:
       - felicis
       - 645-ventures
       - pamir-ventures
       - snr-ventures
       - prebys-ventures
       - bramalea-partners
-    source: pr-newswire-2026-03
-    confidence: medium
+    source: insight-partners
+    confidence: high
 sources:
   condorsoftware-com:
     url: https://condorsoftware.com/
     title: Condor — one-liner source
     publisher: condorsoftware.com
     kind: company
-    retrieved: 2026-11-18
-  pr-newswire-2026-03:
-    url: https://news.google.com/rss/search?q=Condor+Software+clinical+trial+finance+raises
-    title: Condor Software Raises $24 Million Series A Funding to Build the First Financial Intelligence Platform for Life Sciences
-    publisher: PR Newswire
-    kind: press
-    published: 2026-03-18
     retrieved: 2026-11-18
   cb-insights:
     url: https://www.cbinsights.com/company/condor-software

@@ -35,6 +35,8 @@ review:
   - "note: Founded year varies: 2017 most common; others cite 2015 or 2016. Contractbook's own blog post dated 2022-05-30 conflicts with 2021 date; aggregator says Aug 2023 (likely wrong). (https://contractbook.com/blog/contractbook-announce-our-30-million-series-b-to-lead-a-revolt-against-pdfs)"
   - "note: Founded year conflict: Tech.eu 2015 used; jobicy says 2017, Stanford tech index 2016. (https://jobicy.com/company/contractbook.md)"
   - "alt: founded = 2015 (https://tech.eu/2019/11/19/danish-startup-contractbook-seals-e3-5-million-seed-to-tackle-booming-legal-tech-market/)"
+  - "alt: Series B leads = [] with tiger-global as plain investor; 2020-12 round label = Other, no leads; 2019-11 round label = Other, amount_usd_m = 3.9, investors = google-ai-fund (old source: https://news.google.com/rss/search?q=Contractbook+raises and https://seedtable.com/startups/Contractbook-VWM5N5K)"
+  - "note: 2019 seed amount is EUR 3.5M on the opened Tech.eu page (no USD figure), so amount_usd_m left out; angels incl. Tim Schumacher not added. (https://tech.eu/2019/11/19/danish-startup-contractbook-seals-e3-5-million-seed-to-tackle-booming-legal-tech-market/)"
   - "note: ZoomInfo reports $43.3M; Seedtable $53.3M. (https://seedtable.com/startups/contractbook)"
   - "note: Company announced EUR 3.5M seed led by Gradient Ventures and byFounders; Seedtable gives USD 3.9M. (https://www.uktech.news/news/contractbook-raises-e35m-led-by-gradient-ventures-and-byfounders-20191121)"
 field_sources:
@@ -54,29 +56,32 @@ rounds:
   - round: Series B
     date: 2021-05-11
     amount_usd_m: 30
-    leads: []
-    investors:
+    leads:
       - tiger-global
+    investors:
       - bessemer-venture-partners
       - byfounders
       - gradient-ventures
-    source: legal-it-insider-2021-05
-    confidence: medium
-  - round: Other
+    source: nordic9
+    confidence: high
+  - round: Series A
     date: 2020-12-09
     amount_usd_m: 9.4
-    leads: []
-    investors: []
-    source: legal-it-insider-2021-05
-    confidence: medium
-  - round: Other
-    date: 2019-11-19
-    leads: []
+    leads:
+      - bessemer-venture-partners
     investors:
-      - google-ai-fund
-    source: seedtable
-    confidence: medium
-    amount_usd_m: 3.9
+      - gradient-ventures
+      - byfounders
+    source: tech-eu-2020-12
+    confidence: high
+  - round: Seed
+    date: 2019-11-19
+    leads:
+      - gradient-ventures
+      - byfounders
+    investors: []
+    source: tech-eu
+    confidence: high
 sources:
   contractbook-com:
     url: https://contractbook.com/
@@ -84,13 +89,13 @@ sources:
     publisher: contractbook.com
     kind: company
     retrieved: 2026-11-18
-  legal-it-insider-2021-05:
-    url: https://news.google.com/rss/search?q=Contractbook+raises
-    title: "CLM: Contractbook raises $30m Series B"
-    publisher: Legal IT Insider
-    kind: feed
-    published: 2021-05-11
-    retrieved: 2026-11-18
+  tech-eu-2020-12:
+    url: https://tech.eu/2020/12/09/danish-legal-tech-startup-contractbook-scores-9-4-million-from-bessemer-googles-ai-fund-and-others/
+    title: Danish legal tech startup Contractbook scores $9.4 million from Bessemer, Google's AI fund and others
+    publisher: Tech.eu
+    kind: press
+    published: 2020-12-09
+    retrieved: 2026-11-29
   nordic9:
     url: https://nordic9.com/news/contractbook-announced-completing-a-30-million-series-b-round-led-by-tiger-global/
     title: https://nordic9.com/news/contractbook-announced-completing-a-30-million-series-b-round-led-by-tiger-global/
@@ -114,10 +119,4 @@ sources:
     title: https://contractbook.com
     publisher: Contractbook
     kind: company
-    retrieved: 2026-11-26
-  seedtable:
-    url: https://seedtable.com/startups/Contractbook-VWM5N5K
-    title: Contractbook - Seedtable
-    publisher: Seedtable
-    kind: database
     retrieved: 2026-11-26

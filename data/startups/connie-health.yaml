@@ -32,6 +32,8 @@ found_via:
 review:
   - category_unsure
   - "note: Founders Oded Eran (CEO), David Luna (President), Michael Scopa (COO) per company page; founding year not found. Series B coincided with acquisition of Clearlink's Medicare business. (https://www.conniehealth.com/about)"
+  - "alt: Debt round leads = rivonia-road-capital; now investor (lender, no 'led by'). Series B date = 2026-06-18, leads = [] (Pulse 2.0 article published 2026-06-19, says raised 'recently'); 2021-07 round label = Other, leads = [] (old source: https://news.google.com/rss/search?q=%22Connie+Health%22+Medicare+raises)"
+  - "note: Series B page also names 'JSL Capital' as participant; not added (no confirmed match to existing jsl-health-capital). 2021 Series A angels (Assaf Wand, Zach Weinberg, Nat Turner) not added. (https://pulse2.com/connie-health-raises-40-million-and-acquires-clearlinks-medicare-business/)"
   - "note: Series B investors not named in feed; WSJ exclusive headline gives $40M. (https://news.google.com/rss/search?q=%22Connie+Health%22+Medicare+raises)"
   - "note: Founding year and HQ not on site; azcentral 2020 article suggests Arizona. (https://news.google.com/rss/search?q=Connie+Health+Medicare+founded)"
   - "note: No founding year found. Series B $40M 2026-06-18 led by HealthQuest Capital, total $85M. (https://pulse2.com/connie-health-raises-40-million-and-acquires-clearlinks-medicare-business/)"
@@ -63,25 +65,34 @@ rounds:
   - round: Debt
     date: 2026-11-11
     amount_usd_m: 35
-    leads:
+    leads: []
+    investors:
       - rivonia-road-capital
-    investors: []
-    source: pr-newswire-2021-07
-    confidence: medium
+    source: abf-journal-2026-11
+    confidence: high
   - round: Series B
-    date: 2026-06-18
+    date: 2026-06-19
     amount_usd_m: 40
-    leads: []
-    investors: []
-    source: pr-newswire-2021-07
-    confidence: medium
-  - round: Other
-    date: 2021-07
+    leads:
+      - healthquest-capital
+    investors:
+      - khosla-ventures
+      - amoon
+      - pitango-healthtech
+    source: pulse-2-0
+    confidence: high
+  - round: Series A
+    date: 2021-07-28
     amount_usd_m: 13
-    leads: []
-    investors: []
-    source: pr-newswire-2021-07
-    confidence: medium
+    leads:
+      - khosla-ventures
+      - pitango-healthtech
+    investors:
+      - abstract-ventures
+      - dynamic-loop-capital
+      - arkitect-ventures
+    source: medcity-news
+    confidence: high
 sources:
   conniehealth-com:
     url: https://www.conniehealth.com/
@@ -95,13 +106,13 @@ sources:
     publisher: Connie Health
     kind: company
     retrieved: 2026-11-18
-  pr-newswire-2021-07:
-    url: https://news.google.com/rss/search?q=%22Connie+Health%22+Medicare+raises
-    title: Connie Health Secures an Additional $13 Million to Scale Its Tech-enabled Medicare Navigation Platform
-    publisher: PR Newswire
+  abf-journal-2026-11:
+    url: https://www.abfjournal.com/?p=174494
+    title: Connie Health secures $35 million asset-backed revolving credit facility from Rivonia Road Capital
+    publisher: ABF Journal
     kind: press
-    published: 2021-07
-    retrieved: 2026-11-18
+    published: 2026-11-11
+    retrieved: 2026-11-29
   becker-s-payer:
     url: https://www.beckerspayer.com/payer/former-iora-execs-raise-13m-to-support-medicare-concierge-service.html
     title: https://www.beckerspayer.com/payer/former-iora-execs-raise-13m-to-support-medicare-concierge-service.html

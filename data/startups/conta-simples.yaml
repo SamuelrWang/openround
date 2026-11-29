@@ -32,6 +32,7 @@ found_via:
 review:
   - needs description
   - "note: Existing YAML says founded 2020 (S20 batch); YC page states 2018. Used 2018. Founders: Rodrigo Tognini, Ricardo Gottschalk, Fernando Santos. (https://www.ycombinator.com/companies/conta-simples)"
+  - "alt: Series A leads = [] with jam-fund, valor-capital-group, base10-partners as plain investors; Series B leads = [], investors = [] (old source: https://news.google.com/rss/search?q=Conta+Simples+raises). LatamFintech says Series A led by JAM fund and Valor Capital; Base10 joined. TechCrunch says Series B led by Base10 Partners."
   - "note: R$121.4M; no USD figure stated. (https://www.ycombinator.com/companies/conta-simples)"
   - "note: YC page says founded 2018; existing record used batch year 2020. (https://www.ycombinator.com/companies/conta-simples)"
   - "note: Series A was R$121.4M (Bloomberg Linea); USD varies: US$21M LatamFintech headline, US$21.5M Startups.com.br, about US$24M Seedtable/Fintech Futures. Other totals: ZoomInfo $65.5M, StartupIntros $66.3M. (https://www.bloomberglinea.com.br/2021/12/17/conta-simples-levanta-r-1214-milhoes-em-rodada-de-investimentos/)"
@@ -61,22 +62,29 @@ rounds:
   - round: Series B
     date: 2024-01-09
     amount_usd_m: 41.5
-    leads: []
-    investors: []
+    leads:
+      - base10-partners
+    investors:
+      - valor-capital-group
+      - jam-fund
+      - y-combinator
+      - big-bets
+      - broadhaven
+      - domo
     source: techcrunch-2024-01
-    confidence: medium
+    confidence: high
   - round: Series A
     date: 2021-12-16
-    leads: []
-    investors:
+    leads:
       - jam-fund
       - valor-capital-group
+    investors:
       - base10-partners
       - y-combinator
       - quartz
       - big-bets
     source: latamfintech-2021-12
-    confidence: medium
+    confidence: high
     amount_usd_m: 21
 programs:
   - program: y-combinator
@@ -103,12 +111,12 @@ sources:
     kind: database
     retrieved: 2026-11-18
   techcrunch-2024-01:
-    url: https://news.google.com/rss/search?q=Conta+Simples+raises
+    url: https://techcrunch.com/?p=2648766
     title: Conta Simples grabs another $41.5M for its expense management approach in Brazil
     publisher: TechCrunch
-    kind: feed
+    kind: press
     published: 2024-01-09
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/conta-simples/financials
     title: https://www.cbinsights.com/company/conta-simples/financials

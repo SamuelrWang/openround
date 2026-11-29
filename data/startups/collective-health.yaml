@@ -40,6 +40,9 @@ review:
   - "alt: total_raised_usd_m = 714 (https://news.google.com/rss/search?q=%22Collective+Health%22+raises)"
   - "alt: Series F lead = none recorded, HCSC and SoftBank listed as plain investors (https://news.google.com/rss/search?q=%22Collective+Health%22+raises)"
   - "alt: Series F investor = softbank, replaced by SoftBank Vision Fund 1 as named in the HCSC release (https://news.google.com/rss/search?q=%22Collective+Health%22+raises)"
+  - "note: 2019-06 round: Built In page names 'Mubadala Ventures' as investor; not added (no confirmed match to existing mubadala* files). (https://builtin.com/articles/enterprise-health-tech-startup-collective-health-raises-205-million)"
+  - "note: 2018-02 $110M: TechCrunch says part follow-on to unannounced C-1 ($30M) and $80M Series D; no single label, kept Other, no lead named. (https://techcrunch.com/2018/02/28/collective-health-nabs-110-million-in-funding)"
+  - "alt: 2018-02 date = 2018-02, 2019-06 date = 2019-06, 2015-10 round label = Other (old source: https://news.google.com/rss/search?q=%22Collective+Health%22+raises)"
   - "note: Valuation $1.5B per Bloomberg via Built In, pre/post not stated, so not recorded on the Series F row or as latest post-money; HCSC release gives no valuation. Existing rows 2019 $205M, 2018 $110M and 2015 $81M rest on a GetLatka headline only and were not re-verified. (https://www.bloomberg.com/news/articles/2021-05-04/collective-health-valued-at-1-5-billion-after-funding-infusion)"
 field_sources:
   total_raised_usd_m: builtin-2021-05
@@ -103,40 +106,72 @@ rounds:
     source: hcsc-2021-05
     confidence: high
   - round: Other
-    date: 2019-06
+    date: 2019-06-18
     amount_usd_m: 205
     leads:
       - softbank-vision-fund
-    investors: []
-    source: getlatka-2025-09
-    confidence: medium
+    investors:
+      - psp-investments
+      - dfj-growth
+      - g-squared
+      - founders-fund
+      - gv
+      - maverick-ventures
+      - nea
+      - sun-life
+    source: builtin-2019-06
+    confidence: high
   - round: Other
-    date: 2018-02
+    date: 2018-02-28
     amount_usd_m: 110
     leads: []
-    investors: []
-    source: getlatka-2025-09
-    confidence: medium
-  - round: Other
-    date: 2015-10
+    investors:
+      - founders-fund
+      - gv
+      - mubadala
+      - sun-life
+    source: techcrunch-2018-02
+    confidence: high
+  - round: Series C
+    date: 2015-10-20
     amount_usd_m: 81
     leads: []
-    investors: []
-    source: getlatka-2025-09
-    confidence: medium
+    investors:
+      - gv
+      - nea
+      - founders-fund
+      - maverick-capital
+      - redpoint
+      - rre-ventures
+    source: techcrunch-2015-10
+    confidence: high
 sources:
+  builtin-2019-06:
+    url: https://builtin.com/articles/enterprise-health-tech-startup-collective-health-raises-205-million
+    title: Enterprise health tech startup Collective Health raises $205 million
+    publisher: Built In
+    kind: press
+    published: 2019-06-18
+    retrieved: 2026-11-29
+  techcrunch-2018-02:
+    url: https://techcrunch.com/2018/02/28/collective-health-nabs-110-million-in-funding
+    title: Collective Health nabs $110 million in funding
+    publisher: TechCrunch
+    kind: press
+    published: 2018-02-28
+    retrieved: 2026-11-29
+  techcrunch-2015-10:
+    url: https://techcrunch.com/2015/10/20/collective-health-closes-on-81-million-from-founders-fund-google-ventures-and-nea
+    title: Collective Health Closes On $81 Million, Adds Google Ventures To List Of High-Profile Investors
+    publisher: TechCrunch
+    kind: press
+    published: 2015-10-20
+    retrieved: 2026-11-29
   collectivehealth-com:
     url: https://collectivehealth.com/
     title: Collective Health — one-liner source
     publisher: collectivehealth.com
     kind: company
-    retrieved: 2026-11-18
-  getlatka-2025-09:
-    url: https://news.google.com/rss/search?q=%22Collective+Health%22+raises
-    title: https://news.google.com/rss/search?q=%22Collective+Health%22+raises
-    publisher: GetLatka
-    kind: database
-    published: 2025-09-19
     retrieved: 2026-11-18
   hcsc-2021-05:
     url: https://www.hcsc.com/newsroom/news-releases/2021/collective-health-280-million-funding

@@ -31,10 +31,14 @@ found_via:
     url: https://www.ycombinator.com/companies/confido
     retrieved: 2026-11-17
 review:
+  - "note: Series A $15M date 2025-08 is not stated on the opened page; kept from the earlier record, unconfirmed."
   - wikidata_name_match
   - needs description
   - "note: Existing YAML says founded 2021 (S21 batch); YC page states founded 2020. Used YC page's 2020 as stated; batch year alternative 2021. Footwork led $15M of the Aug 2025 $20M per Shoppe Black headline; round labeled Series A per YC page blog link (Aug 11, 2025). (https://www.ycombinator.com/companies/confido)"
   - "note: YC page says founded 2020; existing record used batch year 2021. (https://www.ycombinator.com/companies/confido)"
+  - "alt: Series A amount_usd_m = 20, date = 2025-08-13 (old source: https://news.google.com/rss/search?q=Confido+CPG+raises+Series). Opened pages: Shoppe Black says $15M Series A led by Footwork (no date); Built In (published 2025-08-15, https://builtin.com/articles/confido-secures-20m-20250815) says $15M Series A plus previously unannounced seed led by Watchfire (no amount), $20M total. Seed round not added (no amount or date stated)."
+  - "alt: Series B date = 2026-09-22 (old source: https://news.google.com/rss/search?q=Confido+CPG+raises+Series); Pulse 2.0 page is dated 2026-09-24 with no separate announcement date."
+  - "note: Series A page also lists 'Fintech Fund' as investor; not added (no confirmed match among existing investors). (https://shoppeblack.us/footwork-leads-15m-series-a-in-confido/)"
   - "alt: hq = New York City, NY (https://www.ycombinator.com/companies/confido)"
   - "note: Valuation undisclosed; company said it rose fivefold since Series A without a figure. (https://www.bevnet.com/pr/2026/09/25/confido-raises-55m-series-b-to-take-aipowered-automation-across-the-entire-consumer-brand-back-office)"
 field_sources:
@@ -57,21 +61,30 @@ people:
     confidence: medium
 rounds:
   - round: Series B
-    date: 2026-09-22
+    date: 2026-09-24
     amount_usd_m: 55
     leads:
       - insight-partners
-    investors: []
-    source: nosh-com-2025-08
-    confidence: medium
+    investors:
+      - trenches-capital
+      - watchfire-ventures
+      - barrel-ventures
+      - footwork
+      - y-combinator
+    source: pulse-2-0
+    confidence: high
   - round: Series A
-    date: 2025-08-13
-    amount_usd_m: 20
+    date: 2025-08
+    amount_usd_m: 15
     leads:
       - footwork
-    investors: []
-    source: nosh-com-2025-08
-    confidence: medium
+    investors:
+      - watchfire-ventures
+      - y-combinator
+      - bfg-partners
+      - barrel-ventures
+    source: shoppe-black-2025-08
+    confidence: high
 programs:
   - program: y-combinator
     batch: S21
@@ -96,16 +109,16 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  nosh-com-2025-08:
-    url: https://news.google.com/rss/search?q=Confido+CPG+raises+Series
-    title: Confido Raises $20M to Build the AI Operating System for Scaling CPG Brands in Retail
-    publisher: Nosh.com
-    kind: feed
-    published: 2025-08-13
-    retrieved: 2026-11-18
+  shoppe-black-2025-08:
+    url: https://shoppeblack.us/footwork-leads-15m-series-a-in-confido/
+    title: Footwork Leads $15M Series A in Confido
+    publisher: Shoppe Black
+    kind: press
+    retrieved: 2026-11-29
   pulse-2-0:
     url: https://pulse2.com/confido-raises-55-million-series-b-led-by-insight-partners-to-develop-ai-based-software-for-cpg-companies/
     title: https://pulse2.com/confido-raises-55-million-series-b-led-by-insight-partners-to-develop-ai-based-software-for-cpg-companies/
     publisher: Pulse 2.0
     kind: press
-    retrieved: 2026-11-19
+    published: 2026-09-24
+    retrieved: 2026-11-29
