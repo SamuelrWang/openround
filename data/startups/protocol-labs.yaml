@@ -19,6 +19,7 @@ links:
   website: https://pl.xyz/
   x: https://twitter.com/protocollabs
   linkedin: https://www.linkedin.com/company/protocollabs/
+  youtube: https://www.youtube.com/ProtocolLabs/
 last_verified: 2026-11-17
 source: pl-xyz
 confidence: high
@@ -35,6 +36,8 @@ review:
   - wikidata_name_match_would_drop_pre_2016
   - "note: Founded May 2014 per Wikipedia: pre-2016, fails founded >=2016 inclusion rule. Token sale, not equity. (https://en.wikipedia.org/wiki/Protocol_Labs)"
   - "note: PRE-2016: founding year 2014 per pl.xyz and Wikipedia; fails inclusion (founded >=2016). (https://pl.xyz/)"
+  - "note: The Filecoin ICO (public sale about $205.8M plus $52M presale, $257M in all) was a token sale for Filecoin via CoinList, not an equity round of Protocol Labs. CoinDesk says Digital Currency Group has an ownership stake in Protocol Labs. (https://coindesk.com/markets/2017/09/07/257-million-filecoin-breaks-all-time-record-for-ico-funding/)"
+  - "note: pl.xyz names no founders or HQ; Wikipedia lists Marvin Ammori as key person without a role. (https://en.wikipedia.org/wiki/Protocol_Labs)"
   - "not promoted: pre-2016 (founded 2014)"
   - "not promoted: no inclusion signal"
 field_sources:
@@ -42,6 +45,7 @@ field_sources:
   description: wikipedia
   links.x: pl-xyz
   links.linkedin: pl-xyz
+  links.youtube: pl-xyz
 people:
   - person: juan-benet
     role: Founder
@@ -53,10 +57,20 @@ rounds:
     date: 2017-08-07
     amount_usd_m: 52
     leads: []
-    investors: []
-    source: crowdfund-insider-2017-08
+    investors:
+      - sequoia-capital
+      - andreessen-horowitz
+      - union-square-ventures
+    source: coindesk-2017-09
     confidence: medium
 sources:
+  coindesk-2017-09:
+    url: https://coindesk.com/markets/2017/09/07/257-million-filecoin-breaks-all-time-record-for-ico-funding/
+    title: "$257 Million: Filecoin Breaks All-Time Record for ICO Funding"
+    publisher: CoinDesk
+    kind: press
+    published: 2017-09-07
+    retrieved: 2026-11-28
   pl-xyz:
     url: https://pl.xyz/
     title: Protocol Labs — one-liner source
