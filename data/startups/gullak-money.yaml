@@ -32,6 +32,10 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "alt: Series A date = 2025-09-24 (old source: https://news.google.com/rss/search?q=Gullak+Money+raises)"
+  - "alt: Seed date = 2023-01-19 (old source: https://news.google.com/rss/search?q=Gullak+Money+raises); page says January 2023 only."
+  - "alt: Pre-seed date = 2022-06-17, amount = 1.3 (old source: https://news.google.com/rss/search?q=Gullak+Money+raises); opened page gives INR 10 crore in June 2022 with no USD figure, so USD amount left unset."
+  - "note: Seed also had angel investors incl. Kunal Shah per the page; angels not added as investors. Page calls one investor both Rebel Partners and Rebel Funds; Seed keeps rebel-partners as written there. (https://india.entrepreneur.com/news-and-trends/gullak-raises-usd-75-mn-in-series-a-round-to-expand/497545)"
   - "note: Total conflict: CB Insights $12.34M, Caplight $11.8M, PitchBook $14.6M. (https://www.cbinsights.com/company/gullak/financials)"
 field_sources:
   founded: y-combinator
@@ -58,30 +62,38 @@ people:
     confidence: medium
 rounds:
   - round: Series A
-    date: 2025-09-24
+    date: 2025-09-25
     amount_usd_m: 7.5
     leads:
       - chiratae-ventures
-    investors: []
-    source: the-economic-times-2025-09
+    investors:
+      - white-venture-capital
+      - samved-ventures
+      - y-combinator
+      - gmo-fintech-fund
+      - rebel-fund
+    source: entrepreneur-india
     confidence: medium
   - round: Seed
-    date: 2023-01-19
+    date: 2023-01
     amount_usd_m: 3
     leads: []
     investors:
       - y-combinator
       - rebel-partners
-    source: the-economic-times-2025-09
+      - better-capital
+      - goodwater-capital
+      - gmo-fintech-fund
+      - trtl-ventures
+    source: entrepreneur-india
     confidence: medium
   - round: Pre-seed
-    date: 2022-06-17
-    amount_usd_m: 1.3
+    date: 2022-06
     leads: []
     investors:
       - better-capital
-      - stellaris-ventures
-    source: the-economic-times-2025-09
+      - stellaris-venture-partners
+    source: entrepreneur-india
     confidence: medium
 programs:
   - program: y-combinator
@@ -107,16 +119,10 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  the-economic-times-2025-09:
-    url: https://news.google.com/rss/search?q=Gullak+Money+raises
-    title: Gullak raises $7.5M led by Chiratae Ventures
-    publisher: The Economic Times
-    kind: press
-    published: 2025-09-24
-    retrieved: 2026-11-18
   entrepreneur-india:
     url: https://india.entrepreneur.com/news-and-trends/gullak-raises-usd-75-mn-in-series-a-round-to-expand/497545
-    title: https://india.entrepreneur.com/news-and-trends/gullak-raises-usd-75-mn-in-series-a-round-to-expand/497545
+    title: Gullak Raises USD 7.5 Mn in Series A Round to Expand Digital Gold Savings Platform
     publisher: Entrepreneur India
     kind: press
-    retrieved: 2026-11-19
+    published: 2025-09-25
+    retrieved: 2026-11-29

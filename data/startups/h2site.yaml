@@ -31,6 +31,9 @@ found_via:
     url: https://www.breakthroughenergy.org/portfolio
     retrieved: 2026-11-17
 review:
+  - "alt: Series B 2025-01-31 amount_usd_m = 37 (old source: https://www.esgtoday.com/?p=19237); Pulse 2.0 page gives EUR 36M only, so USD amount unset."
+  - "alt: 2022 round label = Other, date = 2022-06 (old source: https://news.google.com/rss/search?q=H2Site+raised+funding); ENGIE Innovation page states Series A led by Breakthrough Energy Ventures, EUR 12.5M, dated 2022-06-29."
+  - "alt: 2026 Series B investor id = enaga-s-emprende (typo of enagas-emprende), corrected."
   - "note: Headline: Series B raised to over EUR 42M in total (second closing adds EIC Fund and a private investor). No USD figure on page, so amount left off. No lead named. (https://www.pulse2.com/h2site-raises-series-b-funding-to-over-e42-million/)"
   - "note: Business Wire headline: H2SITE raises EUR 12.5M to scale membrane reactor technology (30 Jun 2022). Headline seen in Google News RSS only; EUR amount, no USD figure. (https://news.google.com/rss/search?q=H2Site+raised+funding)"
   - "note: No founders, executives or founding year on site homepage; /about-us/ returned 404. Search budget exhausted. (https://h2site.eu/)"
@@ -69,7 +72,7 @@ rounds:
       - suma-capital
       - hy24
       - crane-venture-partners
-      - enaga-s-emprende
+      - enagas-emprende
       - calderion
       - crpv
       - eic-fund
@@ -77,7 +80,6 @@ rounds:
     confidence: medium
   - round: Series B
     date: 2025-01-31
-    amount_usd_m: 37
     leads:
       - hy24
       - sc-net-zero-ventures
@@ -91,12 +93,18 @@ rounds:
       - fcr-spri-group-basque-government
     source: pulse-2-0-2025-01
     confidence: high
-  - round: Other
-    date: 2022-06
-    leads: []
-    investors: []
-    source: business-wire-2022-06
-    confidence: medium
+  - round: Series A
+    date: 2022-06-29
+    leads:
+      - breakthrough-energy-ventures
+    investors:
+      - equinor-ventures
+      - engie-new-ventures
+      - tecnalia
+      - ezten
+      - seed-capital-bizkaia
+    source: engie-innovation-2022-06
+    confidence: high
 sources:
   h2site-eu:
     url: https://h2site.eu/
@@ -111,13 +119,13 @@ sources:
     kind: press
     published: 2026-06-26
     retrieved: 2026-11-18
-  business-wire-2022-06:
-    url: https://news.google.com/rss/search?q=H2Site+raised+funding
-    title: H2SITE Raises 12,5M EUR to Scale Membrane Reactor Breakthrough Technology
-    publisher: Business Wire
-    kind: press
-    published: 2022-06-30
-    retrieved: 2026-11-18
+  engie-innovation-2022-06:
+    url: https://innovation.engie.com/en/news/medias/new-energies/h2site-raises-125m-to-scale-membrane-reactor-breakthrough-technology/27577
+    title: H2SITE raises 12,5M€ to scale membrane reactor breakthrough technology
+    publisher: ENGIE Innovation
+    kind: company
+    published: 2022-06-29
+    retrieved: 2026-11-29
   eic-scaling-club:
     url: https://eicscalingclub.eu/news/h2site-raises-42m-to-scale-hydrogen-production-and-separation-solutions
     title: https://eicscalingclub.eu/news/h2site-raises-42m-to-scale-hydrogen-production-and-separation-solutions

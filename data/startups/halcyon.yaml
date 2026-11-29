@@ -36,6 +36,8 @@ found_via:
     url: https://www.congruentvc.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "alt: Series A amount = 50 (old source: https://news.google.com/rss/search?q=Halcyon+ransomware+raises+Series); TechCrunch gives $44M equity plus $6M debt, equity used. Leads SYN Ventures and Corner Ventures from the same page."
+  - "alt: Series C leads = [] with Evolution Equity Partners as participant, Series B leads = [] (old source: https://news.google.com/rss/search?q=Halcyon+ransomware+raises+Series); opened SecurityWeek and TechCrunch pages name the leads."
   - "note: Halcyon site lists backers: SYN Ventures, Founders Fund, Dell Technologies Capital, Corner Ventures, Evolution Equity Partners. (https://www.halcyon.ai/company)"
   - "note: Series C headline cites $1B valuation (no pre/post stated). (https://news.google.com/rss/search?q=Halcyon+ransomware+raises+Series)"
   - "note: Founders, founded year, HQ not found; about pages returned 404. (https://www.halcyon.ai/)"
@@ -67,31 +69,35 @@ rounds:
   - round: Series C
     date: 2024-11-25
     amount_usd_m: 100
-    leads: []
-    investors:
+    leads:
       - evolution-equity-partners
+    investors:
       - bain-capital-ventures
       - syn-ventures
       - harmony-group
       - corner-capital-management
       - dropbox-ventures
       - servicenow-ventures-2
-    source: finsmes-2023-04
-    confidence: medium
+    source: securityweek-2024-11
+    confidence: high
   - round: Series B
     date: 2023-12-19
     amount_usd_m: 40
-    leads: []
+    leads:
+      - bain-capital-ventures
     investors: []
-    source: finsmes-2023-04
-    confidence: medium
+    source: techcrunch-2023-12
+    confidence: high
   - round: Series A
     date: 2023-04-20
-    amount_usd_m: 50
-    leads: []
-    investors: []
-    source: finsmes-2023-04
-    confidence: medium
+    amount_usd_m: 44
+    leads:
+      - syn-ventures
+      - corner-ventures
+    investors:
+      - dell-technologies-capital
+    source: techcrunch-2023-04
+    confidence: high
 sources:
   halcyon-ai:
     url: https://www.halcyon.ai/
@@ -105,13 +111,20 @@ sources:
     publisher: Halcyon
     kind: company
     retrieved: 2026-11-18
-  finsmes-2023-04:
-    url: https://news.google.com/rss/search?q=Halcyon+ransomware+raises+Series
-    title: https://news.google.com/rss/search?q=Halcyon+ransomware+raises+Series
-    publisher: FinSMEs
-    kind: feed
+  techcrunch-2023-04:
+    url: https://techcrunch.com/2023/04/20/halcyon-lands-large-investment-to-defend-against-ransomware
+    title: Halcyon lands large investment to defend against ransomware
+    publisher: TechCrunch
+    kind: press
     published: 2023-04-20
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  techcrunch-2023-12:
+    url: https://techcrunch.com/2023/12/19/anti-ransomware-startup-halcyon-lands-fresh-40m-tranche
+    title: Anti-ransomware startup Halcyon lands fresh $40M tranche
+    publisher: TechCrunch
+    kind: press
+    published: 2023-12-19
+    retrieved: 2026-11-29
   bain-capital-ventures:
     url: https://baincapitalventures.com/insight/halcyon-is-ai-powered-cybersecurity-company-dedicated-to-stopping-ransomware/
     title: https://baincapitalventures.com/insight/halcyon-is-ai-powered-cybersecurity-company-dedicated-to-stopping-ransomware/
@@ -126,7 +139,7 @@ sources:
     retrieved: 2026-11-18
   securityweek-2024-11:
     url: https://www.securityweek.com/halcyon-raises-100-million-at-1-billion-valuation/
-    title: https://www.securityweek.com/halcyon-raises-100-million-at-1-billion-valuation/
+    title: Halcyon Raises $100 Million at $1 Billion Valuation
     publisher: SecurityWeek
     kind: press
     published: 2024-11-25

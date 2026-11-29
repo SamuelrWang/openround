@@ -35,6 +35,8 @@ found_via:
 review:
   - category_unsure
   - needs description
+  - "alt: Lockheed round date = 2023-02-28 (old source: https://news.google.com/rss/search?q=H3X+Technologies+raises); opened Defense Daily page is dated 2023-03-01 and says the amount was not disclosed."
+  - "note: TechCrunch also names existing investors Metaplanet and Hanwha AM (new); not added because the firm cannot be matched to one investor file (Metaplanet vs Metaplanet Holdings; Hanwha AM). Liquid 2 Ventures matched to liquid2 by name. (https://techcrunch.com/2024/08/06/h3x-scales-up-its-electric-aerospace-ambitions-with-20m-in-new-funding)"
   - "note: Founded 2020 per YC page; existing record uses 2021 from batch year. Business Journals 7 Aug 2024 headline gives $20.3M for a Louisville electric motor maker, unconfirmed as H3X; used $20M from TechCrunch/PR Newswire. (https://news.google.com/rss/search?q=H3X+Technologies+raises)"
   - "note: YC page states founded 2020; recorded 2021 came from the W21 batch year. Direct year used. (https://www.ycombinator.com/companies/h3x-technologies)"
   - "note: Caplight $29.33M, PitchBook $24.3M. 2023-02-28 Lockheed Martin Ventures round amount undisclosed (business wire release); no valuation disclosed. (https://www.businesswire.com/news/home/20230228005731/en/Lockheed-Martin-Ventures-Invests-in-High-Performance-Electric-Motor-Manufacturer-H3X)"
@@ -54,16 +56,24 @@ rounds:
   - round: Series A
     date: 2024-08-06
     amount_usd_m: 20
-    leads: []
-    investors: []
+    leads:
+      - infinite-capital
+    investors:
+      - cubit-capital
+      - origin-ventures
+      - industrious-ventures
+      - venn10-capital
+      - lockheed-martin-ventures
+      - liquid2
+      - technexus
     source: techcrunch-2024-08
-    confidence: medium
+    confidence: high
   - round: Other
-    date: 2023-02-28
+    date: 2023-03-01
     leads: []
     investors:
       - lockheed-martin-ventures
-    source: techcrunch-2024-08
+    source: defense-daily-2023-03
     confidence: medium
 programs:
   - program: y-combinator
@@ -90,12 +100,19 @@ sources:
     kind: database
     retrieved: 2026-11-18
   techcrunch-2024-08:
-    url: https://news.google.com/rss/search?q=H3X+Technologies+raises
+    url: https://techcrunch.com/2024/08/06/h3x-scales-up-its-electric-aerospace-ambitions-with-20m-in-new-funding
     title: H3X scales up its electric aerospace ambitions with $20M in new funding
     publisher: TechCrunch
     kind: press
     published: 2024-08-06
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  defense-daily-2023-03:
+    url: https://www.defensedaily.com/lockheed-martin-ventures-invests-in-electric-motor-company-h3x/business-financial/
+    title: Lockheed Martin Ventures Invests In Electric Motor Company H3X
+    publisher: Defense Daily
+    kind: press
+    published: 2023-03-01
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/h3x-technologies/financials
     title: https://www.cbinsights.com/company/h3x-technologies/financials

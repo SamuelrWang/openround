@@ -33,6 +33,10 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "note: removed Series E 2023-11-14 $75M round (Samuel 2026-11-29): ATDb page (https://www.theatdb.com/events/gumgum-raises-75m-series-e-for-contextual-intelligence) names no investors and its date conflicts with the $75M Goldman Sachs Growth round of 2021-04-13 on GumGum's own press release; treated as the same round, recorded once as Other because the release states no label."
+  - "alt: 2021 round date = 2021-04, investor = goldman-sachs (old source: https://news.google.com/rss/search?q=GumGum+raises+million)"
+  - "note: removed Other 2020-04 $22M round (Samuel 2026-11-29): duplicate of the Series D 2020-02-13 round; only source was a Google News search."
+  - "note: 2009-07 $2.6M round led by GRP Partners per a company update on the SoCalTech page; round label not stated there."
   - "note: Founded year and HQ not found: company about page 404, Crunchbase 403. GetLatka headline lists $133.8M total raised (estimate, not recorded). (https://news.google.com/rss/search?q=GumGum+raises+million)"
   - "note: Round label not stated; headline-only evidence."
   - "note: Investors and round label not stated in headline."
@@ -57,28 +61,14 @@ people:
     source: adweek-via-google-news-rss
     confidence: medium
 rounds:
-  - round: Series E
-    date: 2023-11-14
-    amount_usd_m: 75
-    leads: []
-    investors: []
-    source: atdb-2023-11
-    confidence: medium
   - round: Other
-    date: 2021-04
+    date: 2021-04-13
     amount_usd_m: 75
     leads: []
     investors:
-      - goldman-sachs
-    source: the-wall-street-journal
-    confidence: medium
-  - round: Other
-    date: 2020-04
-    amount_usd_m: 22
-    leads: []
-    investors: []
-    source: the-wall-street-journal
-    confidence: medium
+      - goldman-sachs-growth
+    source: gumgum-press-2021-04
+    confidence: high
   - round: Series D
     date: 2020-02-13
     amount_usd_m: 22
@@ -92,9 +82,10 @@ rounds:
   - round: Other
     date: 2009-07
     amount_usd_m: 2.6
-    leads: []
+    leads:
+      - grp-partners
     investors: []
-    source: the-wall-street-journal
+    source: socaltech-2009-07
     confidence: medium
 sources:
   gumgum-com:
@@ -109,12 +100,20 @@ sources:
     publisher: GumGum
     kind: company
     retrieved: 2026-11-18
-  the-wall-street-journal:
-    url: https://news.google.com/rss/search?q=GumGum+raises+million
-    title: GumGum Raises $75 Million From Goldman Sachs (WSJ, via Google News feed)
-    publisher: The Wall Street Journal
+  gumgum-press-2021-04:
+    url: https://gumgum.com/press-releases/gumgum-announces-75m-investment-from-goldman-sachs-growth
+    title: Contextual Ad Tech Leader GumGum Announces $75M investment from Goldman Sachs Growth
+    publisher: GumGum
+    kind: company
+    published: 2021-04-13
+    retrieved: 2026-11-29
+  socaltech-2009-07:
+    url: https://socaltech.com/gumgum_raises___6m/s-0022699.html
+    title: GumGum Raises $2.6M
+    publisher: SoCalTech
     kind: press
-    retrieved: 2026-11-18
+    published: 2009-07-08
+    retrieved: 2026-11-29
   adweek-via-google-news-rss:
     url: https://news.google.com/rss/search?q=GumGum+founder+Ophir+Tanz+founded
     title: https://news.google.com/rss/search?q=GumGum+founder+Ophir+Tanz+founded
@@ -123,15 +122,8 @@ sources:
     retrieved: 2026-11-18
   techcrunch-2020-02:
     url: https://techcrunch.com/2020/02/13/contextual-advertising-company-gumgum-raises-22m
-    title: https://techcrunch.com/2020/02/13/contextual-advertising-company-gumgum-raises-22m
+    title: Contextual advertising company GumGum raises $22M
     publisher: TechCrunch
     kind: press
     published: 2020-02-13
-    retrieved: 2026-11-18
-  atdb-2023-11:
-    url: https://www.theatdb.com/events/gumgum-raises-75m-series-e-for-contextual-intelligence
-    title: GumGum raises $75M Series E
-    publisher: ATDb
-    kind: database
-    published: 2023-11-14
     retrieved: 2026-11-18

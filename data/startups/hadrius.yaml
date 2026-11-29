@@ -31,8 +31,11 @@ found_via:
     url: https://www.ycombinator.com/companies/hadrius
     retrieved: 2026-11-17
 review:
+  - "note: 2023-09 $2M seed restored (spot check); page also names Lynett Capital (no investor file, not linked). Later reports restate the seed as $5M inside the $27M total. (https://fintech.global/2023/09/12/fintech-firm-hadrius-nets-2m-seed-round-for-ai-powered-sec-compliance/)"
   - one_liner_truncated
   - needs description
+  - "note: Round recorded as Other: the opened Pulse 2.0 page gives $27M as combined seed and Series A with no split. (alt: round = Series A $27M (old source: https://news.google.com/rss/search?q=Hadrius+compliance+raises))"
+  - "note: removed Seed 2023-09-11 $2M round (Samuel 2026-11-29): only source was a Google News search, no opened page confirmed it."
   - "note: Axios/Dealroom headline $22M Series A; PR Newswire $27M preferred. (https://news.google.com/rss/search?q=Hadrius+compliance+raises)"
   - "note: Press describes $27M as seed + Series A combined ($22M Series A led by CRV + $5M seed); PitchBook lists $28.8M latest deal. No valuation disclosed. (https://letsdatascience.com/news/hadrius-raises-22m-series-a-for-ai-compliance-platform-027055fa)"
 field_sources:
@@ -59,20 +62,27 @@ people:
     source: y-combinator
     confidence: medium
 rounds:
-  - round: Series A
+  - round: Other
     date: 2026-07-14
     amount_usd_m: 27
-    leads: []
-    investors: []
-    source: pr-newswire-2026-07
-    confidence: medium
+    leads:
+      - crv
+    investors:
+      - y-combinator
+      - pathlight-ventures
+    source: pulse2-2026-07
+    confidence: high
   - round: Seed
-    date: 2023-09-11
+    date: 2023-09-12
     amount_usd_m: 2
     leads: []
-    investors: []
-    source: pr-newswire-2026-07
-    confidence: medium
+    investors:
+      - y-combinator
+      - singularity-capital
+      - dorm-room-fund
+      - unpopular-ventures
+    source: fintech-global-2023-09
+    confidence: high
 programs:
   - program: y-combinator
     batch: W23
@@ -85,6 +95,13 @@ headcount:
     source: y-combinator
     confidence: high
 sources:
+  fintech-global-2023-09:
+    url: https://fintech.global/2023/09/12/fintech-firm-hadrius-nets-2m-seed-round-for-ai-powered-sec-compliance/
+    title: Fintech firm Hadrius nets $2m seed round for AI-powered SEC compliance
+    publisher: FinTech Global
+    kind: press
+    published: 2023-09-12
+    retrieved: 2026-11-29
   hadrius-com:
     url: https://www.hadrius.com/
     title: Hadrius — one-liner source
@@ -97,13 +114,13 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  pr-newswire-2026-07:
-    url: https://news.google.com/rss/search?q=Hadrius+compliance+raises
-    title: Hadrius Raises $27 Million to Build Agentic Compliance Infrastructure
-    publisher: PR Newswire
-    kind: company
+  pulse2-2026-07:
+    url: https://pulse2.com/hadrius-raises-27-million-to-build-agentic-compliance-infrastructure-for-financial-services/amp/
+    title: Hadrius Raises $27 Million To Build Agentic Compliance Infrastructure For Financial Services
+    publisher: Pulse 2.0
+    kind: press
     published: 2026-07-14
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   fintech-futures:
     url: https://www.fintechfutures.com/venture-capital-funding/hadrius-raises-27m
     title: https://www.fintechfutures.com/venture-capital-funding/hadrius-raises-27m

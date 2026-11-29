@@ -43,6 +43,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "alt: Series D valuation_usd_m = 2750, basis post (old source: pulse-2-0); page gives $2.75B with no pre/post, round valuation dropped"
+  - "alt: round 2021-07-28 label = Other, amount 12 (old source: https://news.google.com/rss/search?q=Hightouch+raises+Series); Hightouch page says Series A $12.1M"
   - "note: Series C valuation $1.2B (TechCrunch headline says valuation; post-money not stated verbatim). Series D $2.75B valuation, pre/post not stated. Series B $450M valuation pre/post not stated. (https://pulse2.com/hightouch-150-million-series-d-at-2-75-billion-valuation-raised-to-power-agentic-marketing-platform/)"
   - "note: Series C (Feb 2025) valuation $1.2B per TechCrunch; pre/post basis not stated in snippet. (https://techcrunch.com/2025/02/18/hightouch-raises-80m-on-a-1-2b-valuation-for-marketing-tools-powered-by-ai)"
   - "note: Valuation basis (post) assumed from headline; not explicitly stated in snippet. (https://builtin.com/articles/hightouch-raises-150m-series-d-20260430)"
@@ -85,9 +87,7 @@ rounds:
       - y-combinator
       - td7
     source: pulse-2-0
-    confidence: medium
-    valuation_usd_m: 2750
-    valuation_basis: post
+    confidence: high
   - round: Series C
     date: 2025-02-18
     amount_usd_m: 80
@@ -107,16 +107,21 @@ rounds:
     date: 2021-11-17
     amount_usd_m: 40
     leads: []
-    investors: []
-    source: adweek
-    confidence: medium
-  - round: Other
+    investors:
+      - iconiq
+    source: hightouch-series-b
+    confidence: high
+  - round: Series A
     date: 2021-07-28
-    amount_usd_m: 12
-    leads: []
-    investors: []
-    source: adweek
-    confidence: medium
+    amount_usd_m: 12.1
+    leads:
+      - amplify-partners
+    investors:
+      - bain-capital-ventures
+      - y-combinator
+      - afore-capital
+    source: hightouch-series-a
+    confidence: high
 programs:
   - program: y-combinator
     batch: S19
@@ -124,6 +129,20 @@ programs:
     source: y-combinator
     confidence: high
 sources:
+  hightouch-series-b:
+    url: https://hightouch.com/blog/series-b
+    title: "Hightouch Series B: What's Next"
+    publisher: Hightouch
+    kind: company
+    published: 2021-11-17
+    retrieved: 2026-11-29
+  hightouch-series-a:
+    url: https://hightouch.com/blog/series-a
+    title: Hightouch has raised a Series A!
+    publisher: Hightouch
+    kind: company
+    published: 2021-07-28
+    retrieved: 2026-11-29
   hightouch-com:
     url: https://hightouch.com/
     title: Hightouch — one-liner source

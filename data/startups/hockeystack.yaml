@@ -33,6 +33,7 @@ found_via:
     url: https://www.ycombinator.com/companies/hockeystack
     retrieved: 2026-11-17
 review:
+  - "alt: 2025-01-28 round label = Other (old source: https://news.google.com/rss/search?q=HockeyStack+raises+Series+A); opened page says Series A"
   - needs description
   - "note: Investors and series names not stated in headlines. Founded year not found beyond YC S23 batch. (https://news.google.com/rss/search?q=HockeyStack+raises+Series+A)"
   - "note: YC page states founded 2022; existing record 2023 derived from S23 batch. Used 2022 as direct sourced year. (https://www.ycombinator.com/companies/hockeystack)"
@@ -60,23 +61,37 @@ rounds:
     date: 2026-04-15
     amount_usd_m: 50
     leads: []
-    investors: []
-    source: finsmes
-    confidence: medium
-  - round: Other
+    investors:
+      - bessemer-venture-partners
+      - y-combinator
+      - uncorrelated-ventures
+    source: pulse2-2026-04
+    confidence: high
+  - round: Series A
     date: 2025-01-28
     amount_usd_m: 20
-    leads: []
-    investors: []
-    source: finsmes
-    confidence: medium
+    leads:
+      - bessemer-venture-partners
+    investors:
+      - y-combinator
+      - uncorrelated-ventures
+      - qnbeyond-ventures
+    source: webrazzi-2025-01
+    confidence: high
   - round: Seed
     date: 2023-11-16
     amount_usd_m: 2.7
-    leads: []
-    investors: []
-    source: finsmes
-    confidence: medium
+    leads:
+      - general-catalyst
+    investors:
+      - y-combinator
+      - soma-capital
+      - uncorrelated-ventures
+      - 645-ventures
+      - austen-allred
+      - jude-gomila
+    source: thesaasnews-2023-11
+    confidence: high
 programs:
   - program: y-combinator
     batch: S23
@@ -101,9 +116,24 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  finsmes:
-    url: https://news.google.com/rss/search?q=HockeyStack+raises+Series+A
-    title: HockeyStack Raises $2.7M in Seed Funding
-    publisher: FinSMEs
+  pulse2-2026-04:
+    url: https://pulse2.com/hockeystack-50-million-raised-to-launch-ai-powered-revenue-agents-platform-for-enterprises/amp/
+    title: "HockeyStack: $50 Million Raised To Launch AI-Powered Revenue Agents Platform For Enterprises"
+    publisher: Pulse 2.0
     kind: press
-    retrieved: 2026-11-18
+    published: 2026-04-15
+    retrieved: 2026-11-29
+  webrazzi-2025-01:
+    url: https://webrazzi.com/2025/01/28/hockeystack-a-serisi-yatirim-turunda-20-milyon-dolar-yatirim-aldi/
+    title: HockeyStack, A serisi yatırım turunda 20 milyon dolar yatırım aldı
+    publisher: Webrazzi
+    kind: press
+    published: 2025-01-28
+    retrieved: 2026-11-29
+  thesaasnews-2023-11:
+    url: https://www.thesaasnews.com/news/hockeystack-secures-2-7-million-in-seed-round
+    title: HockeyStack Secures $2.7 Million in Seed Round
+    publisher: The SaaS News
+    kind: press
+    published: 2023-11-16
+    retrieved: 2026-11-29

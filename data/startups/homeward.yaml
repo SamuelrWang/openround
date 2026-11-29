@@ -35,6 +35,8 @@ found_via:
     url: https://news.crunchbase.com/venture/biggest-funding-rounds-ai-cyber-real-estate-instinct/
     retrieved: 2026-11-17
 review:
+  - "alt: round 2021-05-27 label = Other, amount 371 (old source: https://news.google.com/rss/search?q=Homeward+homeward.com+raised); TechCrunch splits it into $136M Series B equity and $235M debt, recorded as two rounds"
+  - "note: Series D investor First American (named on Pipeline Road) not added, firm ambiguous. (https://pipelineroad.com/news/20261001-homeward-raises-120m-series-d-led-by-saluda-grade)"
   - "note: Crunchbase News calls it an 8-year-old company; homeward.com/about-us states 2018 (used)"
   - "note: Asset-backed debt announced alongside the $120M Series D, $450M total, PR Newswire 2026-10-01 (https://www.prnewswire.com/news/homeward/)"
   - "note: Forbes headline says raise above $800M valuation, basis (pre/post) not stated; round type unknown"
@@ -60,23 +62,45 @@ rounds:
     amount_usd_m: 120
     leads:
       - saluda-grade
-    investors: []
-    source: crunchbase-news-2026-10
-    confidence: medium
+    investors:
+      - continental-general-insurance
+      - citi-ventures
+      - magnetar-capital
+      - norwest-venture-partners
+      - liveoak-venture-partners
+      - adams-street-partners
+      - javelin-venture-partners
+      - harmony-partners
+      - era-ventures
+    source: pipelineroad-2026-10
+    confidence: high
   - round: Debt
     date: 2026-10-01
     amount_usd_m: 330
     leads: []
     investors: []
-    source: pr-newswire-2026-10
-    confidence: medium
-  - round: Other
+    source: pipelineroad-2026-10
+    confidence: high
+  - round: Series B
     date: 2021-05-27
-    amount_usd_m: 371
+    amount_usd_m: 136
+    leads:
+      - norwest-venture-partners
+    investors:
+      - blackstone
+      - breyer-capital
+      - adams-street-partners
+      - javelin-venture-partners
+      - liveoak-venture-partners
+    source: techcrunch-2021-05
+    confidence: high
+  - round: Debt
+    date: 2021-05-27
+    amount_usd_m: 235
     leads: []
     investors: []
-    source: forbes-2021-05
-    confidence: medium
+    source: techcrunch-2021-05
+    confidence: high
 sources:
   homeward-com:
     url: https://www.homeward.com/
@@ -90,27 +114,20 @@ sources:
     publisher: Homeward
     kind: company
     retrieved: 2026-11-18
-  crunchbase-news-2026-10:
-    url: https://news.crunchbase.com/venture/biggest-funding-rounds-ai-cyber-real-estate-instinct/
-    title: The Week's 10 Biggest Funding Rounds
-    publisher: Crunchbase News
-    kind: press
-    published: 2026-10-02
-    retrieved: 2026-11-18
-  pr-newswire-2026-10:
-    url: https://www.prnewswire.com/news/homeward/
-    title: Homeward announces $120M equity financing and $330M asset-backed debt
-    publisher: PR Newswire
+  pipelineroad-2026-10:
+    url: https://pipelineroad.com/news/20261001-homeward-raises-120m-series-d-led-by-saluda-grade
+    title: Homeward raises $120M Series D led by Saluda Grade
+    publisher: Pipeline Road
     kind: press
     published: 2026-10-01
-    retrieved: 2026-11-18
-  forbes-2021-05:
-    url: https://news.google.com/rss/search?q=Homeward+homeward.com+raised
-    title: Homeward raises $371M (Forbes, 2021-05-27)
-    publisher: Forbes
+    retrieved: 2026-11-29
+  techcrunch-2021-05:
+    url: https://techcrunch.com/2021/05/27/homeward-secures-371m-to-help-people-make-all-cash-offers-on-homes
+    title: Homeward secures $371M to help people make all-cash offers on houses
+    publisher: TechCrunch
     kind: press
     published: 2021-05-27
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   forbes-2021-05-2:
     url: https://news.google.com/rss/search?q=Homeward+home+buying+raises+funding
     title: https://news.google.com/rss/search?q=Homeward+home+buying+raises+funding

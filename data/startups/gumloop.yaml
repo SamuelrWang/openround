@@ -36,6 +36,9 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "alt: Series B date = 2026-03-12 (old source: https://news.google.com/rss/search?q=Gumloop+raises+Series); opened SiliconANGLE article is dated 2026-03-13, used as the date."
+  - "alt: Series A amount = 24.5 (old source: https://news.google.com/rss/search?q=Gumloop+raises+Series); BetaKit gives $17M USD ($24.5M CAD), USD used."
+  - "note: Angel investors named on the pages (Max Mullen, Arash Ferdowsi, Richard Aberman, Reynold Xin, Bryant Chou, Shaan Puri) not added as round investors."
   - "note: Benchmark named in headline; lead status not confirmed. (https://news.google.com/rss/search?q=Gumloop+raises+Series)"
   - "note: YAML has founded 2024 from the W24 batch; YC page states year founded 2023. Using 2023 (direct company-level value). (https://www.ycombinator.com/companies/gumloop)"
   - "note: aifunding.me lists unverified $333M valuation (Mar 2026); Caplight lists $70.6M total; not used as valuation (https://aifunding.me/insights/gumloop-deep-dive)"
@@ -55,27 +58,34 @@ people:
     confidence: medium
 rounds:
   - round: Series B
-    date: 2026-03-12
+    date: 2026-03-13
     amount_usd_m: 50
-    leads: []
-    investors:
+    leads:
       - benchmark
-    source: betakit-2024-07
-    confidence: medium
+    investors:
+      - shopify-ventures
+      - y-combinator
+    source: siliconangle
+    confidence: high
   - round: Series A
     date: 2025-01-10
-    amount_usd_m: 24.5
-    leads: []
-    investors: []
-    source: betakit-2024-07
-    confidence: medium
+    amount_usd_m: 17
+    leads:
+      - nexus-venture-partners
+    investors:
+      - first-round-capital
+      - y-combinator
+    source: betakit-2025-01
+    confidence: high
   - round: Seed
     date: 2024-07-24
     amount_usd_m: 3.1
-    leads: []
-    investors: []
+    leads:
+      - first-round-capital
+    investors:
+      - y-combinator
     source: betakit-2024-07
-    confidence: medium
+    confidence: high
 programs:
   - program: y-combinator
     batch: W24
@@ -101,15 +111,23 @@ sources:
     kind: database
     retrieved: 2026-11-18
   betakit-2024-07:
-    url: https://news.google.com/rss/search?q=Gumloop+raises+Series
-    title: Y Combinator grad Gumloop secures $3.1 million USD in seed funding
+    url: https://betakit.com/y-combinator-grad-gumloop-secures-3-1-million-in-seed-funding-to-grow-no-code-automation-tool/
+    title: Y Combinator grad Gumloop secures $3.1 million USD in seed funding to grow no-code automation tool
     publisher: BetaKit
     kind: press
     published: 2024-07-24
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  betakit-2025-01:
+    url: https://betakit.com/work-automation-platform-gumloop-raises-24-5-million-series-a-as-it-relocates-to-silicon-valley/
+    title: Work automation platform Gumloop raises $24.5-million Series A as it relocates to Silicon Valley
+    publisher: BetaKit
+    kind: press
+    published: 2025-01-10
+    retrieved: 2026-11-29
   siliconangle:
     url: https://siliconangle.com/2026/03/13/gumloop-reels-50m-ai-automation-platform/
-    title: https://siliconangle.com/2026/03/13/gumloop-reels-50m-ai-automation-platform/
+    title: Gumloop reels in $50M for its AI automation platform
     publisher: SiliconANGLE
     kind: press
-    retrieved: 2026-11-26
+    published: 2026-03-13
+    retrieved: 2026-11-29
