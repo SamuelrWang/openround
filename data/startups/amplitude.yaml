@@ -14,7 +14,7 @@ founded: 2012
 hq: San Francisco, California
 status: public
 exit:
-  date: 2026-11-18
+  date: 2021-09-28
   note: listed publicly on the Nasdaq stock exchange under the ticker symbol AMPL on September 28, 2021
   source: wikipedia
   confidence: high
@@ -22,8 +22,13 @@ logo:
   file: logos/startups/amplitude.png
   source_url: https://amplitude.com/nextjs-public/favicon/android-chrome-512x512.png
   retrieved: 2026-11-18
+total_raised_usd_m: 336
 links:
   website: https://amplitude.com/
+  careers: https://amplitude.com/careers
+  x: https://twitter.com/Amplitude_HQ
+  linkedin: https://www.linkedin.com/company/amplitude-analytics/
+  youtube: https://www.youtube.com/c/Amplitude_HQ
 ats:
   type: ashby
   board: amplitude
@@ -46,36 +51,59 @@ review:
   - "alt: founded = 2014 (https://en.wikipedia.org/wiki/Amplitude,_Inc.)"
   - "not promoted: exited (public)"
   - "not promoted: pre-2016 (founded 2012)"
+  - "note: Exit date corrected from the retrieval date to the listing date 2021-09-28 stated by Wikipedia. The 4B valuation is pre-money per the Series F press release (basis now on the round). (https://amplitude.com/press/amplitude-announces-150-million-round)"
+  - "note: Wikipedia says founded 2014 while the file keeps 2012 from YC (Winter 2012 batch as Sonalight); the Amplitude about page says the co-founders were accepted into YC W12 in 2012 and states no HQ. Investor relations site is linked from the about page but the listing is not restated there. (https://amplitude.com/about)"
 field_sources:
   founded: y-combinator
   status: wikipedia
   description: y-combinator
   hq: stockanalysis-via-search-snippet
+  total_raised_usd_m: amplitude-2021-06
+  links.website: amplitude-about
+  links.careers: amplitude-careers
+  links.x: amplitude-careers
+  links.linkedin: amplitude-careers
+  links.youtube: amplitude-careers
 people:
   - person: spenser-skates
-    role: Co-founder
+    role: Chief Executive Officer, Co-founder
     founder: true
-    source: y-combinator
-    confidence: medium
+    source: amplitude-about
+    confidence: high
   - person: curtis-liu
-    role: Co-founder
+    role: Chief Technology Officer, Co-founder
     founder: true
-    source: y-combinator
-    confidence: medium
+    source: amplitude-about
+    confidence: high
   - person: jeffrey-wang
     role: Co-founder
     founder: true
     source: y-combinator
     confidence: medium
+  - person: andrew-casey
+    role: Chief Financial Officer
+    founder: false
+    source: amplitude-about
+    confidence: high
+  - person: wade-chambers
+    role: Chief Engineering Officer
+    founder: false
+    source: amplitude-about
+    confidence: high
 rounds:
   - round: Series F
-    date: 2021-06
+    date: 2021-06-09
     amount_usd_m: 150
+    valuation_usd_m: 4000
+    valuation_basis: pre
     leads:
       - sequoia-capital
-    investors: []
-    source: wikipedia
-    confidence: medium
+    investors:
+      - gic
+      - battery-ventures
+      - ivp
+    source: amplitude-2021-06
+    confidence: high
 sources:
   amplitude-com:
     url: https://amplitude.com/
@@ -95,6 +123,25 @@ sources:
     publisher: Wikipedia
     kind: database
     retrieved: 2026-11-18
+  amplitude-2021-06:
+    url: https://amplitude.com/press/amplitude-announces-150-million-round
+    title: Amplitude Announces $150 Million Round As Demand for Digital Optimization Surges
+    publisher: Amplitude
+    kind: company
+    published: 2021-06-09
+    retrieved: 2026-11-28
+  amplitude-about:
+    url: https://amplitude.com/about
+    title: https://amplitude.com/about
+    publisher: Amplitude
+    kind: company
+    retrieved: 2026-11-28
+  amplitude-careers:
+    url: https://amplitude.com/careers
+    title: https://amplitude.com/careers
+    publisher: Amplitude
+    kind: company
+    retrieved: 2026-11-28
   stockanalysis-via-search-snippet:
     url: https://stockanalysis.com/stocks/ampl/company/
     title: https://stockanalysis.com/stocks/ampl/company/
