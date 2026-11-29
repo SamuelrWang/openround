@@ -34,6 +34,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "alt: round Other 2024-11-12 $20.4M (old source: https://news.google.com/rss/search?q=Fleek+vintage+wholesale+raises); TechCrunch splits it into Series A $14.8M (HV Capital lead) and an undated $5.6M seed led by Andreessen Horowitz. Seed not added: article gives no seed date."
+  - "alt: Series B lead = none, investors = eBay only (old source: https://news.google.com/rss/search?q=Fleek+vintage+wholesale+raises); Fortune states Burda Principal Investments led, with eBay, FJ Labs, H14, and existing a16z, HV Capital, Y Combinator."
   - "note: YC page states founded 2021; record has 2022 from batch basis. EU-Startups reports the 2026 round as EUR 22M while others say $25M. (https://news.google.com/rss/search?q=Fleek+vintage+wholesale+raises)"
   - "note: eBay named as investor in Ventureburn headline 2026-07-08; no lead stated. (https://news.google.com/rss/search?q=Fleek+vintage+wholesale+raises)"
   - "note: Existing record has founded 2022 from the YC batch year; YC profile states 2021, used here. (https://www.ycombinator.com/companies/fleek)"
@@ -59,18 +61,27 @@ rounds:
   - round: Series B
     date: 2026-07-08
     amount_usd_m: 25
-    leads: []
+    leads:
+      - burda-principal-investments
     investors:
       - ebay
-    source: techcrunch-2024-11
-    confidence: medium
-  - round: Other
+      - fjlabs
+      - h14
+      - andreessen-horowitz
+      - hv-capital
+      - y-combinator
+    source: fortune
+    confidence: high
+  - round: Series A
     date: 2024-11-12
-    amount_usd_m: 20.4
-    leads: []
-    investors: []
+    amount_usd_m: 14.8
+    leads:
+      - hv-capital
+    investors:
+      - andreessen-horowitz
+      - y-combinator
     source: techcrunch-2024-11
-    confidence: medium
+    confidence: high
 programs:
   - program: y-combinator
     batch: W22
@@ -91,15 +102,16 @@ sources:
     kind: database
     retrieved: 2026-11-18
   techcrunch-2024-11:
-    url: https://news.google.com/rss/search?q=Fleek+vintage+wholesale+raises
+    url: https://techcrunch.com/2024/11/12/fleek-a-marketplace-for-wholesale-second-hand-clothes-sews-up-20m
     title: Fleek, a marketplace for wholesale secondhand clothes, sews up $20.4M
     publisher: TechCrunch
     kind: press
     published: 2024-11-12
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   fortune:
     url: https://fortune.com/2026/07/08/fleek-an-online-marketplace-connecting-vintage-clothing-wholesalers-and-retailers-raises-25-million-in-new-funding/
     title: https://fortune.com/2026/07/08/fleek-an-online-marketplace-connecting-vintage-clothing-wholesalers-and-retailers-raises-25-million-in-new-funding/
     publisher: Fortune
     kind: press
-    retrieved: 2026-11-23
+    published: 2026-07-08
+    retrieved: 2026-11-29

@@ -34,6 +34,7 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "note: Marine Log names Shorewind as existing Series A investor; not added because existing investor file shorewind-capital is not confirmed to be the same firm. (https://www.marinelog.com/news/fleetzero-raises-43m-in-series-a-funding/)"
   - "note: Fleetzero site also lists Maersk Growth, Breakthrough Energy and Obvious as Series A investors; exact roster/lead not seen. (https://www.fleetzero.com/)"
   - "note: Existing record has founded 2022 from the YC batch; YC page states Founded: 2021. (https://www.ycombinator.com/companies/fleetzero)"
   - "note: Totals conflict: Simplify $59.6M, ZoomInfo $58.5M, StartupIntros $78M. No valuation found. (https://simplify.jobs/c/Fleetzero)"
@@ -59,12 +60,16 @@ rounds:
   - round: Series A
     date: 2026-01-16
     amount_usd_m: 43
-    leads: []
-    investors:
+    leads:
       - obvious-ventures
+    investors:
       - maersk-growth
-    source: google-news-rss-pr-newswire-workboat-headlines-2026-01
-    confidence: medium
+      - 8090-industries
+      - breakthrough-energy-ventures
+      - y-combinator
+      - benson-capital
+    source: marinelog-2026-01
+    confidence: high
 programs:
   - program: y-combinator
     batch: W22
@@ -84,13 +89,13 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  google-news-rss-pr-newswire-workboat-headlines-2026-01:
-    url: https://news.google.com/rss/search?q=Fleetzero+raises
-    title: Fleetzero Raises $43 Million Series A
-    publisher: Google News RSS (PR Newswire, WorkBoat headlines)
-    kind: feed
+  marinelog-2026-01:
+    url: https://www.marinelog.com/news/fleetzero-raises-43m-in-series-a-funding/
+    title: Fleetzero raises $43M in Series A funding
+    publisher: Marine Log
+    kind: press
     published: 2026-01-16
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/fleetzero/financials
     title: https://www.cbinsights.com/company/fleetzero/financials

@@ -33,6 +33,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "alt: round Other 2023-06-14 $12M, no leads (old source: https://news.google.com/rss/search?q=Flowspace+raises+funding); VentureBeat states the $12M was a Series A on 2019-04-16 led by Canvas Ventures, so the 2023 date was wrong."
+  - "note: added Series B 2021-03-15 $31M led by BuildGroup from opened VentureBeat page. (https://venturebeat.com/technology/on-demand-logistics-and-fulfillment-startup-flowspace-raises-31m)"
   - "note: Round series and lead not stated in the headline. (https://news.google.com/rss/search?q=Flowspace+raises+funding)"
   - "note: ZoomInfo lists $48.6M; a 2019 Series A pre-money of $28M is attributed to PitchBook in a search summary only, page not opened, so no valuation recorded (https://www.zoominfo.com/financial/flowspace-inc/439703538)"
 field_sources:
@@ -55,13 +57,25 @@ people:
     source: y-combinator
     confidence: medium
 rounds:
-  - round: Other
-    date: 2023-06-14
+  - round: Series A
+    date: 2019-04-16
     amount_usd_m: 12
-    leads: []
+    leads:
+      - canvas-ventures
+    investors:
+      - moment-ventures
+      - 1984-ventures
+      - y-combinator
+    source: venturebeat-2019-04
+    confidence: high
+  - round: Series B
+    date: 2021-03-15
+    amount_usd_m: 31
+    leads:
+      - buildgroup
     investors: []
-    source: supply-demand-chain-executive
-    confidence: medium
+    source: venturebeat-2021-03
+    confidence: high
 programs:
   - program: y-combinator
     batch: S17
@@ -92,12 +106,20 @@ sources:
     publisher: Flowspace
     kind: company
     retrieved: 2026-11-18
-  supply-demand-chain-executive:
-    url: https://news.google.com/rss/search?q=Flowspace+raises+funding
-    title: Warehousing Startup Flowspace Raises $12 Million in Funding Round
-    publisher: Supply & Demand Chain Executive
+  venturebeat-2019-04:
+    url: https://venturebeat.com/business/flowspace-raises-12m-in-series-a-funding-led-by-canvas-ventures/
+    title: Flowspace raises $12M in Series A funding led by Canvas Ventures
+    publisher: VentureBeat
     kind: press
-    retrieved: 2026-11-18
+    published: 2019-04-16
+    retrieved: 2026-11-29
+  venturebeat-2021-03:
+    url: https://venturebeat.com/technology/on-demand-logistics-and-fulfillment-startup-flowspace-raises-31m
+    title: On-demand logistics and fulfillment startup Flowspace raises $31M
+    publisher: VentureBeat
+    kind: press
+    published: 2021-03-15
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/flowspace/financials
     title: https://www.cbinsights.com/company/flowspace/financials

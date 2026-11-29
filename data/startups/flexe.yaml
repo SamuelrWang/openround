@@ -30,6 +30,10 @@ found_via:
     url: https://www.cbinsights.com/research-unicorn-companies
     retrieved: 2026-11-17
 review:
+  - "note: 2022-07 $119M Series D (BlackRock-managed funds, $1B+ valuation) reported completed in search results (PRNewswire, FreightWaves); not restored until an opened page states it. (https://www.geekwire.com/2022/flexe-is-raising-more-cash-as-investors-continue-betting-big-on-logistics-startups/)"
+  - "note: removed Series D 2022-07 $119M round (Samuel 2026-11-29): only source was a GeekWire article about an SEC filing showing money raised of a larger round (no label, no closed round, no investors); no page confirmed a closed round. (https://www.geekwire.com/2022/flexe-is-raising-more-cash-as-investors-continue-betting-big-on-logistics-startups/)"
+  - "alt: 2016 round amount_usd_m = 14.5, label Other (old source: https://news.google.com/rss/search?q=Flexe+warehouse+raised); PR Newswire states $14.25M Series A led by Redpoint Ventures."
+  - "alt: 2019 round label = Other (old source: https://news.google.com/rss/search?q=Flexe+warehouse+raised); press release states Series B."
   - "note: Founded year not found on any opened page. Sept 2023 layoff of one third of staff reported (Business Journals). (https://news.google.com/rss/search?q=Flexe+warehouse+raised)"
   - "note: Series not stated in headline; also GeekWire 2019-05-07 'Airbnb for warehousing startup Flexe raises $43M'. (https://news.google.com/rss/search?q=Flexe+warehouse+raised)"
   - "note: Site returned 403. Founder not confirmed; Karl Siebrecht appears in a Madrona headline 'Flexe's Karl Siebrecht on transforming the logistics industry' (role not stated). Founding year not found. (https://news.google.com/rss/search?q=Flexe+warehouse+founded+CEO)"
@@ -59,34 +63,39 @@ people:
     source: geekwire
     confidence: medium
 rounds:
-  - round: Series D
-    date: 2022-07
-    amount_usd_m: 119
-    leads: []
-    investors: []
-    source: geekwire-2022-07
-    confidence: medium
   - round: Series C
-    date: 2020-12
+    date: 2020-12-01
     amount_usd_m: 70
-    leads: []
-    investors: []
+    leads:
+      - t-rowe-price
+    investors:
+      - activate-capital
+      - tiger-global
+      - madrona
+      - redpoint
+      - prologis-ventures
     source: freightwaves-2020-12
-    confidence: medium
-  - round: Other
+    confidence: high
+  - round: Series B
     date: 2019-05-07
     amount_usd_m: 43
-    leads: []
-    investors: []
-    source: pymnts-com-2019-05
-    confidence: medium
-  - round: Other
+    leads:
+      - activate-capital
+      - tiger-global
+    investors:
+      - madrona
+      - redpoint
+      - prologis-ventures
+    source: prnewswire-2019-05
+    confidence: high
+  - round: Series A
     date: 2016-07-21
-    amount_usd_m: 14.5
-    leads: []
+    amount_usd_m: 14.25
+    leads:
+      - redpoint
     investors: []
-    source: pymnts-com-2019-05
-    confidence: medium
+    source: prnewswire-2016-07
+    confidence: high
 sources:
   flexe-com:
     url: https://flexe.com/
@@ -100,33 +109,33 @@ sources:
     publisher: Google News (The Seattle Times headline)
     kind: press
     retrieved: 2026-11-18
-  pymnts-com-2019-05:
-    url: https://news.google.com/rss/search?q=Flexe+warehouse+raised
-    title: Warehouse And Logistics Startup Flexe Raises $43M
-    publisher: PYMNTS.com
+  prnewswire-2019-05:
+    url: https://prnewswire.com/news-releases/flexe-secures-43-million-in-series-b-as-the-dominant-player-in-the-on-demand-warehousing-category-300844930.html
+    title: FLEXE Secures $43 Million in Series B as the Dominant Player in the On-Demand Warehousing Category
+    publisher: PR Newswire
     kind: press
     published: 2019-05-07
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  prnewswire-2016-07:
+    url: https://prnewswire.com/news-releases/flexe-raises-1425m-in-series-a-funding-300301802.html
+    title: FLEXE Raises $14.25M in Series A Funding
+    publisher: PR Newswire
+    kind: press
+    published: 2016-07-21
+    retrieved: 2026-11-29
   flexe:
     url: https://www.flexe.com/company
     title: https://www.flexe.com/company
     publisher: Flexe
     kind: company
     retrieved: 2026-11-18
-  geekwire-2022-07:
-    url: https://www.geekwire.com/2022/flexe-is-raising-more-cash-as-investors-continue-betting-big-on-logistics-startups/
-    title: Flexe is raising more cash
-    publisher: GeekWire
-    kind: press
-    published: 2022-07
-    retrieved: 2026-11-18
   freightwaves-2020-12:
     url: https://www.freightwaves.com/?p=307357
     title: On-demand warehousing startup raises $70M Series C
     publisher: FreightWaves
     kind: press
-    published: 2020-12
-    retrieved: 2026-11-18
+    published: 2020-12-01
+    retrieved: 2026-11-29
   geekwire:
     url: https://www.geekwire.com/2015/former-aquantive-exec-heads-up-fast-growing-on-demand-warehousing-startup-flexe/
     title: https://www.geekwire.com/2015/former-aquantive-exec-heads-up-fast-growing-on-demand-warehousing-startup-flexe/

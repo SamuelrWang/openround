@@ -33,6 +33,10 @@ found_via:
     url: https://multicoin.capital/portfolio/
     retrieved: 2026-11-17
 review:
+  - "note: removed Other 2022-05-10 $725M round (Samuel 2026-11-29): only source was a Google News search; the Blockworks page (403, not opened) is described in earlier notes as an ecosystem fund, not an equity round, and no opened page confirmed it."
+  - "alt: round Other 2019-11-20 date = 2019-11-20 (old source: https://news.google.com/rss/search?q=Dapper+Labs+Flow+raised); GeekWire page dated 2019-09-13 states $11M led by a16z crypto fund."
+  - "note: GeekWire 2019 page lists Fenbushi Digital; not added because existing file fenbushi-capital is not confirmed to be the same entity. (https://www.geekwire.com/2019/cryptokitties-maker-dapper-labs-raises-11m-build-blockchain-gaming-entertainment/)"
+  - "note: All rounds here are Dapper Labs (creator of Flow) rounds per opened pages; Dapper Labs-to-Flow entity link is as in earlier notes. 2021-03 round: valuation not stated on The Block page."
   - "note: Rounds are Dapper Labs (creator of Flow) per headlines; entity link not confirmed on a page. No investors named. 2021-09 round: $7.6B valuation, pre/post unstated. Feed also has Blockworks items dated 2026-03 for $725M and $250M; unclear if new or re-dated. (https://news.google.com/rss/search?q=Dapper+Labs+Flow+raised)"
   - "note: Round is Dapper Labs (Flow's creator). $7.6B valuation per CoinDesk, $7.4B per Clay; pre/post unstated, left off. Clay calls it Series D, unconfirmed. Also a $725M May 2022 Flow ecosystem fund (Blockworks), not an equity round. (https://blockworks.co/news/nba-top-shot-creator-raises-725m-fund-to-grow-flow-blockchain-usage)"
   - "note: Founded year and HQ are for Dapper Labs, creator of Flow; Flow is now stewarded by the Flow Foundation per same tear sheet. CNBC also lists Mik Nayeem as a founder. (https://siliconvalleyinvestclub.com/de/companies/dapperlabs/tear-sheet.pdf)"
@@ -60,34 +64,45 @@ people:
     confidence: medium
 rounds:
   - round: Other
-    date: 2022-05-10
-    amount_usd_m: 725
-    leads: []
-    investors: []
-    source: blockchaingamerbiz-via-google-news-rss-2019-11
-    confidence: medium
-  - round: Other
     date: 2021-09-22
     amount_usd_m: 250
-    leads: []
-    investors:
+    leads:
       - coatue
-    source: blockchaingamerbiz-via-google-news-rss-2019-11
-    confidence: medium
+    investors:
+      - andreessen-horowitz
+      - gv
+      - version-one-ventures
+    source: coindesk
+    confidence: high
   - round: Other
     date: 2021-03-30
     amount_usd_m: 305
-    leads: []
-    investors: []
-    source: blockchaingamerbiz-via-google-news-rss-2019-11
-    confidence: medium
+    leads:
+      - coatue
+    investors:
+      - union-square-ventures
+      - the-chernin-group
+    source: theblock-2021-03
+    confidence: high
   - round: Other
-    date: 2019-11-20
+    date: 2019-09-13
     amount_usd_m: 11
-    leads: []
-    investors: []
-    source: blockchaingamerbiz-via-google-news-rss-2019-11
-    confidence: medium
+    leads:
+      - a16z-crypto
+    investors:
+      - accomplice
+      - appworks
+      - autonomous-partners
+      - warner-music-group
+      - union-square-ventures
+      - venrock
+      - digital-currency-group
+      - animoca-brands
+      - sv-angel
+      - version-one-ventures
+      - coinfund
+    source: geekwire-dapper-2019-09
+    confidence: high
 sources:
   flow-com:
     url: https://flow.com/
@@ -95,13 +110,20 @@ sources:
     publisher: flow.com
     kind: company
     retrieved: 2026-11-18
-  blockchaingamerbiz-via-google-news-rss-2019-11:
-    url: https://news.google.com/rss/search?q=Dapper+Labs+Flow+raised
-    title: Dapper Labs raises $11 million to launch Flow, a new blockchain for dapps and collectibles
-    publisher: BlockchainGamerBiz (via Google News RSS)
-    kind: feed
-    published: 2019-11-20
-    retrieved: 2026-11-18
+  geekwire-dapper-2019-09:
+    url: https://www.geekwire.com/2019/cryptokitties-maker-dapper-labs-raises-11m-build-blockchain-gaming-entertainment/
+    title: CryptoKitties maker Dapper Labs raises $11M to build blockchain gaming and entertainment
+    publisher: GeekWire
+    kind: press
+    published: 2019-09-13
+    retrieved: 2026-11-29
+  theblock-2021-03:
+    url: https://www.theblock.co/news/web3/2021-03-30-dapper-labs-nba-top-shot-new-funding-305-million-99824
+    title: Dapper Labs, startup behind NFT platform NBA Top Shot, nabs $305 million in funding
+    publisher: The Block
+    kind: press
+    published: 2021-03-30
+    retrieved: 2026-11-29
   silicon-valley-investclub:
     url: https://siliconvalleyinvestclub.com/companies/dapperlabs/
     title: https://siliconvalleyinvestclub.com/companies/dapperlabs/

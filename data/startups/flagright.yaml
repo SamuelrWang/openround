@@ -33,6 +33,7 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "alt: Seed date = 2025-03-26 (old source: https://news.google.com/rss/search?q=Flagright+raises); company page states no round date, publish date 2025-04-01 used"
   - "note: USD $4.3M per MonitorDaily headline 2025-03-28 (same feed); YC page also gives $4.3M seed (https://www.ycombinator.com/companies/flagright)"
   - "note: Existing record has founded 2022 from batch year; YC page states 2021, used here. (https://www.ycombinator.com/companies/flagright)"
   - "note: Total conflict: CB Insights $14.1M (appears to predate Series A) https://www.cbinsights.com/company/flagright/financials. Chose Seedtable $20.1M across 4 rounds since it includes the 2026 Series A. Valuation: Dealroom range $50-100M only; left out. (https://seedtable.com/companies/flagright/funding-rounds)"
@@ -59,18 +60,25 @@ rounds:
   - round: Series A
     date: 2026-06-17
     amount_usd_m: 12.5
-    leads: []
-    investors: []
-    source: pr-newswire-2026-06
-    confidence: medium
+    leads:
+      - infinity-ventures
+    investors:
+      - sella-direct-ventures
+      - frontline-ventures
+      - y-combinator
+    source: flagright-series-a
+    confidence: high
   - round: Seed
-    date: 2025-03-26
+    date: 2025-04-01
     amount_usd_m: 4.3
     leads:
       - frontline-ventures
-    investors: []
-    source: pr-newswire-2026-06
-    confidence: medium
+    investors:
+      - y-combinator
+      - pioneer-fund
+      - moonfire-ventures
+    source: flagright-seed
+    confidence: high
 programs:
   - program: y-combinator
     batch: W22
@@ -95,13 +103,20 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  pr-newswire-2026-06:
-    url: https://news.google.com/rss/search?q=Flagright+raises
-    title: Flagright raises $12.5M Series A for AI operating system for financial crime compliance
-    publisher: PR Newswire
-    kind: press
+  flagright-series-a:
+    url: https://flagright.com/post/flagright-to-define-the-ai-operating-system-category-for-financial-crime-compliance
+    title: Flagright Raises $12.5M Series A to Define the AI Operating System Category for Financial Crime Compliance
+    publisher: Flagright
+    kind: company
     published: 2026-06-17
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  flagright-seed:
+    url: https://www.flagright.com/post/flagright-raises-4-3-million-in-seed-funding-to-advance-ai-native-aml-compliance-and-risk-management-solutions
+    title: Flagright raises $4.3 million in seed funding to advance AI-native AML compliance and risk management solutions
+    publisher: Flagright
+    kind: company
+    published: 2025-04-01
+    retrieved: 2026-11-29
   seedtable:
     url: https://seedtable.com/companies/flagright/funding-rounds
     title: https://seedtable.com/companies/flagright/funding-rounds

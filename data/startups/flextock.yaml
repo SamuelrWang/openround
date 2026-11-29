@@ -31,6 +31,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "alt: Series A date = 2026-02 (old source: https://news.google.com/rss/search?q=Flextock+Series+A+TLcom); Wamda page dated 2026-02-17 used."
+  - "note: Techpoint pre-seed page names CRE Ventures; not added because existing file cre-venture-capital is not confirmed to be the same firm. (https://techpoint.africa/news/flextock-3-25m-pre-seed-raise/)"
   - "note: Dabafinance reported $12.6M on 2026-02-17 and Africa Private Equity News reported a TLcom deal on 2026-02-24; Technext24 headline is dated 2026-07-08. Earliest date used; same round assumed. (https://news.google.com/rss/search?q=Flextock+Series+A+TLcom)"
   - "note: Directory says founded 2020; existing record had 2021 from batch year. Direct sourced year used. (https://www.ycombinator.com/companies/flextock)"
   - "alt: links.website = http://www.flextock.com (https://www.ycombinator.com/companies/flextock)"
@@ -55,20 +57,36 @@ people:
     confidence: medium
 rounds:
   - round: Series A
-    date: 2026-02
+    date: 2026-02-17
     amount_usd_m: 12.6
     leads:
       - tlcom-capital
-    investors: []
-    source: technext24
-    confidence: medium
+    investors:
+      - conjunction-capital
+      - capria-ventures
+      - access-bridge-ventures
+      - foundation-ventures
+      - by-venture-partners
+      - jimco
+      - alter-global
+      - msa-capital
+    source: wamda-2026-02
+    confidence: high
   - round: Pre-seed
     date: 2021-05-05
     amount_usd_m: 3.25
     leads: []
-    investors: []
+    investors:
+      - foundation-ventures
+      - y-combinator
+      - msa-capital
+      - alter-global
+      - jimco
+      - by-venture-partners
+      - access-bridge-ventures
+      - flexport
     source: techpoint-africa
-    confidence: medium
+    confidence: high
 programs:
   - program: y-combinator
     batch: W21
@@ -93,18 +111,20 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  technext24:
-    url: https://news.google.com/rss/search?q=Flextock+Series+A+TLcom
-    title: Egypt's Flextock raises $12.6M Series A led by TLcom to boost e-commerce platform across MENA
-    publisher: Technext24
+  wamda-2026-02:
+    url: https://www.wamda.com/en/2026/02/flextock-targets-e-commerce-bottlenecks-12-6-million-series-a
+    title: Flextock targets e-commerce bottlenecks with $12.6 million Series A
+    publisher: Wamda
     kind: press
-    retrieved: 2026-11-18
+    published: 2026-02-17
+    retrieved: 2026-11-29
   techpoint-africa:
-    url: https://news.google.com/rss/search?q=Flextock+raises
+    url: https://techpoint.africa/news/flextock-3-25m-pre-seed-raise/
     title: Flextock closes $3.25m in pre-seed
     publisher: Techpoint Africa
     kind: press
-    retrieved: 2026-11-18
+    published: 2021-05-05
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/flextock/financials
     title: https://www.cbinsights.com/company/flextock/financials
