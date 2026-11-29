@@ -39,6 +39,10 @@ found_via:
     url: https://www.accel.com/companies
     retrieved: 2026-11-17
 review:
+  - "alt: SoftBank round valuation = 2700 post (old source: https://news.google.com/rss/search?q=Ethos+life+insurance+raises+funding); Ethos page states $2.7B but not pre or post, round valuation dropped."
+  - "alt: Series C date = 2019-08-28, investors = [] (old source: https://news.google.com/rss/search?q=Ethos+life+insurance+raises+funding); Ethos release dated 2019-08-27."
+  - "alt: 2018 round label = Other, date = 2018-10-31, leads = [], investors = google, accel, jay-z (old source: https://news.google.com/rss/search?q=Ethos+life+insurance+raises+funding); Ethos release says Series B 2018-10-30 led by Accel; Arrive (Roc Nation subsidiary) also named, not recorded."
+  - "note: Ethos page also states a $200M Series D before the SoftBank investment, no date given, not added."
   - "note: Now PUBLIC: listed on Nasdaq (ticker LIFE) 2026-01-29 per Wikipedia; Reuters 2026-01-28 reports about $200M US IPO. Founders Peter Colis, Lingke Wang; HQ Austin TX. (https://en.wikipedia.org/wiki/Ethos_Technologies)"
   - "note: CNBC 2018-10-30: investment valued Ethos at more than $100 million (basis not stated) (https://news.google.com/rss/search?q=Ethos+life+insurance+raises+funding)"
   - "note: Forbes 2019-08-27: valued at more than $400 million after Series C; CNBC: nearly $500M (basis not stated) (https://news.google.com/rss/search?q=Ethos+life+insurance+raises+funding)"
@@ -70,28 +74,29 @@ rounds:
     leads: []
     investors:
       - softbank-vision-fund-2
-    source: pulse-2-0-2018-10
-    confidence: medium
-    valuation_usd_m: 2700
-    valuation_basis: post
+    source: ethos-softbank-2021-07
+    confidence: high
   - round: Series C
-    date: 2019-08-28
+    date: 2019-08-27
     amount_usd_m: 60
     leads:
       - gv
-    investors: []
-    source: pulse-2-0-2018-10
-    confidence: medium
-  - round: Other
-    date: 2018-10-31
-    amount_usd_m: 35
-    leads: []
     investors:
-      - google
+      - goldman-sachs
+      - sequoia-capital
       - accel
-      - jay-z
-    source: pulse-2-0-2018-10
-    confidence: medium
+    source: ethos-series-c-2019-08
+    confidence: high
+  - round: Series B
+    date: 2018-10-30
+    amount_usd_m: 35
+    leads:
+      - accel
+    investors:
+      - gv
+      - sequoia-capital
+    source: ethos-series-b-2018-10
+    confidence: high
 sources:
   ethos-com:
     url: https://www.ethos.com/
@@ -111,10 +116,24 @@ sources:
     publisher: Wikipedia
     kind: database
     retrieved: 2026-11-18
-  pulse-2-0-2018-10:
-    url: https://news.google.com/rss/search?q=Ethos+life+insurance+raises+funding
-    title: Ethos Raises $35 Million In Funding To Make Life Insurance Simpler And More Affordable
-    publisher: Pulse 2.0
-    kind: press
-    published: 2018-10-31
-    retrieved: 2026-11-18
+  ethos-softbank-2021-07:
+    url: https://www.ethos.com/internal-static-blog/press/ethos-welcomes-softbank-as-an-investor/
+    title: Ethos welcomes SoftBank as an investor
+    publisher: Ethos
+    kind: company
+    published: 2021-07-21
+    retrieved: 2026-11-29
+  ethos-series-c-2019-08:
+    url: https://www.ethos.com/internal-static-blog/press/ethos-series-c-financing/
+    title: Ethos Raises $60M in Series C Financing To Make Life Insurance More Accessible and Affordable
+    publisher: Ethos
+    kind: company
+    published: 2019-08-27
+    retrieved: 2026-11-29
+  ethos-series-b-2018-10:
+    url: https://ethos.com/press/ethos-raises-35m-in-series-b-financing
+    title: Ethos Raises $35M In Series B Financing
+    publisher: Ethos
+    kind: company
+    published: 2018-10-30
+    retrieved: 2026-11-29

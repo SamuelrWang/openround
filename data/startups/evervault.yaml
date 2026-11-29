@@ -35,6 +35,7 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "alt: Seed date = 2019-10, leads = [], investors = [] (old source: https://news.google.com/rss/search?q=Evervault+raised); TechCrunch 2019-10-16 names Sequoia as lead, Kleiner Perkins, Frontline and SV Angel."
   - "note: EU-Startups reports the Series B as 21 million EUR; other outlets say $25M. Recorded $25M. (https://news.google.com/rss/search?q=Evervault+raised)"
   - "note: Founded year and HQ not found; Shane Curran named in headlines as Evervault's founder (The Currency, Irish Times). (https://news.google.com/rss/search?q=Evervault+founders+founded)"
   - "note: No valuation disclosed for Series B; Qubit Capital lists Undisclosed. (https://qubit.capital/blog/europe-series-b-plus-weekly-funding-roundup-week-4-march-2026)"
@@ -63,12 +64,16 @@ rounds:
     source: securityweek-2026-03
     confidence: high
   - round: Seed
-    date: 2019-10
+    date: 2019-10-16
     amount_usd_m: 3.2
-    leads: []
-    investors: []
-    source: business-insider-2019-10
-    confidence: medium
+    leads:
+      - sequoia-capital
+    investors:
+      - kleiner-perkins
+      - frontline-ventures
+      - sv-angel
+    source: techcrunch-evervault-2019-10
+    confidence: high
 sources:
   evervault-com:
     url: https://evervault.com/
@@ -89,13 +94,13 @@ sources:
     publisher: Evervault
     kind: company
     retrieved: 2026-11-18
-  business-insider-2019-10:
-    url: https://news.google.com/rss/search?q=Evervault+raised
-    title: https://news.google.com/rss/search?q=Evervault+raised
-    publisher: Business Insider
-    kind: feed
-    published: 2019-10-17
-    retrieved: 2026-11-18
+  techcrunch-evervault-2019-10:
+    url: https://techcrunch.com/2019/10/16/evervault-raises-3-2m-from-sequoia-kleiner-for-an-api-to-build-apps-with-privacy-baked-in
+    title: Evervault raises $3.2M from Sequoia, Kleiner for an API to build apps with privacy baked in
+    publisher: TechCrunch
+    kind: press
+    published: 2019-10-16
+    retrieved: 2026-11-29
   google-news-irish-times-headline:
     url: https://news.google.com/rss/search?q=Evervault+founders+founded
     title: https://news.google.com/rss/search?q=Evervault+founders+founded

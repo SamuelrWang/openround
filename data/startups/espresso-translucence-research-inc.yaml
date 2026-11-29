@@ -42,6 +42,8 @@ found_via:
     url: https://a16zfrontier.com/portfolio/
     retrieved: 2026-11-17
 review:
+  - "alt: Series B 2024-03-21 investors = polygon-2, taiko, o1labs, starkware-2, offchain-labs-2 (old source: https://news.google.com/rss/search?q=Espresso+Systems+raised+funding); The Block page names no participants, so removed from round."
+  - "alt: 2022-03-07 round leads = [] and investors = [] (old source: https://news.google.com/rss/search?q=Espresso+Systems+raised+funding); PRWeb release names leads and participants but no round label, kept Other."
   - "note: FinanceFeeds headline (2026-10-29) cites $60M+ raised in total; headline only, not recorded as total. (https://news.google.com/rss/search?q=Espresso+Systems+raised+funding)"
   - "note: Company site lists investors incl. a16z, DCP Capital, Variant Fund, Coinbase Ventures, Robot Ventures (no amounts/dates). (https://www.espressosys.com/)"
   - "note: Team page does not label anyone founder; founding year and HQ not found. (https://www.espressosys.com/about)"
@@ -90,21 +92,27 @@ rounds:
     amount_usd_m: 28
     leads:
       - a16z-crypto
-    investors:
-      - polygon-2
-      - taiko
-      - o1labs
-      - starkware-2
-      - offchain-labs-2
-    source: yahoo-finance-2022-03
-    confidence: medium
+    investors: []
+    source: the-block-2024-03
+    confidence: high
   - round: Other
     date: 2022-03-07
     amount_usd_m: 32
-    leads: []
-    investors: []
-    source: yahoo-finance-2022-03
-    confidence: medium
+    leads:
+      - greylock
+      - electric-capital
+    investors:
+      - sequoia-capital
+      - blockchain-capital
+      - slow-ventures
+      - polychain-capital
+      - alameda-research
+      - coinbase-ventures
+      - gemini-frontier-fund
+      - paxos
+      - terraform-labs
+    source: prweb-espresso-2022-03
+    confidence: high
 sources:
   espressosys-com:
     url: https://www.espressosys.com/
@@ -118,13 +126,20 @@ sources:
     publisher: Espresso Systems
     kind: company
     retrieved: 2026-11-18
-  yahoo-finance-2022-03:
-    url: https://news.google.com/rss/search?q=Espresso+Systems+raised+funding
-    title: Espresso Systems Raises $32M to Bring Scaling and Privacy to Web 3
-    publisher: Yahoo Finance
+  the-block-2024-03:
+    url: https://www.theblock.co/post/283558/espresso-raises-28-million-in-series-b-round-for-shared-sequencing-marketplace
+    title: Espresso raises $28 million in series B round led by a16z crypto
+    publisher: The Block
+    kind: press
+    published: 2024-03-21
+    retrieved: 2026-11-29
+  prweb-espresso-2022-03:
+    url: https://www.prweb.com/releases/announcing_espresso_systems_bringing_low_fee_flexible_privacy_to_web3_applications/prweb18536010.htm
+    title: "Announcing Espresso Systems: Bringing Low-Fee, Flexible Privacy to Web3 Applications"
+    publisher: PRWeb
     kind: press
     published: 2022-03-07
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   sequoia-capital:
     url: https://sequoiacap.com/?p=10353
     title: https://sequoiacap.com/?p=10353

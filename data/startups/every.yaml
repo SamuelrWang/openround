@@ -34,6 +34,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "alt: Series A date = 2024-09-12, leads = [], investors = [] (old source: https://news.google.com/rss/search?q=Every.io+startup+banking+payroll+raises); company post dated 2024-09-05, TechCrunch article dated 2024-09-12 (https://techcrunch.com/2024/09/12/why-y-combinator-companies-are-flocking-to-new-banking-hr-startup-every)."
+  - "alt: Seed date = 2023-11, leads = [], investors = [] (old source: https://news.google.com/rss/search?q=Every.io+startup+banking+payroll+raises); PR Newswire release dated 2023-11-28 names Base10 as lead."
   - needs description
   - "note: Existing founded=2023 is YC batch year (S23); YC page states founded 2021. Prefer 2021. $22.5M round label (Series A) is from headline context; investors not found. (https://www.ycombinator.com/companies/every)"
   - "note: Existing record has founded 2023 from YC batch; YC page states Founded 2021 (direct year preferred). (https://www.ycombinator.com/companies/every)"
@@ -57,19 +59,27 @@ people:
     confidence: medium
 rounds:
   - round: Series A
-    date: 2024-09-12
+    date: 2024-09-05
     amount_usd_m: 22.5
-    leads: []
-    investors: []
-    source: pr-newswire-2023-11
-    confidence: medium
+    leads:
+      - redpoint
+    investors:
+      - y-combinator
+      - okta-ventures
+      - base10-partners
+    source: every-blog-series-a-2024-09
+    confidence: high
   - round: Seed
-    date: 2023-11
+    date: 2023-11-28
     amount_usd_m: 9.5
-    leads: []
-    investors: []
-    source: pr-newswire-2023-11
-    confidence: medium
+    leads:
+      - base10-partners
+    investors:
+      - y-combinator
+      - formus-capital
+      - cambrian-ventures
+    source: prnewswire-every-2023-11
+    confidence: high
 programs:
   - program: y-combinator
     batch: S23
@@ -94,13 +104,20 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  pr-newswire-2023-11:
-    url: https://news.google.com/rss/search?q=Every.io+startup+banking+payroll+raises
-    title: Every.io Raises $9.5M in Seed Funding for All-in-One HR & Finance Suite
+  prnewswire-every-2023-11:
+    url: https://prnewswire.com/news-releases/everyio-raises-9-5m-in-seed-funding-for-all-in-one-hr--finance-suite-301999705.html
+    title: Every.io launches out of stealth with the first all-in-one back office stack for startups
     publisher: PR Newswire
     kind: press
-    published: 2023-11
-    retrieved: 2026-11-18
+    published: 2023-11-28
+    retrieved: 2026-11-29
+  every-blog-series-a-2024-09:
+    url: https://www.every.io/blog-post/why-i-built-every-announcing-our-22-5m-series-a-to-transform-back-office-stress-into-founder-success
+    title: "Why I built Every: announcing our $22.5M Series A to transform back office stress into founder success"
+    publisher: Every
+    kind: company
+    published: 2024-09-05
+    retrieved: 2026-11-29
   zoominfo:
     url: https://zoominfo.com/financial/every-media-inc/556509081
     title: https://zoominfo.com/financial/every-media-inc/556509081
