@@ -12,7 +12,13 @@ tags:
   - cloud-security
 founded: 2020
 hq: New York City
-stage: Series D+
+stage: Acquired
+status: acquired
+exit:
+  date: 2026-03-11
+  note: Acquired by Google
+  source: google-cloud-wiz
+  confidence: high
 logo:
   file: logos/startups/wiz.png
   source_url: https://www.wiz.io/favicon.png
@@ -44,9 +50,14 @@ review:
   - "note: Wikipedia lists $130M (Apr 2021) and $120M (May 2021) at $1.7B valuation as Series B; second tranche not recorded separately."
   - "note: Status: acquired. Wikipedia says Alphabet completed its $32B acquisition of Wiz on 11 March 2026; Wiz's own about page says 'Now part of Google Cloud'. Should be marked exited. (https://www.wiz.io/about)"
   - "note: Wikipedia source for acquisition (https://en.wikipedia.org/wiki/Wiz,_Inc.)"
+  - "note: Acquired by Google, completed 2026-03-11 ($32B all-cash per Wikipedia, existing file). Wiz about page shows Now part of Google Cloud. (https://www.wiz.io/about)"
+  - "note: Earlier rounds (Series A-D) remain on Wikipedia only; primary pages for them returned 404 in the 2026-11-28 enrich run, not re-sourced. (https://en.wikipedia.org/wiki/Wiz,_Inc.)"
+  - "note: Series E valuation basis not stated on the TechCrunch page; the Wiz blog confirms $1B at $12B led by the same three firms. The recorded post basis is carried over from the earlier Wikipedia record. (https://www.wiz.io/blog/celebrating-our-1-billion-funding-round-and-12-billion-valuation)"
+  - "note: Founders named by Globes; Wiz about page lists Costica as VP Product and Reznik as VP R&D, Google blog names no founders. (https://en.globes.co.il/en/article-1001537249)"
 field_sources:
   founded: wikipedia
-  total_raised_usd_m: wikipedia
+  stage: google-cloud-wiz
+  total_raised_usd_m: techcrunch-2024-05
   description: wikipedia
   hq: wikipedia
   links.x: wiz
@@ -55,43 +66,64 @@ people:
   - person: assaf-rappaport
     role: CEO
     founder: true
-    source: wikipedia
-    confidence: medium
+    source: globes-wiz
+    confidence: high
   - person: ami-luttwak
     role: CTO
     founder: true
-    source: wikipedia
-    confidence: medium
+    source: globes-wiz
+    confidence: high
   - person: yinon-costica
     role: Co-founder
     founder: true
-    source: wikipedia
-    confidence: medium
+    source: globes-wiz
+    confidence: high
   - person: roy-reznik
     role: Co-founder
     founder: true
-    source: wikipedia
-    confidence: medium
+    source: globes-wiz
+    confidence: high
+  - person: adi-leist-sharon
+    role: Chief Business Officer
+    founder: false
+    source: wiz
+    confidence: high
+  - person: anthony-belfiore
+    role: Chief Operating Officer
+    founder: false
+    source: wiz
+    confidence: high
+  - person: raaz-herzberg
+    role: Chief Marketing Officer & VP Product Strategy
+    founder: false
+    source: wiz
+    confidence: high
+  - person: ryan-kazanciyan
+    role: CIO & CISO
+    founder: false
+    source: wiz
+    confidence: high
 rounds:
   - round: Series E
-    date: 2024-05
+    date: 2024-05-07
     amount_usd_m: 1000
     valuation_usd_m: 12000
     valuation_basis: post
-    leads: []
-    investors:
+    leads:
       - andreessen-horowitz
       - lightspeed-venture-partners
       - thrive-capital
+    investors:
       - greylock
       - wellington-management
       - cyberstarts
       - greenoaks
+      - howard-schultz
       - index-ventures
       - salesforce-ventures
       - sequoia-capital
-    source: wikipedia
-    confidence: medium
+    source: techcrunch-2024-05
+    confidence: high
   - round: Series D
     date: 2023-02
     amount_usd_m: 300
@@ -159,3 +191,23 @@ sources:
     publisher: Wiz
     kind: company
     retrieved: 2026-11-18
+  google-cloud-wiz:
+    url: https://cloud.google.com/blog/products/identity-security/google-completes-acquisition-of-wiz
+    title: https://cloud.google.com/blog/products/identity-security/google-completes-acquisition-of-wiz
+    publisher: Google Cloud
+    kind: company
+    published: 2026-03-11
+    retrieved: 2026-11-28
+  techcrunch-2024-05:
+    url: https://techcrunch.com/2024/05/07/wiz-raises-1b-at-12b-valuation-expanding-through-acquisitions/
+    title: Wiz raises $1B at a $12B valuation to expand its cloud security platform through acquisitions
+    publisher: TechCrunch
+    kind: press
+    published: 2024-05-07
+    retrieved: 2026-11-28
+  globes-wiz:
+    url: https://en.globes.co.il/en/article-1001537249
+    title: https://en.globes.co.il/en/article-1001537249
+    publisher: Globes
+    kind: press
+    retrieved: 2026-11-28

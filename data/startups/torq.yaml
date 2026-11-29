@@ -36,7 +36,13 @@ review:
   - "note: Series C (Sept 2024, $70M, led by Evolution Equity Partners, total $192M) and Series D (Jan 2026) already recorded; SiliconANGLE page confirms Series C and 'Founded in 2020'. (https://siliconangle.com/2024/09/24/security-automation-platform-provider-torq-raises-70m-boost-expansion-ai-integration/)"
   - "note: Page states total funding $78 million after this round; pre-round ~$28M not stated directly (earlier stage label unclear). (https://www.helpnetsecurity.com/2021/12/09/torq-series-b-round/)"
   - "note: Torq page lists Americas HQ as Denver, CO; recorded hq is Tel Aviv, kept as is. (https://torq.io/?p=423)"
+  - "alt: hq = Denver, Colorado (Americas HQ) (https://torq.io/news/torq-seriesD/)"
+  - "alt: description = Torq builds an AI security operations platform built on hyperautomation, alert triage and case management, with products including Auto Triage, HyperAgents and Socrates. Torq was founded in 2020 by Ofer Smadari, Leonid Belkind and Eldad Livni. In January 2026 it closed a $140M Series D at a $1.2B valuation led by Merlin Ventures, bringing total funding to $332M, and in 2025 it acquired RevRod. (https://torq.io/news/torq-seriesD/)"
+  - "note: HQ conflict: record has Tel Aviv; torq.io Series D release footer lists Americas HQ at 205 Detroit Street, Denver, CO. Verify. (https://torq.io/news/torq-seriesD/)"
+  - "note: Leadership page lists the same LinkedIn URL for CFO Yaron Bartov as for Karin Ophir Zimet; Bartov link not recorded. (https://torq.io/?p=423)"
+  - "note: Series D participants (Bessemer, Evolution Equity Partners, Greenfield Partners, Insight Partners, Notable Capital) come from SecurityWeek; the round's company page does not list them. (https://www.securityweek.com/torq-raises-140-million-at-1-2-billion-valuation/)"
 field_sources:
+  founded: torq
   links.careers: torq
   links.x: torq
   links.linkedin: torq
@@ -62,6 +68,11 @@ people:
     founder: false
     source: torq
     confidence: high
+  - person: josh-morris
+    role: CRO
+    founder: false
+    source: torq
+    confidence: high
 rounds:
   - round: Series D
     date: 2026-01-12
@@ -70,17 +81,26 @@ rounds:
     valuation_basis: post
     leads:
       - merlin-ventures
-    investors: []
+    investors:
+      - bessemer-venture-partners
+      - evolution-equity-partners
+      - greenfield-partners
+      - insight-partners
+      - notable-capital
     source: rd
     confidence: high
   - round: Series C
-    date: 2024-09
+    date: 2024-09-24
     amount_usd_m: 70
     leads:
       - evolution-equity-partners
-    investors: []
-    source: c
-    confidence: medium
+    investors:
+      - bessemer-venture-partners
+      - notable-capital
+      - greenfield-partners
+      - strait-capital
+    source: securityweek-2024-09
+    confidence: high
   - round: Series B
     date: 2021-12-09
     amount_usd_m: 50
@@ -100,13 +120,6 @@ sources:
     kind: company
     published: 2026-01-12
     retrieved: 2026-11-17
-  c:
-    url: https://fintech.global/2026/01/12/ai-security-firm-torq-bags-140m-series-d-at-1-2bn-valuation/
-    title: AI security firm Torq bags $140m Series D at $1.2bn valuation
-    publisher: FinTech Global
-    kind: press
-    published: 2026-01-12
-    retrieved: 2026-11-17
   torq:
     url: https://torq.io/?p=423
     title: https://torq.io/?p=423
@@ -120,3 +133,10 @@ sources:
     kind: press
     published: 2021-12-09
     retrieved: 2026-11-18
+  securityweek-2024-09:
+    url: https://www.securityweek.com/torq-secures-70m-series-c-for-hypersoc/
+    title: https://www.securityweek.com/torq-secures-70m-series-c-for-hypersoc/
+    publisher: SecurityWeek
+    kind: press
+    published: 2024-09-24
+    retrieved: 2026-11-28

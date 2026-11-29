@@ -33,6 +33,9 @@ review:
   - "note: Valuation conflicting and basis unstated: Business Insider $2.3B, Calcalist $2.2B (2021-06-22). Citi Ventures and Goldman Sachs AM added 2021-09-14 per Business Wire headline. (https://news.google.com/rss/search?q=Transmit+Security+raises)"
   - "note: Company site states founded 2014 (pre-2016 per inclusion rules). (https://transmitsecurity.com/company)"
   - "not promoted: pre-2016 (founded 2014)"
+  - "note: HQ not stated on transmitsecurity.com company or leadership pages. (https://transmitsecurity.com/leadership)"
+  - "note: Possible person match not confirmed: new file matthew-thompson-2 (CEO, Transmit Security) was created because the existing matthew-thompson file is President and Chief Commercial Officer at Socure and nothing links the two. (https://transmitsecurity.com/leadership)"
+  - "note: Series A page names Vintage with no website; created vintage and did not merge it with vintage-investment-partners (vintage-ip.com) without proof. (https://www.insightpartners.com/ideas/transmit-security-raises-543-million-in-series-a-funding-to-rid-the-world-of-passwords/)"
 field_sources:
   founded: transmit-security
   description: transmit-security
@@ -51,18 +54,35 @@ people:
     founder: true
     source: transmit-security
     confidence: high
+  - person: matthew-thompson-2
+    role: Chief Executive Officer
+    founder: false
+    source: transmit-leadership
+    confidence: high
+  - person: mirit-barak
+    role: Chief Financial Officer
+    founder: false
+    source: transmit-leadership
+    confidence: high
 rounds:
   - round: Series A
     date: 2021-06-22
     amount_usd_m: 543
+    valuation_usd_m: 2200
+    valuation_basis: pre
     leads:
       - insight-partners
       - general-atlantic
     investors:
       - citi-ventures
       - goldman-sachs-asset-management
-    source: wikipedia
-    confidence: medium
+      - cyberstarts
+      - geodesic
+      - syn-ventures
+      - vintage
+      - artisanal-ventures
+    source: insightpartners-2021-06
+    confidence: high
   - round: Other
     date: 2017-01-12
     amount_usd_m: 40
@@ -83,12 +103,19 @@ sources:
     publisher: Transmit Security
     kind: company
     retrieved: 2026-11-18
-  wikipedia:
-    url: https://en.wikipedia.org/wiki/Transmit_Security
-    title: Transmit Security (Wikipedia)
-    publisher: Wikipedia
-    kind: database
-    retrieved: 2026-11-18
+  insightpartners-2021-06:
+    url: https://www.insightpartners.com/ideas/transmit-security-raises-543-million-in-series-a-funding-to-rid-the-world-of-passwords/
+    title: https://www.insightpartners.com/ideas/transmit-security-raises-543-million-in-series-a-funding-to-rid-the-world-of-passwords/
+    publisher: Insight Partners
+    kind: company
+    published: 2021-06-22
+    retrieved: 2026-11-28
+  transmit-leadership:
+    url: https://transmitsecurity.com/leadership
+    title: https://transmitsecurity.com/leadership
+    publisher: Transmit Security
+    kind: company
+    retrieved: 2026-11-28
   globes:
     url: https://news.google.com/rss/search?q=Transmit+Security+raises
     title: Authentication co Transmit Security raises $40m (Globes, Google News result)
