@@ -358,12 +358,41 @@ export function ArticleList({ items, showType, pageSize = 6 }: { items: { headli
  * A page's edit history from git: the latest changes (what, when, by whom), each opening its commit on GitHub,
  * and a link to the full history. Renders nothing without changes.
  */
-export function ChangeLog({ changes, total, fullUrl }: { changes: { sha: string; date: string; author: string; subject: string; url: string }[]; total: number; fullUrl: string }) {
+/**
+ * A page's History card. A change with `by` is a community contribution: it shows the contributor's face (their
+ * GitHub avatar, or a monogram), "@login" and a Contributor pill, and opens their profile instead of the commit.
+ */
+export function ChangeLog({ changes, total, fullUrl }: { changes: { sha: string; date: string; author: string; subject: string; url: string; by?: string; avatar?: string }[]; total: number; fullUrl: string }) {
   if (!changes.length) return null;
   return (
     <Card size="sm">
       <CardHead title="History" sub={`${total} ${total === 1 ? "change" : "changes"}`} />
-      <SourceList items={changes.slice(0, 5).map((c) => ({ title: c.subject, url: c.url, meta: `${day(c.date)} · ${c.author}` }))} />
+      <List>
+        {changes.slice(0, 5).map((c) =>
+          c.by ? (
+            <Link key={c.sha + c.url} href={c.url} className={cx(s.listRow, s.listRowTight)}>
+              <Logo name={c.by} hue="well" size="sm" face src={c.avatar} />
+              <div className={b.grow}>
+                <div className={b.stack}>
+                  <Text size="small" weight="medium" truncate>{c.subject}</Text>
+                  <Text size="micro" tone="muted" truncate>{`${day(c.date)} · @${c.by}`}</Text>
+                </div>
+              </div>
+              <Pill tone="tint">Contributor</Pill>
+            </Link>
+          ) : (
+            <a key={c.sha + c.url} href={c.url} target="_blank" rel="noreferrer" className={cx(s.listRow, s.listRowTight)}>
+              <div className={b.grow}>
+                <div className={b.stack}>
+                  <Text size="small" weight="medium" truncate>{c.subject}</Text>
+                  <Text size="micro" tone="muted" truncate>{`${day(c.date)} · ${c.author}`}</Text>
+                </div>
+              </div>
+              <ArrowUpRight className={cx(b.iconSm, b.toneText2)} />
+            </a>
+          ),
+        )}
+      </List>
       <Button href={fullUrl} size="sm" variant="ghost" iconEnd={ArrowUpRight}>Full history on GitHub</Button>
     </Card>
   );
