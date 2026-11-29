@@ -29,6 +29,8 @@ found_via:
     url: https://www.ivp.com/portfolio/
     retrieved: 2026-11-17
 review:
+  - "alt: 2015 round date = 2015-06-15, label = Other (old source: https://news.google.com/rss/search?q=Aledade+raises+funding); Healthcare Dive dated 2015-06-18, calls it Series B led by ARCH"
+  - "alt: Debt round date = 2025-12-01 (old source: https://news.google.com/rss/search?q=Aledade+raises+funding); HIT Consultant says announced Dec 2, 2025"
   - "note: Founded 2014 (pre-2016). Series E valuation $3.1B (Business Insider headline) and 2021 valuation $2.1B (HIT Consultant), pre/post unstated, so left off rounds. (https://news.google.com/rss/search?q=Aledade+raises+funding)"
   - "note: Investors on all rounds not read; $500M is a credit facility, not equity. (https://news.google.com/rss/search?q=Aledade+raises+funding)"
   - "note: Footer copyright 2014-2026; founded year not explicitly stated (pre-2016 likely); founders not named on pages reached (https://aledade.com/)"
@@ -52,13 +54,13 @@ people:
     confidence: medium
 rounds:
   - round: Debt
-    date: 2025-12-01
+    date: 2025-12-02
     amount_usd_m: 500
     leads:
       - ares-management
     investors: []
-    source: business-wire-2025-12
-    confidence: medium
+    source: hitconsultant-2025-12
+    confidence: high
   - round: Series F
     date: 2023-06-21
     amount_usd_m: 260
@@ -107,17 +109,23 @@ rounds:
   - round: Series B
     date: 2017-01-10
     amount_usd_m: 20
-    leads: []
-    investors: []
-    source: business-wire-2025-12
-    confidence: medium
-  - round: Other
-    date: 2015-06-15
+    leads:
+      - biomatics-capital
+    investors:
+      - gv
+      - maryland-venture-fund
+      - venrock
+      - arch-venture-partners
+    source: healthcaredive-2017-01
+    confidence: high
+  - round: Series B
+    date: 2015-06-18
     amount_usd_m: 30
-    leads: []
+    leads:
+      - arch-venture-partners
     investors: []
-    source: business-wire-2025-12
-    confidence: medium
+    source: healthcaredive-2015-06
+    confidence: high
 sources:
   aledade-com:
     url: https://aledade.com/
@@ -165,10 +173,24 @@ sources:
     publisher: Wikipedia
     kind: database
     retrieved: 2026-11-28
-  business-wire-2025-12:
-    url: https://news.google.com/rss/search?q=Aledade+raises+funding
-    title: https://news.google.com/rss/search?q=Aledade+raises+funding
-    publisher: Business Wire
+  hitconsultant-2025-12:
+    url: https://hitconsultant.net/2025/12/02/aledade-lands-500m-credit-facility-to-scale-value-based-primary-care-network/
+    title: Aledade lands $500M credit facility to scale value-based primary care network
+    publisher: HIT Consultant
     kind: press
-    published: 2025-12-01
-    retrieved: 2026-11-18
+    published: 2025-12-02
+    retrieved: 2026-11-29
+  healthcaredive-2017-01:
+    url: https://www.healthcaredive.com/news/aledade-raises-20m-in-recent-round-of-funding/433786/
+    title: Aledade raises $20M in recent round of funding
+    publisher: Healthcare Dive
+    kind: press
+    published: 2017-01-10
+    retrieved: 2026-11-29
+  healthcaredive-2015-06:
+    url: https://www.healthcaredive.com/news/aledade-raises-30m-in-second-round-funding/400916/
+    title: Aledade raises $30M in second-round funding
+    publisher: Healthcare Dive
+    kind: press
+    published: 2015-06-18
+    retrieved: 2026-11-29

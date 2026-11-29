@@ -39,6 +39,7 @@ found_via:
     url: https://www.accel.com/companies
     retrieved: 2026-11-17
 review:
+  - "alt: round label = Other for 2022-11-10 and 2016-12-15 rounds (old source: https://news.google.com/rss/search?q=Amagi+raised+funding+Series); now Series F and Series D per TechCrunch and Advanced Television"
   - "note: Amagi appears to be PUBLIC: TechCrunch (20 Jan 2026) reports its India stock market debut; Livemint (11 Jan 2026) and Entrackr report an IPO with Rs 805 crore anchor round. Not a private startup. (https://news.google.com/rss/search?q=Amagi+raised+funding+Series)"
   - "note: Valuation $1.4B per Inc42 headline; pre/post not stated, left off round. Entrackr (Nov 1 2022) says over $100M led by General Atlantic. (https://news.google.com/rss/search?q=Amagi+raised+funding+Series)"
   - "note: Listed on Indian exchanges Jan 2026 per press headlines (Media Play News, TechCrunch 'Amagi slides in India debut'); public, so fails 'private' inclusion rule. (https://news.google.com/rss/search?q=Amagi+founder+IPO)"
@@ -75,30 +76,47 @@ people:
     source: techcrunch-2
     confidence: medium
 rounds:
-  - round: Other
+  - round: Series F
     date: 2022-11-10
     amount_usd_m: 100
     leads:
       - general-atlantic
     investors: []
-    source: inc42-2022-11
-    confidence: medium
+    source: techcrunch
+    confidence: high
   - round: Other
     date: 2022-03-16
     amount_usd_m: 95
-    leads: []
-    investors: []
-    source: inc42-2022-11
-    confidence: medium
+    leads:
+      - accel
+    investors:
+      - norwest-venture-partners
+      - avataar-ventures
+    source: advanced-television-2022-03
+    confidence: high
   - round: Other
-    date: 2016-12-15
-    amount_usd_m: 35
+    date: 2021-09-10
+    amount_usd_m: 100
     leads: []
     investors:
-      - emerald-media
+      - accel
+      - avataar-ventures
+      - norwest-venture-partners
       - premji-invest
-    source: inc42-2022-11
-    confidence: medium
+      - nadathur-holdings
+    source: techcrunch-2
+    confidence: high
+  - round: Series D
+    date: 2016-12-15
+    amount_usd_m: 35
+    leads:
+      - emerald-media
+    investors:
+      - premji-invest
+      - mayfield
+      - nadathur-holdings
+    source: advanced-television-2016-12
+    confidence: high
 sources:
   amagi-com:
     url: https://www.amagi.com/
@@ -112,13 +130,20 @@ sources:
     publisher: Media Play News
     kind: press
     retrieved: 2026-11-18
-  inc42-2022-11:
-    url: https://news.google.com/rss/search?q=Amagi+raised+funding+Series
-    title: Amagi Raises $100 Mn Funding From General Atlantic, Valuation Surges To $1.4 Bn
-    publisher: Inc42
-    kind: feed
-    published: 2022-11-10
-    retrieved: 2026-11-18
+  advanced-television-2022-03:
+    url: https://www.advanced-television.com/2022/03/16/amagi-secures-95m-investment-in-unicorn-round/
+    title: Amagi secures $95m investment in Unicorn Round
+    publisher: Advanced Television
+    kind: press
+    published: 2022-03-16
+    retrieved: 2026-11-29
+  advanced-television-2016-12:
+    url: https://www.advanced-television.com/2016/12/15/emerald-leads-35m-round-in-amagi
+    title: Emerald leads $35m round in Amagi
+    publisher: Advanced Television
+    kind: press
+    published: 2016-12-15
+    retrieved: 2026-11-29
   startuptalky:
     url: https://startuptalky.com/amagi-success-story/
     title: https://startuptalky.com/amagi-success-story/

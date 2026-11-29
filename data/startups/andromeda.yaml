@@ -33,6 +33,10 @@ found_via:
     url: https://www.forerunnerventures.com/investments
     retrieved: 2026-11-17
 review:
+  - "note: Series A amount left empty: Capital Brief says $23M without currency (Australian company); earlier 15.2 USD conversion not shown on page. (https://www.capitalbrief.com/briefing/andromeda-raises-23m-series-a-for-humanoid-companion-robot-0b20af0f-d192-434b-b52a-c8e03ca497b2)"
+  - "alt: Other round date = 2026-11-16 (old source: https://news.google.com/rss/search?q=Andromeda+Robotics+Abi+companion+raised); Form D states first sale 2026-10-29, $30,020,303 sold of $75,000,000 offering, filed 2026-11-13 (https://www.sec.gov/Archives/edgar/data/2086259/000208625926000002/primary_doc.xml)"
+  - "note: Series A amount_usd_m 15.2 comes from CB Insights (https://www.cbinsights.com/company/andromeda-6/financials); Capital Brief and IT Brief state A$23M, no USD. (https://itbrief.com.au/story/andromeda-raises-aud-23m-to-launch-robots-for-aged-care)"
+  - "note: Seed amount reported as $3M, currency not stated; amount left off. (https://www.smartcompany.com.au/startupsmart/news/andromeda-robotics-raises-3-million-seed-humanoid-robot-abi/)"
   - "note: Series A and seed amounts are reported as AUD in some headlines (IT Brief: AUD $23m); no USD figure seen, so amount_usd_m omitted. (https://news.google.com/rss/search?q=Andromeda+Robotics+Abi+companion+raised)"
   - "note: Business News Australia headline: $100m valuation after $23m Series A; currency and basis not stated, so not recorded. (https://news.google.com/rss/search?q=Andromeda+Robotics+Abi+companion+raised)"
   - "note: Company news page also links an Upstart Media item saying 'raised $17M'; unclear relation to other rounds. (https://andromedarobotics.ai/news)"
@@ -54,17 +58,17 @@ people:
     confidence: medium
 rounds:
   - round: Other
-    date: 2026-11-16
+    date: 2026-10-29
     amount_usd_m: 30
     leads: []
     investors: []
-    source: smartcompany-capital-brief-2025-09
-    confidence: medium
+    source: sec-form-d-2026-11
+    confidence: high
   - round: Series A
     date: 2025-09-09
-    leads: []
-    investors:
+    leads:
       - forerunner-ventures
+    investors:
       - rethink-impact
       - artesian
       - main-sequence
@@ -72,16 +76,15 @@ rounds:
       - trampoline
       - purpose-ventures
       - startmate
-    source: cb-insights
-    confidence: medium
-    amount_usd_m: 15.2
+    source: capitalbrief-2025-09
+    confidence: high
   - round: Seed
     date: 2024-06-18
     leads:
       - purpose-ventures
     investors: []
-    source: andromeda-news-page-citing-forbes-australia
-    confidence: medium
+    source: smartcompany-2024-06
+    confidence: high
 sources:
   andromedarobotics-ai:
     url: https://andromedarobotics.ai/
@@ -101,13 +104,27 @@ sources:
     publisher: ChannelLife Australia
     kind: press
     retrieved: 2026-11-18
-  smartcompany-capital-brief-2025-09:
-    url: https://news.google.com/rss/search?q=Andromeda+Robotics+Abi+companion+raised
+  capitalbrief-2025-09:
+    url: https://www.capitalbrief.com/briefing/andromeda-raises-23m-series-a-for-humanoid-companion-robot-0b20af0f-d192-434b-b52a-c8e03ca497b2
     title: Andromeda raises $23m Series A for humanoid companion robot
-    publisher: SmartCompany / Capital Brief
+    publisher: Capital Brief
     kind: press
     published: 2025-09-09
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  smartcompany-2024-06:
+    url: https://www.smartcompany.com.au/startupsmart/news/andromeda-robotics-raises-3-million-seed-humanoid-robot-abi/
+    title: Andromeda Robotics raises $3 million seed humanoid robot Abi
+    publisher: SmartCompany
+    kind: press
+    published: 2024-06-18
+    retrieved: 2026-11-29
+  sec-form-d-2026-11:
+    url: https://www.sec.gov/Archives/edgar/data/2086259/000208625926000002/primary_doc.xml
+    title: Andromeda Robotics, Inc. Form D (filed 2026-11-13)
+    publisher: SEC EDGAR
+    kind: registry
+    published: 2026-11-13
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/andromeda-6/financials
     title: https://www.cbinsights.com/company/andromeda-6/financials

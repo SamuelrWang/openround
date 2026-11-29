@@ -30,6 +30,8 @@ found_via:
     url: https://www.paradigm.xyz/portfolio
     retrieved: 2026-11-17
 review:
+  - "note: page calls the 2022-02-23 $200M round Series B+; stored as Series B (schema has no B+). (https://fintech.global/2022/02/23/amber-group-extends-series-b-amid-digital-asset-growth/)"
+  - "alt: round dates = 2022-02-22, 2021-06-21, 2020-02-19 and label Other for the 2022 round (old source: https://news.google.com/rss/search?q=Amber+Group+raised+funding); now 2022-02-23 Series B+, 2021-06-20, 2020-02-14 per opened articles"
   - "note: Valuations ($1B in 2021, $3B in 2022) stated in headlines without pre/post basis, so left off the rounds. 2022-02 round also reported as $200M by SiliconANGLE. (https://news.google.com/rss/search?q=Amber+Group+raised+funding)"
   - "note: Unverified later items: Blockworks 2026-03-18 'Amber Group Raises $100 Million Series B' and 2026-03-07 '$3B valuation with latest raise'; Straits Times 2022-12-16 $408m raise. Dates/amounts conflict with earlier rounds; not recorded. (https://news.google.com/rss/search?q=Amber+Group+raised+funding)"
   - "note: Founding year and investors not stated on ambergroup.io home page. (https://www.ambergroup.io/)"
@@ -71,29 +73,51 @@ people:
     source: amber-group
     confidence: medium
 rounds:
-  - round: Other
-    date: 2022-02-22
+  - round: Series B
+    date: 2022-02-23
     amount_usd_m: 200
     leads:
       - temasek
-    investors: []
-    source: tokenpost-com-2020-02
-    confidence: medium
-  - round: Series B
-    date: 2021-06-21
-    amount_usd_m: 100
-    leads: []
     investors:
+      - hsg
+      - pantera-capital
+      - tiger-global
+      - tru-arrow-partners
+      - coinbase-ventures
+    source: fintech-global-2022-02
+    confidence: high
+  - round: Series B
+    date: 2021-06-20
+    amount_usd_m: 100
+    leads:
       - china-renaissance
-    source: tokenpost-com-2020-02
-    confidence: medium
+    investors:
+      - tiger-brokers
+      - tiger-global
+      - arena-holdings
+      - tru-arrow-partners
+      - sky9-capital
+      - dcm-ventures
+      - gobi-partners
+      - pantera-capital
+      - coinbase-ventures
+      - blockchain-com
+    source: coindesk-2021-06
+    confidence: high
   - round: Series A
-    date: 2020-02-19
+    date: 2020-02-14
     amount_usd_m: 28
-    leads: []
-    investors: []
-    source: tokenpost-com-2020-02
-    confidence: medium
+    leads:
+      - paradigm
+      - pantera-capital
+    investors:
+      - coinbase-ventures
+      - fenbushi-capital
+      - polychain-capital
+      - blockchain-com
+      - dragonfly-capital
+    source: theblock-2020-02
+    confidence: high
 sources:
   ambergroup-io:
     url: https://www.ambergroup.io/
@@ -101,13 +125,27 @@ sources:
     publisher: ambergroup.io
     kind: company
     retrieved: 2026-11-18
-  tokenpost-com-2020-02:
-    url: https://news.google.com/rss/search?q=Amber+Group+raised+funding
-    title: Crypto finance firm Amber raises $28M in Series A funding
-    publisher: tokenpost.com
+  fintech-global-2022-02:
+    url: https://fintech.global/2022/02/23/amber-group-extends-series-b-amid-digital-asset-growth/
+    title: Amber Group extends Series B amid digital asset growth
+    publisher: FinTech Global
     kind: press
-    published: 2020-02-19
-    retrieved: 2026-11-18
+    published: 2022-02-23
+    retrieved: 2026-11-29
+  coindesk-2021-06:
+    url: https://www.coindesk.com/business/2021/06/20/amber-group-valued-at-1b-in-100m-funding-round/
+    title: Amber Group Valued at $1B in $100M Funding Round
+    publisher: CoinDesk
+    kind: press
+    published: 2021-06-20
+    retrieved: 2026-11-29
+  theblock-2020-02:
+    url: https://www.theblock.co/post/56044/asian-crypto-trading-firm-amber-raises-28m-series-a-from-pantera-paradigm-coinbase-ventures-and-others
+    title: Asian crypto trading firm Amber raises $28M Series A from Pantera, Paradigm, Coinbase Ventures and others
+    publisher: The Block
+    kind: press
+    published: 2020-02-14
+    retrieved: 2026-11-29
   the-block:
     url: https://www.theblock.co/amp/post/189978/amber-group-co-founder-tiantian-kullander-dies
     title: https://www.theblock.co/amp/post/189978/amber-group-co-founder-tiantian-kullander-dies

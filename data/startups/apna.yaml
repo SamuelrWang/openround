@@ -30,6 +30,8 @@ found_via:
     url: https://lsvp.com/companies/
     retrieved: 2026-11-17
 review:
+  - "alt: Series A date = 2020-09-01 (old source: https://news.google.com/rss/search?q=Apna.co+raises+funding); TechCrunch dated 2020-08-31"
+  - "note: Series B valuation $570M stated by Entrepreneur India without pre/post basis, left off. (https://india.entrepreneur.com/en-in/finance/apna-raises-70-mn-in-series-b-funding-from-insight/374720)"
   - "note: Feed also shows 'Apna Mart' rounds (2025-2026, Accel/Fundamentum); unclear if related, none taken. VCCircle 2021-03-02: Sequoia, Greenoaks lead funding in Apna.co (amount not in headline). (https://news.google.com/rss/search?q=Apna.co+raises+funding)"
   - "note: Headline gives $570M valuation, basis not stated; left off round. Entrackr headline says 'led by Insight Partners and Tiger Global'. (https://news.google.com/rss/search?q=Apna.co+raises+funding)"
   - "note: apna.co/about-us returned 404 and Wikipedia has no company article; nothing confirmed this session. (https://apna.co/)"
@@ -60,26 +62,43 @@ rounds:
       - peak-xv-partners
       - maverick-ventures
       - gsv-ventures
-    source: yourstory-2020-09
-    confidence: medium
+    source: entrepreneur-india
+    confidence: high
   - round: Series B
     date: 2021-06-16
     amount_usd_m: 70
     leads:
       - insight-partners
       - tiger-global
-    investors: []
-    source: yourstory-2020-09
-    confidence: medium
-  - round: Series A
-    date: 2020-09-01
-    amount_usd_m: 8
-    leads: []
     investors:
-      - lightspeed-venture-partners
       - peak-xv-partners
-    source: yourstory-2020-09
-    confidence: medium
+      - lightspeed-india
+      - greenoaks
+      - rocketship-vc
+    source: entrepreneur-india-2021-06
+    confidence: high
+  - round: Other
+    date: 2021-03-02
+    amount_usd_m: 12.5
+    leads:
+      - peak-xv-partners
+      - greenoaks
+    investors:
+      - lightspeed-india
+      - rocketship-vc
+    source: entrepreneur-india-2021-03
+    confidence: high
+  - round: Series A
+    date: 2020-08-31
+    amount_usd_m: 8
+    leads:
+      - lightspeed-india
+      - peak-xv-partners
+    investors:
+      - greenoaks
+      - rocketship-vc
+    source: techcrunch-2020-08
+    confidence: high
 sources:
   apna-co:
     url: https://apna.co/
@@ -87,13 +106,27 @@ sources:
     publisher: apna.co
     kind: company
     retrieved: 2026-11-18
-  yourstory-2020-09:
-    url: https://news.google.com/rss/search?q=Apna.co+raises+funding
-    title: "[Funding alert] Recruitment startup Apna.co raises $8M from Lightspeed, Sequoia"
-    publisher: YourStory
+  techcrunch-2020-08:
+    url: https://techcrunch.com/2020/08/31/apple-alums-jobs-app-for-indias-workers-secures-8-million
+    title: Apple alum's jobs app for India's workers secures $8 million
+    publisher: TechCrunch
     kind: press
-    published: 2020-09-01
-    retrieved: 2026-11-18
+    published: 2020-08-31
+    retrieved: 2026-11-29
+  entrepreneur-india-2021-03:
+    url: https://india.entrepreneur.com/en-in/finance/apnaco-raises-125-mn-from-sequoia-capital-india-and/366347
+    title: Apna.co Raises $12.5 Mn From Sequoia Capital India And Greenoaks Capital
+    publisher: Entrepreneur India
+    kind: press
+    published: 2021-03-02
+    retrieved: 2026-11-29
+  entrepreneur-india-2021-06:
+    url: https://india.entrepreneur.com/en-in/finance/apna-raises-70-mn-in-series-b-funding-from-insight/374720
+    title: Apna Raises $70 Mn In Series B Funding From Insight Partners And Tiger Global at $570 Mn Valuation
+    publisher: Entrepreneur India
+    kind: press
+    published: 2021-06-16
+    retrieved: 2026-11-29
   outlook-business:
     url: https://www.outlookbusiness.com/big-idea/blue-collared-workers-might-not-have-fancy-resumes-but-they-have-an-apna-6136
     title: https://www.outlookbusiness.com/big-idea/blue-collared-workers-might-not-have-fancy-resumes-but-they-have-an-apna-6136

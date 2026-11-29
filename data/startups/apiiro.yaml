@@ -35,6 +35,7 @@ found_via:
     url: https://greylock.com/portfolio/
     retrieved: 2026-11-17
 review:
+  - "alt: round label = Other for 2020-10-13 (old source: https://news.google.com/rss/search?q=Apiiro+raises); now Series A per Calcalist"
   - "note: Total raised $135M per Crunchbase as cited by TechCrunch. (https://techcrunch.com/2022/11/03/applications-security-startup-apiiro-pulls-in-100m-series-b-from-a-list-investors/)"
   - "note: Founded year and HQ not stated; Israeli startup per press; 2020 Series A headline seen in Google News feed (https://news.google.com/rss/search?q=Apiiro+founded+Idan+Plotnik)"
   - "note: ZoomInfo lists Kleiner Perkins, General Catalyst and Greylock as co-leads; TechCrunch says General Catalyst led. Valuation not disclosed. Founded year (a snippet says May 2019) not confirmed on a page. (https://www.securityweek.com/cloud-native-application-security-firm-apiiro-raises-100-million/)"
@@ -66,15 +67,21 @@ rounds:
       - kleiner-perkins
     source: techcrunch
     confidence: high
-  - round: Other
+  - round: Series A
     date: 2020-10-13
     amount_usd_m: 35
-    leads: []
-    investors:
+    leads:
       - greylock
       - kleiner-perkins
-    source: pr-newswire
-    confidence: medium
+    investors:
+      - mickey-boodaei
+      - rakesh-loonkar
+      - amichai-shulman
+      - dan-sarel
+      - slavik-markovich
+      - guy-rinat
+    source: calcalist-2020-10
+    confidence: high
 sources:
   apiiro-com:
     url: https://apiiro.com/
@@ -88,12 +95,13 @@ sources:
     publisher: TechCrunch
     kind: press
     retrieved: 2026-11-18
-  pr-newswire:
-    url: https://news.google.com/rss/search?q=Apiiro+raises
-    title: apiiro Disrupts DevSecOps Market with Company Launch; Raises $35 Million from Greylock and Kleiner Perkins (PR Newswire)
-    publisher: PR Newswire
-    kind: feed
-    retrieved: 2026-11-18
+  calcalist-2020-10:
+    url: https://www.calcalistech.com/articles/0,7340,L-3859030,00.html
+    title: Israel's apiiro comes out of stealth announcing $35 million series A
+    publisher: Calcalist
+    kind: press
+    published: 2020-10-13
+    retrieved: 2026-11-29
   techcrunch-2022-11:
     url: https://techcrunch.com/2022/11/03/applications-security-startup-apiiro-pulls-in-100m-series-b-from-a-list-investors
     title: Applications security startup Apiiro pulls in $100M Series B from A-list investors
