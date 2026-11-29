@@ -33,8 +33,11 @@ found_via:
     url: https://www.ycombinator.com/companies/general-proximity
     retrieved: 2026-11-17
 review:
+  - "note: removed 2026-05-04 no-amount row (FreeMind, Daewoong): company page gives no amount or label; same investors as the 2026-07-07 $12M round per Dealroom, likely the same raise."
   - needs description
-  - "note: Axios (2024-12-18) headline says $8M seed vs PR Newswire $16M de-stealth (2025-01-03); recorded $16M seed, $8M alt. (https://news.google.com/rss/search?q=General+Proximity+raised)"
+  - "alt: Seed amount = 16 (old source: https://news.google.com/rss/search?q=General+Proximity+raised); opened PR Newswire says $8M seed round led by Felicis and $16M raised in total"
+  - "alt: 2026-05-04 round amount = 20 (old source: https://projectstartups.com/startups/general-proximity-generalproximitybio-2026-05-04/); company page gives no round amount, only total raised over $20M"
+  - "note: 2026-07-07 $12M round (Dealroom) labelled pre-Series A, recorded as Other; Dealroom names no lead. It may be the same financing as the 2026-05-04 FreeMind and Daewoong investment; not confirmed."
   - "note: Homepage lists backers Healthspan Capital, Felicis Ventures, Age1, Olive Capital, Modi Ventures, Y Combinator, Daewoong; not tied to a specific round. FreeMind post states total raised over $20M. (https://www.generalproximity.bio/)"
   - "note: Dealroom reports a separate $12M pre-Series A dated 2026-07-07 (Daewoong, FreeMind) and says total about $28M with the $16M seed; Pulse 2.0 says 'more than $20M' in total. No page states a total or valuation outright, so none recorded. (https://dealroom.co/news/137240-general-proximity-raises-12m-pre-series-a-months-after-16m-seed/)"
 field_sources:
@@ -59,25 +62,22 @@ rounds:
     date: 2026-07-07
     amount_usd_m: 12
     leads: []
-    investors: []
-    source: pr-newswire-2025-01
-    confidence: medium
-  - round: Other
-    date: 2026-05-04
-    leads: []
     investors:
       - freemind-investments
       - daewoong-pharmaceutical
-    source: project-startups-2026-05
+    source: dealroom-2026-07
     confidence: medium
-    amount_usd_m: 20
   - round: Seed
     date: 2025-01-03
-    amount_usd_m: 16
-    leads: []
-    investors: []
+    amount_usd_m: 8
+    leads:
+      - felicis
+    investors:
+      - y-combinator
+      - age1
+      - modi-ventures
     source: pr-newswire-2025-01
-    confidence: medium
+    confidence: high
 programs:
   - program: y-combinator
     batch: W20
@@ -103,12 +103,19 @@ sources:
     kind: database
     retrieved: 2026-11-18
   pr-newswire-2025-01:
-    url: https://news.google.com/rss/search?q=General+Proximity+raised
-    title: General Proximity De-Stealths with $16M to Pioneer Next-Gen Induced Proximity Medicines
+    url: https://www.prnewswire.com/news-releases/general-proximity-de-stealths-with-16m-to-pioneer-next-gen-induced-proximity-medicines-for-undruggable-targets-302341947.html
+    title: General Proximity De-Stealths with $16M to Pioneer Next-Gen Induced Proximity Medicines for Undruggable Targets
     publisher: PR Newswire
-    kind: feed
+    kind: press
     published: 2025-01-03
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  dealroom-2026-07:
+    url: https://dealroom.co/news/137240-general-proximity-raises-12m-pre-series-a-months-after-16m-seed/
+    title: General Proximity raises $12M pre-Series A months after $16M seed
+    publisher: Dealroom
+    kind: press
+    published: 2026-07-07
+    retrieved: 2026-11-29
   general-proximity-2026-05:
     url: https://www.generalproximity.bio/newsposts/freemind-investments-and-daewoong-pharmaceutical-co-invest-in-general-proximity
     title: FreeMind Investments and Daewoong Pharmaceutical co-invest in General Proximity
@@ -122,10 +129,3 @@ sources:
     publisher: General Proximity
     kind: company
     retrieved: 2026-11-18
-  project-startups-2026-05:
-    url: https://projectstartups.com/startups/general-proximity-generalproximitybio-2026-05-04/
-    title: General Proximity
-    publisher: Project Startups
-    kind: database
-    published: 2026-05-04
-    retrieved: 2026-11-23

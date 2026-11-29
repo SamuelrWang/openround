@@ -35,6 +35,9 @@ review:
   - "note: YC page states founded 2019; existing 2022 was from batch year. Using the direct 2019 value. (https://www.ycombinator.com/companies/gimo)"
   - "alt: links.website = https://gimo.vn/en (https://www.ycombinator.com/companies/gimo)"
   - "note: Tech in Asia via VnEconomy cites $7.5M total across seed ($2.4M) and Series A first close; predates final $17.1M Series A close. No valuation found. (https://en.vneconomy.vn/fintech-startup-gimo-secures-5-1mln-in-series-a-round.htm)"
+  - "alt: rounds Seed date = 2021-11-22 (old source: https://news.google.com/rss/search?q=GIMO+Vietnam+earned+wage+access+raises)"
+  - "alt: rounds Series A label = Other, amount_usd_m = 17, no leads/investors (old source: https://news.google.com/rss/search?q=GIMO+Vietnam+earned+wage+access+raises)"
+  - "note: GIMO Series A final close $17.1M includes equity and debt, split not stated (https://fintechnews.sg/76772/vietnam/vietnams-earned-wage-access-firm-gimo-raises-us17-1m-to-fuel-expansion/)"
   - "note: GIMO homepage footer has no X link (only Zalo, Messenger, phone). (https://gimo.vn/)"
 field_sources:
   founded: ycombinator-com
@@ -48,20 +51,33 @@ people:
     source: ycombinator-com
     confidence: medium
 rounds:
-  - round: Other
+  - round: Series A
     date: 2023-07-24
-    amount_usd_m: 17
-    leads: []
-    investors: []
-    source: globenewswire-2021-11
+    amount_usd_m: 17.1
+    leads:
+      - tnb-aura
+    investors:
+      - integra-partners
+      - resolution-ventures
+      - blauwpark-partners
+      - thinkzone-ventures
+      - y-combinator
+      - genting-ventures
+      - tkg-taekwang
+      - george-kent
+      - alteriq-global
+    source: fintechnews-sg-gimo-2023-07
     confidence: medium
   - round: Seed
-    date: 2021-11-22
+    date: 2021-11-23
     amount_usd_m: 1.9
     leads:
       - integra-partners
-    investors: []
-    source: globenewswire-2021-11
+    investors:
+      - resolution-ventures
+      - blauwpark-partners
+      - tnb-aura
+    source: technode-gimo-2021-11
     confidence: medium
 programs:
   - program: y-combinator
@@ -81,10 +97,17 @@ sources:
     publisher: ycombinator.com
     kind: database
     retrieved: 2026-11-18
-  globenewswire-2021-11:
-    url: https://news.google.com/rss/search?q=GIMO+Vietnam+earned+wage+access+raises
-    title: Fintech startup GIMO bags $1.9M in Seed+ round led by Integra Partners
-    publisher: GlobeNewswire
+  technode-gimo-2021-11:
+    url: https://technode.global/2021/11/23/vietnam-fintech-startup-gimo-bags-1-9m-in-seed-round-led-by-integra-partners/
+    title: Vietnam fintech startup GIMO bags $1.9M in Seed round led by Integra Partners
+    publisher: TechNode Global
     kind: press
-    published: 2021-11-22
-    retrieved: 2026-11-18
+    published: 2021-11-23
+    retrieved: 2026-11-29
+  fintechnews-sg-gimo-2023-07:
+    url: https://fintechnews.sg/76772/vietnam/vietnams-earned-wage-access-firm-gimo-raises-us17-1m-to-fuel-expansion/
+    title: Vietnam's earned wage access firm GIMO raises US$17.1M to fuel expansion
+    publisher: Fintech News Singapore
+    kind: press
+    published: 2023-07-24
+    retrieved: 2026-11-29

@@ -34,6 +34,8 @@ review:
   - one_liner_from_directory
   - "note: YC page lists Gem as 'Acquired' without naming an acquirer; no acquisition found in Google News RSS. Treat as active until verified. (https://www.ycombinator.com/companies/gem)"
   - "note: Valuation $1.2B stated without pre/post; recorded as post."
+  - "alt: round valuation = 1200 post (old source: https://techcrunch.com/2021/09/28/recruiting-platform-gem-gains-unicorn-status-with-100m-raise-to-change-the-way-companies-hire/); page does not say pre or post, dropped from round"
+  - "alt: Series B date = 2020-07-17, leads = [] (old source: https://news.google.com/rss/search?q=Gem+Steve+Bartel+funding); Pulse 2.0 dated 2020-07-20 names Greylock lead, Accel participating"
   - "note: Founding year and HQ not stated on company pages; careers page lists a San Francisco role. (https://www.gem.com/company/careers)"
   - "note: CB Insights gives same address, 1 Post Street, San Francisco. (https://www.cbinsights.com/company/gem-1/customers)"
 field_sources:
@@ -60,8 +62,6 @@ rounds:
   - round: Series C
     date: 2021-09-28
     amount_usd_m: 100
-    valuation_usd_m: 1200
-    valuation_basis: post
     leads:
       - iconiq
     investors:
@@ -72,12 +72,14 @@ rounds:
     source: techcrunch
     confidence: medium
   - round: Series B
-    date: 2020-07-17
+    date: 2020-07-20
     amount_usd_m: 37
-    leads: []
-    investors: []
-    source: forbes
-    confidence: medium
+    leads:
+      - greylock
+    investors:
+      - accel
+    source: pulse2-gem-series-b
+    confidence: high
 sources:
   gem-com:
     url: https://gem.com/
@@ -103,12 +105,13 @@ sources:
     publisher: Gem
     kind: company
     retrieved: 2026-11-18
-  forbes:
-    url: https://news.google.com/rss/search?q=Gem+Steve+Bartel+funding
-    title: Gem Raises $37 Million In Effort To Become The Middleman Between LinkedIn And Workday
-    publisher: Forbes
-    kind: feed
-    retrieved: 2026-11-18
+  pulse2-gem-series-b:
+    url: https://pulse2.com/gem-37-million-funding/
+    title: All-In-One Recruiting Platform Gem Secures $37 Million
+    publisher: Pulse 2.0
+    kind: press
+    published: 2020-07-20
+    retrieved: 2026-11-29
   linkedin:
     url: https://linkedin.com/company/gem-recruiting-software
     title: https://linkedin.com/company/gem-recruiting-software

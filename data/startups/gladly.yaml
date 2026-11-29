@@ -39,6 +39,9 @@ review:
   - "note: Founded 2016 per Clay; 2014 per Multiples. Totals $208M (Clay) to $235M (ZoomInfo). (https://www.clay.com/dossier/gladly-funding)"
   - "note: Founding year conflict: Multiples.vc says 2015; most directories say 2014. Co-founders Wolfe and Kessler from one search summary only. (https://multiples.vc/private-comps/gladly)"
   - "not promoted: pre-2016 (founded 2014)"
+  - "note: removed duplicate Growth 2024-09-26 $40M round (same round as the Other $40M); PR Newswire release states no series label and names only AVP (https://www.prnewswire.com/news-releases/gladly-secures-40m-in-funding-led-by-axa-venture-partners-avp-and-launches-ai-powered-unified-customer-service-platform-transforming-support-into-a-revenue-driver-302259688.html)"
+  - "alt: rounds Series C date = 2017, leads = none (old source: https://www.zoominfo.com/financial/gladly/359462183)"
+  - "alt: rounds Series D date = 2019-01 (old source: https://venturebeat.com/ai/gladly-raises-50-million-to-unify-customer-service-interactions)"
 field_sources:
   total_raised_usd_m: getlatka
   description: gladly
@@ -74,31 +77,29 @@ rounds:
     leads:
       - axa-venture-partners
     investors: []
-    source: getlatka
-    confidence: medium
-  - round: Growth
-    date: 2024-09-26
-    amount_usd_m: 40
-    leads:
-      - axa-venture-partners
-    investors: []
-    source: o-melveny
+    source: prnewswire-gladly-2024-09
     confidence: medium
   - round: Series D
-    date: 2019-01
+    date: 2019-01-29
     amount_usd_m: 50
     leads:
       - future-fund
       - glynn-capital
-    investors: []
-    source: venturebeat
+    investors:
+      - greylock
+      - ggv-capital
+      - nea
+    source: venturebeat-gladly-2019-01
     confidence: medium
   - round: Series C
-    date: "2017"
+    date: 2017-04-20
     amount_usd_m: 36
-    leads: []
-    investors: []
-    source: zoominfo
+    leads:
+      - ggv-capital
+    investors:
+      - greylock
+      - nea
+    source: techcrunch-gladly-2017-04
     confidence: medium
 sources:
   gladly-ai:
@@ -131,24 +132,27 @@ sources:
     publisher: CB Insights
     kind: database
     retrieved: 2026-11-18
-  zoominfo:
-    url: https://www.zoominfo.com/financial/gladly/359462183
-    title: https://www.zoominfo.com/financial/gladly/359462183
-    publisher: ZoomInfo
-    kind: database
-    retrieved: 2026-11-18
-  venturebeat:
+  prnewswire-gladly-2024-09:
+    url: https://www.prnewswire.com/news-releases/gladly-secures-40m-in-funding-led-by-axa-venture-partners-avp-and-launches-ai-powered-unified-customer-service-platform-transforming-support-into-a-revenue-driver-302259688.html
+    title: Gladly secures $40M in funding led by AXA Venture Partners (AVP) and launches AI-powered unified customer service platform
+    publisher: PR Newswire
+    kind: press
+    published: 2024-09-26
+    retrieved: 2026-11-29
+  venturebeat-gladly-2019-01:
     url: https://venturebeat.com/ai/gladly-raises-50-million-to-unify-customer-service-interactions
-    title: https://venturebeat.com/ai/gladly-raises-50-million-to-unify-customer-service-interactions
+    title: Gladly raises $50 million to unify customer service interactions
     publisher: VentureBeat
     kind: press
-    retrieved: 2026-11-18
-  o-melveny:
-    url: https://omm.com/news/press-releases/o-melveny-advises-gladly-on-us-40-million-funding-round
-    title: https://omm.com/news/press-releases/o-melveny-advises-gladly-on-us-40-million-funding-round
-    publisher: O'Melveny
+    published: 2019-01-29
+    retrieved: 2026-11-29
+  techcrunch-gladly-2017-04:
+    url: https://techcrunch.com/2017/04/20/gladly-incubated-at-greylock-nabs-36-million-in-series-c-funding/
+    title: Gladly, incubated at Greylock, nabs $36 million in Series C funding
+    publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-18
+    published: 2017-04-20
+    retrieved: 2026-11-29
   cb-insights-2:
     url: https://www.cbinsights.com/company/gladly/people
     title: https://www.cbinsights.com/company/gladly/people

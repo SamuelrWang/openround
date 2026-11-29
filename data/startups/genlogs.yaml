@@ -36,6 +36,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "alt: Seed date = 2024-09-25, no leads/investors (old source: https://news.google.com/rss/search?q=GenLogs+raises+Series); Startupintros dated 2024-09-24 names Autotech Ventures lead. Citybiz snippet says seed co-led by Autotech and Steel Atlas but its page returned 403, not used."
+  - "note: Seed $6M from aggregator page (Startupintros); no press article opened. Series A page (FreightWaves 2025-02-03) states Series A led by Venrock and HOF Capital; old record labelled it Other with no investors."
   - "note: citybiz headline (Sep 2024) says GenLogs was founded by former intelligence officials; names, founded year, HQ not found. (https://news.google.com/rss/search?q=GenLogs+truck+intelligence+founder+raised)"
   - "note: Series B $60M led by Battery Ventures confirmed 2026-02-02 (FreightWaves, SiliconANGLE, Pulse 2.0); investors IVP, Cathay Innovation, 9Yards, Venrock, Steel Atlas, HOF Capital, TitletownTech, Autotech. Totals conflict: ~$81M most outlets, $80.6M or $74.6M aggregators. Existing record unchanged. (https://www.freightwaves.com/news/genlogs-raises-60m-series-b-to-enhance-supply-chain-intelligence-and-security)"
   - "note: Forge lists post-money for Feb 2026 Series B; Technical.ly says valuation undisclosed (https://technical.ly/entrepreneurship/genlogs-60-m-series-b-truck-ai/)"
@@ -80,19 +82,34 @@ rounds:
       - autotech-ventures
     source: freightwaves
     confidence: high
-  - round: Other
+  - round: Series A
     date: 2025-02-03
     amount_usd_m: 14.6
-    leads: []
-    investors: []
+    leads:
+      - venrock
+      - hof-capital
+    investors:
+      - steel-atlas
+      - autotech-ventures
+      - venture-53
+      - titletowntech
+      - plug-and-play
+      - heartland-ventures
     source: freightwaves-2
-    confidence: medium
-  - round: Other
-    date: 2024-09-25
+    confidence: high
+  - round: Seed
+    date: 2024-09-24
     amount_usd_m: 6
-    leads: []
-    investors: []
-    source: freightwaves-2
+    leads:
+      - autotech-ventures
+    investors:
+      - asc-ventures
+      - bbq-capital
+      - jhh-ventures
+      - plug-and-play
+      - titletowntech
+      - venture-53
+    source: startupintros-2024-09
     confidence: medium
 sources:
   genlogs-io:
@@ -108,11 +125,19 @@ sources:
     kind: press
     retrieved: 2026-11-18
   freightwaves-2:
-    url: https://news.google.com/rss/search?q=GenLogs+raises+Series
+    url: https://www.freightwaves.com/news/genlogs-raises-14-6m-launches-intermodal-insights-sets-eyes-on-mexico
     title: GenLogs raises $14.6M, launches intermodal insights, sets eyes on Mexico
     publisher: FreightWaves
     kind: press
-    retrieved: 2026-11-18
+    published: 2025-02-03
+    retrieved: 2026-11-29
+  startupintros-2024-09:
+    url: https://startupintros.com/news/2024-09-24-genlogs-seed
+    title: GenLogs seed round
+    publisher: Startupintros
+    kind: database
+    published: 2024-09-24
+    retrieved: 2026-11-29
   technical-ly:
     url: https://technical.ly/entrepreneurship/genlogs-60-m-series-b-truck-ai/
     title: https://technical.ly/entrepreneurship/genlogs-60-m-series-b-truck-ai/

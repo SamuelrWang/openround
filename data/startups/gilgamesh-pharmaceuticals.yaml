@@ -32,6 +32,7 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_truncated
+  - "alt: all three rounds had leads = [] and investors = [] with source a Google News search (https://news.google.com/rss/search?q=Gilgamesh+Pharmaceuticals+financing); now sourced to opened PR Newswire (2021 and 2026) and BioSpace (2022-12-15) pages that name leads and investors. Series B page names 'Satori Capital' while the 2026 release names Satori Neuro; recorded separately as each page says."
   - needs description
   - "note: Feed lists a $60M 'Series A' dated 2026-03-24 after a 2022 Series B; label/date inconsistent, possibly a new entity or relabeled round. Verify. (https://news.google.com/rss/search?q=Gilgamesh+Pharmaceuticals+financing)"
   - "note: YC page states founded 2019; record uses batch year 2020. (https://www.ycombinator.com/companies/gilgamesh-pharmaceuticals)"
@@ -59,24 +60,40 @@ rounds:
   - round: Series A
     date: 2026-03-24
     amount_usd_m: 60
-    leads: []
-    investors: []
-    source: pr-newswire-2021-05
-    confidence: medium
+    leads:
+      - satori-neuro
+    investors:
+      - prime-movers-lab
+    source: pr-newswire
+    confidence: high
   - round: Series B
     date: 2022-12-15
     amount_usd_m: 39
-    leads: []
-    investors: []
-    source: pr-newswire-2021-05
-    confidence: medium
+    leads:
+      - prime-movers-lab
+    investors:
+      - alumni-ventures
+      - palo-santo-vc
+      - negev-capital
+      - route-66-ventures
+      - jls-fund
+      - satori-capital
+      - gron-ventures
+    source: biospace-2022-12
+    confidence: high
   - round: Series A
     date: 2021-05-06
     amount_usd_m: 27
-    leads: []
-    investors: []
+    leads:
+      - prime-movers-lab
+    investors:
+      - noetic-psychedelic-fund
+      - gron-ventures
+      - route-66-ventures
+      - jls-fund
+      - palo-santo-vc
     source: pr-newswire-2021-05
-    confidence: medium
+    confidence: high
 programs:
   - program: y-combinator
     batch: S20
@@ -102,12 +119,19 @@ sources:
     kind: database
     retrieved: 2026-11-18
   pr-newswire-2021-05:
-    url: https://news.google.com/rss/search?q=Gilgamesh+Pharmaceuticals+financing
+    url: https://www.prnewswire.com/news-releases/gilgamesh-pharmaceuticals-closes-on-27-million-series-a-round-301285394.html
     title: Gilgamesh Pharmaceuticals Closes On $27 Million Series A Round
     publisher: PR Newswire
-    kind: feed
+    kind: press
     published: 2021-05-06
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  biospace-2022-12:
+    url: https://www.biospace.com/gilgamesh-pharmaceuticals-raises-39-million-series-b-to-advance-mental-health-treatments
+    title: Gilgamesh Pharmaceuticals Raises $39 Million Series B to Advance Mental Health Treatments
+    publisher: BioSpace
+    kind: press
+    published: 2022-12-15
+    retrieved: 2026-11-29
   pr-newswire:
     url: https://www.prnewswire.com/news-releases/gilgamesh-pharma-closes-oversubscribed-60-million-series-a-to-develop-next-generation-neuropsychiatric-therapies-302723671.html
     title: https://www.prnewswire.com/news-releases/gilgamesh-pharma-closes-oversubscribed-60-million-series-a-to-develop-next-generation-neuropsychiatric-therapies-302723671.html

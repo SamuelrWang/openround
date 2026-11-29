@@ -34,6 +34,10 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: Feed headlines name no investors for any GoodShip round; founders/founded year not found (about page lists Convoy vets only in GeekWire headline). (https://news.google.com/rss/search?q=GoodShip+freight+raised)"
+  - "alt: rounds Series B 2025-08-12 leads = none (old source: https://news.google.com/rss/search?q=GoodShip+freight+raised); GeekWire states Greenfield Partners led (https://www.geekwire.com/2025/freight-logistics-startup-goodship-opening-new-bellevue-office-after-raising-25m/)"
+  - "alt: rounds 2024-05-16 $8M label = Other (old source: https://news.google.com/rss/search?q=GoodShip+freight+raised); GeekWire states Series A (https://www.geekwire.com/2024/goodship-a-freight-network-logistics-startup-led-by-convoy-vets-raises-8m/)"
+  - "note: 2023-05-04 $5M seed extension: GeekWire body does not name leads (co-lead claim appears only in a press-release link URL), so leads left empty; label Seed per 'added $5 million to its seed round' (https://www.geekwire.com/2023/trucking-analytics-startup-goodship-raises-5m/)"
+  - "note: 2022-10-31 $2.4M round: GeekWire states no round label, recorded as Other; 'Flexport Fund' mapped to flexport (https://www.geekwire.com/2022/another-logistics-startup-emerges-in-seattle-convoy-vets-land-2-4m-to-tackle-trucking-analytics/)"
   - "note: About page labels a team photo 'Nashville'; not confirmed as HQ, so hq left empty. Founded year not stated on company pages. (https://www.goodship.io/about-us)"
   - "note: Total reported over $40M (search snippet); HQ reported Bellevue, WA vs Nashville elsewhere. Co-founders David Tsai and Ryan Soskin. (https://www.geekwire.com/2025/freight-logistics-startup-goodship-opening-new-bellevue-office-after-raising-25m/)"
   - "note: Founded year and HQ still not found; releases datelined Nashville, Seattle, Bellevue. (https://www.businesswire.com/news/home/20230504005097/en)"
@@ -63,35 +67,48 @@ rounds:
   - round: Series B
     date: 2025-08-12
     amount_usd_m: 25
-    leads: []
-    investors:
+    leads:
       - greenfield-partners
+    investors:
       - bessemer-venture-partners
       - ironspring-ventures
       - chicago-ventures
       - fuse-venture-capital
-    source: freightwaves-2025-08
+    source: geekwire
     confidence: medium
-  - round: Other
+  - round: Series A
     date: 2024-05-16
     amount_usd_m: 8
-    leads: []
-    investors: []
-    source: freightwaves-2025-08
+    leads:
+      - bessemer-venture-partners
+    investors:
+      - fuse-venture-capital
+      - cercano-management
+      - ironspring-ventures
+      - chicago-ventures
+      - 53-stations
+    source: geekwire-goodship-2024-05
     confidence: medium
-  - round: Other
+  - round: Seed
     date: 2023-05-04
     amount_usd_m: 5
     leads: []
-    investors: []
-    source: freightwaves-2025-08
+    investors:
+      - ironspring-ventures
+      - chicago-ventures
+    source: geekwire-goodship-2023-05
     confidence: medium
   - round: Other
     date: 2022-10-31
     amount_usd_m: 2.4
-    leads: []
-    investors: []
-    source: freightwaves-2025-08
+    leads:
+      - fuse-venture-capital
+    investors:
+      - cercano-management
+      - flexport
+      - innovation-endeavors
+      - sope-creek-capital
+    source: geekwire-goodship-2022-10
     confidence: medium
 sources:
   goodship-io:
@@ -100,13 +117,27 @@ sources:
     publisher: goodship.io
     kind: company
     retrieved: 2026-11-18
-  freightwaves-2025-08:
-    url: https://news.google.com/rss/search?q=GoodShip+freight+raised
-    title: GoodShip raises $25 million in Series B funding round
-    publisher: FreightWaves
+  geekwire-goodship-2022-10:
+    url: https://www.geekwire.com/2022/another-logistics-startup-emerges-in-seattle-convoy-vets-land-2-4m-to-tackle-trucking-analytics/
+    title: Another logistics startup emerges in Seattle, as Convoy vets land $2.4M to tackle trucking analytics
+    publisher: GeekWire
     kind: press
-    published: 2025-08-12
-    retrieved: 2026-11-18
+    published: 2022-10-31
+    retrieved: 2026-11-29
+  geekwire-goodship-2023-05:
+    url: https://www.geekwire.com/2023/trucking-analytics-startup-goodship-raises-5m/
+    title: Trucking analytics startup GoodShip raises $5M
+    publisher: GeekWire
+    kind: press
+    published: 2023-05-04
+    retrieved: 2026-11-29
+  geekwire-goodship-2024-05:
+    url: https://www.geekwire.com/2024/goodship-a-freight-network-logistics-startup-led-by-convoy-vets-raises-8m/
+    title: GoodShip, a freight network logistics startup led by Convoy vets, raises $8M
+    publisher: GeekWire
+    kind: press
+    published: 2024-05-16
+    retrieved: 2026-11-29
   goodship:
     url: https://www.goodship.io/about-us
     title: https://www.goodship.io/about-us

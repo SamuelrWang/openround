@@ -37,6 +37,12 @@ found_via:
     url: https://www.forbes.com/lists/ai50/
     retrieved: 2026-11-17
 review:
+  - "alt: round dates/sources replaced (old source: https://news.google.com/rss/search?q=Genspark+raised). Old dates 2026-06-11, 2025-11-20, 2025-02-24 were not on opened pages; now 2026-06 (Pulse 2.0 dated 2026-06-14), 2025-11 (Crowdfund Insider dated 2025-11-23), 2025-02-21."
+  - "alt: Nov 2025 round investors = lanchi-ventures only, leads = [] (old source: https://news.google.com/rss/search?q=Genspark+raised); Crowdfund Insider names Emergence Capital Partners lead plus SBI Investment, LG Technology Ventures, Pavilion Capital, UpHonest Capital. SiliconAngle calls it Series C, other pages Series B; Series B used."
+  - "alt: Seed leads = [] and Lanchi as investor (old source: https://news.google.com/rss/search?q=Genspark+raised); TechCrunch says led by Lanchi Ventures, $260M post-money."
+  - "note: Series A $100M valuation $530M not recorded: SiliconAngle says reported by unnamed sources, no pre/post stated; The AI Insider names no investors."
+  - "note: Added 2026-03-12 Series B extension to $385M total (Dealroom); extension amount not stated, no pre/post for ~$1.6B valuation, so neither recorded. Dealroom lists participants as SBI (Japan), Mirae Asset, HartBeat Ventures; SBI left off as the entity is not specific enough."
+  - "note: total_raised_usd_m 485 is the Series B total per Pulse 2.0 (including extension), not lifetime funding; field kept as is."
   - "note: Conflict: Ventureburn 29 Jan 2026 says $300M Series B; Pandaily 3 Apr 2026 says $385M raise; FinSMEs 15 Jun 2026 says Series B totals $485M. Used $275M (Nov 2025) + $100M extension. (https://news.google.com/rss/search?q=Genspark+raised)"
   - "note: $2.6B valuation basis not stated (pre/post); recorded as post. Series A reported by Reuters 21 Feb 2025 as source-reported $100M. (https://news.google.com/rss/search?q=Genspark+raised)"
   - "note: Wikipedia says developed by MainFunc, released June 2024; no founding year stated. (https://en.wikipedia.org/wiki/Genspark)"
@@ -48,8 +54,8 @@ review:
   - "note: Founded late 2023 per multiple search snippets; offices Palo Alto and Singapore. Kay Zhu also appears as Kaihua Zhu. (https://www.tmtpost.com/7135172.html)"
   - "note: $2.6B post-money after June 2026 Series B extension per search summary; Nov 2025 round valued at $1.25B. (https://aimagazine.com/news/genspark-how-the-ai-workspace-hit-at-us-2-6bn)"
 field_sources:
-  valuation_usd_m: axios
-  total_raised_usd_m: axios
+  valuation_usd_m: pulse2-2026-06
+  total_raised_usd_m: pulse2-2026-06
   description: wikipedia
   founded: tmtpost
   hq: tmtpost
@@ -68,37 +74,54 @@ people:
     confidence: low
 rounds:
   - round: Series B
-    date: 2026-06-11
+    date: 2026-06
     amount_usd_m: 100
     valuation_usd_m: 2600
     valuation_basis: post
     leads: []
     investors: []
-    source: axios
+    source: pulse2-2026-06
+    confidence: high
+  - round: Series B
+    date: 2026-03-12
+    leads:
+      - emergence-capital
+    investors:
+      - mirae-asset
+      - hartbeat-ventures
+    source: dealroom-2026-03
     confidence: medium
   - round: Series B
-    date: 2025-11-20
+    date: 2025-11
     amount_usd_m: 275
-    leads: []
+    valuation_usd_m: 1250
+    valuation_basis: post
+    leads:
+      - emergence-capital
     investors:
-      - lanchi-ventures
-    source: axios
-    confidence: medium
+      - sbi-investment
+      - lg-technology-ventures
+      - pavilion-capital
+      - uphonest-capital
+    source: crowdfundinsider-2025-11
+    confidence: high
   - round: Series A
-    date: 2025-02-24
+    date: 2025-02-21
     amount_usd_m: 100
     leads: []
     investors: []
-    source: axios
+    source: theaiinsider-2025-02
     confidence: medium
   - round: Seed
     date: 2024-06-18
     amount_usd_m: 60
-    leads: []
-    investors:
+    valuation_usd_m: 260
+    valuation_basis: post
+    leads:
       - lanchi-ventures
-    source: axios
-    confidence: medium
+    investors: []
+    source: techcrunch-2024-06
+    confidence: high
 sources:
   genspark-ai:
     url: https://www.genspark.ai/
@@ -106,12 +129,41 @@ sources:
     publisher: genspark.ai
     kind: company
     retrieved: 2026-11-18
-  axios:
-    url: https://news.google.com/rss/search?q=Genspark+raised
-    title: https://news.google.com/rss/search?q=Genspark+raised
-    publisher: Axios
-    kind: feed
-    retrieved: 2026-11-18
+  pulse2-2026-06:
+    url: https://pulse2.com/genspark-raises-100-million-series-b-extension-at-2-6-billion-valuation/
+    title: Genspark Raises $100 Million Series B Extension At $2.6 Billion Valuation
+    publisher: Pulse 2.0
+    kind: press
+    published: 2026-06-14
+    retrieved: 2026-11-29
+  dealroom-2026-03:
+    url: https://dealroom.co/news/126765-genspark-hits-200m-run-rate-extends-series-b-to-385m-with-new-ai-employe/
+    title: Genspark hits $200M run rate, extends Series B to $385M with new AI employee
+    publisher: Dealroom
+    kind: press
+    published: 2026-03-12
+    retrieved: 2026-11-29
+  crowdfundinsider-2025-11:
+    url: https://www.crowdfundinsider.com/2025/11/255870-ai-startup-genspark-valued-at-1-25bn-in-oversubscribed-series-b/
+    title: AI Startup Genspark Valued at $1.25bn in Oversubscribed Series B
+    publisher: Crowdfund Insider
+    kind: press
+    published: 2025-11-23
+    retrieved: 2026-11-29
+  theaiinsider-2025-02:
+    url: https://theaiinsider.tech/2025/02/21/genspark-secures-100m-in-series-a-funding-to-challenge-ai-search-market/
+    title: Genspark Secures $100M in Series A Funding to Challenge AI Search Market
+    publisher: The AI Insider
+    kind: press
+    published: 2025-02-21
+    retrieved: 2026-11-29
+  techcrunch-2024-06:
+    url: https://techcrunch.com/2024/06/18/genspark-is-the-latest-attempt-at-an-ai-powered-search-engine
+    title: Genspark is the latest attempt at an AI-powered search engine
+    publisher: TechCrunch
+    kind: press
+    published: 2024-06-18
+    retrieved: 2026-11-29
   wikipedia:
     url: https://en.wikipedia.org/wiki/Genspark
     title: https://en.wikipedia.org/wiki/Genspark

@@ -32,6 +32,10 @@ review:
   - "note: Company site returned 503; no founders found. Press feed: Amazon India acquired GlowRoad (Inc42, 2022-04-22) - status likely acquired, not verified from article text. (https://news.google.com/rss/search?q=GlowRoad+founders)"
   - "note: Headlines only: raised $11.5M (Inc42 2019-05-29), $7M at $75M valuation (Entrackr 2020-11-02); no article opened. (https://news.google.com/rss/search?q=GlowRoad+founders)"
   - needs description
+  - "alt: rounds 2019-05-29 $11.5M label = Other, no investors (old source: https://news.google.com/rss/search?q=GlowRoad+raised)"
+  - "note: 2019-05-29 $11.5M round called Series B+ on the page; recorded as Series B (nearest valid label) (https://inc42.com/buzz/exclusive-glowroad-raises-funding-from-vertex-korea-investment-partners)"
+  - "alt: rounds Series A 2017-09 leads = accel (TechCrunch names Accel as only investor, no 'led by') (https://techcrunch.com/2017/09/25/glowroad/)"
+  - "note: 2020-11-02 $7M round: Inshorts page states $75M valuation as Entrackr's figure, no pre/post, so round valuation not recorded (https://inshorts.com/en/news/social-commerce-startup-glowroad-raises-$7-million-1604302335469)"
   - "note: Founded 2017, Bangalore per directory snippet; acquired by Amazon (April 2022) per Inc42, so likely exited. Directory total raised $30.5M is third-party. (https://techcrunch.com/2017/09/25/glowroad/)"
   - "note: Acquired by Amazon, April 2022 (status: exited). Founders list from search snippet, founded 2017. (https://techstory.in/e-commerce-firm-glowroad-acquired-by-amazon/)"
   - "note: Reported valuation about $75M and total funding about $31M. (https://www.cbinsights.com/company/glowroad/financials)"
@@ -77,14 +81,16 @@ rounds:
       - accel
       - vertex-ventures
       - ind-fund
-    source: inc42-2022-04
+    source: inshorts-glowroad-2020-11
     confidence: medium
-  - round: Other
+  - round: Series B
     date: 2019-05-29
     amount_usd_m: 11.5
     leads: []
-    investors: []
-    source: entrackr-2019-04
+    investors:
+      - korea-investment-partners
+      - vertex-ventures
+    source: inc42-glowroad-2019-05
     confidence: medium
   - round: Series B
     date: 2019-04-09
@@ -93,14 +99,14 @@ rounds:
       - cdh-investments
     investors:
       - accel
-    source: entrackr-2019-04
+    source: techcrunch-glowroad-2019-04
     confidence: medium
   - round: Series A
     date: 2017-09
     amount_usd_m: 2
-    leads:
+    leads: []
+    investors:
       - accel
-    investors: []
     source: techcrunch
     confidence: medium
 sources:
@@ -117,13 +123,27 @@ sources:
     kind: press
     published: 2022-04-22
     retrieved: 2026-11-18
-  entrackr-2019-04:
-    url: https://news.google.com/rss/search?q=GlowRoad+raised
-    title: China's CDH Investments leads $10 Mn round in social commerce app GlowRoad
-    publisher: Entrackr
+  techcrunch-glowroad-2019-04:
+    url: https://techcrunch.com/?p=1809684
+    title: Indian social commerce startup GlowRoad raises $10M Series B
+    publisher: TechCrunch
     kind: press
     published: 2019-04-09
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  inc42-glowroad-2019-05:
+    url: https://inc42.com/buzz/exclusive-glowroad-raises-funding-from-vertex-korea-investment-partners
+    title: "Exclusive: GlowRoad Raises $11.5 Mn As It Sets Course Towards Profitability"
+    publisher: Inc42
+    kind: press
+    published: 2019-05-29
+    retrieved: 2026-11-29
+  inshorts-glowroad-2020-11:
+    url: https://inshorts.com/en/news/social-commerce-startup-glowroad-raises-$7-million-1604302335469
+    title: Social commerce startup GlowRoad raises $7 million
+    publisher: Inshorts
+    kind: press
+    published: 2020-11-02
+    retrieved: 2026-11-29
   yourstory:
     url: https://yourstory.com/2022/04/amazon-acquires-social-ecommerce-starup-glowroad-meesho
     title: https://yourstory.com/2022/04/amazon-acquires-social-ecommerce-starup-glowroad-meesho
