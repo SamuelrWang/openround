@@ -42,6 +42,8 @@ found_via:
     url: https://www.paradigm.xyz/portfolio
     retrieved: 2026-11-17
 review:
+  - "alt: 2019-06-11 round label = Other (old source: https://news.google.com/rss/search?q=Fireblocks+raised+Series); company release says Series A"
+  - "note: Series D page lists Sequoia, Coatue, Stripes, Spark, DRW VC and SCB 10X as co-leaders without separating leads from participants (https://www.theblock.co/news/deals/2021-07-27-fireblocks-310-million-funding-round-infrastructure-112628)"
   - shared_domain
   - "note: Valuations $2B (Series D, Calcalist) and $8B (Series E, Forbes/TechCrunch) in headlines without pre/post basis; left off rounds. (https://news.google.com/rss/search?q=Fireblocks+raised+Series)"
   - "note: Feed also shows odd items: 'Series B $30M led by Paradigm' (dated 2026-03-24) and Series C/E re-dated 2025/2026; likely reposts, not recorded. Company about page names founders Michael Shaulov, Pavel Berengoltz, Idan Ofrat; no founding year. (https://www.fireblocks.com/about/)"
@@ -78,33 +80,61 @@ rounds:
   - round: Series E
     date: 2022-01-27
     amount_usd_m: 550
-    leads: []
-    investors:
+    leads:
       - d1-capital-partners
       - spark-capital
-    source: alleywatch-2019-06
+    investors:
+      - general-atlantic
+      - index-ventures
+      - mammoth
+      - capitalg
+      - altimeter-capital
+      - iconiq
+      - canapi-ventures
+      - parafi-capital
+    source: fireblocks-2
     confidence: medium
   - round: Series D
     date: 2021-07-27
     amount_usd_m: 310
-    leads: []
+    leads:
+      - sequoia-capital
+      - coatue
+      - stripes
+      - spark-capital
+      - drw-vc
+      - scb-10x
     investors: []
-    source: alleywatch-2019-06
+    source: theblock-2021-07
     confidence: medium
   - round: Series C
     date: 2021-03-18
     amount_usd_m: 133
-    leads: []
+    leads:
+      - coatue
+      - ribbit-capital
+      - stripes
     investors:
       - bny-mellon
-    source: alleywatch-2019-06
+      - svb
+      - paradigm
+      - galaxy-digital
+      - swisscom-ventures
+      - tenaya-capital
+      - cyberstarts
+    source: prnewswire-2021-03
     confidence: medium
-  - round: Other
+  - round: Series A
     date: 2019-06-11
     amount_usd_m: 16
     leads: []
-    investors: []
-    source: alleywatch-2019-06
+    investors:
+      - cyberstarts
+      - tenaya-capital
+      - eight-roads-ventures
+      - swisscom-ventures
+      - mstate
+    source: fireblocks-2019-06
     confidence: medium
 sources:
   fireblocks-com:
@@ -119,13 +149,27 @@ sources:
     publisher: Fireblocks
     kind: company
     retrieved: 2026-11-18
-  alleywatch-2019-06:
-    url: https://news.google.com/rss/search?q=Fireblocks+raised+Series
-    title: Fireblocks Raises $16M for Security in Digital Asset Transfers
-    publisher: AlleyWatch
-    kind: press
+  fireblocks-2019-06:
+    url: https://www.fireblocks.com/press/fireblocks-emerges-from-stealth-mode-with-16-million-in-funding-to-help-institutions-secure-digital-asset-movement
+    title: Fireblocks emerges from stealth mode with $16 million in funding to help institutions secure digital asset movement
+    publisher: Fireblocks
+    kind: company
     published: 2019-06-11
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  prnewswire-2021-03:
+    url: https://prnewswire.com/news-releases/fireblocks-raises-133-million-in-series-c-funding-to-bring-the-worlds-biggest-banks-and-fintechs-into-crypto-301249839.html
+    title: Fireblocks Raises $133 Million in Series C Funding To Bring the World's Biggest Banks and Fintechs Into Crypto
+    publisher: PR Newswire
+    kind: company
+    published: 2021-03-18
+    retrieved: 2026-11-29
+  theblock-2021-07:
+    url: https://www.theblock.co/news/deals/2021-07-27-fireblocks-310-million-funding-round-infrastructure-112628
+    title: Crypto infrastructure firm Fireblocks scores $2 billion valuation with $310 million Series D
+    publisher: The Block
+    kind: press
+    published: 2021-07-27
+    retrieved: 2026-11-29
   fireblocks-2:
     url: https://www.fireblocks.com/press/fireblocks-raises-550-million-in-series-e-funding-to-become-the-highest-valued-digital-asset-infrastructure-provider
     title: https://www.fireblocks.com/press/fireblocks-raises-550-million-in-series-e-funding-to-become-the-highest-valued-digital-asset-infrastructure-provider

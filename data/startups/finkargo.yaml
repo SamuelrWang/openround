@@ -31,6 +31,9 @@ found_via:
     url: https://pear.vc/companies/
     retrieved: 2026-11-17
 review:
+  - "alt: Series A 2024-09-17 amount_usd_m = 95 (old source: https://news.google.com/rss/search?q=Finkargo+raises); page says $95M = $20M equity + $75M debt, split into Series A $20M and Debt $75M"
+  - "alt: Series A date = 2023-11-06 (old source: https://news.google.com/rss/search?q=Finkargo+raises); LatamList article dated 2023-11-07"
+  - "note: 2022-11-18 $75M page calls it a structured credit from CIM; label kept Other (https://latamlist.com/finkargo-raises-75-million-to-finance-foreign-trade-operations-in-latam/)"
   - category_unsure
   - "note: Headline only; likely financing facility, type not stated (https://news.google.com/rss/search?q=Finkargo+raises)"
   - "note: Headline only; may include debt (https://news.google.com/rss/search?q=Finkargo+raises)"
@@ -63,36 +66,44 @@ people:
 rounds:
   - round: Series A
     date: 2024-09-17
-    amount_usd_m: 95
-    leads: []
-    investors:
+    amount_usd_m: 20
+    leads:
       - qed-investors
       - cim
-      - quona
+    investors:
+      - quona-capital
       - flybridge
       - nazca
       - maya
       - onevc
-    source: latamlist-2022-11
+    source: latamlist-2024-09
+    confidence: medium
+  - round: Debt
+    date: 2024-09-17
+    amount_usd_m: 75
+    leads: []
+    investors: []
+    source: latamlist-2024-09
     confidence: medium
   - round: Series A
-    date: 2023-11-06
+    date: 2023-11-07
     amount_usd_m: 20
-    leads: []
-    investors:
+    leads:
       - qed-investors
+    investors:
       - nazca
       - quona-capital
       - flybridge
       - onevc
       - maya
-    source: latamlist-2022-11
+    source: latamlist-2023-11
     confidence: medium
   - round: Other
     date: 2022-11-18
     amount_usd_m: 75
     leads: []
-    investors: []
+    investors:
+      - cim
     source: latamlist-2022-11
     confidence: medium
 sources:
@@ -109,12 +120,26 @@ sources:
     kind: company
     retrieved: 2026-11-18
   latamlist-2022-11:
-    url: https://news.google.com/rss/search?q=Finkargo+raises
+    url: https://latamlist.com/finkargo-raises-75-million-to-finance-foreign-trade-operations-in-latam/
     title: Finkargo raises $75 million to finance foreign trade operations in LatAm
     publisher: LatamList
     kind: press
     published: 2022-11-18
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  latamlist-2023-11:
+    url: https://latamlist.com/finkargo-raises-20m-in-series-a-round/
+    title: Finkargo raises $20M in Series A round
+    publisher: LatamList
+    kind: press
+    published: 2023-11-07
+    retrieved: 2026-11-29
+  latamlist-2024-09:
+    url: https://latamlist.com/finkargo-raises-a-95m-series-a-extension-round/
+    title: Finkargo raises a $95M Series A extension round
+    publisher: LatamList
+    kind: press
+    published: 2024-09-17
+    retrieved: 2026-11-29
   qed-investors:
     url: https://www.qedinvestors.com/companies/finkargo
     title: https://www.qedinvestors.com/companies/finkargo
