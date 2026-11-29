@@ -11,7 +11,7 @@ import { DEMO_HISTORY } from "./contributors-demo";
  * `by`: the contributor credited for the change (a processor commit's issue author, from its Contrib-Issue
  * trailer); their row reads "@login" and opens their profile instead of the commit.
  */
-export type Change = { sha: string; date: string; author: string; subject: string; url: string; by?: string };
+export type Change = { sha: string; date: string; author: string; subject: string; url: string; by?: string; avatar?: string };
 type Raw = { partial: boolean; files: Record<string, { total: number; changes: Omit<Change, "url">[] }> };
 
 const FILE = join(process.cwd(), ".data", "history.json");
@@ -33,9 +33,10 @@ function load(): Raw | null {
 /** `path` is repo-relative, e.g. data/startups/modal.yaml. */
 export function historyOf(path: string): { changes: Change[]; total: number; fullUrl: string } | null {
   const f = load()?.files[path];
-  const changes: Change[] = (f?.changes ?? []).map((c) => (c.by ? { ...c, author: `@${c.by}`, url: `/u/${c.by}` } : { ...c, url: `${REPO_URL}/commit/${c.sha}` }));
+  const changes: Change[] = (f?.changes ?? []).map((c) => (c.by ? { ...c, author: `@${c.by}`, url: `/u/${c.by}`, avatar: `https://github.com/${c.by}.png?size=64` } : { ...c, url: `${REPO_URL}/commit/${c.sha}` }));
   let total = f?.total ?? 0;
   // Contributor preview: one sample credited row (config CONTRIB_PREVIEW), labelled as a sample in its subject.
+  // No avatar: the sample handle may be a real stranger's GitHub account, so it gets a monogram.
   if (CONTRIB_PREVIEW && path === DEMO_HISTORY.file) {
     changes.unshift({ sha: "sample", date: DEMO_HISTORY.date, author: `@${DEMO_HISTORY.login}`, subject: DEMO_HISTORY.subject, url: `/u/${DEMO_HISTORY.login}`, by: DEMO_HISTORY.login });
     total++;

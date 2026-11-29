@@ -140,6 +140,17 @@ export async function Tracker() {
           return h ? <ChangeLog changes={h.changes} total={h.total} fullUrl={h.fullUrl} /> : <Text size="small" tone="muted">Run npm run data:history to fill this</Text>;
         })()}
       </Specimen>
+      <Specimen name="ChangeLog · a community contribution (avatar from GitHub, @login, Contributor pill, opens their profile)">
+        <ChangeLog
+          total={3}
+          fullUrl="#"
+          changes={[
+            { sha: "a1", date: "2026-11-27", author: "@octocat", subject: "Series D round sourced", url: "/u/octocat", by: "octocat", avatar: "https://github.com/octocat.png?size=64" },
+            { sha: "a2", date: "2026-11-20", author: "@mira-k", subject: "Founders added (no avatar: monogram)", url: "/u/mira-k", by: "mira-k" },
+            { sha: "a3", date: "2026-11-18", author: "Maintainer", subject: "Enrich batch k000", url: "#" },
+          ]}
+        />
+      </Specimen>
       <Specimen name="RoundTile · latest rounds on /investors (lead pills link to investors)">
         <Grid min="sm">
           {(await latestRounds(4)).map(({ startup: x, round: r }) => {
