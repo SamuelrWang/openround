@@ -42,15 +42,20 @@ review:
   - "note: TechCrunch 2026 states $500M post-money in 2021 and $86M Series C led by Valor (per tool summary of page). (https://techcrunch.com/2026/03/04/eight-sleep-raises-50m-at-1-5b-valuation/)"
   - "note: Founded 2014 per Wikipedia, so pre-2016. Wikipedia lists the four people as founders; roles not stated. (https://en.wikipedia.org/wiki/Eight_Sleep)"
   - "not promoted: pre-2016 (founded 2014)"
+  - "alt: Series D lead = none recorded, HSG listed as a plain investor (https://techcrunch.com/2026/03/04/eight-sleep-raises-50m-at-1-5b-valuation/)"
+  - "alt: role = Co-founder for matteo-franceschetti (https://en.wikipedia.org/wiki/Eight_Sleep)"
+  - "note: Series D lead HSG per Crunchbase News (Aug 2025); a Decrypt search summary (not opened) lists Founders Fund, YC, Valor and HSG all as leads, and the Business Wire release returned 403. (https://decrypt.co/336128/silicon-valley-throws-100m-at-ai-powered-mattress-with-a-subscription)"
+  - "note: Total raised not recorded: TechCrunch (Crunchbase data) says over $310M, Crunchbase News Aug 2025 says over $260M. (https://news.crunchbase.com/venture/ai-powered-startup-eight-sleep-fitness-funding/)"
+  - "note: Eight Sleep site pages opened (home, /about/) show no team, footer or socials; four founders per Wikipedia, CEO role per TechCrunch. (https://www.eightsleep.com/)"
 field_sources:
   description: eight-sleep
   founded: wikipedia
   hq: wikipedia
 people:
   - person: matteo-franceschetti
-    role: Co-founder
+    role: Co-founder and CEO
     founder: true
-    source: wikipedia
+    source: techcrunch-2026-03
     confidence: medium
   - person: massimo-andreasi-bassi
     role: Co-founder
@@ -79,14 +84,17 @@ rounds:
   - round: Series D
     date: 2025-08-19
     amount_usd_m: 100
-    leads: []
-    investors:
+    leads:
       - hsg-2
+    investors:
       - valor-equity-partners
       - founders-fund
       - y-combinator
-    source: techcrunch-2026-03
-    confidence: medium
+      - khosla-ventures
+      - softbank
+      - kevin-hart
+    source: crunchbase-news-2025-08
+    confidence: high
   - round: Series C
     date: 2021-08
     amount_usd_m: 86
@@ -98,6 +106,13 @@ rounds:
     source: techcrunch-2026-03
     confidence: medium
 sources:
+  crunchbase-news-2025-08:
+    url: https://news.crunchbase.com/venture/ai-powered-startup-eight-sleep-fitness-funding/
+    title: https://news.crunchbase.com/venture/ai-powered-startup-eight-sleep-fitness-funding/
+    publisher: Crunchbase News
+    kind: press
+    published: 2025-08-19
+    retrieved: 2026-11-28
   eightsleep-com:
     url: https://www.eightsleep.com/
     title: Eight — one-liner source
