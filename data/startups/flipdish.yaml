@@ -17,6 +17,8 @@ logo:
   file: logos/startups/flipdish.png
   source_url: https://www.flipdish.com/favicon/favicon-196x196.png
   retrieved: 2026-11-18
+valuation_usd_m: 1250
+total_raised_usd_m: 154
 links:
   website: https://www.flipdish.com/
   careers: https://www.flipdish.com/careers
@@ -41,7 +43,15 @@ review:
   - "note: EUR 2M per headline; no USD figure. (https://news.google.com/rss/search?q=Flipdish+raised)"
   - "not promoted: pre-2016 (founded 2015)"
   - "not promoted: no inclusion signal"
+  - "alt: round Other 2022-01-13 leads = Tencent, Tiger Global (https://tech.eu/2022/01/13/flipdish-orders-up-100-million-now-valued-at-1-25-billion/)"
+  - "alt: round Other 2022-01-13 round = Series C (https://tech.eu/2022/01/13/flipdish-orders-up-100-million-now-valued-at-1-25-billion/)"
+  - "alt: round Other 2021-02 date = 2021-02-12 (https://www.verdictfoodservice.com/news/flipdish-40m-european-expansion)"
+  - "note: Valuation over $1.25bn is stated without pre/post, so kept off the round. Irish Times snippet (not opened) says Tencent paid about $80M for about 8%; Silicon Canals says EUR 69.8M for the round. (https://siliconcanals.com/news/startups/flipdish-secures-69-8m-at-1-25b/)"
+  - "note: Total raised about $154M since 2016 is Tech.eu (medium); the 2018-07 round was not re-verified. (https://tech.eu/2022/01/13/flipdish-orders-up-100-million-now-valued-at-1-25-billion/)"
+  - "note: Homepage states no founding year; the Dublin address appears only in structured data. (https://www.flipdish.com/)"
 field_sources:
+  valuation_usd_m: flipdish-prnewswire-2022-01
+  total_raised_usd_m: tech-eu-flipdish-2022-01
   description: flipdish
   founded: flipdish
   hq: flipdish-2
@@ -64,15 +74,23 @@ rounds:
   - round: Other
     date: 2022-01-13
     amount_usd_m: 100
-    leads: []
-    investors: []
-    source: tech-eu-2022-01
-    confidence: medium
+    leads:
+      - tencent
+    investors:
+      - tiger-global
+      - global-founders-capital
+      - elkstone
+      - enterprise-ireland
+      - growing-capital
+    source: flipdish-prnewswire-2022-01
+    confidence: high
   - round: Other
     date: 2021-02-11
+    amount_usd_m: 48.5
     leads: []
-    investors: []
-    source: tech-eu-2022-01
+    investors:
+      - tiger-global
+    source: verdict-foodservice-2021-02
     confidence: medium
   - round: Other
     date: 2018-07-13
@@ -99,6 +117,27 @@ sources:
     publisher: Flipdish
     kind: company
     retrieved: 2026-11-18
+  flipdish-prnewswire-2022-01:
+    url: https://prnewswire.com/news-releases/food-techs-newest-unicorn-flipdish-hits-1-25bn-valuation-after-raising-c100m-301460188.html
+    title: Food tech's newest unicorn Flipdish hits $1.25bn valuation after raising c.$100m
+    publisher: PR Newswire (Flipdish release)
+    kind: company
+    published: 2022-01-13
+    retrieved: 2026-11-28
+  tech-eu-flipdish-2022-01:
+    url: https://tech.eu/2022/01/13/flipdish-orders-up-100-million-now-valued-at-1-25-billion/
+    title: Flipdish orders up $100 million, now valued at $1.25 billion
+    publisher: Tech.eu
+    kind: press
+    published: 2022-01-13
+    retrieved: 2026-11-28
+  verdict-foodservice-2021-02:
+    url: https://www.verdictfoodservice.com/news/flipdish-40m-european-expansion
+    title: Flipdish 40m European expansion
+    publisher: Verdict Foodservice
+    kind: press
+    published: 2021-02-12
+    retrieved: 2026-11-28
   tech-eu-2022-01:
     url: https://news.google.com/rss/search?q=Flipdish+raised
     title: Flipdish orders up $100 million, now valued at $1.25 billion

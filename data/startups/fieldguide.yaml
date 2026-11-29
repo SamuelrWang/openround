@@ -42,6 +42,9 @@ review:
   - needs description
   - "note: $700M valuation stated by the Series C release without pre/post basis; kept off the round. (https://am.gs.com/en-us/individual/news/press-release/2026/fieldguide-growth-equity)"
   - "note: YC page says founded 2020 (matches existing value). (https://www.ycombinator.com/companies/fieldguide)"
+  - "note: Series A release states a $100M valuation without pre/post, kept off the round; total $20M after Series A. (https://www.prnewswire.com/news-releases/fieldguide-announces-17-million-8vc-led-series-a-to-establish-new-industry-standard-for-audit-and-advisorys-most-complex-issues-like-cybersecurity-and-esg-301493465.html)"
+  - "note: Search snippet (not opened) lists Elad Gil as a Series B investor; ZoomInfo lists WWVentures, Lightning Ventures, Eden Block. Unconfirmed, not recorded. (https://www.zoominfo.com/financial/fieldguide/547297688)"
+  - "note: Company about page states no founding year or HQ; YC page remains the source for those. (https://www.fieldguide.com/about)"
 field_sources:
   founded: y-combinator
   valuation_usd_m: goldman-sachs-asset-management
@@ -61,6 +64,31 @@ people:
     founder: true
     source: y-combinator
     confidence: medium
+  - person: brent-kasper
+    role: Vice President of Sales
+    founder: false
+    source: fieldguide-about
+    confidence: high
+  - person: kevin-lake
+    role: Vice President of Customer Success
+    founder: false
+    source: fieldguide-about
+    confidence: high
+  - person: dhruv-dhingra
+    role: Vice President of Product
+    founder: false
+    source: fieldguide-about
+    confidence: high
+  - person: ryan-dillon
+    role: Vice President of Finance
+    founder: false
+    source: fieldguide-about
+    confidence: high
+  - person: mark-horton
+    role: Vice President of Marketing
+    founder: false
+    source: fieldguide-about
+    confidence: high
 rounds:
   - round: Series C
     date: 2026-02-02
@@ -79,7 +107,8 @@ rounds:
     amount_usd_m: 30
     leads:
       - bessemer-venture-partners
-    investors: []
+    investors:
+      - 8vc
     source: bessemer-venture-partners
     confidence: high
   - round: Series A
@@ -87,9 +116,11 @@ rounds:
     amount_usd_m: 17
     leads:
       - 8vc
-    investors: []
-    source: cpa-practice-advisor
-    confidence: medium
+    investors:
+      - floodgate
+      - aicpa-cpa-com
+    source: prnewswire-2022-03
+    confidence: high
 programs:
   - program: y-combinator
     batch: S20
@@ -115,12 +146,19 @@ sources:
     publisher: Goldman Sachs Asset Management
     kind: company
     retrieved: 2026-11-18
-  cpa-practice-advisor:
-    url: https://www.cpapracticeadvisor.com/accounting-audit/news/21258754/fieldguide-receives-17m-in-series-a-funding-for-aa-platform-funding-led-by-8vc
-    title: Fieldguide Receives $17M in Series A Funding for A&A Platform
-    publisher: CPA Practice Advisor
-    kind: press
-    retrieved: 2026-11-18
+  prnewswire-2022-03:
+    url: https://www.prnewswire.com/news-releases/fieldguide-announces-17-million-8vc-led-series-a-to-establish-new-industry-standard-for-audit-and-advisorys-most-complex-issues-like-cybersecurity-and-esg-301493465.html
+    title: Fieldguide announces $17 million 8VC-led Series A
+    publisher: PR Newswire (Fieldguide release)
+    kind: company
+    published: 2022-03-02
+    retrieved: 2026-11-28
+  fieldguide-about:
+    url: https://www.fieldguide.com/about
+    title: https://www.fieldguide.com/about
+    publisher: Fieldguide
+    kind: company
+    retrieved: 2026-11-28
   bessemer-venture-partners:
     url: https://www.bvp.com/news/fieldguide-transforming-the-200-billion-audit-and-advisory-industry-with-ai
     title: "Fieldguide: Transforming the $200 billion audit and advisory industry with AI"
