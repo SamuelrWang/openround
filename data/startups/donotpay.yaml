@@ -39,6 +39,11 @@ review:
   - "note: $80M valuation in 2020 headline; pre/post not stated, left off round. (https://news.google.com/rss/search?q=DoNotPay+raised+funding)"
   - "note: HQ not stated on any page opened; left empty. (https://donotpay.com/about/)"
   - "not promoted: pre-2016 (founded 2015)"
+  - "alt: lead of Seed 2019-07 = founders-fund (https://news.google.com/rss/search?q=DoNotPay+raised+funding)"
+  - "note: Series A valuation about $80M per Fortune; pre/post not stated, so not recorded. (https://fortune.com/2020/06/23/donotpay-coronavirus-gym-cancellation-airline-refund-raise-series-a/)"
+  - "note: SiliconANGLE (2020-06-23): total raised $17.7M to date including Series A; earlier backers Index Ventures, Greylock Ventures, Tuesday Capital. Not recorded as a current total (the 2021 raise would add). (https://siliconangle.com/2020/06/23/robotic-lawyer-startup-donotpay-raises-12m/)"
+  - "note: Seed lead conflict: a Business Insider search snippet says Felicis led; LawNext and SiliconANGLE name no lead, so no lead is recorded. (https://lawnext.com/2019/07/donotpay-raises-4-6m-from-silicon-valley-venture-firms.html)"
+  - "note: SiliconANGLE cites Crunchbase for an earlier $1.1M seed in 2017 (Business Insider snippet: led by a16z); not recorded as a round. (https://siliconangle.com/2019/07/04/robotic-lawyer-startup-donotpay-raises-4-6m/)"
 field_sources:
   founded: wikipedia
   description: donotpay
@@ -54,18 +59,28 @@ rounds:
   - round: Series A
     date: 2020-06-23
     amount_usd_m: 12
-    leads: []
-    investors: []
-    source: business-insider-2019-07
-    confidence: medium
-  - round: Seed
-    date: 2019-07
-    amount_usd_m: 4.6
     leads:
+      - coatue
+    investors:
+      - andreessen-horowitz
       - founders-fund
-    investors: []
-    source: business-insider-2019-07
-    confidence: medium
+      - felicis
+      - day-one-ventures
+    source: fortune-2020-06
+    confidence: high
+  - round: Seed
+    date: 2019-07-03
+    amount_usd_m: 4.6
+    leads: []
+    investors:
+      - andreessen-horowitz
+      - founders-fund
+      - greylock
+      - felicis
+      - index-ventures
+      - tuesday-capital
+    source: lawnext-2019-07
+    confidence: high
 sources:
   donotpay-com:
     url: https://donotpay.com/
@@ -92,3 +107,17 @@ sources:
     kind: press
     published: 2019-07
     retrieved: 2026-11-18
+  fortune-2020-06:
+    url: https://fortune.com/2020/06/23/donotpay-coronavirus-gym-cancellation-airline-refund-raise-series-a/
+    title: DoNotPay raises Series A
+    publisher: Fortune
+    kind: press
+    published: 2020-06-23
+    retrieved: 2026-11-28
+  lawnext-2019-07:
+    url: https://lawnext.com/2019/07/donotpay-raises-4-6m-from-silicon-valley-venture-firms.html
+    title: DoNotPay raises $4.6M from Silicon Valley venture firms
+    publisher: LawNext
+    kind: press
+    published: 2019-07-08
+    retrieved: 2026-11-28
