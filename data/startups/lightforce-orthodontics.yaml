@@ -36,6 +36,8 @@ found_via:
     url: https://www.kleinerperkins.com/partnerships/
     retrieved: 2026-11-17
 review:
+  - "alt: round label = Debt, date = 2024-09-04 for the $50M Trinity Capital round (old source: https://news.google.com/rss/search?q=LightForce+Orthodontics+raises). Pulse 2.0 calls it growth capital and does not say debt or equity, so label is Other. (https://pulse2.com/lightforce-orthodontics-focused-company-raises-50-million-from-trinity-capital/)"
+  - "alt: round label = Other, date = 2020-09-20, leads = [] for the $14M round (old source: https://news.google.com/rss/search?q=LightForce+Orthodontics+raises). (https://3dprint.com/272755/lightforce-orthodontics-raises-14m-in-series-b-to-further-develop-3d-printed-brackets/)"
   - "note: About page: Boston HQ, founder Alfred Griffin, '$200 million' raised from Kleiner Perkins, Ally Bridge Group, AAO and others; founded year not stated (generative braces pioneered 2019). (https://lf.co/about)"
   - "note: Founded 2019 taken from 'pioneered generative braces in 2019'; company incorporation year not stated. (https://lf.co/about)"
   - "note: Total conflicts: Axios/Forge ~$150M before 2024 debt round, ZoomInfo $194M, Premier Alts $200.1M, Caplight $205.6M. Valuation per PitchBook via Axios; basis not stated. (https://www.axios.com/pro/health-tech-deals/2024/09/04/lightforce-50m-dental-devices-trinity-capital)"
@@ -60,37 +62,51 @@ people:
     source: lightforce-orthodontics
     confidence: high
 rounds:
-  - round: Debt
-    date: 2024-09-04
+  - round: Other
+    date: 2024-09-05
     amount_usd_m: 50
     leads: []
     investors:
       - trinity-capital
-    source: orthodontic-products-2020-09
-    confidence: medium
+    source: pulse2-2024-09
+    confidence: high
   - round: Series D
     date: 2023-08-02
     amount_usd_m: 80
     leads:
       - ally-bridge-group
-    investors: []
-    source: orthodontic-products-2020-09
-    confidence: medium
+    investors:
+      - transformation-capital
+      - carecapital
+      - omega-venture-partners
+      - matter-venture-partners
+      - american-association-of-orthodontics
+      - kleiner-perkins
+      - tyche-partners
+      - matrix-partners
+    source: dentistry-today-2023-08
+    confidence: high
   - round: Series C
     date: 2021-11-02
     amount_usd_m: 50
     leads:
       - kleiner-perkins
-    investors: []
-    source: orthodontic-products-2020-09
-    confidence: medium
-  - round: Other
-    date: 2020-09-20
+    investors:
+      - matrix-partners
+      - tyche-partners
+      - am-ventures
+    source: techcrunch-2021-11
+    confidence: high
+  - round: Series B
+    date: 2020-09-09
     amount_usd_m: 14
-    leads: []
-    investors: []
-    source: orthodontic-products-2020-09
-    confidence: medium
+    leads:
+      - tyche-partners
+    investors:
+      - am-ventures
+      - matrix-partners
+    source: 3dprint-2020-09
+    confidence: high
 sources:
   lf-co:
     url: https://lf.co/
@@ -104,13 +120,34 @@ sources:
     publisher: LightForce Orthodontics
     kind: company
     retrieved: 2026-11-18
-  orthodontic-products-2020-09:
-    url: https://news.google.com/rss/search?q=LightForce+Orthodontics+raises
-    title: LightForce $14 Million Deal with Venture Capitalist Partners
-    publisher: Orthodontic Products
+  pulse2-2024-09:
+    url: https://pulse2.com/lightforce-orthodontics-focused-company-raises-50-million-from-trinity-capital/
+    title: "LightForce: Orthodontics-Focused Company Raises $50 Million From Trinity Capital"
+    publisher: Pulse 2.0
     kind: press
-    published: 2020-09-20
-    retrieved: 2026-11-18
+    published: 2024-09-05
+    retrieved: 2026-11-29
+  dentistry-today-2023-08:
+    url: https://www.dentistrytoday.com/lightforce-orthodontics-secures-80-million-series-d-funding/
+    title: LightForce Orthodontics Secures $80 Million Series D Funding
+    publisher: Dentistry Today
+    kind: press
+    published: 2023-08-02
+    retrieved: 2026-11-29
+  techcrunch-2021-11:
+    url: https://techcrunch.com/2021/11/02/lightforce-orthodontics-series-c
+    title: "LightForce Orthodontics wolfs down $50M to straighten out that crooked smile of yours"
+    publisher: TechCrunch
+    kind: press
+    published: 2021-11-02
+    retrieved: 2026-11-29
+  3dprint-2020-09:
+    url: https://3dprint.com/272755/lightforce-orthodontics-raises-14m-in-series-b-to-further-develop-3d-printed-brackets/
+    title: LightForce Orthodontics Raises $14M for Custom 3D Printed Braces
+    publisher: 3DPrint.com
+    kind: press
+    published: 2020-09-09
+    retrieved: 2026-11-29
   axios:
     url: https://www.axios.com/pro/health-tech-deals/2023/08/02/lightforce-orthodontics-bites-into-80m-to-expand-manufacturing
     title: https://www.axios.com/pro/health-tech-deals/2023/08/02/lightforce-orthodontics-bites-into-80m-to-expand-manufacturing

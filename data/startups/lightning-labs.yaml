@@ -35,6 +35,8 @@ found_via:
     url: https://www.abstract.com/companies-list/
     retrieved: 2026-11-17
 review:
+  - "note: removed duplicate Other 2022-04-05 $70M round (Samuel 2026-11-29): same round as Series B; only source was a Google News search. Series B page also names individual investors Vlad Tenev and Alan Lane, not added as investors. (https://bitcoinmagazine.com/business/lightning-labs-announces-70-million-series-b-raise)"
+  - "alt: Series A leads = [] and investors = [] (old source: https://news.google.com/rss/search?q=Lightning+Labs+raised+Series)"
   - "note: Forbes 5 Apr 2022 headline matches the $70M round. Jack Dorsey named among backers (CNBC, 15 Mar 2018), no amount. (https://news.google.com/rss/search?q=Lightning+Labs+raised+Series)"
   - "note: Founded year and HQ not found; site links a /team/ page not fetched. (https://lightning.engineering/)"
   - "note: No valuation disclosed per The Block. (https://theblock.co/news/markets/2022-04-05-lightning-labs-taro-protocol-stablecoins-fundraise-140560)"
@@ -63,13 +65,6 @@ people:
     source: bitcoin-amsterdam-2023
     confidence: medium
 rounds:
-  - round: Other
-    date: 2022-04-05
-    amount_usd_m: 70
-    leads: []
-    investors: []
-    source: the-block-2020-02
-    confidence: medium
   - round: Series B
     date: 2022-04-05
     amount_usd_m: 70
@@ -84,14 +79,19 @@ rounds:
       - brevan-howard
       - nydig-2
     source: bitcoin-magazine-2022-04
-    confidence: medium
+    confidence: high
   - round: Series A
     date: 2020-02-05
     amount_usd_m: 10
-    leads: []
-    investors: []
+    leads:
+      - craft-ventures
+    investors:
+      - ribbit-capital
+      - rre-ventures
+      - slow-ventures
+      - m13
     source: the-block-2020-02
-    confidence: medium
+    confidence: high
 sources:
   lightning-engineering:
     url: https://lightning.engineering/
@@ -106,12 +106,12 @@ sources:
     kind: company
     retrieved: 2026-11-18
   the-block-2020-02:
-    url: https://news.google.com/rss/search?q=Lightning+Labs+raised+Series
+    url: https://www.theblock.co/post/54963/lightning-labs-10-million-series-a-bitcoin-beta
     title: Lightning Labs raises $10M Series A, launches beta version of its first financial product
     publisher: The Block
     kind: press
     published: 2020-02-05
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   google-news-cryptoslate:
     url: https://news.google.com/rss/search?q=Lightning+Labs+CEO+Elizabeth+Stark+co-founder
     title: https://news.google.com/rss/search?q=Lightning+Labs+CEO+Elizabeth+Stark+co-founder
@@ -130,7 +130,7 @@ sources:
     publisher: Bitcoin Magazine
     kind: press
     published: 2022-04-05
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   bitcoin-amsterdam-2023:
     url: https://amsterdam-2023.b.tc/speakers/olaoluwa-osuntokun-2
     title: https://amsterdam-2023.b.tc/speakers/olaoluwa-osuntokun-2

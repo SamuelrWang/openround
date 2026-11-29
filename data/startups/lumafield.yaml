@@ -35,6 +35,9 @@ found_via:
     url: https://www.dcvc.com/companies
     retrieved: 2026-11-17
 review:
+  - "alt: round label = Debt, date = 2025-11-20, amount = 50 (old source: https://pulse2.com/lumafield-50-million/amp/)"
+  - "note: the 2025-11-20 $50M SVB growth capital facility is labelled Other because the press release never says debt, loan or credit; the separate duplicate Other round from a Google News search was removed (Samuel 2026-11-29). (https://www.prnewswire.com/news-releases/lumafield-secures-50-million-growth-capital-facility-from-silicon-valley-bank-302621451.html)"
+  - "alt: Series B 2022-09-12 label = Other, leads = none, investors = none (old source: https://news.google.com/rss/search?q=Lumafield+raised)"
   - "note: Signalbase headline claims Lux Capital led; conflicts with company page. (https://www.trysignalbase.com/news/funding/lumafield-secures-75m-in-series-c-lux-capital-fuels-the-future-of-science-and-technology)"
   - "note: About page does not label any founder. (https://www.lumafield.com/about)"
   - "note: Series C already recorded ($75M, 2025-03); the 2025-11 $50M item is a separate headline, round label and investors not stated in the feed. (https://news.google.com/rss/search?q=Lumafield+raised)"
@@ -96,17 +99,10 @@ rounds:
     date: 2025-11-20
     amount_usd_m: 50
     leads: []
-    investors: []
-    source: techcrunch-via-google-news-rss
-    confidence: medium
-  - round: Debt
-    date: 2025-11-20
-    amount_usd_m: 50
-    leads: []
     investors:
       - silicon-valley-bank
-    source: pulse-2-0-2025-11
-    confidence: medium
+    source: prnewswire-lumafield-svb
+    confidence: high
   - round: Series C
     date: 2025-03-13
     amount_usd_m: 75
@@ -122,13 +118,18 @@ rounds:
       - matter-venture-partners
     source: lumafield-2025-03
     confidence: high
-  - round: Other
+  - round: Series B
     date: 2022-09-12
     amount_usd_m: 35
-    leads: []
-    investors: []
-    source: techcrunch-via-google-news-rss
-    confidence: medium
+    leads:
+      - spark-capital
+    investors:
+      - lux-capital
+      - kleiner-perkins
+      - dcvc
+      - future-shape
+    source: lumafield-series-b
+    confidence: high
 sources:
   lumafield-com:
     url: https://www.lumafield.com/
@@ -138,11 +139,11 @@ sources:
     retrieved: 2026-11-18
   lumafield-2025-03:
     url: https://www.lumafield.com/article/lumafield-announces-75-million-series-c-funding-and-bill-cronin-as-head-of-revenue
-    title: https://www.lumafield.com/article/lumafield-announces-75-million-series-c-funding-and-bill-cronin-as-head-of-revenue
+    title: Lumafield Announces $75 Million Series C Funding and Bill Cronin as Head of Revenue
     publisher: Lumafield
     kind: company
     published: 2025-03-13
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   lumafield:
     url: https://www.lumafield.com/about
     title: https://www.lumafield.com/about
@@ -155,24 +156,25 @@ sources:
     publisher: Lumafield
     kind: company
     retrieved: 2026-11-18
-  techcrunch-via-google-news-rss:
-    url: https://news.google.com/rss/search?q=Lumafield+raised
-    title: Lumafield raises $35M, announces speedy updates to its affordable desktop CT scanner
-    publisher: TechCrunch (via Google News RSS)
-    kind: press
-    retrieved: 2026-11-18
+  lumafield-series-b:
+    url: https://lumafield.com/article/lumafield-series-b-funding
+    title: Lumafield Announces $35M Series B Funding, Major Product Upgrades, and New Board Appointments
+    publisher: Lumafield
+    kind: company
+    published: 2022-09-12
+    retrieved: 2026-11-29
+  prnewswire-lumafield-svb:
+    url: https://www.prnewswire.com/news-releases/lumafield-secures-50-million-growth-capital-facility-from-silicon-valley-bank-302621451.html
+    title: Lumafield Secures $50 Million Growth Capital Facility from Silicon Valley Bank
+    publisher: PR Newswire
+    kind: company
+    published: 2025-11-20
+    retrieved: 2026-11-29
   dcvc:
     url: https://www.dcvc.com/news-insights/lumafield-is-lighting-up-the-future-of-product-design
     title: https://www.dcvc.com/news-insights/lumafield-is-lighting-up-the-future-of-product-design
     publisher: DCVC
     kind: press
-    retrieved: 2026-11-18
-  pulse-2-0-2025-11:
-    url: https://pulse2.com/lumafield-50-million/amp/
-    title: "Lumafield: $50 Million Growth Capital Facility Secured From Silicon Valley Bank"
-    publisher: Pulse 2.0
-    kind: press
-    published: 2025-11-22
     retrieved: 2026-11-18
   forge-global:
     url: https://forgeglobal.com/lumafield_ipo/

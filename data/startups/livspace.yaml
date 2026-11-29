@@ -39,7 +39,10 @@ review:
   - "note: Inc42 2025-04-28 says about $433M raised from investors in all; Wikipedia says $450M; total not recorded because sources differ. (https://inc42.com/buzz/exclusive-with-reverse-flip-in-cart-livspace-nets-inr-427-cr-from-singapore-parent)"
   - "note: Khaleej Times (2022) quotes Anuj Srivastava as CEO; the company about page lists him as co-founder and chairman, which is kept. (https://khaleejtimes.com/business/livspace-turns-unicorn-with-180-million-series-f-round-led-by-kkr)"
   - "note: Series F valuation is not stated in the Khaleej Times article (headline says unicorn). (https://khaleejtimes.com/business/livspace-turns-unicorn-with-180-million-series-f-round-led-by-kkr)"
-  - "note: Series A to D amounts are not re-sourced here: Business Standard, ET, Bloomberg and Moneycontrol pages were blocked; Wikipedia lists them. (https://en.wikipedia.org/wiki/Livspace)"
+  - "alt: Series A amount_usd_m = 4.6 (old source: https://en.wikipedia.org/wiki/Livspace). Inc42 page gives INR 29 Cr only, no USD figure, so amount dropped (native INR 29 Cr)."
+  - "alt: Series D date = 2020-09-02, leads = [kharis-capital, venturi-partners] (old source: https://news.google.com/rss/search?q=Livspace+raised+funding). Inc42 page dated 2020-09-03."
+  - "alt: Series B date = 2016-08-29, investors = [] (old source: https://en.wikipedia.org/wiki/Livspace)"
+  - "note: Series D page names FFP (Peugeot Group holding company) as participant; not added because the matching investor file is unclear. (https://inc42.com/buzz/livspace-bags-90-mn-from-kharis-capital-venturi-partners-others/)"
 field_sources:
   founded: livspace
   hq: livspace
@@ -71,40 +74,50 @@ rounds:
     source: khaleejtimes-2022-02
     confidence: medium
   - round: Series D
-    date: 2020-09-02
+    date: 2020-09-03
     amount_usd_m: 90
     leads:
       - kharis-capital
       - venturi-partners
-    investors: []
-    source: pr-newswire-2018-09
-    confidence: medium
+    investors:
+      - edbi
+      - ingka-investments
+      - tpg-growth
+      - goldman-sachs
+      - uc-rnt
+      - bessemer-venture-partners
+    source: inc42-2020-09
+    confidence: high
   - round: Series C
     date: 2018-09-19
     amount_usd_m: 70
     leads:
       - tpg-growth
       - goldman-sachs
-    investors: []
-    source: pr-newswire-2018-09
-    confidence: medium
+    investors:
+      - jungle-ventures
+      - bessemer-venture-partners
+      - helion-ventures
+    source: techcrunch-2018-09
+    confidence: high
   - round: Series B
-    date: 2016-08-29
+    date: 2016-08-30
     amount_usd_m: 15
     leads:
       - bessemer-venture-partners
-    investors: []
-    source: wikipedia-2014-12
-    confidence: medium
+    investors:
+      - jungle-ventures
+      - helion-ventures
+    source: techcrunch-2016-08
+    confidence: high
   - round: Series A
     date: 2014-12-17
-    amount_usd_m: 4.6
-    leads: []
-    investors:
+    leads:
       - helion-venture-partners
-      - jungle-ventures
       - bessemer-venture-partners
-    source: wikipedia-2014-12
+      - jungle-ventures
+    investors: []
+    source: inc42-2014-12
     confidence: medium
 sources:
   livspace-com:
@@ -119,20 +132,34 @@ sources:
     publisher: Livspace
     kind: company
     retrieved: 2026-11-18
-  wikipedia-2014-12:
-    url: https://en.wikipedia.org/wiki/Livspace
-    title: Livspace
-    publisher: Wikipedia
-    kind: database
+  inc42-2014-12:
+    url: https://inc42.com/buzz/ecommerce-startup-livspace-raises-inr-29-cr-helion-bessemer-jungle-ventures-series
+    title: Ecommerce Startup LivSpace Raises INR 29 Cr. From Helion, Bessemer & Jungle Ventures in Series A
+    publisher: Inc42
+    kind: press
     published: 2014-12-17
-    retrieved: 2026-11-18
-  pr-newswire-2018-09:
-    url: https://news.google.com/rss/search?q=Livspace+raised+funding
-    title: Livspace Raises $70 Million in Series C Funding Round Led by TPG Growth and Goldman Sachs
-    publisher: PR Newswire
+    retrieved: 2026-11-29
+  techcrunch-2016-08:
+    url: https://techcrunch.com/2016/08/30/indias-livspace-raises-15-million-for-its-online-home-design-platform
+    title: India's Livspace raises $15 million for its online home design platform
+    publisher: TechCrunch
+    kind: press
+    published: 2016-08-30
+    retrieved: 2026-11-29
+  techcrunch-2018-09:
+    url: https://techcrunch.com/2018/09/19/livspace-raises-70m/
+    title: India's Livspace raises $70M for its one-stop-shop for interior design
+    publisher: TechCrunch
     kind: press
     published: 2018-09-19
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  inc42-2020-09:
+    url: https://inc42.com/buzz/livspace-bags-90-mn-from-kharis-capital-venturi-partners-others/
+    title: Livspace Bags $90 Mn From Kharis Capital, Venturi Partners & Others
+    publisher: Inc42
+    kind: press
+    published: 2020-09-03
+    retrieved: 2026-11-29
   khaleejtimes-2022-02:
     url: https://khaleejtimes.com/business/livspace-turns-unicorn-with-180-million-series-f-round-led-by-kkr
     title: Livspace turns unicorn with $180 million Series F round led by KKR

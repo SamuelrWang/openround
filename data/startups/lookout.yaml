@@ -34,6 +34,7 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_from_directory
+  - "alt: round label = Other, leads = none, investors = none (old source: https://news.google.com/rss/search?q=Lookout+Inc+mobile+security+raises+Series)"
   - "note: Lookout sold its consumer business to F-Secure for $223M per TechCrunch (2023-04-26), completed 2023-06-01 per Lookout; kept enterprise business. Founding year not seen (likely pre-2016 - not recorded). (https://news.google.com/rss/search?q=Lookout+Inc+mobile+security+raises+Series)"
   - "note: Leads not named in snippet. (https://news.google.com/rss/search?q=Lookout+Inc+mobile+security+raises+Series)"
   - "note: Company pages blocked (403) and Wikipedia fetches returned nothing usable; founders, founded year and HQ not confirmed. (https://lookout.com/)"
@@ -63,13 +64,23 @@ people:
     source: wikipedia-mirror
     confidence: medium
 rounds:
-  - round: Other
+  - round: Series F
     date: 2014-08-13
     amount_usd_m: 150
-    leads: []
-    investors: []
-    source: google-news
-    confidence: medium
+    leads:
+      - t-rowe-price-associates
+    investors:
+      - morgan-stanley-investment-management
+      - wellington-management
+      - goldman-sachs
+      - bezos-expeditions
+      - mithril-capital
+      - khosla-ventures
+      - accel
+      - index-ventures
+      - andreessen-horowitz
+    source: techcrunch-lookout-2014
+    confidence: high
 sources:
   lookout-com:
     url: https://lookout.com/
@@ -77,12 +88,13 @@ sources:
     publisher: lookout.com
     kind: company
     retrieved: 2026-11-18
-  google-news:
-    url: https://news.google.com/rss/search?q=Lookout+Inc+mobile+security+raises+Series
-    title: Lookout $150 million funding (Fortune, NYT, Lookout announcement)
-    publisher: Google News
+  techcrunch-lookout-2014:
+    url: https://techcrunch.com/2014/08/13/lookout-lands-150m-to-bring-mobile-security-product-to-enterprise
+    title: Lookout Lands $150M To Bring Mobile Security Product To Enterprise
+    publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-18
+    published: 2014-08-13
+    retrieved: 2026-11-29
   contrary-research:
     url: https://research.contrary.com/company/lookout
     title: https://research.contrary.com/company/lookout

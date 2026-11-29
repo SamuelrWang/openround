@@ -38,6 +38,9 @@ found_via:
     url: https://www.8vc.com/companies
     retrieved: 2026-11-17
 review:
+  - "alt: round date = 2026-01-07, leads = none, investors = none (old source: https://news.google.com/rss/search?q=Luminate+Medical+cancer+care+at+home+raises)"
+  - "alt: Series A 2024 date = 2024-09, leads = artis-ventures, 8vc (old source: https://eit.europa.eu/news-events/news/luminate-medical-raises-usd-15m-accelerate-innovative-cancer-care-technology)"
+  - "note: Dec 2024 $2.5M round labelled Other because the Irish Times does not name a series; angels Steve Pacelli and Finn Murphy joined it, not added as investors (no person files). Pulse 2.0 names Western Alliance Life Sciences, mapped to western-alliance-bank. (https://www.irishtimes.com/business/2024/12/04/luminate-raises-25m-in-additional-funding-for-cancer-care-products)"
   - needs description
   - "note: Luminate Medical (Galway) matched via YC page luminate-medical and luminatemed.com about page. (https://www.luminatemed.com/about)"
   - "note: Series A: company page says EUR 15M led by ARTIS and 8VC; Silicon Republic/Irish Independent headlines say $15m (Sep 2024). (https://news.google.com/rss/search?q=Luminate+Medical+cancer+care+at+home+raises)"
@@ -68,41 +71,52 @@ people:
     source: y-combinator
     confidence: medium
 rounds:
-  - round: Other
-    date: 2026-01-07
-    amount_usd_m: 21
-    leads: []
-    investors: []
-    source: think-business-via-google-news-rss-2026-01
-    confidence: medium
-  - round: Other
-    date: 2024-12-05
-    amount_usd_m: 2.5
-    leads: []
-    investors: []
-    source: think-business-via-google-news-rss-2026-01
-    confidence: medium
   - round: Series A
-    date: 2024-09
+    date: 2026-01-08
+    amount_usd_m: 21
     leads:
       - artis-ventures
-      - 8vc
+      - lachy-groom-2
     investors:
+      - western-alliance-bank
+      - 8vc
+      - y-combinator
+      - atlantic-bridge
+      - faber
+      - scifounders
+    source: pulse2-luminate-2026-01
+    confidence: high
+  - round: Other
+    date: 2024-12-04
+    amount_usd_m: 2.5
+    leads:
+      - atlantic-bridge
+    investors:
+      - faber
+    source: irish-times-luminate-2024-12
+    confidence: high
+  - round: Series A
+    date: 2024-09-18
+    leads:
+      - artis-ventures
+    investors:
+      - metaplanet
+      - lachy-groom-2
+      - 8vc
       - scifounders
       - faber
-    source: eit
-    confidence: medium
+    source: techcrunch-luminate-2024-09
+    confidence: high
     amount_usd_m: 15
   - round: Seed
-    date: "2022"
+    date: 2022-06-28
     leads: []
     investors:
       - scifounders
-      - elkstone
-      - faber
       - elkstone-capital
+      - faber
     source: tech-funding-news
-    confidence: medium
+    confidence: high
     amount_usd_m: 5
 programs:
   - program: y-combinator
@@ -130,13 +144,27 @@ sources:
     kind: company
     published: "2019"
     retrieved: 2026-11-18
-  think-business-via-google-news-rss-2026-01:
-    url: https://news.google.com/rss/search?q=Luminate+Medical+cancer+care+at+home+raises
-    title: Galway health tech Luminate secures $21m
-    publisher: Think Business (via Google News RSS)
+  pulse2-luminate-2026-01:
+    url: https://pulse2.com/luminate-21-million-series-a-extension-closed-to-scale-at-home-cancer-infusions-and-patient-led-delivery-technology/
+    title: "Luminate: $21 Million Series A Extension Closed To Scale At-Home Cancer Infusions And Patient-Led Delivery Technology"
+    publisher: Pulse 2.0
     kind: press
-    published: 2026-01-07
-    retrieved: 2026-11-18
+    published: 2026-01-08
+    retrieved: 2026-11-29
+  irish-times-luminate-2024-12:
+    url: https://www.irishtimes.com/business/2024/12/04/luminate-raises-25m-in-additional-funding-for-cancer-care-products
+    title: Luminate raises $2.5m in additional funding for cancer care products
+    publisher: The Irish Times
+    kind: press
+    published: 2024-12-04
+    retrieved: 2026-11-29
+  techcrunch-luminate-2024-09:
+    url: https://techcrunch.com/2024/09/18/luminates-hair-saving-chemo-helmet-nears-release-as-new-funding-goes-toward-home-cancer-care
+    title: "Luminate's hair-saving chemo helmet nears release, as new funding goes toward home cancer care"
+    publisher: TechCrunch
+    kind: press
+    published: 2024-09-18
+    retrieved: 2026-11-29
   globenewswire-2026-01:
     url: https://www.globenewswire.com/news-release/2026/01/07/3214500/0/en/Luminate-Raises-21-Million-in-Funding-to-Expand-Home-Cancer-Treatment.html
     title: https://www.globenewswire.com/news-release/2026/01/07/3214500/0/en/Luminate-Raises-21-Million-in-Funding-to-Expand-Home-Cancer-Treatment.html
@@ -152,7 +180,8 @@ sources:
     retrieved: 2026-11-26
   tech-funding-news:
     url: https://techfundingnews.com/luminate-medical-helps-prevent-hair-loss-due-to-chemotherapy-nabs-5m/
-    title: Luminate Medical nabs $5M
+    title: Luminate Medical snaps $5M to develop a device that could prevent hair loss during chemo
     publisher: Tech Funding News
     kind: press
-    retrieved: 2026-11-26
+    published: 2022-06-28
+    retrieved: 2026-11-29

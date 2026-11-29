@@ -34,6 +34,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "alt: round label = Other, date = 2019-10-22, lead = none, investors = techstars (old source: https://news.google.com/rss/search?q=Logixboard+raises+Series)"
+  - "note: Seed 2019 investors named on page as Techstars Venture Fund and Liquid 2 VC; mapped to techstars and liquid2. (https://pulse2.com/logixboard-4-2-million-funding/)"
   - "note: About page lists investors Insight Partners, Redpoint, Social Leverage, F-Prime, Founders' Co-op, Techstars. (https://www.logixboard.com/about)"
   - "note: HQ not stated; page says brothers moved to Seattle in 2018. (https://www.logixboard.com/about)"
   - "note: Directory listings disagree on street address; Seattle consistent (https://www.cbinsights.com/company/logixboard)"
@@ -60,17 +62,38 @@ rounds:
     amount_usd_m: 32
     leads:
       - insight-partners
-    investors: []
-    source: geekwire-via-google-news
-    confidence: medium
-  - round: Other
-    date: 2019-10-22
-    amount_usd_m: 4.2
-    leads: []
     investors:
+      - redpoint
+      - f-prime-capital
+      - social-leverage
+      - founder-s-co-op
+    source: geekwire
+    confidence: high
+  - round: Series A
+    date: 2021-04-28
+    amount_usd_m: 13
+    leads:
+      - redpoint
+    investors:
+      - social-leverage
+      - f-prime-capital
+      - founder-s-co-op
+    source: geekwire-2021-series-a
+    confidence: high
+  - round: Seed
+    date: 2019-10-28
+    amount_usd_m: 4.2
+    leads:
+      - social-leverage
+    investors:
+      - f-prime-capital
+      - founder-s-co-op
       - techstars
-    source: geekwire-via-google-news
-    confidence: medium
+      - liquid2
+      - bragiel-brothers
+      - tom-gonser
+    source: pulse2-logixboard-2019
+    confidence: high
 sources:
   logixboard-com:
     url: https://www.logixboard.com/
@@ -84,15 +107,24 @@ sources:
     publisher: Logixboard
     kind: company
     retrieved: 2026-11-18
-  geekwire-via-google-news:
-    url: https://news.google.com/rss/search?q=Logixboard+raises+Series
-    title: Techstars grad Logixboard raises $4.2M
-    publisher: GeekWire (via Google News)
-    kind: press
-    retrieved: 2026-11-18
   geekwire:
     url: https://www.geekwire.com/2022/logixboard-lands-32m-as-supply-chain-chaos-drives-demand-for-freight-forwarding-software/
-    title: https://www.geekwire.com/2022/logixboard-lands-32m-as-supply-chain-chaos-drives-demand-for-freight-forwarding-software/
+    title: "Logixboard lands $32M as supply chain chaos drives demand for freight forwarding software"
     publisher: GeekWire
     kind: press
-    retrieved: 2026-11-26
+    published: 2022-01-26
+    retrieved: 2026-11-29
+  geekwire-2021-series-a:
+    url: https://www.geekwire.com/2021/freight-forwarding-software-startup-logixboard-lands-13m/
+    title: Freight forwarding software startup Logixboard lands $13M
+    publisher: GeekWire
+    kind: press
+    published: 2021-04-28
+    retrieved: 2026-11-29
+  pulse2-logixboard-2019:
+    url: https://pulse2.com/logixboard-4-2-million-funding/
+    title: Freight Forwarder Software Company Logixboard Closes $4.2 Million In Funding
+    publisher: Pulse 2.0
+    kind: press
+    published: 2019-10-28
+    retrieved: 2026-11-29

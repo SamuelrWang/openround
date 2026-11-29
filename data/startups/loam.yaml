@@ -36,6 +36,7 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "alt: Series A leads = [] (old source: https://news.google.com/rss/search?q=Loam+Bio+raises+Series). Series A page also names Thistledown Capital, not added (matching investor file unclear). (https://agfundernews.com/loam-bio-previously-soil-carbon-co-raises-30m)"
   - "note: Amounts/dates from news-feed headlines only; article pages not opened. Loam Bio Australia and USA sites exist; HQ not stated. (https://www.loambio.com/)"
   - "note: Co-lead per TNGlobal headline 'co-led by Lowercarbon Capital and Wollemi Capital'; CEFC headline says A$105M Series B. (https://news.google.com/rss/search?q=Loam+Bio+raises+Series)"
   - "note: Also reported as A$40M (Startup Daily, CEFC). (https://news.google.com/rss/search?q=Loam+Bio+raises+Series)"
@@ -92,16 +93,25 @@ rounds:
     investors:
       - cefc
       - grok-ventures
+      - horizons-ventures
+      - acre-venture-partners
+      - main-sequence
     source: agfundernews
-    confidence: medium
+    confidence: high
   - round: Series A
     date: 2021-10-28
     amount_usd_m: 30
-    leads: []
-    investors:
+    leads:
       - time-ventures
-    source: agfundernews
-    confidence: medium
+    investors:
+      - cefc
+      - main-sequence
+      - acre-venture-partners
+      - grok-ventures
+      - horizons-ventures
+      - lowercarbon-capital
+    source: agfundernews-2021-10
+    confidence: high
 sources:
   loambio-com:
     url: https://www.loambio.com/
@@ -110,11 +120,19 @@ sources:
     kind: company
     retrieved: 2026-11-18
   agfundernews:
-    url: https://news.google.com/rss/search?q=Loam+Bio+raises+Series
+    url: https://agfundernews.com/loam-bio-raises-75m-series-b-from-lowercarbon-acre-others-to-boost-soil-carbon
     title: "Exclusive: Loam Bio raises $73m Series B from Lowercarbon, Acre, others to boost soil carbon"
     publisher: AgFunderNews
     kind: press
-    retrieved: 2026-11-18
+    published: 2023-02-13
+    retrieved: 2026-11-29
+  agfundernews-2021-10:
+    url: https://agfundernews.com/loam-bio-previously-soil-carbon-co-raises-30m
+    title: Soil Carbon Co is now Loam Bio, raises $30m Series A funding
+    publisher: AgFunderNews
+    kind: press
+    published: 2021-10-28
+    retrieved: 2026-11-29
   loam-bio:
     url: https://www.loambio.com/about-us/
     title: https://www.loambio.com/about-us/

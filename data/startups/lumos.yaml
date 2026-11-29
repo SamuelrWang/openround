@@ -34,6 +34,8 @@ found_via:
     url: https://a16z.com/portfolio/
     retrieved: 2026-11-17
 review:
+  - "note: 2022-05-03 round relabelled Other and amount 30 dropped (Samuel 2026-11-29): press release states only 'total +$30m funding' and no series. alt: round = Series A, amount = 30 (old source: https://prnewswire.com/news-releases/lumos-raises-30m-led-by-a16z-and-unveils-the-first-internal-appstore-for-companies-301537861.html)"
+  - "alt: Series B leads = none, investors = scale-venture-partners, andreessen-horowitz (old source: https://news.google.com/rss/search?q=Lumos+identity+raised)"
   - wikidata_name_match
   - wikidata_name_match_would_drop_public
   - "note: Series A headline says '+$30m' / 'Over $30M' (citybiz); exact amount not stated, so amount left off. lumos.com/company/about names a16z and Scale Venture Partners as lead investors overall; no founding year stated (founded at Stanford). (https://www.lumos.com/company/about)"
@@ -68,13 +70,15 @@ rounds:
   - round: Series B
     date: 2024-05-23
     amount_usd_m: 35
-    leads: []
-    investors:
+    leads:
       - scale-venture-partners
+    investors:
       - andreessen-horowitz
-    source: google-news-pr-newswire-headline-2022-05
-    confidence: medium
-  - round: Series A
+      - harpoon-ventures
+      - neo
+    source: techcrunch-lumos-2024-05
+    confidence: high
+  - round: Other
     date: 2022-05-03
     leads:
       - andreessen-horowitz
@@ -85,7 +89,6 @@ rounds:
       - greg-brockman
     source: pr-newswire-2022-05
     confidence: high
-    amount_usd_m: 30
 sources:
   lumos-com:
     url: https://www.lumos.com/
@@ -99,13 +102,13 @@ sources:
     publisher: Lumos
     kind: company
     retrieved: 2026-11-18
-  google-news-pr-newswire-headline-2022-05:
-    url: https://news.google.com/rss/search?q=Lumos+identity+raised
-    title: Lumos raises +$30m led by a16z
-    publisher: Google News (PR Newswire headline)
+  techcrunch-lumos-2024-05:
+    url: https://techcrunch.com/2024/05/23/lumos-helps-companies-manage-their-employees-identities-and-access
+    title: Lumos helps companies manage their employees' identities — and access
+    publisher: TechCrunch
     kind: press
-    published: 2022-05-03
-    retrieved: 2026-11-18
+    published: 2024-05-23
+    retrieved: 2026-11-29
   salestools:
     url: https://salestools.io/report/lumos-35m-series-b
     title: https://salestools.io/report/lumos-35m-series-b
@@ -126,8 +129,8 @@ sources:
     retrieved: 2026-11-18
   pr-newswire-2022-05:
     url: https://prnewswire.com/news-releases/lumos-raises-30m-led-by-a16z-and-unveils-the-first-internal-appstore-for-companies-301537861.html
-    title: Lumos raises +$30m led by a16z
+    title: Lumos raises +$30m led by a16z and unveils the first internal AppStore for companies
     publisher: PR Newswire
     kind: press
     published: 2022-05-03
-    retrieved: 2026-11-26
+    retrieved: 2026-11-29
