@@ -33,6 +33,8 @@ found_via:
     url: https://www.firstround.com/companies
     retrieved: 2026-11-17
 review:
+  - "note: 2026-10-13 $23M round has no label on the opened page (venture financing); stored as Other. (https://hitconsultant.net/2026/10/13/brellium-raises-23m-debuts-cortexlm-clinical-compliance-payer-clawback-guarantee/)"
+  - "note: 2026-10-13 $23M round: HIT Consultant says only venture financing, Series B label not stated on opened pages (label kept from earlier record). Leads Left Lane and First Round per article."
   - "note: citybiz reports Series A as $13.7M; Axios, Fierce, HIT Consultant say $16.7M; used 16.7. (https://news.google.com/rss/search?q=Brellium+raised)"
   - "note: Backers listed on company site (not tied to a round): First Round Capital, Left Lane Capital, Menlo Ventures, Digital Health Venture Partners, Kearny Jackson, Necessary Ventures. (https://www.brellium.com/about)"
   - "note: Total raised conflict: ZoomInfo lists 13.7, CB Insights/Exa 16.7 (Series A only), Getlatka/Caplight ~27.8; Owler 39.7 matches 16.7 Series A + 23 Series B (citybiz). (https://www.citybiz.co/?p=918157)"
@@ -65,20 +67,28 @@ people:
     source: brellium
     confidence: high
 rounds:
-  - round: Series B
+  - round: Other
     date: 2026-10-13
     amount_usd_m: 23
-    leads: []
-    investors: []
-    source: axios
+    leads:
+      - left-lane-capital
+      - first-round-capital
+    investors:
+      - digital-health-venture-partners
+    source: hitconsultant-2026-10
     confidence: medium
   - round: Series A
     date: 2025-04-17
     amount_usd_m: 16.7
-    leads: []
-    investors: []
-    source: axios
-    confidence: medium
+    leads:
+      - first-round-capital
+      - left-lane-capital
+      - menlo-ventures
+    investors:
+      - digital-health-venture-partners
+      - necessary-ventures
+    source: hitconsultant-2025-04
+    confidence: high
 sources:
   brellium-com:
     url: https://www.brellium.com/
@@ -92,12 +102,20 @@ sources:
     publisher: Brellium
     kind: company
     retrieved: 2026-11-18
-  axios:
-    url: https://news.google.com/rss/search?q=Brellium+raised
-    title: "Exclusive: Brellium raises $16.7M Series A to use AI on patient charts (Axios via Google News)"
-    publisher: Axios
+  hitconsultant-2025-04:
+    url: https://hitconsultant.net/2025/04/17/brellium-raises-16-7m-to-power-ai-driven-compliance-for-healthcare
+    title: Brellium Raises $16.7M to Power AI-Driven Compliance for Healthcare
+    publisher: HIT Consultant
     kind: press
-    retrieved: 2026-11-18
+    published: 2025-04-17
+    retrieved: 2026-11-29
+  hitconsultant-2026-10:
+    url: https://hitconsultant.net/2026/10/13/brellium-raises-23m-debuts-cortexlm-clinical-compliance-payer-clawback-guarantee/
+    title: Brellium raises $23M, debuts CortexLM clinical compliance
+    publisher: HIT Consultant
+    kind: press
+    published: 2026-10-13
+    retrieved: 2026-11-29
   owler:
     url: https://www.owler.com/company/brellium/funding
     title: https://www.owler.com/company/brellium/funding

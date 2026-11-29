@@ -39,6 +39,8 @@ review:
   - "note: Pre-Series B of Rs 50 crore; no USD figure on a page I opened (Inc42 says $6M+), so amount left off. (https://news.google.com/rss/search?q=%22Breathe+Well-being%22+raised)"
   - "note: Founding year 2020 is a search snippet; YC page (opened) shows Winter 2020, founders Aditya Kaicker and Rohan Verma, New Delhi. (https://www.ycombinator.com/companies/breathe-well-being)"
   - "note: Founded year taken from YC Winter 2020 batch (accelerator_batch basis); page does not state a founding year. One directory lists company as Inactive. (https://healthcarediscovery.ai/companies/breathe-well-being/)"
+  - "alt: 2023-01 round amount_usd_m = 6 (old source: https://news.google.com/rss/search?q=%22Breathe+Well-being%22+raised). Inc42 gives $6.14M (INR 50 crore); round called Pre-Series B, label set Other."
+  - "alt: 2021-08 round label = Other, investors = [] (old source: https://www.breathewellbeing.in/about-us)"
   - "note: Caplight 12.9M, startupintros about 13M. No credible valuation disclosed. (https://www.caplight.com/company/breathe-well-being)"
 field_sources:
   description: breathewellbeing-in
@@ -62,7 +64,7 @@ people:
 rounds:
   - round: Other
     date: 2023-01-19
-    amount_usd_m: 6
+    amount_usd_m: 6.14
     leads:
       - 3one4-capital
       - accel
@@ -70,16 +72,19 @@ rounds:
     investors:
       - founderbank-capital
       - supermorpheus
-    source: yourstory
-    confidence: medium
-  - round: Other
+    source: inc42-2023-01
+    confidence: high
+  - round: Series A
     date: 2021-08-24
     amount_usd_m: 5.5
     leads:
       - accel
-    investors: []
-    source: breathe-well-being
-    confidence: medium
+    investors:
+      - general-catalyst
+      - 3one4-capital
+      - scott-shleifer
+    source: entrackr-2021-08
+    confidence: high
 sources:
   breathewellbeing-in:
     url: https://www.breathewellbeing.in/
@@ -93,18 +98,20 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  yourstory:
-    url: https://news.google.com/rss/search?q=%22Breathe+Well-being%22+raised
-    title: Breathe Well-being raises Rs 50 Cr in pre-series B co-led by 3One4 Capital, Accel, & General Catalyst (YourStory via Google News)
-    publisher: YourStory
+  inc42-2023-01:
+    url: https://inc42.com/?p=378842
+    title: Healthtech Startup Breathe Well-being Secures $6 Mn+ To Help People Reverse Diabetes
+    publisher: Inc42
     kind: press
-    retrieved: 2026-11-18
-  breathe-well-being:
-    url: https://www.breathewellbeing.in/about-us
-    title: Breathe Well-being website press list (Aug 2021 $5.5M, headline says led by Accel)
-    publisher: Breathe Well-being
-    kind: company
-    retrieved: 2026-11-18
+    published: 2023-01-19
+    retrieved: 2026-11-29
+  entrackr-2021-08:
+    url: https://entrackr.com/2021/08/y-combinator-backed-breathe-well-being-raises-5-5-mn-series-a-round
+    title: Y Combinator-backed Breathe Well-Being raises $5.5 Mn Series A round
+    publisher: Entrackr
+    kind: press
+    published: 2021-08-24
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/breathe-well-being/financials
     title: https://www.cbinsights.com/company/breathe-well-being/financials

@@ -28,7 +28,14 @@ found_via:
     url: https://www.accel.com/companies
     retrieved: 2026-11-17
 review:
+  - "note: removed 2012-08 $18M Series A (Samuel 2026-11-29): Global Venturing says Accel bought shares from Capital18, a secondary sale, not new money; no round label on page. (https://globalventuring.com/blog/2012/08/26/accel-boosts-bookmyshow/)"
   - one_liner_from_directory
+  - "note: removed Other 2026-10 $100M round (Samuel 2026-11-29): only source was a Google News search, no opened page confirmed it (duplicate of the 2018 Series D)."
+  - "note: removed Other 2016-07 $81.5M round (Samuel 2026-11-29): only source was a Google News search; same deal as the Series C 2016-07 kept above (https://globalventuring.com/blog/2016/07/06/bookmyshow-admits-network18-to-81m-round/)."
+  - "alt: Series D date = 2018-07 (old source: https://news.google.com/rss/search?q=BookMyShow+raised+funding+investors); TPG page dated 2018-07-18. investors tpg dropped, page names TPG Growth as lead."
+  - "note: Series A 2012: Global Venturing says Accel bought $18m of existing shares from Capital18 (Network18 corporate venturing arm), apparently a secondary, no round label stated. (https://globalventuring.com/blog/2012/08/26/accel-boosts-bookmyshow/)"
+  - "note: Series B 2014: Global Venturing names Network18, SAIF Partners (now Elevation Capital), Accel; no lead named; $25m (Rs 1.5bn). (https://globalventuring.com/blog/2014/06/19/network18-buys-ticket-to-25m-bookmyshow-round/)"
+  - "note: Series C 2016-07 label not stated by Global Venturing (Rs 5.5bn, about $81m, led by Stripes Group, Accel, SAIF, Network18); label Series C from Inc42 table. (https://globalventuring.com/blog/2016/07/06/bookmyshow-admits-network18-to-81m-round/)"
   - "note: Founded year and founders not confirmed from an opened page; bookmyshow.com about page blocked. (https://news.google.com/rss/search?q=BookMyShow+raised+funding+investors)"
   - "note: YourStory headline: 'raises Rs 550 crore led by Stripes Group in its fourth round'; amount $81.6M in TechStory headline (https://news.google.com/rss/search?q=BookMyShow+raised+funding+investors)"
   - "note: Times of India headline: valuing it at $850 million (pre/post not stated) (https://news.google.com/rss/search?q=BookMyShow+raised+funding+investors)"
@@ -66,36 +73,20 @@ people:
     confidence: medium
 rounds:
   - round: Other
-    date: 2026-10
-    amount_usd_m: 100
-    leads: []
-    investors: []
-    source: american-bazaar-2016-07
-    confidence: medium
-  - round: Other
-    date: 2026-08
+    date: 2026-08-19
     leads: []
     investors:
       - kkr
-    source: american-bazaar-2016-07
-    confidence: medium
+    source: entrepreneur-2026-08
+    confidence: high
   - round: Series D
-    date: 2018-07
+    date: 2018-07-18
     amount_usd_m: 100
     leads:
       - tpg-growth
-    investors:
-      - tpg
-    source: american-bazaar-2016-07
-    confidence: medium
-  - round: Other
-    date: 2016-07
-    amount_usd_m: 81.5
-    leads: []
-    investors:
-      - stripes
-    source: american-bazaar-2016-07
-    confidence: medium
+    investors: []
+    source: tpg-2018-07
+    confidence: high
   - round: Series C
     date: 2016-07
     amount_usd_m: 81.5
@@ -105,7 +96,7 @@ rounds:
       - accel
       - elevation-capital
       - network18
-    source: inc42
+    source: globalventuring-2016-07
     confidence: medium
   - round: Series B
     date: 2014-06
@@ -113,15 +104,9 @@ rounds:
     leads: []
     investors:
       - elevation-capital
-    source: inc42
-    confidence: medium
-  - round: Series A
-    date: 2012-08
-    amount_usd_m: 18
-    leads: []
-    investors:
+      - network18
       - accel
-    source: inc42
+    source: globalventuring-2014-06
     confidence: medium
 sources:
   accel-com:
@@ -130,13 +115,41 @@ sources:
     publisher: accel.com
     kind: database
     retrieved: 2026-11-18
-  american-bazaar-2016-07:
-    url: https://news.google.com/rss/search?q=BookMyShow+raised+funding+investors
-    title: https://news.google.com/rss/search?q=BookMyShow+raised+funding+investors
-    publisher: American Bazaar
+  entrepreneur-2026-08:
+    url: https://india.entrepreneur.com/business-news/kkr-invests-in-bookmyshow-for-live-entertainment-expansion
+    title: KKR Invests in BookMyShow for Live Entertainment Expansion
+    publisher: Entrepreneur India
     kind: press
-    published: 2016-07
-    retrieved: 2026-11-18
+    published: 2026-08-19
+    retrieved: 2026-11-29
+  tpg-2018-07:
+    url: https://www.tpg.com/news-and-insights/bookmyshow-raises-usd-100-million-series-d-funding-led-tpg
+    title: BookMyShow raises USD 100 million Series D funding led by TPG
+    publisher: TPG
+    kind: company
+    published: 2018-07-18
+    retrieved: 2026-11-29
+  globalventuring-2016-07:
+    url: https://globalventuring.com/blog/2016/07/06/bookmyshow-admits-network18-to-81m-round/
+    title: BookMyShow admits Network18 to $81m round
+    publisher: Global Venturing
+    kind: press
+    published: 2016-07-06
+    retrieved: 2026-11-29
+  globalventuring-2014-06:
+    url: https://globalventuring.com/blog/2014/06/19/network18-buys-ticket-to-25m-bookmyshow-round/
+    title: Network18 buys ticket to $25m BookMyShow round
+    publisher: Global Venturing
+    kind: press
+    published: 2014-06-19
+    retrieved: 2026-11-29
+  globalventuring-2012-08:
+    url: https://globalventuring.com/blog/2012/08/26/accel-boosts-bookmyshow/
+    title: Accel boosts BookMyShow
+    publisher: Global Venturing
+    kind: press
+    published: 2012-08-26
+    retrieved: 2026-11-29
   inc42:
     url: https://inc42.com/company/bookmyshow/funding/
     title: https://inc42.com/company/bookmyshow/funding/

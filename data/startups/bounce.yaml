@@ -36,6 +36,9 @@ found_via:
     url: https://www.generalcatalyst.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "note: removed duplicate Series A date 2022 $12M entry (Samuel 2026-11-29): same round as the Series A 2022-04; Bounce's own post states $12m Series A led by Andrew Chen at a16z (https://bounce.com/blog/bounce-raises-12m-series-a-led-by-a16z). Month 2022-04 from TechCrunch 2024-11-12 (spring 2022 / April 2022 story); the Bounce post is dated 2026-02-03 on the page."
+  - "note: Seed 2018-12-21 $1.2M added from TechCrunch; investors named: Jillian Manus (Structured Capital), Seabed VC, Rob Chesnut (Airbnb GC), Michael Hyatt. (https://techcrunch.com/2018/12/21/bounce-seed-funding/amp/)"
+  - "note: Other 2021-12-22 $2M: Venture Capital Journal says General Catalyst led; round label not stated. (https://www.privateequityinternational.com/general-catalyst-leads-2m-round-for-bounce/)"
   - "note: No founder, founding year or HQ stated on homepage; Google News RSS title names Cody Candee 'of Bounce' without a title, not recorded as founder. (https://news.google.com/rss/search?q=Bounce+luggage+storage+founded+founder)"
   - "note: Search budget ran out; founded year not found. (https://bounce.com/)"
   - "note: Founding year not stated by TechCrunch; search summaries point to a 2019 launch (one secondary source) so not recorded as founded. (https://techcrunch.com/2024/11/12/bounce-grabs-19m-to-expand-its-traveller-convenience-network)"
@@ -56,40 +59,46 @@ people:
     confidence: medium
 rounds:
   - round: Series B
-    date: 2024-11
+    date: 2024-11-12
     amount_usd_m: 19
-    leads: []
-    investors:
+    leads:
       - sapphire-sport
+    investors:
       - andreessen-horowitz
       - general-catalyst
       - 20vc-growth
       - fjlabs
       - shilling
       - thayer-ventures
-    source: phocuswire-2021-12
-    confidence: medium
+    source: techcrunch-2024-11
+    confidence: high
   - round: Series A
     date: 2022-04
     amount_usd_m: 12
-    leads: []
+    leads:
+      - andreessen-horowitz
     investors: []
-    source: phocuswire-2021-12
-    confidence: medium
-  - round: Series A
-    date: "2022"
-    amount_usd_m: 12
-    leads: []
-    investors: []
-    source: techcrunch-2024-11
+    source: bounce-blog-series-a
     confidence: medium
   - round: Other
-    date: 2021-12
+    date: 2021-12-22
     amount_usd_m: 2
-    leads: []
+    leads:
+      - general-catalyst
     investors: []
-    source: phocuswire-2021-12
+    source: pei-2021-12
     confidence: medium
+  - round: Seed
+    date: 2018-12-21
+    amount_usd_m: 1.2
+    leads: []
+    investors:
+      - seabed-vc
+      - jillian-manus
+      - rob-chesnut
+      - michael-hyatt
+    source: techcrunch
+    confidence: high
 sources:
   bounce-com:
     url: https://bounce.com/
@@ -97,13 +106,19 @@ sources:
     publisher: bounce.com
     kind: company
     retrieved: 2026-11-18
-  phocuswire-2021-12:
-    url: https://news.google.com/rss/search?q=Bounce+luggage+storage+raised
-    title: https://news.google.com/rss/search?q=Bounce+luggage+storage+raised
-    publisher: PhocusWire
+  pei-2021-12:
+    url: https://www.privateequityinternational.com/general-catalyst-leads-2m-round-for-bounce/
+    title: General Catalyst leads $2m round for Bounce
+    publisher: Venture Capital Journal
     kind: press
-    published: 2021-12
-    retrieved: 2026-11-18
+    published: 2021-12-22
+    retrieved: 2026-11-29
+  bounce-blog-series-a:
+    url: https://bounce.com/blog/bounce-raises-12m-series-a-led-by-a16z
+    title: Bounce raises $12M Series A led by a16z
+    publisher: Bounce
+    kind: company
+    retrieved: 2026-11-29
   techcrunch-2024-11:
     url: https://techcrunch.com/2024/11/12/bounce-grabs-19m-to-expand-its-traveller-convenience-network
     title: https://techcrunch.com/2024/11/12/bounce-grabs-19m-to-expand-its-traveller-convenience-network

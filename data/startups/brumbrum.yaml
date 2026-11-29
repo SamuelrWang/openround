@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: tracked
+tier: discovered
 id: brumbrum
 name: Brumbrum
 one_liner: Online used-car marketplace in Italy with 12-month warranty and roadside assistance
@@ -28,6 +28,12 @@ found_via:
     url: https://www.accel.com/companies
     retrieved: 2026-11-17
 review:
+  - "note: moved to discovered (2026-11-29): rounds now give EUR only (EUR65M 2021, EUR20M 2019), no USD amount on opened pages, so no inclusion signal is sourced."
+  - "note: 2021-06-21 EUR65M securitization: page does not say debt vs equity or name leads; stored as Other with Oaktree, P&G SGR, Banca Finint as participants. 2018 EUR10M Series A led by United Ventures seen only in a search result (Unquote page 429), not re-added. (https://forbes.it/2021/06/21/startup-italiana-brumbrum-raccoglie-65-milioni-focus-noleggio-lungo-termine)"
+  - "note: removed Series A 2018-01 round (Samuel 2026-11-29): no opened page confirmed it (Unquote link 404, Startup Intros page empty); only search snippets."
+  - "note: removed duplicate Other 2019-02 round (Samuel 2026-11-29): same EUR 20M round as the 2019-02-04 round, source was a Google News search."
+  - "alt: 2019-02 round label = Series B, amount_usd_m = 23 (old source: https://tech.eu/2019/02/04/italian-automotive-retail-startup-brumbrum-raises-e20-million/). Tech.eu gives EUR 20M, no label, no USD; label set Other, EUR 20M native."
+  - "note: 2021-06 debt: EUR 65M securitization of the vehicle fleet, led by funds managed by Oaktree and P&G SGR, with Banca Finint, Agenzia Italia and Brumbrum itself also participating (Forbes Italia). Agenzia Italia left off (unclear entity); no USD figure."
   - "note: Amount EUR 20M; no USD figure given, left off (https://news.google.com/rss/search?q=Brumbrum+used+car+Italy+raised)"
   - "note: Company page says part of Aramis Group (Stellantis) since Nov 2022: possibly not independent. Founders not stated. (https://www.brumbrum.it/chi-siamo)"
   - "note: Founding year conflict: CB Insights and Dealroom say 2016. (https://dealroom.co/companies/brumbrum/)"
@@ -51,21 +57,17 @@ people:
     source: money-it
     confidence: medium
 rounds:
-  - round: Debt
-    date: 2021-06
+  - round: Other
+    date: 2021-06-21
     leads: []
-    investors: []
+    investors:
+      - oaktree
+      - pg-sgr
+      - banca-finint
     source: forbes-italia
     confidence: medium
   - round: Other
-    date: 2019-02
-    leads: []
-    investors: []
-    source: tech-eu-2019-02
-    confidence: medium
-  - round: Series B
-    date: 2019-02
-    amount_usd_m: 23
+    date: 2019-02-04
     leads:
       - accel
     investors:
@@ -73,15 +75,7 @@ rounds:
       - e-ventures
       - united-ventures
     source: tech-eu-2019-02-2
-    confidence: medium
-  - round: Series A
-    date: 2018-01
-    leads:
-      - united-ventures
-    investors: []
-    source: startup-intros
-    confidence: medium
-    amount_usd_m: 12
+    confidence: high
 sources:
   brumbrum-it:
     url: https://www.brumbrum.it/
@@ -94,13 +88,6 @@ sources:
     title: https://www.brumbrum.it/chi-siamo
     publisher: Brumbrum
     kind: company
-    retrieved: 2026-11-18
-  tech-eu-2019-02:
-    url: https://news.google.com/rss/search?q=Brumbrum+used+car+Italy+raised
-    title: https://news.google.com/rss/search?q=Brumbrum+used+car+Italy+raised
-    publisher: Tech.eu
-    kind: press
-    published: 2019-02
     retrieved: 2026-11-18
   forbes-italia:
     url: https://forbes.it/2021/06/21/startup-italiana-brumbrum-raccoglie-65-milioni-focus-noleggio-lungo-termine
@@ -115,22 +102,9 @@ sources:
     kind: press
     published: 2019-02
     retrieved: 2026-11-18
-  unquote-2018-01:
-    url: https://www.unquote.com/southern-europe/official-record/3008349/united-ventures-leads-eur10m-round-for-brumbrum
-    title: https://www.unquote.com/southern-europe/official-record/3008349/united-ventures-leads-eur10m-round-for-brumbrum
-    publisher: Unquote
-    kind: press
-    published: 2018-01
-    retrieved: 2026-11-18
   money-it:
     url: https://www.money.it/brumbrum-la-startup-fondata-da-alberto-genovese-che-ha-anticipato-l-e-commerce-dell-auto-e-oggi-guarda-a-stellantis
     title: https://www.money.it/brumbrum-la-startup-fondata-da-alberto-genovese-che-ha-anticipato-l-e-commerce-dell-auto-e-oggi-guarda-a-stellantis
     publisher: Money.it
     kind: press
     retrieved: 2026-11-18
-  startup-intros:
-    url: https://startupintros.com/news/brumbrum-series-a-2018-01
-    title: Series A funding round for brumbrum raising $12M in January 2018
-    publisher: Startup Intros
-    kind: database
-    retrieved: 2026-11-23

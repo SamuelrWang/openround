@@ -30,6 +30,11 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "note: removed Other 2026-05 $56M Enterprise Holdings round (Samuel 2026-11-29): only source was a Google News search, no opened page confirmed it; Enterprise Holdings Ventures is a Series C investor."
+  - "note: removed Growth 2022-05 $125M round (Samuel 2026-11-29): only source was a Google News search; duplicate of the Series D 2022-05-26 (https://dallasinnovates.com/fuel-delivery-startup-with-fort-worth-ties-lands-125m-to-push-for-renewable-alternative-options/)."
+  - "note: removed Other 2022-07 Equinor Ventures round (Samuel 2026-11-29): Equinor's 2022-07-12 page says the investment was part of the Series D; equinor-ventures moved into the Series D investors. (https://www.equinor.com/news/ev/equinor-ventures-invests-in-booster-fuels)"
+  - "note: removed Other 2019-06 $56M round (Samuel 2026-11-29): only source was a Google News search; duplicate of the Series C 2019-06-25 (https://news.crunchbase.com/news/booster-raises-56m-to-grow-its-gas-station-on-wheels-business)."
+  - "alt: round labels 2017-08 and 2016-01 = Other (old source: https://news.google.com/rss/search?q=Booster+fuel+delivery+raised); TechCrunch calls them Series B and Series A"
   - "note: Headlines only; the 2019 round is also $56M, check these are distinct (https://news.google.com/rss/search?q=Booster+fuel+delivery+raised)"
   - "note: Founding year and HQ not stated on company about page. (https://boosterusa.com/about/)"
   - "note: Search budget ran out; founded year not found. (https://boosterusa.com/)"
@@ -62,21 +67,6 @@ people:
     source: wikipedia
     confidence: medium
 rounds:
-  - round: Other
-    date: 2026-05
-    amount_usd_m: 56
-    leads: []
-    investors:
-      - enterprise-holdings
-    source: geekwire-2016-01
-    confidence: medium
-  - round: Other
-    date: 2022-07
-    leads: []
-    investors:
-      - equinor-ventures
-    source: geekwire-2016-01
-    confidence: medium
   - round: Series D
     date: 2022-05-26
     amount_usd_m: 125
@@ -87,15 +77,9 @@ rounds:
       - thayer-ventures
       - renewable-energy-group
       - perot-jain
+      - equinor-ventures
     source: dallas-innovates-2022-05
-    confidence: medium
-  - round: Growth
-    date: 2022-05
-    amount_usd_m: 125
-    leads: []
-    investors: []
-    source: geekwire-2016-01
-    confidence: medium
+    confidence: high
   - round: Series C
     date: 2019-06-25
     amount_usd_m: 56
@@ -111,28 +95,28 @@ rounds:
       - perot-jain
     source: crunchbase-news-2019-06
     confidence: high
-  - round: Other
-    date: 2019-06
-    amount_usd_m: 56
-    leads: []
-    investors:
-      - invus-opportunities
-    source: geekwire-2016-01
-    confidence: medium
-  - round: Other
+  - round: Series B
     date: 2017-08
     amount_usd_m: 20
-    leads: []
-    investors: []
-    source: geekwire-2016-01
-    confidence: medium
-  - round: Other
+    leads:
+      - conversion-capital
+    investors:
+      - maveron
+      - madrona
+      - rre-ventures
+    source: techcrunch-2017-08
+    confidence: high
+  - round: Series A
     date: 2016-01
     amount_usd_m: 9
     leads: []
-    investors: []
-    source: geekwire-2016-01
-    confidence: medium
+    investors:
+      - maveron
+      - madrona
+      - version-one-ventures
+      - rre-ventures
+    source: techcrunch-2016-01
+    confidence: high
 sources:
   boosterusa-com:
     url: https://boosterusa.com/
@@ -146,13 +130,27 @@ sources:
     publisher: Booster
     kind: company
     retrieved: 2026-11-18
-  geekwire-2016-01:
-    url: https://news.google.com/rss/search?q=Booster+fuel+delivery+raised
-    title: https://news.google.com/rss/search?q=Booster+fuel+delivery+raised
-    publisher: GeekWire
+  techcrunch-2017-08:
+    url: https://techcrunch.com/2017/08/01/booster-raises-20-million-to-fill-your-car-at-work
+    title: Booster raises $20 million to fill your car at work
+    publisher: TechCrunch
     kind: press
-    published: 2016-01
-    retrieved: 2026-11-18
+    published: 2017-08-01
+    retrieved: 2026-11-29
+  techcrunch-2016-01:
+    url: https://techcrunch.com/2016/01/28/booster-fuels-fills-up-your-car-while-youre-working-raises-9m-series-a-round/
+    title: Booster Fuels, Which Fills Up Your Car While You're Working, Raises $9M Series A Round
+    publisher: TechCrunch
+    kind: press
+    published: 2016-01-28
+    retrieved: 2026-11-29
+  equinor-2022-07:
+    url: https://www.equinor.com/news/ev/equinor-ventures-invests-in-booster-fuels
+    title: Equinor Ventures invests in Booster Fuels
+    publisher: Equinor
+    kind: press
+    published: 2022-07-12
+    retrieved: 2026-11-29
   dallas-innovates-2022-05:
     url: https://dallasinnovates.com/fuel-delivery-startup-with-fort-worth-ties-lands-125m-to-push-for-renewable-alternative-options/
     title: https://dallasinnovates.com/fuel-delivery-startup-with-fort-worth-ties-lands-125m-to-push-for-renewable-alternative-options/

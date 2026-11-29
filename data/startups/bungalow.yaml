@@ -29,6 +29,10 @@ found_via:
     url: https://www.coatue.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "note: removed 2018 $50M debt row (Samuel 2026-11-29): TechCrunch mentions the facility but gives no date or lender. 2021 Series C called ongoing by Global Venturing; kept, close not confirmed. (https://techcrunch.com/2018/08/23/housing-startup-bungalow-raises-14-million-series-a-round-led-by-khosla-ventures)"
+  - "alt: 2021-08 round source = TechCrunch 2018 search (old source: https://news.google.com/rss/search?q=Bungalow+housing+startup+raises); leads = [] , deer-park-road in investors. Global Venturing says Deer Park Road led. Page labels the round 'ongoing'; valuation >$600M per Bloomberg not opened."
+  - "alt: 2019-11 round label = Other, investors = alex-rodriguez, leads = [] (old source: https://news.google.com/rss/search?q=Bungalow+housing+startup+raises). HousingWire names A-Rod Corp. (firm) as investor, led by Founders Fund and Coatue."
+  - "alt: 2018-09 Other $64M round (old source: https://news.google.com/rss/search?q=Bungalow+housing+startup+raises) replaced by Debt $50M: TechCrunch says $64M total = $14M Series A + $50M debt facility; lender not named. HousingWire dates announcement 2018-09-12, TechCrunch 2018-08-23."
   - wikidata_name_match
   - "note: HousingWire 2018-09: 'Co-living startup Bungalow launches with $64 million in funding' (total incl. debt/equity unknown). (https://news.google.com/rss/search?q=Bungalow+housing+startup+raises)"
   - "note: Feed does not mention bungalow.com; assumed same co-living company (existing record: room and home rentals) (https://news.google.com/rss/search?q=Bungalow+housing+startup+raises)"
@@ -66,40 +70,46 @@ people:
     confidence: medium
 rounds:
   - round: Series C
-    date: 2021-08
+    date: 2021-08-25
     amount_usd_m: 75
-    leads: []
-    investors:
+    leads:
       - deer-park-road
+    investors:
       - atomic-2
       - founders-fund
       - coatue
       - khosla-ventures
-    source: techcrunch-2018-08
-    confidence: medium
-  - round: Other
-    date: 2019-11
+    source: globalventuring-2021-08
+    confidence: high
+  - round: Series B
+    date: 2019-11-18
     amount_usd_m: 47
-    leads: []
+    leads:
+      - founders-fund
+      - coatue
     investors:
-      - alex-rodriguez
-    source: techcrunch-2018-08
-    confidence: medium
-  - round: Other
-    date: 2018-09
-    amount_usd_m: 64
-    leads: []
-    investors: []
-    source: techcrunch-2018-08
-    confidence: medium
+      - a-rod-corp
+      - caa
+      - khosla-ventures
+      - atomic-2
+      - cherubic-ventures
+      - maverick-capital
+      - nine-four-ventures
+      - wing-ventures
+    source: housingwire-2019-11
+    confidence: high
   - round: Series A
-    date: 2018-08
+    date: 2018-08-23
     amount_usd_m: 14
     leads:
       - khosla-ventures
-    investors: []
+    investors:
+      - founders-fund
+      - atomic-2
+      - cherubic-ventures
+      - wing-ventures
     source: techcrunch-2018-08
-    confidence: medium
+    confidence: high
 sources:
   bungalow-com:
     url: https://bungalow.com/
@@ -114,12 +124,26 @@ sources:
     kind: company
     retrieved: 2026-11-18
   techcrunch-2018-08:
-    url: https://news.google.com/rss/search?q=Bungalow+housing+startup+raises
-    title: https://news.google.com/rss/search?q=Bungalow+housing+startup+raises
+    url: https://techcrunch.com/2018/08/23/housing-startup-bungalow-raises-14-million-series-a-round-led-by-khosla-ventures
+    title: Housing startup Bungalow raises $14 million Series A round led by Khosla Ventures
     publisher: TechCrunch
     kind: press
-    published: 2018-08
-    retrieved: 2026-11-18
+    published: 2018-08-23
+    retrieved: 2026-11-29
+  housingwire-2019-11:
+    url: https://housingwire.com/articles/co-living-startup-bungalow-raises-47-million-including-investment-from-alex-rodriguez
+    title: Co-living startup Bungalow raises $47 million including investment from Alex Rodriguez
+    publisher: HousingWire
+    kind: press
+    published: 2019-11-18
+    retrieved: 2026-11-29
+  globalventuring-2021-08:
+    url: https://globalventuring.com/corporate/bungalow-to-house-75m-in-series-c
+    title: Bungalow to house $75m in Series C
+    publisher: Global Venturing
+    kind: press
+    published: 2021-08-25
+    retrieved: 2026-11-29
   cnbc:
     url: https://www.cnbc.com/2020/01/24/co-living-startup-bungalow-brings-new-twist-to-life-with-roommates.html
     title: https://www.cnbc.com/2020/01/24/co-living-startup-bungalow-brings-new-twist-to-life-with-roommates.html
