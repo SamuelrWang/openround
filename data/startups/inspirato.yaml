@@ -13,12 +13,19 @@ tags:
   - membership
 founded: 2011
 hq: Denver, CO
+status: acquired
+exit:
+  date: 2026-02-03
+  note: Exclusive Investments, LLC acquired all outstanding Inspirato Class A common stock; Inspirato is now privately held and no longer trades on Nasdaq.
+  source: inspirato-press-2026-02
+  confidence: high
 logo:
   file: logos/startups/inspirato.png
   source_url: https://www.google.com/s2/favicons?domain=www.inspirato.com&sz=128
   retrieved: 2026-11-18
 links:
   website: https://www.inspirato.com/
+  careers: https://www.inspirato.com/jobs/careers-overview/
   x: https://www.x.com/Inspirato
   linkedin: https://www.linkedin.com/company/inspirato
   youtube: https://www.youtube.com/user/Inspiratodotcom
@@ -33,12 +40,18 @@ review:
   - category_unsure
   - "note: Yahoo Finance headline 2025-12-17: 'Inspirato Announces Agreement to be Acquired by Exclusive Investments LLC'. Ownership/status needs review; company appears to be publicly listed or being acquired. (https://news.google.com/rss/search?q=Inspirato+funding+investors)"
   - "note: Listed on Nasdaq 2022-2026, now subsidiary of The Exclusive Collective (Feb 2026) per Wikipedia: not an independent startup; likely exited/acquired status. (https://en.wikipedia.org/wiki/Inspirato_(company))"
+  - "alt: round Other date = 2024-08-14 (https://news.google.com/rss/search?q=Inspirato+funding+investors)"
+  - "alt: round Other date = 2023-10-09 (https://news.google.com/rss/search?q=Inspirato+funding+investors)"
+  - "note: Take-private at $4.27/share cash, about $59M fully diluted valuation, completed 2026-02-03 per the Inspirato press room page; Skift also puts equity value at about $59M. (https://www.inspirato.com/company/press-room/the-exclusive-collective-and-inspirato-announce-completion-of-acquisition/)"
+  - "note: The $25M round is dated 2023-08-08 by PYMNTS (Capital One Ventures convertible note); the earlier record's 2023-10-09 is the date of the Short Term Rentalz article. Treated as the same round. 2024-08 $10M = One Planet Group per Skift. (https://pymnts.com/?p=1591417)"
+  - "note: Acquisition by Exclusive Investments LLC closed 2026-02-03; wholly owned subsidiary of The Exclusive Collective, delisted from Nasdaq; equity value about $59M per Skift. (https://skift.com/2025/12/17/exclusive-resorts-wins-fight-for-inspirato-in-59-million-deal/)"
   - "not promoted: pre-2016 (founded 2011)"
   - "not promoted: no inclusion signal"
 field_sources:
   description: wikipedia
   founded: wikipedia
   hq: wikipedia
+  links.careers: inspirato-com
   links.x: inspirato
   links.linkedin: inspirato
   links.youtube: inspirato
@@ -53,20 +66,27 @@ people:
     founder: true
     source: wikipedia
     confidence: medium
+  - person: james-henderson
+    role: Interim CEO (CEO of The Exclusive Collective)
+    founder: false
+    source: tipranks-inspirato-2026-02
+    confidence: medium
 rounds:
   - round: Other
-    date: 2024-08-14
+    date: 2024-08-13
     amount_usd_m: 10
     leads: []
-    investors: []
-    source: short-term-rentalz-2023-10
+    investors:
+      - one-planet-group
+    source: skift-2024-08
     confidence: medium
   - round: Other
-    date: 2023-10-09
+    date: 2023-08-08
     amount_usd_m: 25
     leads: []
-    investors: []
-    source: short-term-rentalz-2023-10
+    investors:
+      - capital-one-ventures
+    source: pymnts-2023-08
     confidence: medium
 sources:
   inspirato-com:
@@ -87,10 +107,30 @@ sources:
     publisher: Inspirato
     kind: company
     retrieved: 2026-11-18
-  short-term-rentalz-2023-10:
-    url: https://news.google.com/rss/search?q=Inspirato+funding+investors
-    title: Inspirato names new CEO and closes $25m investment
-    publisher: Short Term Rentalz
+  inspirato-press-2026-02:
+    url: https://www.inspirato.com/company/press-room/the-exclusive-collective-and-inspirato-announce-completion-of-acquisition/
+    title: The Exclusive Collective and Inspirato announce completion of acquisition
+    publisher: Inspirato
+    kind: company
+    published: 2026-02-03
+    retrieved: 2026-11-28
+  skift-2024-08:
+    url: https://skift.com/2024/08/13/inspirato-gets-new-ceo-and-10-million-in-financing-lays-off-15-of-employees
+    title: Inspirato gets new CEO and $10 million in financing
+    publisher: Skift
     kind: press
-    published: 2023-10-09
-    retrieved: 2026-11-18
+    published: 2024-08-13
+    retrieved: 2026-11-28
+  pymnts-2023-08:
+    url: https://pymnts.com/?p=1591417
+    title: Capital One Ventures Invests $25 Million in Inspirato
+    publisher: PYMNTS
+    kind: press
+    published: 2023-08-08
+    retrieved: 2026-11-28
+  tipranks-inspirato-2026-02:
+    url: https://www.tipranks.com/news/company-announcements/inspirato-acquired-by-exclusive-collective-becomes-private-subsidiary
+    title: https://www.tipranks.com/news/company-announcements/inspirato-acquired-by-exclusive-collective-becomes-private-subsidiary
+    publisher: TipRanks
+    kind: press
+    retrieved: 2026-11-28
