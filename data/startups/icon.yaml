@@ -32,6 +32,9 @@ found_via:
     retrieved: 2026-11-17
 review:
   - wikidata_name_match
+  - "alt: 2022-02-18 round label = Other (old source: https://news.google.com/rss/search?q=ICON+3D+printing+construction+raises); TechCrunch calls it an extension of the $207M Series B"
+  - "alt: Series D leads = [], Series B 2021 leads = [] (old source: https://news.google.com/rss/search?q=ICON+3D+printing+construction+raises)"
+  - "note: Series B page names 'Citi, Crosstimbers' (unclear if one or two investors) and Series D page names 'The Syndicate'; not mapped to investor ids."
   - "note: 2022 TechCrunch headline: $185M Tiger-led round approaching $2B valuation (no pre/post basis). TechCrunch Jan 2025: 'last valued around $2 billion'. (https://news.google.com/rss/search?q=ICON+3D+printing+construction+raises)"
   - "note: Series D lead and valuation not named in feed headlines; Quartz/CNBC name BlackRock and Baillie Gifford as investors. (https://news.google.com/rss/search?q=ICON+3D+printing+construction+raises)"
   - "note: Founded year and HQ not stated on pages opened. Wikipedia 'Icon (company)' is a clinical research organisation, a different company; nothing taken. (https://en.wikipedia.org/wiki/Icon_(company))"
@@ -68,10 +71,10 @@ rounds:
   - round: Series D
     date: 2026-10-13
     amount_usd_m: 200
-    leads: []
-    investors:
-      - blackrock
+    leads:
       - baillie-gifford
+      - blackrock
+    investors:
       - capital-factory
       - moonshots-capital
       - overmatch-ventures
@@ -79,7 +82,7 @@ rounds:
       - moderne-ventures
       - norwest-venture-partners
       - tiger-global
-    source: globenewswire-2026-10
+    source: pulse2-2026-10
     confidence: medium
   - round: Series C
     date: 2025-02-14
@@ -87,23 +90,37 @@ rounds:
     leads:
       - norwest-venture-partners
       - tiger-global
-    investors: []
-    source: globenewswire-2026-10
+    investors:
+      - caz-investments
+      - lenx
+      - moderne-ventures
+      - oakhouse-partners
+      - overmatch-ventures
+    source: techcrunch-2025-02
     confidence: medium
-  - round: Other
+  - round: Series B
     date: 2022-02-18
     amount_usd_m: 185
     leads:
       - tiger-global
     investors: []
-    source: globenewswire-2026-10
+    source: techcrunch
     confidence: medium
   - round: Series B
     date: 2021-08-24
     amount_usd_m: 207
-    leads: []
-    investors: []
-    source: globenewswire-2026-10
+    leads:
+      - norwest-venture-partners
+    investors:
+      - 8vc
+      - bjarke-ingels-group
+      - bond
+      - ensemble
+      - fifth-wall
+      - lenx
+      - moderne-ventures
+      - oakhouse-partners
+    source: icon-series-b-2021
     confidence: medium
 sources:
   iconbuild-com:
@@ -118,13 +135,27 @@ sources:
     publisher: ICON
     kind: company
     retrieved: 2026-11-18
-  globenewswire-2026-10:
-    url: https://news.google.com/rss/search?q=ICON+3D+printing+construction+raises
-    title: ICON Raises $200M Series D to Transform How the World Builds
-    publisher: GlobeNewswire
+  pulse2-2026-10:
+    url: https://pulse2.com/icon-raises-200-million-series-d-co-led-by-baillie-gifford-and-blackrock/
+    title: ICON Raises $200 Million Series D Co-Led By Baillie Gifford And BlackRock
+    publisher: Pulse 2.0
     kind: press
-    published: 2026-10-13
-    retrieved: 2026-11-18
+    published: 2026-10-14
+    retrieved: 2026-11-29
+  techcrunch-2025-02:
+    url: https://techcrunch.com/?p=2966085
+    title: ICON, a pioneer in the 3D printing of homes, raises $56M led by Norwest, Tiger Global
+    publisher: TechCrunch
+    kind: press
+    published: 2025-02-14
+    retrieved: 2026-11-29
+  icon-series-b-2021:
+    url: https://iconbuild.com/newsroom/icon-secures-more-than-200-million-in-series-b-funding-led-by-norwest-venture-partners-to-support-rapid-growth-and-demand-for-3d-printed-construction
+    title: ICON secures more than $200 million in Series B funding led by Norwest Venture Partners to support rapid growth and demand for 3D-printed construction
+    publisher: ICON
+    kind: company
+    published: 2021-08-24
+    retrieved: 2026-11-29
   microventures:
     url: https://microventures.com/microventures-portfolio-company-icon-history-and-milestones
     title: https://microventures.com/microventures-portfolio-company-icon-history-and-milestones
@@ -145,10 +176,11 @@ sources:
     retrieved: 2026-11-18
   techcrunch:
     url: https://techcrunch.com/2022/02/18/icon-raises-185m-in-tiger-global-led-round-at-a-2b-valuation-to-build-more-homes-with-its-3d-printing-technology
-    title: https://techcrunch.com/2022/02/18/icon-raises-185m-in-tiger-global-led-round-at-a-2b-valuation-to-build-more-homes-with-its-3d-printing-technology
+    title: ICON raises $185M in Tiger-led round to build more homes with its 3D printing tech, now approaching $2B valuation
     publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-26
+    published: 2022-02-18
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/icon-3d/financials
     title: https://www.cbinsights.com/company/icon-3d/financials

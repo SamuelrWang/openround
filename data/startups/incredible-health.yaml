@@ -35,6 +35,9 @@ found_via:
     url: https://a16z.com/portfolio/
     retrieved: 2026-11-17
 review:
+  - "alt: round Other 2020-03-19 $15M leads [] investors [] -> corrected to Series A 2019-09-12 led by Andreessen Horowitz (old source: https://news.google.com/rss/search?q=Incredible+Health+nurse+raised)"
+  - "alt: round Series B investors = base10-partners, andreessen-horowitz, obvious-ventures, no leads -> Base10 Partners lead per TechCrunch (old source: https://news.google.com/rss/search?q=Incredible+Health+nurse+raised)"
+  - "note: TechCrunch Series B article names Chano Fernando (Workday CEO), Charli and Dixie D'Amelio via 444 Capital Fund, not added as investors (no matching ids); Series A also names Gingerbread Capital and angels Mickiewicz, Goodman, Kazanjy (https://techcrunch.com/2019/09/12/incredible-healths-hiring-platform-for-nurses-gets-15m-led-by-andreessen-horowitz)"
   - "note: Company site names backers a16z, Obvious Ventures, NFX, Precursor Ventures, Base10, Kaiser Permanente; founders Iman Abuzeid (CEO) and Rome Portlock (CTO). Founding year not stated; page says 'Built on 8+ years of healthcare hiring data'. Shoppe Black snippet (2026-04-03) cites $1.65B valuation, ... (https://www.incrediblehealth.com/about)"
   - "note: Founded year not stated on any page opened. (https://www.incrediblehealth.com/about)"
   - "note: Founded 2017 per search summary (Abuzeid); not opened. No 2025-2026 round found. (https://www.fiercehealthcare.com/health-tech/incredible-health-vaults-unicorn-status-scores-80m-grow-its-healthcare-job-matching)"
@@ -69,33 +72,48 @@ rounds:
   - round: Series B
     date: 2022-08-17
     amount_usd_m: 80
-    leads: []
-    investors:
+    leads:
       - base10-partners
+    investors:
       - andreessen-horowitz
       - obvious-ventures
-    source: forbes-2022-08
-    confidence: medium
-  - round: Other
-    date: 2020-03-19
+      - kaiser-permanente
+      - rethink-impact
+      - stardust-equity
+      - andre-iguodala
+    source: techcrunch-2022-08-incredible-health
+    confidence: high
+  - round: Series A
+    date: 2019-09-12
     amount_usd_m: 15
-    leads: []
-    investors: []
-    source: forbes-2022-08
-    confidence: medium
+    leads:
+      - andreessen-horowitz
+    investors:
+      - nfx
+      - obvious-ventures
+      - precursor-ventures
+    source: techcrunch-2019-09-incredible-health
+    confidence: high
 sources:
+  techcrunch-2022-08-incredible-health:
+    url: https://techcrunch.com/2022/08/17/incredible-health-series-b/
+    title: Incredible Health passes unicorn valuation as it bags $80M Series B
+    publisher: TechCrunch
+    kind: press
+    published: 2022-08-17
+    retrieved: 2026-11-29
+  techcrunch-2019-09-incredible-health:
+    url: https://techcrunch.com/2019/09/12/incredible-healths-hiring-platform-for-nurses-gets-15m-led-by-andreessen-horowitz
+    title: Incredible Health's hiring platform for nurses gets $15M led by Andreessen Horowitz
+    publisher: TechCrunch
+    kind: press
+    published: 2019-09-12
+    retrieved: 2026-11-29
   incrediblehealth-com:
     url: https://www.incrediblehealth.com/
     title: Incredible Health — one-liner source
     publisher: incrediblehealth.com
     kind: company
-    retrieved: 2026-11-18
-  forbes-2022-08:
-    url: https://news.google.com/rss/search?q=Incredible+Health+nurse+raised
-    title: "Forbes: Iman Abuzeid leads $80M Series B to unicorn status"
-    publisher: Forbes
-    kind: press
-    published: 2022-08-17
     retrieved: 2026-11-18
   incredible-health:
     url: https://www.incrediblehealth.com/about

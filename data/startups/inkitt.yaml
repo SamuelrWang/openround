@@ -32,6 +32,9 @@ found_via:
     url: https://www.kleinerperkins.com/partnerships/
     retrieved: 2026-11-17
 review:
+  - "alt: Series B date = 2021-10, leads = [], investors = nea (old source: https://techcrunch.com/2024/02/26/inkitt-ai-publishing-37-million, which gives no date or lead); TechCrunch 2021 says co-led by NEA (Scott Sandell) and Axel Springer; Redalpine post and Bookseller credit NEA alone"
+  - "alt: Series A date = 2019-08, investors = [] (old source: https://news.google.com/rss/search?q=Inkitt+raises); TechCrunch 2019-08-28 names six other investors"
+  - "note: Series B Bookseller article names Michael Lynton and Stefan von Holtzbrinck without round label (https://www.thebookseller.com/news/inkitt-wins-59m-funding-1282819); Redalpine post also names Mathias Doepfner (Axel Springer CEO), not added"
   - "note: Founded year not stated on opened pages; Inkitt about page returned 403. (https://www.inkitt.com/about)"
   - "note: No founded year or current HQ from an opened page. TechCrunch 2019 says Berlin-based; a search snippet says launched Berlin 2013 and opened San Francisco HQ in 2022 (unopened). (https://publishersweekly.com/pw/by-topic/international/international-book-news/article/94456-inkitt-nets-another-37-million-for-ai-powered-publishing.html)"
   - "note: inkitt.com returned HTTP 403 to fetch; website not confirmed by opening. (https://www.inkitt.com/about)"
@@ -73,21 +76,34 @@ rounds:
     source: techcrunch-2024-02
     confidence: high
   - round: Series B
-    date: 2021-10
+    date: 2021-10-04
     amount_usd_m: 59
-    leads: []
-    investors:
+    leads:
       - nea
-    source: techcrunch-2024-02
-    confidence: medium
+      - axel-springer
+    investors:
+      - michael-lynton
+      - stefan-von-holtzbrinck
+      - kleiner-perkins
+      - hv-capital
+      - redalpine
+      - speedinvest
+    source: techcrunch-2021-10-inkitt
+    confidence: high
   - round: Series A
-    date: 2019-08
+    date: 2019-08-28
     amount_usd_m: 16
     leads:
       - kleiner-perkins
-    investors: []
-    source: techcrunch-2
-    confidence: medium
+    investors:
+      - hv-holtzbrinck-ventures
+      - itai-tsiddon
+      - xploration-capital
+      - redalpine
+      - speedinvest
+      - earlybird
+    source: techcrunch
+    confidence: high
 sources:
   inkitt-com:
     url: https://www.inkitt.com/
@@ -97,23 +113,25 @@ sources:
     retrieved: 2026-11-18
   techcrunch-2024-02:
     url: https://techcrunch.com/2024/02/26/inkitt-ai-publishing-37-million
-    title: Inkitt nabs $37M
+    title: Inkitt, the self-publishing platform using AI to develop bestsellers, nabs $37M
     publisher: TechCrunch
     kind: press
     published: 2024-02-26
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   techcrunch:
     url: https://techcrunch.com/2019/08/28/inkitt-raises-16m-led-by-kleiner-perkins-to-publish-crowdsourced-novels-in-mini-episodes/
-    title: https://techcrunch.com/2019/08/28/inkitt-raises-16m-led-by-kleiner-perkins-to-publish-crowdsourced-novels-in-mini-episodes/
+    title: Inkitt raises $16M led by Kleiner Perkins to publish crowdsourced novels in 'mini-episodes'
     publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-18
-  techcrunch-2:
-    url: https://news.google.com/rss/search?q=Inkitt+raises
-    title: Inkitt raises $16M led by Kleiner Perkins (TechCrunch, via Google News feed)
+    published: 2019-08-28
+    retrieved: 2026-11-29
+  techcrunch-2021-10-inkitt:
+    url: https://techcrunch.com/2021/10/04/inkitt-inks-a-59m-investment-wants-to-turn-its-data-driven-self-publishing-platform-into-a-multi-media-powerhouse
+    title: Inkitt books $59M investment, wants to turn its data-driven, self-publishing platform into a multimedia powerhouse
     publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-18
+    published: 2021-10-04
+    retrieved: 2026-11-29
   techcrunch-2024-02-2:
     url: https://techcrunch.com/2024/02/26/inkitt-ai-publishing-37.million/
     title: https://techcrunch.com/2024/02/26/inkitt-ai-publishing-37.million/

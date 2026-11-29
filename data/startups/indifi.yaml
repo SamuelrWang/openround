@@ -30,6 +30,12 @@ found_via:
     url: https://www.accel.com/companies
     retrieved: 2026-11-17
 review:
+  - "alt: Series C date = 2019-07-11 (old source: https://news.google.com/rss/search?q=Indifi+raises+funding); new date is the PYMNTS article date, round date not stated"
+  - "alt: Series C amount = none; investors = none -> $21.32M (Rs 145 crore) from PYMNTS (https://www.pymnts.com/news/investment-tracker/2019/indifi-raises-21-32m-series-c-round)"
+  - "alt: Series D amount = 45, date = 2021-11-24 (old source: https://news.google.com/rss/search?q=Indifi+raises+funding); TechNode headline says $46M, Rs 340 crore equity and debt mix (equity Rs 140 crore, debt Rs 165 crore, DFC guarantee Rs 35 crore)"
+  - "note: Series D debt lenders named Vivriti, Northern Arc, SIDBI not added as investors; no lead named, CX Partners and OP Finnfund listed first (https://technode.global/2021/11/25/indias-indifi-technologies-raises-46m-in-series-d-equity-and-debt-funding/)"
+  - "alt: Series E date = 2023-06-13, leads = [] (old source: https://news.google.com/rss/search?q=Indifi+raises+funding); TechCrunch dated 2023-06-12, led by ICICI Venture"
+  - "alt: Debt date = 2026-03-30, investors = blacksoil + blacksoil-capital (old source: https://news.google.com/rss/search?q=Indifi+raises+funding); page dated 2026-03-31, INR 40 crore debt from BlackSoil Capital, USD not stated"
   - "note: Rs 145 crore; USD not stated (ImpactAlpha 2019-07-30 says $21M). (https://news.google.com/rss/search?q=Indifi+raises+funding)"
   - "note: Rs 340 crore per YourStory; equity+debt mix. (https://news.google.com/rss/search?q=Indifi+raises+funding)"
   - "note: Rs 290 crore per Business Standard, led/funded by ICICI Venture. (https://news.google.com/rss/search?q=Indifi+raises+funding)"
@@ -65,36 +71,80 @@ people:
     confidence: high
 rounds:
   - round: Debt
-    date: 2026-03-30
+    date: 2026-03-31
     leads: []
     investors:
-      - blacksoil
       - blacksoil-capital
-    source: yourstory-2019-07
-    confidence: medium
+    source: entrepreneur-india-2026-03-indifi
+    confidence: high
   - round: Series E
-    date: 2023-06-13
+    date: 2023-06-12
     amount_usd_m: 35
+    leads:
+      - icici-venture
+    investors:
+      - british-international-investment
+      - op-finnfund-global-impact-fund-i
+      - omidyar-network-india
+      - flourish-ventures
+      - cx-partners
+    source: techcrunch-2023-06-indifi
+    confidence: high
+  - round: Series D
+    date: 2021-11-25
+    amount_usd_m: 46
     leads: []
     investors:
-      - icici-venture
-    source: yourstory-2019-07
-    confidence: medium
-  - round: Series D
-    date: 2021-11-24
-    amount_usd_m: 45
-    leads: []
-    investors: []
-    source: yourstory-2019-07
+      - cx-partners
+      - op-finnfund-global-impact-fund-i
+      - cdc-group
+      - omidyar-network
+      - flourish-ventures
+      - elevar-equity
+      - accel
+    source: technode-2021-11-indifi
     confidence: medium
   - round: Series C
-    date: 2019-07-11
+    date: 2019-07-29
+    amount_usd_m: 21.32
     leads:
       - cdc-group
-    investors: []
-    source: yourstory-2019-07
+    investors:
+      - omidyar-network
+      - elevar-equity
+      - accel-india
+      - fair-finance-fund
+    source: pymnts-2019-07-indifi
     confidence: medium
 sources:
+  entrepreneur-india-2026-03-indifi:
+    url: https://india.entrepreneur.com/?p=94976
+    title: BlackSoil Extends INR 40 Cr Debt to Indifi to Boost SME Lending
+    publisher: Entrepreneur India
+    kind: press
+    published: 2026-03-31
+    retrieved: 2026-11-29
+  techcrunch-2023-06-indifi:
+    url: https://techcrunch.com/2023/06/12/indifi-series-e-funding/
+    title: Indifi raises $35M to expand digital lending to more small businesses
+    publisher: TechCrunch
+    kind: press
+    published: 2023-06-12
+    retrieved: 2026-11-29
+  technode-2021-11-indifi:
+    url: https://technode.global/2021/11/25/indias-indifi-technologies-raises-46m-in-series-d-equity-and-debt-funding/
+    title: India's Indifi Technologies raises $46M in Series D equity and debt funding
+    publisher: TechNode Global
+    kind: press
+    published: 2021-11-25
+    retrieved: 2026-11-29
+  pymnts-2019-07-indifi:
+    url: https://www.pymnts.com/news/investment-tracker/2019/indifi-raises-21-32m-series-c-round
+    title: Indifi Raises $21.32M Series C Round
+    publisher: PYMNTS
+    kind: press
+    published: 2019-07-29
+    retrieved: 2026-11-29
   indifi-com:
     url: https://www.indifi.com/
     title: Indifi — one-liner source
@@ -106,13 +156,6 @@ sources:
     title: https://www.indifi.com/about-us
     publisher: Indifi
     kind: company
-    retrieved: 2026-11-18
-  yourstory-2019-07:
-    url: https://news.google.com/rss/search?q=Indifi+raises+funding
-    title: SME lending startup Indifi raises Rs 145 Cr in Series C round led by CDC Group
-    publisher: YourStory
-    kind: press
-    published: 2019-07-11
     retrieved: 2026-11-18
   tofler:
     url: https://www.tofler.in/indifi-technologies-private-limited/company/U74140HR2015PTC055588

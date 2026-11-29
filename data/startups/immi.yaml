@@ -30,6 +30,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "alt: Series A date = 2023-03-03, leads = [], investors = [touch-capital, siddhi-capital, gold-house-ventures, anti-fund, lab-capital-advisors] (old source: https://news.google.com/rss/search?q=immi+ramen+raises+funding); TechCrunch page dates it 2023-03-02, names Touch Capital as lead and 'Anti VC' (not mapped to anti-fund)"
+  - "note: removed duplicate 2021-09-14 $3.8M round entries (one labelled Other, one Seed sourced to a 2023 Food Business News $10M article); same round kept once as Seed. Pages also name Constellation Capital (not mapped) as seed investor."
   - "note: Green Queen: celebrity-backed incl. Naomi Osaka per Vegan Food & Living headline. (https://news.google.com/rss/search?q=immi+ramen+raises+funding)"
   - "note: Founding year and HQ not stated on site. (https://immieats.com/our-story/)"
   - "note: Total raised: TechCrunch ~ $15M (https://techcrunch.com/2023/03/02/naomi-osaka-usher-immi-instant-ramen-food) vs Tryfundable $13.8M (https://www.tryfundable.ai/company/immi). Existing Series A/seed records retained. (https://techcrunch.com/2023/03/02/naomi-osaka-usher-immi-instant-ramen-food)"
@@ -53,31 +55,28 @@ people:
     confidence: high
 rounds:
   - round: Series A
-    date: 2023-03-03
+    date: 2023-03-02
     amount_usd_m: 10
-    leads: []
-    investors:
+    leads:
       - touch-capital
+    investors:
       - siddhi-capital
       - gold-house-ventures
-      - anti-fund
       - lab-capital-advisors
-    source: techcrunch-2021-09
-    confidence: medium
-  - round: Other
-    date: 2021-09-14
-    amount_usd_m: 3.8
-    leads: []
-    investors: []
-    source: techcrunch-2021-09
+      - harizury
+    source: techcrunch-2023-03
     confidence: medium
   - round: Seed
     date: 2021-09-14
     amount_usd_m: 3.8
     leads:
       - siddhi-capital
-    investors: []
-    source: food-business-news-2021-09
+    investors:
+      - palm-tree-crew
+      - animal-capital
+      - pear-vc
+      - collaborative-fund
+    source: techcrunch-2021-09
     confidence: medium
 sources:
   immieats-com:
@@ -87,12 +86,19 @@ sources:
     kind: company
     retrieved: 2026-11-18
   techcrunch-2021-09:
-    url: https://news.google.com/rss/search?q=immi+ramen+raises+funding
+    url: https://techcrunch.com/2021/09/14/immi-takes-in-3-8m-to-cook-up-plant-based-instant-ramen/
     title: Immi takes in $3.8M to cook up plant-based instant ramen
     publisher: TechCrunch
     kind: press
     published: 2021-09-14
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  techcrunch-2023-03:
+    url: https://techcrunch.com/2023/03/02/naomi-osaka-usher-immi-instant-ramen-food
+    title: Naomi Osaka, Usher, Apolo Ohno back Immi's next phase of instant ramen domination
+    publisher: TechCrunch
+    kind: press
+    published: 2023-03-02
+    retrieved: 2026-11-29
   immi:
     url: https://immieats.com/our-story/
     title: https://immieats.com/our-story/
@@ -110,13 +116,6 @@ sources:
     title: https://foodbusinessnews.net/articles/17604-meet-the-novice-noodle-makers-reinventing-instant-ramen
     publisher: Food Business News
     kind: press
-    retrieved: 2026-11-18
-  food-business-news-2021-09:
-    url: https://www.foodbusinessnews.net/articles/23385-ramen-brand-raises-10-million-in-funding-round
-    title: Ramen brand raises $10 million in funding round
-    publisher: Food Business News
-    kind: press
-    published: 2021-09-14
     retrieved: 2026-11-18
   cb-insights-2:
     url: https://www.cbinsights.com/company/immi-2/financials

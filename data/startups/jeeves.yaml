@@ -32,6 +32,9 @@ found_via:
     url: https://a16z.com/portfolio/
     retrieved: 2026-11-17
 review:
+  - "alt: round 2026 label = Series C, date = 2026-09-29, leads = [], investors incl. coinbase-2 (old source: https://news.google.com/rss/search?q=Jeeves+fintech+raises+Series); Pulse 2.0 gives no round label, date 2026-09-30, CoinFund as lead and names Coinbase Ventures only"
+  - "alt: round 2022-03-22 label = Other, valuation_usd_m = 2100, valuation_basis = post (old source: https://news.google.com/rss/search?q=Jeeves+fintech+raises+Series); Bloomberg Linea says Series C and a $2.1B valuation but not pre or post, so round valuation dropped"
+  - "note: Series B page also names angels and Silicon Valley founders (Kevin Durant, Andre Iguodala, Odell Beckham Jr. and others) not added. (https://techcrunch.com/2021/09/02/fintech-startup-jeeves-raises-57m-goes-from-yc-to-500m-valuation-in-one-year/)"
   - wikidata_name_match
   - wikidata_name_match_would_drop_pre_2016
   - needs description
@@ -53,14 +56,13 @@ people:
     source: y-combinator
     confidence: high
 rounds:
-  - round: Series C
-    date: 2026-09-29
+  - round: Other
+    date: 2026-09-30
     amount_usd_m: 110
-    leads: []
+    leads:
+      - coinfund
     investors:
       - andreessen-horowitz
-      - coinbase-2
-      - coinfund
       - alliancebernstein
       - coinbase-ventures
       - crv
@@ -70,24 +72,39 @@ rounds:
       - vista
       - wintermute-2
       - y-combinator
-    source: pr-newswire-2021-09
+    source: pulse-2-0-2026-09
     confidence: medium
-  - round: Other
+  - round: Series C
     date: 2022-03-22
     amount_usd_m: 180
-    leads: []
-    investors: []
-    source: pr-newswire-2021-09
+    leads:
+      - tencent
+    investors:
+      - gic
+      - stanford-university
+      - andreessen-horowitz
+      - crv
+      - silicon-valley-bank
+      - ft-partners
+      - clocktower-ventures
+      - urban-innovation-fund
+      - haven-ventures
+      - gaingels
+      - spike-ventures
+    source: bloomberg-linea-2022-03
     confidence: medium
-    valuation_usd_m: 2100
-    valuation_basis: post
   - round: Series B
     date: 2021-09-02
     amount_usd_m: 57
     leads:
       - crv
-    investors: []
-    source: pr-newswire-2021-09
+    investors:
+      - tencent
+      - svb-capital
+      - alkeon-capital
+      - soros-fund-management
+      - mantis-vc
+    source: techcrunch-2021-09
     confidence: medium
 programs:
   - program: y-combinator
@@ -108,10 +125,24 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  pr-newswire-2021-09:
-    url: https://news.google.com/rss/search?q=Jeeves+fintech+raises+Series
-    title: Jeeves (YC S20) Raises $57 Million Series B Led By CRV...
-    publisher: PR Newswire
-    kind: company
+  techcrunch-2021-09:
+    url: https://techcrunch.com/2021/09/02/fintech-startup-jeeves-raises-57m-goes-from-yc-to-500m-valuation-in-one-year/
+    title: Fintech startup Jeeves raises $57M, goes from YC to $500M valuation in one year
+    publisher: TechCrunch
+    kind: press
     published: 2021-09-02
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  bloomberg-linea-2022-03:
+    url: https://www.bloomberglinea.com/2022/03/22/jeeves-now-valued-at-21b-after-180m-tencent-led-series-c-round/
+    title: Mexico-Born Jeeves Becomes a $2.1B Unicorn After a $180M Tencent-Led Series C Round
+    publisher: Bloomberg Linea
+    kind: press
+    published: 2022-03-22
+    retrieved: 2026-11-29
+  pulse-2-0-2026-09:
+    url: https://pulse2.com/jeeves-raises-110-million-to-scale-stablecoin-native-banking-platform/
+    title: Jeeves Raises $110 Million To Scale Stablecoin-Native Banking Platform
+    publisher: Pulse 2.0
+    kind: press
+    published: 2026-09-30
+    retrieved: 2026-11-29

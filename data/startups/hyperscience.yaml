@@ -39,6 +39,8 @@ review:
   - "note: Founded 2014, pre-2016. Bouncewatch lists total ~$288.88M. (https://bouncewatch.com/company/hyperscience)"
   - "note: One aggregator gives 2013; most sources say 2014. Company page opened does not state founders or year. (https://www.hyperscience.ai/?p=1609)"
   - "not promoted: pre-2016 (founded 2014)"
+  - "alt: round labels/leads/investors/dates before 2026-11-29 = Other 2021-12-22, Series D 2020-10-19 lead tiger-global, Series C 2020-06, Series B 2019-01, all with no other leads or investors (old source: https://news.google.com/rss/search?q=Hyperscience+raised+funding)"
+  - "note: Series B page lists new investors 'Global Founders Fund' and 'QBE'; ambiguous, not mapped to existing investor ids. Series E page says 'Tiger' (mapped to tiger-global, the named Tiger Global lead of the Series D)."
 field_sources:
   description: hyperscience
   links.careers: hyperscience
@@ -68,34 +70,54 @@ people:
     source: wikitia
     confidence: medium
 rounds:
-  - round: Other
+  - round: Series E
     date: 2021-12-22
     amount_usd_m: 100
-    leads: []
+    leads:
+      - global-founders-capital
+      - tiger-global
+      - stripes
+      - bessemer-venture-partners
     investors: []
-    source: trendingtopics-eu
+    source: siliconangle-2021-12
     confidence: medium
   - round: Series D
     date: 2020-10-19
     amount_usd_m: 80
     leads:
       - tiger-global
-    investors: []
-    source: trendingtopics-eu
+    investors:
+      - bond
+      - bessemer-venture-partners
+    source: pulse2-2020-10
     confidence: medium
   - round: Series C
-    date: 2020-06
+    date: 2020-06-04
     amount_usd_m: 60
-    leads: []
-    investors: []
-    source: trendingtopics-eu
+    leads:
+      - bessemer-venture-partners
+    investors:
+      - tiger-global
+      - stripes
+      - firstmark-capital
+      - battery-ventures
+      - felicis
+      - 3kvc
+      - gaingels
+      - penna-and-company
+    source: siliconangle-2020-06
     confidence: medium
   - round: Series B
-    date: 2019-01
+    date: 2019-01-17
     amount_usd_m: 30
-    leads: []
-    investors: []
-    source: trendingtopics-eu
+    leads:
+      - stripes
+    investors:
+      - firstmark-capital
+      - felicis
+      - battery-ventures
+      - td-ameritrade
+    source: prnewswire-2019-01
     confidence: medium
 sources:
   hyperscience-ai:
@@ -110,12 +132,34 @@ sources:
     publisher: Hyperscience
     kind: company
     retrieved: 2026-11-18
-  trendingtopics-eu:
-    url: https://news.google.com/rss/search?q=Hyperscience+raised+funding
-    title: US-Bulgarian Machine Learning Startup HyperScience Raises $30M and Will Grow its Team
-    publisher: trendingtopics.eu
+  prnewswire-2019-01:
+    url: https://prnewswire.com/news-releases/nyc-based-hyperscience-raises-30-million-to-expand-their-data-entry-automation-business-and-bring-more-office-automation-to-enterprises-and-governments-around-the-world-300780585.html
+    title: NYC based Hyperscience raises $30 million to expand their data entry automation business and bring more office automation to enterprises and governments around the world
+    publisher: PR Newswire
     kind: press
-    retrieved: 2026-11-18
+    published: 2019-01-17
+    retrieved: 2026-11-29
+  siliconangle-2020-06:
+    url: https://siliconangle.com/2020/06/04/automation-startup-hyperscience-raises-60m-accelerate-platform-growth
+    title: Automation startup Hyperscience raises $60M to accelerate development
+    publisher: SiliconANGLE
+    kind: press
+    published: 2020-06-04
+    retrieved: 2026-11-29
+  pulse2-2020-10:
+    url: https://pulse2.com/hyperscience-raises-80-million/
+    title: Software-Defined Management Automation Company Hyperscience Raises $80 Million
+    publisher: Pulse 2.0
+    kind: press
+    published: 2020-10-19
+    retrieved: 2026-11-29
+  siliconangle-2021-12:
+    url: https://siliconangle.com/?p=568478
+    title: Business process automation firm Hyperscience raises $100M in late-stage round
+    publisher: SiliconANGLE
+    kind: press
+    published: 2021-12-22
+    retrieved: 2026-11-29
   bitscale:
     url: https://bitscale.ai/directory/hyperscience
     title: https://bitscale.ai/directory/hyperscience

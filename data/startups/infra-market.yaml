@@ -28,6 +28,15 @@ found_via:
     url: https://www.accel.com/companies
     retrieved: 2026-11-17
 review:
+  - "note: removed 2026-02-25 $137M Ascertis Credit debt row (Samuel 2026-11-29): Angel One headline says to raise, no completion or transaction date stated. (https://www.angelone.in/news/ipos/infra-market-to-raise-1-250-crore-debt-funding-ahead-of-ipo)"
+  - "note: removed Other 2025-09-18 $83M round (Tiger Global): same financing as Series G 2025-09-19, only source was a Google News search, no opened page confirmed it separately. (Samuel 2026-11-29)"
+  - "note: removed Other 2025-01-23 $125M (Tiger Global) round (Samuel 2026-11-29): only source was a Google News search; the $125M Tiger Global round is the Series D of 2021-08-03 (https://techcrunch.com/2021/08/03/india-infra-market-valued-at-2-5b-in-tiger-global-led-125m-funding/)"
+  - "alt: Series G leads = [], investors = [] (old source: https://india.entrepreneur.com/news-and-trends/construction-tech-firm-inframarket-raises-inr-732-cr/497314); page says NKSquared (Nikhil Kamath family office) invested INR 200 crore as lead, post-money INR 24,600 crore (about USD 2.7B)"
+  - "alt: Series F date = 2025-01-22, investors = capri-global-capital only (old source: https://inc42.com/company/infra-market/funding/); Inc42 article dated 2025-01-23, no lead named, participants listed (Tiger Global, Foundamental, Evolvence, Nikhil Kamath, Ashish Kacholia, Abhijit Pai, Sumeet Kanwar, Nuvama, Capri Global)"
+  - "alt: Debt 2025-06-30 leads = mars-growth-capital (old source: https://news.google.com/rss/search?q=Infra.Market+raises+funding); Inc42 names it as lender, not lead; $50M additional debt, existing $100M facility extended five years"
+  - "alt: Other 2024-05-28 source = Google News search; TechCrunch says $50M from MARS Unicorn Fund, primary raise combining debt and equity, no round label stated"
+  - "alt: Series D date = 2021-08 (old source: https://yourstory.com/2021/08/funding-alert-inframarket-raises-125-million-tiger-global/amp, page could not be opened); TechCrunch dated 2021-08-03, Tiger Global led, valuation $2.5B post-money not set on round"
+  - "note: Debt 2026-02-25 INR 1,250 crore (about $137M) from Ascertis Credit: Angel One headline says 'to raise', body says Infra.Market has arranged the loan; date shifted from 2026-02-24 to page date 2026-02-25 (https://www.angelone.in/news/ipos/infra-market-to-raise-1-250-crore-debt-funding-ahead-of-ipo)"
   - "note: Moneycontrol 2026-08-13: Infra.Market skips IPO, takes route via listed subsidiary Shalimar Paints; SEBI approved IPO Jan 2026. Status stays private per available pages. (https://news.google.com/rss/search?q=Infra.Market+raises+funding)"
   - "note: Other outlets report $121M and $2.8B valuation (basis unstated): Economic Times, AsiaTechDaily. (https://news.google.com/rss/search?q=Infra.Market+raises+funding)"
   - "note: Moneycontrol: Rs 730 crore at Rs 24,600 crore valuation, led by Nikhil Kamath; Entrackr: led by promoters at flat valuation. Basis unstated. (https://news.google.com/rss/search?q=Infra.Market+raises+funding)"
@@ -64,52 +73,42 @@ people:
     source: infra-market-2
     confidence: high
 rounds:
-  - round: Debt
-    date: 2026-02-24
-    leads: []
-    investors:
-      - ascertis-credit
-    source: angel-one-2026-02
-    confidence: medium
-    amount_usd_m: 137
   - round: Series G
     date: 2025-09-19
     amount_usd_m: 83
-    leads: []
-    investors: []
-    source: entrepreneur-india
-    confidence: medium
-  - round: Other
-    date: 2025-09-18
-    amount_usd_m: 83
-    leads: []
+    leads:
+      - nksquared
     investors:
+      - silverline-homes
       - tiger-global
-    source: entrackr-2024-05
-    confidence: medium
+      - accel
+      - evolvence-india
+      - nexus-ventures
+    source: entrepreneur-india
+    confidence: high
   - round: Debt
     date: 2025-06-30
     amount_usd_m: 50
-    leads:
+    leads: []
+    investors:
       - mars-growth-capital
-    investors: []
-    source: entrackr-2024-05
-    confidence: medium
-  - round: Other
-    date: 2025-01-23
-    amount_usd_m: 125
-    leads:
-      - tiger-global
-    investors: []
-    source: entrackr-2024-05
-    confidence: medium
+    source: inc42-2025-06-inframarket
+    confidence: high
   - round: Series F
-    date: 2025-01-22
+    date: 2025-01-23
     amount_usd_m: 121
     leads: []
     investors:
+      - tiger-global
+      - foundamental
+      - evolvence
+      - nikhil-kamath
+      - ashish-kacholia
+      - abhijit-pai
+      - sumeet-kanwar
+      - nuvama
       - capri-global-capital
-    source: inc42
+    source: inc42-2025-01-inframarket
     confidence: medium
   - round: Other
     date: 2024-05-28
@@ -117,16 +116,16 @@ rounds:
     leads: []
     investors:
       - mars-unicorn-fund
-    source: entrackr-2024-05
-    confidence: medium
+    source: techcrunch-2024-05-inframarket
+    confidence: high
   - round: Series D
-    date: 2021-08
+    date: 2021-08-03
     amount_usd_m: 125
     leads:
       - tiger-global
     investors: []
-    source: yourstory
-    confidence: medium
+    source: techcrunch-2021-08-inframarket
+    confidence: high
 sources:
   infra-market:
     url: https://infra.market/
@@ -140,13 +139,34 @@ sources:
     publisher: Infra.Market
     kind: company
     retrieved: 2026-11-18
-  entrackr-2024-05:
-    url: https://news.google.com/rss/search?q=Infra.Market+raises+funding
-    title: Infra.Market raises $50 Mn from Mars Unicorn Fund
-    publisher: Entrackr
+  techcrunch-2024-05-inframarket:
+    url: https://techcrunch.com/2024/05/28/mars-doubles-down-on-indias-infra-market-with-new-50m-investment
+    title: MARS doubles down on India's Infra.Market with new $50M investment
+    publisher: TechCrunch
     kind: press
     published: 2024-05-28
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  techcrunch-2021-08-inframarket:
+    url: https://techcrunch.com/2021/08/03/india-infra-market-valued-at-2-5b-in-tiger-global-led-125m-funding/
+    title: India's Infra.Market valued at $2.5B in Tiger Global-led $125M funding
+    publisher: TechCrunch
+    kind: press
+    published: 2021-08-03
+    retrieved: 2026-11-29
+  inc42-2025-06-inframarket:
+    url: https://inc42.com/buzz/ipo-bound-infra-market-raises-additional-50-mn-debt-from-mars-growth-capital
+    title: IPO-Bound Infra.Market Raises Additional $50 Mn Debt From Mars Growth Capital
+    publisher: Inc42
+    kind: press
+    published: 2025-06-30
+    retrieved: 2026-11-29
+  inc42-2025-01-inframarket:
+    url: https://inc42.com/buzz/infra-market-bags-inr-1050-cr-in-pre-ipo-round-at-2-8-bn-valuation
+    title: "Exclusive: Infra.Market Bags INR 1,050 Cr In Pre-IPO Round At $2.8 Bn Valuation"
+    publisher: Inc42
+    kind: press
+    published: 2025-01-23
+    retrieved: 2026-11-29
   inc42:
     url: https://inc42.com/company/infra-market/funding/
     title: https://inc42.com/company/infra-market/funding/
@@ -158,17 +178,12 @@ sources:
     title: Construction Tech Firm Infra.Market Raises INR 732 Cr Funding Led by Nikhil Kamath
     publisher: Entrepreneur India
     kind: press
-    retrieved: 2026-11-18
-  yourstory:
-    url: https://yourstory.com/2021/08/funding-alert-inframarket-raises-125-million-tiger-global/amp
-    title: "[Funding alert] Infra.Market raises $125M from Tiger Global at $2.5B valuation"
-    publisher: YourStory
-    kind: press
-    retrieved: 2026-11-18
+    published: 2025-09-19
+    retrieved: 2026-11-29
   angel-one-2026-02:
     url: https://www.angelone.in/news/ipos/infra-market-to-raise-1-250-crore-debt-funding-ahead-of-ipo
-    title: https://www.angelone.in/news/ipos/infra-market-to-raise-1-250-crore-debt-funding-ahead-of-ipo
+    title: Infra.Market to Raise ₹1,250 Crore Debt Funding Ahead of IPO
     publisher: Angel One
     kind: press
     published: 2026-02-25
-    retrieved: 2026-11-26
+    retrieved: 2026-11-29
