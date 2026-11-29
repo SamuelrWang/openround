@@ -37,6 +37,11 @@ review:
   - "note: Valuation $1.56B (pre/post not stated), left off round. Wikipedia says ~US$1.5B, Nov 2021, Zomato-led with Tata Digital. (https://en.wikipedia.org/wiki/Cult.fit)"
   - "note: Entrackr calls it a Series F top-up; one report gives $10.2M. (https://news.google.com/rss/search?q=Cult.fit+raised+funding+Series)"
   - "note: Entrackr: about INR 440 crore, Temasek stake 12%. (https://news.google.com/rss/search?q=Cult.fit+raised+funding+Series)"
+  - "alt: Series G date = 2026-03-23, amount = 47, label = Other (old source: https://news.google.com/rss/search?q=Cult.fit+raised+funding+Series)"
+  - "alt: 2024-02 round amount = 10, label = Other (old source: https://news.google.com/rss/search?q=Cult.fit+raised+funding+Series)"
+  - "alt: 2021-12 round amount = 100, label = Other, investors = tata-digital (old source: https://news.google.com/rss/search?q=Cult.fit+raised+funding+Series)"
+  - "alt: Series D date = 2019-06 (old source: https://news.google.com/rss/search?q=Cult.fit+raised+funding+Series)"
+  - "note: Dec 2021 round: Entrackr gives about $145M total of which Zomato $100M (cash plus Fitso), Temasek $25M, South Park Commons $10M, Accel $5M, Mukesh Bansal $5M; Inc42 says Zomato led. Series D was a mix of debt and equity (News Minute). Entrackr valuations are its own estimates."
   - "alt: hq = Bengaluru (https://en.wikipedia.org/wiki/Cult.fit)"
   - "note: Inc42 (Jul 2025) puts total funding at about $660M; Entrepreneur India (Jul 2026) $714M, adopted as newer. (https://inc42.com/buzz/curefit-raises-2-mn-eyes-ebitda-profitability-in-ongoing-fiscal-year)"
 field_sources:
@@ -57,46 +62,61 @@ people:
     source: wikipedia
     confidence: medium
 rounds:
-  - round: Other
-    date: 2026-03-23
-    amount_usd_m: 47
-    leads: []
-    investors:
+  - round: Series G
+    date: 2026-03-24
+    amount_usd_m: 47.2
+    leads:
       - temasek
-    source: the-news-minute-2019-06
-    confidence: medium
+    investors: []
+    source: inc42-2026-03
+    confidence: high
   - round: Other
     date: 2025-07-18
     amount_usd_m: 2
     leads: []
-    investors: []
-    source: the-news-minute-2019-06
-    confidence: medium
-  - round: Other
+    investors:
+      - first-luxembourg-sca
+    source: inc42-2025-07
+    confidence: high
+  - round: Series F
     date: 2024-02-26
-    amount_usd_m: 10
+    amount_usd_m: 10.2
     leads:
       - valecha-investments
-    investors: []
-    source: the-news-minute-2019-06
-    confidence: medium
-  - round: Other
+    investors:
+      - extreme-brands-llp
+      - l-k-wellness-services
+      - gul-advani
+      - surendra-kedia
+    source: inc42-2024-02
+    confidence: high
+  - round: Series F
     date: 2021-12-03
-    amount_usd_m: 100
+    amount_usd_m: 145
     leads:
       - zomato
     investors:
-      - tata-digital
-    source: the-news-minute-2019-06
-    confidence: medium
+      - temasek
+      - south-park-commons
+      - accel
+      - mukesh-bansal
+    source: entrackr-2021-12
+    confidence: high
   - round: Series D
-    date: 2019-06
+    date: 2019-06-25
     amount_usd_m: 120
     leads:
       - chiratae-ventures
-    investors: []
+    investors:
+      - accel
+      - kalaari-capital
+      - oaktree
+      - epiq-capital
+      - unilever-ventures
+      - innoven-capital
+      - kotak-mahindra-bank
     source: the-news-minute-2019-06
-    confidence: medium
+    confidence: high
 sources:
   accel-com:
     url: https://accel.com/companies/cult-fit
@@ -111,12 +131,33 @@ sources:
     kind: database
     retrieved: 2026-11-18
   the-news-minute-2019-06:
-    url: https://news.google.com/rss/search?q=Cult.fit+raised+funding+Series
-    title: https://news.google.com/rss/search?q=Cult.fit+raised+funding+Series
+    url: https://www.thenewsminute.com/atom/curefit-raises-120-million-series-d-funding-led-chiratae-ventures-104267
+    title: Curefit raises $120 million in Series D funding led by Chiratae Ventures
     publisher: The News Minute
     kind: press
     published: 2019-06-25
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  inc42-2026-03:
+    url: https://inc42.com/buzz/ipo-bound-curefit-nets-%E2%82%B9440-cr-from-temasek/
+    title: IPO-Bound CureFit Nets ₹440 Cr From Temasek
+    publisher: Inc42
+    kind: press
+    published: 2026-03-24
+    retrieved: 2026-11-29
+  inc42-2024-02:
+    url: https://inc42.com/?p=444625
+    title: Zomato-Backed Cult.fit Bags $10 Mn From Valecha Investments, Others
+    publisher: Inc42
+    kind: press
+    published: 2024-02-26
+    retrieved: 2026-11-29
+  entrackr-2021-12:
+    url: https://entrackr.com/2021/12/zomato-completes-100-mn-investment-in-curefit-at-1-56-bn-valuation
+    title: Zomato completes $100 Mn investment in Curefit at $1.56 Bn valuation
+    publisher: Entrackr
+    kind: press
+    published: 2021-12-03
+    retrieved: 2026-11-29
   inc42-2025-07:
     url: https://inc42.com/buzz/curefit-raises-2-mn-eyes-ebitda-profitability-in-ongoing-fiscal-year
     title: https://inc42.com/buzz/curefit-raises-2-mn-eyes-ebitda-profitability-in-ongoing-fiscal-year

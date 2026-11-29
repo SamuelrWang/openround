@@ -33,6 +33,7 @@ found_via:
 review:
   - "note: LatamList (2019-12-28): 'Mexican fintech, Cuenca, raises $7.4M Series A'. Investors not named in feed; Cuenca site shows Stripe, a16z, Kaszek Ventures logos as investors. (https://cuenca.com/)"
   - "note: No founder named on the company site (a press quote mentions only 'Matin'); no founder found this session. HQ not stated. (https://cuenca.com/)"
+  - "note: added 2018 round $2.2M from Kaszek Ventures and a16z (label not stated, so Other; Contxto says 'in 2018'). Series A date kept at article date 2019-12-18: Contxto says it closed 'last November' while LatamList says November 2018. (https://www.contxto.com/en/mexico/scoop-cuenca-fintech-financial-inclusion-investment-us7-4-million/)"
   - "note: Founded 2017 is inferred from the site's origin story, not an explicit founding date. (https://cuenca.com/)"
   - "note: Founded 2018 by Matin Tamizi per LatamList and Kaszek (March 2018); existing record says 2017 inferred from site. Used 2018. (https://kaszek.com/company/cuenca)"
   - "note: Series A date: article published 2019-12-28; article says round closed Nov 2018. Existing record has 2019-12-18. (https://latamlist.com/mexican-fintech-cuenca-raises-7-4m-series-a/)"
@@ -58,10 +59,19 @@ rounds:
   - round: Series A
     date: 2019-12-18
     amount_usd_m: 7.4
+    leads:
+      - stripe
+    investors: []
+    source: contxto-2019-12
+    confidence: high
+  - round: Other
+    date: "2018"
+    amount_usd_m: 2.2
     leads: []
     investors:
-      - stripe
-    source: contxto-via-google-news-2019-12
+      - kaszek
+      - andreessen-horowitz
+    source: contxto-2019-12
     confidence: medium
 sources:
   cuenca-com:
@@ -69,13 +79,6 @@ sources:
     title: Cuenca — one-liner source
     publisher: cuenca.com
     kind: company
-    retrieved: 2026-11-18
-  contxto-via-google-news-2019-12:
-    url: https://news.google.com/rss/search?q=Cuenca+Mexico+fintech+raises
-    title: "Scoop: Cuenca the fintech for financial inclusion closed investment for US$7.4 million"
-    publisher: Contxto (via Google News)
-    kind: press
-    published: 2019-12-18
     retrieved: 2026-11-18
   cb-insights:
     url: https://www.cbinsights.com/company/cuenca

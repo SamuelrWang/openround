@@ -37,6 +37,7 @@ review:
   - "note: Founded year not stated."
   - "note: Round type not stated in snippet, so labelled Other. One report says the $5M closed in June 2025; announced Oct 7 2025. Total ~$10M reported. (https://www.mexc.com/news/122044)"
   - "note: Another CB Insights page says founded 2020 and based in Paris, France; The Block notes pre-seed closed in 2021. (https://www.cbinsights.com/company/crunchdao/alternatives-competitors)"
+  - "note: $5M round is described as a 'strategic funding round' in the press release; labelled Other. Release says VanEck and Multicoin participated 'in June'. (https://thedefiant.io/news/press-releases/crunch-lab-raises-5m-to-build-the-intelligence-layer-for-decentralized-ai)"
   - "note: CB Insights reports $8.5M over 5 rounds (https://www.cbinsights.com/company/crunchdao/financials)"
 field_sources:
   description: crunchdao-com
@@ -61,21 +62,21 @@ rounds:
   - round: Other
     date: 2025-10-07
     amount_usd_m: 5
-    leads: []
-    investors:
+    leads:
       - galaxy-ventures
       - road-capital
+    investors:
       - vaneck
       - multicoin-capital
-    source: the-defiant-2025-10
-    confidence: medium
+    source: the-defiant-press-release
+    confidence: high
   - round: Seed
     date: "2024"
     amount_usd_m: 3.5
     leads: []
     investors: []
-    source: mexc-news
-    confidence: low
+    source: the-defiant-press-release
+    confidence: medium
 sources:
   crunchdao-com:
     url: https://www.crunchdao.com/
@@ -83,24 +84,11 @@ sources:
     publisher: crunchdao.com
     kind: company
     retrieved: 2026-11-18
-  the-defiant-2025-10:
-    url: https://news.google.com/rss/search?q=CrunchDAO+raises
-    title: Crunch Lab Raises $5M to Build the Intelligence Layer for Decentralized AI
-    publisher: The Defiant
-    kind: press
-    published: 2025-10-07
-    retrieved: 2026-11-18
   cb-insights:
     url: https://www.cbinsights.com/company/crunchdao
     title: https://www.cbinsights.com/company/crunchdao
     publisher: CB Insights
     kind: database
-    retrieved: 2026-11-18
-  mexc-news:
-    url: https://www.mexc.com/news/122044
-    title: Crunch Lab $5M raise (mentions $3.5M seed in 2024)
-    publisher: MEXC News
-    kind: press
     retrieved: 2026-11-18
   cointelegraph:
     url: https://cointelegraph.com/news/crunch-lab-decentralized-ai-network-real-research

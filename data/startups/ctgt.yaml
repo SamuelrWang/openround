@@ -37,6 +37,7 @@ found_via:
 review:
   - needs description
   - "note: Conflict: Business Insider says $7M; GlobeNewswire $7.2M; YC page says $8M seed. Used GlobeNewswire figure. (https://www.ycombinator.com/companies/ctgt)"
+  - "note: Seed page also names Deepwater, angels Peter Wang, Kulveer Tagger (spelled so on page) and Taner Halicioglu; not linked (ambiguous names or no matching files). (https://cioinfluence.com/?p=375477)"
   - "note: YC page lists a CTO named only 'Trevor' (no surname), omitted."
   - "note: Caplight lists $7.7M; no reliable valuation found (https://www.caplight.com/company/ctgt)"
 field_sources:
@@ -56,13 +57,20 @@ rounds:
   - round: Seed
     date: 2025-02-20
     amount_usd_m: 7.2
-    leads: []
-    investors:
+    leads:
       - gradient-ventures
+    investors:
       - general-catalyst
       - y-combinator
-    source: globenewswire-2025-02
-    confidence: medium
+      - liquid2
+      - francois-chollet
+      - michael-seibel
+      - paul-graham
+      - wes-mckinney
+      - mike-knoop
+      - andrew-miklas
+    source: cioinfluence-2025-02
+    confidence: high
 programs:
   - program: y-combinator
     batch: F24
@@ -87,13 +95,13 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  globenewswire-2025-02:
-    url: https://news.google.com/rss/search?q=CTGT+AI+raises+seed
-    title: CTGT Raises $7.2M To Help Enterprises Break Through the...
-    publisher: GlobeNewswire
+  cioinfluence-2025-02:
+    url: https://cioinfluence.com/?p=375477
+    title: CTGT Raises $7.2Million To Help Enterprises Break Through the Limits of AI Compute
+    publisher: CIO Influence
     kind: press
     published: 2025-02-20
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   vcbacked:
     url: https://www.vcbacked.co/company/ctgt
     title: https://www.vcbacked.co/company/ctgt

@@ -40,6 +40,11 @@ review:
   - "note: Investors Coatue and Insight Partners from Wikipedia round table; $2.2B valuation basis not stated. (https://en.wikipedia.org/wiki/Cred_(company))"
   - "note: Wikipedia lists the Series C as $81M. (https://en.wikipedia.org/wiki/Cred_(company))"
   - "note: Valuation is post-money per IBS Intelligence (pre-money ~$4.03B). (https://ibsintelligence.com/ibsi-news/meta-leads-900m-investment-in-cred-at-4-5bn-valuation/)"
+  - "alt: Series H date = 2026-06 (old source: https://news.google.com/rss/search?q=CRED+Kunal+Shah+raises+valuation)"
+  - "alt: Series F amount = 80, date = 2022-06 (old source: https://en.wikipedia.org/wiki/Cred_(company))"
+  - "alt: Series D date = 2021-04-07, leads = none (old source: https://news.google.com/rss/search?q=CRED+Kunal+Shah+raises+valuation)"
+  - "alt: Series C amount = 80, date = 2020-12-01 (old source: https://news.google.com/rss/search?q=CRED+Kunal+Shah+raises+valuation)"
+  - "note: 2025 round labelled Other because Inc42 says only that it appears to be a Series G; Series F round includes secondary transactions per TechCrunch; Series H is a mix of primary and secondary per Fintech Global. Series C also had Sequoia Capital India and Satyan Gajwani of Times Internet, not linked (no matching investor files)."
   - "note: Total $878M is a third-party aggregate dated April 2026, before the $900M Series H; not a company disclosure. (https://clay.com/dossier/cred-funding)"
 field_sources:
   legal_name: wikipedia
@@ -55,47 +60,66 @@ people:
     source: wikipedia
     confidence: medium
 rounds:
-  - round: Other
-    date: 2026-06
+  - round: Series H
+    date: 2026-06-24
     amount_usd_m: 900
     leads: []
     investors:
       - meta
-    source: reuters-via-google-news-2026-06
-    confidence: medium
+    source: fintech-global
+    confidence: high
   - round: Other
-    date: 2025-06
+    date: 2025-06-10
     amount_usd_m: 72
-    leads: []
-    investors: []
-    source: reuters-via-google-news-2026-06
-    confidence: medium
+    leads:
+      - gic
+    investors:
+      - rtp-global
+      - sofina
+      - qed-innovation-labs
+    source: inc42-2025-06
+    confidence: high
   - round: Series F
-    date: 2022-06
-    amount_usd_m: 80
+    date: 2022-06-09
+    amount_usd_m: 140
     leads:
       - gic
     investors:
       - tiger-global
-    source: wikipedia
-    confidence: medium
+      - sofina
+      - alpha-wave-ventures
+      - dragoneer
+    source: techcrunch-2022-06
+    confidence: high
   - round: Series D
-    date: 2021-04-07
+    date: 2021-04-06
     amount_usd_m: 215
-    leads: []
-    investors:
-      - coatue
-      - insight-partners
-    source: reuters-via-google-news-2026-06
-    confidence: medium
-  - round: Series C
-    date: 2020-12-01
-    amount_usd_m: 80
     leads:
-      - dst-global-partners
-    investors: []
-    source: reuters-via-google-news-2026-06
-    confidence: medium
+      - alpha-wave-global
+      - coatue
+    investors:
+      - insight-partners
+      - dst-global
+      - rtp-global
+      - tiger-global
+      - greenoaks
+      - dragoneer
+      - sofina
+    source: techcrunch-2021-04
+    confidence: high
+  - round: Series C
+    date: 2021-01-04
+    amount_usd_m: 81
+    leads:
+      - dst-global
+    investors:
+      - ribbit-capital
+      - tiger-global
+      - general-catalyst
+      - sofina
+      - coatue
+    source: techcrunch-2021-01
+    confidence: high
 sources:
   cred-club:
     url: https://cred.club/
@@ -109,13 +133,34 @@ sources:
     publisher: Wikipedia
     kind: database
     retrieved: 2026-11-18
-  reuters-via-google-news-2026-06:
-    url: https://news.google.com/rss/search?q=CRED+Kunal+Shah+raises+valuation
-    title: Meta to invest $900 million in India's CRED, taps founder to lead WhatsApp
-    publisher: Reuters (via Google News)
+  inc42-2025-06:
+    url: https://inc42.com/buzz/cred-raises-72-mn-in-a-down-round-from-gic-others
+    title: CRED Raises $72 Mn In A Down Round From GIC, Others
+    publisher: Inc42
     kind: press
-    published: 2026-06
-    retrieved: 2026-11-18
+    published: 2025-06-10
+    retrieved: 2026-11-29
+  techcrunch-2022-06:
+    url: https://techcrunch.com/2022/06/09/india-cred-valued-at-6-5-billion-in-new-funding
+    title: India's CRED valued at $6.4 billion in new funding
+    publisher: TechCrunch
+    kind: press
+    published: 2022-06-09
+    retrieved: 2026-11-29
+  techcrunch-2021-04:
+    url: https://techcrunch.com/2021/04/06/indias-cred-valued-at-2-2-billion-in-new-215-million-fundraise/
+    title: India's CRED valued at $2.2 billion in new $215 million fundraise
+    publisher: TechCrunch
+    kind: press
+    published: 2021-04-06
+    retrieved: 2026-11-29
+  techcrunch-2021-01:
+    url: https://techcrunch.com/2021/01/04/india-cred-raises-81m-buys-back-1-2m-shares-from-employees
+    title: India's CRED raises $81 million, buys back shares worth $1.2 million from employees
+    publisher: TechCrunch
+    kind: press
+    published: 2021-01-04
+    retrieved: 2026-11-29
   fintech-global:
     url: https://fintech.global/2026/06/24/meta-backs-cred-in-900m-series-h-at-4-5bn-value/
     title: https://fintech.global/2026/06/24/meta-backs-cred-in-900m-series-h-at-4-5bn-value/
