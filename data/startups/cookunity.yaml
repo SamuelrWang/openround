@@ -42,6 +42,11 @@ review:
   - "note: Founded year conflicts: MarketScreener says 2014, Jobicy 2018; LinkedIn 2015 used. (https://marketscreener.com/insider/MATEO-MARIETTI-A20GKY)"
   - "note: Co-founder lists differ: Matias Serebrinsky vs Clara Quiroga named alongside Marietti and Cisilotto. (https://wikwiand-revamp.pages.dev/en/Draft:CookUnity)"
   - "not promoted: pre-2016 (founded 2015)"
+  - "note: Series A lead 'Fuel Venture Capital' per PR Newswire mapped to existing investor fuel-ventures (TechCrunch calls the same backer 'Fuel Ventures'). (https://www.prnewswire.com/news-releases/cookunity-secures-15-5-million-in-series-a-funding-301207553.html)"
+  - "note: removed duplicate Other 2021-09-14 $47M round (same round as Series B 2021-09-09) (Samuel 2026-11-29): only source was a Google News search."
+  - "note: removed Debt 2025-11 $250M round (Samuel 2026-11-29): duplicate of the Other $250M round; opened company page says 'non-dilutive funding' from General Catalyst and does not say debt. (https://www.cookunity.com/blog/cookunity-secures-250m-from-general-catalyst)"
+  - "note: $250M is 'up to' per company page; date shown as month only because the page date (11/19/2025) differs from release date 2025-11-24 in other coverage. (https://www.cookunity.com/blog/cookunity-secures-250m-from-general-catalyst)"
+  - "alt: date = 2025-11-24 (old source: https://news.google.com/rss/search?q=CookUnity+raised+funding)"
 field_sources:
   description: cookunity-com
   links.careers: cookunity-com
@@ -62,27 +67,12 @@ people:
     confidence: medium
 rounds:
   - round: Other
-    date: 2025-11-24
-    amount_usd_m: 250
-    leads: []
-    investors:
-      - general-catalyst
-    source: pr-newswire-2021-01
-    confidence: medium
-  - round: Debt
     date: 2025-11
     amount_usd_m: 250
     leads: []
     investors:
       - general-catalyst
-    source: revenue-memo
-    confidence: medium
-  - round: Other
-    date: 2021-09-14
-    amount_usd_m: 47
-    leads: []
-    investors: []
-    source: pr-newswire-2021-01
+    source: cookunity-blog-250m
     confidence: medium
   - round: Series B
     date: 2021-09-09
@@ -99,9 +89,11 @@ rounds:
   - round: Series A
     date: 2021-01-13
     amount_usd_m: 15.5
-    leads: []
-    investors: []
-    source: pr-newswire-2021-01
+    leads:
+      - fuel-ventures
+    investors:
+      - idc-ventures
+    source: prnewswire-2021-01
     confidence: medium
 sources:
   cookunity-com:
@@ -110,13 +102,20 @@ sources:
     publisher: cookunity.com
     kind: company
     retrieved: 2026-11-18
-  pr-newswire-2021-01:
-    url: https://news.google.com/rss/search?q=CookUnity+raised+funding
+  prnewswire-2021-01:
+    url: https://www.prnewswire.com/news-releases/cookunity-secures-15-5-million-in-series-a-funding-301207553.html
     title: CookUnity Secures $15.5 Million in Series A Funding
     publisher: PR Newswire
     kind: press
     published: 2021-01-13
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  cookunity-blog-250m:
+    url: https://www.cookunity.com/blog/cookunity-secures-250m-from-general-catalyst
+    title: CookUnity secures $250 million from General Catalyst to accelerate growth and customer acquisition
+    publisher: CookUnity
+    kind: company
+    published: 2025-11
+    retrieved: 2026-11-29
   google-news-entrepreneur-headline:
     url: https://news.google.com/rss/search?q=CookUnity+founder+Mateo+Marietti+founded
     title: https://news.google.com/rss/search?q=CookUnity+founder+Mateo+Marietti+founded
@@ -141,12 +140,6 @@ sources:
     publisher: TechCrunch
     kind: press
     published: 2021-09-09
-    retrieved: 2026-11-18
-  revenue-memo:
-    url: https://www.revenuememo.com/p/who-owns-cookunity
-    title: who owns cookunity
-    publisher: Revenue Memo
-    kind: press
     retrieved: 2026-11-18
   wikipedia-draft-mirror:
     url: https://wikwiand-revamp.pages.dev/en/Draft:CookUnity

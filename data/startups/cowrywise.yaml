@@ -32,6 +32,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "alt: round = Pre-seed (old source: https://news.google.com/rss/search?q=Cowrywise+raises) - Nairametrics calls it a pre-Series A round, which is not a valid label, so Other."
+  - "note: Local angel investors from Nigeria and the diaspora are unnamed and not added. (https://nairametrics.com/2021/01/28/cowrywise-raises-3m-pre-series-a-funding)"
   - "note: Founded 2017 per YC page; existing record 2018 came from the batch year. (https://www.ycombinator.com/companies/cowrywise)"
   - "note: Technext24 calls the same $3M a Series A; most outlets say pre-Series A. Mapped to Pre-seed as closest schema value; investors not named in feed. (https://news.google.com/rss/search?q=Cowrywise+raises)"
   - "note: FinTech Futures item dated 2025-03-26 repeats the $3M pre-Series A headline; likely re-publication, not a new round. (https://news.google.com/rss/search?q=Cowrywise+raises)"
@@ -56,12 +58,15 @@ people:
     source: y-combinator
     confidence: medium
 rounds:
-  - round: Pre-seed
+  - round: Other
     date: 2021-01-28
     amount_usd_m: 3
-    leads: []
-    investors: []
-    source: techcrunch-via-google-news-2021-01
+    leads:
+      - quona-capital
+    investors:
+      - sahil-lavingia
+      - tsadik-foundation
+    source: nairametrics
     confidence: medium
 programs:
   - program: y-combinator
@@ -86,13 +91,6 @@ sources:
     title: Y Combinator company directory (batch Summer 2018)
     publisher: Y Combinator
     kind: database
-    retrieved: 2026-11-18
-  techcrunch-via-google-news-2021-01:
-    url: https://news.google.com/rss/search?q=Cowrywise+raises
-    title: Nigeria's Cowrywise raises $3M pre-Series A to scale its wealth management platform
-    publisher: TechCrunch (via Google News)
-    kind: press
-    published: 2021-01-28
     retrieved: 2026-11-18
   nairametrics:
     url: https://nairametrics.com/2021/01/28/cowrywise-raises-3m-pre-series-a-funding

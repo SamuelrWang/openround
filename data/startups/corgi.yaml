@@ -31,7 +31,14 @@ found_via:
     url: https://www.ycombinator.com/companies/corgi
     retrieved: 2026-11-17
 review:
+  - "note: merged duplicate corgi-insurance (2026-11-29): same company per YC page (corgi.com, founders Nico Laqua and Emily Yuan, S24); corgi.insure links to corgi.com. (https://www.ycombinator.com/companies/corgi)"
   - needs description
+  - "note: Previous Series B row ($106M, valuation 2600 post, dated 2026-05-06) mixed the $160M Series B with the $106M B1; split into two rounds. Neither release states pre or post, so round valuations dropped ($1.3B at Series B, $2.6B at B1). (https://www.corgi.insure/press-releases/series-b1)"
+  - "note: Series B1 labelled Series B (nearest valid label); company calls it Series B1. (https://www.corgi.insure/press-releases/series-b1)"
+  - "alt: Series B date = 2026-05-06 (old source: https://news.google.com/rss/search?q=Corgi+insurance+startup+raises+valuation)"
+  - "note: Series A $108M is described by Reinsurance News as seed and Series A combined; month only because outlets give Jan 8, 9 and 13; no lead named. (https://www.reinsurancene.ws/corgi-secures-108m-to-expand-ai-native-insurance-platform-for-startups/)"
+  - "note: Not added from the Series B release (ambiguous names): Seven Stars Ventures, Global Growth Fund. 'Repeat VC' mapped to repeat-ventures (the B1 release says Repeat Ventures). (https://www.corgi.insure/press-releases/series-b)"
+  - "note: A second file data/startups/corgi-insurance.yaml appears to be the same company (corgi.insure). (https://www.corgi.insure/press-releases/series-b1)"
   - "note: Valuation basis (pre/post) not stated in headlines; kept off the round structure where unclear. Later reports: $4B valuation (Forbes 2026-07-22, third round in eight weeks, size not stated) and $5B (Forbes 2026-09-26). FinTech Global 2026-08-31 reports $40.7M at $2.6B. Dates/figures in feed incon... (https://news.google.com/rss/search?q=Corgi+insurance+startup+raises+valuation)"
   - "alt: Series B 2026-05-28 amount = 160 (https://news.google.com/rss/search?q=Corgi+insurance+startup+raises+valuation)"
   - "alt: Series B 2026-05-28 valuation = 1300 (https://news.google.com/rss/search?q=Corgi+insurance+startup+raises+valuation)"
@@ -58,21 +65,68 @@ people:
     confidence: medium
 rounds:
   - round: Series B
-    date: 2026-05-06
+    date: 2026-05-28
     amount_usd_m: 106
-    valuation_usd_m: 2600
-    valuation_basis: post
     leads:
       - tcv
-    investors: []
-    source: tech-funding-news-2026-05
+    investors:
+      - prime-capital
+      - zone-2-ventures
+      - oliver-jung
+      - leblon-capital
+      - kindred-ventures
+      - quadri-ventures
+      - first-order-fund
+      - vocal-ventures
+      - nordstar
+      - gsbackers
+      - repeat-ventures
+      - 8188-capital
+    source: corgi-series-b1
+    confidence: medium
+  - round: Series B
+    date: 2026-05-07
+    amount_usd_m: 160
+    leads:
+      - tcv
+    investors:
+      - oliver-jung
+      - leblon-capital
+      - kindred-ventures
+      - repeat-ventures
+      - zone-2-ventures
+      - audeo-ventures
+      - quadri-ventures
+      - first-order-fund
+      - vocal-ventures
+      - maiora-ventures
+      - nordstar
+      - hexa-capital
+      - alpha-square-group
+      - gsbackers
+      - ourcrowd
+      - alumni-ventures
+    source: corgi-series-b
     confidence: medium
   - round: Series A
-    date: 2026-01-08
+    date: 2026-01
     amount_usd_m: 108
     leads: []
-    investors: []
-    source: tech-funding-news-2026-05
+    investors:
+      - y-combinator
+      - kindred-ventures
+      - contrary
+      - oliver-jung
+      - glade-brook-capital
+      - seven-stars
+      - leblon-capital
+      - fellows-fund
+      - alumni-ventures
+      - quadri-ventures
+      - vocal-ventures
+      - phosphor-capital
+      - sv-angel
+    source: reinsurance-news-corgi-108m
     confidence: medium
 programs:
   - program: y-combinator
@@ -98,13 +152,27 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  tech-funding-news-2026-05:
-    url: https://news.google.com/rss/search?q=Corgi+insurance+startup+raises+valuation
-    title: "Y Combinator's latest unicorn: Corgi raises $160M led by TCV at $1.3B valuation, just four months after its Series A"
-    publisher: Tech Funding News
-    kind: feed
-    published: 2026-05-06
-    retrieved: 2026-11-18
+  corgi-series-b1:
+    url: https://www.corgi.insure/press-releases/series-b1
+    title: Corgi Reaches $2.6B Valuation With $106M Series B1 Three Weeks After $160M Unicorn Round
+    publisher: Corgi
+    kind: company
+    published: 2026-05-28
+    retrieved: 2026-11-29
+  corgi-series-b:
+    url: https://www.corgi.insure/press-releases/series-b
+    title: Corgi Raises $160M Series B at $1.3B Valuation
+    publisher: Corgi
+    kind: company
+    published: 2026-05-07
+    retrieved: 2026-11-29
+  reinsurance-news-corgi-108m:
+    url: https://www.reinsurancene.ws/corgi-secures-108m-to-expand-ai-native-insurance-platform-for-startups/
+    title: Corgi secures $108m to expand AI-native insurance platform for startups
+    publisher: Reinsurance News
+    kind: press
+    published: 2026-01-13
+    retrieved: 2026-11-29
   techcrunch:
     url: https://techcrunch.com/2026/05/28/corgi-announces-106m-raise-at-2-6b-valuation-three-weeks-after-160m-series-b/
     title: https://techcrunch.com/2026/05/28/corgi-announces-106m-raise-at-2-6b-valuation-three-weeks-after-160m-series-b/

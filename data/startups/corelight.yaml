@@ -36,6 +36,11 @@ found_via:
     url: https://www.generalcatalyst.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "alt: round = Other (old source: https://news.google.com/rss/search?q=Corelight+funding+raises)"
+  - "alt: date = 2019-10-25 (old source: https://news.google.com/rss/search?q=Corelight+funding+raises)"
+  - "alt: investors = accel, general-catalyst, insight-partners, osage-university-partners, h-i-g-growth-partners (Series D, old source: https://techcrunch.com/2021/09/02/corelight-secures-75m-series-d-to-bolster-network-defense-offering/) - TechCrunch names only Energy Impact Partners (lead), Capital One Ventures, CrowdStrike Falcon Fund, Gaingels."
+  - "note: Series B $25M led by General Catalyst added from Global Venturing (month only; Cyberscoop says 2018-09-11, Global Venturing 2018-09-13). Steve McCanne named as Series A participant, not added as investor. (https://globalventuring.com/corelight-spots-25m-series-b)"
+  - "note: Series C release describes the 2019 round as an additional $50M in Series C financing. (https://www.insightpartners.com/ideas/corelight-raises-50-million-series-c-led-by-insight-partners-and-accel/)"
   - "note: Founded year, HQ and founders not found (Wikipedia and press page guesses 404)."
   - "note: Corelight about/leadership pages returned 404 or login; no founders, founding year or HQ obtained. (https://corelight.com/about)"
   - "note: Founded 2013 per one account (Paxson, Sommer, Hall); other aggregators say 1995 (Zeek origin) and one timeline says incorporated 2016. (https://corelight.com/company/about-corelight/)"
@@ -82,7 +87,7 @@ rounds:
     investors:
       - cisco-investments
       - crowdstrike
-    source: pei-2017-07
+    source: corelight-2
     confidence: medium
   - round: Series D
     date: 2021-09-02
@@ -90,30 +95,36 @@ rounds:
     leads:
       - energy-impact-partners
     investors:
-      - accel
-      - general-catalyst
-      - insight-partners
-      - osage-university-partners
-      - h-i-g-growth-partners
       - capital-one-ventures
       - crowdstrike
       - gaingels
     source: techcrunch-2021-09
     confidence: medium
-  - round: Other
-    date: 2019-10-25
+  - round: Series C
+    date: 2019-10-17
     amount_usd_m: 50
-    leads: []
+    leads:
+      - insight-partners
+      - accel
     investors: []
-    source: pei-2017-07
+    source: insight-partners-corelight-series-c
+    confidence: medium
+  - round: Series B
+    date: 2018-09
+    amount_usd_m: 25
+    leads:
+      - general-catalyst
+    investors: []
+    source: globalventuring-corelight-series-b
     confidence: medium
   - round: Series A
     date: 2017-07-18
     amount_usd_m: 9.2
-    leads: []
-    investors:
+    leads:
       - accel
-    source: pei-2017-07
+    investors:
+      - osage-university-partners
+    source: techcrunch-2017-07-corelight
     confidence: medium
 sources:
   corelight-com:
@@ -122,13 +133,27 @@ sources:
     publisher: corelight.com
     kind: company
     retrieved: 2026-11-18
-  pei-2017-07:
-    url: https://news.google.com/rss/search?q=Corelight+funding+raises
-    title: Security-focused Corelight raises $9.2 mln in Series A (PEI headline)
-    publisher: PEI
-    kind: feed
-    published: 2017-07
-    retrieved: 2026-11-18
+  techcrunch-2017-07-corelight:
+    url: https://techcrunch.com/2017/07/18/corelight-closes-9-2m-series-a-to-help-enterprises-battle-ransomware/
+    title: Corelight closes $9.2M Series A to help enterprises battle ransomware
+    publisher: TechCrunch
+    kind: press
+    published: 2017-07-18
+    retrieved: 2026-11-29
+  insight-partners-corelight-series-c:
+    url: https://www.insightpartners.com/ideas/corelight-raises-50-million-series-c-led-by-insight-partners-and-accel/
+    title: Corelight Raises $50 Million Series C Led by Insight Partners and Accel
+    publisher: Insight Partners
+    kind: press
+    published: 2019-10-17
+    retrieved: 2026-11-29
+  globalventuring-corelight-series-b:
+    url: https://globalventuring.com/corelight-spots-25m-series-b
+    title: Corelight spots $25m Series B
+    publisher: Global Venturing
+    kind: press
+    published: 2018-09-13
+    retrieved: 2026-11-29
   corelight:
     url: https://corelight.com/company/about-corelight/
     title: https://corelight.com/company/about-corelight/

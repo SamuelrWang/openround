@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: tracked
+tier: discovered
 id: coolant
 name: Coolant
 one_liner: Drone-based 3D forest digital twins measuring trees, timber and carbon
@@ -26,8 +26,13 @@ found_via:
     url: https://www.generalcatalyst.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "note: seed amount $4.3M and Floodgate come only from an aggregator (startupintros), not the cited General Catalyst page, which states GC leads the seed with no amount; removed from the round."
   - "note: Round series unstated. Company site shows General Catalyst, Floodgate logos without labeling them investors; GC portfolio lists Coolant. (https://coolant.earth/)"
   - "note: Founded year and HQ not stated on site. (https://coolant.earth/)"
+  - "note: Seed lead General Catalyst per its own page, which states no amount. Amount $4.3M, Floodgate and Oct 23 2025 date come from aggregator StartupIntros, which says led by Floodgate. (https://startupintros.com/news/2025-10-23-coolant-seed)"
+  - "note: Set to discovered (Samuel 2026-11-29 round-source fix): the only opened page for the seed (General Catalyst) states no amount, and $4.3M is below the $5M bar; no top accelerator or opened press article confirms an inclusion signal. (https://www.generalcatalyst.com/stories/seeding-the-future-with-coolant)"
+  - "note: removed duplicate Other 2025-10-21 $4.3M round (Samuel 2026-11-29): same round as the Seed; only source was a Google News search."
+  - "alt: leads = floodgate, general-catalyst (old source: https://www.axios.com/pro/climate-deals/2025/10/21/coolant-general-catalyst-floodgate)"
   - "note: General Catalyst page says GC is leading the seed; search summary says led by Floodgate. A 2023 pre-seed of $800K from Dorm Room Fund and Floodgate is listed on an aggregator. (https://www.generalcatalyst.com/stories/seeding-the-future-with-coolant)"
   - "note: Job listing gives offices in San Francisco and Cambridge, MA. GC spotlight: Wu says he founded Coolant in his dorm room at Harvard in senior year; website bio of Wu differs. (https://www.generalcatalyst.com/stories/seeding-the-future-with-coolant)"
   - "note: No valuation found. (https://www.caplight.com/company/coolant)"
@@ -53,21 +58,12 @@ people:
     source: coolant-earth
     confidence: high
 rounds:
-  - round: Other
-    date: 2025-10-21
-    amount_usd_m: 4.3
-    leads: []
-    investors: []
-    source: axios-2025-10
-    confidence: medium
   - round: Seed
     date: 2025-10-21
-    amount_usd_m: 4.3
     leads:
-      - floodgate
       - general-catalyst
     investors: []
-    source: axios-pro-2025-10
+    source: general-catalyst-seeding-coolant
     confidence: medium
 sources:
   coolant-earth:
@@ -76,25 +72,18 @@ sources:
     publisher: coolant.earth
     kind: company
     retrieved: 2026-11-18
-  axios-2025-10:
-    url: https://news.google.com/rss/search?q=Coolant.earth+forest+raises
-    title: Feed headline (Axios page returned 403)
-    publisher: Axios
+  general-catalyst-seeding-coolant:
+    url: https://www.generalcatalyst.com/stories/seeding-the-future-with-coolant
+    title: Seeding the Future with Coolant
+    publisher: General Catalyst
     kind: press
     published: 2025-10-21
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   general-catalyst-jobs-board:
     url: https://jobs.generalcatalyst.com/companies/coolant-2
     title: https://jobs.generalcatalyst.com/companies/coolant-2
     publisher: General Catalyst jobs board
     kind: database
-    retrieved: 2026-11-18
-  axios-pro-2025-10:
-    url: https://www.axios.com/pro/climate-deals/2025/10/21/coolant-general-catalyst-floodgate
-    title: Coolant raises seed from General Catalyst, Floodgate
-    publisher: Axios Pro
-    kind: press
-    published: 2025-10-21
     retrieved: 2026-11-18
   caplight:
     url: https://www.caplight.com/company/coolant

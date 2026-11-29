@@ -32,6 +32,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "note: Series A date 2025-07-24 kept from Fortune/press; company blog page shows an odd publication date (June 16, 2024) and says updated July 24, 2025. (https://courtyard.io/blog/post/courtyard-io-raises-30-million-series-a-to-reimagine-collecting-71e8c1e9ef05)"
+  - "alt: date = 2022 (seed, old source: https://www.ycombinator.com/companies/courtyard) - YC page lists only a headline; PR Newswire dated 2022-11-02."
   - "note: YC page states founded 2021; record has 2022 (batch-based). Direct sourced year preferred. (https://www.ycombinator.com/companies/courtyard)"
   - "note: YC page cites a 2022 Business Insider report of a $7M raise; date year only, investors not stated. (https://www.ycombinator.com/companies/courtyard)"
   - "note: FinTech Global (2025-07-29) headline: 'Collectibles platform Courtyard.io lands $30m Series A'. (https://news.google.com/rss/search?q=Courtyard.io+raised)"
@@ -61,15 +63,26 @@ rounds:
     amount_usd_m: 30
     leads:
       - forerunner-ventures
-    investors: []
-    source: fortune-2025-07
+    investors:
+      - nea
+      - y-combinator
+      - burst-capital
+      - prelude-ventures
+      - parafi-capital
+    source: courtyard-blog-series-a
     confidence: medium
   - round: Seed
-    date: "2022"
+    date: 2022-11-02
     amount_usd_m: 7
-    leads: []
-    investors: []
-    source: y-combinator-2
+    leads:
+      - nea
+    investors:
+      - y-combinator
+      - opensea-ventures
+      - vaynerfund
+      - brinks
+      - cherry-ventures
+    source: prnewswire-courtyard-seed
     confidence: medium
 programs:
   - program: y-combinator
@@ -101,13 +114,20 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  fortune-2025-07:
-    url: https://news.google.com/rss/search?q=Courtyard.io+raised
-    title: "Exclusive: Forerunner leads $30 million round in collectibles marketplace Courtyard"
-    publisher: Fortune
-    kind: press
+  courtyard-blog-series-a:
+    url: https://courtyard.io/blog/post/courtyard-io-raises-30-million-series-a-to-reimagine-collecting-71e8c1e9ef05
+    title: Courtyard.io raises $30 million Series A to reimagine collecting
+    publisher: Courtyard
+    kind: company
     published: 2025-07-24
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  prnewswire-courtyard-seed:
+    url: https://prnewswire.com/news-releases/courtyard-raises-7m-in-seed-funding-to-redefine-physical-collectibles-ownership-through-nfts-301666525.html
+    title: Courtyard Raises $7M in Seed Funding To Redefine Physical Collectibles Ownership Through NFTs
+    publisher: PR Newswire
+    kind: press
+    published: 2022-11-02
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/courtyard/financials
     title: https://www.cbinsights.com/company/courtyard/financials

@@ -37,6 +37,8 @@ review:
   - "note: Founding year not stated on company site; none found. (https://www.courierhealth.com/)"
   - "note: Fierce Healthcare headline: Oak HC/FT backs $50M series B (Apr 22 2026); article page returned 403. (https://news.google.com/rss/search?q=Courier+Health+raised+Series)"
   - "note: Series name and investors not stated in snippet."
+  - "alt: round = Other, date = 2024-07-12 (old source: https://news.google.com/rss/search?q=Courier+Health+raises+$16.5M+medication+adherence) - HIT Consultant dated 2024-07-09 says Series A led by Norwest Venture Partners."
+  - "note: Series B previously listed Oak HC/FT under investors and sourced to the company homepage; Oak HC/FT page names it lead, with Norwest and Work-Bench participating. (https://www.oakhcft.com/news/courier-health-raises-50-million-series-b-to-revolutionize-thebiopharma-patient-experience)"
   - "note: No founder or founding year found on company site, Crunchbase News article or fetched pages. (https://news.crunchbase.com/venture/biggest-funding-rounds-ai-autonomy-biotech-anthropic/)"
   - "note: Series B $50M led by Oak HC/FT announced 2026-04-22 with Norwest and Work-Bench; Series A $16.5M July 2024; founders Danny Sigurdson and Jimmy Pomponio per snippet; founding year not found. (https://pulse2.com/courier-health-50-million-series-b-fuels-ai-driven-patient-experience-platform-for-biopharma/)"
   - "note: Founding year: company about page says 'Since 2021'; other directories give 2019/2020. A YesPress profile names Jimmy Pomponio as co-founder (unconfirmed). (https://yespress.io/courier-health)"
@@ -68,17 +70,21 @@ rounds:
   - round: Series B
     date: 2026-04-22
     amount_usd_m: 50
-    leads: []
-    investors:
+    leads:
       - oak-hcft
-    source: courierhealth-com
+    investors:
+      - norwest-venture-partners
+      - work-bench
+    source: oakhcft-courier-series-b
     confidence: high
-  - round: Other
-    date: 2024-07-12
+  - round: Series A
+    date: 2024-07-09
     amount_usd_m: 16.5
-    leads: []
-    investors: []
-    source: alleywatch-2024-07
+    leads:
+      - norwest-venture-partners
+    investors:
+      - work-bench
+    source: hitconsultant-courier-2024-07
     confidence: medium
 sources:
   courierhealth-com:
@@ -87,13 +93,20 @@ sources:
     publisher: courierhealth.com
     kind: company
     retrieved: 2026-11-18
-  alleywatch-2024-07:
-    url: https://news.google.com/rss/search?q=Courier+Health+raises+$16.5M+medication+adherence
-    title: https://news.google.com/rss/search?q=Courier+Health+raises+$16.5M+medication+adherence
-    publisher: AlleyWatch
+  hitconsultant-courier-2024-07:
+    url: https://hitconsultant.net/2024/07/09/courier-health-raises-16-5m-for-first-patient-crm-for-biopharma/
+    title: Courier Health Raises $16.5M for First Patient CRM for Biopharma
+    publisher: HIT Consultant
     kind: press
-    published: 2024-07-12
-    retrieved: 2026-11-18
+    published: 2024-07-09
+    retrieved: 2026-11-29
+  oakhcft-courier-series-b:
+    url: https://www.oakhcft.com/news/courier-health-raises-50-million-series-b-to-revolutionize-thebiopharma-patient-experience
+    title: Courier Health Raises $50 Million Series B to Revolutionize the Biopharma Patient Experience
+    publisher: Oak HC/FT
+    kind: press
+    published: 2026-04-22
+    retrieved: 2026-11-29
   courier-health:
     url: https://www.courierhealth.com/about-us
     title: https://www.courierhealth.com/about-us
