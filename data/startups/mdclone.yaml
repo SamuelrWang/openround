@@ -32,6 +32,8 @@ found_via:
     url: https://lsvp.com/companies/
     retrieved: 2026-11-17
 review:
+  - "alt: 2018 round date = 2018-02, investors = orbimed-israel-partners (old source: https://news.google.com/rss/search?q=MDClone+raises+funding); Globes page dated 2018-02-05 names OrbiMed Advisors and Lightspeed Ventures, no series label or lead"
+  - "alt: 2019 round label = Other, leads = [] (old source: https://news.google.com/rss/search?q=MDClone+raises+funding); Times of Israel page calls it Series B led by aMoon"
   - "note: Investors and founding year not stated in headlines; mdclone.com/about-us returned 404. (https://news.google.com/rss/search?q=MDClone+raises+funding)"
   - "note: Founded 2016 per company about page; no conflicting source seen. Funding headlines: $10M (Calcalist 2018-02-05), $26M (Globes 2019-08-22). (https://news.google.com/rss/search?q=MDClone+founders+CEO+founded)"
   - "note: Company press release dated 2018-02-05 says MDClone has raised $15M in total (file records $10M for 2018-02); OrbiMed led 2016 initial investment, Lightspeed led 2017 financing. Amount left off the 2018-02 round here. 2019 round is called Series B led by aMoon (file label: Other). (https://mdclone.com/press-release/israeli-startup-mdclone-announces-15m-funding-for-a-new-healthcare-data-paradigm/)"
@@ -56,25 +58,25 @@ people:
     source: mdclone-2
     confidence: high
 rounds:
-  - round: Other
+  - round: Series B
     date: 2019-08-22
     amount_usd_m: 26
-    leads: []
-    investors:
+    leads:
       - amoon
+    investors:
       - orbimed-israel-partners
       - lightspeed-venture-partners
-    source: calcalist-2018-02
-    confidence: medium
+    source: times-of-israel-2019-08
+    confidence: high
   - round: Other
-    date: 2018-02
+    date: 2018-02-05
     amount_usd_m: 10
     leads: []
     investors:
-      - orbimed-israel-partners
+      - orbimed-advisors
       - lightspeed-venture-partners
-    source: calcalist-2018-02
-    confidence: medium
+    source: globes-2018-02
+    confidence: high
 sources:
   mdclone-com:
     url: https://mdclone.com/
@@ -88,13 +90,20 @@ sources:
     publisher: MDClone
     kind: company
     retrieved: 2026-11-18
-  calcalist-2018-02:
-    url: https://news.google.com/rss/search?q=MDClone+raises+funding
-    title: Israel-Based Medical Data Startup MDClone Raises $10 Million.
-    publisher: Calcalist
+  globes-2018-02:
+    url: https://en.globes.co.il/en/article-medical-data-co-mdclone-raises-$10m-1001222382
+    title: Medical data co MDClone raises $10m
+    publisher: Globes
     kind: press
-    published: 2018-02
-    retrieved: 2026-11-18
+    published: 2018-02-05
+    retrieved: 2026-11-29
+  times-of-israel-2019-08:
+    url: https://www.timesofisrael.com/startup-that-clones-patient-data-gets-26-million-from-investors/
+    title: Startup that clones patient data gets $26 million from investors
+    publisher: The Times of Israel
+    kind: press
+    published: 2019-08-22
+    retrieved: 2026-11-29
   mdclone-2:
     url: https://mdclone.com/about-mdclone/leadership/
     title: https://mdclone.com/about-mdclone/leadership/

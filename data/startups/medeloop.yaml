@@ -32,6 +32,8 @@ found_via:
     url: https://www.generalcatalyst.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "alt: Seed round label = Other, date = 2023-09 (old source: https://news.google.com/rss/search?q=Medeloop+funding); Pulse 2.0 page calls it Seed, dated 2023-09-22"
+  - "note: Seed also names NV Investments, Ken Frazier, Linda Grais; Series A also Maven Ventures; NV Investments has no investor file, not added. (https://pulse2.com/medeloop-8-million-funding/amp/)"
   - "note: Round label for the 2023 $8M raise not stated in headline; recorded as Other. (https://news.google.com/rss/search?q=Medeloop+funding)"
   - "note: Founded year and HQ not found. Headlines: Business Insider 2023-09-20 $8M General Catalyst; BetaKit 2024-11-15 $15.5M Series A Inovia. (https://news.google.com/rss/search?q=Medeloop+founder+CEO+raises)"
   - "note: Total raised conflicts: Maginative $25.5M vs ZoomInfo/CB Insights $23.5M. (https://www.cbinsights.com/company/medeloop/financials)"
@@ -63,21 +65,23 @@ rounds:
     date: 2024-11-13
     amount_usd_m: 15.5
     leads:
-      - inovia
-    investors:
       - inovia-capital
+    investors:
       - icon-ventures
       - general-catalyst
-    source: business-insider-2023-09
-    confidence: medium
-  - round: Other
-    date: 2023-09
+      - maven-ventures
+    source: maginative
+    confidence: high
+  - round: Seed
+    date: 2023-09-22
     amount_usd_m: 8
     leads:
       - general-catalyst
-    investors: []
-    source: business-insider-2023-09
-    confidence: medium
+    investors:
+      - maven-ventures
+      - ovo-fund
+    source: pulse2-medeloop-seed
+    confidence: high
 sources:
   medeloop-ai:
     url: https://medeloop.ai/
@@ -85,13 +89,13 @@ sources:
     publisher: medeloop.ai
     kind: company
     retrieved: 2026-11-18
-  business-insider-2023-09:
-    url: https://news.google.com/rss/search?q=Medeloop+funding
-    title: Pitch Deck Medeloop Used to Raise $8 Million From General Catalyst
-    publisher: Business Insider
+  pulse2-medeloop-seed:
+    url: https://pulse2.com/medeloop-8-million-funding/amp/
+    title: "Medeloop: Healthtech Startup Hailing From Stanford University Secures $8 Million"
+    publisher: Pulse 2.0
     kind: press
-    published: 2023-09
-    retrieved: 2026-11-18
+    published: 2023-09-22
+    retrieved: 2026-11-29
   medeloop:
     url: https://medeloop.ai/about
     title: https://medeloop.ai/about
@@ -100,10 +104,11 @@ sources:
     retrieved: 2026-11-18
   maginative:
     url: https://www.maginative.com/article/medeloop-secures-15-5m-to-transform-medical-research-with-ai/
-    title: https://www.maginative.com/article/medeloop-secures-15-5m-to-transform-medical-research-with-ai/
+    title: Medeloop Secures $15.5M to Transform Medical Research with AI
     publisher: Maginative
     kind: press
-    retrieved: 2026-11-18
+    published: 2024-11-13
+    retrieved: 2026-11-29
   employbl:
     url: https://www.employbl.com/companies/medeloop
     title: https://www.employbl.com/companies/medeloop

@@ -26,6 +26,7 @@ found_via:
     url: https://www.dcvc.com/companies
     retrieved: 2026-11-17
 review:
+  - "alt: Series B date = 2022-11-29 (old source: https://www.businesswire.com/news/home/20221129005196/en/); citybiz page opened 2026-11-29 is dated 2022-11-30. Removed duplicate Other 2022-11-30 $27M round and duplicate Other 2019-04-03 $11.9M round (Samuel 2026-11-29): Google News search source only; same financings as the Series B plus $10M debt and the Series A."
   - "note: MassDevice item dated June 2015 reports FDA nod for Sickbay, so the company likely predates 2016 (founding year not stated). (https://news.google.com/rss/search?q=Medical+Informatics+Sickbay+raises)"
   - "note: Founders, founded year and HQ not found (FDA nod 2015 suggests possibly pre-2016 origin; unconfirmed). (https://news.google.com/rss/search?q=%22Medical+Informatics+Corp%22+Sickbay+founder+CEO)"
   - "note: Founded 2010 per most sources (snippet via parsers.vc); StartupIntros says 2018. Total raised varies: $38.9M, $44.58M (CB Insights), $56.0M. (https://startupintros.com/orgs/medical-informatics)"
@@ -52,32 +53,29 @@ people:
     source: yespress
     confidence: medium
 rounds:
-  - round: Other
+  - round: Debt
     date: 2022-11-30
-    amount_usd_m: 27
+    amount_usd_m: 10
     leads:
       - catalio-capital-management
     investors: []
-    source: hit-consultant-2019-04
+    source: citybiz-2022-11
     confidence: medium
   - round: Series B
-    date: 2022-11-29
+    date: 2022-11-30
     amount_usd_m: 17
     leads:
       - catalio-capital-management
       - intel-capital
-    investors: []
-    source: business-wire-2022-11
-    confidence: medium
-  - round: Other
-    date: 2019-04-03
-    amount_usd_m: 11.9
-    leads: []
-    investors: []
-    source: hit-consultant-2019-04
-    confidence: medium
+    investors:
+      - tgh-innoventures
+      - notley
+      - ncourage
+      - dcvc
+    source: citybiz-2022-11
+    confidence: high
   - round: Series A
-    date: 2019-04
+    date: 2019-04-03
     amount_usd_m: 11.9
     leads:
       - dcvc
@@ -85,20 +83,13 @@ rounds:
       - intel-capital
       - texas-medical-center-venture-fund
     source: hit-consultant-2019-04-2
-    confidence: medium
+    confidence: high
 sources:
   sickbay-com:
     url: https://sickbay.com/
     title: Medical Informatics — one-liner source
     publisher: sickbay.com
     kind: company
-    retrieved: 2026-11-18
-  hit-consultant-2019-04:
-    url: https://news.google.com/rss/search?q=Medical+Informatics+Sickbay+raises
-    title: Medical Informatics Corp. Raises $11.9M for FDA-Cleared Patient Monitoring and Predictive Analytics Platform
-    publisher: HIT Consultant
-    kind: press
-    published: 2019-04-03
     retrieved: 2026-11-18
   medical-informatics-corp:
     url: https://sickbay.com/company/
@@ -120,15 +111,15 @@ sources:
     retrieved: 2026-11-18
   hit-consultant-2019-04-2:
     url: https://hitconsultant.net/2019/04/03/mic-fda-cleared-patient-monitoring-funding
-    title: https://hitconsultant.net/2019/04/03/mic-fda-cleared-patient-monitoring-funding
+    title: Medical Informatics Corp. Raises $11.9M for FDA-Cleared Patient Monitoring and Predictive Analytics Platform
     publisher: HIT Consultant
     kind: press
     published: 2019-04-03
-    retrieved: 2026-11-18
-  business-wire-2022-11:
-    url: https://www.businesswire.com/news/home/20221129005196/en/
-    title: https://www.businesswire.com/news/home/20221129005196/en/
-    publisher: Business Wire
+    retrieved: 2026-11-29
+  citybiz-2022-11:
+    url: https://www.citybiz.co/article/353091/catalio-capital-management-co-leads-27-million-financing-for-medical-informatics/
+    title: Catalio Capital Management Co-Leads $27 Million Financing for Medical Informatics
+    publisher: citybiz
     kind: press
-    published: 2022-11-29
-    retrieved: 2026-11-18
+    published: 2022-11-30
+    retrieved: 2026-11-29

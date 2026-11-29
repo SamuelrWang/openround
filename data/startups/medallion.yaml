@@ -33,6 +33,10 @@ found_via:
     url: https://sequoiacap.com/our-companies
     retrieved: 2026-11-17
 review:
+  - "note: Crunchbase News says the 2021-06-07 $20M is a $3M seed plus a $17M Series A (per the CEO); Series A stored as $17M, seed undated so not recorded separately. (https://news.crunchbase.com/health-wellness-biotech/exclusive-medallion-raises-20m-to-license-clinicians/)"
+  - "note: 2021 round: Crunchbase News page splits it as a $3M seed plus $17M Series A ($20M total); Medallion's own page calls it a $20M Series A. Kept as one Series A $20M. (https://news.crunchbase.com/health-wellness-biotech/exclusive-medallion-raises-20m-to-license-clinicians/)"
+  - "alt: 2025 round leads = [] (old source: https://www.medallion.co/about-medallion/press); blog dated 2025-08-18 names Acrew Capital as lead; no series label stated, kept Other"
+  - "alt: Series C source = Crunchbase News 2021 article (old source: https://news.google.com/rss/search?q=Medallion+credentialing+raises+Series); MedCity News 2022-06-23 page says co-led by Spark Capital and GV, post-money $350M"
   - wikidata_name_match
   - wikidata_name_match_would_drop_pre_2016
   - "note: GetLatka headline reports $120M total raised (database estimate, not used). (https://news.google.com/rss/search?q=Medallion+credentialing+raises+Series)"
@@ -60,36 +64,46 @@ people:
     confidence: high
 rounds:
   - round: Other
-    date: 2025-08
+    date: 2025-08-18
     amount_usd_m: 43
-    leads: []
-    investors:
+    leads:
       - acrew-capital
+    investors:
       - washington-harbour-partners
       - sequoia-capital
       - gv
       - spark-capital
       - nfdg
-    source: medallion-2025-08
+    source: medallion-2
     confidence: high
   - round: Series C
     date: 2022-06-23
     amount_usd_m: 35
-    leads: []
-    investors:
+    leads:
       - spark-capital
       - gv
-    source: crunchbase-news-2021-06
-    confidence: medium
+    investors:
+      - salesforce-ventures
+      - sequoia-capital
+      - optum-ventures
+      - boxgroup
+      - elad-gil
+    source: medcity-news
+    confidence: high
     valuation_usd_m: 350
     valuation_basis: post
-  - round: Other
+  - round: Series A
     date: 2021-06-07
-    amount_usd_m: 20
-    leads: []
-    investors: []
+    amount_usd_m: 17
+    leads:
+      - spark-capital
+    investors:
+      - optum-ventures
+      - boxgroup
+      - susa-ventures
+      - elad-gil
     source: crunchbase-news-2021-06
-    confidence: medium
+    confidence: high
 sources:
   medallion-co:
     url: https://www.medallion.co/
@@ -98,19 +112,12 @@ sources:
     kind: company
     retrieved: 2026-11-18
   crunchbase-news-2021-06:
-    url: https://news.google.com/rss/search?q=Medallion+credentialing+raises+Series
+    url: https://news.crunchbase.com/health-wellness-biotech/exclusive-medallion-raises-20m-to-license-clinicians/
     title: "Exclusive: Medallion Raises $20M To License Clinicians"
     publisher: Crunchbase News
     kind: press
     published: 2021-06-07
-    retrieved: 2026-11-18
-  medallion-2025-08:
-    url: https://www.medallion.co/about-medallion/press
-    title: Medallion Raises $43 Million to Expand AI Infrastructure and Launch the First National Credentialing Clearinghouse
-    publisher: Medallion
-    kind: company
-    published: 2025-08
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   medallion:
     url: https://www.medallion.co/about-medallion
     title: https://www.medallion.co/about-medallion
@@ -125,10 +132,11 @@ sources:
     retrieved: 2026-11-18
   medallion-2:
     url: https://www.medallion.co/resources/blog/we-just-raised-43m-to-automate-the-healthcare-back-office
-    title: https://www.medallion.co/resources/blog/we-just-raised-43m-to-automate-the-healthcare-back-office
+    title: We just raised $43M to automate the healthcare back-office
     publisher: Medallion
     kind: company
-    retrieved: 2026-11-18
+    published: 2025-08-18
+    retrieved: 2026-11-29
   simplify:
     url: https://simplify.jobs/c/Medallion
     title: https://simplify.jobs/c/Medallion
@@ -137,7 +145,8 @@ sources:
     retrieved: 2026-11-18
   medcity-news:
     url: https://medcitynews.com/2022/06/medallion-gets-a-35m-boost-to-continue-its-goal-of-removing-inefficiencies-in-provider-management/
-    title: https://medcitynews.com/2022/06/medallion-gets-a-35m-boost-to-continue-its-goal-of-removing-inefficiencies-in-provider-management/
+    title: Medallion gets a $35M boost to continue its goal of removing inefficiencies in provider management
     publisher: MedCity News
     kind: press
-    retrieved: 2026-11-26
+    published: 2022-06-23
+    retrieved: 2026-11-29
