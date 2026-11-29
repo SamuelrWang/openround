@@ -33,6 +33,8 @@ found_via:
     url: https://www.bvp.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "note: removed duplicate Other 2022-04-19 $34M round (Samuel 2026-11-29): same round as the Series B, only source was a Google News search (https://news.google.com/rss/search?q=Demostack+raises)."
+  - "alt: Series A date = 2021-04, leads and investors empty (old source: https://jewishbusinessnews.com/2022/04/19/product-demo-startup-demostack-raises-34-million)"
   - "note: Site lists backers Tiger Global, Bessemer, Amiti, Operator Collective, Cerca Partners, GTM Fund; round not tied to them. Round label and founding year not stated. (https://www.demostack.com/about)"
   - "note: No founders, founding year or HQ found on site. (https://www.demostack.com/about)"
   - "note: HQ conflict: TechCrunch San Francisco, Startupim Tel Aviv. (https://startupim.com/company/demostack)"
@@ -66,13 +68,6 @@ people:
     source: techcrunch
     confidence: medium
 rounds:
-  - round: Other
-    date: 2022-04-19
-    amount_usd_m: 34
-    leads: []
-    investors: []
-    source: globes-via-google-news-rss
-    confidence: medium
   - round: Series B
     date: 2022-04-19
     amount_usd_m: 34
@@ -85,33 +80,32 @@ rounds:
       - operator-collective
       - stepstone
     source: techcrunch-2022-04
-    confidence: medium
+    confidence: high
   - round: Series A
-    date: 2021-04
+    date: 2021-03-09
     amount_usd_m: 13.5
-    leads: []
-    investors: []
-    source: jewish-business-news
-    confidence: medium
+    leads:
+      - bessemer-venture-partners
+    investors:
+      - gtmfund
+    source: techcrunch
+    confidence: high
   - round: Seed
     date: 2020-12
     amount_usd_m: 4
-    leads: []
-    investors: []
-    source: jewish-business-news
-    confidence: medium
+    leads:
+      - amiti-ventures
+    investors:
+      - operator-collective
+      - cerca-partners
+    source: techcrunch
+    confidence: high
 sources:
   demostack-com:
     url: https://www.demostack.com/
     title: Demostack — one-liner source
     publisher: demostack.com
     kind: company
-    retrieved: 2026-11-18
-  globes-via-google-news-rss:
-    url: https://news.google.com/rss/search?q=Demostack+raises
-    title: Israeli product demo platform Demostack raises $34m
-    publisher: Globes (via Google News RSS)
-    kind: press
     retrieved: 2026-11-18
   jewish-business-news:
     url: https://jewishbusinessnews.com/2022/04/19/product-demo-startup-demostack-raises-34-million
@@ -140,7 +134,8 @@ sources:
     retrieved: 2026-11-18
   techcrunch:
     url: https://techcrunch.com/2021/03/09/demostack-announces-17-3m-investment-for-demo-building-platform
-    title: https://techcrunch.com/2021/03/09/demostack-announces-17-3m-investment-for-demo-building-platform
+    title: Demostack announces $17.5M investment for demo-building platform
     publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-18
+    published: 2021-03-09
+    retrieved: 2026-11-29

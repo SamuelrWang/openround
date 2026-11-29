@@ -31,6 +31,8 @@ found_via:
     url: https://www.accel.com/companies
     retrieved: 2026-11-17
 review:
+  - "alt: 2018 round label = Series A, date = 2018-11-21, leads empty (old source: https://news.google.com/rss/search?q=Detect+Technologies+raised+funding). Elevation Capital page states the round as 3.3M USD in November 2018 led by Elevation, no label."
+  - "note: Series B PR also says the $28M is combined primary and secondary; Stride Ventures was venture debt partner in the 2021 round and is not listed as investor. (https://inc42.com/buzz/ai-startup-detect-technologies-raises-12mn-from-accel-elevation)"
   - "note: Company site says backed by Prosus Ventures, Accel, Elevation Capital and Shell Ventures (Shell Ventures round not found). HQ listed as Houston, Texas. (https://detecttechnologies.com/about-us/)"
   - "note: No founders named on the company about page; none found this session. (https://detecttechnologies.com/about-us)"
   - "note: Entrackr estimates post-money ~$140M and filings show ~$25M allotment; valuation not stated by company so left off. (https://entrackr.com/?p=153087)"
@@ -67,30 +69,32 @@ rounds:
     leads:
       - prosus-ventures
     investors:
-      - prosus
       - accel
       - elevation-capital
       - shell-ventures
       - bharat-innovation-fund
       - bluehill-capital
-    source: yourstory-2018-11
-    confidence: medium
+    source: prnewswire-2022-07
+    confidence: high
   - round: Other
     date: 2021-06-30
     amount_usd_m: 12
-    leads: []
-    investors:
+    leads:
       - accel
-      - elevation-capital
-    source: yourstory-2018-11
-    confidence: medium
-  - round: Series A
-    date: 2018-11-21
-    amount_usd_m: 3.3
-    leads: []
     investors:
       - elevation-capital
-    source: yourstory-2018-11
+      - bharat-innovation-fund
+      - bluehill-capital
+      - axilor-ventures
+    source: inc42-2021-06
+    confidence: high
+  - round: Other
+    date: 2018-11
+    amount_usd_m: 3.3
+    leads:
+      - elevation-capital
+    investors: []
+    source: elevation-investing-in-detect
     confidence: medium
 sources:
   detecttechnologies-com:
@@ -111,13 +115,26 @@ sources:
     publisher: Detect Technologies
     kind: company
     retrieved: 2026-11-18
-  yourstory-2018-11:
-    url: https://news.google.com/rss/search?q=Detect+Technologies+raised+funding
-    title: https://news.google.com/rss/search?q=Detect+Technologies+raised+funding
-    publisher: YourStory
-    kind: feed
-    published: 2018-11-21
-    retrieved: 2026-11-18
+  prnewswire-2022-07:
+    url: https://prnewswire.com/news-releases/industrial-ai-enterprise-detect-technologies-raises-28mn-in-series-b-funding-led-by-prosus-ventures-301585948.html
+    title: Industrial AI enterprise Detect Technologies raises $28mn in Series B funding led by Prosus Ventures
+    publisher: PR Newswire
+    kind: press
+    published: 2022-07-14
+    retrieved: 2026-11-29
+  inc42-2021-06:
+    url: https://inc42.com/buzz/ai-startup-detect-technologies-raises-12mn-from-accel-elevation
+    title: Industrial AI Startup Detect Technologies Raises $12Mn From Accel, Elevation Capital
+    publisher: Inc42
+    kind: press
+    published: 2021-06-30
+    retrieved: 2026-11-29
+  elevation-investing-in-detect:
+    url: https://elevationcapital.com/investing-in-detect
+    title: Investing in Detect Technologies
+    publisher: Elevation Capital
+    kind: company
+    retrieved: 2026-11-29
   entrepreneur-india:
     url: https://india.entrepreneur.com/entrepreneurs/this-deeptech-start-up-uses-drones-and-iot-to-help/345257
     title: https://india.entrepreneur.com/entrepreneurs/this-deeptech-start-up-uses-drones-and-iot-to-help/345257

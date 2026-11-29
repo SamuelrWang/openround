@@ -40,6 +40,9 @@ found_via:
     url: https://a16z.com/portfolio/
     retrieved: 2026-11-17
 review:
+  - "note: 2026-10-01 ~$1.2B round restored from Dealroom (spot check); no round label or investors on that page. A $366M Series F in early 2026 is reported by StartUp Health but not added (page not opened here)."
+  - "note: removed Other 2026-10-01 $1200M round (Samuel 2026-11-29): only source was a Google News search, no opened page confirmed it."
+  - "alt: 2018 round label = Other (old source: https://news.google.com/rss/search?q=Devoted+Health+raised+funding)"
   - "note: Valuation reports without pre/post stated: $1.8B (2018 CNBC), >$12B (2021 MedCity), $25B (Aug 2026 talks, Business Insider). $1.15B vs $1.2B Series D amount differs by outlet; used Fierce $1.15B. (https://news.google.com/rss/search?q=Devoted+Health+raised+funding)"
   - "note: Founded year not found on any page opened. (https://devoted.com/)"
   - "note: HQ not stated on fetched pages; Todd Park title not given. (https://www.devoted.com/about-us/)"
@@ -68,31 +71,61 @@ rounds:
     amount_usd_m: 1200
     leads: []
     investors: []
-    source: forbes-2018-10
+    source: dealroom-2026-10
     confidence: medium
   - round: Series E
     date: 2023-12-29
     amount_usd_m: 175
-    leads: []
-    investors: []
-    source: forbes-2018-10
-    confidence: medium
+    leads:
+      - the-space-between
+      - highbury-holdings
+      - gic
+      - stardust-equity
+      - maverick-ventures
+      - fearless-ventures
+    investors:
+      - socium-ventures
+      - emerson-collective
+      - andreessen-horowitz
+      - the-private-shares-fund
+      - f-prime-capital-partners
+      - general-catalyst
+      - greatpoint-ventures
+    source: devoted-series-e
+    confidence: high
   - round: Series D
     date: 2021-10-08
     amount_usd_m: 1150
-    leads: []
-    investors: []
-    source: forbes-2018-10
-    confidence: medium
-  - round: Other
+    leads:
+      - uprising
+      - softbank-vision-fund-2
+    investors:
+      - gic
+      - andreessen-horowitz
+      - nextview-ventures
+      - iconiq-growth
+      - general-catalyst
+      - emerson-collective
+    source: medcity-news
+    confidence: high
+  - round: Series B
     date: 2018-10-16
     amount_usd_m: 300
-    leads: []
-    investors:
+    leads:
       - andreessen-horowitz
-    source: forbes-2018-10
-    confidence: medium
+    investors:
+      - premji-invest
+      - uprising
+    source: techcrunch-2018-10
+    confidence: high
 sources:
+  dealroom-2026-10:
+    url: https://dealroom.co/news/158326-devoted-health-raises-1-2b-to-fuel-medicare-advantage-growth/
+    title: Devoted Health raises $1.2B to fuel Medicare Advantage growth
+    publisher: Dealroom
+    kind: database
+    published: 2026-10-01
+    retrieved: 2026-11-29
   devoted-com:
     url: https://devoted.com/
     title: Devoted Health — one-liner source
@@ -111,13 +144,20 @@ sources:
     publisher: Devoted Health
     kind: company
     retrieved: 2026-11-18
-  forbes-2018-10:
-    url: https://news.google.com/rss/search?q=Devoted+Health+raised+funding
-    title: Devoted Health, New Medicare Advantage Business, Raises $300 Million
-    publisher: Forbes
+  techcrunch-2018-10:
+    url: https://techcrunch.com/2018/10/16/with-300m-in-new-funding-devoted-health-launches-its-medicare-advantage-plan-in-florida/
+    title: With $300M in new funding, Devoted Health launches its Medicare Advantage plan in Florida
+    publisher: TechCrunch
     kind: press
     published: 2018-10-16
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  devoted-series-e:
+    url: https://devoted.com/resources/new-funding-series-e/
+    title: Devoted Health closes $175 million Series E
+    publisher: Devoted Health
+    kind: company
+    published: 2023-12-29
+    retrieved: 2026-11-29
   multiples-vc:
     url: https://multiples.vc/private-comps/devoted-health
     title: https://multiples.vc/private-comps/devoted-health

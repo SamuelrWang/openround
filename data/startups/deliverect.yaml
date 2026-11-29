@@ -33,9 +33,13 @@ found_via:
     url: https://www.cbinsights.com/research-unicorn-companies
     retrieved: 2026-11-17
 review:
+  - "note: Series B 2020-04-29 is EUR 16.25M on the cited company blog; USD amount not stated there, left empty."
   - "note: Series D valuation 'over $1.4 billion' (TechCrunch); pre/post not stated so left off round. GetLatka headline claims $239.3M raised (database, not used). (https://news.google.com/rss/search?q=Deliverect+raised+funding)"
   - "note: No 2023-2026 round found in sources seen. (https://news.google.com/rss/search?q=Deliverect+2025+funding+OR+raises)"
   - "note: About page does not label a headquarters; Ghent is named as founding location. (https://www.deliverect.com/en/about-us)"
+  - "alt: round date = 2021-04-29 (old source: https://news.google.com/rss/search?q=Deliverect+raised+funding)"
+  - "alt: round label = Other, date 2020-05-03 (old source: https://news.google.com/rss/search?q=Deliverect+2025+funding+OR+raises)"
+  - "note: Series B amount is EUR 16.25M on company blog; USD 18M ('approximately') from Restaurant Technology News (https://restauranttechnologynews.com/2020/05/deliverect-closes-18-million-funding-round-aims-to-become-global-gateway-for-online-food-ordering-and-delivery/)."
   - "note: Total conflicts: CB Insights $235.89M, ZoomInfo $251M. iTnews says $208M/$1.9B valuation but that is an A$ conversion of the same Jan 2022 round; TechCrunch says $1.4B+. (https://www.itnews.com.au/news/deliverect-raises-208-million-in-series-d-575185)"
 field_sources:
   founded: deliverect
@@ -80,19 +84,26 @@ rounds:
     source: techcrunch-2022-01
     confidence: high
   - round: Series C
-    date: 2021-04-29
+    date: 2021-04-21
     amount_usd_m: 65
-    leads: []
-    investors: []
-    source: food-on-demand-2021-04
-    confidence: medium
-  - round: Other
-    date: 2020-05-03
-    amount_usd_m: 18
-    leads: []
-    investors: []
-    source: restaurant-technology-news-2020-05
-    confidence: medium
+    leads:
+      - dst-global
+      - redpoint
+    investors:
+      - omers-ventures
+      - newion
+      - smartfin
+    source: deliverect-blog-series-c
+    confidence: high
+  - round: Series B
+    date: 2020-04-29
+    leads:
+      - omers-ventures
+    investors:
+      - newion
+      - smartfin
+    source: deliverect-blog-series-b
+    confidence: high
 sources:
   deliverect-com:
     url: https://www.deliverect.com/en-us
@@ -106,20 +117,20 @@ sources:
     publisher: Deliverect
     kind: company
     retrieved: 2026-11-18
-  restaurant-technology-news-2020-05:
-    url: https://news.google.com/rss/search?q=Deliverect+2025+funding+OR+raises
-    title: Deliverect Closes $18 Million Funding Round, Aims to Become 'Global Gateway for Online Food Ordering and Delivery'
-    publisher: Restaurant Technology News
-    kind: press
-    published: 2020-05-03
-    retrieved: 2026-11-18
-  food-on-demand-2021-04:
-    url: https://news.google.com/rss/search?q=Deliverect+raised+funding
-    title: Deliverect Raises $65M After Surpassing 30M Orders
-    publisher: Food On Demand
-    kind: press
-    published: 2021-04-29
-    retrieved: 2026-11-18
+  deliverect-blog-series-b:
+    url: https://www.deliverect.com/blog/deliverect/we-have-raised-16.25-million-in-funding
+    title: We have raised 16.25 million in funding
+    publisher: Deliverect
+    kind: company
+    published: 2020-04-29
+    retrieved: 2026-11-29
+  deliverect-blog-series-c:
+    url: https://www.deliverect.com/en/blog/deliverect/we-re-rocketing-30m-orders-1b-in-gmv-and-usd65-million-in-series-c-funding
+    title: "We're rocketing: 30M orders, $1B in GMV and $65 million in Series C funding"
+    publisher: Deliverect
+    kind: company
+    published: 2021-04-21
+    retrieved: 2026-11-29
   techcrunch-2022-01:
     url: https://techcrunch.com/2022/01/24/deliverect-raises-150m-at-a-1-4b-valuation-to-streamline-online-and-offline-food-orders/
     title: Deliverect raises $150M at a $1.4B+ valuation to streamline online and offline food orders
