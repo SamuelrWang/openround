@@ -33,6 +33,9 @@ found_via:
     url: https://www.abstract.com/companies-list/
     retrieved: 2026-11-17
 review:
+  - "alt: round Series C date = 2026-11-16, amount_usd_m = 30 (old source: https://news.google.com/rss/search?q=Nomad+global+account+raises+series+Brazil); Foley dated 2026-11-17 gives US$30.5M (R$172M), Finsiders/Startups.com.br dated 2026-11-16; valuation R$4B with pre/post not stated, not recorded (https://www.foley.com/es/news/2026/11/foley-represents-nomad-in-series-c-financing/)"
+  - "alt: round Series B date = 2023-08-22 (old source: https://news.google.com/rss/search?q=Nomad+global+account+raises+series+Brazil); Bloomberg Linea dated 2023-08-23; investor Propel named on page but not recorded (ambiguous firm id) (https://www.bloomberglinea.com/english/brazils-nomad-raises-61m-to-enhance-credit-offering/)"
+  - "note: removed duplicate Series B 2022-05 $32M round (source FinTech Futures returned 403, not opened); same May 2022 $32M round kept once as Other since Bloomberg Linea calls it an extension of an earlier round with no series named. Stripes led it per the 2023 Bloomberg Linea page, not stated on the 2022 page, so no lead recorded (https://bloomberglinea.com/2022/05/16/nomad-a-us-fintech-for-brazilian-users-raises-32m)"
   - category_unsure
   - "note: Founded year not found. (https://news.google.com/rss/search?q=Nomad+global+account+raises+series+Brazil)"
   - "note: Dealroom/crypto outlets report a $15M Tether investment; R$172M headline has no USD figure, so amount left off. Not confirmed same transaction. (https://news.google.com/rss/search?q=Nomad+global+account+raises+series+Brazil)"
@@ -68,35 +71,42 @@ people:
     confidence: high
 rounds:
   - round: Series C
-    date: 2026-11-16
-    amount_usd_m: 30
+    date: 2026-11-17
+    amount_usd_m: 30.5
     leads:
       - tether-capital
-    investors: []
-    source: cryptorank-2026-11
-    confidence: medium
+    investors:
+      - endeavor
+      - globo-ventures
+      - tiger-global
+      - spark-capital
+    source: foley-2026-11
+    confidence: high
   - round: Series B
-    date: 2023-08-22
+    date: 2023-08-23
     amount_usd_m: 61
     leads:
       - tiger-global
-    investors: []
-    source: cryptorank-2026-11
-    confidence: medium
+    investors:
+      - stripes
+      - monashees
+      - spark-capital
+      - globo-ventures
+      - abstract-ventures
+    source: bloomberg-linea-2023-08
+    confidence: high
   - round: Other
     date: 2022-05-16
     amount_usd_m: 32
-    leads: []
-    investors: []
-    source: cryptorank-2026-11
-    confidence: medium
-  - round: Series B
-    date: 2022-05
-    amount_usd_m: 32
-    leads: []
-    investors: []
-    source: fintech-futures
-    confidence: medium
+    leads:
+      - stripes
+    investors:
+      - monashees
+      - spark-capital
+      - globo-ventures
+      - abstract-ventures
+    source: bloomberg-linea-2022-05
+    confidence: high
 sources:
   nomadglobal-com:
     url: https://www.nomadglobal.com/
@@ -104,13 +114,20 @@ sources:
     publisher: nomadglobal.com
     kind: company
     retrieved: 2026-11-18
-  cryptorank-2026-11:
-    url: https://news.google.com/rss/search?q=Nomad+global+account+raises+series+Brazil
-    title: Brazilian fintech Nomad raises R$172 million Series C led by Tether Capital
-    publisher: CryptoRank
+  foley-2026-11:
+    url: https://www.foley.com/es/news/2026/11/foley-represents-nomad-in-series-c-financing/
+    title: Foley representa a Nomad en una ronda de financiación de serie C
+    publisher: Foley & Lardner
     kind: press
-    published: 2026-11-16
-    retrieved: 2026-11-18
+    published: 2026-11-17
+    retrieved: 2026-11-29
+  bloomberg-linea-2022-05:
+    url: https://bloomberglinea.com/2022/05/16/nomad-a-us-fintech-for-brazilian-users-raises-32m
+    title: Nomad, a US Fintech for Brazilian Users, Raises $32M
+    publisher: Bloomberg Linea
+    kind: press
+    published: 2022-05-16
+    retrieved: 2026-11-29
   fintech-futures:
     url: https://www.fintechfutures.com/venture-capital-funding/brazilian-fintech-nomad-raises-32m-in-series-b-funding
     title: https://www.fintechfutures.com/venture-capital-funding/brazilian-fintech-nomad-raises-32m-in-series-b-funding
@@ -119,7 +136,7 @@ sources:
     retrieved: 2026-11-18
   bloomberg-linea-2023-08:
     url: https://www.bloomberglinea.com/english/brazils-nomad-raises-61m-to-enhance-credit-offering/
-    title: https://www.bloomberglinea.com/english/brazils-nomad-raises-61m-to-enhance-credit-offering/
+    title: Brazil's Nomad Raises $61M to Enhance Credit Offering
     publisher: Bloomberg Linea
     kind: press
     published: 2023-08-23

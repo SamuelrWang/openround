@@ -33,6 +33,10 @@ found_via:
     url: https://www.accel.com/companies
     retrieved: 2026-11-17
 review:
+  - "alt: round Series C 2019-04-24 amount_usd_m = 100, leads = [tiger-global], investors = [tanglin-venture-fund, steadview-capital, abg-capital, trifecta-capital] (old source: https://news.google.com/rss/search?q=Ninjacart+raised); April page names only Tiger Global, INR 625 Cr (about $89.5M), no lead stated. The June 2019 closing (about $10M more from Tiger Global, Tanglin, Steadview, ABG, plus Trifecta debt) is a separate dated stage not recorded (https://inc42.com/buzz/ninjacart-series-c-round-tiger-global-steadview-capital/)"
+  - "alt: round 2022-05 label = Other, date = 2022-05-18 (old source: https://news.google.com/rss/search?q=Ninjacart+raised); Fruitnet dated 20 May 2022 calls it Series D, completed; Inc42 18 May says still raising (https://fruitnet.com/asiafruit/ninjacart-announces-new-funding/246335.article)"
+  - "alt: round 2021-12-14 leads = [flipkart, walmart] (old source: https://india.entrepreneur.com/finance/ninjacart-raises-145-million-from-flipkart-india-walmart/402500); page does not say who led, moved to investors"
+  - "alt: round Series A date = 2016-03-07 (old source: https://news.google.com/rss/search?q=Ninjacart+raised); AVCJ dates it 08 March 2016"
   - "note: Inc42 gives founded 2015, which is pre-2016 (inclusion rule). Not independently verified (https://inc42.com/buzz/ninjacart-nets-6-mn-from-accel-nandan-nilekani-eyes-ipo-in-2-years/)"
   - "note: AgFunderNews reports $89M and Techcircle $90M for the same deal; YourStory/Siliconindia report $100M (https://news.google.com/rss/search?q=Ninjacart+raised)"
   - "note: Business Standard reports $35M; investors Accel US and Syngenta per VCCircle/Business Standard (https://news.google.com/rss/search?q=Ninjacart+raised)"
@@ -90,22 +94,22 @@ rounds:
     investors: []
     source: inc42-2026-07
     confidence: high
-  - round: Other
-    date: 2022-05-18
+  - round: Series D
+    date: 2022-05-20
     amount_usd_m: 9
     leads: []
     investors:
       - mainstreet-digital
       - stic
-    source: vccircle-2022-05
-    confidence: medium
+    source: fruitnet-2022-05
+    confidence: high
   - round: Other
     date: 2021-12-14
     amount_usd_m: 145
-    leads:
+    leads: []
+    investors:
       - flipkart
       - walmart
-    investors: []
     source: entrepreneur-india-2021-12
     confidence: high
   - round: Other
@@ -119,16 +123,12 @@ rounds:
     confidence: high
   - round: Series C
     date: 2019-04-24
-    amount_usd_m: 100
-    leads:
-      - tiger-global
+    amount_usd_m: 89.5
+    leads: []
     investors:
-      - tanglin-venture-fund
-      - steadview-capital
-      - abg-capital
-      - trifecta-capital
-    source: vccircle-2022-05
-    confidence: medium
+      - tiger-global
+    source: inc42-2019-04
+    confidence: high
   - round: Series B
     date: 2018-12-12
     amount_usd_m: 34.6
@@ -149,13 +149,16 @@ rounds:
     source: inc42-2018-12
     confidence: high
   - round: Series A
-    date: 2016-03-07
+    date: 2016-03-08
     amount_usd_m: 3
     leads:
       - accel
-    investors: []
-    source: vccircle-2022-05
-    confidence: medium
+    investors:
+      - qualcomm-ventures
+      - m-s-partners
+      - zop-smart
+    source: avcj-2016-03
+    confidence: high
 sources:
   ninjacart-com:
     url: https://ninjacart.com/
@@ -176,13 +179,27 @@ sources:
     kind: press
     published: 2026-07-02
     retrieved: 2026-11-18
-  vccircle-2022-05:
-    url: https://news.google.com/rss/search?q=Ninjacart+raised
-    title: Ninjacart raises an additional $9 million from Mainstreet Digital, STIC
-    publisher: VCCircle
+  fruitnet-2022-05:
+    url: https://fruitnet.com/asiafruit/ninjacart-announces-new-funding/246335.article
+    title: Ninjacart announces new funding
+    publisher: Fruitnet
     kind: press
-    published: 2022-05-18
-    retrieved: 2026-11-18
+    published: 2022-05-20
+    retrieved: 2026-11-29
+  inc42-2019-04:
+    url: https://inc42.com/buzz/agritech-startup-ninjacart-secures-89-mn-from-tiger-global/
+    title: Agritech Startup Ninjacart Secures $89 Mn From Tiger Global
+    publisher: Inc42
+    kind: press
+    published: 2019-04-24
+    retrieved: 2026-11-29
+  avcj-2016-03:
+    url: https://www.avcj.com/avcj/news/55060/accel-leads-usd3m-series-a-round-for-indias-ninjacart
+    title: Accel leads $3m Series A round for India's Ninjacart
+    publisher: AVCJ
+    kind: press
+    published: 2016-03-08
+    retrieved: 2026-11-29
   entrepreneur-india-2021-12:
     url: https://india.entrepreneur.com/finance/ninjacart-raises-145-million-from-flipkart-india-walmart/402500
     title: https://india.entrepreneur.com/finance/ninjacart-raises-145-million-from-flipkart-india-walmart/402500
@@ -192,14 +209,14 @@ sources:
     retrieved: 2026-11-28
   globalventuring-2020-10:
     url: https://globalventuring.com/blog/2020/10/14/ninjacart-puts-away-30m/?format=md
-    title: https://globalventuring.com/blog/2020/10/14/ninjacart-puts-away-30m/?format=md
+    title: Ninjacart puts away $30m
     publisher: Global Venturing
     kind: press
     published: 2020-10-14
     retrieved: 2026-11-28
   inc42-2018-12:
     url: https://inc42.com/buzz/ninjacart-raises-34-6-mn-in-series-b-funding-round-to-fuel-its-expansion-plans
-    title: https://inc42.com/buzz/ninjacart-raises-34-6-mn-in-series-b-funding-round-to-fuel-its-expansion-plans
+    title: Ninjacart Raises $34.6 Mn In Series B Funding Round To Fuel Expansion Plan
     publisher: Inc42
     kind: press
     published: 2018-12-12

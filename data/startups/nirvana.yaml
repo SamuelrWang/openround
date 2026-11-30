@@ -33,6 +33,9 @@ found_via:
     url: https://www.generalcatalyst.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "alt: round Series A amount_usd_m = 25 (old source: https://news.google.com/rss/search?q=Nirvana+Insurance+raises+series); release says $22M Series A, $25M is cumulative total (https://www.prnewswire.com/news-releases/nirvana-insurance-launches-to-aid-imperiled-trucking-industry-with-data-driven-insurance-platform-on-back-of-25-million-from-lightspeed-venture-partners-and-general-catalyst-301488641.html)"
+  - "alt: round Series B date = 2023-10-18 (old source: https://news.google.com/rss/search?q=Nirvana+Insurance+raises+series); TechCrunch dated 2023-10-17"
+  - "note: Series C TechCrunch calls the $830M valuation post-money, not recorded on round (valuation field untouched). Series A participants Spike Lipkin and others not recorded (https://techcrunch.com/2025/03/10/nirvana-keeps-on-truckin-with-80m-at-a-830m-valuation-for-its-ai-powered-insurance/)"
   - "note: Founded year not stated; company about page says first policy sold 2022; Feb 2022 launch release. Not set. Founders Rushil Goel, Abhay Mitra, Alex Carges. (https://www.nirvanatech.com/about)"
   - "note: Headlines state $1.5B valuation; pre/post not stated so not set on round. (https://news.google.com/rss/search?q=Nirvana+Insurance+raises+series)"
   - "note: Headline states $830M valuation; pre/post not stated. Company about page (https://www.nirvanatech.com/about) dates Series C to March 2024; Google News dates are March 2025. Used news dates. (https://news.google.com/rss/search?q=Nirvana+Insurance+raises+series)"
@@ -70,36 +73,45 @@ rounds:
   - round: Series D
     date: 2025-12-18
     amount_usd_m: 100
-    leads: []
-    investors:
+    leads:
       - valor-equity-partners
+    investors:
       - lightspeed-venture-partners
       - general-catalyst
-    source: pr-newswire-2025-12
-    confidence: medium
+    source: nirvana-blog-series-d
+    confidence: high
   - round: Series C
     date: 2025-03-10
     amount_usd_m: 80
-    leads: []
-    investors: []
-    source: pr-newswire-2025-12
-    confidence: medium
-  - round: Series B
-    date: 2023-10-18
-    amount_usd_m: 57
-    leads: []
-    investors: []
-    source: pr-newswire-2025-12
-    confidence: medium
-  - round: Series A
-    date: 2022-02-23
-    amount_usd_m: 25
-    leads: []
+    leads:
+      - general-catalyst
     investors:
       - lightspeed-venture-partners
+      - valor-equity-partners
+    source: techcrunch-2025-03
+    confidence: high
+  - round: Series B
+    date: 2023-10-17
+    amount_usd_m: 57
+    leads:
+      - lightspeed-venture-partners
+    investors:
       - general-catalyst
-    source: pr-newswire-2025-12
-    confidence: medium
+      - valor-equity-partners
+    source: techcrunch-2023-10
+    confidence: high
+  - round: Series A
+    date: 2022-02-23
+    amount_usd_m: 22
+    leads:
+      - lightspeed-venture-partners
+    investors:
+      - general-catalyst
+      - elad-gil
+      - fidji-simo
+      - sam-hodges
+    source: prnewswire-2022-02
+    confidence: high
 sources:
   nirvanatech-com:
     url: https://www.nirvanatech.com/
@@ -119,13 +131,34 @@ sources:
     publisher: The Business Journals
     kind: press
     retrieved: 2026-11-18
-  pr-newswire-2025-12:
-    url: https://news.google.com/rss/search?q=Nirvana+Insurance+raises+series
-    title: Nirvana Raises $100 Million Series D to Further Redefine Trillion-Dollar Industry
-    publisher: PR Newswire
+  nirvana-blog-series-d:
+    url: https://www.nirvanatech.com/blog/series-d
+    title: We've Raised $100M to Accelerate the AI Transformation of Commercial Insurance
+    publisher: Nirvana
     kind: company
     published: 2025-12-18
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  techcrunch-2025-03:
+    url: https://techcrunch.com/2025/03/10/nirvana-keeps-on-truckin-with-80m-at-a-830m-valuation-for-its-ai-powered-insurance/
+    title: "Nirvana keeps on truckin' with $80M at $830M valuation for its AI-powered insurance"
+    publisher: TechCrunch
+    kind: press
+    published: 2025-03-10
+    retrieved: 2026-11-29
+  techcrunch-2023-10:
+    url: https://techcrunch.com/2023/10/17/nirvana-nabs-57m-to-make-ai-inroads-into-commercial-trucking-insurance
+    title: "Nirvana nabs $57M to make AI inroads into commercial trucking insurance"
+    publisher: TechCrunch
+    kind: press
+    published: 2023-10-17
+    retrieved: 2026-11-29
+  prnewswire-2022-02:
+    url: https://www.prnewswire.com/news-releases/nirvana-insurance-launches-to-aid-imperiled-trucking-industry-with-data-driven-insurance-platform-on-back-of-25-million-from-lightspeed-venture-partners-and-general-catalyst-301488641.html
+    title: "Nirvana Insurance launches to aid imperiled trucking industry with data-driven insurance platform on back of $25-million from Lightspeed Venture Partners and General Catalyst"
+    publisher: PR Newswire
+    kind: company
+    published: 2022-02-23
+    retrieved: 2026-11-29
   pulse-2-0:
     url: https://pulse2.com/nirvana-100-million-series-d/
     title: https://pulse2.com/nirvana-100-million-series-d/

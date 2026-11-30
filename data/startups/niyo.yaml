@@ -27,6 +27,11 @@ found_via:
     url: https://www.accel.com/companies
     retrieved: 2026-11-17
 review:
+  - "alt: round 2022-07-20 date = 2022-07-20 (old source: https://news.google.com/rss/search?q=Niyo+raises+funding+goniyo); Entrepreneur India dated 2022-07-19 (https://india.entrepreneur.com/news-and-trends/niyo-raises-30-million-from-multiples-alternate-asset/431697)"
+  - "alt: round Series A leads = [social-capital, js-capital, horizons-ventures], date = 2018-01 (old source: https://inc42.com/buzz/fintech-niyo-solutions-funding); Inc42 names no lead, dated 2018-01-10"
+  - "alt: round Seed 2016-07 label = Seed (old source: https://inc42.com/flash-feed/niyo-solutions-raises-1-mn-prime-venture/); page states no round label, dated 2016-07-19, label Other"
+  - "alt: round Series B leads (old source: https://news.google.com/rss/search?q=Niyo+Vinay+Bagri+founded) unchanged; TechCrunch names no lead, Inc42 headline names Horizons Ventures and Tencent as leads (https://inc42.com/buzz/neo-banking-app-niyo-raises-thiry-five-mn-funding-led-by-tencent-horizons-ventures)"
+  - "note: added Series C $100M 2022-02-24 (Accel, Lightrock India lead), missing from file (https://prnewswire.com/news-releases/niyo-raises-us100-million-in-series-c-round-led-by-accel-and-lightrock-301489523.html)"
   - one_liner_from_directory
   - "note: Founded year not found. Moneycontrol 2022 headline reports talks to raise $100-150M, unconfirmed. (https://news.google.com/rss/search?q=Niyo+Vinay+Bagri+founded)"
   - "note: Round name not stated. (https://news.google.com/rss/search?q=Niyo+raises+funding+goniyo)"
@@ -51,41 +56,54 @@ people:
     confidence: medium
 rounds:
   - round: Other
-    date: 2022-07-20
+    date: 2022-07-19
     amount_usd_m: 30
     leads: []
     investors:
       - multiples
-    source: techstory-2022-07
-    confidence: medium
+    source: entrepreneur-india-2022-07
+    confidence: high
+  - round: Series C
+    date: 2022-02-24
+    amount_usd_m: 100
+    leads:
+      - accel
+      - lightrock-india
+    investors:
+      - beams-fintech-fund
+      - prime-venture-partners
+      - js-capital
+    source: prnewswire-2022-02
+    confidence: high
   - round: Series B
     date: 2019-07-09
     amount_usd_m: 35
     leads:
       - horizons-ventures
       - tencent
-    investors: []
-    source: yourstory-2019-07
-    confidence: medium
+    investors:
+      - js-capital
+    source: inc42-2019-07
+    confidence: high
   - round: Series A
-    date: 2018-01
+    date: 2018-01-10
     amount_usd_m: 13.2
-    leads:
+    leads: []
+    investors:
       - social-capital
       - js-capital
       - horizons-ventures
-    investors:
       - prime-venture-partners
     source: inc42
-    confidence: medium
-  - round: Seed
-    date: 2016-07
+    confidence: high
+  - round: Other
+    date: 2016-07-19
     amount_usd_m: 1
     leads: []
     investors:
       - prime-venture-partners
     source: inc42-2
-    confidence: medium
+    confidence: high
 sources:
   accel-com:
     url: https://accel.com/companies/niyo
@@ -99,20 +117,27 @@ sources:
     publisher: Accel
     kind: database
     retrieved: 2026-11-18
-  techstory-2022-07:
-    url: https://news.google.com/rss/search?q=Niyo+raises+funding+goniyo
-    title: Neobanking startup Niyo raises $30 million from PE firm Multiples!
-    publisher: TechStory
+  entrepreneur-india-2022-07:
+    url: https://india.entrepreneur.com/news-and-trends/niyo-raises-30-million-from-multiples-alternate-asset/431697
+    title: Niyo Raises $30 Million From Multiples Alternate Asset Management
+    publisher: Entrepreneur India
     kind: press
-    published: 2022-07-20
-    retrieved: 2026-11-18
-  yourstory-2019-07:
-    url: https://news.google.com/rss/search?q=Niyo+Vinay+Bagri+founded
-    title: "[Funding alert] Neo-banking fintech startup, NiYO raises $35M in Series B led by Horizons Ventures, Tencent"
-    publisher: YourStory
+    published: 2022-07-19
+    retrieved: 2026-11-29
+  prnewswire-2022-02:
+    url: https://prnewswire.com/news-releases/niyo-raises-us100-million-in-series-c-round-led-by-accel-and-lightrock-301489523.html
+    title: Niyo raises US$100 million in Series C round led by Accel and Lightrock
+    publisher: PR Newswire
+    kind: company
+    published: 2022-02-24
+    retrieved: 2026-11-29
+  inc42-2019-07:
+    url: https://inc42.com/buzz/neo-banking-app-niyo-raises-thiry-five-mn-funding-led-by-tencent-horizons-ventures
+    title: Tencent, Horizons Ventures Lead $35 Mn Round In Neo-Banking Startup NiYO
+    publisher: Inc42
     kind: press
     published: 2019-07-09
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   niyo:
     url: https://goniyo.com/investor-relations
     title: https://goniyo.com/investor-relations
@@ -130,10 +155,12 @@ sources:
     title: Fintech Startup NiYO Solutions Picks Up $13.2 Mn Series A Funding
     publisher: Inc42
     kind: press
-    retrieved: 2026-11-18
+    published: 2018-01-10
+    retrieved: 2026-11-29
   inc42-2:
     url: https://inc42.com/flash-feed/niyo-solutions-raises-1-mn-prime-venture/
     title: Fintech Startup NiYO Solutions Raises $1 Mn From Prime Venture Partners
     publisher: Inc42
     kind: press
-    retrieved: 2026-11-18
+    published: 2016-07-19
+    retrieved: 2026-11-29

@@ -34,6 +34,10 @@ found_via:
     url: https://www.abstract.com/companies-list/
     retrieved: 2026-11-17
 review:
+  - "alt: round Series C 2024-11-21 investors = [avenir-growth, headline, abstract-ventures, canaan-partners] (old source: https://news.google.com/rss/search?q=Nivoda+raised+funding); National Jeweler dated 2024-11-27 names only Northzone as lead, other investors moved to the Series B they belong to (https://nationaljeweler.com/articles/13444-nivoda-secures-additional-funding)"
+  - "alt: round Debt 2025-09-30 $60M i80-group and duplicate Other 2025-09-30 $60M (old sources: CB Insights database, https://news.google.com/rss/search?q=Nivoda+raised+funding); merged into one round, BM Magazine dated 2025-10-01 calls it a financing facility (embedded trade credit), not debt/loan, so label Other (https://bmmagazine.co.uk/get-funded/nivoda-60m-financing-facility/)"
+  - "alt: round Series A date = 2023-05-26, label = Other (old source: https://news.google.com/rss/search?q=Nivoda+raised+funding); Pulse 2.0 dated 2023-05-22 states Series A (https://pulse2.com/nivoda-11-million-funding/)"
+  - "note: added Series B $30M 2024-05-01 led by Avenir Growth, missing from file; company page dates it 05/08/2024 (format ambiguous) so Nordic9 date used (https://nordic9.com/news/nivoda-raised-a-total-of-30m-in-series-a-funding-led-by-avenir-growth-joined-by-insiders-headline-abstract-ventures-and-canaan-ventures/)"
   - category_unsure
   - one_liner_from_directory
   - "note: Amount reported as £41M / ~£40M / €48.4M (EU-Startups); no USD figure on the pages seen (https://news.google.com/rss/search?q=Nivoda+raised+funding)"
@@ -62,40 +66,44 @@ people:
     confidence: medium
 rounds:
   - round: Other
-    date: 2025-09-30
-    amount_usd_m: 60
-    leads: []
-    investors: []
-    source: uk-tech-investment-news-2024-11
-    confidence: medium
-  - round: Debt
-    date: 2025-09-30
+    date: 2025-10-01
     amount_usd_m: 60
     leads: []
     investors:
       - i80-group
-    source: cb-insights
-    confidence: medium
+    source: bm-magazine-2025-10
+    confidence: high
   - round: Series C
-    date: 2024-11-21
+    date: 2024-11-27
     leads:
       - northzone
-    investors:
+    investors: []
+    source: national-jeweler
+    confidence: high
+    amount_usd_m: 51
+  - round: Series B
+    date: 2024-05-01
+    amount_usd_m: 30
+    leads:
       - avenir-growth
+    investors:
       - headline
       - abstract-ventures
       - canaan-partners
-    source: national-jeweler
-    confidence: medium
-    amount_usd_m: 51
-  - round: Other
-    date: 2023-05-26
+    source: nordic9-2024-05
+    confidence: high
+  - round: Series A
+    date: 2023-05-22
     amount_usd_m: 11
     leads:
       - headline
-    investors: []
-    source: uk-tech-investment-news-2024-11
-    confidence: medium
+    investors:
+      - abstract-ventures
+      - entrepreneur-first
+      - operator-partners
+      - riverpark-ventures
+    source: pulse-2-0-2023-05
+    confidence: high
 sources:
   nivoda-com:
     url: https://nivoda.com/
@@ -115,19 +123,27 @@ sources:
     publisher: EU-Startups (Google News headline)
     kind: feed
     retrieved: 2026-11-18
-  uk-tech-investment-news-2024-11:
-    url: https://news.google.com/rss/search?q=Nivoda+raised+funding
-    title: Nivoda secures £41 million Series C investment led by Northzone
-    publisher: UK Tech Investment News
+  bm-magazine-2025-10:
+    url: https://bmmagazine.co.uk/get-funded/nivoda-60m-financing-facility/
+    title: Nivoda secures $60m financing facility to ease jewellery retailers' working capital crunch
+    publisher: BM Magazine
     kind: press
-    published: 2024-11-21
-    retrieved: 2026-11-18
-  cb-insights:
-    url: https://www.cbinsights.com/company/nivoda/financials
-    title: https://www.cbinsights.com/company/nivoda/financials
-    publisher: CB Insights
-    kind: database
-    retrieved: 2026-11-18
+    published: 2025-10-01
+    retrieved: 2026-11-29
+  nordic9-2024-05:
+    url: https://nordic9.com/news/nivoda-raised-a-total-of-30m-in-series-a-funding-led-by-avenir-growth-joined-by-insiders-headline-abstract-ventures-and-canaan-ventures/
+    title: Nivoda raises $30M in Series B funding led by Avenir Growth, with insiders Headline, Abstract Ventures, and Canaan Ventures
+    publisher: Nordic9
+    kind: press
+    published: 2024-05-01
+    retrieved: 2026-11-29
+  pulse-2-0-2023-05:
+    url: https://pulse2.com/nivoda-11-million-funding/
+    title: "Nivoda: Diamond And Jewelry B2B Marketplace Company Secures $11 Million"
+    publisher: Pulse 2.0
+    kind: press
+    published: 2023-05-22
+    retrieved: 2026-11-29
   techweek:
     url: https://techweek.com/?p=34974
     title: https://techweek.com/?p=34974
@@ -136,7 +152,7 @@ sources:
     retrieved: 2026-11-18
   national-jeweler:
     url: https://nationaljeweler.com/articles/13444-nivoda-secures-additional-funding
-    title: https://nationaljeweler.com/articles/13444-nivoda-secures-additional-funding
+    title: Nivoda Secures Additional Funding
     publisher: National Jeweler
     kind: press
     retrieved: 2026-11-26
