@@ -35,6 +35,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "note: Series B $73.5M includes $7M venture debt per TechCrunch; TechCrunch says the round closed June 2022 and was announced 2023-03-01 (date kept as announcement). (https://techcrunch.com/2023/03/01/food-marketplace-shef-series-b)"
+  - "alt: Series B round label = Other (old source: https://news.google.com/rss/search?q=Shef+homemade+food+marketplace+raised)"
   - "note: TechCrunch/AgFunderNews report the March 2023 round as about $75M vs Grocery Dive $73.5M. (https://news.google.com/rss/search?q=Shef+homemade+food+marketplace+raised)"
   - "note: Total conflicts: TechCrunch says more than $100M; Clay $109.3M; ZoomInfo $93.5M. No valuation disclosed (Clay). (https://clay.com/dossier/shef-funding)"
 field_sources:
@@ -51,27 +53,37 @@ people:
     source: y-combinator
     confidence: medium
 rounds:
-  - round: Other
+  - round: Series B
     date: 2023-03-01
     amount_usd_m: 73.5
-    leads: []
-    investors: []
-    source: pr-newswire-2020-08
-    confidence: medium
+    leads:
+      - crv
+    investors:
+      - andreessen-horowitz
+      - amex-ventures
+    source: techcrunch-shef-2023-03
+    confidence: high
   - round: Series A
     date: 2021-06-02
     amount_usd_m: 20
-    leads: []
-    investors: []
-    source: pr-newswire-2020-08
-    confidence: medium
+    leads:
+      - andreessen-horowitz
+    investors:
+      - y-combinator
+      - craft-ventures
+      - m13
+    source: techcrunch-shef-2021-06
+    confidence: high
   - round: Seed
     date: 2020-08-20
     amount_usd_m: 8.8
     leads: []
-    investors: []
+    investors:
+      - y-combinator
+      - craft-ventures
+      - m13
     source: pr-newswire-2020-08
-    confidence: medium
+    confidence: high
 programs:
   - program: y-combinator
     batch: W19
@@ -92,12 +104,26 @@ sources:
     kind: database
     retrieved: 2026-11-18
   pr-newswire-2020-08:
-    url: https://news.google.com/rss/search?q=Shef+homemade+food+marketplace+raised
+    url: https://prnewswire.com/news-releases/shef-raises-8-8m-to-help-talented-cooks-make-a-meaningful-income-by-selling-homemade-food-to-their-communities-301116038.html
     title: Shef Raises $8.8M to Help Talented Cooks Make a Meaningful Income by Selling Homemade Food to Their Communities
     publisher: PR Newswire
     kind: press
     published: 2020-08-20
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  techcrunch-shef-2021-06:
+    url: https://techcrunch.com/2021/06/02/shef-raises-20m-to-expand-its-homemade-meal-delivery-marketplace
+    title: Shef raises $20M to expand its homemade meal delivery marketplace
+    publisher: TechCrunch
+    kind: press
+    published: 2021-06-02
+    retrieved: 2026-11-29
+  techcrunch-shef-2023-03:
+    url: https://techcrunch.com/2023/03/01/food-marketplace-shef-series-b
+    title: Culinary marketplace Shef whips up nationwide expansion with new funding, growth ingredients
+    publisher: TechCrunch
+    kind: press
+    published: 2023-03-01
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/shef/financials
     title: https://www.cbinsights.com/company/shef/financials

@@ -31,6 +31,9 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_from_directory
+  - "alt: Series A date = 2022-11-01 (old source: https://news.google.com/rss/search?q=ShopMy+raises); PR Newswire release dated 2022-11-15"
+  - "note: 2024 round page also names Jennifer Fleiss (Rent the Runway co-founder); not linked to data/people/jenny-fleiss, left off. 2024 round label not stated by page, kept Other. (https://techcrunch.com/2024/03/14/shopmy-influencer-marketing-platform-lands-18-5-million-funding-round)"
+  - "note: Series C page also names Raissa Gerona, Alex Mondre, Aimee Song and Jacopo Moschin as strategic investors; not added. (https://pulse2.com/shopmy-70-million-at-1-5-billion-valuation-raised-for-expanding-curated-commerce-infrastructure-for-premium-brands)"
   - "note: Valuation $1.5B headline gives no pre/post; basis 'post' not stated by source. (https://news.google.com/rss/search?q=ShopMy+raises)"
   - "note: citybiz headline attributes ShopMy backers Inspired Capital and AlleyCorp (Jan 2025). (https://news.google.com/rss/search?q=ShopMy+raises)"
   - "note: shopmy.us pages returned no content to fetch; no founders, founded year or HQ confirmed. Left empty. (https://shopmy.us/)"
@@ -61,42 +64,51 @@ people:
     source: yespress
     confidence: medium
 rounds:
-  - round: Other
+  - round: Series C
     date: 2025-10-22
     amount_usd_m: 70
-    leads: []
-    investors:
+    leads:
       - avenir-growth
+    investors:
       - bain-capital-ventures
       - bessemer-venture-partners
       - menlo-ventures
       - sofia-richie
       - gregg-renfrew
-    source: wwd-2022-11
-    confidence: medium
-  - round: Other
+    source: pulse-2-0
+    confidence: high
+  - round: Series B
     date: 2025-01-24
     amount_usd_m: 77.5
-    leads: []
+    leads:
+      - bessemer-venture-partners
+      - bain-capital-ventures
     investors:
+      - menlo-ventures
       - inspired-capital
       - alleycorp
-    source: wwd-2022-11
-    confidence: medium
+    source: prnewswire-shopmy-series-b
+    confidence: high
   - round: Other
     date: 2024-03-14
     amount_usd_m: 18.5
-    leads: []
-    investors: []
-    source: wwd-2022-11
-    confidence: medium
+    leads:
+      - inspired-capital
+    investors:
+      - alleycorp
+      - scott-belsky
+      - rand-currier
+    source: techcrunch-shopmy-2024-03
+    confidence: high
   - round: Series A
-    date: 2022-11-01
+    date: 2022-11-15
     amount_usd_m: 8
-    leads: []
-    investors: []
-    source: wwd-2022-11
-    confidence: medium
+    leads:
+      - rand-currier
+    investors:
+      - justin-kan
+    source: prnewswire-shopmy-series-a-2022
+    confidence: high
 sources:
   news-crunchbase-com:
     url: https://news.crunchbase.com/venture/biggest-funding-rounds-anthropic-sierra/
@@ -104,19 +116,34 @@ sources:
     publisher: news.crunchbase.com
     kind: database
     retrieved: 2026-11-18
-  wwd-2022-11:
-    url: https://news.google.com/rss/search?q=ShopMy+raises
-    title: Affiliate Marketing Platform ShopMy Raises $8 Million in Series A Funding
-    publisher: WWD
+  prnewswire-shopmy-series-a-2022:
+    url: https://www.prnewswire.com/news-releases/shopmy-shelf-closes-8m-in-series-a-funding-and-rebrands-to-shopmy-301677466.html
+    title: ShopMy Shelf Closes $8M in Series A Funding and Rebrands to ShopMy
+    publisher: PR Newswire
     kind: press
-    published: 2022-11-01
-    retrieved: 2026-11-18
+    published: 2022-11-15
+    retrieved: 2026-11-29
+  techcrunch-shopmy-2024-03:
+    url: https://techcrunch.com/2024/03/14/shopmy-influencer-marketing-platform-lands-18-5-million-funding-round
+    title: ShopMy lands $18.5M to help influencers earn more money from promoting products
+    publisher: TechCrunch
+    kind: press
+    published: 2024-03-14
+    retrieved: 2026-11-29
+  prnewswire-shopmy-series-b:
+    url: https://prnewswire.com/news-releases/creator-marketing-platform-shopmy-raises-77-5m-to-pioneer-performance-first-approach-302359607.html
+    title: Creator Marketing Platform ShopMy Raises $77.5M to Pioneer Performance-First Approach
+    publisher: PR Newswire
+    kind: press
+    published: 2025-01-24
+    retrieved: 2026-11-29
   pulse-2-0:
     url: https://pulse2.com/shopmy-70-million-at-1-5-billion-valuation-raised-for-expanding-curated-commerce-infrastructure-for-premium-brands
-    title: https://pulse2.com/shopmy-70-million-at-1-5-billion-valuation-raised-for-expanding-curated-commerce-infrastructure-for-premium-brands
+    title: "ShopMy: $70 Million At $1.5 Billion Valuation Raised For Expanding Curated Commerce Infrastructure For Premium Brands"
     publisher: Pulse 2.0
     kind: press
-    retrieved: 2026-11-18
+    published: 2025-10-22
+    retrieved: 2026-11-29
   fortune:
     url: https://fortune.com/2026/05/04/shopmy-unicorn-shopping-fashion-influencers-retail-tiffany-lopinsky/
     title: https://fortune.com/2026/05/04/shopmy-unicorn-shopping-fashion-influencers-retail-tiffany-lopinsky/

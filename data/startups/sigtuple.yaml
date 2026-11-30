@@ -25,6 +25,7 @@ found_via:
     url: https://www.accel.com/companies
     retrieved: 2026-11-17
 review:
+  - "alt: 2018 round label = Other, date = 2018-06 (old source: https://news.google.com/rss/search?q=SigTuple+raised); Inc42 page says Series B, 26 June 2018. Page says 'IDG Ventures'; recorded as idg-ventures-india (assumption, not stated on page). VH Capital and Trifecta venture debt not added."
   - "note: Founding year not found on any opened page. 2018 $19M headline names Accel and IDG; IDG recorded as 'IDG Ventures India' is an assumption of the headline's 'IDG' - verify at merge. (https://news.google.com/rss/search?q=SigTuple+raised)"
   - "note: Company page says founded 2015, i.e. before the 2016 inclusion cutoff; recorded as a sourced fact. (https://sigtuple.com/about/)"
   - "note: 2018 Series B $19M (Accel, IDG, Axilor, Binny Bansal, Endiya, Pi Ventures, Venture Highway) and a March 2023 $4.3M Series C led by Endiya and Accel seen only in search snippets, not opened; existing 2018 record kept as Other. (https://inc42.com/buzz/sigtuple-raises-series-c-round-binny-bansal-to-join-board)"
@@ -81,15 +82,19 @@ rounds:
       - trifecta-capital
     source: inc42-2019-04
     confidence: high
-  - round: Other
-    date: 2018-06
+  - round: Series B
+    date: 2018-06-26
     amount_usd_m: 19
-    leads: []
-    investors:
+    leads:
       - accel
-      - idg-ventures-india
-    source: livemint
-    confidence: medium
+      - idg-ventures
+    investors:
+      - endiya-partners
+      - pi-ventures
+      - binny-bansal
+      - axilor-ventures
+    source: inc42-2018-06
+    confidence: high
 sources:
   sigtuple-com:
     url: https://sigtuple.com/
@@ -103,12 +108,13 @@ sources:
     publisher: SigTuple
     kind: company
     retrieved: 2026-11-18
-  livemint:
-    url: https://news.google.com/rss/search?q=SigTuple+raised
-    title: SigTuple raises $19 million from Accel, IDG, others
-    publisher: Livemint
+  inc42-2018-06:
+    url: https://inc42.com/buzz/sigtuple-raises-19-mn-in-series-b-funding-led-by-accel-and-idg-ventures/
+    title: SigTuple Raises $19 Mn Series B Funding From Accel and IDG Ventures
+    publisher: Inc42
     kind: press
-    retrieved: 2026-11-18
+    published: 2018-06-26
+    retrieved: 2026-11-29
   entrackr-2024-08:
     url: https://entrackr.com/2024/08/sigtuple-raises-4-mn-in-extended-series-c-led-by-sidbi-venture
     title: SigTuple raises $4 Mn in extended Series C led by SIDBI Venture

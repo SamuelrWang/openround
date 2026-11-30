@@ -34,6 +34,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "note: removed Other 2026-03 $20M round (Samuel 2026-11-29): same $20M Cathay-led raise announced July 2020 (Cathay page dateline July 23, 2020); no 2026 page found."
+  - "note: 2020 round page also names Kauffman Fellows as new investor; no data/investors file, left off. Series C valuation of $1B stated without pre/post, not set on round. (https://medcitynews.com/2021/01/insurtech-startup-sidecar-healths-valuation-hits-1b/)"
   - "note: Wikipedia (El Segundo, CA) says the Jan 2021 Series C valued the company at about $1B (no pre/post stated); 2020 round per Wikipedia included Comcast Ventures. Sidecar's own about page does not state a founding year. (https://en.wikipedia.org/wiki/Sidecar_Health)"
   - "note: Total conflict: PitchBook $426M; Forge Global $540.9M (unconfirmed Series E 2026). (https://pitchbook.com/profiles/company/227392-21)"
 field_sources:
@@ -55,38 +57,46 @@ people:
     source: sidecar-health
     confidence: high
 rounds:
-  - round: Other
-    date: 2026-03
-    amount_usd_m: 20
-    leads: []
-    investors:
-      - cathay-capital
-    source: mobihealthnews
-    confidence: medium
   - round: Series D
-    date: 2024-06
+    date: 2024-06-26
     amount_usd_m: 165
     leads:
       - koch-disruptive-technologies
-    investors: []
-    source: mobihealthnews
+    investors:
+      - greatpoint-ventures
+      - bond
+      - cathay-innovation
+      - drive-capital
+      - duke-university
+      - menlo-ventures
+      - morpheus-ventures
+    source: prnewswire-sidecar-series-d
     confidence: high
   - round: Series C
-    date: 2021-01
+    date: 2021-01-26
     amount_usd_m: 125
     leads:
       - drive-capital
-    investors: []
-    source: mobihealthnews
-    confidence: medium
+    investors:
+      - bond
+      - tiger-global
+      - menlo-ventures
+      - cathay-innovation
+      - greatpoint-ventures
+    source: medcitynews-sidecar-2021-01
+    confidence: high
   - round: Other
-    date: 2020-07
+    date: 2020-07-23
     amount_usd_m: 20
-    leads: []
+    leads:
+      - cathay-innovation
     investors:
       - comcast-ventures
-    source: mobihealthnews
-    confidence: medium
+      - anne-wojcicki
+      - greatpoint-ventures
+      - morpheus-ventures
+    source: cathay-sidecar-2020-07
+    confidence: high
 sources:
   sidecarhealth-com:
     url: https://www.sidecarhealth.com/
@@ -106,12 +116,27 @@ sources:
     publisher: Wikipedia
     kind: database
     retrieved: 2026-11-18
-  mobihealthnews:
-    url: https://news.google.com/rss/search?q=Sidecar+Health+raised
-    title: Insurance startup Sidecar Health closes $20M for point-of-service payments
-    publisher: MobiHealthNews
+  prnewswire-sidecar-series-d:
+    url: https://prnewswire.com/news-releases/sidecar-health-selects-koch-disruptive-technologies-to-lead-165m-series-d-financing-302182509.html
+    title: Sidecar Health Selects Koch Disruptive Technologies to lead $165M Series D Financing
+    publisher: PR Newswire
     kind: press
-    retrieved: 2026-11-18
+    published: 2024-06-26
+    retrieved: 2026-11-29
+  medcitynews-sidecar-2021-01:
+    url: https://medcitynews.com/2021/01/insurtech-startup-sidecar-healths-valuation-hits-1b/
+    title: Insurtech startup Sidecar Health's valuation hits $1B
+    publisher: MedCity News
+    kind: press
+    published: 2021-01-26
+    retrieved: 2026-11-29
+  cathay-sidecar-2020-07:
+    url: http://www.cathaycapital.com/sidecar-health-raises-20-million-to-provide-transparency-and-consumer-choice-to-health-insurance
+    title: Sidecar Health Raises $20 Million to Provide Transparency and Consumer Choice to Health Insurance
+    publisher: Cathay Capital
+    kind: company
+    published: 2020-07-23
+    retrieved: 2026-11-29
   business-wire:
     url: https://www.businesswire.com/news/home/20210126005709/en/Sidecar-Health-Raises-125-Million-to-Scale-“Cash-Price”-Health-Insurance-Offering
     title: https://www.businesswire.com/news/home/20210126005709/en/Sidecar-Health-Raises-125-Million-to-Scale-“Cash-Price”-Health-Insurance-Offering
