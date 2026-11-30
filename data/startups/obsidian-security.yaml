@@ -39,6 +39,10 @@ found_via:
     url: https://www.ivp.com/portfolio/
     retrieved: 2026-11-17
 review:
+  - "note: removed Other 2017-06-08 $9.5M duplicate round (Samuel 2026-11-29): same raise as the Series A; only source was a Google News search."
+  - "alt: Series D valuation_basis = post, leads = [] (old source: https://news.google.com/rss/search?q=%22Obsidian+Security%22+raised); Pulse 2.0 gives $1.1B valuation without pre/post, so round valuation dropped (company valuation_usd_m kept)."
+  - "alt: Series A leads = greylock (old source: https://www.cyberscoop.com/obsidian-security-series-a-round-cylance-carbon-black/); article names Greylock as investor without saying lead."
+  - "alt: Other 2022-04-22 $90M round relabelled Series C dated 2022-04-14 (old source: https://news.google.com/rss/search?q=%22Obsidian+Security%22+raised)"
   - "note: $1.1B valuation stated without pre/post (SecurityWeek, Unite.AI, Reuters headlines, 2026-08-04); left off round. Investors not seen. (https://news.google.com/rss/search?q=%22Obsidian+Security%22+raised)"
   - "note: Founded year and HQ not stated on opened pages; timeline starts 2021 but is not a founding date. Page names only one co-founder. (https://www.obsidiansecurity.com/company)"
   - "note: $1.1B valuation reported without pre/post basis; lifetime raise reported above $200M. HQ Palo Alto per press release; Raising.fi says NYC. (https://pulse2.com/obsidian-security-raises-85-million-series-d-at-1-1-billion-valuation/)"
@@ -76,35 +80,32 @@ rounds:
   - round: Series D
     date: 2026-08-04
     amount_usd_m: 85
-    leads: []
-    investors:
+    leads:
       - crescent-cove
+    investors:
       - greylock
       - menlo-ventures
-    source: orange-county-register
+    source: pulse-2-0-series-d
     confidence: medium
-    valuation_usd_m: 1100
-    valuation_basis: post
-  - round: Other
-    date: 2022-04-22
+  - round: Series C
+    date: 2022-04-14
     amount_usd_m: 90
-    leads: []
-    investors: []
-    source: orange-county-register
-    confidence: medium
-  - round: Other
-    date: 2017-06-08
-    amount_usd_m: 9.5
-    leads: []
-    investors: []
-    source: orange-county-register
+    leads:
+      - menlo-ventures
+      - norwest-venture-partners
+      - ivp
+    investors:
+      - greylock
+      - wing-venture-capital
+      - gv
+    source: helpnetsecurity-2022-04
     confidence: medium
   - round: Series A
     date: 2017-06-08
     amount_usd_m: 9.5
-    leads:
+    leads: []
+    investors:
       - greylock
-    investors: []
     source: cyberscoop
     confidence: medium
 sources:
@@ -120,12 +121,20 @@ sources:
     publisher: Obsidian Security
     kind: company
     retrieved: 2026-11-18
-  orange-county-register:
-    url: https://news.google.com/rss/search?q=%22Obsidian+Security%22+raised
-    title: Former Cylance execs create Obsidian Security, raise $9.5 million
-    publisher: Orange County Register
+  pulse-2-0-series-d:
+    url: https://pulse2.com/obsidian-security-raises-85-million-series-d-at-1-1-billion-valuation/
+    title: Obsidian Security Raises $85 Million Series D At $1.1 Billion Valuation
+    publisher: Pulse 2.0
     kind: press
-    retrieved: 2026-11-18
+    published: 2026-08-04
+    retrieved: 2026-11-29
+  helpnetsecurity-2022-04:
+    url: https://www.helpnetsecurity.com/2022/04/15/obsidian-security-financing/
+    title: Obsidian Security raises $90 million to help businesses reduce SaaS security risk
+    publisher: Help Net Security
+    kind: press
+    published: 2022-04-15
+    retrieved: 2026-11-29
   cyberscoop:
     url: https://www.cyberscoop.com/obsidian-security-series-a-round-cylance-carbon-black/
     title: https://www.cyberscoop.com/obsidian-security-series-a-round-cylance-carbon-black/

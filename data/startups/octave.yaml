@@ -33,7 +33,9 @@ review:
   - "note: Founded year not found; findoctave.com/about returned 403."
   - "note: Site returned 403; founders/founded/HQ not found; no search budget. (https://www.findoctave.com/)"
   - "note: Totals disagree: HLTH/MobiHealthNews $86M, CB Insights $88M, Employbl about $91M. (https://www.cbinsights.com/company/octave)"
-  - "note: CB Insights lists a $5M Series C-II on 2024-02-08 (already in record). (https://www.cbinsights.com/company/octave/financials)"
+  - "note: removed Other 2024-02-29 $5M round (Samuel 2026-11-29): only source was a Google News search; CB Insights lists a $5M Series C-II on 2024-02-08, a tracker only, no opened article confirmed it."
+  - "alt: Series A date = 2020 (old source: https://news.crunchbase.com/startups/octave-raises-11m-series-a-to-make-mental-health-care-more-accessible/); article dated 2019-10-22."
+  - "alt: Series C leads = cigna (old source: https://news.google.com/rss/search?q=Octave+mental+health+therapy+raises); PR Newswire names Cigna Ventures as lead."
   - "note: Founded 2018 per a financial profile snippet (MarketScreener); directories also list Hiren Tank and William Smith as founders, not used. (https://in.marketscreener.com/insider/SARAH-GUNDLE-A2SBLH/)"
   - "note: CB Insights lists $88M over seven rounds incl. $5M Feb 2024. No valuation found. (https://www.cbinsights.com/company/octave/financials)"
   - "note: Could not read findoctave.com (403); no company LinkedIn/X found from its own site. (https://www.findoctave.com/)"
@@ -49,41 +51,41 @@ people:
     source: fast-company
     confidence: medium
 rounds:
-  - round: Other
-    date: 2024-02-29
-    amount_usd_m: 5
-    leads: []
-    investors: []
-    source: behavioral-health-business-2023-06
-    confidence: medium
   - round: Series C
     date: 2023-06-15
     amount_usd_m: 52
     leads:
-      - cigna
+      - cigna-ventures
       - novo-holdings
       - avidity-partners
     investors:
-      - cigna-ventures
       - health-velocity-capital
       - greycroft
       - felicis
       - company-ventures
       - obvious-ventures
-    source: behavioral-health-business-2023-06
+    source: prnewswire-2023-06
     confidence: medium
   - round: Series B
-    date: 2021-05
+    date: 2021-05-25
     amount_usd_m: 20
-    leads: []
-    investors: []
-    source: octave-2021-05
+    leads:
+      - health-velocity-capital
+    investors:
+      - cigna-ventures
+      - greycroft
+      - obvious-ventures
+      - company-ventures
+      - felicis
+    source: prnewswire-2021-05
     confidence: high
   - round: Series A
-    date: "2020"
+    date: 2019-10-22
     amount_usd_m: 11
-    leads: []
-    investors: []
+    leads:
+      - greycroft
+    investors:
+      - obvious-ventures
     source: crunchbase-news
     confidence: medium
 sources:
@@ -93,25 +95,25 @@ sources:
     publisher: findoctave.com
     kind: company
     retrieved: 2026-11-18
-  behavioral-health-business-2023-06:
-    url: https://news.google.com/rss/search?q=Octave+mental+health+therapy+raises
-    title: Cigna, Novo Holdings, Avidity Partners Lead Hybrid Behavioral Health Startup Octave's $52M Series C
-    publisher: Behavioral Health Business
+  prnewswire-2023-06:
+    url: https://www.prnewswire.com/news-releases/octave-raises-52m-in-series-c-funding-to-expand-in-network-mental-health-301851235.html
+    title: Octave Raises $52M in Series C Funding to Expand In-Network Mental Health
+    publisher: PR Newswire
     kind: press
     published: 2023-06-15
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  prnewswire-2021-05:
+    url: https://prnewswire.com/news-releases/octave-secures-20-million-in-series-b-funding-to-expand-mental-healthcare-access-301298151.html
+    title: Octave Secures $20 Million in Series B Funding to Expand Mental Healthcare Access
+    publisher: PR Newswire
+    kind: press
+    published: 2021-05-25
+    retrieved: 2026-11-29
   octave:
     url: https://blog.findoctave.com/blog/octave-raises-52m-in-series-c-funding-to-expand-in-network-mental-health
     title: https://blog.findoctave.com/blog/octave-raises-52m-in-series-c-funding-to-expand-in-network-mental-health
     publisher: Octave
     kind: company
-    retrieved: 2026-11-18
-  octave-2021-05:
-    url: https://www.findoctave.com/blog/octave-updates/octave-secures-20-million-in-series-b-funding-to-expand-mental-healthcare-access
-    title: Octave Secures $20 Million in Series B Funding
-    publisher: Octave
-    kind: company
-    published: 2021-05-25
     retrieved: 2026-11-18
   crunchbase-news:
     url: https://news.crunchbase.com/startups/octave-raises-11m-series-a-to-make-mental-health-care-more-accessible/

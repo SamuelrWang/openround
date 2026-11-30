@@ -28,7 +28,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
-  - "note: Round name not stated. (https://news.google.com/rss/search?q=OkCredit+raises+funding)"
+  - "alt: round 2019-09-13 label = Other, leads = [] (old source: https://news.google.com/rss/search?q=OkCredit+raises+funding); TechCrunch dated 2019-09-12 calls it Series B led by Lightspeed and Tiger Global."
+  - "alt: round 2019-06-11 label = Seed, leads = [] (old source: https://news.google.com/rss/search?q=OkCredit+raises+funding); Inc42 calls it Series A led by Tiger Global. Morningside Venture Capital named as participant but left off (no matching investor file)."
   - "note: Total conflicts: Caplight $80.6M (https://www.caplight.com/company/okcredit), Clay $84.2M (https://clay.com/dossier/okcredit-funding). No confirmed valuation; Dealroom shows $268M unlabelled (https://dealroom.co/companies/okcredit-in/). (https://techcrunch.com/?p=1881217)"
 field_sources:
   founded: y-combinator
@@ -54,23 +55,25 @@ people:
     source: y-combinator
     confidence: high
 rounds:
-  - round: Other
-    date: 2019-09-13
+  - round: Series B
+    date: 2019-09-12
     amount_usd_m: 67
-    leads: []
-    investors:
+    leads:
       - lightspeed-venture-partners
       - tiger-global
-    source: elets-bfsi-2019-09
+    investors: []
+    source: techcrunch
     confidence: medium
-  - round: Seed
+  - round: Series A
     date: 2019-06-11
     amount_usd_m: 15.5
-    leads: []
-    investors:
+    leads:
       - tiger-global
+    investors:
+      - lightspeed-india
+      - venture-highway
       - y-combinator
-    source: elets-bfsi-2019-09
+    source: inc42-2019-06
     confidence: medium
 programs:
   - program: y-combinator
@@ -96,19 +99,20 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  elets-bfsi-2019-09:
-    url: https://news.google.com/rss/search?q=OkCredit+raises+funding
-    title: OkCredit raises USD 67 Million funding from Lightspeed, Tiger Global
-    publisher: Elets BFSI
+  inc42-2019-06:
+    url: https://inc42.com/buzz/okcredit-raises-15-5-mn-from-tiger-global-y-combinator-and-others
+    title: OkCredit Raises $15.5 Mn From Tiger Global, Y Combinator And Others
+    publisher: Inc42
     kind: press
-    published: 2019-09-13
-    retrieved: 2026-11-18
+    published: 2019-06-11
+    retrieved: 2026-11-29
   techcrunch:
     url: https://techcrunch.com/?p=1881217
-    title: https://techcrunch.com/?p=1881217
+    title: India's OkCredit raises $67M to help small merchants digitize their bookkeeping
     publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-19
+    published: 2019-09-12
+    retrieved: 2026-11-29
   okcredit:
     url: https://okcredit.in
     title: https://okcredit.in

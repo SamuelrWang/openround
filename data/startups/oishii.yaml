@@ -31,6 +31,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "alt: 2021 round label = Other, date = 2021-03-10, leads = [] (old source: https://news.google.com/rss/search?q=Oishii+strawberries+raised); AgFunderNews dated 2021-03-11 calls it Series A led by Mirai Creation Fund."
+  - "note: Series B 2024-11-20: Fortune names NTT as round lead; Food Dive (2024-11-25) names Resilience Reserve as lead of the extra $16M tranche. Series C: SPARX Asset Management lead per Pulse 2.0."
   - "note: Series B first reported Feb 27 2024 at $134M (AgFunderNews); extended to $150M total Nov 2024. Recorded as one round at the final $150M. (https://news.google.com/rss/search?q=Oishii+strawberries+raised)"
   - "note: Leads/investors not named in any page opened; PR Newswire release URL guess returned 404. (https://news.google.com/rss/search?q=Oishii+strawberries+raised)"
   - "note: 2021 round label not stated in headline; recorded as Other. (https://news.google.com/rss/search?q=Oishii+strawberries+raised)"
@@ -58,38 +60,38 @@ rounds:
   - round: Series C
     date: 2026-05-13
     amount_usd_m: 150
-    leads: []
-    investors:
+    leads:
       - sparx-asset-management
+    investors:
       - nomura-real-estate-development
       - misumi-group
       - mizuho-bank
-    source: food-dive-via-google-news-rss-2021-03
+    source: pulse-2-0-2026-05
     confidence: medium
   - round: Series B
     date: 2024-11-20
     amount_usd_m: 150
-    leads: []
-    investors:
+    leads:
       - ntt
+    investors:
       - resilience-reserve
       - miyako-capital
       - bloom8
       - mcwin-capital-partners
       - mizuho-bank
       - yaskawa-electric-corporation
-    source: food-dive-via-google-news-rss-2021-03
+    source: fortune-2024-11
     confidence: medium
-  - round: Other
-    date: 2021-03-10
+  - round: Series A
+    date: 2021-03-11
     amount_usd_m: 50
-    leads: []
-    investors:
+    leads:
       - mirai-creation-fund
+    investors:
       - sony-innovation-fund
       - pksha-technology
       - social-starts
-    source: food-dive-via-google-news-rss-2021-03
+    source: agfundernews-2021-03
     confidence: medium
 sources:
   oishii-com:
@@ -110,16 +112,23 @@ sources:
     publisher: Oishii
     kind: company
     retrieved: 2026-11-18
-  food-dive-via-google-news-rss-2021-03:
-    url: https://news.google.com/rss/search?q=Oishii+strawberries+raised
-    title: Vertical farming startup Oishii raises $50M to grow strawberries
-    publisher: Food Dive (via Google News RSS)
+  agfundernews-2021-03:
+    url: https://agfundernews.com/oishii-vertical-farming-startup-raises-50m-for-bee-assisted-carbon-neutral-strawberry-cultivation
+    title: Vertical farming startup Oishii raises $50m for bee-assisted, carbon-neutral strawberry cultivation
+    publisher: AgFunderNews
     kind: press
-    published: 2021-03-10
-    retrieved: 2026-11-18
+    published: 2021-03-11
+    retrieved: 2026-11-29
+  fortune-2024-11:
+    url: https://fortune.com/2024/11/20/exclusive-oishii-vertical-farming-startup-closes-its-series-b-at-150-million
+    title: "Exclusive: Oishii, vertical farming startup, closes its Series B at $150 million"
+    publisher: Fortune
+    kind: press
+    published: 2024-11-20
+    retrieved: 2026-11-29
   pulse-2-0-2026-05:
     url: https://pulse2.com/oishii-announces-first-closing-of-150-million-series-c-as-it-scales-its-indoor-smart-farm-model/
-    title: https://pulse2.com/oishii-announces-first-closing-of-150-million-series-c-as-it-scales-its-indoor-smart-farm-model/
+    title: Oishii Announces First Closing Of $150 Million Series C As It Scales Its Indoor Smart Farm Model
     publisher: Pulse 2.0
     kind: press
     published: 2026-05-13

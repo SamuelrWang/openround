@@ -31,6 +31,14 @@ found_via:
     url: https://www.cbinsights.com/research-unicorn-companies
     retrieved: 2026-11-17
 review:
+  - "note: added 2018-07 $29.2M Series C (Creation Investments, Falcon Edge leads) and 2016-12 ~$11.1M round (Zodius lead; page gives no stage, stored Other) from spot check. Matrix Partners India mapped to z47 (renamed)."
+  - "note: removed Other 2021-12-20 $325M and Other 2021-07-31 $160M rounds (Samuel 2026-11-29): duplicates of the Series G and Series E; only source was a Google News search."
+  - "alt: Series G date = 2021-12, leads = [] (old source: https://www.business-standard.com/amp/article/companies/b2b-e-commerce-platform-ofbusiness-raises-325-mn-at-5-bn-valuation-121122001247_1.html); Entrepreneur India dated 2021-12-21 names Alpha Wave Ventures II, Tiger Global and SoftBank Vision Fund 2 as leads. Alpha Wave Ventures II mapped to alpha-wave-ventures."
+  - "alt: Series F date = 2021-09 (old source: https://entrackr.com/2021/09/exclusive-tiger-global-leads-200-mn-round-in-ofbusiness-at-3-bn-valuation); article dated 30 Sep 2021. Alpha Wave not listed as participant on the page, dropped from investors."
+  - "alt: Series E date = 2021-07, leads = [] (old source: https://www.avcj.com/avcj/news/3024645/ofbusiness-becomes-indias-18th-unicorn-of-2021); Business Today dated 2021-07-31 names SoftBank Vision Fund II as lead, Falcon Edge as participant; Matrix Partners also named but left off (India vs US arm not stated)."
+  - "alt: 2021-04 round label = Other (old source: https://www.businessinsider.in/business/startups/news/sme-financing-platform-ofbusiness-raises-110-million-from-falcon-edge-capital-valuation-hits-800-million/amp_articleshow/81962626.cms); Inc42 dated 2021-04-08 calls it Series D2, recorded as Series D; leads Falcon Edge Capital (alpha-wave-global)."
+  - "alt: Series A date = 2016-02-25, leads = [] (old source: https://news.google.com/rss/search?q=OfBusiness+raised); Inc42 byline 2016-02-26, Matrix Partners India lead (z47); angels named on page not added as investors."
+  - "note: 2025-04-16 round amount $11.7M is the USD figure Entrackr gives for Rs 100 crore."
   - "note: Amount in INR only (Rs 100 Cr) (https://news.google.com/rss/search?q=OfBusiness+raised)"
   - "note: Valuation 'around $5 Bn', pre/post not stated, so not set on round (https://news.google.com/rss/search?q=OfBusiness+raised)"
   - "note: Valuation $1.6B pre/post not stated (https://news.google.com/rss/search?q=OfBusiness+raised)"
@@ -71,29 +79,51 @@ people:
     source: google-news-mckinsey-forbes-india-entrackr-headlines
     confidence: medium
 rounds:
+  - round: Series C
+    date: 2018-07-18
+    amount_usd_m: 29.2
+    leads:
+      - creation-investments
+      - alpha-wave-global
+    investors:
+      - z47
+      - zodius-capital
+    source: inc42-ofbusiness-2018-07
+    confidence: high
+  - round: Other
+    date: 2016-12-13
+    amount_usd_m: 11.1
+    leads:
+      - zodius-capital
+    investors:
+      - z47
+    source: inc42-ofbusiness-2016-12
+    confidence: medium
   - round: Other
     date: 2025-04-16
+    amount_usd_m: 11.7
     leads:
       - cornerstone-ventures
     investors: []
     source: entrackr-2025-04
     confidence: medium
-  - round: Other
-    date: 2021-12-20
-    amount_usd_m: 325
-    leads: []
-    investors: []
-    source: entrackr-2025-04
-    confidence: medium
   - round: Series G
-    date: 2021-12
+    date: 2021-12-21
     amount_usd_m: 325
-    leads: []
-    investors: []
-    source: business-standard
+    leads:
+      - alpha-wave-ventures
+      - tiger-global
+      - softbank-vision-fund-2
+    investors:
+      - norwest-venture-partners
+      - z47
+      - zodius-technologies
+      - pantherea-growth-fund
+      - marshall-wace
+    source: entrepreneur-2021-12
     confidence: medium
   - round: Series F
-    date: 2021-09
+    date: 2021-09-30
     amount_usd_m: 200
     leads:
       - tiger-global
@@ -102,38 +132,49 @@ rounds:
       - alpha-wave-global
     source: entrackr
     confidence: medium
-  - round: Other
+  - round: Series E
     date: 2021-07-31
     amount_usd_m: 160
     leads:
-      - softbank
-    investors: []
-    source: entrackr-2025-04
-    confidence: medium
-  - round: Series E
-    date: 2021-07
-    amount_usd_m: 160
-    leads: []
-    investors:
       - softbank-vision-fund-2
-    source: avcj
-    confidence: medium
-  - round: Other
-    date: 2021-04
-    amount_usd_m: 110
-    leads: []
     investors:
       - alpha-wave-global
-    source: business-insider-india
+    source: businesstoday-2021-07
+    confidence: medium
+  - round: Series D
+    date: 2021-04-08
+    amount_usd_m: 110
+    leads:
+      - alpha-wave-global
+    investors:
+      - z47
+      - creation-investments
+      - norwest-venture-partners
+    source: inc42-2021-04
     confidence: medium
   - round: Series A
-    date: 2016-02-25
+    date: 2016-02-26
     amount_usd_m: 5
-    leads: []
+    leads:
+      - z47
     investors: []
-    source: entrackr-2025-04
+    source: inc42-2016-02
     confidence: medium
 sources:
+  inc42-ofbusiness-2018-07:
+    url: https://inc42.com/buzz/sme-lending-startup-ofbusiness-raises-29-2-mn-in-series-c
+    title: SME Lending Startup OfBusiness Raises $29.2 Mn In Series C
+    publisher: Inc42
+    kind: press
+    published: 2018-07-18
+    retrieved: 2026-11-29
+  inc42-ofbusiness-2016-12:
+    url: https://inc42.com/flash-feed/ofbusiness-funding-11-mn
+    title: OfBusiness funding $11 Mn
+    publisher: Inc42
+    kind: press
+    published: 2016-12-13
+    retrieved: 2026-11-29
   ofbusiness-com:
     url: https://www.ofbusiness.com/
     title: OfBusiness — one-liner source
@@ -147,12 +188,40 @@ sources:
     kind: feed
     retrieved: 2026-11-18
   entrackr-2025-04:
-    url: https://news.google.com/rss/search?q=OfBusiness+raised
+    url: https://entrackr.com/news/ipo-bound-ofbusiness-raises-rs-100-cr-led-by-cornerstone-ventures-8967733
     title: IPO-bound OfBusiness raises Rs 100 Cr led by Cornerstone Ventures
     publisher: Entrackr
     kind: press
     published: 2025-04-16
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  entrepreneur-2021-12:
+    url: https://india.entrepreneur.com/finance/ofbusiness-raises-325-million-in-series-g/403891
+    title: OfBusiness Raises $325 Million In Series G
+    publisher: Entrepreneur India
+    kind: press
+    published: 2021-12-21
+    retrieved: 2026-11-29
+  businesstoday-2021-07:
+    url: https://businesstoday.in/entrepreneurship/news/story/ofbusiness-joins-unicorn-club-post-softbank-led-160-million-funding-302955-2021-07-31
+    title: OfBusiness joins unicorn club post SoftBank-led $160 million funding
+    publisher: Business Today
+    kind: press
+    published: 2021-07-31
+    retrieved: 2026-11-29
+  inc42-2021-04:
+    url: https://inc42.com/buzz/ofbusiness-hits-800-mn-valuation-with-110-mn-infusion-from-falcon-edge
+    title: Ofbusiness Hits $800 Mn Valuation With $110 Mn Infusion From Falcon Edge
+    publisher: Inc42
+    kind: press
+    published: 2021-04-08
+    retrieved: 2026-11-29
+  inc42-2016-02:
+    url: https://inc42.com/flash-feed/ofbusiness-funding
+    title: OfBusiness Raises $5 Mn From Matrix Partners, Co-founders Of Ola, Quikr & Others
+    publisher: Inc42
+    kind: press
+    published: 2016-02-26
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/ofbusiness/financials
     title: https://www.cbinsights.com/company/ofbusiness/financials
@@ -165,27 +234,9 @@ sources:
     publisher: Inc42
     kind: press
     retrieved: 2026-11-18
-  business-insider-india:
-    url: https://www.businessinsider.in/business/startups/news/sme-financing-platform-ofbusiness-raises-110-million-from-falcon-edge-capital-valuation-hits-800-million/amp_articleshow/81962626.cms
-    title: SME financing platform OfBusiness raises $110 million from Falcon Edge Capital - valuation hits $800 million
-    publisher: Business Insider India
-    kind: press
-    retrieved: 2026-11-18
-  avcj:
-    url: https://www.avcj.com/avcj/news/3024645/ofbusiness-becomes-indias-18th-unicorn-of-2021
-    title: OfBusiness becomes India's 18th unicorn of 2021
-    publisher: AVCJ
-    kind: press
-    retrieved: 2026-11-18
   entrackr:
     url: https://entrackr.com/2021/09/exclusive-tiger-global-leads-200-mn-round-in-ofbusiness-at-3-bn-valuation
     title: "Exclusive: Tiger Global leads $200 Mn round in OfBusiness at $3 Bn valuation"
     publisher: Entrackr
-    kind: press
-    retrieved: 2026-11-18
-  business-standard:
-    url: https://www.business-standard.com/amp/article/companies/b2b-e-commerce-platform-ofbusiness-raises-325-mn-at-5-bn-valuation-121122001247_1.html
-    title: B2B e-commerce platform OfBusiness raises $325 mn at $5 bn valuation
-    publisher: Business Standard
     kind: press
     retrieved: 2026-11-18
