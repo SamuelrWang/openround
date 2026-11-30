@@ -45,8 +45,9 @@ review:
   - "note: Valuation not stated in article. Article names 19 individual investors; five listed here. (https://techcrunch.com/2021/01/12/descript-raises-30m-to-build-the-next-generation-of-video-and-audio-editing-tools/)"
   - "note: Headline-only via Google News RSS; round name Series A per TechCrunch Series B article (says a16z and Redpoint backed its $15M Series A in 2019). (https://techcrunch.com/2021/01/12/descript-raises-30m-to-build-the-next-generation-of-video-and-audio-editing-tools/)"
   - "note: Founded year and HQ not found on pages opened (about page silent; Wikipedia and Crunchbase fetch failed). (https://www.descript.com/about)"
-  - "note: Milestones from Google News RSS headlines (TechCrunch 2021-01-12, 2022-11-15; Podcast News Daily 2025-09-25). (https://news.google.com/rss/search?q=Descript+Andrew+Mason+co-founder+CEO)"
-  - "note: Groupon founder per Business Insider headline; existing data/people/andrew-mason.yaml is a Palla co-founder, probably a different person - do not merge by name. (https://news.google.com/rss/search?q=Descript+Andrew+Mason+co-founder+CEO)"
+  - "note: Milestones from TechCrunch 2021-01-12 and 2022-11-15; leadership change reported Sept 2025 (Podcast News Daily per Silicon Valley Investclub). (https://siliconvalleyinvestclub.com/companies/descript/team/laura-burkhauser/)"
+  - "note: Groupon founder per TechCrunch 2019 article; existing data/people/andrew-mason.yaml is a Palla co-founder, probably a different person - do not merge by name. (https://techcrunch.com/2019/09/18/descript-audio/amp/)"
+  - "note: Andrew Mason role changed from Co-founder to Founder: opened pages (TechCrunch 2022, Silicon Valley Investclub) say founder, not co-founder. Description prose still says co-founder, left untouched."
   - "note: VCBeast lists a Jan 2026 $95M Series B led by Redpoint; no other source corroborates it, likely a data error. Not recorded. (https://vcbeast.com/companies/descript)"
   - "note: $550M valuation (2022) is reported by press citing The Information, basis not stated; kept off the round. (https://techcrunch.com/2022/11/15/ai-powered-media-editing-app-descript-lands-fresh-cash-from-openai)"
 field_sources:
@@ -61,15 +62,15 @@ field_sources:
   hq: sacra
 people:
   - person: andrew-mason
-    role: Co-founder, former CEO
+    role: Founder, former CEO
     founder: true
-    source: podcast-news-daily
+    source: svic-descript-team
     confidence: medium
   - person: laura-burkhauser
     role: CEO
     founder: false
-    source: podcast-news-daily
-    confidence: medium
+    source: descript-blog-burkhauser
+    confidence: high
 rounds:
   - round: Series C
     date: 2022-11-15
@@ -141,12 +142,18 @@ sources:
     kind: press
     published: 2019-09-18
     retrieved: 2026-11-29
-  podcast-news-daily:
-    url: https://news.google.com/rss/search?q=Descript+Andrew+Mason+co-founder+CEO
-    title: https://news.google.com/rss/search?q=Descript+Andrew+Mason+co-founder+CEO
-    publisher: Podcast News Daily
-    kind: feed
-    retrieved: 2026-11-18
+  svic-descript-team:
+    url: https://siliconvalleyinvestclub.com/companies/descript/team/laura-burkhauser/
+    title: Laura Burkhauser - Descript team
+    publisher: Silicon Valley Investclub
+    kind: database
+    retrieved: 2026-11-30
+  descript-blog-burkhauser:
+    url: https://descript.com/blog/author/laura-burkhauser
+    title: Laura Burkhauser - Descript blog author
+    publisher: Descript
+    kind: company
+    retrieved: 2026-11-30
   techcrunch:
     url: https://techcrunch.com/2022/11/15/ai-powered-media-editing-app-descript-lands-fresh-cash-from-openai
     title: https://techcrunch.com/2022/11/15/ai-powered-media-editing-app-descript-lands-fresh-cash-from-openai
