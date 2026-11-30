@@ -38,7 +38,9 @@ found_via:
 review:
   - category_unsure
   - "note: No investors named in any headline seen; founder per press kit is Augustus Doricko. Founded year not found. (https://www.rainmaker.com/press-kit)"
-  - "note: Round type not stated in headline; labelled Seed by position before the Series A."
+  - "alt: Series A date = 2025-05-09 (old source: https://news.google.com/rss/search?q=Rainmaker+cloud+seeding+raised); LA Business Journal says announced in mid-May 2025, so recorded as 2025-05."
+  - "note: Series A participant '1517 Ventures' per LA Business Journal left off: not matched to data/investors 1517-fund. Series B pages (Ventureburn, Pulse 2.0) name no lead; valueaddvc lists four as leads, not used. (https://labusinessjournal.com/technology/rainmaker-raises-a-25-million-series-a-round)"
+  - "note: Seed round labelled Seed by Fortune page ('for its seed round'); no lead named. (https://fortune.com/2024/05/07/cloud-seeding-startup-rainmaker-raises-6-million/)"
   - "note: No founder, founded year found on company pages; Rainmaker site has no team page in fetch. (https://www.rainmaker.com/)"
   - "note: Another source's tear sheet lists $30M+ total across three rounds (outlier). (https://siliconvalleyinvestclub.com/ar/companies/rainmaker/tear-sheet.pdf)"
   - "note: valueaddvc.com says round was led by NOA VC, Upfront, DCVC and Lowercarbon; Pulse 2.0 names no lead. (https://valueaddvc.com/pulse/rainmaker-100m-series-b-cloud-seeding-2026)"
@@ -66,22 +68,33 @@ rounds:
       - dcvc
       - lowercarbon-capital
       - dream-ventures
-    source: google-news-pr-newswire-axios-business-journals-headlines-2026-09
-    confidence: medium
+    source: ventureburn-2026-09
+    confidence: high
   - round: Series A
-    date: 2025-05-09
+    date: "2025-05"
     amount_usd_m: 25
-    leads: []
-    investors: []
-    source: google-news-pr-newswire-axios-business-journals-headlines-2026-09
-    confidence: medium
+    leads:
+      - lowercarbon-capital
+    investors:
+      - starship-ventures
+      - long-journey-ventures
+    source: labj-2025-05
+    confidence: high
   - round: Seed
     date: 2024-05-07
     amount_usd_m: 6.3
     leads: []
-    investors: []
-    source: google-news-pr-newswire-axios-business-journals-headlines-2026-09
-    confidence: medium
+    investors:
+      - long-journey-ventures
+      - day-one-ventures
+      - tamarack-global
+      - 1517-fund
+      - starship-ventures
+      - champion-hill-ventures
+      - garry-tan
+      - balaji-srinivasan
+    source: fortune-2024-05
+    confidence: high
 sources:
   rainmaker-com:
     url: https://www.rainmaker.com/
@@ -89,13 +102,27 @@ sources:
     publisher: rainmaker.com
     kind: company
     retrieved: 2026-11-18
-  google-news-pr-newswire-axios-business-journals-headlines-2026-09:
-    url: https://news.google.com/rss/search?q=Rainmaker+cloud+seeding+raised
-    title: Rainmaker Raises $100M Series B to Scale Low-Cost Water Production and Weather Modification
-    publisher: Google News (PR Newswire, Axios, Business Journals headlines)
-    kind: feed
+  ventureburn-2026-09:
+    url: https://ventureburn.com/rainmaker-raises-100-million-cloud-seeding-water-production/
+    title: Rainmaker Raises $100 Million to Turn Cloud Seeding Into Freshwater Production
+    publisher: Ventureburn
+    kind: press
     published: 2026-09-21
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  labj-2025-05:
+    url: https://labusinessjournal.com/technology/rainmaker-raises-a-25-million-series-a-round
+    title: Rainmaker Raises a $25 Million Series A Round
+    publisher: Los Angeles Business Journal
+    kind: press
+    published: 2025-05-26
+    retrieved: 2026-11-29
+  fortune-2024-05:
+    url: https://fortune.com/2024/05/07/cloud-seeding-startup-rainmaker-raises-6-million/
+    title: Cloud seeding startup Rainmaker raises $6.3 million
+    publisher: Fortune
+    kind: press
+    published: 2024-05-07
+    retrieved: 2026-11-29
   fast-company:
     url: https://www.fastcompany.com/91448561/this-is-the-hardest-startup-in-america
     title: https://www.fastcompany.com/91448561/this-is-the-hardest-startup-in-america

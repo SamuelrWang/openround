@@ -35,6 +35,8 @@ review:
   - "note: Lead named in headlines (citybiz, Business Standard, Livemint, Oct 16 2026) in Google News feed. (https://news.google.com/rss/search?q=RapidCanvas+raises)"
   - "note: Founded 2021 per search summary (founders Rahul Pangam, Uttam Phalnikar); Axios-cited outlet reports Vertex and Hitachi co-led the Series B. (https://aiweekly.co/alerts/rapidcanvas-raises-29m-series-b-led-by-vertex-ventures-and-hitachi-ventures-for)"
   - "note: Search summaries describe RapidCanvas as Austin-based; no page opened to confirm HQ. (https://yourstory.com/2026/10/ai-execution-company-rapidcanvas-raises-29m-in-series-b)"
+  - "alt: Series A date = 2024-12-11 (old source: https://news.google.com/rss/search?q=RapidCanvas+raises); Entrepreneur India page dated 2024-12-12. (https://india.entrepreneur.com/news-and-trends/rapidcanvas-raises-usd-16-mn-to-accelerate-ai-innovation-in/484189)"
+  - "alt: Seed date = 2024-03-13 (old source: https://news.google.com/rss/search?q=RapidCanvas+raises); Entrepreneur India page dated 2024-03-14. (https://india.entrepreneur.com/news-and-trends/ai-platform-rapidcanvas-secures-usd-75-mn-funding-led-by/471139)"
   - "note: CB Insights $23.5M predates Series B; no valuation disclosed (https://www.cbinsights.com/company/rapid-canvas/financials)"
 field_sources:
   description: rapidcanvas-ai
@@ -66,24 +68,28 @@ rounds:
       - peak-xv-partners
       - valley-capital-partners
       - titanium-ventures
-    source: globenewswire
-    confidence: medium
+    source: the-next-web
+    confidence: high
   - round: Series A
-    date: 2024-12-11
+    date: 2024-12-12
     amount_usd_m: 16
     leads:
       - peak-xv-partners
-    investors: []
-    source: the-economic-times
-    confidence: medium
+    investors:
+      - titanium-ventures
+      - accel
+      - valley-capital-partners
+    source: entrepreneur-in-2024-12
+    confidence: high
   - round: Seed
-    date: 2024-03-13
+    date: 2024-03-14
     amount_usd_m: 7.5
     leads:
       - accel
-    investors: []
-    source: the-economic-times
-    confidence: medium
+    investors:
+      - valley-capital-partners
+    source: entrepreneur-in-2024-03
+    confidence: high
 sources:
   rapidcanvas-ai:
     url: https://www.rapidcanvas.ai/
@@ -91,18 +97,20 @@ sources:
     publisher: rapidcanvas.ai
     kind: company
     retrieved: 2026-11-18
-  the-economic-times:
-    url: https://news.google.com/rss/search?q=RapidCanvas+raises
-    title: AI startup RapidCanvas raises $7.5 million in funding round led by Accel
-    publisher: The Economic Times
+  entrepreneur-in-2024-03:
+    url: https://india.entrepreneur.com/news-and-trends/ai-platform-rapidcanvas-secures-usd-75-mn-funding-led-by/471139
+    title: AI Platform RapidCanvas Secures USD 7.5 Mn Funding Led by Accel
+    publisher: Entrepreneur India
     kind: press
-    retrieved: 2026-11-18
-  globenewswire:
-    url: https://news.google.com/rss/articles/CBMi6AFBVV95cUxOUGJrbllVQnZRNDN3dDRjNjhMdEV1ZG9qOGFiQTJkRktKT05XMVYxNEtYTkFhSkNMWHdUb0toVHZNNldOZGlQaTBOeTBOZW1FZVpRRVdjQktRSHNSRERQai1rNDVBY29oUEJBZTE4QWNXRVVLcTlUbHg3T01IVHlLVklMTEd0ckFZMmxlSEZkZm1sOEJUMkZidm1pMzd1NXl5Y3g4aXRxRWU3MXFCZ2ZoOUJ0UzF1VFZDR0doc01CQU8zc3BTZFBrbFBlRkc3Yml3VWt1OVRMc3RScENDZ19RWmtZWkQwalQz?oc=5
-    title: RapidCanvas Raises $29M Series B to Bring Fortune 100-Grade AI to Every Enterprise
-    publisher: GlobeNewswire
-    kind: company
-    retrieved: 2026-11-18
+    published: 2024-03-14
+    retrieved: 2026-11-29
+  entrepreneur-in-2024-12:
+    url: https://india.entrepreneur.com/news-and-trends/rapidcanvas-raises-usd-16-mn-to-accelerate-ai-innovation-in/484189
+    title: RapidCanvas Raises USD 16 Mn to Accelerate AI Innovation in Business Operations
+    publisher: Entrepreneur India
+    kind: press
+    published: 2024-12-12
+    retrieved: 2026-11-29
   enterprise-times:
     url: https://news.google.com/rss/search?q=rapidcanvas+founder+CEO
     title: https://news.google.com/rss/search?q=rapidcanvas+founder+CEO
@@ -117,10 +125,11 @@ sources:
     retrieved: 2026-11-18
   the-next-web:
     url: https://thenextweb.com/news/rapidcanvas-29m-series-b-enterprise-ai
-    title: https://thenextweb.com/news/rapidcanvas-29m-series-b-enterprise-ai
+    title: RapidCanvas raises $29M to build and run AI apps for enterprises
     publisher: The Next Web
     kind: press
-    retrieved: 2026-11-18
+    published: 2026-10-16
+    retrieved: 2026-11-29
   inc42:
     url: https://inc42.com/buzz/enterprise-ai-startup-rapidcanvas-nets-29-mn-to-expand-gtm-teams/
     title: https://inc42.com/buzz/enterprise-ai-startup-rapidcanvas-nets-29-mn-to-expand-gtm-teams/

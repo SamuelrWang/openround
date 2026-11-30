@@ -41,6 +41,8 @@ review:
   - "note: Kee is COO in some sources and CPO on the company site. (https://quilt.com/our-story)"
   - "note: No valuation disclosed; Dealroom shows only an estimated range $100-250M. (https://dealroom.co/companies/quilt-2/)"
   - "note: Footer has LinkedIn, Instagram, YouTube; no X link. (https://www.quilt.com/)"
+  - "note: Seed investor 'Spacecadet' named by TechCrunch left off: ambiguous between data/investors spacecadet and spacecadet-ventures. (https://techcrunch.com/2023/05/16/quilt-smart-heat-pumps-seed-funding)"
+  - "note: Series B round lists 'Galvanize' as co-lead per TechCrunch; Galvanize Climate Solutions removed from Series B investors (page does not name it as a separate participant). (https://techcrunch.com/2025/12/08/heat-pump-startup-quilt-raises-20m-series-b-to-expand-sales/)"
 field_sources:
   description: quilt-com
   links.careers: quilt-com
@@ -77,33 +79,36 @@ rounds:
       - gradient-ventures
       - incite-ventures
       - lowercarbon-capital
-      - galvanize-climate-solutions
     source: techcrunch-2025-12
     confidence: high
   - round: Series A
     date: 2024-04-16
     amount_usd_m: 33
-    leads: []
-    investors:
+    leads:
       - energy-impact-partners
       - galvanize-climate-solutions
+    investors:
       - lowercarbon-capital
       - gradient-ventures
       - mcj-collective
       - garage-capital
       - incite-ventures
       - drew-scott
-    source: google-news-techcrunch-business-wire-headlines-2024-04
-    confidence: medium
+    source: quilt-series-a-2024-04
+    confidence: high
   - round: Seed
     date: 2023-05-16
     amount_usd_m: 9
-    leads: []
-    investors:
+    leads:
       - lowercarbon-capital
       - gradient-ventures
-    source: google-news-techcrunch-business-wire-headlines-2024-04
-    confidence: medium
+    investors:
+      - incite-ventures
+      - mcj-collective
+      - garage-capital
+      - climate-capital
+    source: techcrunch-2023-05
+    confidence: high
 sources:
   quilt-com:
     url: https://www.quilt.com/
@@ -118,13 +123,20 @@ sources:
     kind: press
     published: 2025-12-08
     retrieved: 2026-11-18
-  google-news-techcrunch-business-wire-headlines-2024-04:
-    url: https://news.google.com/rss/search?q=Quilt+heat+pump+raised
-    title: Quilt rides heat pump heat wave with hefty $33M Series A
-    publisher: Google News (TechCrunch, Business Wire headlines)
-    kind: feed
+  quilt-series-a-2024-04:
+    url: https://www.quilt.com/news/quilt-raises-33m-to-launch-the-smartest-way-to-heat-and-cool-your-home
+    title: Quilt raises $33M to launch the smartest way to heat and cool your home
+    publisher: Quilt
+    kind: company
     published: 2024-04-16
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  techcrunch-2023-05:
+    url: https://techcrunch.com/2023/05/16/quilt-smart-heat-pumps-seed-funding
+    title: Quilt raises $9M seed round to become the Nest of heat pumps
+    publisher: TechCrunch
+    kind: press
+    published: 2023-05-16
+    retrieved: 2026-11-29
   cleantechnica-via-google-news:
     url: https://news.google.com/rss/search?q=Quilt+heat+pump+co-founder+CEO+Paul+Lambert
     title: https://news.google.com/rss/search?q=Quilt+heat+pump+co-founder+CEO+Paul+Lambert

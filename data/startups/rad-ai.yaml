@@ -37,6 +37,9 @@ review:
   - "note: Pulse 2.0 item dated 2025-05-21 says $8M round; likely older article, not recorded. (https://news.google.com/rss/search?q=Rad+AI+radiology+raises+Series)"
   - "note: HQ city not stated; an SF office is mentioned. (https://www.radai.com/about)"
   - "note: CB Insights lists May 20 2025 as Series C-II $8M. Company said over $140M total after Series C; Clay $155M, PitchBook $157M. (https://www.radai.com/news/rad-ai-closes-60m-series-c-to-further-solidify-leadership-in-healthcare-generative-ai)"
+  - "alt: Series C date = 2025-01-29 (old source: https://news.google.com/rss/search?q=Rad+AI+radiology+raises+Series)"
+  - "alt: Series C valuation_usd_m = 525 post (old source: https://news.google.com/rss/search?q=Rad+AI+radiology+raises+Series); round valuation dropped, company release states $525M valuation without pre or post. (https://radai.com/news/rad-ai-closes-60m-series-c-to-further-solidify-leadership-in-healthcare-generative-ai)"
+  - "alt: 2025-05-20 round label = Other (old source: https://www.cbinsights.com/company/rad-ai/financials); company release calls it an additional $8M strategic investment extending the Series C (total $68M), led by four health systems. (https://www.radai.com/news/rad-ai-announces-strategic-investments-from-four-leading-health-systems-to-advance-enterprise-ai-in-healthcare)"
   - "note: Rad AI is remote-first since 2019; SF address may be mailing-style. radai.com footer shows no LinkedIn/X links. (https://radai.com/about)"
 field_sources:
   founded: radai-com
@@ -56,31 +59,43 @@ people:
     source: rad-ai
     confidence: high
 rounds:
-  - round: Other
+  - round: Series C
     date: 2025-05-20
     leads: []
-    investors: []
-    source: cb-insights
-    confidence: medium
+    investors:
+      - advocate-health
+      - memorial-hermann-health-system
+      - corewell-health
+      - atlantic-health-system
+    source: rad-ai-series-c-ext-2025-05
+    confidence: high
     amount_usd_m: 8
   - round: Series C
-    date: 2025-01-29
+    date: 2025-01-30
     amount_usd_m: 60
-    leads: []
-    investors:
+    leads:
       - transformation-capital
-    source: techcrunch-2024-05
-    confidence: medium
-    valuation_usd_m: 525
-    valuation_basis: post
+    investors:
+      - khosla-ventures
+      - world-innovation-lab
+      - up2398
+      - kickstart-fund
+      - ocv-partners
+    source: rad-ai-series-c-2025-01
+    confidence: high
   - round: Series B
     date: 2024-05-07
     amount_usd_m: 50
     leads:
       - khosla-ventures
-    investors: []
-    source: techcrunch-2024-05
-    confidence: medium
+    investors:
+      - world-innovation-lab
+      - artis-ventures
+      - ocv-partners
+      - kickstart-fund
+      - gradient-ventures
+    source: rad-ai-series-b-2024-05
+    confidence: high
 sources:
   radai-com:
     url: https://www.radai.com/
@@ -94,13 +109,27 @@ sources:
     publisher: Rad AI
     kind: company
     retrieved: 2026-11-18
-  techcrunch-2024-05:
-    url: https://news.google.com/rss/search?q=Rad+AI+radiology+raises+Series
-    title: Rad AI raises $50M Series B from Khosla Ventures
-    publisher: TechCrunch
-    kind: press
+  rad-ai-series-b-2024-05:
+    url: https://radai.com/news/rad-ai-closes-50-million-to-empower-physicians-with-ai
+    title: Rad AI Closes $50 Million to Empower Physicians with AI
+    publisher: Rad AI
+    kind: company
     published: 2024-05-07
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  rad-ai-series-c-2025-01:
+    url: https://radai.com/news/rad-ai-closes-60m-series-c-to-further-solidify-leadership-in-healthcare-generative-ai
+    title: Rad AI Closes $60M Series C to Further Solidify Leadership in Healthcare Generative AI
+    publisher: Rad AI
+    kind: company
+    published: 2025-01-30
+    retrieved: 2026-11-29
+  rad-ai-series-c-ext-2025-05:
+    url: https://www.radai.com/news/rad-ai-announces-strategic-investments-from-four-leading-health-systems-to-advance-enterprise-ai-in-healthcare
+    title: Rad AI Announces Strategic Investments from Four Leading Health Systems to Advance Enterprise AI in Healthcare
+    publisher: Rad AI
+    kind: company
+    published: 2025-05-20
+    retrieved: 2026-11-29
   mobihealthnews:
     url: https://mobihealthnews.com/node/154827
     title: https://mobihealthnews.com/node/154827
