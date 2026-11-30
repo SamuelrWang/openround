@@ -34,7 +34,10 @@ found_via:
     url: https://a16z.com/portfolio/
     retrieved: 2026-11-17
 review:
+  - "note: 2023-01-26 $16M Series A (a16z lead) added from spot check."
   - needs description
+  - "alt: 2022-02-02 round label = Seed (old source: https://news.google.com/rss/search?q=Method+Financial+methodfi+raises); company blog calls it a pre-seed"
+  - "note: A $16M Series A (Jan 2023) appears in search results only; no page opened, not added."
   - "note: Valuation not stated. (https://news.google.com/rss/search?q=Method+Financial+methodfi+raises)"
   - "note: Round name and investors not stated in headline; labelled Seed by judgment. (https://news.google.com/rss/search?q=Method+Financial+methodfi+raises)"
   - "note: YC lists founded 2021 while the batch is Summer 2019; YC page used. (https://www.ycombinator.com/companies/method-financial)"
@@ -58,21 +61,41 @@ people:
     source: y-combinator
     confidence: medium
 rounds:
+  - round: Series A
+    date: 2023-01-26
+    amount_usd_m: 16
+    leads:
+      - andreessen-horowitz
+    investors:
+      - truist-ventures
+      - y-combinator
+      - abstract-ventures
+      - sv-angel
+    source: techcrunch-2023-01-method
+    confidence: high
   - round: Series B
     date: 2025-01-23
     amount_usd_m: 41.5
     leads:
       - emergence-capital
-    investors: []
-    source: business-wire-2025-01
-    confidence: medium
-  - round: Seed
+    investors:
+      - avra
+      - samsung-next
+      - andreessen-horowitz
+      - y-combinator
+      - ardent-venture-partners
+    source: ffnews-2025-01
+    confidence: high
+  - round: Pre-seed
     date: 2022-02-02
     amount_usd_m: 2.5
     leads: []
-    investors: []
-    source: business-wire-2025-01
-    confidence: medium
+    investors:
+      - y-combinator
+      - ardent-venture-partners
+      - liveoak-venture-partners
+    source: methodfi-pre-seed
+    confidence: high
 programs:
   - program: y-combinator
     batch: S19
@@ -80,6 +103,13 @@ programs:
     source: y-combinator
     confidence: high
 sources:
+  techcrunch-2023-01-method:
+    url: https://techcrunch.com/2023/01/26/method-raises-16m-to-power-loan-repayment-balance-transfers-and-more-across-fintech-apps
+    title: Method raises $16M to power loan repayment, balance transfers and more across fintech apps
+    publisher: TechCrunch
+    kind: press
+    published: 2023-01-26
+    retrieved: 2026-11-29
   methodfi-com:
     url: https://methodfi.com/
     title: Method Financial — one-liner source
@@ -92,13 +122,20 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  business-wire-2025-01:
-    url: https://news.google.com/rss/search?q=Method+Financial+methodfi+raises
+  ffnews-2025-01:
+    url: https://ffnews.com/news/method-raises-41-5-million-series-b-led-by-emergence-capital-to-expand-financial-account-connectivity
     title: Method Raises $41.5 Million Series B Led by Emergence Capital to Expand Financial Account Connectivity
-    publisher: Business Wire
+    publisher: FF News
     kind: press
     published: 2025-01-23
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  methodfi-pre-seed:
+    url: https://methodfi.com/blog/pre-seed
+    title: Announcing Method's $2.5M Pre-Seed
+    publisher: Method Financial
+    kind: company
+    published: 2022-02-02
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/method-financial/financials
     title: https://www.cbinsights.com/company/method-financial/financials

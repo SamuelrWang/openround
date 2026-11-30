@@ -30,6 +30,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - wikidata_name_match
+  - "alt: Series A investors = parafi-capital, nascent, primitive-ventures, asymmetric-ventures (old source: https://news.google.com/rss/search?q=Mezo+bitcoin+raised); named by CoinDesk but not on the cited Fortune page (https://www.coindesk.com/business/2024/04/09/bitcoin-layer-2-mezo-emerges-from-stealth-with-21m-raise-led-by-pantera/)"
+  - "alt: strategic round date = 2024-07-29 (old source: https://news.google.com/rss/search?q=Mezo+bitcoin+raised); The Block page dated 2024-07-26. Label Other: page says strategic funding round. Investors Aquarius Fund and Mantle EcoFund named by The Block but not matched to existing investor files, left off."
   - "note: Founded year and HQ not stated on mezo.org or thesis.co/company/team. Luongo is founder of Thesis*, Mezo's parent builder; page lists only Mahoney as Mezo co-founder. (https://thesis.co/company/team)"
   - "not promoted: no sourced founding year"
   - "note: Search snippet: Series A raised by Thesis, the studio behind Mezo; total reported $30M after strategic round. (https://www.cathaycapital.com/mezo-thesis-bitcoinfi-project-completes-7-5m-strategic-round-lead-by-ledger-cathay-fund/)"
@@ -56,29 +58,28 @@ people:
     confidence: high
 rounds:
   - round: Other
-    date: 2024-07-29
+    date: 2024-07-26
     amount_usd_m: 7.5
     leads:
       - ledger-cathay-fund
-    investors: []
-    source: fortune-2024-04
-    confidence: medium
+    investors:
+      - arkstream-capital
+      - flowdesk
+      - gsr
+      - origin-protocol
+    source: the-block-2024-07
+    confidence: high
   - round: Series A
     date: 2024-04-09
     amount_usd_m: 21
     leads:
-      - pantera
-    investors:
       - pantera-capital
+    investors:
       - multicoin-capital
       - hack-vc
-      - parafi-capital
-      - nascent
       - draper-associates
-      - primitive-ventures
-      - asymmetric-ventures
     source: fortune-2024-04
-    confidence: medium
+    confidence: high
 sources:
   mezo-org:
     url: https://mezo.org/
@@ -87,12 +88,19 @@ sources:
     kind: company
     retrieved: 2026-11-18
   fortune-2024-04:
-    url: https://news.google.com/rss/search?q=Mezo+bitcoin+raised
+    url: https://fortune.com/crypto/2024/04/09/21-million-series-a-mezo-bitcoin-layer-2-hodl-hodlers/
     title: Mezo, a Bitcoin L2 that lets HODLers earn yield, debuts after $21 million Series A led by Pantera
     publisher: Fortune
     kind: press
     published: 2024-04-09
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  the-block-2024-07:
+    url: https://www.theblock.co/news/deals/2024-07-26-bitcoin-scaling-network-mezo-new-funding-307778
+    title: Bitcoin scaling network Mezo raises $7.5 million in new funding
+    publisher: The Block
+    kind: press
+    published: 2024-07-26
+    retrieved: 2026-11-29
   thesis:
     url: https://thesis.co/company/team
     title: https://thesis.co/company/team

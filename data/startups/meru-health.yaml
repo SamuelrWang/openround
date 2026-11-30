@@ -31,7 +31,10 @@ found_via:
     url: https://www.ycombinator.com/companies/meru-health
     retrieved: 2026-11-17
 review:
+  - "note: 2020 $8.1M Series A added from spot check (DistilINFO); Foundry Group blog (2020-05-13) says Foundry led, with Bold Capital, Slack Fund and Y Combinator, but gives no amount; leads not set on this source. (https://foundry.vc/blog/2020/05/our-investment-in-meru-health/)"
   - needs description
+  - "alt: 2021-09-23 round = Other, $38M (old source: https://news.google.com/rss/search?q=Meru+Health+raises); TechCrunch page splits it into $30M equity Series B led by Industry Ventures and $8M debt funded by J.P. Morgan"
+  - "note: Series A $8.1M (2020) reported by search results only (mobihealthnews page returned 403), not added."
   - "note: No disclosed valuation; Caplight shows only a $35M estimate. Other totals: Caplight $53M, TechCrunch $51.3M at 2021 Series B. (https://www.caplight.com/company/meru-health)"
 field_sources:
   founded: y-combinator
@@ -58,20 +61,46 @@ people:
     source: y-combinator
     confidence: medium
 rounds:
-  - round: Other
-    date: 2021-09-23
-    amount_usd_m: 38
+  - round: Series A
+    date: 2020-05-20
+    amount_usd_m: 8.1
     leads: []
     investors: []
-    source: pr-newswire-2019-04
+    source: distilnfo-2020-05-meru
     confidence: medium
-  - round: Other
+  - round: Series B
+    date: 2021-09-23
+    amount_usd_m: 30
+    leads:
+      - industry-ventures
+    investors:
+      - bold-capital-partners
+      - foundry-group
+      - freestyle-capital
+      - fmz-ventures
+      - leksell-social-ventures
+    source: techcrunch-2021-09
+    confidence: high
+  - round: Debt
+    date: 2021-09-23
+    amount_usd_m: 8
+    leads: []
+    investors:
+      - jp-morgan
+    source: techcrunch-2021-09
+    confidence: high
+  - round: Seed
     date: 2019-04-25
     amount_usd_m: 4.2
-    leads: []
-    investors: []
+    leads:
+      - freestyle-capital
+    investors:
+      - bonit-capital
+      - y-combinator
+      - lifeline-ventures
+      - it-farm
     source: pr-newswire-2019-04
-    confidence: medium
+    confidence: high
 programs:
   - program: y-combinator
     batch: S18
@@ -84,6 +113,13 @@ headcount:
     source: y-combinator
     confidence: high
 sources:
+  distilnfo-2020-05-meru:
+    url: https://www.distilnfo.com/lifesciences/2020/05/20/digital-mental-health-company-meru-snags-8-1m-in-series-a-funds-2/
+    title: Digital Mental Health Company Meru Snags $8.1M In Series A Funds
+    publisher: DistilINFO
+    kind: press
+    published: 2020-05-20
+    retrieved: 2026-11-29
   meruhealth-com:
     url: https://www.meruhealth.com/
     title: Meru Health — one-liner source
@@ -97,12 +133,19 @@ sources:
     kind: database
     retrieved: 2026-11-18
   pr-newswire-2019-04:
-    url: https://news.google.com/rss/search?q=Meru+Health+raises
+    url: https://www.prnewswire.com/news-releases/meru-health-raises-4-2m-in-funding-and-publishes-strong-clinical-outcomes-300838292.html
     title: Meru Health raises $4.2M in Funding and Publishes Strong Clinical Outcomes
     publisher: PR Newswire
     kind: press
     published: 2019-04-25
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  techcrunch-2021-09:
+    url: https://techcrunch.com/2021/09/23/meru-health-raises-30m-for-holistic-online-mental-health-platform
+    title: Meru Health secures $38M in equity and debt for 'holistic' online mental health platform
+    publisher: TechCrunch
+    kind: press
+    published: 2021-09-23
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/meru-health/financials
     title: https://www.cbinsights.com/company/meru-health/financials

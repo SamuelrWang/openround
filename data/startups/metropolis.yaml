@@ -36,7 +36,11 @@ found_via:
     url: https://www.cnbc.com/2026/05/19/2026-cnbc-disruptor-50-rankings-full-list-companies.html
     retrieved: 2026-11-17
 review:
+  - "note: 2023-10 Series C led by Eldridge and 3L Capital reported as $1.7B (Built In) without an equity/debt split; not recorded until a page states the equity amount. (https://builtin.com/articles/metropolis-raises-1b-sp-plus-acquisition)"
   - category_unsure
+  - "alt: Series D lead = none, liontree listed as investor (old source: https://news.google.com/rss/search?q=Metropolis+parking+raised); Crunchbase News says a fund managed by LionTree led"
+  - "alt: Series B leads = none (old source: https://news.google.com/rss/search?q=Metropolis+parking+raised, a Series D article); PR Newswire says 3L Capital and Assembly Ventures co-led"
+  - "note: Series A investors Starwood, RXR Realty, Dan Doctoroff named by TechCrunch but not on the cited Built In LA page, so not recorded; Starwood left unmatched (https://techcrunch.com/2021/02/16/la-based-metropolis-raises-41-million-to-upgrade-parking-infrastructure/)"
   - "note: Acquired Oosto (formerly AnyVision) for $125M, TechCrunch 2025-01-20 headline. (https://news.google.com/rss/search?q=Metropolis+parking+raised)"
   - "note: Headline states $5B valuation, basis not stated (left off round). Valuation $5B per headline, basis not stated; CNBC/Ventureburn same-day headlines report $1.6B raise, Wikipedia says Series D $1.6B led by LionTree. (https://en.wikipedia.org/wiki/Metropolis_Technologies)"
   - "note: Wikipedia gives titles only for Israel; others listed as founders. Metropolis acquired public company SP Plus (2024) and raised ~$1.6B Series D 2025. (https://en.wikipedia.org/wiki/Metropolis_Technologies)"
@@ -74,9 +78,9 @@ rounds:
   - round: Series D
     date: 2025-11-06
     amount_usd_m: 500
-    leads: []
-    investors:
+    leads:
       - liontree
+    investors:
       - bdt-msd-partners
       - dfj
       - eldridge-industries
@@ -89,23 +93,38 @@ rounds:
   - round: Series B
     date: 2022-06-15
     amount_usd_m: 167
-    leads: []
-    investors:
+    leads:
       - 3l-capital
       - assembly-ventures
+    investors:
       - dragoneer
       - eldridge
       - silver-lake-waterman
       - up-partners
-    source: crunchbase-news-2025-11
-    confidence: medium
+      - dan-doctoroff
+      - divcowest
+      - moving-capital
+      - rxr-realty
+      - zigg-capital
+      - benenson-capital
+      - gideon-hixon-fund
+      - halogen-ventures
+      - king-river-capital
+      - slow-ventures
+    source: prnewswire-2022-06
+    confidence: high
   - round: Series A
     date: 2021-02
     amount_usd_m: 41
-    leads: []
-    investors: []
-    source: wikipedia
-    confidence: medium
+    leads:
+      - 3l-capital
+    investors:
+      - 01-advisors
+      - dragoneer
+      - slow-ventures
+      - baron-davis
+    source: builtinla-2021-02
+    confidence: high
 sources:
   metropolis-io:
     url: https://www.metropolis.io/
@@ -120,12 +139,26 @@ sources:
     kind: database
     retrieved: 2026-11-18
   crunchbase-news-2025-11:
-    url: https://news.google.com/rss/search?q=Metropolis+parking+raised
+    url: https://news.crunchbase.com/venture/ai-powered-parking-platform-metropolis-seriesd/
     title: AI-Powered Parking Platform Metropolis Raises $500M Series D At $5B Valuation
     publisher: Crunchbase News
     kind: press
     published: 2025-11-06
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  prnewswire-2022-06:
+    url: https://prnewswire.com/news-releases/mobility-commerce-pioneer-metropolis-technologies-raises-167m-series-b-301568360.html
+    title: Mobility Commerce Pioneer Metropolis Technologies Raises $167M Series B
+    publisher: PR Newswire
+    kind: press
+    published: 2022-06-15
+    retrieved: 2026-11-29
+  builtinla-2021-02:
+    url: https://www.builtinla.com/articles/metropolis-raises-41m-series-a-parking-management-platform
+    title: Metropolis Raises $41M Series A to Launch Its Parking Management Platform
+    publisher: Built In LA
+    kind: press
+    published: 2021-02-20
+    retrieved: 2026-11-29
   metropolis-2025-11:
     url: https://metropolis.io/news/metropolis-secures-financing-and-closes-series-d
     title: https://metropolis.io/news/metropolis-secures-financing-and-closes-series-d

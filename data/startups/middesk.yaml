@@ -41,7 +41,11 @@ found_via:
     url: https://sequoiacap.com/our-companies
     retrieved: 2026-11-17
 review:
+  - "note: 2021-03 $16M Series A (Sequoia lead) restored from spot check; Middesk blog 404, Forbes 403."
   - needs description
+  - "note: removed Series A 2021-03-24 $16M round (Samuel 2026-11-29): only source was a Google News search, no opened page confirmed it (Forbes, Middesk blog and Sequoia pages could not be opened; only search snippets and a tracker, qsbsexpert, state it)."
+  - "alt: seed date = 2019-10-07, leads = none (old source: https://news.google.com/rss/search?q=Middesk+raises+Series); TechCrunch page dated 2019-09-12, led by Accel"
+  - "alt: Series B leads = none, investors = none (old source: https://news.google.com/rss/search?q=Middesk+raises+Series); Insight Partners page names Insight Partners and Canapi Ventures as co-leads"
   - "note: Investors and valuation not stated in feed. (https://news.google.com/rss/search?q=Middesk+raises+Series)"
   - "note: No company-stated valuation or total found. Insight Partners release states only the $57M Series B. Clay says valuation undisclosed; $228M is Dealroom only. (https://dealroom.co/companies/middesk/)"
 field_sources:
@@ -64,30 +68,37 @@ people:
     source: y-combinator
     confidence: medium
 rounds:
-  - round: Series B
-    date: 2022-06-09
-    amount_usd_m: 57
-    leads: []
-    investors: []
-    source: forbes-2019-10
-    confidence: medium
   - round: Series A
-    date: 2021-03-24
+    date: 2021-03
     amount_usd_m: 16
     leads:
       - sequoia-capital
-    investors: []
-    source: forbes-2019-10
-    confidence: medium
-  - round: Seed
-    date: 2019-10-07
-    amount_usd_m: 4
-    leads: []
     investors:
       - accel
-      - sequoia-capital
-    source: forbes-2019-10
+      - y-combinator
+    source: headtopics-middesk-2021-03
     confidence: medium
+  - round: Series B
+    date: 2022-06-09
+    amount_usd_m: 57
+    leads:
+      - insight-partners
+      - canapi-ventures
+    investors:
+      - sequoia-capital
+      - accel
+      - gaingels
+    source: insight-partners-2022-06
+    confidence: high
+  - round: Seed
+    date: 2019-09-12
+    amount_usd_m: 4
+    leads:
+      - accel
+    investors:
+      - sequoia-capital
+    source: techcrunch-2019-09
+    confidence: high
 programs:
   - program: y-combinator
     batch: W19
@@ -95,6 +106,12 @@ programs:
     source: y-combinator
     confidence: high
 sources:
+  headtopics-middesk-2021-03:
+    url: https://us.headtopics.com/sequoia-leads-16-million-series-a-round-into-verification-startup-middesk-19414064
+    title: Sequoia Leads $16 Million Series A Round Into Verification Startup Middesk
+    publisher: Head Topics
+    kind: press
+    retrieved: 2026-11-29
   middesk-com:
     url: https://www.middesk.com/
     title: Middesk — one-liner source
@@ -107,13 +124,20 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  forbes-2019-10:
-    url: https://news.google.com/rss/search?q=Middesk+raises+Series
-    title: Middesk Raises $4M From Accel And Sequoia To Provide Frictionless Trust Between Businesses
-    publisher: Forbes
+  insight-partners-2022-06:
+    url: https://www.insightpartners.com/ideas/leading-business-identity-platform-middesk-raises-57m-series-b-co-led-by-insight-partners-and-canapi-ventures/
+    title: Leading business identity platform Middesk raises $57M Series B co-led by Insight Partners and Canapi Ventures
+    publisher: Insight Partners
+    kind: company
+    published: 2022-06-09
+    retrieved: 2026-11-29
+  techcrunch-2019-09:
+    url: https://techcrunch.com/2019/09/12/middesk
+    title: Accel and Sequoia seed Middesk with $4M to background check businesses
+    publisher: TechCrunch
     kind: press
-    published: 2019-10-07
-    retrieved: 2026-11-18
+    published: 2019-09-12
+    retrieved: 2026-11-29
   dealroom:
     url: https://dealroom.co/companies/middesk/
     title: https://dealroom.co/companies/middesk/

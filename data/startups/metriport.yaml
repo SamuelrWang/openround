@@ -36,6 +36,7 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_truncated
+  - "note: Company post does not name the round label (label Other); SaaSRise lists it as Series A (https://www.saasrise.com/deals/metriport-raises-26m-series-a-to-build-open-patient-context-layer-for-healthcare-ai-ad7f9ba0-71f0-4e64-b920-329c927f4559)"
   - needs description
   - "note: Round series and investors not stated in feed headlines. (https://news.google.com/rss/search?q=Metriport+raised+seed)"
   - "note: Series A valuation not disclosed. (https://www.saasrise.com/deals/metriport-raises-26m-series-a-to-build-open-patient-context-layer-for-healthcare-ai-ad7f9ba0-71f0-4e64-b920-329c927f4559)"
@@ -62,10 +63,13 @@ rounds:
   - round: Other
     date: 2026-08-27
     amount_usd_m: 26
-    leads: []
-    investors: []
-    source: endpoints-news-2026-08
-    confidence: medium
+    leads:
+      - matrix-partners
+    investors:
+      - artis-ventures
+      - y-combinator
+    source: metriport
+    confidence: high
 programs:
   - program: y-combinator
     batch: S22
@@ -90,16 +94,10 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  endpoints-news-2026-08:
-    url: https://news.google.com/rss/search?q=Metriport+raised+seed
-    title: "Exclusive: Metriport raises $26M to help doctors retrieve patient data"
-    publisher: Endpoints News
-    kind: press
-    published: 2026-08-27
-    retrieved: 2026-11-18
   metriport:
     url: https://metriport.com/blog/metriport-series-a
-    title: https://metriport.com/blog/metriport-series-a
+    title: Metriport raises $26 million to give clinicians insight into any patient question at the point of care
     publisher: Metriport
     kind: company
-    retrieved: 2026-11-26
+    published: 2026-08-27
+    retrieved: 2026-11-29

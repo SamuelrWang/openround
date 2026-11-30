@@ -40,6 +40,9 @@ review:
   - "note: Economic Times (2024-05-11) calls $275M the first tranche; Business Standard says target $600M. (https://news.google.com/rss/search?q=Meesho+funding+round+raised)"
   - "note: Wikipedia reports a December 2025 IPO on BSE/NSE; company may no longer be private and should be reviewed for exclusion/exited status. (https://en.wikipedia.org/wiki/Meesho)"
   - "not promoted: pre-2016 (founded 2015)"
+  - "alt: 2019 round label = Other, date = 2019-08-12 (old source: https://news.google.com/rss/search?q=Meesho+funding+round+raised); TechCrunch page states Series D, dated 2019-08-11"
+  - "alt: Series C lead = shunwei-capital, date = 2018-11-06 (old source: https://news.google.com/rss/search?q=Meesho+funding+round+raised); TechCrunch page names no lead and is dated 2018-11-05"
+  - "alt: Series B date = 2018-06-07 (old source: https://news.google.com/rss/search?q=Meesho+funding+round+raised); TechCrunch page dated 2018-06-06 and states led by Sequoia India"
   - "note: Listing confirmed by Inc42 (listed on NSE and BSE, 10 Dec 2025, first session 53 percent above the IPO price). (https://inc42.com/buzz/meesho-ends-first-trading-session-53-above-ipo-price/)"
   - "note: valuation_usd_m 4900 is the last private-round valuation (Series F, 2021, more than doubled to $4.9 billion); pre/post not stated; the company is now listed so market cap applies. (https://businesstoday.in/entrepreneurship/news/story/meesho-raises-usd-570-mn-in-series-f-round-valuation-doubles-to-usd-49-bn-308042-2021-09-30)"
   - "note: Series F dated 2021-09-30 by Business Today; TechCrunch dates it 2021-09-29. Lead ids set to the exact-name firms Fidelity Management & Research Company and B Capital Group, replacing the looser fidelity and b-capital investor ids. (https://techcrunch.com/?p=2210288)"
@@ -101,33 +104,46 @@ rounds:
       - knollwood-investment
     source: techcrunch-2021-04
     confidence: high
-  - round: Other
-    date: 2019-08-12
+  - round: Series D
+    date: 2019-08-11
     amount_usd_m: 125
     leads:
       - naspers
-    investors: []
-    source: moneycontrol-2021-09
-    confidence: medium
-  - round: Series C
-    date: 2018-11-06
-    amount_usd_m: 50
-    leads:
-      - shunwei-capital
     investors:
-      - dst-partners
+      - meta
+      - elevation-capital
+      - sequoia-capital
+      - shunwei-capital
       - rps-ventures
-    source: moneycontrol-2021-09
-    confidence: medium
-  - round: Series B
-    date: 2018-06-07
-    amount_usd_m: 11.5
+      - venture-highway
+      - arun-sarin
+    source: techcrunch-2019-08
+    confidence: high
+  - round: Series C
+    date: 2018-11-05
+    amount_usd_m: 50
     leads: []
     investors:
+      - shunwei-capital
+      - dst-partners
+      - rps-ventures
       - peak-xv-partners
       - elevation-capital
-    source: moneycontrol-2021-09
-    confidence: medium
+      - venture-highway
+      - y-combinator
+    source: techcrunch-2018-11
+    confidence: high
+  - round: Series B
+    date: 2018-06-06
+    amount_usd_m: 11.5
+    leads:
+      - peak-xv-partners
+    investors:
+      - elevation-capital
+      - y-combinator
+      - venture-highway
+    source: techcrunch-2018-06
+    confidence: high
 programs:
   - program: south-park-commons
     source: southparkcommons-com
@@ -145,13 +161,27 @@ sources:
     publisher: Wikipedia
     kind: database
     retrieved: 2026-11-18
-  moneycontrol-2021-09:
-    url: https://news.google.com/rss/search?q=Meesho+funding+round+raised
-    title: Meesho raises $570M at $4.9B valuation
-    publisher: Moneycontrol
+  techcrunch-2019-08:
+    url: https://techcrunch.com/2019/08/11/meesho-india/
+    title: India's Meesho raises $125M to expand its social commerce business
+    publisher: TechCrunch
     kind: press
-    published: 2021-09-30
-    retrieved: 2026-11-18
+    published: 2019-08-11
+    retrieved: 2026-11-29
+  techcrunch-2018-11:
+    url: https://techcrunch.com/?p=1742368
+    title: India's Meesho, which enables social commerce via WhatsApp, raises $50M
+    publisher: TechCrunch
+    kind: press
+    published: 2018-11-05
+    retrieved: 2026-11-29
+  techcrunch-2018-06:
+    url: https://techcrunch.com/2018/06/06/social-selling-startup-meesho-lands-11-5m-series-b-led-by-sequoia-india/
+    title: "\"Social selling\" startup Meesho lands $11.5M Series B led by Sequoia India"
+    publisher: TechCrunch
+    kind: press
+    published: 2018-06-06
+    retrieved: 2026-11-29
   chittorgarh-2025-12:
     url: https://www.chittorgarh.com/ipo_faqs/meesho-ipo/2516/
     title: https://www.chittorgarh.com/ipo_faqs/meesho-ipo/2516/
