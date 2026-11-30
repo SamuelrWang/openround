@@ -36,6 +36,9 @@ found_via:
     url: https://www.accel.com/companies
     retrieved: 2026-11-17
 review:
+  - "alt: seed date = 2024-07-11 (old source: https://news.google.com/rss/search?q=Tracebit+raises)"
+  - "note: Series A pages name 'CCL' only; previously mapped to Cyber Club London, not confirmed by the page, so dropped from the round. (https://tech.eu/2026/03/17/tracebit-raises-20m-series-a-to-expand-cloud-native-deception-tech/)"
+  - "note: Seed angels Guy Podjarny, Tim Sadler, Ed Bishop, Mandy Andress not mapped. (https://tech.eu/2024/07/09/tracebit-raises-5m/)"
   - "note: Tracebit about page names founders Andy Smith (CEO) and Sam Cox (CTO); no founding year. (https://tracebit.com/about)"
   - "note: SecurityWeek 2024-07-11 headline: Tracebit Raises $5 Million; Business Insider 2024-07-09 says $5M from Accel. (https://news.google.com/rss/search?q=Tracebit+raises)"
   - "note: UKTN headline 2026-03-17: £15m in Accel-backed round; Axios 2026-03-16 exclusive $20M. Lead not stated. (https://news.google.com/rss/search?q=Tracebit+raises)"
@@ -67,23 +70,24 @@ rounds:
   - round: Series A
     date: 2026-03-17
     amount_usd_m: 20
-    leads: []
+    leads:
+      - firstmark
     investors:
       - accel
-      - firstmark-capital
       - mmc-ventures
       - tapestry-vc
-      - cyber-club-london
-    source: uk-tech-investment-news
-    confidence: medium
+    source: tech-eu
+    confidence: high
   - round: Seed
-    date: 2024-07-11
+    date: 2024-07-09
     amount_usd_m: 5
     leads:
       - accel
-    investors: []
-    source: uk-tech-investment-news
-    confidence: medium
+    investors:
+      - tapestry-vc
+      - 20sales
+    source: tech-eu-seed-2024
+    confidence: high
 sources:
   tracebit-com:
     url: https://tracebit.com/
@@ -97,18 +101,20 @@ sources:
     publisher: Tracebit
     kind: company
     retrieved: 2026-11-18
-  uk-tech-investment-news:
-    url: https://news.google.com/rss/search?q=Tracebit+raises
-    title: Tracebit secures £3.9 Million Seed Investment led by Accel (UK Tech Investment News, Google News result)
-    publisher: UK Tech Investment News
-    kind: press
-    retrieved: 2026-11-18
-  tech-eu:
-    url: https://tech.eu/2026/03/17/tracebit-raises-20m-series-a-to-expand-cloud-native-deception-tech/
-    title: https://tech.eu/2026/03/17/tracebit-raises-20m-series-a-to-expand-cloud-native-deception-tech/
+  tech-eu-seed-2024:
+    url: https://tech.eu/2024/07/09/tracebit-raises-5m/
+    title: Tracebit raises $5M for turnkey threat deception tech
     publisher: Tech.eu
     kind: press
-    retrieved: 2026-11-18
+    published: 2024-07-09
+    retrieved: 2026-11-29
+  tech-eu:
+    url: https://tech.eu/2026/03/17/tracebit-raises-20m-series-a-to-expand-cloud-native-deception-tech/
+    title: Tracebit raises $20M Series A to expand cloud-native deception tech
+    publisher: Tech.eu
+    kind: press
+    published: 2026-03-17
+    retrieved: 2026-11-29
   yespress-search-result:
     url: https://yespress.io/tracebit.md
     title: https://yespress.io/tracebit.md

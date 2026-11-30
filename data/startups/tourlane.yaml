@@ -37,6 +37,7 @@ review:
   - "note: Weselek reportedly sole CEO since 2021 (single source). (https://vcdir.com/angels/4861ea92-7731-44e5-9f67-8a4ee1f30d45)"
   - "alt: founded = 2016 (https://siliconcanals.com/with-e42m-funding-german-travel-startup-tourlane-wants-to-change-the-way-you-travel/)"
   - "not promoted: pre-2016 (founded 2015)"
+  - "note: removed duplicate Other 2024-11-14 $26M round (Samuel 2026-11-29): same raise as the Series D, only source was a Google News search. 2020-11 Series C is a $20M extension of the $47M 2019 Series C; valuation $242M, pre/post not stated. (https://techcrunch.com/2020/11/18/tourlane-adds-another-20m-at-a-242m-valuation-to-help-it-weather-the-covid-storm)"
 field_sources:
   description: techcrunch
   hq: google-news-eu-startups-headline
@@ -53,14 +54,6 @@ people:
     source: silicon-canals
     confidence: medium
 rounds:
-  - round: Other
-    date: 2024-11-14
-    amount_usd_m: 26
-    leads:
-      - sequoia-capital
-    investors: []
-    source: tech-eu
-    confidence: medium
   - round: Series D
     date: 2024-11-14
     amount_usd_m: 26
@@ -74,17 +67,26 @@ rounds:
     confidence: high
   - round: Series C
     date: 2020-11-18
+    amount_usd_m: 20
     leads: []
-    investors: []
-    source: tech-eu
-    confidence: medium
+    investors:
+      - sequoia-capital
+      - spark-capital
+      - dn-capital
+      - hv-capital
+    source: techcrunch-2020-11
+    confidence: high
   - round: Series C
     date: 2019-05-07
     amount_usd_m: 47
-    leads: []
-    investors: []
-    source: tech-eu
-    confidence: medium
+    leads:
+      - sequoia-capital
+      - spark-capital
+    investors:
+      - dn-capital
+      - hv-holtzbrinck-ventures
+    source: techcrunch-2019-05
+    confidence: high
 sources:
   tourlane-com:
     url: https://www.tourlane.com/
@@ -104,12 +106,20 @@ sources:
     publisher: Google News (EU-Startups headline)
     kind: press
     retrieved: 2026-11-18
-  tech-eu:
-    url: https://news.google.com/rss/search?q=Tourlane+raises
-    title: Berlin-based travel booking startup Tourlane raises $47 million (Google News RSS, 7 May 2019)
-    publisher: Tech.eu
+  techcrunch-2019-05:
+    url: https://techcrunch.com/2019/05/07/tourlane-raises-a-47m-c-round-led-by-sequoia-and-spark-capital/
+    title: Tourlane raises a $47M C round led by Sequoia and Spark Capital
+    publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-18
+    published: 2019-05-07
+    retrieved: 2026-11-29
+  techcrunch-2020-11:
+    url: https://techcrunch.com/2020/11/18/tourlane-adds-another-20m-at-a-242m-valuation-to-help-it-weather-the-covid-storm
+    title: Tourlane adds another $20M at a $242M valuation to help it weather the Covid storm
+    publisher: TechCrunch
+    kind: press
+    published: 2020-11-18
+    retrieved: 2026-11-29
   techcrunch-2024-11:
     url: https://techcrunch.com/2024/11/14/tourlane-the-german-travel-startup-raises-26m-led-by-sequoia
     title: https://techcrunch.com/2024/11/14/tourlane-the-german-travel-startup-raises-26m-led-by-sequoia

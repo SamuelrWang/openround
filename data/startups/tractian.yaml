@@ -37,6 +37,9 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "alt: Series D date = 2026-10-22 (old source: https://tractian.com/en/blog/tractian-raises-series-d-to-scale-physical-ai)"
+  - "alt: Series B date = 2023-08-08 (old source: https://news.google.com/rss/search?q=Tractian+raised)"
+  - "note: Series B VentureBeat names General Catalyst and Next47 as leaders; Tractian's own release summary says Next47 participated. (https://venturebeat.com/ai/tractian-gets-45m-to-expand-ai-monitoring-of-industrial-machinery)"
   - "note: Series D valuation of $1.4B has no pre/post stated; kept off the round, recorded in startup valuation field. (https://tractian.com/en/blog/tractian-raises-series-d-to-scale-physical-ai)"
   - "note: Series B reported as $47M by Contxto vs $45M by The Business Journals (both 2023-08-08 RSS). (https://news.google.com/rss/search?q=Tractian+raised)"
   - "note: Series A/B/C leads and participants not opened; headlines only (medium). Series C dated 2024-12-05 per Crunchbase News/PR Newswire headlines. (https://news.google.com/rss/search?q=Tractian+raised)"
@@ -58,7 +61,7 @@ people:
     confidence: medium
 rounds:
   - round: Series D
-    date: 2026-10-22
+    date: 2026-10-23
     amount_usd_m: 130
     leads:
       - sapphire-ventures
@@ -72,30 +75,37 @@ rounds:
       - endeavor-catalyst
       - norte-ventures
       - y-combinator
-    source: tractian-2026-10
+    source: pulse2-series-d
     confidence: high
   - round: Series C
     date: 2024-12-05
     amount_usd_m: 120
-    leads: []
-    investors: []
-    source: business-wire-via-google-news-rss-2022-05
-    confidence: medium
+    leads:
+      - sapphire-ventures
+    investors:
+      - general-catalyst
+      - next47
+      - ngp-capital
+    source: crunchbase-news-series-c
+    confidence: high
   - round: Series B
-    date: 2023-08-08
+    date: 2023-08-07
     amount_usd_m: 45
-    leads: []
+    leads:
+      - general-catalyst
+      - next47
     investors: []
-    source: business-wire-via-google-news-rss-2022-05
-    confidence: medium
+    source: venturebeat-series-b
+    confidence: high
   - round: Series A
     date: 2022-05-17
     amount_usd_m: 15
     leads:
       - next47
-    investors: []
-    source: business-wire-via-google-news-rss-2022-05
-    confidence: medium
+    investors:
+      - y-combinator
+    source: techcrunch-series-a
+    confidence: high
 programs:
   - program: y-combinator
     batch: W21
@@ -128,13 +138,34 @@ sources:
     publisher: Tractian
     kind: company
     retrieved: 2026-11-18
-  business-wire-via-google-news-rss-2022-05:
-    url: https://news.google.com/rss/search?q=Tractian+raised
-    title: Tractian Raises $15M Series A for Its Machine Operations Platform Led by Next47
-    publisher: Business Wire (via Google News RSS)
+  pulse2-series-d:
+    url: https://pulse2.com/tractian-raises-130-million-series-d-at-1-4-billion-valuation-to-scale-physical-ai-platform/
+    title: Tractian closes a $130M Series D at a $1.4B valuation to expand its industrial AI platform
+    publisher: Pulse 2.0
+    kind: press
+    published: 2026-10-23
+    retrieved: 2026-11-29
+  crunchbase-news-series-c:
+    url: https://news.crunchbase.com/venture/sapphire-led-raise-manufacturing-ai-startup-tractian/
+    title: Manufacturing AI Startup Tractian Locks Up $120M Series C
+    publisher: Crunchbase News
+    kind: press
+    published: 2024-12-05
+    retrieved: 2026-11-29
+  venturebeat-series-b:
+    url: https://venturebeat.com/ai/tractian-gets-45m-to-expand-ai-monitoring-of-industrial-machinery
+    title: Tractian gets $45M to expand AI monitoring of industrial machinery
+    publisher: VentureBeat
+    kind: press
+    published: 2023-08-07
+    retrieved: 2026-11-29
+  techcrunch-series-a:
+    url: https://techcrunch.com/?p=2314910
+    title: Tractian, which uses AI to monitor industrial equipment, raises $15M
+    publisher: TechCrunch
     kind: press
     published: 2022-05-17
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   multiples-vc:
     url: https://multiples.vc/private-comps/tractian
     title: https://multiples.vc/private-comps/tractian

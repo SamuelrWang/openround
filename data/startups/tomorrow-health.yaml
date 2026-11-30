@@ -50,7 +50,7 @@ field_sources:
   hq: home-tomorrowhealth-com
   founded: cb-insights-search-snippet
   valuation_usd_m: forge-global
-  total_raised_usd_m: business-wire-2
+  total_raised_usd_m: medcity-news-series-b
   links.x: home-tomorrowhealth-com
   links.linkedin: home-tomorrowhealth-com
 people:
@@ -70,17 +70,23 @@ rounds:
     amount_usd_m: 60
     leads:
       - bond
-    investors: []
-    source: business-wire
-    confidence: medium
+    investors:
+      - andreessen-horowitz
+      - obvious-ventures
+      - boxgroup
+      - sound-ventures
+    source: medcity-news-series-b
+    confidence: high
   - round: Series A
     date: 2021-04-15
     amount_usd_m: 25
     leads:
       - andreessen-horowitz
-    investors: []
-    source: business-wire
-    confidence: medium
+    investors:
+      - obvious-ventures
+      - boxgroup
+    source: prnewswire-series-a
+    confidence: high
 sources:
   home-tomorrowhealth-com:
     url: https://home.tomorrowhealth.com/
@@ -88,12 +94,20 @@ sources:
     publisher: home.tomorrowhealth.com
     kind: company
     retrieved: 2026-11-18
-  business-wire:
-    url: https://news.google.com/rss/search?q=Tomorrow+Health+raised+Series
-    title: Tomorrow Health Raises $60 Million Series B to Scale Quality Home-Based Care
-    publisher: Business Wire
+  medcity-news-series-b:
+    url: https://medcitynews.com/2022/06/tomorrow-health-raises-60m-to-get-more-payers-on-its-home-care-coordination-platform/
+    title: Tomorrow Health raises $60M to get more payers on its home care coordination platform
+    publisher: MedCity News
     kind: press
-    retrieved: 2026-11-18
+    published: 2022-06-29
+    retrieved: 2026-11-29
+  prnewswire-series-a:
+    url: https://prnewswire.com/news-releases/tomorrow-health-raises-25-million-series-a-financing-to-deliver-seamless-home-healthcare-at-scale-301269443.html
+    title: Tomorrow Health Raises $25 Million Series A Financing to Deliver Seamless Home Healthcare at Scale
+    publisher: PR Newswire
+    kind: company
+    published: 2021-04-15
+    retrieved: 2026-11-29
   cb-insights-search-snippet:
     url: https://www.cbinsights.com/investor/tomorrow-health
     title: https://www.cbinsights.com/investor/tomorrow-health
@@ -111,10 +125,4 @@ sources:
     title: https://forgeglobal.com/tomorrow-health_ipo/
     publisher: Forge Global
     kind: database
-    retrieved: 2026-11-26
-  business-wire-2:
-    url: https://www.businesswire.com/news/home/20220629005173/en/Tomorrow-Health-Raises-60-Million-Series-B-to-Scale-Quality-Home-Based-Care
-    title: https://www.businesswire.com/news/home/20220629005173/en/Tomorrow-Health-Raises-60-Million-Series-B-to-Scale-Quality-Home-Based-Care
-    publisher: Business Wire
-    kind: company
     retrieved: 2026-11-26
