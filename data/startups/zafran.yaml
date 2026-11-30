@@ -42,6 +42,9 @@ review:
   - "note: Founded year and HQ not stated on Zafran pages opened. (https://zafran.io/about)"
   - "note: Feb 2026 round is a Cisco Investments strategic investment with undisclosed size (Times of Israel estimates total above $140M from Hebrew press); Dealroom lists $60M for Feb 2026, likely conflating the Dec 2025 Series C. No amount recorded. No valuation found. (https://www.timesofisrael.com/cisco-backs-israeli-cyber-startup-led-by-iranian-born-security-veteran/)"
   - "note: CB Insights, Built In list New York as HQ. (https://www.cbinsights.com/company/zafran)"
+  - "alt: round 2026-02-25 investors = american-express (old source: https://news.google.com/rss/search?q=Zafran+raises); Zafran's own release dated 2026-02-24 names Amex Ventures, amount undisclosed."
+  - "alt: round 2024-03-28 and 2024-09-08 leads = [] (old source: https://news.google.com/rss/search?q=Zafran+raises); SecurityWeek says Sequoia Capital and Cyberstarts led the $30M; CTech says Sequoia Capital's growth fund led the $40M ('participation from all existing investors')."
+  - "note: Cisco Investments strategic investment (amount undisclosed) added from Times of Israel dated 2026-07-23; article does not give a series label. (https://www.timesofisrael.com/cisco-backs-israeli-cyber-startup-led-by-iranian-born-security-veteran/)"
 field_sources:
   founded: securityweek
   total_raised_usd_m: securityweek
@@ -63,12 +66,19 @@ people:
     confidence: high
 rounds:
   - round: Other
-    date: 2026-02-25
+    date: 2026-07-23
     leads: []
     investors:
-      - american-express
-    source: ctech
+      - cisco-investments
+    source: timesofisrael-zafran-cisco
     confidence: medium
+  - round: Other
+    date: 2026-02-24
+    leads: []
+    investors:
+      - amex-ventures
+    source: zafran-amex-ventures
+    confidence: high
   - round: Series C
     date: 2025-12-02
     amount_usd_m: 60
@@ -85,17 +95,22 @@ rounds:
   - round: Other
     date: 2024-09-08
     amount_usd_m: 40
-    leads: []
+    leads:
+      - sequoia-capital
     investors: []
     source: ctech
-    confidence: medium
+    confidence: high
   - round: Other
     date: 2024-03-28
     amount_usd_m: 30
-    leads: []
-    investors: []
-    source: ctech
-    confidence: medium
+    leads:
+      - sequoia-capital
+      - cyberstarts
+    investors:
+      - cerca-partners
+      - penny-jar-capital
+    source: securityweek-zafran-stealth
+    confidence: high
 sources:
   zafran-io:
     url: https://zafran.io/
@@ -116,11 +131,33 @@ sources:
     kind: company
     retrieved: 2026-11-18
   ctech:
-    url: https://news.google.com/rss/search?q=Zafran+raises
+    url: https://www.calcalistech.com/ctechnews/article/h1exmt92c
     title: Iranian-born Israeli cyber pioneer Sanaz Yashar nets $40M for Zafran Security
     publisher: CTech
     kind: press
-    retrieved: 2026-11-18
+    published: 2024-09-08
+    retrieved: 2026-11-29
+  securityweek-zafran-stealth:
+    url: https://www.securityweek.com/zafran-emerges-from-stealth-with-risk-and-mitigation-platform-30m-in-funding/
+    title: Zafran Emerges From Stealth With Risk and Mitigation Platform, $30M in Funding
+    publisher: SecurityWeek
+    kind: press
+    published: 2024-03-28
+    retrieved: 2026-11-29
+  zafran-amex-ventures:
+    url: https://www.zafran.io/resources/zafran-announces-strategic-investment-from-amex-ventures
+    title: Zafran announces strategic investment from Amex Ventures
+    publisher: Zafran
+    kind: company
+    published: 2026-02-24
+    retrieved: 2026-11-29
+  timesofisrael-zafran-cisco:
+    url: https://www.timesofisrael.com/cisco-backs-israeli-cyber-startup-led-by-iranian-born-security-veteran/
+    title: Cisco backs Israeli cyber startup led by Iranian-born security veteran
+    publisher: The Times of Israel
+    kind: press
+    published: 2026-07-23
+    retrieved: 2026-11-29
   startupim:
     url: https://slimpages.startupim.com/min_company_page/zafran-security
     title: https://slimpages.startupim.com/min_company_page/zafran-security

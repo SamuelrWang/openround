@@ -18,7 +18,6 @@ logo:
   file: logos/startups/zebec.png
   source_url: https://cdn.prod.website-files.com/68caaf537569afdf5b2312c1/68d63af08b5cfcfd77ce6c6a_webclip.webp
   retrieved: 2026-11-18
-valuation_usd_m: 1000
 total_raised_usd_m: 33.83
 links:
   website: https://zebec.io/
@@ -31,15 +30,17 @@ found_via:
     url: https://lsvp.com/companies/
     retrieved: 2026-11-17
 review:
+  - "alt: valuation_usd_m = 1000 (multiples.vc tracker, internally inconsistent); dropped, no opened press page states it."
   - "note: Series A label and investors Solana Ventures, Coinbase from Business Insider headline (2022-02-22); amount from separate CryptoNinjas headline, not confirmed same round. Blockworks 2026-03-05 $15M headline does not name Zebec; ignored. (https://news.google.com/rss/search?q=Zebec+raised+funding)"
   - "note: HQ not stated on zebec.io; no LinkedIn/GitHub/careers links found on the site. (https://zebec.io/)"
   - "note: $1B is a fully diluted valuation for the Aug 2022 $8.5M round per https://multiples.vc/private-comps/zebec (basis not post-money). Total conflicts: ZoomInfo $34M, Multiples.vc $43M, Blockworks quote of founder $21M (https://www.blockworks.com/news/solana-payment-processor-raises-15m-on-promise-of... (https://www.cbinsights.com/company/zebec/financials)"
   - "note: Single source for HQ (https://www.cbinsights.com/company/zebec)"
+  - "alt: date = 2022-02-22, leads = [], investors = solana-ventures, coinbase-ventures (old source: https://news.google.com/rss/search?q=Zebec+raised+funding); The Block (2022-02-23) says led by Solana Ventures and Distributed Global, with Alameda Research, Circle, Coinbase Ventures, Lightspeed Venture Partners, DST Global Partners among others."
+  - "note: The Block page does not state a valuation; the $1B valuation_usd_m (field_sources: multiples-vc-press) is not on that page. (https://www.theblock.co/amp/post/135100/zebec-solana-protocol-funding-round-feb)"
 field_sources:
   description: zebec-io
   founded: zebec-io
   links.x: zebec-io
-  valuation_usd_m: multiples-vc-press
   total_raised_usd_m: cb-insights
   hq: cb-insights-2
 people:
@@ -55,27 +56,25 @@ people:
     confidence: high
 rounds:
   - round: Series A
-    date: 2022-02-22
+    date: 2022-02-23
     amount_usd_m: 15
-    leads: []
-    investors:
+    leads:
       - solana-ventures
+      - distributed-global
+    investors:
+      - alameda-research
+      - circle
       - coinbase-ventures
-    source: cryptoninjas-2022-02
-    confidence: medium
+      - lightspeed-venture-partners
+      - dst-global-partners
+    source: multiples-vc-press
+    confidence: high
 sources:
   zebec-io:
     url: https://zebec.io/
     title: Zebec — one-liner source
     publisher: zebec.io
     kind: company
-    retrieved: 2026-11-18
-  cryptoninjas-2022-02:
-    url: https://news.google.com/rss/search?q=Zebec+raised+funding
-    title: Zebec raises $15M to push development of its Solana-built money stream protocol
-    publisher: CryptoNinjas
-    kind: press
-    published: 2022-02-22
     retrieved: 2026-11-18
   zebec:
     url: https://zebec.io/team
@@ -85,10 +84,11 @@ sources:
     retrieved: 2026-11-18
   multiples-vc-press:
     url: https://www.theblock.co/amp/post/135100/zebec-solana-protocol-funding-round-feb
-    title: https://www.theblock.co/amp/post/135100/zebec-solana-protocol-funding-round-feb
-    publisher: Multiples.vc/press
+    title: Solana-based programmable cash stream protocol Zebec raises $15 million
+    publisher: The Block
     kind: press
-    retrieved: 2026-11-26
+    published: 2022-02-23
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/zebec/financials
     title: https://www.cbinsights.com/company/zebec/financials

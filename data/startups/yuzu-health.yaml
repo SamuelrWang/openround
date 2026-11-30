@@ -39,6 +39,8 @@ review:
   - "note: Team page lists names (Max Kauderer, Russell Pekala, Ryan Lee, Will Gillach) without founder labels; none recorded. Founded year and HQ not stated. (https://yuzu.health/about)"
   - "note: Founding year not found on opened pages; a search snippet (CB Insights, not opened, 403) said 2022. Not recorded. (https://www.cbinsights.com/company/yuzu-health)"
   - "note: No stated total or valuation found. Press says about $40M across seed and Series A; CB Insights shows only $5M; Dealroom estimates $100-250M valuation (estimate). (https://dealroom.co/companies/yuzu-health/)"
+  - "alt: date = 2023-11-01 (old source: https://news.google.com/rss/search?q=Yuzu+Health+raised+Series); TechCrunch article dated 2023-10-31 states the seed."
+  - "note: Series A page also names Timeless Ventures; not mapped to existing Timeless / Timeless Partners (ambiguous), left off. (https://medcitynews.com/2026/04/tpa-yuzu-health-aims-to-revamp-health-benefits-with-35m-boost/)"
 field_sources:
   description: yuzu-health-2
   links.x: yuzu-health-2
@@ -65,17 +67,29 @@ rounds:
   - round: Series A
     date: 2026-04-06
     amount_usd_m: 35
-    leads: []
-    investors: []
-    source: axios-2026-04
-    confidence: medium
+    leads:
+      - general-catalyst
+      - chemistry
+    investors:
+      - anthology-fund
+      - future-back-ventures
+      - lachy-groom-2
+      - neo
+    source: medcitynews-yuzu-2026-04
+    confidence: high
   - round: Seed
-    date: 2023-11-01
+    date: 2023-10-31
     amount_usd_m: 5
-    leads: []
-    investors: []
-    source: axios-2026-04
-    confidence: medium
+    leads:
+      - lachy-groom-2
+    investors:
+      - neo
+      - day-one-ventures
+      - altman-capital
+      - wndrco
+      - browder-capital
+    source: techcrunch
+    confidence: high
 sources:
   yuzu-health:
     url: https://yuzu.health/
@@ -89,19 +103,20 @@ sources:
     publisher: Yuzu Health
     kind: company
     retrieved: 2026-11-18
-  axios-2026-04:
-    url: https://news.google.com/rss/search?q=Yuzu+Health+raised+Series
-    title: Yuzu Health raises $35M Series A to rebuild health insurance infrastructure
-    publisher: Axios
+  medcitynews-yuzu-2026-04:
+    url: https://medcitynews.com/2026/04/tpa-yuzu-health-aims-to-revamp-health-benefits-with-35m-boost/
+    title: TPA Yuzu Health Aims to Revamp Health Benefits with $35M Boost
+    publisher: MedCity News
     kind: press
     published: 2026-04-06
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   techcrunch:
     url: https://techcrunch.com/2023/10/31/yuzu-wants-to-make-health-plans-cheaper-by-letting-insurers-mix-and-match-benefits
-    title: https://techcrunch.com/2023/10/31/yuzu-wants-to-make-health-plans-cheaper-by-letting-insurers-mix-and-match-benefits
+    title: Yuzu wants to make health plans cheaper by letting insurers mix and match benefits
     publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-20
+    published: 2023-10-31
+    retrieved: 2026-11-29
   general-catalyst:
     url: https://www.generalcatalyst.com/stories/our-investment-in-yuzu
     title: https://www.generalcatalyst.com/stories/our-investment-in-yuzu

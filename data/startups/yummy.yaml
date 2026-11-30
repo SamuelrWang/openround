@@ -38,6 +38,8 @@ review:
   - "note: Also Forbes and TechCrunch 2022-06-02; investors and round label not captured from headlines. (https://news.google.com/rss/search?q=Yummy+Venezuela+super+app+funding)"
   - "note: YC page states founded 2020; existing record uses batch year 2021 (accelerator_batch). Direct sourced year 2020 preferred. (https://www.ycombinator.com/companies/yummy-inc)"
   - "note: Seed 2020-09 amount: TechCrunch says the $4M July 2021 seed includes pre-seed capital raised in 2020; no separate amount. (https://techcrunch.com/2021/07/16/yummy-raises-4m-aims-to-be-super-app-of-venezuela/)"
+  - "alt: round label = Other 2021-10 $18M (old source: https://techcrunch.com/2021/10/21/yummy-bags-18m-as-its-expands-delivery-app-across-latin-america); TechCrunch calls it Series A led by Anthos Capital."
+  - "note: PR Newswire 2022-06-02 names 'Ethos Capital' as investor in the $47M round; not mapped to existing Ethos VC (ambiguous), left off. (https://prnewswire.com/news-releases/yummy-secures-47-million-in-funding-to-meet-growing-consumer-demand-301560058.html)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -55,29 +57,39 @@ rounds:
   - round: Other
     date: 2022-06-02
     amount_usd_m: 47
-    leads: []
-    investors: []
-    source: contxto-2020-09
-    confidence: medium
-  - round: Other
-    date: 2021-10
-    leads: []
-    investors:
+    leads:
       - anthos-capital
+    investors:
+      - jam-fund
+      - soma-capital
+      - wind-ventures
+      - yc-continuity
+    source: prnewswire-2022-06
+    confidence: high
+  - round: Series A
+    date: 2021-10
+    leads:
+      - anthos-capital
+    investors:
       - jam-fund
     source: techcrunch-2021-10
-    confidence: medium
+    confidence: high
     amount_usd_m: 18
   - round: Other
     date: 2021-07
     amount_usd_m: 4
     leads: []
-    investors: []
-    source: contxto-2020-09
-    confidence: medium
+    investors:
+      - y-combinator
+      - canary
+      - hustle-fund
+      - necessary-ventures
+    source: techcrunch-2021-07
+    confidence: high
   - round: Seed
     date: 2020-09
-    leads: []
+    leads:
+      - first-check-ventures
     investors: []
     source: contxto-2020-09
     confidence: medium
@@ -106,12 +118,26 @@ sources:
     kind: database
     retrieved: 2026-11-18
   contxto-2020-09:
-    url: https://news.google.com/rss/search?q=Yummy+Venezuela+super+app+funding
+    url: https://www.contxto.com/en/venezuela/yummy-seed-round-food-delivery-venezuela/
     title: Yummy closes seed round to go beyond food delivery in Venezuela
     publisher: Contxto
     kind: press
     published: 2020-09-28
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  prnewswire-2022-06:
+    url: https://prnewswire.com/news-releases/yummy-secures-47-million-in-funding-to-meet-growing-consumer-demand-301560058.html
+    title: Yummy secures $47 million in funding to meet growing consumer demand
+    publisher: PR Newswire
+    kind: company
+    published: 2022-06-02
+    retrieved: 2026-11-29
+  techcrunch-2021-07:
+    url: https://techcrunch.com/2021/07/16/yummy-raises-4m-aims-to-be-super-app-of-venezuela/
+    title: Yummy raises $4M, aims to be 'super app of Venezuela'
+    publisher: TechCrunch
+    kind: press
+    published: 2021-07-16
+    retrieved: 2026-11-29
   la-french-tech:
     url: https://ecosystem.lafrenchtech.com/companies/yummy
     title: https://ecosystem.lafrenchtech.com/companies/yummy

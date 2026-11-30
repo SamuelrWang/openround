@@ -31,11 +31,14 @@ found_via:
     url: https://www.ycombinator.com/companies/zeal
     retrieved: 2026-11-17
 review:
+  - "note: Pulse 2.0 names 'Portage' as Series B lead; mapped to portage-ventures. (https://pulse2.com/zeal-15-million-series-b-raised-for-transforming-payroll-for-modern-work/amp/)"
   - wikidata_name_match
   - wikidata_name_match_would_drop_pre_2016
   - needs description
   - "note: Feed does not mention zeal.com or staffing; entity match to this Zeal is by payroll product only. (https://news.google.com/rss/search?q=Zeal+staffing+payroll+raises+Series)"
   - "note: Total conflicts: Dealroom ~$28.5M (https://dealroom.co/companies/puzzl/). No Series B valuation disclosed (Clay: not publicly disclosed). (https://www.clay.com/fr/dossier/zeal-funding)"
+  - "alt: Series B date = 2024-10-14 (old source: https://news.google.com/rss/search?q=Zeal+staffing+payroll+raises+Series, a 2021 Series A release); Pulse 2.0 and Staffing Industry Analysts date it 2024-10-10."
+  - "note: Series B pages say it was led by 'Portage'; not mapped to existing Portage Ventures (firm name ambiguous), lead left off. (https://pulse2.com/zeal-15-million-series-b-raised-for-transforming-payroll-for-modern-work/amp/)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -56,19 +59,24 @@ people:
     confidence: high
 rounds:
   - round: Series B
-    date: 2024-10-14
+    date: 2024-10-10
     amount_usd_m: 15
-    leads: []
-    investors: []
-    source: business-wire-via-google-news-2021-08
-    confidence: medium
+    leads:
+      - portage-ventures
+    investors:
+      - spark-capital
+      - commerce-ventures
+    source: pulse-2-0-zeal-series-b
+    confidence: high
   - round: Series A
     date: 2021-08-27
     amount_usd_m: 13
-    leads: []
-    investors: []
-    source: business-wire-via-google-news-2021-08
-    confidence: medium
+    leads:
+      - spark-capital
+    investors:
+      - commerce-ventures
+    source: techcrunch-zeal-series-a
+    confidence: high
 programs:
   - program: y-combinator
     batch: S19
@@ -93,13 +101,20 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  business-wire-via-google-news-2021-08:
-    url: https://news.google.com/rss/search?q=Zeal+staffing+payroll+raises+Series
-    title: Zeal Raises $13 Million Series A to Scale API Infrastructure Allowing Companies to Build Custom Payroll Products
-    publisher: Business Wire (via Google News)
+  techcrunch-zeal-series-a:
+    url: https://techcrunch.com/2021/08/27/zeal-banks-13m-to-offer-employers-a-build-your-own-payroll-product-infrastructure
+    title: Zeal banks $13M to offer employers a 'build your own' payroll product infrastructure
+    publisher: TechCrunch
     kind: press
     published: 2021-08-27
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  pulse-2-0-zeal-series-b:
+    url: https://pulse2.com/zeal-15-million-series-b-raised-for-transforming-payroll-for-modern-work/amp/
+    title: "Zeal: Modern Payroll Platform Company Raises $15 Million (Series B)"
+    publisher: Pulse 2.0
+    kind: press
+    published: 2024-10-10
+    retrieved: 2026-11-29
   clay:
     url: https://www.clay.com/fr/dossier/zeal-funding
     title: https://www.clay.com/fr/dossier/zeal-funding

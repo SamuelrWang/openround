@@ -14,7 +14,7 @@ tags:
 founded: 2019
 hq: São Paulo, Brazil
 stage: Undisclosed
-total_raised_usd_m: 24.14
+total_raised_usd_m: 65
 links:
   website: https://z1.app/
   x: https://twitter.com/z1_app
@@ -32,6 +32,9 @@ review:
   - "note: Round type and investors not stated in headline. (https://news.google.com/rss/search?q=Z1+NG.CASH+raises)"
   - "note: Existing record has founded 2021 from batch; YC page states 2019, used here. (https://www.ycombinator.com/companies/z1)"
   - "note: Total conflicts: Caplight ~$23.23M (https://www.caplight.com/company/z1). No valuation found; Dealroom range too broad (https://dealroom.co/companies/z1/). (https://www.cbinsights.com/company/z1/financials)"
+  - "alt: round = Other 2025-07-17 $27M, no leads (old source: https://news.google.com/rss/search?q=Z1+NG.CASH+raises); LatamList (https://latamlist.com/?p=17362) says $27M Series B led by L4 Venture Builder, but Foley and FinTech Global say $26.5M Series B led by NEA; used Foley."
+  - "alt: total_raised_usd_m = 24.14 (old source: https://www.cbinsights.com/company/z1/financials); conflicted with sourced rounds. Dealroom News 2026-09-23 says total funding is over $65M including the $15M strategic round."
+  - "note: 2026-09-23 $15M strategic round led by Blockchain Capital added from the opened Dealroom News page; round label not stated as a series, so Other."
 field_sources:
   links.website: z1-app
   founded: y-combinator
@@ -39,7 +42,7 @@ field_sources:
   hq: y-combinator
   links.x: y-combinator
   links.linkedin: y-combinator
-  total_raised_usd_m: cb-insights
+  total_raised_usd_m: dealroom-news-ngcash-2026-09
 people:
   - person: joa-o-pedro-thompson
     role: Co-founder and CEO
@@ -63,12 +66,27 @@ people:
     confidence: high
 rounds:
   - round: Other
-    date: 2025-07-17
-    amount_usd_m: 27
-    leads: []
+    date: 2026-09-23
+    amount_usd_m: 15
+    leads:
+      - blockchain-capital
     investors: []
-    source: latamlist-via-google-news-2025-07
+    source: dealroom-news-ngcash-2026-09
     confidence: medium
+  - round: Series B
+    date: 2025-07-16
+    amount_usd_m: 26.5
+    leads:
+      - nea
+    investors:
+      - quantumlight
+      - monashees
+      - andreessen-horowitz
+      - endeavor-catalyst
+      - 17sigma
+      - daphni
+    source: foley-ngcash-series-b-2025-07
+    confidence: high
 programs:
   - program: y-combinator
     batch: W21
@@ -93,16 +111,17 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  latamlist-via-google-news-2025-07:
-    url: https://news.google.com/rss/search?q=Z1+NG.CASH+raises
-    title: NG.Cash raises $27 M to expand AI credit
-    publisher: LatamList (via Google News)
+  foley-ngcash-series-b-2025-07:
+    url: https://www.foley.com/?p=114172
+    title: Foley Represents NEA as Lead Investor in Series B Funding for Brazilian Startup NG.CASH
+    publisher: Foley & Lardner
     kind: press
-    published: 2025-07-17
-    retrieved: 2026-11-18
-  cb-insights:
-    url: https://www.cbinsights.com/company/z1/financials
-    title: https://www.cbinsights.com/company/z1/financials
-    publisher: CB Insights
-    kind: database
-    retrieved: 2026-11-19
+    published: 2025-07-16
+    retrieved: 2026-11-29
+  dealroom-news-ngcash-2026-09:
+    url: https://dealroom.co/news/155744-ng-cash-lands-15m-to-bring-credit-to-young-brazilians/
+    title: NG.CASH lands $15M to bring credit to young Brazilians
+    publisher: Dealroom
+    kind: press
+    published: 2026-09-23
+    retrieved: 2026-11-29
