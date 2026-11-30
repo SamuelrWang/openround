@@ -34,7 +34,10 @@ found_via:
 review:
   - needs description
   - "note: Founded year stays 2018 from YC batch; no direct year seen. (https://news.google.com/rss/search?q=Simetrik+raises)"
-  - "note: LatamList (2025-06-09) calls it a Series B extension; investors not stated. (https://news.google.com/rss/search?q=Simetrik+raises)"
+  - "note: LatamList (2025-06-09) calls the $30M round a Series B extension; labelled Series B. (https://latamlist.com/?p=17137)"
+  - "alt: round 2025 date = 2025-06-04, label Other (old source: https://news.google.com/rss/search?q=Simetrik+raises)"
+  - "alt: round 2024 date = 2024-02-21, lead goldman-sachs (old source: https://news.google.com/rss/search?q=Simetrik+raises)"
+  - "note: 2024 round page names Mercado Libre Fund; mapped to meli-fund."
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -52,20 +55,30 @@ people:
     source: y-combinator
     confidence: high
 rounds:
-  - round: Other
-    date: 2025-06-04
+  - round: Series B
+    date: 2025-06-09
     amount_usd_m: 30
-    leads: []
-    investors: []
-    source: reuters-2024-02
+    leads:
+      - goldman-sachs-alternatives
+    investors:
+      - cometa
+      - fintech-collective
+      - moore-capital-management
+      - monashees
+      - upload-ventures
+    source: latamlist-2025-06
     confidence: medium
   - round: Series B
-    date: 2024-02-21
+    date: 2024-02-22
     amount_usd_m: 55
     leads:
-      - goldman-sachs
-    investors: []
-    source: reuters-2024-02
+      - goldman-sachs-asset-management
+    investors:
+      - fintech-collective
+      - moore-strategic-ventures
+      - cometa
+      - meli-fund
+    source: latamlist-2024-02
     confidence: medium
 programs:
   - program: y-combinator
@@ -91,10 +104,17 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  reuters-2024-02:
-    url: https://news.google.com/rss/search?q=Simetrik+raises
-    title: LatAm's Simetrik raises $55 million in Goldman Sachs-led funding round
-    publisher: Reuters
+  latamlist-2024-02:
+    url: https://latamlist.com/simetrik-raises-55m-in-series-b/
+    title: Simetrik raises $55M in Series B
+    publisher: LatamList
     kind: press
-    published: 2024-02-21
-    retrieved: 2026-11-18
+    published: 2024-02-22
+    retrieved: 2026-11-29
+  latamlist-2025-06:
+    url: https://latamlist.com/?p=17137
+    title: Simetrik raises $30M Series B extension round
+    publisher: LatamList
+    kind: press
+    published: 2025-06-09
+    retrieved: 2026-11-29

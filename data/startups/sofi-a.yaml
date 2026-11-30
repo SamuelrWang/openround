@@ -31,6 +31,8 @@ found_via:
     url: https://www.indexventures.com/companies/
     retrieved: 2026-11-17
 review:
+  - "note: Added 2020 $19M round (Index Ventures led 'earlier this year' per TechCrunch 2020-11-20); LatamList 2024-12-17 calls it a Series A but TechCrunch gives no label, so kept as Other. (https://techcrunch.com/2020/11/20/index-ventures-into-latin-america-to-back-sofia-a-mexico-city-based-telemedicine-and-health-insurer)"
+  - "note: 2026-05-05 Gunderson page names KFund (lead), Kayyak and IDB Lab but states no amount or label; kept as Other without amount. (https://www.gunder.com/en/news-insights/client-news/mexico-based-sofia-announces-new-financing)"
   - "note: Site names founders Arturo Sánchez Correa, Manuel Andere, Sebastián Jiménez. (https://www.sofiasalud.com/)"
   - "note: Feed does not confirm this is sofiasalud.com; investors not stated. (https://news.google.com/rss/search?q=Sofia+Salud+Mexico+health+insurance+raises)"
   - "note: Total conflicts: Caplight $46.3M, Seedtable only the $13.5M round, ZoomInfo $19M. Gunderson page states no amount for the 2026-05 round. (https://www.caplight.com/company/sofia)"
@@ -70,10 +72,24 @@ rounds:
   - round: Other
     date: 2024-12-17
     amount_usd_m: 13.5
-    leads: []
-    investors: []
+    leads:
+      - kfund
+    investors:
+      - index-ventures
+      - kaszek
+      - idb-lab
     source: latamlist-2024-12
-    confidence: medium
+    confidence: high
+  - round: Other
+    date: "2020"
+    amount_usd_m: 19
+    leads:
+      - index-ventures
+    investors:
+      - kaszek
+      - ribbit-capital
+    source: techcrunch-2020-11
+    confidence: high
 sources:
   sofiasalud-com:
     url: https://www.sofiasalud.com/
@@ -88,12 +104,12 @@ sources:
     kind: company
     retrieved: 2026-11-18
   latamlist-2024-12:
-    url: https://news.google.com/rss/search?q=Sofia+Salud+Mexico+health+insurance+raises
+    url: https://latamlist.com/sofia-raises-13-5m-round/
     title: Sofía raises $13.5M round
     publisher: LatamList
     kind: press
     published: 2024-12-17
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/sofia-salud/financials
     title: https://www.cbinsights.com/company/sofia-salud/financials

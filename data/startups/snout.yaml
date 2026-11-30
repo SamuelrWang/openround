@@ -33,7 +33,7 @@ review:
   - category_unsure
   - "note: Snout about page lists investors Clear Haven Capital Management, Footwork, Pear, Bread and Butter Ventures, Restive Ventures; founder Emily Dong; no founding year. $110M is combined debt and equity per Fortune. (https://www.snout.com/about)"
   - "note: Founded year and HQ not stated on snout.com pages opened. (https://www.snout.com/about)"
-  - "note: Existing 'Other' $110M round combines $10M Series A and $100M debt facility; should be split. (https://www.crowdfundinsider.com/2026/02/259184-pet-care-financing-startup-snout-lands-100m-facility-raises-10m-series-a/)"
+  - "note: removed Other 2026-01-28 $110M round (Samuel 2026-11-29): it only combined the $10M Series A and $100M debt facility, both kept as separate rounds. (https://fortune.com/2026/01/28/why-are-vet-bills-so-expensive-snout-pet-wellness-membership/)"
   - "note: Founded year conflict: CB Insights says 2020, Craft says 2021; Fortune and MyVetCandy say 2023. HQ conflict: ZoomInfo lists Los Angeles address; CB Insights lists Troy, MI. (https://craft.co/snout)"
   - "note: No valuation reported. Total funding conflict: CB Insights $110M, Caplight $103.53M, PitchBook $129M (may include 2018 crowdfunding). (https://cbinsights.com/company/snoutid)"
 field_sources:
@@ -49,13 +49,6 @@ people:
     source: snout
     confidence: high
 rounds:
-  - round: Other
-    date: 2026-01-28
-    amount_usd_m: 110
-    leads: []
-    investors: []
-    source: fortune
-    confidence: medium
   - round: Series A
     date: 2026-01-28
     amount_usd_m: 10
@@ -66,7 +59,7 @@ rounds:
       - bread-butter-ventures
       - restive-ventures
     source: fortune-3
-    confidence: medium
+    confidence: high
   - round: Debt
     date: 2026-01-28
     amount_usd_m: 100
@@ -74,7 +67,7 @@ rounds:
     investors:
       - clear-haven-capital-management
     source: fortune-3
-    confidence: medium
+    confidence: high
 sources:
   snout-com:
     url: https://www.snout.com/
@@ -88,12 +81,6 @@ sources:
     publisher: Snout
     kind: company
     retrieved: 2026-11-18
-  fortune:
-    url: https://news.google.com/rss/search?q=Snout+pet+wellness+raised
-    title: "Exclusive: Snout, pet wellness plan startup, raises $110 million in debt and equity"
-    publisher: Fortune
-    kind: press
-    retrieved: 2026-11-18
   fortune-2:
     url: https://fortune.com/2026/01/28/why-are-vet-bills-so-expensive-snout-pet-wellness-membership
     title: https://fortune.com/2026/01/28/why-are-vet-bills-so-expensive-snout-pet-wellness-membership
@@ -102,10 +89,11 @@ sources:
     retrieved: 2026-11-18
   fortune-3:
     url: https://fortune.com/2026/01/28/why-are-vet-bills-so-expensive-snout-pet-wellness-membership/
-    title: https://fortune.com/2026/01/28/why-are-vet-bills-so-expensive-snout-pet-wellness-membership/
+    title: "Exclusive: Snout, pet wellness plan startup, raises $110 million in debt and equity"
     publisher: Fortune
     kind: press
-    retrieved: 2026-11-18
+    published: 2026-01-28
+    retrieved: 2026-11-29
   cb-insights:
     url: https://cbinsights.com/company/snoutid
     title: https://cbinsights.com/company/snoutid

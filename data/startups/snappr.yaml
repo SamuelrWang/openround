@@ -34,6 +34,9 @@ found_via:
 review:
   - category_unsure
   - needs description
+  - "note: Series B page (repost of Axios, 2025-10-09) names no investors and no lead; Axios original (2025-10-08) returned 403. Search summaries name Foundry as lead, not confirmed on an opened page. (https://thedeadpixelssociety.com/axios-photography-service-snappr-launches-in-europe-after-raising-28-million/)"
+  - "alt: Series B date = 2025-10-08 (old source: https://news.google.com/rss/search?q=Snappr+raises+funding)"
+  - "note: Seed page also names angels Lars Rasmussen, Justin Waldron, Jamie Odell; not linked."
   - "note: Round name and investors not stated in headline. (https://news.google.com/rss/search?q=Snappr+raises+funding)"
   - "note: Also Crunchbase News 2020-09-28 'Snappr Captures $10M Series A'. (https://news.google.com/rss/search?q=Snappr+raises+funding)"
   - "note: Axios 2025-10-08 'Exclusive: Photography service Snappr launches in Europe after raising $28M'. Investors not seen. (https://news.google.com/rss/search?q=Snappr+raises+funding)"
@@ -54,26 +57,31 @@ people:
     confidence: medium
 rounds:
   - round: Series B
-    date: 2025-10-08
+    date: 2025-10-09
     amount_usd_m: 28
     leads: []
     investors: []
-    source: snappr
+    source: deadpixels-2025-10
     confidence: medium
   - round: Series A
     date: 2020-09-28
     amount_usd_m: 10
-    leads: []
-    investors: []
-    source: smartcompany-2017-09
-    confidence: medium
+    leads:
+      - basis-set-ventures
+    investors:
+      - yesvc
+      - y-combinator
+    source: crunchbase-news-2020-09
+    confidence: high
   - round: Seed
     date: 2017-09-12
     amount_usd_m: 2.5
     leads: []
-    investors: []
+    investors:
+      - y-combinator
+      - airtree
     source: smartcompany-2017-09
-    confidence: medium
+    confidence: high
 programs:
   - program: y-combinator
     batch: W17
@@ -105,12 +113,26 @@ sources:
     kind: company
     retrieved: 2026-11-18
   smartcompany-2017-09:
-    url: https://news.google.com/rss/search?q=Snappr+raises+funding
+    url: https://www.smartcompany.com.au/startupsmart/photography-startup-snappr-raises-2-5-million-prominent-investors-takes-10-billion-us-photography-market/
     title: Photography startup Snappr raises $2.5 million from prominent investors as it takes on the $10 billion US market
     publisher: SmartCompany
     kind: press
     published: 2017-09-12
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  crunchbase-news-2020-09:
+    url: https://news.crunchbase.com/startups/snappr-captures-10m-series-a-to-build-out-visual-content-marketplace/
+    title: Snappr Captures $10M Series A To Build Out Visual Content Marketplace
+    publisher: Crunchbase News
+    kind: press
+    published: 2020-09-28
+    retrieved: 2026-11-29
+  deadpixels-2025-10:
+    url: https://thedeadpixelssociety.com/axios-photography-service-snappr-launches-in-europe-after-raising-28-million/
+    title: "Axios: Photography service Snappr launches in Europe after raising $28 million"
+    publisher: The Dead Pixels Society
+    kind: press
+    published: 2025-10-09
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/snappr/financials
     title: https://www.cbinsights.com/company/snappr/financials

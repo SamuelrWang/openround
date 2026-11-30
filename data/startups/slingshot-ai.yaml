@@ -38,6 +38,9 @@ found_via:
     url: https://news.crunchbase.com/venture/biggest-funding-rounds-risk-management-ai-quavo-vanta/
     retrieved: 2026-11-17
 review:
+  - "note: the 2024-08-28 $30M (a16z lead) round may be the same raise as the January 2025 a16z-led Series A (a16z says $40M total); not confirmed, both kept."
+  - "alt: round 2025-07 = Other $53M, no leads (old source: https://news.google.com/rss/search?q=Slingshot+AI+Ash+raised); pages state only 'bringing total raise to $93M' and a Series A extension co-led by Radical Ventures and Forerunner, so amount left blank"
+  - "alt: round 2024-08 = Series A $30M (old source: https://news.google.com/rss/search?q=Slingshot+AI+Ash+raised); 2024-08-28 article gives no series name, labelled Other. a16z post of 2025-01-14 names the Series A (amount not stated, total $40M); not known whether it is the same raise as the $30M, so both kept. Menlo Ventures 'fast-follow round' (undisclosed) not added."
   - "note: a16z post 'Investing in Slingshot AI' describes a Series A led by a16z bringing total capital to $40M, with Cultural Leadership Fund, Felicis, Menlo, TMV, SV Angel, Sequel, WhatIf, Factorial; founders Neil Parikh and Daniel Cahn. (https://a16z.com/announcement/investing-in-slingshot-ai/)"
   - "note: Press says $30M for the Aug 2024 round; $30M labelled Series A by judgment. (https://a16z.com/announcement/investing-in-slingshot-ai/)"
   - "note: Founders and HQ not named on slingshotai.com pages opened; founded year inferred from the company's January 2024 start statement. (https://slingshotai.com/)"
@@ -60,21 +63,33 @@ people:
     source: a16z
     confidence: medium
 rounds:
-  - round: Other
-    date: 2025-07
-    amount_usd_m: 53
-    leads: []
+  - round: Series A
+    date: 2025-07-22
+    leads:
+      - radical-ventures
+      - forerunner-ventures
     investors: []
     source: behavioral-health-business-2025-07
-    confidence: medium
+    confidence: high
   - round: Series A
-    date: 2024-08
+    date: 2025-01-14
+    leads:
+      - andreessen-horowitz
+    investors:
+      - felicis
+      - menlo-ventures
+      - tmv
+      - sv-angel
+    source: a16z
+    confidence: high
+  - round: Other
+    date: 2024-08-28
     amount_usd_m: 30
     leads:
       - andreessen-horowitz
     investors: []
-    source: behavioral-health-business-2025-07
-    confidence: medium
+    source: bhbusiness-2024-08
+    confidence: high
 sources:
   slingshotai-com:
     url: https://slingshotai.com/
@@ -83,12 +98,19 @@ sources:
     kind: company
     retrieved: 2026-11-18
   behavioral-health-business-2025-07:
-    url: https://news.google.com/rss/search?q=Slingshot+AI+Ash+raised
-    title: https://news.google.com/rss/search?q=Slingshot+AI+Ash+raised
+    url: https://bhbusiness.com/2025/07/22/with-93m-raised-slingshot-slingshot-ai-debuts-ai-powered-therapy-service/
+    title: With $93M Raised, Slingshot Debuts AI-Powered Therapy Service
     publisher: Behavioral Health Business
     kind: press
     published: 2025-07-22
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  bhbusiness-2024-08:
+    url: https://bhbusiness.com/2024/08/28/mental-health-chatbot-startup-slingshot-ai-raises-30m/
+    title: Mental Health Chatbot Startup Slingshot AI Raises $30M in Round Led by Andreessen Horowitz
+    publisher: Behavioral Health Business
+    kind: press
+    published: 2024-08-28
+    retrieved: 2026-11-29
   slingshot-ai:
     url: https://slingshotai.com/press
     title: https://slingshotai.com/press
