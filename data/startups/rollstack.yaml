@@ -36,6 +36,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "alt: Series A date = 2024-10-21, leads = none (old source: https://news.google.com/rss/search?q=rollstack+raised); company post dated 2024-10-18, led by Insight Partners."
+  - "note: Seed amount: Inventure headline says $1.98M but its body says $1.8M (company post also says $1.8M); headline figure kept. Inventure names no lead."
   - "note: Series A lead and investors not seen; only headline via Google News feed. (https://news.google.com/rss/search?q=rollstack+raised)"
   - "note: ZoomInfo/Caplight show ~$12.8M; The Company Check $25.85M outlier. (https://www.zoominfo.com/financial/rollstack-inc/566162236)"
 field_sources:
@@ -63,11 +65,13 @@ people:
     confidence: medium
 rounds:
   - round: Series A
-    date: 2024-10-21
+    date: 2024-10-18
     amount_usd_m: 11
-    leads: []
-    investors: []
-    source: inventure
+    leads:
+      - insight-partners
+    investors:
+      - y-combinator
+    source: rollstack-series-a
     confidence: medium
   - round: Seed
     date: 2023-09-29
@@ -75,6 +79,11 @@ rounds:
     leads: []
     investors:
       - roosh-ventures
+      - y-combinator
+      - uphonest-capital
+      - kima-ventures
+      - monte-carlo-capital
+      - goodwater-capital
     source: inventure
     confidence: medium
 programs:
@@ -102,11 +111,19 @@ sources:
     kind: database
     retrieved: 2026-11-18
   inventure:
-    url: https://news.google.com/rss/search?q=rollstack+raised
+    url: https://inventure.com.ua/en/news/ukraine/startup-rollstack-raised-a-seed-round-of-dollar1.98-million-with-the-participation-of-ukrainian-roosh-ventures
     title: Startup Rollstack raised a Seed round of $1.98 million with the participation of Ukrainian Roosh Ventures
     publisher: Inventure
     kind: press
-    retrieved: 2026-11-18
+    published: 2023-09-29
+    retrieved: 2026-11-29
+  rollstack-series-a:
+    url: https://www.rollstack.com/articles/rollstack-raises-11-million-in-series-a-to-automate-your-data-driven-slide-decks-and-documents-using-ai
+    title: Rollstack raises $11M Series A to automate decks with AI
+    publisher: Rollstack
+    kind: company
+    published: 2024-10-18
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/rollstack/financials
     title: https://www.cbinsights.com/company/rollstack/financials

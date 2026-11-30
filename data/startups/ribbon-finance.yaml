@@ -30,6 +30,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_from_directory
+  - "alt: round leads = paradigm, label Other (old source: https://news.google.com/rss/search?q=Ribbon+Finance+raised); CoinDesk names Paradigm as only investor, no label or lead stated; company post calls it Series A+ led by Paradigm (not cited)."
+  - "note: removed Series A 2021-08 $6M round (Samuel 2026-11-29): only source was a Blofin article (403, never opened) about the 2022 round; no opened page confirmed it."
   - "note: From headline via Google News RSS (22 Mar 2022); article not opened; round label not stated. Founded year not found. (https://news.google.com/rss/search?q=Ribbon+Finance+raised)"
   - "note: ribbon.finance returned HTTP 503; no description, founders or founded year obtained. Google News RSS shows Paradigm invested $8.8M (Yahoo Finance, 22 Mar 2022) but names no founders. (https://news.google.com/rss/search?q=Ribbon+Finance+founders)"
   - "note: Earlier $6M Series A in August 2021 led by Dragonfly per search summary of the Paradigm round coverage; amount/date from summary only, round not separately opened. (https://blofin.com/news/ribbon-finance-closed-8.75-million-series-b-funding-round-led-by-paradigm)"
@@ -61,18 +63,10 @@ rounds:
   - round: Other
     date: 2022-03-22
     amount_usd_m: 8.8
-    leads:
+    leads: []
+    investors:
       - paradigm
-    investors: []
-    source: yahoo-finance
-    confidence: medium
-  - round: Series A
-    date: 2021-08
-    amount_usd_m: 6
-    leads:
-      - dragonfly-capital
-    investors: []
-    source: blofin-2021-08
+    source: coindesk-paradigm
     confidence: medium
 sources:
   paradigm-xyz:
@@ -81,24 +75,18 @@ sources:
     publisher: paradigm.xyz
     kind: database
     retrieved: 2026-11-18
-  yahoo-finance:
-    url: https://news.google.com/rss/search?q=Ribbon+Finance+raised
-    title: Paradigm Invests $8.8M in DeFi's Ribbon Finance
-    publisher: Yahoo Finance
+  coindesk-paradigm:
+    url: https://www.coindesk.com/business/2022/03/22/paradigm-invests-875m-in-defis-ribbon-finance
+    title: "Paradigm Invests $8.8M in DeFi's Ribbon Finance"
+    publisher: CoinDesk
     kind: press
-    retrieved: 2026-11-18
+    published: 2022-03-22
+    retrieved: 2026-11-29
   crypto-briefing:
     url: https://cryptobriefing.com/defi-spotlight-ribbon-finance-options-based-yield/
     title: https://cryptobriefing.com/defi-spotlight-ribbon-finance-options-based-yield/
     publisher: Crypto Briefing
     kind: press
-    retrieved: 2026-11-18
-  blofin-2021-08:
-    url: https://blofin.com/news/ribbon-finance-closed-8.75-million-series-b-funding-round-led-by-paradigm
-    title: Ribbon Finance Closed $8.75 Million Series B Funding Round Led by Paradigm
-    publisher: Blofin
-    kind: press
-    published: 2021-08
     retrieved: 2026-11-18
   token-terminal:
     url: https://tokenterminal.com/interview/ribbon-finance-julian-koh

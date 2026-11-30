@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: tracked
+tier: discovered
 id: responsiv
 name: Responsiv
 one_liner: Monitors regulatory change, pinpoints gaps and tracks compliance implementation
@@ -29,6 +29,8 @@ found_via:
     url: https://greylock.com/portfolio/
     retrieved: 2026-11-17
 review:
+  - "note: tier set to discovered (Samuel 2026-11-29): only confirmed round is a $3M Seed, below the $5M inclusion threshold; no top accelerator or recognised-press signal."
+  - "note: removed duplicate Other 2023-11-02 $3M round (Samuel 2026-11-29): only source was a Google News search; same raise as the Seed round, now sourced to The AI Insider (Business Wire release returned 403)."
   - "note: Investors and founded year not retrieved (Business Wire page returned 403). Round type not stated. (https://news.google.com/rss/search?q=Responsiv.ai+regulatory+raises)"
   - "note: Site mentions hiring in Chicago, HQ not stated. No founders or founding year found. Business Wire Nov 2 2023: 'Responsiv Raises $3M to Build the AI Assistant for In-House Legal' (via Google News RSS) - may be same company, unconfirmed. (https://news.google.com/rss/search?q=Responsiv+regulatory+compliance+founder+raised)"
   - "note: Founders per search summary: Nikita Solilov and Jordan Domash (Chicago). Founded year not found. (https://www.legaltechnologyhub.com/vendors/responsiv/)"
@@ -51,13 +53,6 @@ people:
     source: pulse-2-0
     confidence: medium
 rounds:
-  - round: Other
-    date: 2023-11-02
-    amount_usd_m: 3
-    leads: []
-    investors: []
-    source: business-wire
-    confidence: medium
   - round: Seed
     date: 2023-11-02
     amount_usd_m: 3
@@ -65,8 +60,9 @@ rounds:
       - greylock
     investors:
       - ondean
+      - permanent-capital-ventures
       - julius-genachowski
-    source: business-wire-2
+    source: ai-insider
     confidence: medium
 sources:
   responsiv-ai:
@@ -75,23 +71,18 @@ sources:
     publisher: responsiv.ai
     kind: company
     retrieved: 2026-11-18
-  business-wire:
-    url: https://news.google.com/rss/search?q=Responsiv.ai+regulatory+raises
+  ai-insider:
+    url: https://theaiinsider.tech/2023/11/06/responsiv-raises-3m-to-build-the-ai-assistant-for-in-house-legal/
     title: Responsiv Raises $3M to Build the AI Assistant for In-House Legal
-    publisher: Business Wire
+    publisher: The AI Insider
     kind: press
-    retrieved: 2026-11-18
+    published: 2023-11-06
+    retrieved: 2026-11-29
   caplight:
     url: https://www.caplight.com/company/responsiv
     title: https://www.caplight.com/company/responsiv
     publisher: Caplight
     kind: database
-    retrieved: 2026-11-18
-  business-wire-2:
-    url: https://www.businesswire.com/news/home/20231030027938/en/Responsiv-Raises-3M-to-Build-the-AI-Assistant-for-In-House-Legal
-    title: Responsiv Raises $3M to Build the AI Assistant for In-House Legal
-    publisher: Business Wire
-    kind: company
     retrieved: 2026-11-18
   pulse-2-0:
     url: https://pulse2.com/responsiv-3-million-closed-to-build-ai-assistant-for-in-house-legal

@@ -29,6 +29,7 @@ found_via:
     url: https://greylock.com/portfolio/
     retrieved: 2026-11-17
 review:
+  - "alt: round label = Other, leads = none (old source: https://news.google.com/rss/search?q=Rhumbix+raises); corrected to Series A led by Greylock per PR Newswire."
   - "note: Founded year not retrieved; a 2015 round suggests possible pre-2016 founding. (https://news.google.com/rss/search?q=Rhumbix+raises)"
   - "note: ACQUIRED: Autodesk acquires Rhumbix (Autodesk, 31 Mar 2026; ENR 30 Mar 2026; Construction Dive 3 Apr 2026). Status should be exited. No founders or founding year found. (https://news.google.com/rss/search?q=Rhumbix+founder+Autodesk)"
   - "note: ACQUIRED by Autodesk (announced 24 Mar 2026, completed ~2 Apr 2026); status should be exited. Founded year not found. (https://www.autodesk.com/blogs/construction/autodesk-acquires-rhumbix-to-help-bring-real-time-jobsite-data-into-project-costs/)"
@@ -61,12 +62,16 @@ rounds:
     investors: []
     source: construction-dive-2
     confidence: medium
-  - round: Other
+  - round: Series A
     date: 2015-11-10
     amount_usd_m: 6
-    leads: []
-    investors: []
-    source: construction-dive
+    leads:
+      - greylock
+    investors:
+      - brick-mortar-ventures
+      - uj-ventures
+      - ray-levitt
+    source: prnewswire-rhumbix
     confidence: medium
 sources:
   rhumbix-com:
@@ -75,15 +80,16 @@ sources:
     publisher: rhumbix.com
     kind: company
     retrieved: 2026-11-18
-  construction-dive:
-    url: https://news.google.com/rss/search?q=Rhumbix+raises
-    title: Construction app startup Rhumbix raises $6M
-    publisher: Construction Dive
-    kind: press
-    retrieved: 2026-11-18
+  prnewswire-rhumbix:
+    url: https://prnewswire.com/news-releases/rhumbix-closes-6-million-series-a-from-greylock-partners-300175874.html
+    title: Rhumbix Closes $6 Million Series A from Greylock Partners
+    publisher: PR Newswire
+    kind: company
+    published: 2015-11-10
+    retrieved: 2026-11-29
   construction-dive-2:
     url: https://www.constructiondive.com/news/autodesk-acquires-rhumbix-construction-data/816526/
-    title: https://www.constructiondive.com/news/autodesk-acquires-rhumbix-construction-data/816526/
+    title: Autodesk acquires Rhumbix in construction data push
     publisher: Construction Dive
     kind: press
     retrieved: 2026-11-18

@@ -33,6 +33,7 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "note: 2023-10-18 round labelled Series A+ on company post, recorded as Series A (date was 2023-10-20, old source Google News search). Added 2021-05-18 $4.25M post-seed round (recorded Other) from PR Newswire. Series B page lists TCV and ABC Supply as leads; amount undisclosed."
   - "note: Dealroom headline (Sep 2026) says Series B led by TCV; PR Newswire Jan 2025 headline says funding from TCV and ABC Supply. Amount not seen. (https://news.google.com/rss/search?q=roofr+raises)"
   - "note: Series B 2025-01-28 (led by TCV, with ABC Supply, Crosslink Capital) described as undisclosed amount by all sources found. (https://roofr.com/blog/roofr-raises-series-b-funding-from-tcv-and-abc-supply-to-expand-roofing-crm)"
 field_sources:
@@ -56,31 +57,65 @@ people:
 rounds:
   - round: Series B
     date: 2025-01-28
-    leads: []
-    investors:
+    leads:
       - tcv
       - abc-supply
-    source: betakit
+    investors:
+      - crosslink-capital
+      - euclid-ventures
+      - mgfo
+      - i2bf
+    source: roofr-series-b
     confidence: medium
   - round: Series A
-    date: 2023-10-20
+    date: 2023-10-18
     amount_usd_m: 23.5
-    leads: []
-    investors: []
-    source: betakit
+    leads:
+      - vertical-venture-partners
+    investors:
+      - abc-supply
+      - bullpen-capital
+      - interplay
+      - i2bf
+      - svb
+      - ace-and-company
+      - mgfo
+      - podemsky-ventures
+    source: roofr-series-a-plus
     confidence: medium
   - round: Series A
     date: 2022-09-13
     amount_usd_m: 12
     leads: []
-    investors: []
-    source: betakit
+    investors:
+      - bullpen-capital
+      - crosslink-capital
+      - k5-global
+      - vertical-venture-partners
+      - interplay
+      - ace-and-company
+      - i2bf
+    source: roofr-series-a
+    confidence: medium
+  - round: Other
+    date: 2021-05-18
+    amount_usd_m: 4.25
+    leads:
+      - bullpen-capital
+    investors:
+      - avidbank
+      - crosslink-capital
+    source: prnewswire-post-seed
     confidence: medium
   - round: Seed
     date: 2019-02-07
     amount_usd_m: 4
-    leads: []
-    investors: []
+    leads:
+      - crosslink-capital
+    investors:
+      - y-combinator
+      - ace-and-company
+      - louis-beryl
     source: betakit
     confidence: medium
 programs:
@@ -108,11 +143,40 @@ sources:
     kind: database
     retrieved: 2026-11-18
   betakit:
-    url: https://news.google.com/rss/search?q=roofr+raises
+    url: https://betakit.com/roofr-raises-4-million-after-completing-y-combinator/
     title: Roofr raises $4 million after completing Y Combinator
     publisher: BetaKit
     kind: press
-    retrieved: 2026-11-18
+    published: 2019-02-07
+    retrieved: 2026-11-29
+  roofr-series-b:
+    url: https://roofr.com/blog/roofr-raises-series-b-funding-from-tcv-and-abc-supply-to-expand-roofing-crm
+    title: Roofr Raises Series B Funding from TCV and ABC Supply to Expand Roofing CRM
+    publisher: Roofr
+    kind: company
+    published: 2025-01-28
+    retrieved: 2026-11-29
+  roofr-series-a-plus:
+    url: https://roofr.com/blog/roofr-raises-23-5m-in-funding-to-build-out-the-end-to-end-roofing-software
+    title: Roofr Raises $23.5M in Funding to Build Out the End-to-End Roofing Software
+    publisher: Roofr
+    kind: company
+    published: 2023-10-18
+    retrieved: 2026-11-29
+  roofr-series-a:
+    url: https://roofr.com/blog/roofr-the-roofing-platform-for-roofers-by-roofers-closes-12-million-series-a-round
+    title: "Roofr, the Roofing Platform for Roofers by Roofers, Closes $12 Million Series A Round"
+    publisher: Roofr
+    kind: company
+    published: 2022-09-13
+    retrieved: 2026-11-29
+  prnewswire-post-seed:
+    url: https://prnewswire.com/news-releases/roofr-closes-post-seed-round-led-by-bullpen-capital-adding-4-25-million-for-a-total-of-8-25-million-in-funding-to-build-out-a-saas-platform-for-roofers-by-roofers-301294468.html
+    title: Roofr Closes Post-Seed Round Led by Bullpen Capital
+    publisher: PR Newswire
+    kind: company
+    published: 2021-05-18
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/roofr/financials
     title: https://www.cbinsights.com/company/roofr/financials
