@@ -32,6 +32,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "alt: round = Seed, investors = [y-combinator] (old source: https://news.google.com/rss/search?q=Workpay+Africa+raises)"
+  - "note: 2023 round labelled Pre-Series A on the page, recorded as Other. Page also names Fondation Botnar and Norrsken, not mapped to investor files. (https://techcrunch.com/2023/02/21/yc-backed-hr-payroll-provider-workpay-raises-2-7m-to-scale-in-africa)"
   - "note: FF News and Tekedia label it Series A. (https://news.google.com/rss/search?q=Workpay+Africa+raises)"
   - "note: Existing record has founded 2020 from batch; YC page states 2019, used here. (https://www.ycombinator.com/companies/workpay)"
   - "note: No valuation disclosed. CB Insights total $10.1M over 11 rounds. Series A led by Norrsken22 per TechCrunch. (https://techcrunch.com/2024/08/22/kenyan-hr-and-payroll-startup-workpay-lands-visa-as-investor-in-5m-round)"
@@ -57,27 +59,43 @@ rounds:
   - round: Series A
     date: 2024-08-22
     amount_usd_m: 5
-    leads: []
+    leads:
+      - norrsken22
     investors:
       - visa
-    source: techpoint-africa-via-google-news-2020-08
-    confidence: medium
-  - round: Seed
+      - plug-and-play
+      - y-combinator
+      - saviu-ventures
+      - axian
+      - verod-kepple
+      - acadian-ventures
+    source: techcrunch-2024-08
+    confidence: high
+  - round: Other
     date: 2023-02-21
     amount_usd_m: 2.7
     leads: []
     investors:
-      - y-combinator
-    source: techpoint-africa-via-google-news-2020-08
-    confidence: medium
+      - launch-africa
+      - saviu-ventures
+      - acadian-ventures
+      - proparco
+      - kara-ventures
+      - axian
+      - p1-ventures
+    source: techcrunch-2023-02
+    confidence: high
   - round: Seed
     date: 2020-08-14
     amount_usd_m: 2.1
     leads:
       - kepple-africa
-    investors: []
-    source: techpoint-africa-via-google-news-2020-08
-    confidence: medium
+    investors:
+      - y-combinator
+      - soma-capital
+      - musha-ventures
+    source: techpoint-africa-2020-08
+    confidence: high
 programs:
   - program: y-combinator
     batch: W20
@@ -102,16 +120,23 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  techpoint-africa-via-google-news-2020-08:
-    url: https://news.google.com/rss/search?q=Workpay+Africa+raises
+  techpoint-africa-2020-08:
+    url: https://techpoint.africa/2020/08/14/workpay-raises-seed-funding-kepple-africa-yc
     title: Kenyan HR startup, WorkPay, raises $2.1m seed funding led by Japanese VC, Kepple Africa
-    publisher: Techpoint Africa (via Google News)
+    publisher: Techpoint Africa
     kind: press
     published: 2020-08-14
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  techcrunch-2023-02:
+    url: https://techcrunch.com/2023/02/21/yc-backed-hr-payroll-provider-workpay-raises-2-7m-to-scale-in-africa
+    title: "YC-backed HR-payroll provider Workpay raises $2.7M to scale in Africa"
+    publisher: TechCrunch
+    kind: press
+    published: 2023-02-21
+    retrieved: 2026-11-29
   techcrunch-2024-08:
     url: https://techcrunch.com/2024/08/22/kenyan-hr-and-payroll-startup-workpay-lands-visa-as-investor-in-5m-round
-    title: https://techcrunch.com/2024/08/22/kenyan-hr-and-payroll-startup-workpay-lands-visa-as-investor-in-5m-round
+    title: Kenyan HR and payroll startup Workpay lands Visa as investor in $5M round
     publisher: TechCrunch
     kind: press
     published: 2024-08-22

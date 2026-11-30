@@ -37,6 +37,9 @@ found_via:
     url: https://www.generalcatalyst.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "alt: round = Pre-seed, date = 2023-05-25, leads = [], investors = [square-peg, lightspeed-venture-partners] (old source: https://news.google.com/rss/search?q=Xflow+cross-border+payments+raises)"
+  - "note: 2023 round labelled Pre-Series A on the page, recorded as Other. (https://technode.global/2023/05/28/indias-xflow-raises-10-2m-in-pre-series-a-funding-led-by-square-peg)"
+  - "note: Series A page headline gives $85M valuation, pre/post not stated, so no round valuation. (https://newsroom.paypal-corp.com/2026-02-24-Xflow-Raises-16M-Series-A)"
   - "note: No founded year found. (https://news.google.com/rss/search?q=Xflow+cross-border+payments+raises)"
   - "note: Headline labels it pre-Series A; Entrackr headline says Lightspeed-backed. (https://news.google.com/rss/search?q=Xflow+cross-border+payments+raises)"
   - "note: $85M valuation in headline, pre/post not stated, so not set on round. Stripe and PayPal named as backers by The Tech Buzz. (https://news.google.com/rss/search?q=Xflow+cross-border+payments+raises)"
@@ -44,7 +47,7 @@ review:
   - "note: YourStory URL slug dated 2025/11 vs most coverage Feb 2026 for the Series A. (https://yourstory.com/2025/11/cross-border-payment-platform-xflow-series-a-round-general-catalyst)"
   - "note: $85M valuation reported (pre/post unstated). (https://www.angelone.in/news/unlisted-companies/xflow-raises-16-6-million-in-series-a-led-by-general-catalyst-at-85-million-valuation)"
 field_sources:
-  valuation_usd_m: paypal-newsroom-via-google-news
+  valuation_usd_m: paypal-newsroom-2026-02
   description: xflowpay-com
   links.careers: xflowpay-com
   links.x: xflowpay-com
@@ -81,17 +84,19 @@ rounds:
       - stripe
       - lightspeed-venture-partners
       - moore-capital-management
-    source: paypal-newsroom-via-google-news
-    confidence: medium
-  - round: Pre-seed
-    date: 2023-05-25
+    source: paypal-newsroom-2026-02
+    confidence: high
+  - round: Other
+    date: 2023-05-28
     amount_usd_m: 10.2
-    leads: []
-    investors:
+    leads:
       - square-peg
+    investors:
+      - moore-strategic-ventures
       - lightspeed-venture-partners
-    source: paypal-newsroom-via-google-news
-    confidence: medium
+      - general-catalyst
+    source: technode-xflow-2023-05
+    confidence: high
 sources:
   xflowpay-com:
     url: https://www.xflowpay.com/
@@ -99,12 +104,13 @@ sources:
     publisher: xflowpay.com
     kind: company
     retrieved: 2026-11-18
-  paypal-newsroom-via-google-news:
-    url: https://news.google.com/rss/search?q=Xflow+cross-border+payments+raises
-    title: https://news.google.com/rss/search?q=Xflow+cross-border+payments+raises
-    publisher: PayPal Newsroom (via Google News)
+  technode-xflow-2023-05:
+    url: https://technode.global/2023/05/28/indias-xflow-raises-10-2m-in-pre-series-a-funding-led-by-square-peg
+    title: India's XFlow raises $10.2M in Pre-Series A funding led by Square Peg
+    publisher: TechNode Global
     kind: press
-    retrieved: 2026-11-18
+    published: 2023-05-28
+    retrieved: 2026-11-29
   venture-intelligence:
     url: https://news.ventureintelligence.com/private-equity/cross-border-payments-enabler-xflow-raises-%2416.6-m-led-by-general-catalyst
     title: https://news.ventureintelligence.com/private-equity/cross-border-payments-enabler-xflow-raises-%2416.6-m-led-by-general-catalyst
@@ -119,7 +125,7 @@ sources:
     retrieved: 2026-11-18
   paypal-newsroom-2026-02:
     url: https://newsroom.paypal-corp.com/2026-02-24-Xflow-Raises-16M-Series-A
-    title: https://newsroom.paypal-corp.com/2026-02-24-Xflow-Raises-16M-Series-A
+    title: Xflow Raises $16.6M Series A at $85M valuation
     publisher: PayPal Newsroom
     kind: press
     published: 2026-02-24

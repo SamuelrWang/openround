@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
 tier: tracked
-id: world-wide-packets
-name: World Wide Packets
+id: wrench
+name: Wrench
 one_liner: Mobile mechanics who come to you for auto repair, diagnostics and oil changes
 description: |-
   The website recorded for this entry, wrench.com, belongs to Wrench, a mobile auto repair and maintenance service that brings certified mechanics to customers' doors.
@@ -15,7 +15,7 @@ founded: 2016
 hq: Seattle
 stage: Undisclosed
 logo:
-  file: logos/startups/world-wide-packets.png
+  file: logos/startups/wrench.png
   source_url: https://wrench.com/android-chrome-192x192.png
   retrieved: 2026-11-18
 links:
@@ -30,7 +30,11 @@ found_via:
     url: https://www.madrona.com/companies/
     retrieved: 2026-11-17
 review:
+  - "note: renamed from world-wide-packets to Wrench (2026-11-29): the website wrench.com and all rounds are Wrench, Inc., a Seattle mobile auto-repair company; old slug redirects."
   - category_unsure
+  - "alt: leads = [] (2017-03-28 round, old source: https://news.google.com/rss/search?q=Wrench+mobile+mechanic+raised)"
+  - "note: Removed duplicate Other rows for the 2019-11-07 $20M and 2018-10-01 $12M rounds (same rounds as the Series C and Series B rows, Google News search source). (Samuel 2026-11-29)"
+  - "note: 2017 Series A page also names angels (Rudy Gadre, Ching-Ho Fung, Kirby Winfield, Kevin Marcus) and Vashon Partners, not mapped to investor files. (https://www.geekwire.com/2017/uber-car-repair-startup-wrench-raises-4m-peer-peer-marketplace/)"
   - "note: Name 'World Wide Packets' appears mismatched with site wrench.com (Wrench mobile mechanics); rounds are for Wrench per GeekWire headlines. GeekWire 2023-08-07: 'Wrench is raising more cash' (no amount). (https://news.google.com/rss/search?q=Wrench+mobile+mechanic+raised)"
   - "note: Entry name 'World Wide Packets' does not match the Wrench, Inc. site; name mismatch needs review. No founders, founded year or HQ designated on site (addresses Phoenix AZ and Seattle WA). (https://wrench.com/about/)"
   - "note: Entry 'World Wide Packets' is mismatched with wrench.com (Wrench, Inc.). Rounds taken for Wrench. Founded 2016 per search snippet 'Petersen launched Wrench with four co-founders in 2016' (not page-verified). (https://wrench.com/)"
@@ -56,30 +60,19 @@ rounds:
     leads: []
     investors:
       - bridgestone
-    source: geekwire-2017-03
-    confidence: medium
-  - round: Other
-    date: 2019-11-07
-    amount_usd_m: 20
-    leads: []
-    investors: []
-    source: geekwire-2017-03
-    confidence: medium
+    source: bridgestone-wrench-pr-2021-09
+    confidence: high
   - round: Series C
     date: 2019-11-07
     amount_usd_m: 20
     leads:
       - vulcan-capital
-    investors: []
+    investors:
+      - madrona
+      - tenaya-capital
+      - marubeni
     source: geekwire-3
-    confidence: medium
-  - round: Other
-    date: 2018-10-01
-    amount_usd_m: 12
-    leads: []
-    investors: []
-    source: geekwire-2017-03
-    confidence: medium
+    confidence: high
   - round: Series B
     date: 2018-10-01
     amount_usd_m: 12
@@ -89,14 +82,15 @@ rounds:
       - vulcan-capital
       - madrona
     source: geekwire
-    confidence: medium
-  - round: Other
+    confidence: high
+  - round: Series A
     date: 2017-03-28
     amount_usd_m: 4
-    leads: []
+    leads:
+      - madrona
     investors: []
     source: geekwire-2017-03
-    confidence: medium
+    confidence: high
 sources:
   wrench-com:
     url: https://wrench.com/
@@ -110,8 +104,15 @@ sources:
     publisher: Wrench
     kind: company
     retrieved: 2026-11-18
+  bridgestone-wrench-pr-2021-09:
+    url: https://www.prnewswire.com/news-releases/bridgestone-makes-strategic-investment-in-wrench-mobile-vehicle-services-and-technology-company-301377486.html
+    title: Bridgestone Makes Strategic Investment in Wrench Mobile Vehicle Services and Technology Company
+    publisher: PR Newswire
+    kind: press
+    published: 2021-09-15
+    retrieved: 2026-11-29
   geekwire-2017-03:
-    url: https://news.google.com/rss/search?q=Wrench+mobile+mechanic+raised
+    url: https://www.geekwire.com/2017/uber-car-repair-startup-wrench-raises-4m-peer-peer-marketplace/
     title: "'Uber for car repair' startup Wrench raises $4M for service that brings a mechanic to your vehicle"
     publisher: GeekWire
     kind: press
@@ -119,7 +120,7 @@ sources:
     retrieved: 2026-11-18
   geekwire:
     url: https://www.geekwire.com/2018/mobile-car-repair-service-wrench-raises-12m-expand-nationally-launch-corporate-benefit-program/
-    title: https://www.geekwire.com/2018/mobile-car-repair-service-wrench-raises-12m-expand-nationally-launch-corporate-benefit-program/
+    title: Mobile car repair service Wrench raises $12M to expand nationally, launch corporate benefit program
     publisher: GeekWire
     kind: press
     retrieved: 2026-11-18
@@ -131,7 +132,7 @@ sources:
     retrieved: 2026-11-18
   geekwire-3:
     url: https://www.geekwire.com/2019/wrench-raises-20m-ratchet-growth-tech-powered-car-repair-platform/
-    title: Wrench raises $20M
+    title: Wrench raises $20M to ratchet up growth of tech-powered car repair platform
     publisher: GeekWire
     kind: press
     retrieved: 2026-11-18

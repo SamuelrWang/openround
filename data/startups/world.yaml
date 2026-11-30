@@ -35,6 +35,9 @@ found_via:
     url: https://a16z.com/portfolio/
     retrieved: 2026-11-17
 review:
+  - "note: removed 2026-07-24 $52.5M WLD token sale (Samuel 2026-11-29): sold by World Foundation (a nonprofit), not Tools for Humanity; The Block says the tokens are not equity in TFH. (https://theblock.co/news/deals/2026-07-24-world-foundation-wld-token-sale-funding-409610)"
+  - "alt: round = Other (2023-05-25, old source: https://news.google.com/rss/search?q=Tools+for+Humanity+World+raised+funding)"
+  - "note: 2025-05-21 $135M and 2026-07-24 $52.5M rounds are WLD token sales by World Foundation (The Block), recorded as Other, token sale. No equity. (https://www.theblock.co/post/355263/world-raises-135-million-via-wld-token-sale-to-expand-across-the-us)"
   - "note: Wikipedia: October 2021 about $25M incl. a16z; total $250M by July 2023 incl. a16z, Khosla Ventures, Reid Hoffman. (https://en.wikipedia.org/wiki/World_(blockchain))"
   - "note: Operating company is Tools for Humanity."
   - "note: The Block: raised via WLD token sale."
@@ -67,30 +70,25 @@ people:
     confidence: medium
 rounds:
   - round: Other
-    date: 2026-07-24
-    amount_usd_m: 52.5
-    leads:
-      - pantera
-    investors: []
-    source: siliconangle-2023-05
-    confidence: medium
-  - round: Other
     date: 2025-05-21
     amount_usd_m: 135
     leads: []
     investors:
       - andreessen-horowitz
       - bain-capital-crypto
-    source: siliconangle-2023-05
-    confidence: medium
-  - round: Other
+    source: the-block-world-2025-05
+    confidence: high
+  - round: Series C
     date: 2023-05-25
     amount_usd_m: 115
     leads:
       - blockchain-capital
-    investors: []
-    source: siliconangle-2023-05
-    confidence: medium
+    investors:
+      - a16z-crypto
+      - bain-capital-crypto
+      - distributed-global
+    source: fortune
+    confidence: high
 sources:
   world-org:
     url: https://world.org/
@@ -110,16 +108,23 @@ sources:
     publisher: Wikipedia
     kind: database
     retrieved: 2026-11-18
-  siliconangle-2023-05:
-    url: https://news.google.com/rss/search?q=Tools+for+Humanity+World+raised+funding
-    title: Worldcoin developer Tools for Humanity raises $115M led by Blockchain Capital
-    publisher: SiliconANGLE
+  the-block-world-2026-07:
+    url: https://theblock.co/news/deals/2026-07-24-world-foundation-wld-token-sale-funding-409610
+    title: World Foundation raises $52.5 million in WLD token sale with one-year lockup
+    publisher: The Block
     kind: press
-    published: 2023-05-25
-    retrieved: 2026-11-18
+    published: 2026-07-24
+    retrieved: 2026-11-29
+  the-block-world-2025-05:
+    url: https://www.theblock.co/post/355263/world-raises-135-million-via-wld-token-sale-to-expand-across-the-us
+    title: World raises $135 million via WLD token sale to expand across the US
+    publisher: The Block
+    kind: press
+    published: 2025-05-21
+    retrieved: 2026-11-29
   fortune:
     url: https://fortune.com/crypto/2023/05/25/sam-altman-eyeball-scanning-crypto-worldcoin-series-c-ai
-    title: https://fortune.com/crypto/2023/05/25/sam-altman-eyeball-scanning-crypto-worldcoin-series-c-ai
+    title: "OpenAI's Sam Altman raises $115 million for Worldcoin, the eyeball-scanning crypto project to combat A.I. bots"
     publisher: Fortune
     kind: press
     retrieved: 2026-11-26

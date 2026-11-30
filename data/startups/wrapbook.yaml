@@ -38,6 +38,10 @@ found_via:
     url: https://a16z.com/portfolio/
     retrieved: 2026-11-17
 review:
+  - "alt: round Series A investors = [wndrco, equal-ventures, uncork-capital, michael-ovitz] (old source: https://a16z.com/2021/03/09/investing-in-wrapbook/)"
+  - "alt: Series B leads = [] (old source: https://news.google.com/rss/search?q=Wrapbook+raises+Series)"
+  - "note: Removed duplicate Other 2021-03-09 $27M row (same round as Series A). Seed 2020-08-25 and 2024-09-24 rounds re-sourced from opened pages. (Samuel 2026-11-29)"
+  - "note: 2024-09-24 $20M primary financing, no round label or lead stated; no valuation_basis on page for the $750M, so no round valuation kept. (https://prnewswire.com/news-releases/wrapbook-raises-equity-financing-at-a-750m-valuation-plus-launch-of-secondary-tender-offer-for-employees-from-bessemer-venture-partners-302256240.html)"
   - "note: BetaKit says Series B gave $1B valuation, basis not stated. (https://news.google.com/rss/search?q=Wrapbook+raises+Series)"
   - "note: Company page lists backers incl. Peterson Ventures, Coatue, GGV Capital, Basis Set, Engage, BOND, Founders Fund, CRV. (https://www.wrapbook.com/about)"
   - "note: Nothing usable found: company about pages 404; Google News RSS named no founders. Hollywood Reporter Oct 2025 covers an SVP hire only. (https://www.wrapbook.com/)"
@@ -87,30 +91,21 @@ rounds:
     leads: []
     investors:
       - bessemer-venture-partners
-    source: the-hollywood-reporter
-    confidence: medium
+    source: pr-newswire
+    confidence: high
   - round: Series B
     date: 2021-11-10
     amount_usd_m: 100
-    leads: []
-    investors:
+    leads:
       - tiger-global
+    investors:
       - andreessen-horowitz
       - a
       - wndrco
       - uncork-capital
       - equal-ventures
-    source: the-hollywood-reporter
-    confidence: medium
-  - round: Other
-    date: 2021-03-09
-    amount_usd_m: 27
-    leads: []
-    investors:
-      - wndrco
-      - michael-ovitz
-    source: the-hollywood-reporter
-    confidence: medium
+    source: wrapbook-2021-11
+    confidence: high
   - round: Series A
     date: 2021-03-09
     amount_usd_m: 27
@@ -118,18 +113,20 @@ rounds:
       - andreessen-horowitz
     investors:
       - wndrco
-      - equal-ventures
-      - uncork-capital
       - michael-ovitz
     source: andreessen-horowitz-2021-03
-    confidence: medium
+    confidence: high
   - round: Seed
     date: 2020-08-25
     amount_usd_m: 3.6
-    leads: []
-    investors: []
-    source: the-hollywood-reporter
-    confidence: medium
+    leads:
+      - equal-ventures
+    investors:
+      - 4s-bay-partners
+      - uncork-capital
+      - steve-sarowitz
+    source: thewrap-wrapbook-2020-08
+    confidence: high
 sources:
   wrapbook-com:
     url: https://www.wrapbook.com/
@@ -143,15 +140,16 @@ sources:
     publisher: Wrapbook
     kind: company
     retrieved: 2026-11-18
-  the-hollywood-reporter:
-    url: https://news.google.com/rss/search?q=Wrapbook+raises+Series
-    title: Hollywood Payroll Startup Wrapbook Raises $20M to Compete With Entrenched Rivals
-    publisher: The Hollywood Reporter
+  thewrap-wrapbook-2020-08:
+    url: https://www.thewrap.com/wrapbook-raises-seed-funding/
+    title: Wrapbook Raises $3.6 Million, Aiming to Become Hollywood's Top Payroll Processing Platform
+    publisher: TheWrap
     kind: press
-    retrieved: 2026-11-18
+    published: 2020-08-25
+    retrieved: 2026-11-29
   wrapbook-2021-11:
     url: https://www.wrapbook.com/blog/announcing-our-series-b-of-100m
-    title: https://www.wrapbook.com/blog/announcing-our-series-b-of-100m
+    title: Announcing Our Series B of $100M
     publisher: Wrapbook
     kind: company
     published: 2021-11-10
@@ -171,7 +169,7 @@ sources:
     retrieved: 2026-11-18
   pr-newswire:
     url: https://prnewswire.com/news-releases/wrapbook-raises-equity-financing-at-a-750m-valuation-plus-launch-of-secondary-tender-offer-for-employees-from-bessemer-venture-partners-302256240.html
-    title: https://prnewswire.com/news-releases/wrapbook-raises-equity-financing-at-a-750m-valuation-plus-launch-of-secondary-tender-offer-for-employees-from-bessemer-venture-partners-302256240.html
+    title: Wrapbook Raises Equity Financing at a $750M Valuation, Plus Launch of Secondary Tender Offer for Employees from Bessemer Venture Partners
     publisher: PR Newswire
     kind: company
     retrieved: 2026-11-27
