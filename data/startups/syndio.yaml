@@ -33,6 +33,8 @@ found_via:
     url: https://www.bvp.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "alt: amount_usd_m = 5 for Seed (old source: https://news.google.com/rss/search?q=Syndio+pay+equity+raised)"
+  - "note: Added Series A 2020-05-15 $7.5M co-led by Emerson Collective and Voyager Capital (PR Newswire). Frontier VC page says Series C leads not named; GeekWire names Emerson Collective and Bessemer as leads."
   - "note: Round names for Syndio not stated in headlines; labels are best guess from amount/order. Fortune 2020-05-15 headline: CEO raised $7.5M. (https://news.google.com/rss/search?q=Syndio+pay+equity+raised)"
   - "note: Page does not label founders; Colacurcio and Darby listed as leadership only (founder false). HQ not stated. (https://synd.io/about-us/)"
   - "note: Search found no Syndio round after 2021; Simplify lists $133.5M total with no round detail (https://simplify.jobs/c/Syndio), not used. (https://simplify.jobs/c/Syndio)"
@@ -68,27 +70,54 @@ rounds:
   - round: Series C
     date: 2021-09-27
     amount_usd_m: 50
-    leads: []
-    investors:
-      - bessemer-venture-partners
+    leads:
       - emerson-collective
+      - bessemer-venture-partners
+    investors:
       - voyager-capital
-    source: geekwire
-    confidence: medium
+      - operator-collective
+      - candace-parker
+      - alexi-robichaux
+      - anita-lynch
+      - rachel-romer-carlson
+      - 75-sunny
+      - cap-table-coalition
+      - concrete-rose-capital
+      - next-play-capital
+    source: geekwire-2021-09
+    confidence: high
   - round: Series B
     date: 2021-01-07
     amount_usd_m: 17.1
-    leads: []
-    investors: []
-    source: geekwire
-    confidence: medium
+    leads:
+      - bessemer-venture-partners
+    investors:
+      - emerson-collective
+      - voyager-capital
+    source: geekwire-2021-01
+    confidence: high
+  - round: Series A
+    date: 2020-05-15
+    amount_usd_m: 7.5
+    leads:
+      - emerson-collective
+      - voyager-capital
+    investors:
+      - sirius-partners
+      - contour-venture-partners
+      - frontier-venture-capital
+    source: prnewswire-2020-05
+    confidence: high
   - round: Seed
     date: 2018-11-13
-    amount_usd_m: 5
+    amount_usd_m: 5.2
     leads: []
-    investors: []
-    source: geekwire
-    confidence: medium
+    investors:
+      - sirius-partners
+      - contour-venture-partners
+      - frontier-venture-capital
+    source: prnewswire-2018-11
+    confidence: high
 sources:
   synd-io:
     url: https://synd.io/
@@ -102,12 +131,34 @@ sources:
     publisher: Syndio
     kind: company
     retrieved: 2026-11-18
-  geekwire:
-    url: https://news.google.com/rss/search?q=Syndio+pay+equity+raised
-    title: Pay-equity startup Syndio raises $50M as more companies broaden analysis of workplace fairness (GeekWire headline)
+  geekwire-2021-09:
+    url: https://www.geekwire.com/2021/pay-equity-startup-syndio-raises-50m-companies-broaden-analysis-workplace-fairness/
+    title: Pay-equity startup Syndio raises $50M as more companies broaden analysis of workplace fairness
     publisher: GeekWire
     kind: press
-    retrieved: 2026-11-18
+    published: 2021-09-27
+    retrieved: 2026-11-29
+  geekwire-2021-01:
+    url: https://www.geekwire.com/2021/seattle-startup-syndio-raises-17-1m-demand-spikes-hr-software-helps-identify-pay-gaps/
+    title: Seattle startup Syndio raises $17.1M as demand spikes for HR software that helps identify pay gaps
+    publisher: GeekWire
+    kind: press
+    published: 2021-01-07
+    retrieved: 2026-11-29
+  prnewswire-2020-05:
+    url: https://www.prnewswire.com/news-releases/pay-equity-leader-syndio-announces-7-5m-in-funding-co-led-by-emerson-collective-voyager-capital-301059895.html
+    title: Pay Equity Leader Syndio Announces $7.5M in Funding Co-Led by Emerson Collective, Voyager Capital
+    publisher: PR Newswire
+    kind: company
+    published: 2020-05-15
+    retrieved: 2026-11-29
+  prnewswire-2018-11:
+    url: https://prnewswire.com/news-releases/pay-equity-saas-startup-syndio-appoints-new-ceo-and-closes-5-2-million-seed-round-300749617.html
+    title: Pay equity SaaS startup, Syndio, appoints new CEO, and closes $5.2 million seed round
+    publisher: PR Newswire
+    kind: company
+    published: 2018-11-13
+    retrieved: 2026-11-29
   frontier-venture-capital-2021-09:
     url: https://frontiervc.com/news/2021/9/28/seattle-based-syndio-raises-50m-on-heels-of-funding-round-just-months-ago
     title: https://frontiervc.com/news/2021/9/28/seattle-based-syndio-raises-50m-on-heels-of-funding-round-just-months-ago

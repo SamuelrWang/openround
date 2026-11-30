@@ -31,6 +31,8 @@ found_via:
     url: https://www.accel.com/companies
     retrieved: 2026-11-17
 review:
+  - "alt: date = 2026-03-24 for Series B $38M (TechCrunch dated 2026-03-23); date = 2025-03-06 for Series A (Entrepreneur India dated 2025-03-07); date = 2026-09-10 for the $24M round (old source: https://news.google.com/rss/search?q=Swish+10-minute+food+delivery+Bangalore+raised)"
+  - "note: removed duplicate Series B 2026-09 $24M round (Samuel 2026-11-29): same raise as the Other 2026-09-11 $24M round; its only source (Sahi) was not opened and the page that was opened names no series."
   - "note: Round series not stated in headline. (https://news.google.com/rss/search?q=Swish+10-minute+food+delivery+Bangalore+raised)"
   - "note: Entrackr 2025-03-06 also $14M; Economic Times 2025-03-08 says Rs 122 crore led by Hara Global and Accel. Series label per later coverage, not confirmed in headline. (https://news.google.com/rss/search?q=Swish+10-minute+food+delivery+Bangalore+raised)"
   - "note: Entrackr 2026-03-24 reports $38M led by Hara Global and Bain Capital Ventures; Indian Startup News reports Rs 356 crore with doubled valuation. (https://news.google.com/rss/search?q=Swish+10-minute+food+delivery+Bangalore+raised)"
@@ -68,15 +70,7 @@ people:
     confidence: medium
 rounds:
   - round: Other
-    date: 2026-09-10
-    amount_usd_m: 24
-    leads:
-      - bertelsmann-india-investments
-    investors: []
-    source: business-standard-2024-11
-    confidence: medium
-  - round: Series B
-    date: 2026-09
+    date: 2026-09-11
     amount_usd_m: 24
     leads:
       - bertelsmann-india-investments
@@ -84,10 +78,10 @@ rounds:
       - bain-capital-ventures
       - accel
       - hara-global
-    source: sahi
-    confidence: medium
+    source: entrepreneur-2026-09
+    confidence: high
   - round: Series B
-    date: 2026-03-24
+    date: 2026-03-23
     amount_usd_m: 38
     leads:
       - hara-global
@@ -96,25 +90,31 @@ rounds:
       - accel
       - stride-ventures
       - alteria-capital
-    source: business-standard-2024-11
-    confidence: medium
+    source: techcrunch-2026-03
+    confidence: high
   - round: Series A
-    date: 2025-03-06
+    date: 2025-03-07
     amount_usd_m: 14
     leads:
       - hara-global
+      - accel-india
     investors:
-      - accel
-    source: business-standard-2024-11
-    confidence: medium
+      - qed-innovation-labs
+      - gaurav-munjal
+      - sumer-juneja
+    source: entrepreneur-2025-03
+    confidence: high
   - round: Seed
     date: 2024-11-19
     amount_usd_m: 2
     leads:
       - accel
-    investors: []
-    source: business-standard-2024-11
-    confidence: medium
+    investors:
+      - karthik-gurumurthy
+      - abhiraj-singh-bhal
+      - varun-khaitan
+    source: inc42-2024-11
+    confidence: high
 sources:
   justswish-in:
     url: https://justswish.in/
@@ -122,26 +122,34 @@ sources:
     publisher: justswish.in
     kind: company
     retrieved: 2026-11-18
-  business-standard-2024-11:
-    url: https://news.google.com/rss/search?q=Swish+10-minute+food+delivery+Bangalore+raised
-    title: Accel leads $2 mn funding for Swish to expand 10-minute food delivery
-    publisher: Business Standard
+  inc42-2024-11:
+    url: https://inc42.com/buzz/swish-bags-2-mn-from-accel-to-deliver-food-in-10-minutes/
+    title: Swish Bags $2 Mn From Accel To Deliver Food In 10 Minutes
+    publisher: Inc42
     kind: press
     published: 2024-11-19
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  entrepreneur-2025-03:
+    url: https://india.entrepreneur.com/news-and-trends/swish-secures-usd-14-mn-in-series-a-to-expand-instant-food/488069
+    title: Swish Secures USD 14 Mn in Series A to Expand Instant Food Delivery
+    publisher: Entrepreneur India
+    kind: press
+    published: 2025-03-07
+    retrieved: 2026-11-29
+  entrepreneur-2026-09:
+    url: https://india.entrepreneur.com/business-news/swish-raises-usd-24-mn-led-by-bertelsmann-india-investments
+    title: Swish Raises USD 24 Mn Led by Bertelsmann India Investments
+    publisher: Entrepreneur India
+    kind: press
+    published: 2026-09-11
+    retrieved: 2026-11-29
   techcrunch-2026-03:
     url: https://techcrunch.com/2026/03/23/bengaluru-food-startup-swish-raises-38m-in-its-third-round-in-18-months/
-    title: https://techcrunch.com/2026/03/23/bengaluru-food-startup-swish-raises-38m-in-its-third-round-in-18-months/
+    title: Bengaluru food startup Swish raises $38M in its third round in 18 months
     publisher: TechCrunch
     kind: press
     published: 2026-03-23
-    retrieved: 2026-11-18
-  sahi:
-    url: https://www.sahi.com/news/eternal-and-swiggy-rival-swish-raises-24-million-to-expand-food-delivery-4478-PE1_COR
-    title: Eternal and Swiggy Rival Swish Raises $24 Million to Expand Food Delivery
-    publisher: Sahi
-    kind: press
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   inc42:
     url: https://inc42.com/?p=474889
     title: https://inc42.com/?p=474889

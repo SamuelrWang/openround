@@ -34,6 +34,8 @@ found_via:
     url: https://lsvp.com/companies/
     retrieved: 2026-11-17
 review:
+  - "alt: date = 2026-11-06 for the $24.5M round (PYMNTS dated 2026-11-06, The Paypers 2026-11-09; no lead named); old source https://news.google.com/rss/search?q=Synctera+raises+series"
+  - "note: Mar 2025 $15M (TechCrunch 'Series A extension') and Mar 2024 $18.6M (company 'Series A-1'/extension) labelled Series A. TechCrunch also lists Evolution and True Equity as existing investors in the 2025 round; not mapped (ambiguous names). Added Mar 2023 $15M round led by NAventures (TechCrunch, no series label)."
   - "note: Round names and leads not stated in headlines. Co-founder and CEO Peter Hazlehurst per company about page. No founding year found. (https://www.synctera.com/about)"
   - "note: Founding year and HQ not stated on opened pages. (https://www.synctera.com/)"
   - "note: Total funding reported $79M-$94M; company 2025 release says $94M. March 2025 $15M described by TechCrunch as Series A extension co-led by Fin Capital and Diagram. (https://techcrunch.com/2025/03/11/baas-startup-synctera-raises-15m-signs-bolt-as-a-customer)"
@@ -64,31 +66,58 @@ people:
     confidence: medium
 rounds:
   - round: Other
-    date: 2026-11-06
+    date: 2026-11-09
     amount_usd_m: 24.5
     leads: []
-    investors: []
-    source: business-wire-2026-11
-    confidence: medium
-  - round: Other
+    investors:
+      - multiplier-capital
+      - fin-capital
+      - 1st-and-main-growth-partners
+      - diagram-ventures
+      - naventures
+    source: thepaypers-2026-11
+    confidence: high
+  - round: Series A
     date: 2025-03-11
     amount_usd_m: 15
-    leads: []
-    investors: []
-    source: business-wire-2026-11
-    confidence: medium
-  - round: Other
+    leads:
+      - fin-capital
+      - diagram-ventures
+    investors:
+      - lightspeed-venture-partners
+      - naventures
+      - banco-popular
+      - mana-ventures
+      - 1st-and-main-growth-partners
+    source: techcrunch-2025-03
+    confidence: high
+  - round: Series A
     date: 2024-03-04
     amount_usd_m: 18.6
-    leads: []
-    investors: []
-    source: business-wire-2026-11
-    confidence: medium
+    leads:
+      - lightspeed-venture-partners
+      - fin-capital
+    investors:
+      - naventures
+      - diagram-ventures
+      - banco-popular
+      - mana-ventures
+    source: synctera-news-2024-03
+    confidence: high
+  - round: Other
+    date: 2023-03-09
+    amount_usd_m: 15
+    leads:
+      - naventures
+    investors:
+      - the-banc-funds
+    source: techcrunch-2023-03
+    confidence: high
   - round: Series A
     date: 2021-06-02
     amount_usd_m: 33
     leads:
-      - fin-capital
+      - fin-vc
     investors:
       - mastercard
       - gaingels
@@ -96,8 +125,11 @@ rounds:
       - diagram-ventures
       - scifi-vc
       - scribble-ventures
+      - omri-dahan
+      - nuno-sebastiao
+      - tim-sheehan
     source: techcrunch
-    confidence: medium
+    confidence: high
 sources:
   synctera-com:
     url: https://www.synctera.com/
@@ -105,13 +137,34 @@ sources:
     publisher: synctera.com
     kind: company
     retrieved: 2026-11-18
-  business-wire-2026-11:
-    url: https://news.google.com/rss/search?q=Synctera+raises+series
-    title: Synctera Raises $24.5M as Demand Accelerates and Banks Return to BaaS and Embedded Finance
-    publisher: Business Wire
-    kind: feed
-    published: 2026-11-06
-    retrieved: 2026-11-18
+  thepaypers-2026-11:
+    url: https://thepaypers.com/fintech/news/synctera-raises-usd-245-mln-and-adds-main-street-bank-as-partner
+    title: Synctera raises USD 24.5 mln and adds Main Street Bank as partner
+    publisher: The Paypers
+    kind: press
+    published: 2026-11-09
+    retrieved: 2026-11-29
+  techcrunch-2025-03:
+    url: https://techcrunch.com/2025/03/11/baas-startup-synctera-raises-15m-signs-bolt-as-a-customer
+    title: BaaS startup Synctera raises $15M, signs Bolt as a customer
+    publisher: TechCrunch
+    kind: press
+    published: 2025-03-11
+    retrieved: 2026-11-29
+  synctera-news-2024-03:
+    url: https://synctera.com/news/synctera-announces-18-6m-funding-boost-appoints-new-cro-to-support-largest-new-customers-us-expansions
+    title: Synctera Announces $18.6M Funding Boost, Appoints New CRO, To Support Largest New Customers' US Expansions
+    publisher: Synctera
+    kind: company
+    published: 2024-03-04
+    retrieved: 2026-11-29
+  techcrunch-2023-03:
+    url: https://techcrunch.com/2023/03/09/synctera-raises-15m-to-help-companies-launch-embedded-banking-products-in-canada
+    title: Synctera raises $15M to help companies launch embedded banking products in Canada
+    publisher: TechCrunch
+    kind: press
+    published: 2023-03-09
+    retrieved: 2026-11-29
   synctera:
     url: https://www.synctera.com/about
     title: https://www.synctera.com/about
@@ -120,10 +173,11 @@ sources:
     retrieved: 2026-11-18
   techcrunch:
     url: https://techcrunch.com/2021/06/02/fin-vc-leads-33m-series-a-for-synctera-which-wants-to-pair-fintechs-with-banks
-    title: https://techcrunch.com/2021/06/02/fin-vc-leads-33m-series-a-for-synctera-which-wants-to-pair-fintechs-with-banks
+    title: Synctera raises $33M Series A to pair fintechs with banks
     publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-18
+    published: 2021-06-02
+    retrieved: 2026-11-29
   business-wire:
     url: https://www.businesswire.com/news/home/20250311535304/en/Banking-as-a-service-Leader-Synctera-Raises-15M-And-Signs-Bolt-Its-Largest-Customer-To-Date
     title: https://www.businesswire.com/news/home/20250311535304/en/Banking-as-a-service-Leader-Synctera-Raises-15M-And-Signs-Bolt-Its-Largest-Customer-To-Date
