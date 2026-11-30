@@ -36,6 +36,10 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "note: removed Other 2025-04-23 $87M round (Samuel 2026-11-29): duplicate of the Series C, its source was a Google News search with a $25M headline."
+  - "alt: Series C date = 2025-04-23 (old source: https://www.gunder.com/en/news-insights/client-news/omnidian-announces-dollar87m-series-c-for-renewable-energy-performance); Gunder page dated 2025-04-24"
+  - "alt: Series B date = 2021-09-22, investors = [] (old source: https://www.businesswire.com/news/home/20210922005354/en/Omnidian-Raises-33-Million-in-Series-B-Round); PV Tech page dated 2021-09-23. PV Tech also names IA Capital, left off (ambiguous with ia-capital / ia-capital-group)."
+  - "note: Series C page names 'BNP Paribas' and 'National Grid' (not the sub-funds); ids bnp-paribas-solar-impulse-venture-fund and national-grid-partners kept from earlier merge."
   - "note: GeekWire same day also $25M. Investors not named in headlines; round type not stated. (https://news.google.com/rss/search?q=Omnidian+raised+funding)"
   - "note: GeekWire 2025-04-23: 'raises $87M'. Business Wire says 'more than $87M'. Investors and round type not named in headlines. (https://news.google.com/rss/search?q=Omnidian+raised+funding)"
   - "note: Founded 2015 per one search-result profile with no page opened; not recorded. Total raised conflicts: GeekWire/ZoomInfo $165M vs VCBacked $87M. (https://zoominfo.com/financial/omnidian-inc/403174675)"
@@ -83,15 +87,8 @@ people:
     source: omnidian
     confidence: high
 rounds:
-  - round: Other
-    date: 2025-04-23
-    amount_usd_m: 87
-    leads: []
-    investors: []
-    source: business-wire
-    confidence: medium
   - round: Series C
-    date: 2025-04-23
+    date: 2025-04-24
     amount_usd_m: 87
     leads:
       - b-capital
@@ -105,7 +102,7 @@ rounds:
       - citi-impact-fund
       - alumni-ventures
     source: gunder-2025-04
-    confidence: medium
+    confidence: high
   - round: Other
     date: 2023-10-26
     amount_usd_m: 25
@@ -119,16 +116,26 @@ rounds:
       - congruent-ventures
       - blue-bear-capital
       - hsbc-asset-management
-    source: business-wire
-    confidence: medium
+    source: geekwire-2023-10
+    confidence: high
   - round: Series B
-    date: 2021-09-22
+    date: 2021-09-23
     amount_usd_m: 33
     leads:
       - activate-capital
-    investors: []
-    source: business-wire-2021-09
-    confidence: medium
+    investors:
+      - liberty-mutual
+      - wind-ventures
+      - city-light-capital
+      - evergy-ventures
+      - avista-development
+      - congruent-ventures
+      - centrica
+      - national-grid-partners
+      - energy-foundry
+      - blue-bear-capital
+    source: pv-tech-2021-09
+    confidence: high
 sources:
   omnidian-com:
     url: https://www.omnidian.com/
@@ -136,12 +143,13 @@ sources:
     publisher: omnidian.com
     kind: company
     retrieved: 2026-11-18
-  business-wire:
-    url: https://news.google.com/rss/search?q=Omnidian+raised+funding
-    title: Omnidian raises $25M to address post-purchase gaps as solar sales grow
-    publisher: Business Wire
-    kind: feed
-    retrieved: 2026-11-18
+  geekwire-2023-10:
+    url: https://www.geekwire.com/2023/seattle-startup-omnidian-which-helps-maintain-solar-panels-raises-25m/
+    title: Seattle startup Omnidian, which helps maintain solar panels, raises $25M
+    publisher: GeekWire
+    kind: press
+    published: 2023-10-26
+    retrieved: 2026-11-29
   omnidian:
     url: https://www.omnidian.com/about/our-team/
     title: https://www.omnidian.com/about/our-team/
@@ -156,18 +164,18 @@ sources:
     retrieved: 2026-11-18
   gunder-2025-04:
     url: https://www.gunder.com/en/news-insights/client-news/omnidian-announces-dollar87m-series-c-for-renewable-energy-performance
-    title: https://www.gunder.com/en/news-insights/client-news/omnidian-announces-dollar87m-series-c-for-renewable-energy-performance
+    title: Omnidian Announces $87M Series C for Renewable Energy Performance
     publisher: Gunder
     kind: press
-    published: 2025-04-23
-    retrieved: 2026-11-18
-  business-wire-2021-09:
-    url: https://www.businesswire.com/news/home/20210922005354/en/Omnidian-Raises-33-Million-in-Series-B-Round
-    title: https://www.businesswire.com/news/home/20210922005354/en/Omnidian-Raises-33-Million-in-Series-B-Round
-    publisher: Business Wire
+    published: 2025-04-24
+    retrieved: 2026-11-29
+  pv-tech-2021-09:
+    url: https://www.pv-tech.org/omnidian-closes-us33m-series-b-raise-for-business-expansion
+    title: Omnidian closes US$33m Series B raise for business expansion
+    publisher: PV Tech
     kind: press
-    published: 2021-09-22
-    retrieved: 2026-11-18
+    published: 2021-09-23
+    retrieved: 2026-11-29
   multiples-vc:
     url: https://multiples.vc/private-comps/omnidian
     title: https://multiples.vc/private-comps/omnidian

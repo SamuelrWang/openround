@@ -29,6 +29,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: The Block reported $24 million for the same round. (https://news.google.com/rss/search?q=Ostium+perpetuals+raises)"
+  - "alt: date = 2023-10-06 for Seed (old source: https://news.google.com/rss/search?q=Ostium+perpetuals+raises); The Block dated 2023-10-06 names GC, LocalGlobe, SIG, Balaji with no lead, Tech.eu dated 2023-10-09 names GC and LocalGlobe as leads"
+  - "note: Series A investors left empty: Yahoo/Business Wire names existing backers (Balaji Srinivasan, LocalGlobe, SIG, Crucible Capital, GSR, Nick Van Eck, Shiliang Tang) without saying they took part in the Series A vs the $4M strategic round. SIG left off Seed too (entity unclear: sig vs susquehanna-international-group)."
   - "note: Founders, founded year and HQ not stated on company site or docs. (https://docs.ostium.com/)"
   - "note: $24M = $20M Series A plus undisclosed $4M strategic round (The Block, Yahoo). (https://finance.yahoo.com/news/ostium-raises-20m-series-led-163816879.html)"
 field_sources:
@@ -54,15 +56,20 @@ rounds:
       - general-catalyst
       - jump-crypto
     investors: []
-    source: the-block-2023-10
-    confidence: medium
+    source: business-wire-via-yahoo-finance-2025-12
+    confidence: high
   - round: Seed
-    date: 2023-10-06
+    date: 2023-10-09
     amount_usd_m: 3.5
-    leads: []
-    investors: []
-    source: the-block-2023-10
-    confidence: medium
+    leads:
+      - general-catalyst
+      - localglobe
+    investors:
+      - defi-alliance
+      - vessel-capital
+      - balaji-srinivasan
+    source: techeu-2023-10
+    confidence: high
 sources:
   ostium-com:
     url: https://www.ostium.com/
@@ -76,13 +83,13 @@ sources:
     publisher: Ostium
     kind: company
     retrieved: 2026-11-18
-  the-block-2023-10:
-    url: https://news.google.com/rss/search?q=Ostium+perpetuals+raises
-    title: Ostium Labs raises $3.5 million to bring DEX perpetual swaps to oil and gold
-    publisher: The Block
+  techeu-2023-10:
+    url: https://tech.eu/2023/10/09/ostium-labs-35m-funding-fuels-launch-of-real-world-asset-trading-hub
+    title: Ostium Labs' $3.5M funding fuels launch of real-world asset trading hub
+    publisher: Tech.eu
     kind: press
-    published: 2023-10-06
-    retrieved: 2026-11-18
+    published: 2023-10-09
+    retrieved: 2026-11-29
   business-wire-via-yahoo-finance-2025-12:
     url: https://finance.yahoo.com/news/ostium-raises-20m-series-led-163816879.html
     title: https://finance.yahoo.com/news/ostium-raises-20m-series-led-163816879.html

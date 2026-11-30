@@ -38,6 +38,7 @@ review:
   - "note: Existing investors listed on company about page, not tied to a specific round (https://optimaldynamics.com/about)"
   - "note: No founder named on company about page; none added. Newswire/WSJ headlines show a $40M Series C (Koch) in 2025-26. (https://news.google.com/rss/search?q=Optimal+Dynamics+founder+CEO+Daniel+Powell)"
   - "note: Founded year conflict: CB Insights and LinkedIn say 2018; Otta and me.sh say Daniel Powell co-founded in August 2014; Employbl says 2017. Record keeps 2017. (https://www.cbinsights.com/company/optimal-dynamics/people)"
+  - "alt: investors = bessemer-venture-partners, the-westly-group, activate-capital (old source: https://news.google.com/rss/search?q=Optimal+Dynamics+raises); release names them only as existing backers, not as round participants"
   - "note: Warren Powell's title varies by source (Chief Analytics Officer per FreightWaves; Chief Innovation Officer elsewhere)."
 field_sources:
   founded: optimal-dynamics
@@ -63,12 +64,9 @@ rounds:
     amount_usd_m: 40
     leads:
       - koch-disruptive-technologies
-    investors:
-      - bessemer-venture-partners
-      - the-westly-group
-      - activate-capital
-    source: wsj
-    confidence: medium
+    investors: []
+    source: newswire-series-c
+    confidence: high
 sources:
   optimaldynamics-com:
     url: https://www.optimaldynamics.com/
@@ -88,12 +86,13 @@ sources:
     publisher: Optimal Dynamics
     kind: company
     retrieved: 2026-11-18
-  wsj:
-    url: https://news.google.com/rss/search?q=Optimal+Dynamics+raises
-    title: Koch Venture Arm Bets $40 Million on Logistics Tech Optimal Dynamics
-    publisher: WSJ
+  newswire-series-c:
+    url: https://www.newswire.com/news/optimal-dynamics-raises-40m-series-c-to-scale-the-decision-layer-of-22571094
+    title: Optimal Dynamics Raises $40M Series C to Scale the Decision Layer of Logistics
+    publisher: Newswire
     kind: press
-    retrieved: 2026-11-18
+    published: 2025-05-12
+    retrieved: 2026-11-29
   freightwaves:
     url: https://www.freightwaves.com/news/40-years-in-the-making-optimal-dynamics-takes-high-dimensional-ai-mainstream
     title: https://www.freightwaves.com/news/40-years-in-the-making-optimal-dynamics-takes-high-dimensional-ai-mainstream

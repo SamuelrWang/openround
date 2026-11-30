@@ -35,7 +35,10 @@ found_via:
     url: https://www.generalcatalyst.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "note: 2020 $2.7M seed (General Catalyst, Refactor Capital, Y Combinator) seen only in search results; MobiHealthNews and citybiz pages 403, not recorded. (https://www.mobihealthnews.com/news/new-startup-ophelia-focused-opioid-use-disorder-scores-27m)"
   - needs description
+  - "note: removed Seed 2020-05-12 $2.7M round (Samuel 2026-11-29): only source was a Google News search; Forbes and MobiHealthNews pages returned 403, no opened page confirmed it."
+  - "alt: Series B leads = [tiger-global], investors = [] (old source: https://news.google.com/rss/search?q=Ophelia+opioid+treatment+raises)"
   - "note: YC page says founded 2019 (overrides batch-derived 2020); founders Mattan Griffel, Zack Gray; HQ NYC. (https://www.ycombinator.com/companies/ophelia)"
   - "note: Menlo round labelled Series A by assumption of sequence; WSJ title gives no round name or amount. (https://news.google.com/rss/search?q=Ophelia+opioid+treatment+raises)"
   - "note: YC page states founded 2019; current record uses 2020 from batch year. Kept 2020 (batch) with alt 2019. (https://www.ycombinator.com/companies/ophelia)"
@@ -62,9 +65,16 @@ rounds:
     amount_usd_m: 50
     leads:
       - tiger-global
-    investors: []
-    source: forbes-2020-05
-    confidence: medium
+    investors:
+      - menlo-ventures
+      - general-catalyst
+      - refactor-capital
+      - 640-oxford
+      - interplay
+      - elliot-cohen
+      - good-friends
+    source: hitconsultant-2021-12
+    confidence: high
   - round: Series A
     date: 2021-04-22
     leads:
@@ -74,16 +84,8 @@ rounds:
       - general-catalyst
       - refactor-capital
     source: behavioral-health-business
-    confidence: medium
+    confidence: high
     amount_usd_m: 15
-  - round: Seed
-    date: 2020-05-12
-    amount_usd_m: 2.7
-    leads: []
-    investors:
-      - yc-continuity
-    source: forbes-2020-05
-    confidence: medium
 programs:
   - program: y-combinator
     batch: W20
@@ -103,16 +105,17 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  forbes-2020-05:
-    url: https://news.google.com/rss/search?q=Ophelia+opioid+treatment+raises
-    title: "Rehab 2.0: YC-Backed Ophelia Raises $2.7 Million To Help People Quit Opioids Without The Burden And Cost Of Rehab"
-    publisher: Forbes
+  hitconsultant-2021-12:
+    url: https://hitconsultant.net/2021/12/14/ophelia-opioid-use-disorder-funding/
+    title: Ophelia Raises $50M to Expand Its Novel Approach to Opioid Addiction Treatment
+    publisher: HIT Consultant
     kind: press
-    published: 2020-05-12
-    retrieved: 2026-11-18
+    published: 2021-12-14
+    retrieved: 2026-11-29
   behavioral-health-business:
     url: https://bhbusiness.com/2021/04/22/virtual-oud-treatment-provider-ophelia-scores-15m/
-    title: Virtual OUD treatment provider Ophelia scores $15M
+    title: Virtual OUD Treatment Provider Ophelia Scores $15M
     publisher: Behavioral Health Business
     kind: press
-    retrieved: 2026-11-26
+    published: 2021-04-22
+    retrieved: 2026-11-29

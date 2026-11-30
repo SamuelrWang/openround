@@ -30,6 +30,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - wikidata_name_match
+  - "alt: 2023 Series A leads = [], investors = [nava-ventures, unitypoint-health-ventures, primetime-ventures] (old source: https://news.google.com/rss/search?q=OpenLoop+telehealth+raises+Series); the 2023 release calls $15M a Series A while HIT Consultant (2022-03-15) calls the earlier $8M also Series A, both kept as stated"
+  - "note: added Series A 2022-03-15 $8M round (Samuel 2026-11-29 task): HIT Consultant page, led by SpringTide Ventures. Seed page says led by an angel group of physicians (no id), so seed leads = []."
   - "note: OpenLoop acquired Season Health (Endpoints News, 2026-04-02); not a funding round. (https://news.google.com/rss/search?q=OpenLoop+telehealth+raises+Series)"
   - "note: Founded year not stated. (https://openloophealth.com/team/)"
   - "note: No Series B found; aggregator pages list $48.5M total, unreliable. (https://dealroom.co/companies/openloop/)"
@@ -56,20 +58,34 @@ rounds:
   - round: Series A
     date: 2023-03-15
     amount_usd_m: 15
-    leads: []
-    investors:
+    leads:
       - nava-ventures
+    investors:
       - unitypoint-health-ventures
       - primetime-ventures
-    source: pr-newswire-2021-04
-    confidence: medium
+      - springtide-ventures
+      - manchesterstory
+    source: openloop-series-a-2023
+    confidence: high
+  - round: Series A
+    date: 2022-03-15
+    amount_usd_m: 8
+    leads:
+      - springtide-ventures
+    investors: []
+    source: hitconsultant-2022-03
+    confidence: high
   - round: Seed
     date: 2021-04-14
     amount_usd_m: 3
     leads: []
-    investors: []
+    investors:
+      - techstars
+      - next-level-ventures
+      - panoramic-ventures
+      - isa-ventures
     source: pr-newswire-2021-04
-    confidence: medium
+    confidence: high
 programs:
   - program: techstars
     source: techstars
@@ -88,12 +104,26 @@ sources:
     kind: database
     retrieved: 2026-11-18
   pr-newswire-2021-04:
-    url: https://news.google.com/rss/search?q=OpenLoop+telehealth+raises+Series
+    url: https://prnewswire.com/news-releases/openloop-the-digital-health-marketplace-connecting-certified-clinicians-to-telehealth-opportunities-closes-oversubscribed-3m-seed-round-301268533.html
     title: OpenLoop, the Digital Health Marketplace Connecting Certified Clinicians to Telehealth Opportunities, Closes Oversubscribed $3M Seed Round
     publisher: PR Newswire
     kind: press
     published: 2021-04-14
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  openloop-series-a-2023:
+    url: https://openloophealth.com/news/openloop-raises-15-million-series-a
+    title: Telehealth Startup OpenLoop Raises $15 Million to Streamline Virtual Care Delivery
+    publisher: OpenLoop
+    kind: company
+    published: 2023-03-15
+    retrieved: 2026-11-29
+  hitconsultant-2022-03:
+    url: https://hitconsultant.net/2022/03/15/openloop-telehealth-services-funding/
+    title: OpenLoop Raises $8M to Expand Full Stack, White Label Telehealth Services
+    publisher: HIT Consultant
+    kind: press
+    published: 2022-03-15
+    retrieved: 2026-11-29
   openloop:
     url: https://openloophealth.com/team/
     title: https://openloophealth.com/team/

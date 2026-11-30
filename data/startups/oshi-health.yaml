@@ -35,6 +35,7 @@ found_via:
 review:
   - "note: Founded year taken from 'Since 2019' on about page; may be service launch rather than incorporation. (https://oshihealth.com/about-us/)"
   - "note: Founders not named on company page; 2019 is when the site says it began virtual GI care, treated as founding year (judgment call). HQ not stated. (https://oshihealth.com/about)"
+  - "alt: date = 2023-04-10 for Series B (old source: https://news.google.com/rss/search?q=Oshi+Health+raises+Series); company release dated 2023-04-11. Earlier Series B investors = cvs-health-ventures, takeda-ventures (Takeda Digital Ventures per release)."
   - "note: Owler lists an unconfirmed May 2026 $3.0M round; no press source. (https://www.owler.com/company/oshi1/funding)"
   - "note: Total conflict: CB Insights $113M; Clay $119.5M; Simplify $116.5M. Valuation not publicly disclosed (Clay). (https://www.clay.com/dossier/oshi-health-funding)"
   - "note: Founding year conflict: 2017 Simplify, 2018 CB Insights, 2019 Built In. No X link on oshihealth.com home. (https://www.cbinsights.com/company/oshi-health)"
@@ -59,19 +60,29 @@ rounds:
   - round: Series C
     date: 2024-10-16
     amount_usd_m: 60
-    leads: []
-    investors: []
-    source: axios-2023-04
-    confidence: medium
-  - round: Series B
-    date: 2023-04-10
-    amount_usd_m: 30
-    leads: []
+    leads:
+      - oak-hcft
     investors:
+      - bessemer-venture-partners
+      - flare-capital-partners
+      - frist-cressey-ventures
       - cvs-health-ventures
-      - takeda-ventures
-    source: axios-2023-04
-    confidence: medium
+      - takeda-digital-ventures
+    source: oshi-series-c-pr
+    confidence: high
+  - round: Series B
+    date: 2023-04-11
+    amount_usd_m: 30
+    leads:
+      - koch-disruptive-technologies
+    investors:
+      - bessemer-venture-partners
+      - flare-capital-partners
+      - frist-cressey-ventures
+      - cvs-health-ventures
+      - takeda-digital-ventures
+    source: oshi-series-b-pr
+    confidence: high
 sources:
   oshihealth-com:
     url: https://oshihealth.com/
@@ -91,13 +102,20 @@ sources:
     publisher: Oshi Health
     kind: company
     retrieved: 2026-11-18
-  axios-2023-04:
-    url: https://news.google.com/rss/search?q=Oshi+Health+raises+Series
-    title: "Exclusive: Oshi Health digests $30M Series B for digital care"
-    publisher: Axios
-    kind: press
-    published: 2023-04-10
-    retrieved: 2026-11-18
+  oshi-series-b-pr:
+    url: https://oshihealth.com/oshi-health-raises-30m-series-b-funding-to-scale-access-to-its-virtual-multidisciplinary-digestive-care/
+    title: Oshi Health Raises $30M Series B Funding to Scale Access to Its Virtual Multidisciplinary Digestive Care
+    publisher: Oshi Health
+    kind: company
+    published: 2023-04-11
+    retrieved: 2026-11-29
+  oshi-series-c-pr:
+    url: https://oshihealth.com/?p=91916
+    title: Oshi Health Raises $60M Series C to Strengthen Its Position as the Category Leader for Virtual Digestive Care
+    publisher: Oshi Health
+    kind: company
+    published: 2024-10-16
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/oshi-health/financials
     title: https://www.cbinsights.com/company/oshi-health/financials

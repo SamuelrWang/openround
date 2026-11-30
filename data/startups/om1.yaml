@@ -33,6 +33,8 @@ review:
   - "note: Search summary says founded 2015 by Outcome Sciences leadership; no page opened to confirm. (https://globalventuring.com/corporate/om1-turns-to-kaiser-permanente)"
   - "note: Fierce Healthcare: founded 2015 by the leadership team of Outcome Sciences; Richard Gliklich already recorded as founder. (https://www.fiercehealthcare.com/tech/om1-scores-85m-to-build-out-clinical-data-network-ai-analytics-models)"
   - "not promoted: pre-2016 (founded 2015)"
+  - "alt: 2021 round label = Other, date = 2021-07-20, leads = [], investors incl. scale-venture-partners and glikvest (old source: https://news.google.com/rss/search?q=OM1+raises+Series+healthcare+AI); MedCity page says Series D, 2021-07-19, co-led by Kaiser Permanente, D1 Capital Partners, Breyer Capital; existing investors General Catalyst, Polaris, 7wire"
+  - "alt: Series C date = 2019-12, investors = [] (old source: https://mobihealthnews.com/news/om1s-real-world-evidence-analytics-banks-50m-series-c)"
 field_sources:
   description: om1
   hq: om1
@@ -49,29 +51,30 @@ people:
     source: om1
     confidence: high
 rounds:
-  - round: Other
-    date: 2021-07-20
+  - round: Series D
+    date: 2021-07-19
     amount_usd_m: 85
-    leads: []
-    investors:
-      - d1-capital-partners
+    leads:
       - kaiser-permanente
+      - d1-capital-partners
       - breyer-capital
+    investors:
       - general-catalyst
       - polaris-partners
-      - scale-venture-partners
       - 7wireventures
-      - glikvest
-    source: fierce-healthcare-2021-07
-    confidence: medium
+    source: medcitynews-2021-07
+    confidence: high
   - round: Series C
-    date: 2019-12
+    date: 2019-12-18
     amount_usd_m: 50
     leads:
       - scale-venture-partners
-    investors: []
-    source: mobihealthnews
-    confidence: medium
+    investors:
+      - general-catalyst
+      - polaris-partners
+      - 7wireventures
+    source: prnewswire-om1-series-c
+    confidence: high
 sources:
   om1-com:
     url: https://www.om1.com/
@@ -85,22 +88,23 @@ sources:
     publisher: OM1
     kind: company
     retrieved: 2026-11-18
-  fierce-healthcare-2021-07:
-    url: https://news.google.com/rss/search?q=OM1+raises+Series+healthcare+AI
-    title: OM1 scores $85M to build out clinical data network, AI analytics models
-    publisher: Fierce Healthcare
+  medcitynews-2021-07:
+    url: https://medcitynews.com/2021/07/om1-gains-85m-to-expand-clinical-data-networks-ai-models/
+    title: OM1 gains $85M to expand clinical data networks, AI models
+    publisher: MedCity News
     kind: press
-    published: 2021-07-20
-    retrieved: 2026-11-18
+    published: 2021-07-19
+    retrieved: 2026-11-29
+  prnewswire-om1-series-c:
+    url: https://prnewswire.com/news-releases/real-world-outcomes--technology-company-om1-closes-50-million-series-c-financing-to-make-healthcare-more-measured-precise-and-pre-emptive-300976837.html
+    title: OM1 Closes $50 Million Series C Financing
+    publisher: PR Newswire
+    kind: press
+    published: 2019-12-18
+    retrieved: 2026-11-29
   fierce-healthcare:
     url: https://www.fiercehealthcare.com/tech/om1-scores-85m-to-build-out-clinical-data-network-ai-analytics-models
     title: https://www.fiercehealthcare.com/tech/om1-scores-85m-to-build-out-clinical-data-network-ai-analytics-models
     publisher: Fierce Healthcare
-    kind: press
-    retrieved: 2026-11-18
-  mobihealthnews:
-    url: https://mobihealthnews.com/news/om1s-real-world-evidence-analytics-banks-50m-series-c
-    title: OM1's real-world evidence analytics banks $50M Series C
-    publisher: MobiHealthNews
     kind: press
     retrieved: 2026-11-18

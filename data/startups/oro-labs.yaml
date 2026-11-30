@@ -33,6 +33,7 @@ found_via:
 review:
   - category_unsure
   - "note: Investors not named in sources seen; no founding year found"
+  - "note: removed duplicate Other 2026-03-12 $100M row (Samuel 2026-11-29): same raise as the Series C, only source was a Google News search."
   - "note: Founded year and HQ not found on pages opened. (https://www.orolabs.ai/about)"
   - "note: Valuation undisclosed per Fortune. (https://fortune.com/2026/03/12/oro-labs-corporate-procurement-ai-efficiency/)"
   - "note: HQ conflict: AI Market Watch says Palo Alto; Procurement Magazine says San Francisco. Chose CB Insights (Redwood City). (https://www.ai-market-watch.com/company/oro-labs)"
@@ -62,13 +63,6 @@ people:
     source: oro-labs
     confidence: high
 rounds:
-  - round: Other
-    date: 2026-03-12
-    amount_usd_m: 100
-    leads: []
-    investors: []
-    source: enterprise-times
-    confidence: medium
   - round: Series C
     date: 2026-03-12
     amount_usd_m: 100
@@ -81,21 +75,29 @@ rounds:
       - xyz-venture-capital
       - felicis
     source: oro-labs-2
-    confidence: medium
+    confidence: high
   - round: Series B
     date: 2023-11-01
     amount_usd_m: 34
-    leads: []
-    investors: []
-    source: enterprise-times
-    confidence: medium
+    leads:
+      - felicis
+    investors:
+      - norwest-venture-partners
+      - b-capital
+      - xyz-venture-capital
+    source: techcrunch-2023-11
+    confidence: high
   - round: Series A
     date: 2022-11-03
     amount_usd_m: 25
-    leads: []
-    investors: []
-    source: enterprise-times
-    confidence: medium
+    leads:
+      - norwest-venture-partners
+      - b-capital
+    investors:
+      - xyz-venture-capital
+      - array-ventures
+    source: siliconangle-2022-11
+    confidence: high
 sources:
   orolabs-ai:
     url: https://www.orolabs.ai/
@@ -109,12 +111,20 @@ sources:
     publisher: Oro Labs
     kind: company
     retrieved: 2026-11-18
-  enterprise-times:
-    url: https://news.google.com/rss/search?q=Oro+Labs+raises+procurement
-    title: ORO Labs raises $25 million in Series A round
-    publisher: Enterprise Times
+  techcrunch-2023-11:
+    url: https://techcrunch.com/2023/11/01/procurement-management-software-startup-oro-labs-lands-34m-investment
+    title: Procurement management software startup Oro Labs lands $34M investment
+    publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-18
+    published: 2023-11-01
+    retrieved: 2026-11-29
+  siliconangle-2022-11:
+    url: https://siliconangle.com/?p=596956
+    title: Oro Labs raises $25M for its cloud-based procurement platform
+    publisher: SiliconANGLE
+    kind: press
+    published: 2022-11-03
+    retrieved: 2026-11-29
   cb-insights-search-result:
     url: https://www.cbinsights.com/company/oro-labs
     title: https://www.cbinsights.com/company/oro-labs

@@ -36,7 +36,9 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: Founder & CEO Erik Kiser; investors on company page include a16z, Initialized, Anorak, GLP, Hack VC; no founding year found (https://www.orderful.com/about)"
-  - "note: NewRoad named in headline, lead role not stated"
+  - "alt: leads = [] and investors = koch-disruptive-technologies, newroad-capital-partners for Series C (old source: https://news.google.com/rss/search?q=Orderful+EDI+raises); SiliconANGLE names Koch Disruptive Technologies as lead, NewRoad as participant"
+  - "alt: date = 2026-06-24 for Series C, 2024-11-13 for Growth (old source: same Google News search); SiliconANGLE dated 2026-06-23, PRWeb release 2024-11-15"
+  - "note: PRWeb release names existing investor GLP Partners; left off (name differs from glp-capital-partners, entity not confirmed)."
   - "note: Founded year and HQ not found on pages opened. (https://www.orderful.com/about/our-story)"
   - "note: Total funding $85M per most sources vs ~$79M in one. (https://pulse2.com/orderful-raises-35-million-series-c-to-grow-ai-native-edi-infrastructure/)"
   - "note: Series C date June 23 vs June 24, 2026 across sources."
@@ -66,22 +68,26 @@ people:
     confidence: high
 rounds:
   - round: Series C
-    date: 2026-06-24
+    date: 2026-06-23
     amount_usd_m: 35
-    leads: []
-    investors:
+    leads:
       - koch-disruptive-technologies
-      - newroad-capital-partners
-    source: ein-presswire
-    confidence: medium
-  - round: Growth
-    date: 2024-11-13
-    amount_usd_m: 15
-    leads: []
     investors:
       - newroad-capital-partners
-    source: ein-presswire
-    confidence: medium
+    source: siliconangle
+    confidence: high
+  - round: Growth
+    date: 2024-11-15
+    amount_usd_m: 15
+    leads:
+      - newroad-capital-partners
+    investors:
+      - 9yards
+      - flume-ventures
+      - nfi-ventures
+      - andreessen-horowitz
+    source: prweb-2024-11
+    confidence: high
 sources:
   orderful-com:
     url: https://www.orderful.com/
@@ -95,12 +101,13 @@ sources:
     publisher: Orderful
     kind: company
     retrieved: 2026-11-18
-  ein-presswire:
-    url: https://news.google.com/rss/search?q=Orderful+EDI+raises
-    title: Orderful Raises $35 Million Series C to Grow AI-Native EDI Infrastructure
-    publisher: EIN Presswire
-    kind: press
-    retrieved: 2026-11-18
+  prweb-2024-11:
+    url: https://www.prweb.com/releases/orderful-raises-15m-growth-round-led-by-newroad-capital-partners-to-transform-b2b-integration-with-modern-edi-solutions-302306730.html
+    title: Orderful Raises $15M Growth Round Led by NewRoad Capital Partners to Transform B2B Integration with Modern EDI Solutions
+    publisher: PRWeb
+    kind: company
+    published: 2024-11-15
+    retrieved: 2026-11-29
   new-road-capital:
     url: https://newroadcp.com/companies/orderful/
     title: https://newroadcp.com/companies/orderful/
@@ -115,7 +122,8 @@ sources:
     retrieved: 2026-11-18
   siliconangle:
     url: https://siliconangle.com/?p=773345
-    title: https://siliconangle.com/?p=773345
+    title: Orderful nabs $35M to streamline supply chain data management
     publisher: SiliconANGLE
     kind: press
-    retrieved: 2026-11-26
+    published: 2026-06-23
+    retrieved: 2026-11-29

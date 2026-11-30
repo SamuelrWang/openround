@@ -37,6 +37,8 @@ found_via:
     url: https://variant.fund/portfolio/
     retrieved: 2026-11-17
 review:
+  - "alt: Series A date = 2026-03-30, leads = [accel], investors incl. lightspeed-venture-partners (old source: https://news.google.com/rss/search?q=OpenFX+raises+funding); Crowdfund Insider page dated 2026-04-03 names Accel among investors, no lead stated, and 'Lightspeed Faction' only"
+  - "alt: 2025 round label = Seed, date = 2025-05-22 (old source: https://news.google.com/rss/search?q=OpenFX+raises+funding); The Paypers (2025-05-27) calls it 'initial funding', no seed label; Fortune (2025-05-22) says led by Accel"
   - "note: Economic Times headline: round led by Accel, Atomico. (https://news.google.com/rss/search?q=OpenFX+raises+funding)"
   - "note: HQ and founded year not stated on company pages; the registered European entity is OpenFX Netherlands B.V., Amsterdam. A Refresh Miami headline on the Series A hints at Miami. (https://www.openfx.com/careers)"
   - "note: Lead reported differently: some outlets name Accel, others several co-leads (Pantera named lead by https://www.kucoin.com/news/flash/openfx-completes-94m-funding-round-led-by-pantera-and-others). About $500M valuation reported, basis not stated. (https://pulse2.com/openfx-94-million-raised-by-cross-border-payments-platform-to-scale-real-time-fx-infrastructure)"
@@ -57,29 +59,31 @@ people:
     confidence: high
 rounds:
   - round: Series A
-    date: 2026-03-30
+    date: 2026-04-03
     amount_usd_m: 94
-    leads:
-      - accel
+    leads: []
     investors:
-      - lightspeed-venture-partners
+      - accel
       - atomico
       - lightspeed-faction
       - m13
       - northzone
       - pantera
-    source: fortune-2025-05
-    confidence: medium
-  - round: Seed
-    date: 2025-05-22
+    source: crowdfund-insider
+    confidence: high
+  - round: Other
+    date: 2025-05-27
     amount_usd_m: 23
     leads:
       - accel
     investors:
       - nfx
       - lightspeed-faction
-    source: fortune-2025-05
-    confidence: medium
+      - castle-island-ventures
+      - flybridge
+      - hash3
+    source: thepaypers-2025-05
+    confidence: high
 sources:
   openfx-com:
     url: https://www.openfx.com/
@@ -99,19 +103,20 @@ sources:
     publisher: OpenFX
     kind: company
     retrieved: 2026-11-18
-  fortune-2025-05:
-    url: https://news.google.com/rss/search?q=OpenFX+raises+funding
-    title: OpenFX raises $23 million led by Accel to build near-instant cross-border transactions
-    publisher: Fortune
+  thepaypers-2025-05:
+    url: https://thepaypers.com/online-payments/openfx-secures-usd-23-million-in-initial-funding--1273785
+    title: OpenFX secures USD 23 million in initial funding
+    publisher: The Paypers
     kind: press
-    published: 2025-05-22
-    retrieved: 2026-11-18
+    published: 2025-05-27
+    retrieved: 2026-11-29
   crowdfund-insider:
     url: https://www.crowdfundinsider.com/2026/04/271046-openfx-raises-94m-series-a/
-    title: https://www.crowdfundinsider.com/2026/04/271046-openfx-raises-94m-series-a/
+    title: OpenFX Raises $94M Series A
     publisher: Crowdfund Insider
     kind: press
-    retrieved: 2026-11-18
+    published: 2026-04-03
+    retrieved: 2026-11-29
   openfx-2:
     url: https://www.openfx.com
     title: https://www.openfx.com

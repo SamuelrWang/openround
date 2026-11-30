@@ -37,6 +37,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: SentinelOne's proposed $2.5B takeover of Orca fell through (Calcalist 2021-12-23). Orca acquired Opus (2025-05-13) and RapidSec (2022-01-19); still independent as of these headlines. (https://news.google.com/rss/search?q=%22Orca+Security%22+raised+OR+acquired)"
+  - "note: removed Other 2021-07-04 $150M Temasek round (Samuel 2026-11-29): only source was a Google News search; Calcalist headline says 'raising' (not completed), later superseded by the Oct 2021 extension. Removed duplicate rows: Other 2021-03-24 $210M (same as Series C) and Other 2020-12-08 $55M (same as Series B)."
+  - "alt: date = 2021-03-23 for $210M Series C (old source: Business Wire release, not opened); Times of Israel dated 2021-03-24, SiliconANGLE 2021-03-23. Oct 2021 round: Times of Israel states $340M additional, Orca release states $550M total extended Series C."
   - "note: $1.2B valuation stated without pre/post; left off round. (https://news.google.com/rss/search?q=%22Orca+Security%22+raised+OR+acquired)"
   - "note: Headline says 'raising'; may be part of the $210M round. Unclear. (https://news.google.com/rss/search?q=%22Orca+Security%22+raised+OR+acquired)"
   - "note: $1.8B valuation stated without pre/post; left off round. SecurityWeek same date headline says $550M extended Series C; used $340M additional. (https://news.google.com/rss/search?q=%22Orca+Security%22+raised+OR+acquired)"
@@ -72,56 +74,53 @@ rounds:
   - round: Series C
     date: 2021-10-05
     amount_usd_m: 340
-    leads: []
-    investors: []
-    source: getlatka
-    confidence: medium
-  - round: Other
-    date: 2021-07-04
-    amount_usd_m: 150
-    leads: []
-    investors:
+    leads:
       - temasek
-    source: getlatka
-    confidence: medium
-  - round: Other
-    date: 2021-03-24
-    amount_usd_m: 210
-    leads: []
-    investors: []
-    source: getlatka
-    confidence: medium
+    investors:
+      - capitalg
+      - redpoint
+      - ggv-capital
+      - iconiq
+      - lone-pine-capital
+      - stripes
+      - adams-street-partners
+      - willoughby-capital
+      - harmony-partners
+    source: the-times-of-israel
+    confidence: high
   - round: Series C
-    date: 2021-03-23
+    date: 2021-03-24
     amount_usd_m: 210
     leads:
       - capitalg
+      - redpoint
     investors:
       - ggv-capital
       - iconiq-growth
-    source: business-wire-2021-03
+      - silicon-valley-ciso-investments
+    source: times-of-israel-2021-03
     confidence: high
-  - round: Other
+  - round: Series B
     date: 2020-12-08
     amount_usd_m: 55
-    leads: []
-    investors: []
-    source: getlatka
-    confidence: medium
-  - round: Series B
-    date: 2020-12
-    amount_usd_m: 55
-    leads: []
-    investors: []
+    leads:
+      - iconiq-growth
+    investors:
+      - ggv-capital
+      - yl-ventures
+      - silicon-valley-ciso-investments
     source: calcalist-2020-12
-    confidence: medium
+    confidence: high
   - round: Series A
     date: 2020-05-05
     amount_usd_m: 20
-    leads: []
-    investors: []
-    source: getlatka
-    confidence: medium
+    leads:
+      - ggv-capital
+    investors:
+      - yl-ventures
+      - silicon-valley-ciso-investments
+    source: techcrunch-2020-05
+    confidence: high
 sources:
   orca-security:
     url: https://orca.security/
@@ -147,23 +146,30 @@ sources:
     publisher: Orca Security
     kind: company
     retrieved: 2026-11-18
-  business-wire-2021-03:
-    url: https://www.businesswire.com/news/home/20210323005438/en/Orca-Security-Lands-210-Million-Series-C-at-1.2-Billion-Valuation-by-Creating-a-Cloud-Security-Solution-that-Actually-Works
-    title: https://www.businesswire.com/news/home/20210323005438/en/Orca-Security-Lands-210-Million-Series-C-at-1.2-Billion-Valuation-by-Creating-a-Cloud-Security-Solution-that-Actually-Works
-    publisher: Business Wire
-    kind: company
-    published: 2021-03-23
-    retrieved: 2026-11-18
+  times-of-israel-2021-03:
+    url: https://www.timesofisrael.com/orca-security-raises-210-million-becomes-unicorn-with-1-2-billion-valuation/
+    title: Orca Security raises $210 million, becomes 'unicorn' with $1.2 billion valuation
+    publisher: The Times of Israel
+    kind: press
+    published: 2021-03-24
+    retrieved: 2026-11-29
+  techcrunch-2020-05:
+    url: https://techcrunch.com/2020/05/05/orca-security-raises-20m-series-a-for-its-multi-cloud-security-platform/
+    title: Orca Security raises $20M Series A for its multi-cloud security platform
+    publisher: TechCrunch
+    kind: press
+    published: 2020-05-05
+    retrieved: 2026-11-29
   calcalist-2020-12:
     url: https://www.calcalistech.com/ctech/articles/0,7340,L-3880114,00.html
-    title: https://www.calcalistech.com/ctech/articles/0,7340,L-3880114,00.html
+    title: Israeli startup Orca raises $55 million with goal to become global cloud security leader
     publisher: Calcalist
     kind: press
-    published: 2020-12
-    retrieved: 2026-11-18
+    published: 2020-12-08
+    retrieved: 2026-11-29
   the-times-of-israel:
     url: https://www.timesofisrael.com/israels-orca-security-raises-additional-340m-at-1-8b-valuation/
-    title: https://www.timesofisrael.com/israels-orca-security-raises-additional-340m-at-1-8b-valuation/
+    title: Israel's Orca Security raises additional $340m at $1.8b valuation
     publisher: The Times of Israel
     kind: press
     retrieved: 2026-11-26

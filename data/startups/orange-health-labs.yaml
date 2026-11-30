@@ -41,6 +41,9 @@ review:
   - needs description
   - "note: Founders Tarun Bhambra and Dhruv Gupta; HQ Bengaluru; investors per YC: Accel, General Catalyst, Bertelsmann India, Amazon. (https://www.ycombinator.com/companies/orange-health-labs)"
   - "note: Conflicts: total $76.81M per Inc42 profile; Dealroom ~$80M; valuation Caplight $205M, Dealroom $250-500M range. Valuation figures are third-party estimates (as of 2024-12-06 for the $125M). (https://inc42.com/company/orange-health/)"
+  - "alt: date = 2026-06-22 for Series C (old source: https://news.google.com/rss/search?q=Orange+Health+Labs+raises); Venture Intelligence article dated 2026-06-23"
+  - "note: Series C page names Bertelsmann (existing) and Paramark Frontier Fund (new), and the 2022 and 2024 pages name just Accel; all left off investors as ambiguous (entity unclear)."
+  - "note: 2022 round relabelled Series B per Entrepreneur India headline; 2024 $12M round has no label on the page, kept Other."
   - "note: orangehealth.in page content truncated; no company LinkedIn/X verified. (https://www.orangehealth.in/)"
 field_sources:
   founded: y-combinator
@@ -61,30 +64,40 @@ people:
     confidence: medium
 rounds:
   - round: Series C
-    date: 2026-06-22
+    date: 2026-06-23
     amount_usd_m: 30
     leads:
       - iron-pillar
-    investors: []
-    source: moneycontrol-2022-06
-    confidence: medium
+    investors:
+      - accel-india
+      - general-catalyst
+      - crescent-enterprises
+      - good-capital
+    source: ventureintelligence-series-c
+    confidence: high
   - round: Other
     date: 2024-12-06
     amount_usd_m: 12
     leads:
       - amazon-smbhav-venture-fund
-    investors: []
-    source: moneycontrol-2022-06
-    confidence: medium
-  - round: Other
+    investors:
+      - general-catalyst
+      - bertelsmann-india-investments
+      - y-combinator
+    source: entrepreneur-2024-12
+    confidence: high
+  - round: Series B
     date: 2022-06-01
     amount_usd_m: 25
     leads:
       - bertelsmann-india-investments
-    investors:
       - general-catalyst
-    source: moneycontrol-2022-06
-    confidence: medium
+    investors:
+      - y-combinator
+      - good-capital
+      - uncorrelated-ventures
+    source: entrepreneur-2022-06
+    confidence: high
 programs:
   - program: y-combinator
     batch: S20
@@ -104,13 +117,27 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  moneycontrol-2022-06:
-    url: https://news.google.com/rss/search?q=Orange+Health+Labs+raises
-    title: Diagnostic lab service, Orange Health raises $25 million led by Bertelsmann India Investments, General...
-    publisher: Moneycontrol
+  entrepreneur-2022-06:
+    url: https://india.entrepreneur.com/news-and-trends/health-tech-startup-orange-health-raises-25-million-in/428645
+    title: Health Tech Startup Orange Health Raises $25 Million in Series-B Funding Round
+    publisher: Entrepreneur India
     kind: press
     published: 2022-06-01
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  entrepreneur-2024-12:
+    url: https://india.entrepreneur.com/news-and-trends/orange-health-labs-secures-usd-12-mn-funding-led-by-amazon/483933
+    title: Orange Health Labs Secures USD 12 Mn Funding Led by Amazon Smbhav Venture Fund
+    publisher: Entrepreneur India
+    kind: press
+    published: 2024-12-06
+    retrieved: 2026-11-29
+  ventureintelligence-series-c:
+    url: https://news.ventureintelligence.com/private-equity/diagnostics-labs-chain-orange-health-labs-raises-%2430-m-led-by-iron-pillar
+    title: Diagnostics labs chain Orange Health Labs raises $30-M led by Iron Pillar
+    publisher: Venture Intelligence
+    kind: press
+    published: 2026-06-23
+    retrieved: 2026-11-29
   premier-alternatives:
     url: https://www.premieralts.com/companies/orange-health-labs/valuation
     title: https://www.premieralts.com/companies/orange-health-labs/valuation
