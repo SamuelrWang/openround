@@ -38,7 +38,9 @@ review:
   - "note: Valuation 710 is Entrackr citing TheKredible estimates, not the company; peak valuation was $5.6B in Oct 2021 (pre/post not stated, left off the round). (https://entrackr.com/2024/04/exclusive-pharmeasy-raises-216-mn-led-by-memg-at-710-mn-valuation)"
   - "note: 2024-04-29 round is a CCPS issue at Rs 96.8 each, no series named; MEMG put in Rs 800 crore. (https://entrackr.com/2024/04/exclusive-pharmeasy-raises-216-mn-led-by-memg-at-710-mn-valuation)"
   - "note: 2021-10-18 pre-IPO round up to $344M: about $204M primary and $130-140M secondary; $5.6B valuation pre/post not stated, left off the round. (https://globalventuring.com/blog/2021/10/18/pharmeasy-reaps-350m/?format=md)"
-  - "note: Existing Series B $16M (2017) and Series C $50M (2018) not re-verified this session; left as is. (https://pharmeasy.in/)"
+  - "alt: Series B date = 2017-03 (old source: https://news.google.com/rss/search?q=Pharmeasy+raised+funding); Inc42 article published 2017-04-07"
+  - "alt: Series C date = 2018-09, leads = [eight-roads-ventures] (old source: https://news.google.com/rss/search?q=Pharmeasy+raised+funding)"
+  - "note: Series C article also names Fundamentum Advisors as a lead; not linked to investors/fundamentum-partnership because identity is not proven. (https://inc42.com/buzz/pharmeasy-raises-50-mn-series-c-funding-led-by-eight-roads-ventures-others)"
   - "conflict: Co-founders differ by source. Outlook Business names Siddharth Shah, Dharmil Sheth, Dhaval Shah and Hardik Dedhia; Wikipedia names Dharmil Sheth and Dhaval Shah. Sheth, Dhaval Shah and Dedhia stepped back from day-to-day roles in Jan 2025. (https://www.outlookbusiness.com/start-up/news/pharmeasy-ceo-siddharth-shah-steps-down-rahul-guha-of-thyrocare-named-successor)"
   - "note: About page lists offices in Mumbai (Ghatkopar West) and Bangalore (HSR Layout) and states no founders, founding year or HQ; founders and 2015 come from Wikipedia (medium). (https://pharmeasy.in/about-us)"
   - "note: Hardik Dedhia reused from existing person file by exact name only; that file cites an Inc42 angel-investment story and identity with the PharmEasy co-founder is not proven. (https://www.outlookbusiness.com/start-up/news/pharmeasy-ceo-siddharth-shah-steps-down-rahul-guha-of-thyrocare-named-successor)"
@@ -124,22 +126,25 @@ rounds:
     source: inc42-2021-04
     confidence: high
   - round: Series C
-    date: 2018-09
+    date: 2018-09-26
     amount_usd_m: 50
     leads:
       - eight-roads-ventures
-    investors: []
-    source: yourstory-2017-03
-    confidence: medium
+      - f-prime-capital
+      - think-investments
+    investors:
+      - bessemer-venture-partners
+    source: inc42-2018-09
+    confidence: high
   - round: Series B
-    date: 2017-03
+    date: 2017-04-07
     amount_usd_m: 16
     leads:
       - bessemer-venture-partners
       - orios-venture-partners
     investors: []
-    source: yourstory-2017-03
-    confidence: medium
+    source: inc42-2017-04
+    confidence: high
 sources:
   pharmeasy-in:
     url: https://pharmeasy.in/
@@ -153,13 +158,20 @@ sources:
     publisher: Wikipedia
     kind: database
     retrieved: 2026-11-18
-  yourstory-2017-03:
-    url: https://news.google.com/rss/search?q=Pharmeasy+raised+funding
-    title: PharmEasy raises Series B funding of $16M led by Bessemer Venture Partners and Orios Venture Partners
-    publisher: YourStory
+  inc42-2017-04:
+    url: https://inc42.com/buzz/pharmeasy-seriesb-16mn
+    title: Bessemer Venture Partners, Orios Inject $16 Mn In Healthtech Startup PharmEasy
+    publisher: Inc42
     kind: press
-    published: 2017-03-31
-    retrieved: 2026-11-18
+    published: 2017-04-07
+    retrieved: 2026-11-29
+  inc42-2018-09:
+    url: https://inc42.com/buzz/pharmeasy-raises-50-mn-series-c-funding-led-by-eight-roads-ventures-others
+    title: PharmEasy Raises $50 Mn Series C Funding Led By Eight Roads Ventures, Others
+    publisher: Inc42
+    kind: press
+    published: 2018-09-26
+    retrieved: 2026-11-29
   pharmeasy-about-us:
     url: https://pharmeasy.in/about-us
     title: PharmEasy about us

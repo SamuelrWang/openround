@@ -36,7 +36,8 @@ found_via:
 review:
   - "note: Company page names investors Getty, LionBird, Viola Ventures, Exor Ventures, Insight Partners, Accel without tying them to rounds; leads not confirmed. Founders Raviv Pryluk, Elad Berkman, Dan Goldstaub. Offices Boston and Tel Aviv. Amounts from headlines only; 2023 round label not stated. (https://phasevtrials.com/company)"
   - "note: Site lists offices in Boston and Tel Aviv without naming an HQ. No founder, founding year named on pages opened; About page 404. (https://phasevtrials.com/)"
-  - "note: Funding headlines (CTech, Fierce Biotech 2023-10-24; CTech, PR Newswire 2025-05-13). (https://news.google.com/rss/search?q=PhaseV+clinical+trials+founders)"
+  - "alt: round Other 2023 date = 2023-10-24, leads = [] (old source: https://news.google.com/rss/search?q=PhaseV+raised+clinical+trials)"
+  - "note: Series A release says investors Viola Ventures, EXOR and LionBird participated; mapped to existing investor files exor-ventures and lionbird as in the 2023 round. (https://www.prnewswire.com/il/news-releases/phasev-lands-50m-series-a-to-supercharge-ai-for-clinical-development-backed-by-top-vcs-and-trusted-by-leading-pharma-clients-302453743.html)"
   - "note: Earlier $15M raise Oct 2023 reported in headlines; round label not stated. (https://pulse2.com/phasev-50-million-series-a-closed-for-clinical-development-platform)"
   - "note: Site lists offices in Boston and Tel Aviv without naming HQ; Oct 2023 release datelined Boston. Founded Jan 2023 per Israeli coverage snippet (not opened). (https://pulse2.com/phasev-15-million-closed-to-optimize-clinical-trial-design-and-analysis)"
 field_sources:
@@ -66,22 +67,25 @@ rounds:
   - round: Series A
     date: 2025-05-13
     amount_usd_m: 50
-    leads: []
-    investors:
+    leads:
       - accel
       - insight-partners
+    investors:
       - viola-ventures
       - exor-ventures
       - lionbird
     source: pr-newswire-2025-05
-    confidence: medium
+    confidence: high
   - round: Other
-    date: 2023-10-24
+    date: 2023-10-26
     amount_usd_m: 15
-    leads: []
-    investors: []
-    source: pr-newswire-2025-05
-    confidence: medium
+    leads:
+      - viola-ventures
+      - exor-ventures
+    investors:
+      - lionbird
+    source: pulse2-2023-10
+    confidence: high
 sources:
   phasevtrials-com:
     url: https://phasevtrials.com/
@@ -90,12 +94,19 @@ sources:
     kind: company
     retrieved: 2026-11-18
   pr-newswire-2025-05:
-    url: https://news.google.com/rss/search?q=PhaseV+raised+clinical+trials
-    title: "Google News: PhaseV raises $50 million Series A (CTech; PR Newswire; MobiHealthNews, 2025-05-13)"
+    url: https://www.prnewswire.com/il/news-releases/phasev-lands-50m-series-a-to-supercharge-ai-for-clinical-development-backed-by-top-vcs-and-trusted-by-leading-pharma-clients-302453743.html
+    title: "PhaseV Lands $50M Series A to Supercharge AI for Clinical Development, Backed by Top VCs and Trusted by Leading Pharma Clients"
     publisher: PR Newswire
     kind: press
     published: 2025-05-13
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  pulse2-2023-10:
+    url: https://pulse2.com/phasev-15-million-closed-to-optimize-clinical-trial-design-and-analysis
+    title: "PhaseV: $15 Million Closed To Optimize Clinical Trial Design And Analysis"
+    publisher: Pulse 2.0
+    kind: press
+    published: 2023-10-26
+    retrieved: 2026-11-29
   calcalist:
     url: https://www.calcalistech.com/ctechnews/article/rjbxgcxzgl
     title: PhaseV raises $50M Series A

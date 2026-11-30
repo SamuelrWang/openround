@@ -32,6 +32,7 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_truncated
+  - "alt: round Series B date = 2021-11 (old source: https://news.google.com/rss/search?q=Pigment+raises+series)"
   - "note: $2.3B valuation has no pre/post in sources; basis 'post' unconfirmed. Also reported: $65M Sept 2022, ~$26M Dec 2020 (same RSS feed). Nvidia described as investor or planned stake. Founded year not found. (https://news.google.com/rss/search?q=Pigment+raises+series)"
   - "note: HQ Paris inferred from founders' listed location; page does not state HQ explicitly. (https://www.pigment.com/about-us)"
   - "note: CB Insights lists $401.15M over 7 rounds (pre-Series E). (https://www.cbinsights.com/company/pigment-1/financials)"
@@ -75,23 +76,36 @@ rounds:
     amount_usd_m: 145
     leads:
       - iconiq-growth
-    investors: []
-    source: google-news-rss-pr-newswire-techcrunch-headlines-2024-04
-    confidence: medium
+    investors:
+      - sandberg-bernthal-venture-partners
+      - ivp
+      - meritech-capital
+      - greenoaks
+      - felix-capital
+    source: pigment-2024-04
+    confidence: high
   - round: Series C
     date: 2023-06-08
     amount_usd_m: 88
-    leads: []
-    investors: []
-    source: google-news-rss-pr-newswire-techcrunch-headlines-2024-04
-    confidence: medium
+    leads:
+      - iconiq-growth
+    investors:
+      - felix-capital
+      - meritech-capital
+      - ivp
+      - firstmark-capital
+    source: pigment-2023-06
+    confidence: high
   - round: Series B
-    date: 2021-11
+    date: 2021-11-15
     amount_usd_m: 73
-    leads: []
-    investors: []
-    source: google-news-rss-pr-newswire-techcrunch-headlines-2024-04
-    confidence: medium
+    leads:
+      - greenoaks
+    investors:
+      - firstmark-capital
+      - blossom-capital
+    source: pigment-2021-11
+    confidence: high
 sources:
   pigment-com:
     url: https://www.pigment.com/
@@ -112,13 +126,27 @@ sources:
     kind: company
     published: 2026-10-21
     retrieved: 2026-11-18
-  google-news-rss-pr-newswire-techcrunch-headlines-2024-04:
-    url: https://news.google.com/rss/search?q=Pigment+raises+series
+  pigment-2024-04:
+    url: https://www.pigment.com/newsroom/pigment-announces-145m-series-d
     title: Pigment announces $145 million series D led by ICONIQ Growth
-    publisher: Google News RSS (PR Newswire / TechCrunch headlines)
-    kind: press
+    publisher: Pigment
+    kind: company
     published: 2024-04-04
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  pigment-2023-06:
+    url: https://www.pigment.com/newsroom/pigment-announces-88m-series-c
+    title: Pigment announces $88M Series C
+    publisher: Pigment
+    kind: company
+    published: 2023-06-08
+    retrieved: 2026-11-29
+  pigment-2021-11:
+    url: https://pigment.com/newsroom/pigment-series-b
+    title: Pigment has announced a $73 million Series B
+    publisher: Pigment
+    kind: company
+    published: 2021-11-15
+    retrieved: 2026-11-29
   nordic9:
     url: https://nordic9.com/news/pigment-raised-a-250-million-series-e-at-a-23/
     title: https://nordic9.com/news/pigment-raised-a-250-million-series-e-at-a-23/

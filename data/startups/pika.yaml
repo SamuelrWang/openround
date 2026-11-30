@@ -37,7 +37,7 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: Bloomberg headline names Spark Capital and Jared Leto; Business Insider reported Pika seeking valuation up to $700M (not confirmed). (https://news.google.com/rss/search?q=Pika+Labs+AI+video+raises+Series)"
-  - "note: VentureBeat headline says $35M; $55M used per multiple outlets. (https://news.google.com/rss/search?q=Pika+Labs+AI+video+raises+Series)"
+  - "note: VentureBeat headline says $35M; $55M used per multiple outlets. TechCrunch describes the $55M only as a funding round led by Lightspeed, with no stage label, so Other; Ben's Bites and Alex Chung named as participants but have no investor/people file. (https://techcrunch.com/2023/11/28/pika-labs-which-is-building-ai-tools-to-generate-and-edit-videos-raises-55m)"
   - "note: Multiples.vc and Clay say $700M as of June 2024. (https://multiples.vc/private-comps/pika)"
   - "note: CB Insights shows $135.25M. (https://www.cbinsights.com/company/pika-labs/financials)"
 field_sources:
@@ -64,19 +64,27 @@ rounds:
   - round: Series B
     date: 2024-06-07
     amount_usd_m: 80
-    leads: []
-    investors:
+    leads:
       - spark-capital
+    investors:
+      - greycroft
+      - lightspeed-venture-partners
       - jared-leto
     source: maginative-2024-06
-    confidence: medium
+    confidence: high
   - round: Other
     date: 2023-11-28
     amount_usd_m: 55
-    leads: []
-    investors: []
-    source: maginative-2024-06
-    confidence: medium
+    leads:
+      - lightspeed-venture-partners
+    investors:
+      - homebrew
+      - conviction
+      - sv-angel
+      - adam-d-angelo
+      - nat-friedman
+    source: techcrunch-2023-11
+    confidence: high
 sources:
   pika-art:
     url: https://pika.art/
@@ -97,12 +105,19 @@ sources:
     kind: database
     retrieved: 2026-11-18
   maginative-2024-06:
-    url: https://news.google.com/rss/search?q=Pika+Labs+AI+video+raises+Series
-    title: Pika raises $80M Series B (Maginative headline)
+    url: https://www.maginative.com/article/pika-labs-secures-80m-in-series-b-funding
+    title: Pika Labs Secures $80M in Series B Funding
     publisher: Maginative
     kind: press
     published: 2024-06-07
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  techcrunch-2023-11:
+    url: https://techcrunch.com/2023/11/28/pika-labs-which-is-building-ai-tools-to-generate-and-edit-videos-raises-55m
+    title: Pika, which is building AI tools to generate and edit videos, raises $55M
+    publisher: TechCrunch
+    kind: press
+    published: 2023-11-28
+    retrieved: 2026-11-29
   silicon-valley-invest-club:
     url: https://siliconvalleyinvestclub.com/id/companies/pika/
     title: https://siliconvalleyinvestclub.com/id/companies/pika/

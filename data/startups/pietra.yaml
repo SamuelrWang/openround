@@ -34,9 +34,11 @@ found_via:
     url: https://www.abstract.com/companies-list/
     retrieved: 2026-11-17
 review:
+  - "note: TechCrunch 2021 calls the early-2019 a16z-led round a seed; the cited 2019 page gives no label, kept Other. (https://techcrunch.com/2021/06/30/pietra-raises-15m-from-founders-fund-to-help-creators-launch-their-own-product-lines)"
   - category_unsure
   - one_liner_truncated
-  - "note: Series and investors not in headline. (https://news.google.com/rss/search?q=Pietra+ecommerce+raises)"
+  - "note: removed duplicate Other 2021-06-30 $15M round (Samuel 2026-11-29): same raise as the Series A, only source was a Google News search. (https://techcrunch.com/2021/06/30/pietra-raises-15m-from-founders-fund-to-help-creators-launch-their-own-product-lines)"
+  - "alt: round label = Seed (old source: https://techcrunch.com/?p=1873362); article gives $4M round led by a16z's Andrew Chen without a stage label, so Other. Dreamers Fund mapped to dreamers-vc (Dreamers VC file says it runs the Dreamers Fund); Joan Smalls named as participant, no investor/people file."
   - "note: Founders, founded year, HQ not stated on site; news search returned nothing. (http://www.pietrastudio.com/)"
   - "note: CEO Ronak Trivedi. Possible follow-on ~$16M led by M13 (parsers.vc, date unconfirmed May 2023). Founded 2019 per search snippet only; not recorded. (https://c.parsers.vc/startup/pietrastudio.com/)"
   - "note: Valuation $75M reported by other outlets, not stated on TechCrunch; basis unknown. (https://www.alleywatch.com/2021/06/pietra-shopify-for-creators-business-building-e-commerce-platform-ronak-trivedi/)"
@@ -61,13 +63,6 @@ people:
     source: marketscreener
     confidence: medium
 rounds:
-  - round: Other
-    date: 2021-06-30
-    amount_usd_m: 15
-    leads: []
-    investors: []
-    source: alleywatch-2021-06
-    confidence: medium
   - round: Series A
     date: 2021-06-30
     amount_usd_m: 15
@@ -79,13 +74,17 @@ rounds:
       - abstract-ventures
     source: techcrunch-2021-06
     confidence: high
-  - round: Seed
+  - round: Other
     date: "2019"
-    leads: []
-    investors:
+    leads:
       - andreessen-horowitz
+    investors:
+      - downey-ventures
+      - dreamers-vc
+      - scooter-braun
+      - michael-ovitz
     source: techcrunch
-    confidence: medium
+    confidence: high
     amount_usd_m: 4
 sources:
   pietrastudio-com:
@@ -93,13 +92,6 @@ sources:
     title: Pietra — one-liner source
     publisher: pietrastudio.com
     kind: company
-    retrieved: 2026-11-18
-  alleywatch-2021-06:
-    url: https://news.google.com/rss/search?q=Pietra+ecommerce+raises
-    title: Pietra Raises $15M for its Platform That Empowers Creators to be Entrepreneurs and Build Thriving Businesses
-    publisher: AlleyWatch
-    kind: press
-    published: 2021-06-30
     retrieved: 2026-11-18
   bouncewatch:
     url: https://bouncewatch.com/company/pietra
@@ -134,7 +126,8 @@ sources:
     retrieved: 2026-11-26
   techcrunch:
     url: https://techcrunch.com/?p=1873362
-    title: https://techcrunch.com/?p=1873362
+    title: "Startups Weekly: Diamond-encrusted disruption"
     publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-26
+    published: 2019-08-24
+    retrieved: 2026-11-29

@@ -46,9 +46,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - wikidata_name_match
-  - "note: Blockworks headlines 'Andreessen Horowitz Leads $9M Series A Round for Crypto Wallet Phantom' and 'Hits Unicorn Status After Raising $109M' carry feed dates in 2026 that look re-indexed; Series A date not established so not recorded. (https://news.google.com/rss/search?q=Phantom+wallet+raises+Series+valuation)"
-  - "note: TechCrunch 2022-01-31: 'Paradigm invests in Solana wallet app Phantom at $1.2 billion valuation'; basis not stated, left off round. Series label not in the headlines. (https://news.google.com/rss/search?q=Phantom+wallet+raises+Series+valuation)"
-  - "note: Series C per CryptoNinjas headline 2025-01-17; Bloomberg 2025-01-16 headline names Sequoia, Paradigm. $3B basis not stated; left off round. (https://news.google.com/rss/search?q=Phantom+wallet+raises+Series+valuation)"
+  - "note: Series B valuation $1.2B per Decrypt, pre/post basis not stated; left off round. (https://decrypt.co/91574/solana-wallet-phantom-raises-109-million-bringing-valuation-1-2-billion)"
+  - "alt: round Series C leads = [] (old source: https://news.google.com/rss/search?q=Phantom+wallet+raises+Series+valuation)"
   - "note: About page lists CEO/CTO but does not call anyone a founder; flags set false. (https://phantom.com/about)"
   - "note: Valuation basis (pre/post) not seen; kept off round. Prior $1.2B valuation in 2022. (https://pulse2.com/phantom-150-million-series-c-raised-at-3-billion-valuation)"
   - "note: Existing round dated 2025-01-16 (Bloomberg headline); articles dated 2025-01-17. (https://siliconangle.com/2025/01/17/phantom-cryptocurrency-wallet-raises-150m-3b-valuation/)"
@@ -83,22 +82,38 @@ rounds:
   - round: Series C
     date: 2025-01-16
     amount_usd_m: 150
-    leads: []
-    investors:
+    leads:
       - sequoia-capital
       - paradigm
+    investors:
       - andreessen-horowitz
       - variant
-    source: the-crypto-times-2022-02
-    confidence: medium
+    source: the-block-2025-01
+    confidence: high
   - round: Series B
     date: 2022-01-31
     amount_usd_m: 109
-    leads: []
-    investors:
+    leads:
       - paradigm
-    source: the-crypto-times-2022-02
-    confidence: medium
+    investors:
+      - andreessen-horowitz
+      - variant
+      - solana-ventures
+      - jump-crypto
+    source: phantom-series-b
+    confidence: high
+  - round: Series A
+    date: 2021-07-14
+    amount_usd_m: 9
+    leads:
+      - andreessen-horowitz
+    investors:
+      - variant
+      - jump-capital
+      - defi-alliance
+      - solana-foundation
+    source: phantom-series-a
+    confidence: high
 sources:
   phantom-com:
     url: https://phantom.com/
@@ -112,20 +127,27 @@ sources:
     publisher: Phantom
     kind: company
     retrieved: 2026-11-18
-  the-crypto-times-2022-02:
-    url: https://news.google.com/rss/search?q=Phantom+wallet+raises+Series+valuation
-    title: Solana Wallet Phantom Raises $109M, Launches iOS App
-    publisher: The Crypto Times
-    kind: press
-    published: 2022-02-01
-    retrieved: 2026-11-18
+  phantom-series-b:
+    url: https://phantom.com/learn/blog/phantom-s-usd109m-series-b-and-launch-of-ios-app
+    title: Phantom raises $109M Series B round and launches iOS App
+    publisher: Phantom
+    kind: company
+    published: 2022-01-31
+    retrieved: 2026-11-29
+  phantom-series-a:
+    url: https://phantom.com/learn/blog/phantom-raises-usd9m-from-a16z-variant-jump-capital-and-more
+    title: "Phantom raises $9M from a16z, Variant, Jump Capital & more"
+    publisher: Phantom
+    kind: company
+    published: 2021-07-14
+    retrieved: 2026-11-29
   the-block-2025-01:
     url: https://www.theblock.co/post/335305/phantom-wallet-raises-150-million-at-3-billion-valuation
-    title: https://www.theblock.co/post/335305/phantom-wallet-raises-150-million-at-3-billion-valuation
+    title: Phantom Wallet raises $150 million at $3 billion valuation
     publisher: The Block
     kind: press
-    published: 2025-01-17
-    retrieved: 2026-11-18
+    published: 2025-01-16
+    retrieved: 2026-11-29
   komo:
     url: https://komo.ai/directory/phantom
     title: https://komo.ai/directory/phantom
