@@ -29,8 +29,8 @@ found_via:
     url: https://www.firstround.com/companies
     retrieved: 2026-11-17
 review:
-  - "note: Investors for both rounds not read this session. (https://news.google.com/rss/search?q=RenoFi+raises+founded)"
-  - "note: Round label not stated in headline. (https://news.google.com/rss/search?q=RenoFi+raises+founded)"
+  - "note: 2020 Series A (Technical.ly) names Canaan, Comcast Ventures and First Round Capital but no lead; page also mentions a separate unannounced $750K First Round seed, not recorded. (https://technical.ly/philly/2020/06/23/fintech-startup-renofi-raised-6-million-series-a-zoomer-justin-goldman-home-renovation-loans/)"
+  - "alt: 2020-06-23 round label = Other (old source: https://news.google.com/rss/search?q=RenoFi+raises+founded)"
   - "note: CB Insights lists $61.06M total. (https://www.cbinsights.com/company/renofi/financials)"
   - "note: Dealroom lists Tredyffrin Township; CB Insights a Sacramento address. Company site footer showed no social links. (https://dealroom.co/companies/renofi/)"
 field_sources:
@@ -58,9 +58,9 @@ rounds:
   - round: Series B
     date: 2026-03-03
     amount_usd_m: 22
-    leads: []
-    investors:
+    leads:
       - fifth-wall
+    investors:
       - progressive-insurance
       - highsage-ventures
       - alumni-ventures
@@ -70,15 +70,18 @@ rounds:
       - first-round-capital
       - curql
       - trustage-ventures
-    source: pr-newswire-2026-03
-    confidence: medium
-  - round: Other
+    source: pulse2-2026-03
+    confidence: high
+  - round: Series A
     date: 2020-06-23
     amount_usd_m: 6.4
     leads: []
-    investors: []
-    source: pr-newswire-2026-03
-    confidence: medium
+    investors:
+      - canaan-partners
+      - comcast-ventures
+      - first-round-capital
+    source: technically-2020-06
+    confidence: high
 sources:
   renofi-com:
     url: https://www.renofi.com/get-started/
@@ -92,13 +95,20 @@ sources:
     publisher: RenoFi
     kind: company
     retrieved: 2026-11-18
-  pr-newswire-2026-03:
-    url: https://news.google.com/rss/search?q=RenoFi+raises+founded
-    title: RenoFi Raises $22M Series B to Redefine Renovation Financing
-    publisher: PR Newswire
+  pulse2-2026-03:
+    url: https://pulse2.com/renofi-22-million-raised-by-renovation-financing-platform-in-series-b-round/amp/
+    title: "RenoFi: $22 Million Raised By Renovation Financing Platform In Series B Round"
+    publisher: Pulse 2.0
     kind: press
     published: 2026-03-03
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  technically-2020-06:
+    url: https://technical.ly/philly/2020/06/23/fintech-startup-renofi-raised-6-million-series-a-zoomer-justin-goldman-home-renovation-loans/
+    title: Fintech startup RenoFi raised a $6.4M Series A and is partnering with lenders across the country
+    publisher: Technical.ly
+    kind: press
+    published: 2020-06-23
+    retrieved: 2026-11-29
   the-close:
     url: https://theclose.com/renofi-raises-22m-series-b/
     title: https://theclose.com/renofi-raises-22m-series-b/

@@ -30,6 +30,9 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "alt: Series B date = 2024-10-10 (old source: https://news.google.com/rss/search?q=Relyance+AI+raises)"
+  - "note: Series B investor microsoft-ventures-fund removed; SecurityWeek names M12 but not Microsoft Ventures Fund separately. (https://www.securityweek.com/relyance-ai-raises-32-million-for-data-governance-platform/)"
+  - "note: Sept 2021 raise kept as ONE Other round: TechCrunch reports a $25M Series A (led by Menlo Ventures and Unusual Ventures) announced together with a previously unannounced $5M seed (Unusual sole lead), $30M total. (https://techcrunch.com/2021/09/15/relyance-ai-scores-25m-series-a-to-ensure-privacy-compliance-at-the-code-level)"
   - "note: Headline only; round and investors not read. (https://news.google.com/rss/search?q=Relyance+AI+raises)"
   - "note: Headline only; investors not read (PR Newswire/TechCrunch pages 404/unread). (https://news.google.com/rss/search?q=Relyance+AI+raises)"
   - "note: No founders, founded year or HQ on the homepage or /about; none found. (https://www.relyance.ai/)"
@@ -56,25 +59,26 @@ people:
     confidence: medium
 rounds:
   - round: Series B
-    date: 2024-10-10
+    date: 2024-10-11
     amount_usd_m: 32
-    leads: []
-    investors:
+    leads:
       - thomvest-ventures
+    investors:
       - m12
-      - microsoft-ventures-fund
       - cheyenne-ventures
       - unusual-ventures
       - menlo-ventures
-    source: business-insider-2021-09
-    confidence: medium
+    source: securityweek
+    confidence: high
   - round: Other
-    date: 2021-09
+    date: 2021-09-15
     amount_usd_m: 30
-    leads: []
+    leads:
+      - unusual-ventures
+      - menlo-ventures
     investors: []
-    source: business-insider-2021-09
-    confidence: medium
+    source: techcrunch-2021-09
+    confidence: high
 sources:
   relyance-ai:
     url: https://www.relyance.ai/
@@ -82,13 +86,13 @@ sources:
     publisher: relyance.ai
     kind: company
     retrieved: 2026-11-18
-  business-insider-2021-09:
-    url: https://news.google.com/rss/search?q=Relyance+AI+raises
-    title: The Pitch Deck That Landed Relyance AI $30 Million in Funding
-    publisher: Business Insider
+  techcrunch-2021-09:
+    url: https://techcrunch.com/2021/09/15/relyance-ai-scores-25m-series-a-to-ensure-privacy-compliance-at-the-code-level
+    title: Relyance AI scores $25M Series A to ensure privacy compliance at the code level
+    publisher: TechCrunch
     kind: press
-    published: 2021-09-17
-    retrieved: 2026-11-18
+    published: 2021-09-15
+    retrieved: 2026-11-29
   yespress:
     url: https://yespress.io/relyance-ai.md
     title: https://yespress.io/relyance-ai.md
@@ -97,7 +101,8 @@ sources:
     retrieved: 2026-11-18
   securityweek:
     url: https://www.securityweek.com/relyance-ai-raises-32-million-for-data-governance-platform/
-    title: https://www.securityweek.com/relyance-ai-raises-32-million-for-data-governance-platform/
+    title: Relyance AI Raises $32 Million for Data Governance Platform
     publisher: SecurityWeek
     kind: press
-    retrieved: 2026-11-26
+    published: 2024-10-11
+    retrieved: 2026-11-29

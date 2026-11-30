@@ -33,6 +33,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_truncated
+  - "alt: $40M round date = 2026-08-31 (old source: https://news.google.com/rss/search?q=Reframe+Systems+raised)"
+  - "note: $40M round investors reduced to those the Robotics247 article names for this round; earlier list also held Series A investors (eclipse-ventures, volo-earth, cubit-capital, ra-capital-management, massmutual-catalyst, nor-easter)."
   - "note: Investors and leads not seen for either round; founded year not stated on company site. $40M round type not stated in headlines. (https://news.google.com/rss/search?q=Reframe+Systems+raised)"
   - "note: HQ not stated; microfactory in Andover, Massachusetts. (https://news.mit.edu/2026/tackling-housing-shortage-robotic-microfactories-0421)"
   - "note: Round label differs by outlet: Robotics247 links a headline 'Reframe Systems lands $40M Series B'; AI Weekly calls it a Series A extension. Company release says 'additional $40 million in venture-backed equity financing'. File label Other kept. (https://www.robotics247.com/article/physical-ai-housing-company-reframe-systems-raises-40m-in-growth-financing)"
@@ -62,32 +64,33 @@ people:
     confidence: high
 rounds:
   - round: Other
-    date: 2026-08-31
+    date: 2026-09-01
     amount_usd_m: 40
-    leads: []
-    investors:
+    leads:
       - energy-impact-partners
+    investors:
       - counterpart-ventures
       - e12-ventures
       - global-brain
       - thin-line-capital
       - up-partners
       - laci-impact-fund
-      - eclipse-ventures
-      - volo-earth
-      - cubit-capital
-      - ra-capital-management
-      - massmutual-catalyst
-      - nor-easter
-    source: finsmes-via-google-news-rss-2025-08
-    confidence: medium
+    source: robotics247-2026-09
+    confidence: high
   - round: Series A
     date: 2025-08-26
     amount_usd_m: 20
-    leads: []
-    investors: []
-    source: finsmes-via-google-news-rss-2025-08
-    confidence: medium
+    leads:
+      - eclipse-ventures
+      - volo-earth
+    investors:
+      - massmutual-catalyst
+      - cubit-capital
+      - ra-capital-management
+      - saga-ventures
+      - nor-easter
+    source: citybiz-2025-08
+    confidence: high
 sources:
   reframe-systems:
     url: https://www.reframe.systems/
@@ -101,13 +104,20 @@ sources:
     publisher: MIT News
     kind: press
     retrieved: 2026-11-18
-  finsmes-via-google-news-rss-2025-08:
-    url: https://news.google.com/rss/search?q=Reframe+Systems+raised
-    title: Reframe Systems Raises $20M in Series A Funding
-    publisher: FinSMEs (via Google News RSS)
+  robotics247-2026-09:
+    url: https://www.robotics247.com/article/physical-ai-housing-company-reframe-systems-raises-40m-in-growth-financing
+    title: Physical AI housing company Reframe Systems raises $40M in growth financing
+    publisher: Robotics 24/7
+    kind: press
+    published: 2026-09-01
+    retrieved: 2026-11-29
+  citybiz-2025-08:
+    url: https://www.citybiz.co/article/736663/reframe-systems-raises-20m-in-series-a-co-led-by-eclipse-and-volo-earth-ventures/
+    title: Reframe Systems Raises $20M In Series A Co-led By Eclipse and VoLo Earth Ventures
+    publisher: citybiz
     kind: press
     published: 2025-08-26
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   reframe-systems-2:
     url: https://www.reframe.systems/about
     title: https://www.reframe.systems/about

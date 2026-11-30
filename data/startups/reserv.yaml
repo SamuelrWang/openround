@@ -32,6 +32,8 @@ found_via:
     url: https://www.8vc.com/companies
     retrieved: 2026-11-17
 review:
+  - "alt: Seed date = 2022-07-26 (old source: https://news.google.com/rss/search?q=Reserv+claims+funding+Series)"
+  - "note: Added Series B $25M (2025-06-04) and Series A $20M (2023-10-07) from opened pages; the Sept 2025 $16M is an extension that brought Series B to $41M per Coverager. Series A page also names other Series A investors; Series B/Series C pages name only those listed. (https://coverager.com/reserv-raises-additional-16m-from-new-strategic-partners-bringing-total-series-b-to-41m/)"
   - "note: Reserv site corroborates Series C $125M led by KKR (company homepage). (https://www.reserv.com/)"
   - "note: No founding year found on company site. (https://www.reserv.com/about)"
   - "note: $16M is the extension; total Series B $41M per headline. (https://news.google.com/rss/search?q=Reserv+claims+funding+Series)"
@@ -59,22 +61,59 @@ rounds:
     investors:
       - bain-capital-ventures
       - flourish-ventures
-    source: business-wire-2026-05
-    confidence: medium
+    source: fintech-global
+    confidence: high
   - round: Series B
     date: 2025-09-16
     amount_usd_m: 16
-    leads: []
-    investors: []
-    source: business-wire-2026-05
-    confidence: medium
+    leads:
+      - qbe-ventures
+    investors:
+      - bain-capital-ventures
+      - flourish-ventures
+    source: coverager-2025-09
+    confidence: high
+  - round: Series B
+    date: 2025-06-04
+    amount_usd_m: 25
+    leads:
+      - flourish-ventures
+    investors:
+      - accenture-ventures
+      - bain-capital-ventures
+      - altai-ventures
+    source: coverager-2025-06
+    confidence: high
+  - round: Series A
+    date: 2023-10-07
+    amount_usd_m: 20
+    leads:
+      - altai-ventures
+      - bain-capital-ventures
+    investors:
+      - 8vc
+      - outpost-ventures
+      - convex-group
+      - axis-capital
+      - anthemis
+      - arch-capital-group
+    source: insurtech-digital-2023-10
+    confidence: high
   - round: Seed
-    date: 2022-07-26
+    date: 2022-07-27
     amount_usd_m: 8
-    leads: []
-    investors: []
-    source: business-wire-2026-05
-    confidence: medium
+    leads:
+      - altai-ventures
+      - bain-capital-ventures
+    investors:
+      - arch-capital-group
+      - axis-capital
+      - runyon
+      - rick-taketa
+      - jon-mcneill
+      - ahmed-khaishgi
+    source: fintech-global-2022-07
+    confidence: high
 sources:
   reserv-com:
     url: https://www.reserv.com/
@@ -88,19 +127,41 @@ sources:
     publisher: Reserv
     kind: company
     retrieved: 2026-11-18
-  business-wire-2026-05:
-    url: https://news.google.com/rss/search?q=Reserv+claims+funding+Series
-    title: Reserv Announces $125 Million Series C Financing Led by KKR to Accelerate AI-Driven Transformation of Insurance Claims
-    publisher: Business Wire
-    kind: company
-    published: 2026-05-04
-    retrieved: 2026-11-18
   fintech-global:
     url: https://fintech.global/2026/05/04/reserv-raises-125m-series-c-led-by-kkr/
-    title: https://fintech.global/2026/05/04/reserv-raises-125m-series-c-led-by-kkr/
+    title: Reserv raises $125m Series C led by KKR
     publisher: FinTech Global
     kind: press
-    retrieved: 2026-11-18
+    published: 2026-05-04
+    retrieved: 2026-11-29
+  coverager-2025-09:
+    url: https://coverager.com/reserv-raises-additional-16m-from-new-strategic-partners-bringing-total-series-b-to-41m/
+    title: Reserv raises additional $16M from new strategic partners, bringing total Series B to $41M
+    publisher: Coverager
+    kind: press
+    published: 2025-09-16
+    retrieved: 2026-11-29
+  coverager-2025-06:
+    url: https://coverager.com/reserv-raises-25m-series-b-to-support-rapid-scaling/
+    title: Reserv Raises $25M Series B to Support Rapid Scaling
+    publisher: Coverager
+    kind: press
+    published: 2025-06-04
+    retrieved: 2026-11-29
+  insurtech-digital-2023-10:
+    url: https://insurtechdigital.com/articles/digital-native-tpa-reserv-raises-another-20m-in-funding
+    title: Digital-native TPA Reserv raises another $20m in funding
+    publisher: Insurtech Digital
+    kind: press
+    published: 2023-10-07
+    retrieved: 2026-11-29
+  fintech-global-2022-07:
+    url: https://fintech.global/2022/07/27/reserv-exits-stealth-with-8m-for-claims-innovation/
+    title: Reserv exits stealth with $8m for claims innovation
+    publisher: FinTech Global
+    kind: press
+    published: 2022-07-27
+    retrieved: 2026-11-29
   coverager:
     url: https://coverager.com/reserv-comes-out-of-stealth-mode-and-announces-8m-seed-round-to-reinvent-claims-adjusting-through-a-digital-native-tpa/
     title: https://coverager.com/reserv-comes-out-of-stealth-mode-and-announces-8m-seed-round-to-reinvent-claims-adjusting-through-a-digital-native-tpa/
