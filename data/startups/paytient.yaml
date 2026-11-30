@@ -33,6 +33,7 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "alt: round label = Debt for 2025-06 $40M Trinity Capital deal (old source: https://news.google.com/rss/search?q=Paytient+raised); opened page does not say debt/loan (calls it 'the facility'), so Other. Jan 2023 round was $40M Other, now $40.5M Series B led by Mercato Partners Traverse Fund (MedCity News)."
   - one_liner_truncated
   - "note: 2023 coverage conflicts: MobiHealthNews says $40.5M, Fierce $40M, Yahoo Finance/HRO Today $63M. Used Fierce $40M. Round type for 2025 item not stated in headline; typed Debt as an assumption-free label is not possible, so treat type as unconfirmed. (https://news.google.com/rss/search?q=Paytient+raised)"
   - "note: Total conflict: Clay ~$95.7M, ZoomInfo $80.7M, older Jan 2023 press $63M. No official valuation; Dealroom range $100-250M only. (https://clay.com/dossier/paytient-funding)"
@@ -64,21 +65,23 @@ people:
     source: paytient
     confidence: high
 rounds:
-  - round: Debt
-    date: 2025-06
+  - round: Other
+    date: 2025-06-03
     amount_usd_m: 40
     leads: []
     investors:
       - trinity-capital
-    source: fierce-healthcare-2023-01
-    confidence: medium
-  - round: Other
-    date: 2023-01
-    amount_usd_m: 40
-    leads: []
-    investors: []
-    source: fierce-healthcare-2023-01
-    confidence: medium
+    source: aijourn-paytient-2025-06
+    confidence: high
+  - round: Series B
+    date: 2023-01-11
+    amount_usd_m: 40.5
+    leads:
+      - mercato-partners-traverse
+    investors:
+      - bertelsmann-investments
+    source: medcity-paytient-2023-01
+    confidence: high
 sources:
   paytient-com:
     url: https://www.paytient.com/
@@ -92,13 +95,20 @@ sources:
     publisher: Paytient
     kind: company
     retrieved: 2026-11-18
-  fierce-healthcare-2023-01:
-    url: https://news.google.com/rss/search?q=Paytient+raised
-    title: Paytient $40M (Fierce Healthcare, Jan 17 2023, headline seen in Google News RSS)
-    publisher: Fierce Healthcare
+  medcity-paytient-2023-01:
+    url: https://medcitynews.com/2023/01/patient-secures-40-5m-for-its-benefit-helping-patients-pay-for-care/
+    title: Paytient Secures $40.5M for Its Benefit Helping Patients Pay for Care
+    publisher: MedCity News
     kind: press
-    published: 2023-01-17
-    retrieved: 2026-11-18
+    published: 2023-01-11
+    retrieved: 2026-11-29
+  aijourn-paytient-2025-06:
+    url: https://aijourn.com/paytient-secures-40-million-from-trinity-capital-to-fuel-market-expansion/
+    title: Paytient Secures $40 Million from Trinity Capital to Fuel Market Expansion
+    publisher: The AI Journal (press release)
+    kind: press
+    published: 2025-06-03
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/paytient/financials
     title: https://www.cbinsights.com/company/paytient/financials

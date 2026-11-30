@@ -31,6 +31,9 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "note: removed Other 2024-12-12 round (Samuel 2026-11-29): only source was a Google News search, no opened page confirmed it."
+  - "alt: amount_usd_m = 11 on 2025-06-02 round (old source: https://www.larepublica.co/finanzas/playflow-cerro-negocio-con-cusp-capital-por-un-valor-de-alrededor-de-us-11-millones-4147579); Forbes Espana states EUR 10M only, no USD."
+  - "note: 2024-07-25 round EUR 6M (no USD on page); 2023-09-18 BBVA Spark debt up to EUR 20M; 2025-10-13 extension EUR 2M. Amounts not recorded in USD."
   - "note: Amount stated in EUR (20M); no USD figure on page, left off. (https://news.google.com/rss/search?q=Payflow+earned+wage+access+Spain+raises)"
   - "note: EUR 6M; investors not read. (https://news.google.com/rss/search?q=Payflow+earned+wage+access+Spain+raises)"
   - "note: EUR 8M; investors not read. (https://news.google.com/rss/search?q=Payflow+earned+wage+access+Spain+raises)"
@@ -63,35 +66,34 @@ rounds:
     leads: []
     investors:
       - wille-finance
-    source: contxto-via-google-news-2023-09
-    confidence: medium
+    source: forbes-es-wille-2025-10
+    confidence: high
   - round: Other
     date: 2025-06-02
-    leads: []
-    investors:
+    leads:
       - cusp-capital
-    source: la-republica
-    confidence: medium
-    amount_usd_m: 11
-  - round: Other
-    date: 2024-12-12
-    leads: []
     investors: []
-    source: contxto-via-google-news-2023-09
-    confidence: medium
+    source: forbes-es-cusp-2025-06
+    confidence: high
   - round: Other
     date: 2024-07-25
     leads: []
-    investors: []
-    source: contxto-via-google-news-2023-09
-    confidence: medium
-  - round: Other
-    date: 2023-09-19
+    investors:
+      - thomson-reuters-ventures
+      - ged-conexo-ventures
+      - seaya
+      - cathay-innovation
+      - 6-degrees-capital
+      - wayra-telefo-nica
+    source: capital-riesgo-payflow-2024-07
+    confidence: high
+  - round: Debt
+    date: 2023-09-18
     leads: []
     investors:
       - bbva-spark
-    source: contxto-via-google-news-2023-09
-    confidence: medium
+    source: tech-eu-payflow-2023-09
+    confidence: high
 programs:
   - program: y-combinator
     batch: S21
@@ -116,16 +118,31 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  contxto-via-google-news-2023-09:
-    url: https://news.google.com/rss/search?q=Payflow+earned+wage+access+Spain+raises
-    title: BBVA Spark boosts Payflow's growth with EUR $20 million for expansion in LatAm
-    publisher: contxto (via Google News)
+  tech-eu-payflow-2023-09:
+    url: https://tech.eu/2023/09/18/spanish-fintech-lender-payflow-secures-up-to-eur20m-growth-capital-in-bbva-spark-deal/
+    title: Spanish fintech lender Payflow secures up to €20M growth capital in BBVA Spark deal
+    publisher: Tech.eu
     kind: press
-    published: 2023-09-19
-    retrieved: 2026-11-18
-  la-republica:
-    url: https://www.larepublica.co/finanzas/playflow-cerro-negocio-con-cusp-capital-por-un-valor-de-alrededor-de-us-11-millones-4147579
-    title: https://www.larepublica.co/finanzas/playflow-cerro-negocio-con-cusp-capital-por-un-valor-de-alrededor-de-us-11-millones-4147579
-    publisher: La Republica
+    published: 2023-09-18
+    retrieved: 2026-11-29
+  capital-riesgo-payflow-2024-07:
+    url: https://capital-riesgo.es/es/articles/payflow-cierra-una-ronda-de-6m-participan-entre-otros-thomson-reuters-ged-conexo-ventures-wayra-y-seaya/
+    title: "Payflow cierra una ronda de €6M. Participan, entre otros, Thomson Reuters, GED Conexo Ventures, Wayra y Seaya"
+    publisher: Capital Riesgo
     kind: press
-    retrieved: 2026-11-19
+    published: 2024-07-25
+    retrieved: 2026-11-29
+  forbes-es-cusp-2025-06:
+    url: https://forbes.es/economia/726870/la-fintech-payflow-cierra-una-ronda-de-10-millones-de-euros-liderada-por-cusp-capital/
+    title: "La 'fintech' Payflow cierra una ronda de 10 millones de euros liderada por Cusp Capital"
+    publisher: Forbes España
+    kind: press
+    published: 2025-06-02
+    retrieved: 2026-11-29
+  forbes-es-wille-2025-10:
+    url: https://forbes.es/economia/812677/payflow-amplia-una-ronda-con-dos-millones-de-euros-para-dar-entrada-a-wille-finance/
+    title: Payflow amplía una ronda con dos millones de euros para dar entrada a Wille Finance
+    publisher: Forbes España
+    kind: press
+    published: 2025-10-13
+    retrieved: 2026-11-29

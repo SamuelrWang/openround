@@ -36,6 +36,7 @@ found_via:
 review:
   - "note: Website coinswitch.co is the CoinSwitch product described as a PeepalCo product; footer says operated by Bitcipher Labs LLP. Peepal.co taken to be the parent; round headlines name CoinSwitch Kuber, not Peepal. (https://coinswitch.co/about-us)"
   - "note: Livemint same day: 'CoinSwitch Kuber's valuation hits $500 mn after Tiger's bet'. $500M valuation basis not stated; left off round. (https://news.google.com/rss/search?q=CoinSwitch+raises+Series+valuation)"
+  - "alt: valuation_usd_m = 1900 basis post on Series C (old source: https://news.google.com/rss/search?q=CoinSwitch+raises+Series+valuation); The Block says $1.9B valuation without pre/post, so dropped. Series B label was Other, valuation now 525 post-money per The Block. (https://www.theblock.co/news/deals/2021-10-06-indian-crypto-exchange-coinswitch-kuber-series-c-funding-a16z-unicorn-119600)"
   - "note: Series C and investors a16z, Coinbase Ventures per TechStory/YourStory headlines in the same feed; no lead named. (https://news.google.com/rss/search?q=CoinSwitch+raises+Series+valuation)"
   - "note: Entry name Peepal.co but website is coinswitch.co, which does not mention Peepal; relationship unconfirmed. Founder/founded facts are for CoinSwitch. (https://coinswitch.co/)"
   - "note: Inc42 cites $300.00 Mn+ total; figures are for CoinSwitch (Kuber), the product recorded for this entry (https://inc42.com/company/coinswitch/funding/)"
@@ -67,22 +68,26 @@ rounds:
   - round: Series C
     date: 2021-10-06
     amount_usd_m: 260
-    valuation_usd_m: 1900
-    valuation_basis: post
     leads: []
     investors:
       - andreessen-horowitz
       - coinbase-ventures
-    source: the-economic-times-2021-04
-    confidence: medium
-  - round: Other
+      - paradigm
+      - ribbit-capital
+      - peak-xv-partners
+      - tiger-global
+    source: the-block-coinswitch-series-c-2021-10
+    confidence: high
+  - round: Series B
     date: 2021-04-22
     amount_usd_m: 25
+    valuation_usd_m: 525
+    valuation_basis: post
     leads: []
     investors:
       - tiger-global
-    source: the-economic-times-2021-04
-    confidence: medium
+    source: the-block-coinswitch-series-b-2021-04
+    confidence: high
 sources:
   coinswitch-co:
     url: https://coinswitch.co/
@@ -96,13 +101,20 @@ sources:
     publisher: CoinSwitch
     kind: company
     retrieved: 2026-11-18
-  the-economic-times-2021-04:
-    url: https://news.google.com/rss/search?q=CoinSwitch+raises+Series+valuation
-    title: Coinswitch Kuber valued at $500 million after raising $25 million from Tiger
-    publisher: The Economic Times
+  the-block-coinswitch-series-c-2021-10:
+    url: https://www.theblock.co/news/deals/2021-10-06-indian-crypto-exchange-coinswitch-kuber-series-c-funding-a16z-unicorn-119600
+    title: Indian crypto exchange CoinSwitch Kuber raises $260 million in Series C funding from a16z and others
+    publisher: The Block
+    kind: press
+    published: 2021-10-06
+    retrieved: 2026-11-29
+  the-block-coinswitch-series-b-2021-04:
+    url: https://www.theblock.co/news/deals/2021-04-22-indian-crypto-exchange-coinswitch-kuber-25-million-series-b-tiger-global-102573
+    title: Indian crypto exchange CoinSwitch Kuber raises $25 million in Series B funding from Tiger Global
+    publisher: The Block
     kind: press
     published: 2021-04-22
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/coinswitch/financials
     title: https://www.cbinsights.com/company/coinswitch/financials

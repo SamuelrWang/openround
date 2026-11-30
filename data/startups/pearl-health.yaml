@@ -37,7 +37,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: Series B amount conflict: AlleyWatch headline says $55M (Jan 26 2023); PR Newswire/Fierce/SiliconANGLE say $75M. Used $75M. (https://news.google.com/rss/search?q=Pearl+Health+value-based+care+raised)"
-  - "note: Series C lead not named in any seen headline. (https://news.google.com/rss/search?q=Pearl+Health+value-based+care+raised)"
+  - "alt: 2026-07 round = Series C $110M, leads [] (old source: https://news.google.com/rss/search?q=Pearl+Health+value-based+care+raised); AlleyWatch splits it into $50M Series C equity led by a16z plus $60M debt facility led by Trinity Capital. HIT Consultant calls the equity part 'Series B' (conflict), exact day not on AlleyWatch page. (https://www.alleywatch.com/2026/07/pearl-health-value-based-care-platform-medicare-ai-technology-care-orchestration-steven-duque/)"
+  - "note: Series B $75M (2023-01-26) = about $55M equity plus anticipated $20M line of credit per release; SV Angel's Growth Fund named but not mapped to sv-angel (ambiguous), left off. Series A (2021-09) also had Kevin Ryan, not added as investor. (https://www.biospace.com/pearl-health-raises-75m-series-b-led-by-a16z-to-accelerate-growth-and-innovation-in-value-based-care)"
   - "note: About page shows Viking Global, AlleyCorp, Ulysses and a16z logos (investors not stated in text). (https://www.pearlhealth.com/about)"
   - "note: Valuation and total from a single aggregator; Dealroom gives range $500M-1B; CB Insights older total $93.5M. (https://dealroom.co/companies/pearl-health/)"
   - "note: No LinkedIn or X link on pearlhealth.com homepage. (https://www.pearlhealth.com/)"
@@ -56,26 +57,42 @@ people:
 rounds:
   - round: Series C
     date: 2026-07
-    amount_usd_m: 110
-    leads: []
+    amount_usd_m: 50
+    leads:
+      - andreessen-horowitz
+    investors:
+      - viking-global-investors
+      - alleycorp
+      - ulysses-capital
+    source: alleywatch-pearl-2026-07
+    confidence: high
+  - round: Debt
+    date: 2026-07
+    amount_usd_m: 60
+    leads:
+      - trinity-capital
     investors: []
-    source: hit-consultant-2021-09
-    confidence: medium
+    source: alleywatch-pearl-2026-07
+    confidence: high
   - round: Series B
-    date: 2023-01
+    date: 2023-01-26
     amount_usd_m: 75
     leads:
       - andreessen-horowitz
-    investors: []
-    source: hit-consultant-2021-09
-    confidence: medium
-  - round: Other
+      - viking-global-investors
+    investors:
+      - alleycorp
+    source: biospace-pearl-2023-01
+    confidence: high
+  - round: Series A
     date: 2021-09
     amount_usd_m: 18
-    leads: []
-    investors: []
-    source: hit-consultant-2021-09
-    confidence: medium
+    leads:
+      - andreessen-horowitz
+    investors:
+      - alleycorp
+    source: pearl-blog-2021-09
+    confidence: high
 sources:
   pearlhealth-com:
     url: https://www.pearlhealth.com/
@@ -89,13 +106,27 @@ sources:
     publisher: Pearl Health
     kind: company
     retrieved: 2026-11-18
-  hit-consultant-2021-09:
-    url: https://news.google.com/rss/search?q=Pearl+Health+value-based+care+raised
-    title: Pearl Health Raises $18M to Support Independent Primary Care Physicians
-    publisher: HIT Consultant
+  alleywatch-pearl-2026-07:
+    url: https://www.alleywatch.com/2026/07/pearl-health-value-based-care-platform-medicare-ai-technology-care-orchestration-steven-duque/
+    title: Pearl Health Raises $50M to Help Providers Succeed in Value-Based Medicare Care
+    publisher: AlleyWatch
     kind: press
-    published: 2021-09-22
-    retrieved: 2026-11-18
+    published: 2026-07
+    retrieved: 2026-11-29
+  biospace-pearl-2023-01:
+    url: https://www.biospace.com/pearl-health-raises-75m-series-b-led-by-a16z-to-accelerate-growth-and-innovation-in-value-based-care
+    title: Pearl Health raises $75M Series B led by a16z to accelerate growth and innovation in value-based care
+    publisher: BioSpace
+    kind: press
+    published: 2023-01-26
+    retrieved: 2026-11-29
+  pearl-blog-2021-09:
+    url: https://www.pearlhealth.com/blog/pearl-health-raises-18m-led-by-a16z-to-create-an-efficient-marketplace-for-healthcare-risk
+    title: Pearl Health raises $18M led by a16z to create an efficient marketplace for healthcare risk
+    publisher: Pearl Health
+    kind: company
+    published: 2021-09
+    retrieved: 2026-11-29
   pulse-2-0-via-google-news:
     url: https://news.google.com/rss/search?q=Pearl+Health+value-based+care+founder+CEO
     title: https://news.google.com/rss/search?q=Pearl+Health+value-based+care+founder+CEO

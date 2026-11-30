@@ -36,6 +36,7 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_truncated
+  - "note: removed Other 2025-10-23 $39M round (Samuel 2026-11-29): duplicate of the Series A round, sourced only to a Google News search; Series A confirmed on The Block."
   - "note: Asia Tech Review (2025-10-27) reports $45M for the same round; $39M used (more outlets). (https://news.google.com/rss/search?q=Pave+Bank+raises)"
   - "note: Press: $5.2M seed Dec 2023 (Fintech Singapore); $45M Oct 2025 (Asia Tech Review); Forbes Georgia says $39M and Georgia operations (https://news.google.com/rss/search?q=Pave+Bank+founder+CEO)"
   - "note: Forbes Georgia describes it as operating in Georgia (https://news.google.com/rss/search?q=Pave+Bank+founder+CEO)"
@@ -72,15 +73,6 @@ people:
     source: e27
     confidence: high
 rounds:
-  - round: Other
-    date: 2025-10-23
-    amount_usd_m: 39
-    leads:
-      - accel
-    investors:
-      - tether
-    source: ff-news-via-google-news-2023-12
-    confidence: medium
   - round: Series A
     date: 2025-10-23
     amount_usd_m: 39
@@ -92,14 +84,20 @@ rounds:
       - quona-capital
       - helios-digital-ventures
     source: the-block-2025-10
-    confidence: medium
+    confidence: high
   - round: Seed
     date: 2023-12-14
     amount_usd_m: 5.2
-    leads: []
-    investors: []
-    source: ff-news-via-google-news-2023-12
-    confidence: medium
+    leads:
+      - 468-capital
+    investors:
+      - quona-capital
+      - ft-partners
+      - br-capital
+      - w3-fund
+      - daedalus
+    source: ff-news-pave-2023-12
+    confidence: high
 sources:
   pavebank-com:
     url: https://pavebank.com/
@@ -113,13 +111,13 @@ sources:
     publisher: Asia Tech Review
     kind: press
     retrieved: 2026-11-18
-  ff-news-via-google-news-2023-12:
-    url: https://news.google.com/rss/search?q=Pave+Bank+raises
-    title: Pave Bank $5.2M launch round
-    publisher: FF News (via Google News)
+  ff-news-pave-2023-12:
+    url: https://ffnews.com/newsarticle/pave-bank-launches-with-5-2m-funding-round-for-programmable-money-revolution
+    title: Pave Bank launches with $5.2M funding round for programmable money revolution
+    publisher: FF News
     kind: press
     published: 2023-12-14
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   private-law-wiki:
     url: https://wiki.private.law/en/pave-bank-georgia-digital-assets
     title: https://wiki.private.law/en/pave-bank-georgia-digital-assets

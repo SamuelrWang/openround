@@ -36,6 +36,8 @@ review:
     alt: description = PatSnap offers a platform of AI-native agents and AI-enabled applications covering work from ideation and technical discovery through IP protection and commercialization.
 
     It lists offices in Singapore, London, Tokyo, Shanghai and Toronto. (https://www.patsnap.com/about-us/)
+  - "alt: Series C round label = Other (old source: https://news.google.com/rss/search?q=PatSnap+raises+funding); Series E leads = [] and investors incl. hsg (old source: same); Series E valuation not stated in opened page"
+  - "note: Series C 2016 amount undisclosed ('tens of millions of dollars'); added Series D $38M 2018-06-14 from TechCrunch. (https://techcrunch.com/2018/06/14/patsnap-picks-up-38m)"
   - "not promoted: pre-2016 (founded 2007)"
 field_sources:
   description: patsnap-2
@@ -54,22 +56,35 @@ rounds:
   - round: Series E
     date: 2021-03-16
     amount_usd_m: 300
-    leads: []
-    investors:
+    leads:
       - softbank-vision-fund-2
       - tencent-investment
+    investors:
+      - cpe
       - hsg
       - shunwei-capital
       - vertex-ventures
-    source: business-insider
-    confidence: medium
-  - round: Other
-    date: 2016-11-21
-    leads: []
-    investors:
+    source: tech-eu
+    confidence: high
+  - round: Series D
+    date: 2018-06-14
+    amount_usd_m: 38
+    leads:
       - sequoia-capital
-    source: business-insider
-    confidence: medium
+      - shunwei-capital
+    investors:
+      - qualgro
+    source: techcrunch-patsnap-2018
+    confidence: high
+  - round: Series C
+    date: 2016-11-21
+    leads:
+      - sequoia-capital
+    investors:
+      - shunwei-capital
+      - qualgro
+    source: tech-eu-patsnap-2016
+    confidence: high
 sources:
   patsnap-com:
     url: https://www.patsnap.com/
@@ -83,18 +98,27 @@ sources:
     publisher: PatSnap
     kind: company
     retrieved: 2026-11-18
-  business-insider:
-    url: https://news.google.com/rss/search?q=PatSnap+raises+funding
-    title: Sequoia Has Backed PatSnap, Another UK Tech Startup That's Focusing on China
-    publisher: Business Insider
-    kind: press
-    retrieved: 2026-11-18
   tech-eu:
     url: https://tech.eu/2021/03/16/singapore-london-based-patsnap-snaps-up-300-million-in-series-e-funding
-    title: https://tech.eu/2021/03/16/singapore-london-based-patsnap-snaps-up-300-million-in-series-e-funding
+    title: Singapore/London-based PatSnap snaps up $300 million in Series-E funding
     publisher: Tech.eu
     kind: press
-    retrieved: 2026-11-18
+    published: 2021-03-16
+    retrieved: 2026-11-29
+  tech-eu-patsnap-2016:
+    url: https://tech.eu/2016/11/21/patsnap-secures-funding
+    title: UK-based enterprise software firm PatSnap secures Series C led by Sequoia Capital
+    publisher: Tech.eu
+    kind: press
+    published: 2016-11-21
+    retrieved: 2026-11-29
+  techcrunch-patsnap-2018:
+    url: https://techcrunch.com/2018/06/14/patsnap-picks-up-38m
+    title: IP platform PatSnap picks up $38M from Sequoia and Xiaomi founder's fund
+    publisher: TechCrunch
+    kind: press
+    published: 2018-06-14
+    retrieved: 2026-11-29
   patsnap-2:
     url: https://www.patsnap.com/about-us
     title: https://www.patsnap.com/about-us

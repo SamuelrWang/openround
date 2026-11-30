@@ -39,6 +39,7 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_truncated
+  - "alt: 2023-06-06 round label = Other, leads = [] (old source: https://news.google.com/rss/search?q=Payrails+raises); TechCrunch calls it a seed extension ($14.4M, led by EQT Ventures). Earlier $6.4M seed led by a16z (2022) mentioned but its date not opened, not added. (https://techcrunch.com/2023/06/06/payrails-banks-14-4m-for-its-os-for-complex-payments-flows/)"
   - "note: EU-Startups reports over EUR 27M for same round; investors not read. (https://news.google.com/rss/search?q=Payrails+raises)"
   - "note: Press: total over $52.8M after $32M Series A. (https://www.finextra.com/newsarticle/46143/payrails-raises-32-million)"
 field_sources:
@@ -59,22 +60,25 @@ rounds:
   - round: Series A
     date: 2025-06-12
     amount_usd_m: 32
-    leads: []
-    investors:
+    leads:
       - hv-capital
+    investors:
       - eqt-ventures
       - general-catalyst
       - andreessen-horowitz
-    source: fintech-futures-via-google-news-2025-06
-    confidence: medium
-  - round: Other
+    source: ffnews-payrails-2025-06
+    confidence: high
+  - round: Seed
     date: 2023-06-06
-    leads: []
+    amount_usd_m: 14.4
+    leads:
+      - eqt-ventures
     investors:
-      - eqt
       - general-catalyst
-    source: fintech-futures-via-google-news-2025-06
-    confidence: medium
+      - andreessen-horowitz
+      - hv-capital
+    source: techcrunch-payrails-2023-06
+    confidence: high
 sources:
   payrails-com:
     url: https://www.payrails.com/
@@ -82,13 +86,20 @@ sources:
     publisher: payrails.com
     kind: company
     retrieved: 2026-11-18
-  fintech-futures-via-google-news-2025-06:
-    url: https://news.google.com/rss/search?q=Payrails+raises
-    title: German start-up Payrails raises $32m in Series A funding
-    publisher: FinTech Futures (via Google News)
+  ffnews-payrails-2025-06:
+    url: https://ffnews.com/newsarticle/payrails-raises-32m-series-a-to-help-global-enterprises-maximize-payment-performance/
+    title: Payrails Raises $32m Series A to Help Global Enterprises Maximize Payment Performance
+    publisher: FF News
     kind: press
     published: 2025-06-12
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  techcrunch-payrails-2023-06:
+    url: https://techcrunch.com/2023/06/06/payrails-banks-14-4m-for-its-os-for-complex-payments-flows/
+    title: Payrails banks $14.4M for its OS for complex payments flows
+    publisher: TechCrunch
+    kind: press
+    published: 2023-06-06
+    retrieved: 2026-11-29
   breaking-travel-news:
     url: https://news.google.com/rss/search?q=Payrails+founder+CEO
     title: https://news.google.com/rss/search?q=Payrails+founder+CEO

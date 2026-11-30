@@ -33,6 +33,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "alt: round label = Series B, date = 2022-06-09 on the $14.3M Bessemer-led round (old source: https://news.google.com/rss/search?q=%22Pepper+Content%22+raises+funding); TechCrunch labels it Series A, dated 2022-06-08. (https://techcrunch.com/2022/06/08/content-marketplace-pepper-lands-14-3-million-funding-to-expand-to-us)"
+  - "alt: seed date = 2020-02-25 (old source: same Google News search); CIOL dated 2020-02-26, led by Titan Capital, amount Rs 2.2 crore only."
   - "note: pepper.inc footer says company was formerly Pepper Content. (https://www.pepper.inc/)"
   - "note: Rs 2.2 Cr; USD not stated so amount omitted."
   - "note: Timeline label reads '20 17 - 18'; 2017 taken as founding year. Surnames and LinkedIn mapping taken from profile links on the same page (anirudh-singla, rishabh-shekhar-), not stated beside the names. (https://www.pepper.inc/about-us)"
@@ -58,30 +60,33 @@ people:
     source: pepper
     confidence: medium
 rounds:
-  - round: Series B
-    date: 2022-06-09
+  - round: Series A
+    date: 2022-06-08
     amount_usd_m: 14.3
     leads:
       - bessemer-venture-partners
-    investors: []
-    source: getlatka-via-google-news-rss
-    confidence: medium
+    investors:
+      - tanglin-venture-partners
+      - lightspeed-venture-partners
+      - titan-capital
+    source: techcrunch-pepper-2022-06
+    confidence: high
   - round: Series A
     date: 2020-10-13
     amount_usd_m: 4.2
     leads:
       - lightspeed-india
     investors: []
-    source: getlatka-via-google-news-rss
-    confidence: medium
+    source: inc42
+    confidence: high
   - round: Seed
-    date: 2020-02-25
-    leads: []
-    investors:
+    date: 2020-02-26
+    leads:
       - titan-capital
+    investors:
       - yourstory
-    source: getlatka-via-google-news-rss
-    confidence: medium
+    source: ciol-pepper-seed-2020-02
+    confidence: high
 sources:
   pepper-inc:
     url: https://www.pepper.inc/
@@ -103,7 +108,22 @@ sources:
     retrieved: 2026-11-18
   inc42:
     url: https://inc42.com/buzz/pepper-content-bags-4-2-mn-funding-to-expand-services-to-southeast-asia/amp/
-    title: https://inc42.com/buzz/pepper-content-bags-4-2-mn-funding-to-expand-services-to-southeast-asia/amp/
+    title: Pepper Content Bags $4.2 Mn From Lightspeed, Looks To Expand Services To Southeast Asia
     publisher: Inc42
     kind: press
-    retrieved: 2026-11-26
+    published: 2020-10-13
+    retrieved: 2026-11-29
+  techcrunch-pepper-2022-06:
+    url: https://techcrunch.com/2022/06/08/content-marketplace-pepper-lands-14-3-million-funding-to-expand-to-us
+    title: Content marketplace Pepper lands $14.3 million funding to expand to US
+    publisher: TechCrunch
+    kind: press
+    published: 2022-06-08
+    retrieved: 2026-11-29
+  ciol-pepper-seed-2020-02:
+    url: https://www.ciol.com/online-content-marketplace-platform-pepper-raises-rs-2-2-crores-snapdeal-founders-titan-capital-marquee-investors
+    title: Pepper raises Rs. 2.2 Crores from Snapdeal Founders' Titan Capital
+    publisher: CIOL
+    kind: press
+    published: 2020-02-26
+    retrieved: 2026-11-29

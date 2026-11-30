@@ -39,6 +39,7 @@ review:
   - "note: Description paragraph 2 rests on news headlines only (not opened in full). (https://news.google.com/rss/search?q=Pathos+AI+oncology+founded)"
   - "note: Endpoints headline (2023-03-03) 'Tempus founders build a drug discovery startup, Pathos AI'; no founder named on a page opened, no founding year stated. No person recorded. (https://news.google.com/rss/search?q=Pathos+AI+oncology+founded)"
   - "note: Series C date (Oct 2024) inferred from 'seven months before May 2025' in the cited article; Series D 1.6B valuation basis stated as post-money by a search summary; Series D investors not disclosed. (https://www.thepharmaletter.com/biotech-news/pathos-ai-cancer-drugs-financing)"
+  - "alt: Series C date = 2024-10 (old source: https://www.thepharmaletter.com/biotech-news/pathos-ai-cancer-drugs-financing); Series D/C valuations added from opened press releases (post-money)"
   - "note: Founded year conflict: most sources 2020 (used); one says 2022. Some sources place HQ in New York. (https://craft.co/pathos-ai)"
   - "note: CB Insights figure predates the $237M Series E; Simplify lists $447M; Silicon Valley Investclub $664M+. (https://simplify.jobs/c/Pathos)"
 field_sources:
@@ -79,18 +80,25 @@ rounds:
   - round: Series D
     date: 2025-05-15
     amount_usd_m: 365
+    valuation_usd_m: 1600
+    valuation_basis: post
     leads: []
     investors: []
-    source: crain-s-chicago-business-2025-05
-    confidence: medium
+    source: pathos-series-d-bioutah
+    confidence: high
   - round: Series C
-    date: 2024-10
+    date: 2024-10-29
     amount_usd_m: 62
+    valuation_usd_m: 600
+    valuation_basis: post
     leads:
       - nea
-    investors: []
-    source: the-pharma-letter
-    confidence: medium
+    investors:
+      - revolution-growth
+      - lightbank
+      - builders-vc
+    source: pathos-series-c-revolution
+    confidence: high
 sources:
   pathos-com:
     url: https://www.pathos.com/
@@ -100,29 +108,30 @@ sources:
     retrieved: 2026-11-18
   pathos-ai-2026-10:
     url: https://pathos.com/pathos-ai-secures-237-million-in-series-e-financing-to-scale-agentic-ai-drug-development-platform-and-advance-oncology-pipeline
-    title: https://pathos.com/pathos-ai-secures-237-million-in-series-e-financing-to-scale-agentic-ai-drug-development-platform-and-advance-oncology-pipeline
+    title: Pathos AI Secures $237 Million in Series E Financing to Scale Agentic AI Drug Development Platform and Advance Oncology Pipeline
     publisher: Pathos AI
     kind: company
     published: 2026-10-23
     retrieved: 2026-11-18
-  crain-s-chicago-business-2025-05:
-    url: https://news.google.com/rss/search?q=Pathos+AI+raised+oncology
-    title: "Google News: Pathos raises $365 million in funding round, touts $1.6 billion valuation (Crain's Chicago Business, 2025-05-15)"
-    publisher: Crain's Chicago Business
+  pathos-series-d-bioutah:
+    url: https://bioutah.org/pathos-ai-secures-365-million-in-series-d-financing-to-advance-oncology-drug-development-through-ai/
+    title: Pathos AI Secures $365 Million in Series D Financing to Advance Oncology Drug Development Through AI
+    publisher: BioUtah (reprint of Pathos press release)
     kind: press
     published: 2025-05-15
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  pathos-series-c-revolution:
+    url: https://www.revolution.com/press-release/pathos-ai-closes-62m-oversubscribed-series-c-round-of-financing-to-accelerate-its-platform-approach-to-drug-development
+    title: Pathos AI Closes $62M Oversubscribed Series C Round of Financing to Accelerate its Platform Approach to Drug Development
+    publisher: Revolution
+    kind: press
+    published: 2024-10-29
+    retrieved: 2026-11-29
   yespress:
     url: https://yespress.io/pathos
     title: https://yespress.io/pathos
     publisher: YesPress
     kind: database
-    retrieved: 2026-11-18
-  the-pharma-letter:
-    url: https://www.thepharmaletter.com/biotech-news/pathos-ai-cancer-drugs-financing
-    title: Pathos AI lands $365 million
-    publisher: The Pharma Letter
-    kind: press
     retrieved: 2026-11-18
   cb-insights:
     url: https://www.cbinsights.com/company/pathos/financials
