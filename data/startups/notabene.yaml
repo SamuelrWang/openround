@@ -41,6 +41,8 @@ review:
   - wikidata_name_match_would_drop_pre_2016
   - needs description
   - "note: Total conflict: CB Insights company page says $27.13M over 6 rounds; Caplight $27M; Dealroom $10-50M band. (https://www.cbinsights.com/company/notabene/financials)"
+  - "alt: Series A date = 2021-11-09 and label = Other (old source: https://news.google.com/rss/search?q=Notabene+raised+Series)"
+  - "note: Series A page also lists individual investor Charlie Delingpole (ComplyAdvantage CEO); not added as investor. (https://notabene.id/post/notabene-raises-10m-to-enable-compliant-crypto-transactions)"
   - "note: Valuation $45M tied to 2021 Series A; none reported after 2024 Series B ($14.5M). (https://www.caplight.com/company/notabene)"
   - "note: Ripple strategic investment of 2026-07-23: amount not disclosed (Cryptorank: check size and valuation not disclosed). Fundz lists $11.5M but unverified; not used. (https://cryptorank.io/insights/deals/notabene-strategic-2026-07-23)"
 field_sources:
@@ -73,15 +75,27 @@ rounds:
     leads: []
     investors:
       - ripple-2
-    source: pr-newswire-2021-11
-    confidence: medium
-  - round: Other
-    date: 2021-11-09
+    source: notabene-ripple-2026-07
+    confidence: high
+  - round: Series A
+    date: 2021-11-08
     amount_usd_m: 10.2
-    leads: []
-    investors: []
-    source: pr-newswire-2021-11
-    confidence: medium
+    leads:
+      - f-prime-capital
+      - jump-capital
+    investors:
+      - gemini-frontier-fund
+      - blockfi
+      - illuminate-financial
+      - cmt-digital
+      - fenbushi-capital
+      - luno
+      - bitso
+      - castle-island-ventures
+      - green-visor-capital
+      - signature-ventures
+    source: notabene-series-a-2021
+    confidence: high
 programs:
   - program: y-combinator
     batch: S20
@@ -106,13 +120,20 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  pr-newswire-2021-11:
-    url: https://news.google.com/rss/search?q=Notabene+raised+Series
-    title: Notabene raises $10.2M to enable compliant crypto transactions
-    publisher: PR Newswire
-    kind: press
-    published: 2021-11-09
-    retrieved: 2026-11-18
+  notabene-series-a-2021:
+    url: https://notabene.id/post/notabene-raises-10m-to-enable-compliant-crypto-transactions
+    title: Notabene raises $10M+ to enable compliant crypto transactions
+    publisher: Notabene
+    kind: company
+    published: 2021-11-08
+    retrieved: 2026-11-29
+  notabene-ripple-2026-07:
+    url: https://notabene.id/post/notabene-announces-strategic-investment-from-ripple
+    title: Notabene Announces Strategic Investment from Ripple
+    publisher: Notabene
+    kind: company
+    published: 2026-07-23
+    retrieved: 2026-11-29
   caplight:
     url: https://www.caplight.com/company/notabene
     title: https://www.caplight.com/company/notabene

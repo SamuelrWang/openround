@@ -38,7 +38,9 @@ review:
   - needs description
   - "note: Existing founded 2019 came from YC batch year; YC page states Founded 2018. (https://www.ycombinator.com/companies/nowports)"
   - "note: Headlines state $1B valuation (unicorn) without pre/post basis."
-  - "note: Additional $8M for Brazil expansion; label not stated."
+  - "alt: round 2021-10-06 $8M label = Other (old source: https://news.google.com/rss/search?q=Nowports+raises+Series)"
+  - "alt: Series B date = 2021-12-27 (old source: https://news.google.com/rss/search?q=Nowports+raises+Series)"
+  - "note: $8M of 2021-10-06 is an additional Series A close (page: total Series A $24M after earlier $16M in July); investor Andy Shah and individual Series C investors not added. (https://latamlist.com/?p=10132)"
   - "note: HQ not stated on pages opened; YC and Forbes/Mexico News Daily headlines point to Mexico. (https://news.google.com/rss/search?q=Nowports+founded+Monterrey+Alfonso)"
   - "note: Basis (pre/post) not stated; Series C 2022-05-24. TrueUp cites a July 2026 secondary estimate of $0.3B (https://trueup.io/co/nowports)"
   - "note: CB Insights lists Wilmington, Delaware address (https://www.cbinsights.com/company/nowports/financials)"
@@ -65,24 +67,39 @@ rounds:
     date: 2022-05-24
     amount_usd_m: 150
     leads:
-      - softbank
-    investors: []
-    source: google-news-rss-techcrunch-bloomberg-li-nea-crunchbase-news-2022-05
-    confidence: medium
+      - softbank-latin-america-fund
+    investors:
+      - tiger-global
+      - foundation-capital
+      - monashees
+      - broadhaven
+      - mouro-capital
+      - base10-partners
+    source: techcrunch
+    confidence: high
   - round: Series B
-    date: 2021-12-27
+    date: 2021-12-16
     amount_usd_m: 60
-    leads: []
-    investors: []
-    source: google-news-rss-techcrunch-bloomberg-li-nea-crunchbase-news-2022-05
-    confidence: medium
-  - round: Other
+    leads:
+      - tiger-global
+    investors:
+      - softbank-latin-america-fund
+      - dst
+      - mouro-capital
+      - monashees
+      - base10-partners
+      - broadhaven
+      - foundation-capital
+    source: prnewswire-2021-12
+    confidence: high
+  - round: Series A
     date: 2021-10-06
     amount_usd_m: 8
     leads: []
-    investors: []
-    source: google-news-rss-techcrunch-bloomberg-li-nea-crunchbase-news-2022-05
-    confidence: medium
+    investors:
+      - justin-mateen
+    source: latamlist-2021-10
+    confidence: high
 programs:
   - program: y-combinator
     batch: W19
@@ -102,19 +119,27 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  google-news-rss-techcrunch-bloomberg-li-nea-crunchbase-news-2022-05:
-    url: https://news.google.com/rss/search?q=Nowports+raises+Series
-    title: https://news.google.com/rss/search?q=Nowports+raises+Series
-    publisher: Google News RSS (TechCrunch, Bloomberg Línea, Crunchbase News)
+  prnewswire-2021-12:
+    url: https://prnewswire.com/news-releases/nowports-raises-60m-usd-to-revolutionize-latams-supply-chain-301445856.html
+    title: Nowports raises 60M USD to revolutionize LATAM's supply chain
+    publisher: PR Newswire
     kind: press
-    published: 2022-05-24
-    retrieved: 2026-11-18
+    published: 2021-12-16
+    retrieved: 2026-11-29
+  latamlist-2021-10:
+    url: https://latamlist.com/?p=10132
+    title: Nowports raises additional $8M for Brazil expansion
+    publisher: LatamList
+    kind: press
+    published: 2021-10-06
+    retrieved: 2026-11-29
   techcrunch:
     url: https://techcrunch.com/2022/05/24/nowports-lands-150m-at-a-1-1b-valuation-to-streamline-latams-shipping
-    title: https://techcrunch.com/2022/05/24/nowports-lands-150m-at-a-1-1b-valuation-to-streamline-latams-shipping
+    title: Nowports nabs $150M to help LatAm companies improve import process
     publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-26
+    published: 2022-05-24
+    retrieved: 2026-11-29
   freightwaves:
     url: https://www.freightwaves.com/news/nowports-hits-unicorn-status-at-1b-valuation-with-new-funding
     title: https://www.freightwaves.com/news/nowports-hits-unicorn-status-at-1b-valuation-with-new-funding

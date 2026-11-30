@@ -31,6 +31,9 @@ found_via:
     url: https://lsvp.com/companies/
     retrieved: 2026-11-17
 review:
+  - "note: Merged duplicate 2021-07 $25M rounds (Other and Series B) into one Other round: Mercom page does not state a label (StartupIM calls the 2024 round Series C). Merged duplicate 2019-06 $6M Other and Seed rounds into the Seed. (https://mercomcapital.com/nym-health-raises-25-million-for-medical-coding-software/)"
+  - "alt: $25M round date = 2021-07-27 and label = Series B (old source: https://news.google.com/rss/search?q=Nym+Health+raised)"
+  - "alt: Seed date = 2019-06 (old source: https://news.google.com/rss/search?q=Nym+Health+raised)"
   - "note: Founded year and founders not stated on nym.health/about or HIT Consultant; CEO Or Peles. Investors logos: Bessemer, Dynamic Loop Capital, PSG, GV, Addition. (https://nym.health/about)"
   - "note: Founders, founded year and HQ not stated on about page; not found. Google News headline on $16.5M round A led by Google's investment arm (CTech, 2020). (https://news.google.com/rss/search?q=Nym+Health+founded+OR+founder)"
   - "note: StartupHub says founded 2017; Insurtech Insights and HIT Consultant say 2018. Used 2018. (https://www.startuphub.ai/startups/nym.md)"
@@ -71,45 +74,43 @@ rounds:
       - addition
       - dynamic-loop-capital
     source: hit-consultant-2024-10
-    confidence: medium
+    confidence: high
   - round: Other
-    date: 2021-07-27
-    amount_usd_m: 25
-    leads: []
-    investors: []
-    source: calcalist-2019-06
-    confidence: medium
-  - round: Series B
-    date: 2021-07
+    date: 2021-07-28
     amount_usd_m: 25
     leads:
       - addition
-    investors: []
+    investors:
+      - gv
+      - dynamic-loop-capital
+      - tiger-global
+      - bessemer-venture-partners
+      - lightspeed-venture-partners
+      - zach-weinberg
+      - nat-turner
     source: mercom-capital
-    confidence: medium
+    confidence: high
   - round: Series A
     date: 2020-10-13
     amount_usd_m: 16.5
     leads:
       - gv
-    investors: []
-    source: calcalist-2019-06
-    confidence: medium
-  - round: Other
-    date: 2019-06-12
-    amount_usd_m: 6
-    leads: []
-    investors: []
-    source: calcalist-2019-06
-    confidence: medium
+    investors:
+      - bessemer-venture-partners
+      - lightspeed-venture-partners
+      - tiger-global
+      - zach-weinberg
+      - nat-turner
+    source: nym-health-series-a-2020
+    confidence: high
   - round: Seed
-    date: 2019-06
+    date: 2019-06-14
     amount_usd_m: 6
     leads:
       - bessemer-venture-partners
     investors: []
     source: healthcare-it-today
-    confidence: medium
+    confidence: high
 sources:
   nym-health:
     url: https://nym.health/
@@ -123,13 +124,13 @@ sources:
     publisher: Nym Health
     kind: company
     retrieved: 2026-11-18
-  calcalist-2019-06:
-    url: https://news.google.com/rss/search?q=Nym+Health+raised
-    title: Medical Coding Technology Startup Nym Raises $6 Million
-    publisher: Calcalist
-    kind: press
-    published: 2019-06-12
-    retrieved: 2026-11-18
+  nym-health-series-a-2020:
+    url: https://nym.health/press-release/nym-health-announces-16-5m-series-a/
+    title: Nym Health Announces $16.5M Series A
+    publisher: Nym Health
+    kind: company
+    published: 2020-10-13
+    retrieved: 2026-11-29
   hit-consultant-2024-10:
     url: https://hitconsultant.net/2024/10/01/nym-raises-47m-to-expand-autonomous-medical-coding-engine/
     title: Nym Raises $47M to Expand Autonomous Medical Coding Engine
@@ -145,16 +146,18 @@ sources:
     retrieved: 2026-11-18
   healthcare-it-today:
     url: https://www.healthcareittoday.com/2019/06/14/nym-creator-of-autonomous-medical-coding-technology-closes-6-million-seed-round-led-by-bessemer-venture-partners/
-    title: Nym closes $6 million seed round led by Bessemer Venture Partners
+    title: "Nym, Creator of Autonomous Medical Coding Technology, Closes $6 Million Seed Round, Led by Bessemer Venture Partners"
     publisher: Healthcare IT Today
     kind: press
-    retrieved: 2026-11-18
+    published: 2019-06-14
+    retrieved: 2026-11-29
   mercom-capital:
     url: https://mercomcapital.com/nym-health-raises-25-million-for-medical-coding-software/
     title: Nym Health Raises $25 Million for Medical Coding Software
     publisher: Mercom Capital
     kind: press
-    retrieved: 2026-11-18
+    published: 2021-07-28
+    retrieved: 2026-11-29
   globes:
     url: https://en.globes.co.il/en/article-israeli-medical-coding-solutions-co-nym-raises-47m-1001490871
     title: https://en.globes.co.il/en/article-israeli-medical-coding-solutions-co-nym-raises-47m-1001490871

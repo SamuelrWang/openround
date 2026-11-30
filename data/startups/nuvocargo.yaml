@@ -32,6 +32,9 @@ found_via:
     url: https://www.ycombinator.com/companies/nuvocargo
     retrieved: 2026-11-17
 review:
+  - "alt: 2021-12 round date = 2021-12-14 (old source: https://news.google.com/rss/search?q=Nuvocargo+raised)"
+  - "alt: 2021-04 round date = 2021-04-09 and label = Other (old source: https://news.google.com/rss/search?q=Nuvocargo+raised)"
+  - "note: 2021-12-10 $20.5M round not labelled on FreightWaves page (calls it a funding round after the April Series A); label Other. Individual investor Michael Ronen (Series A) and Kavak COO (Dec 2021) not added. (https://www.freightwaves.com/news/nuvocargo-raises-20-5m-to-boost-trade-between-us-and-mexico)"
   - category_unsure
   - one_liner_truncated
   - needs description
@@ -57,24 +60,44 @@ rounds:
   - round: Series B
     date: 2023-06-27
     amount_usd_m: 36.5
-    leads: []
-    investors: []
-    source: alleywatch-via-google-news-rss-2021-04
-    confidence: medium
+    leads:
+      - qed-investors
+    investors:
+      - tiger-global
+      - nfx
+      - allvp
+      - magma-partners
+      - maya-capital
+      - one-way-ventures
+      - tresalia
+      - amador-holdings
+    source: latamlist-2023-06
+    confidence: high
   - round: Other
-    date: 2021-12-14
+    date: 2021-12-10
     amount_usd_m: 20.5
-    leads: []
-    investors: []
-    source: alleywatch-via-google-news-rss-2021-04
-    confidence: medium
-  - round: Other
-    date: 2021-04-09
+    leads:
+      - tiger-global
+    investors:
+      - flexport
+      - qed-investors
+      - nfx
+    source: freightwaves-2021-12
+    confidence: high
+  - round: Series A
+    date: 2021-04-07
     amount_usd_m: 12
-    leads: []
-    investors: []
-    source: alleywatch-via-google-news-rss-2021-04
-    confidence: medium
+    leads:
+      - qed-investors
+    investors:
+      - david-velez
+      - raymond-tonsing
+      - fjlabs
+      - clocktower
+      - nfx
+      - allvp
+    source: techcrunch-2021-04
+    confidence: high
 programs:
   - program: y-combinator
     batch: W18
@@ -99,13 +122,27 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  alleywatch-via-google-news-rss-2021-04:
-    url: https://news.google.com/rss/search?q=Nuvocargo+raised
-    title: Nuvocargo Raises $12M for its Digital Freight Forwarding Platform Focused on US-Mexico Trade
-    publisher: AlleyWatch (via Google News RSS)
+  latamlist-2023-06:
+    url: https://latamlist.com/nuvocargo-secures-36-5m-in-series-b-funding-round/
+    title: Nuvocargo secures $36.5M in Series B funding round
+    publisher: LatamList
     kind: press
-    published: 2021-04-09
-    retrieved: 2026-11-18
+    published: 2023-06-27
+    retrieved: 2026-11-29
+  freightwaves-2021-12:
+    url: https://www.freightwaves.com/news/nuvocargo-raises-20-5m-to-boost-trade-between-us-and-mexico
+    title: Nuvocargo raises $20.5M to boost trade between US and Mexico
+    publisher: FreightWaves
+    kind: press
+    published: 2021-12-10
+    retrieved: 2026-11-29
+  techcrunch-2021-04:
+    url: https://techcrunch.com/2021/04/07/nuvocargo-raises-12m-to-digitize-the-freight-logistics-industry/
+    title: Nuvocargo raises $12M to digitize the freight logistics industry
+    publisher: TechCrunch
+    kind: press
+    published: 2021-04-07
+    retrieved: 2026-11-29
   one-way-vc:
     url: https://www.onewayvc.com/thoughts/nuvocargo-bumps-valuation-to-250-million-raises-series-b-to-expand-u-s-mexico-shipping-efforts
     title: https://www.onewayvc.com/thoughts/nuvocargo-bumps-valuation-to-250-million-raises-series-b-to-expand-u-s-mexico-shipping-efforts

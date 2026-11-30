@@ -43,6 +43,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "alt: 2023-10-17 round label = Other, leads = [], investors = [] (old source: https://news.google.com/rss/search?q=Nova+Credit+raises+series)"
+  - "note: TechCrunch also names new investor 'Harmonic Capital' for Series C; not added (ambiguous firm name). (https://techcrunch.com/2023/10/17/nova-credit-lands-45m-in-funding-to-grow-its-cross-border-and-alternative-data-credit-products/)"
   - "note: Nov 2026 $24M Series A 'Nova' (Brazil, Canaan) is a different company; ignored. (https://news.google.com/rss/search?q=Nova+Credit+raises+series)"
   - "note: Valuation $349.5M post-money for Series D per Forge/StockAnalysis (third-party, not company-confirmed). Total conflicts: ZoomInfo $157.5M, American Banker/Crunchbase ~$159M (https://www.americanbanker.com/news/nova-credit-draws-capital-to-fund-auto-and-personal-loans), Forge $142.47M. (https://forgeglobal.com/nova-credit_ipo)"
 field_sources:
@@ -63,17 +65,36 @@ rounds:
   - round: Series D
     date: 2025-10-14
     amount_usd_m: 35
-    leads: []
-    investors: []
-    source: axios-2025-10
-    confidence: medium
-  - round: Other
+    leads:
+      - socium-ventures
+    investors:
+      - canapi-ventures
+      - kleiner-perkins
+      - general-catalyst
+      - index-ventures
+      - y-combinator
+      - naventures
+      - harmonic-growth-partners
+      - radiate-capital
+      - gaingels
+    source: nova-credit-series-d-2025
+    confidence: high
+  - round: Series C
     date: 2023-10-17
     amount_usd_m: 45
-    leads: []
-    investors: []
-    source: axios-2025-10
-    confidence: medium
+    leads:
+      - canapi-ventures
+    investors:
+      - kleiner-perkins
+      - general-catalyst
+      - index-ventures
+      - y-combinator
+      - avid-ventures
+      - geodesic-capital
+      - radiate-capital
+      - socium-ventures
+    source: techcrunch-2023-10
+    confidence: high
 programs:
   - program: y-combinator
     batch: S16
@@ -93,13 +114,20 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  axios-2025-10:
-    url: https://news.google.com/rss/search?q=Nova+Credit+raises+series
-    title: "Exclusive: Nova Credit raises $35M to scale cash flow underwriting"
-    publisher: Axios
-    kind: press
+  nova-credit-series-d-2025:
+    url: https://novacredit.com/corporate-blog/nova-credit-raises-usd35m-series-d-to-accelerate-cash-flow-underwriting
+    title: Nova Credit Raises $35M Series D to Accelerate Cash Flow Underwriting Revolution
+    publisher: Nova Credit
+    kind: company
     published: 2025-10-14
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  techcrunch-2023-10:
+    url: https://techcrunch.com/2023/10/17/nova-credit-lands-45m-in-funding-to-grow-its-cross-border-and-alternative-data-credit-products/
+    title: Nova Credit lands $45M to grow its cross-border and alternative data credit products
+    publisher: TechCrunch
+    kind: press
+    published: 2023-10-17
+    retrieved: 2026-11-29
   forge-global:
     url: https://forgeglobal.com/nova-credit_ipo
     title: https://forgeglobal.com/nova-credit_ipo

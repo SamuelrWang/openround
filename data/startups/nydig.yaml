@@ -31,6 +31,9 @@ found_via:
     url: https://www.bvp.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "alt: $1B round date = 2021-12, leads = [] (old source: https://news.google.com/rss/search?q=NYDIG+raised+funding)"
+  - "alt: $200M round date = 2021-03, leads = [] (old source: https://news.google.com/rss/search?q=NYDIG+raised+funding)"
+  - "alt: $50M round date = 2020-10 and label = Other (old source: https://news.google.com/rss/search?q=NYDIG+raised+funding)"
   - category_unsure
   - "note: Blockworks headline 'NYDIG Raises $720M for Institutional Bitcoin Fund' (feed date 2026-03-14) looks like a fund raise, not company equity; not recorded as a round. (https://news.google.com/rss/search?q=NYDIG+raised+funding)"
   - "note: Founded 2017 already recorded in data file; nothing new found."
@@ -52,11 +55,11 @@ people:
     confidence: high
 rounds:
   - round: Other
-    date: 2021-12
+    date: 2021-12-14
     amount_usd_m: 1000
-    leads: []
-    investors:
+    leads:
       - westcap
+    investors:
       - bessemer-venture-partners
       - fintech-collective
       - affirm
@@ -65,30 +68,31 @@ rounds:
       - new-york-life
       - morgan-stanley
       - fis
-    source: pr-newswire-2021-12
-    confidence: medium
+    source: the-block-2021-12
+    confidence: high
   - round: Other
-    date: 2021-03
+    date: 2021-03-08
     amount_usd_m: 200
-    leads: []
-    investors:
+    leads:
       - stone-ridge-holdings-group
       - morgan-stanley
       - new-york-life
       - massmutual
       - soros-fund-management
       - fs-investments
+    investors:
       - bessemer-venture-partners
       - fintech-collective
-    source: pr-newswire-2021-12
-    confidence: medium
-  - round: Other
-    date: 2020-10
+    source: the-block-2021-03
+    confidence: high
+  - round: Growth
+    date: 2020-10-13
     amount_usd_m: 50
     leads: []
-    investors: []
-    source: pr-newswire-2021-12
-    confidence: medium
+    investors:
+      - bessemer-venture-partners
+    source: bessemer-2020-10
+    confidence: high
 sources:
   nydig-com:
     url: https://www.nydig.com/
@@ -96,13 +100,27 @@ sources:
     publisher: nydig.com
     kind: company
     retrieved: 2026-11-18
-  pr-newswire-2021-12:
-    url: https://news.google.com/rss/search?q=NYDIG+raised+funding
-    title: NYDIG Announces $1 Billion Funding Round
-    publisher: PR Newswire
+  the-block-2021-12:
+    url: https://www.theblock.co/post/127450/nydig-announces-1-billion-funding-round-valuing-company-at-7-billion
+    title: NYDIG announces $1 billion funding round, valuing company at $7 billion
+    publisher: The Block
     kind: press
     published: 2021-12-14
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  the-block-2021-03:
+    url: https://www.theblock.co/post/97538/bitcoin-services-provider-nydig-raises-200-million-morgan-stanley-new-york-life-others
+    title: Bitcoin services provider NYDIG raises $200 million from Morgan Stanley, New York Life, and others
+    publisher: The Block
+    kind: press
+    published: 2021-03-08
+    retrieved: 2026-11-29
+  bessemer-2020-10:
+    url: https://www.bvp.com/news/out-of-stealth-nydig-raises-50-million
+    title: "Out of stealth: NYDIG raises a $50 million growth equity round"
+    publisher: Bessemer Venture Partners
+    kind: company
+    published: 2020-10-13
+    retrieved: 2026-11-29
   blockworks:
     url: https://blockworks.co/nydig-closes-1b-funding-round-raising-valuation-above-7b
     title: https://blockworks.co/nydig-closes-1b-funding-round-raising-valuation-above-7b
