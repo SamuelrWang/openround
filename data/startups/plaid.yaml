@@ -57,6 +57,11 @@ review:
   - "note: Feb 2026 deal is an employee tender offer per Crunchbase News (size undisclosed); fintech.global calls it a private funding round per Bloomberg. Used as valuation point only; the $8B basis is not stated. (https://news.crunchbase.com/fintech/plaid-completes-tender-offer-8b-valuation)"
   - "note: Series D amount: Plaid release said $430M, Plaid later told The Block $425M (TechCrunch says $425M). (https://www.theblock.co/linked/100816/plaid-announces-430-million-raise-following-failed-visa-merger)"
   - "note: 2025 round: staged page names Fidelity Management and Research; the existing investor id fidelity is kept (same investor family, not split). (https://techcrunch.com/2025/04/03/fintech-plaid-raises-575m-at-6-1b-valuation-says-it-will-not-go-public-in-2025)"
+  - "note: removed Other 2026-02-26 round (Samuel 2026-11-29): TechCrunch (opened) says it was an employee share sale (secondary), amount undisclosed, not a primary round."
+  - "note: dropped round valuations: Series D $13.4B (TechCrunch 2021-04 does not say pre/post) and Series C $2.65B (TechCrunch 2018-12 does not say pre/post)."
+  - "note: Series A page (Felicis) gives only the year 2014 and amount $12.5M, no lead; NEA investor and 2014-11 date not on that page. Old date 2014-11, investor nea removed from Series A."
+  - "note: 2013 seed relabelled Other; TechCrunch does not state a round label. Page also names Felicis Ventures and Homebrew Capital."
+  - "note: Series C lead per TechCrunch is Mary Meeker via Kleiner Perkins growth fund."
 field_sources:
   founded: wikipedia
   valuation_usd_m: crunchbase-news-2026-02
@@ -80,12 +85,6 @@ people:
     confidence: medium
 rounds:
   - round: Other
-    date: 2026-02-26
-    leads: []
-    investors: []
-    source: techcrunch-via-wikipedia-2026-02
-    confidence: medium
-  - round: Other
     date: 2025-04-03
     amount_usd_m: 575
     valuation_usd_m: 6100
@@ -102,8 +101,6 @@ rounds:
   - round: Series D
     date: 2021-04-07
     amount_usd_m: 425
-    valuation_usd_m: 13400
-    valuation_basis: post
     leads:
       - altimeter-capital
     investors:
@@ -114,39 +111,47 @@ rounds:
   - round: Series C
     date: 2018-12-11
     amount_usd_m: 250
-    valuation_usd_m: 2650
-    valuation_basis: post
     leads:
       - mary-meeker
-    investors: []
-    source: crunchbase-news
-    confidence: medium
-  - round: Series B
-    date: 2016-06
-    amount_usd_m: 44
-    leads: []
     investors:
+      - andreessen-horowitz
+      - index-ventures
+      - norwest-venture-partners
+      - coatue
+      - goldman-sachs
+      - nea
+      - spark-capital
+    source: techcrunch-2018-12
+    confidence: high
+  - round: Series B
+    date: 2016-06-20
+    amount_usd_m: 44
+    leads:
       - goldman-sachs-investment-partners
-    source: crunchbase-news
-    confidence: medium
+    investors:
+      - nea
+    source: prnewswire-2016-06
+    confidence: high
   - round: Series A
-    date: 2014-11
+    date: "2014"
     amount_usd_m: 12.5
     leads: []
     investors:
-      - nea
-    source: wikipedia
+      - felicis
+    source: felicis-plaid
     confidence: medium
-  - round: Seed
-    date: 2013-09
+  - round: Other
+    date: 2013-09-19
     amount_usd_m: 2.8
     leads:
       - spark-capital
     investors:
       - gv
       - nea
+      - felicis
+      - homebrew
     source: techcrunch-via-wikipedia-2013-09
-    confidence: medium
+    confidence: high
 sources:
   plaid-com:
     url: https://plaid.com/
@@ -160,12 +165,26 @@ sources:
     publisher: Wikipedia
     kind: database
     retrieved: 2026-11-18
-  crunchbase-news:
-    url: https://news.google.com/rss/search?q=plaid+raises+series
-    title: https://news.google.com/rss/search?q=plaid+raises+series
-    publisher: Crunchbase News
+  techcrunch-2018-12:
+    url: https://techcrunch.com/?p=1756855
+    title: "Fintech startup Plaid raises $250M at a $2.65B valuation"
+    publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-18
+    published: 2018-12-11
+    retrieved: 2026-11-29
+  prnewswire-2016-06:
+    url: https://prnewswire.com/news-releases/plaid-announces-44-million-series-b-led-by-goldman-sachs-investment-partners-300286865.html
+    title: "Plaid announces $44 million Series B led by Goldman Sachs Investment Partners"
+    publisher: PR Newswire
+    kind: press
+    published: 2016-06-20
+    retrieved: 2026-11-29
+  felicis-plaid:
+    url: https://www.felicis.com/portfolio/plaid
+    title: "Plaid FinTech"
+    publisher: Felicis
+    kind: company
+    retrieved: 2026-11-29
   plaid:
     url: https://plaid.com/company/
     title: https://plaid.com/company/
@@ -174,18 +193,18 @@ sources:
     retrieved: 2026-11-18
   techcrunch-via-wikipedia-2013-09:
     url: https://techcrunch.com/2013/09/19/plaid-funding/
-    title: Plaid funding
-    publisher: TechCrunch (via Wikipedia)
+    title: "Plaid Raises $2.8M To Make Banking Data More Developer Friendly"
+    publisher: TechCrunch
     kind: press
-    published: 2013-09
-    retrieved: 2026-11-18
+    published: 2013-09-19
+    retrieved: 2026-11-29
   techcrunch-via-wikipedia-2021-04:
     url: https://techcrunch.com/2021/04/07/plaid-raises-425m-series-d-from-altimeter-as-it-charts-a-post-visa-future/
-    title: Plaid raises $425M Series D from Altimeter
-    publisher: TechCrunch (via Wikipedia)
+    title: "Plaid raises $425M Series D from Altimeter as it charts a post-Visa future"
+    publisher: TechCrunch
     kind: press
     published: 2021-04-07
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   techcrunch-2025-04:
     url: https://techcrunch.com/2025/04/03/fintech-plaid-raises-575m-at-6-1b-valuation-says-it-will-not-go-public-in-2025/
     title: Fintech Plaid raises $575M at a $6.1B valuation
@@ -200,10 +219,3 @@ sources:
     kind: press
     published: 2026-02-26
     retrieved: 2026-11-28
-  techcrunch-via-wikipedia-2026-02:
-    url: https://techcrunch.com/2026/02/26/plaid-valued-at-8b-in-employee-share-sale/
-    title: Plaid valued at $8B in employee share sale
-    publisher: TechCrunch (via Wikipedia)
-    kind: press
-    published: 2026-02-26
-    retrieved: 2026-11-18

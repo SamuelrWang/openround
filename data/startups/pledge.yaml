@@ -35,6 +35,7 @@ review:
   - "not promoted: no inclusion signal"
   - "note: Acquired by Blue Yonder, press release 2025-04-30; no price disclosed. No valuation. (https://www.businesswire.com/news/home/20250430467301/en/Blue-Yonder-Acquires-Pledge-Expanding-Its-End-to-End-Supply-Chain-Platform-With-Accredited-Carbon-Emissions-Reporting)"
   - "note: CB Insights also lists $14.5M. (https://www.cbinsights.com/company/pledge-2)"
+  - "note: Series A page (UK Tech News) states GBP 8m, existing investors Lowercarbon Capital and Visionaries Club; Air Cargo Week states $10 million, so USD kept from that page. Seed round added from TechCrunch (opened)."
 field_sources:
   description: lowercarbon-com
   founded: lowercarbon-com
@@ -55,9 +56,22 @@ rounds:
   - round: Series A
     date: 2023-05-16
     amount_usd_m: 10
-    leads: []
-    investors: []
-    source: business-insider-via-google-news-2023-05
+    leads:
+      - zinal-growth
+    investors:
+      - base-partners
+      - ace-and-company
+    source: aircargoweek-2023-05
+    confidence: medium
+  - round: Seed
+    date: 2021-10-22
+    amount_usd_m: 4.5
+    leads:
+      - visionaries-club
+    investors:
+      - lowercarbon-capital
+      - zinal-growth
+    source: techcrunch-2021-10
     confidence: medium
 sources:
   lowercarbon-com:
@@ -66,16 +80,24 @@ sources:
     publisher: lowercarbon.com
     kind: database
     retrieved: 2026-11-18
-  business-insider-via-google-news-2023-05:
-    url: https://news.google.com/rss/search?q=%22Pledge%22+carbon+removal+marketplace+raises
-    title: "Pledge: Carbon Accounting Startup Raises $10 Million Series A"
-    publisher: Business Insider (via Google News)
+  aircargoweek-2023-05:
+    url: https://aircargoweek.com/climate-tech-start-up-pledge-raises-10-million-to-drive-decarbonisation-of-logistics-supply-chains/
+    title: "Climate tech start up pledge raises $10 million to drive decarbonisation of logistics supply chains"
+    publisher: Air Cargo Week
     kind: press
     published: 2023-05-16
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  techcrunch-2021-10:
+    url: https://techcrunch.com/2021/10/22/pledge-raises-4-5m-seed-round-to-build-a-carbon-measurement-and-removal-api
+    title: "Pledge raises $4.5M seed round to build a carbon-measurement and removal API"
+    publisher: TechCrunch
+    kind: press
+    published: 2021-10-22
+    retrieved: 2026-11-29
   uk-tech-news:
     url: https://www.uktech.news/climate-tech/pledge-funding-net-zero-emissions-20230517
-    title: https://www.uktech.news/climate-tech/pledge-funding-net-zero-emissions-20230517
+    title: "Pledge raises £8m for decarbonisation platform"
     publisher: UK Tech News
     kind: press
-    retrieved: 2026-11-23
+    published: 2023-05-17
+    retrieved: 2026-11-29

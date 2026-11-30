@@ -36,6 +36,8 @@ review:
   - "note: Existing record has $7M (Axios/PR Newswire rounding); Pulse 2.0 gives $7.13M. Total 'near $10M' is a snippet. (https://www.axios.com/pro/fintech-deals/2025/09/04/plural-7m-tokenize-clean-energy)"
   - "note: Other profile lists Jason Grissino and Alexander Fong (and Kent Kolze, CTO per press release) as co-founders; unconfirmed. (https://yespress.io/plural.md)"
   - "alt: Seed 2025-09-04 amount = 7.13 (https://pulse2.com/plural-7-13-million-seed-raised-for-expanding-tokenized-infrastructure)"
+  - "alt: seed amount_usd_m = 7 (old source: https://news.google.com/rss/search?q=Plural+Finance+raises+energy+tokenization); opened press release states $7.13M"
+  - "note: May 2024 round relabelled Pre-seed (was Other); leads Necessary Ventures and Compound per press release, headline reads Plural Energy."
 field_sources:
   founded: pluralfinance-com
   description: pluralfinance-com
@@ -50,7 +52,7 @@ people:
 rounds:
   - round: Seed
     date: 2025-09-04
-    amount_usd_m: 7
+    amount_usd_m: 7.13
     leads:
       - paradigm
     investors:
@@ -58,14 +60,18 @@ rounds:
       - volt-capital
       - neoclassic-capital
     source: pr-newswire-2025-09
-    confidence: medium
-  - round: Other
+    confidence: high
+  - round: Pre-seed
     date: 2024-05-30
     amount_usd_m: 2.33
-    leads: []
-    investors: []
-    source: pr-newswire-2025-09
-    confidence: medium
+    leads:
+      - necessary-ventures
+      - compound-2
+    investors:
+      - volt-capital
+      - maven-11
+    source: pr-newswire-2024-05
+    confidence: high
 sources:
   pluralfinance-com:
     url: https://www.pluralfinance.com/
@@ -74,12 +80,19 @@ sources:
     kind: company
     retrieved: 2026-11-18
   pr-newswire-2025-09:
-    url: https://news.google.com/rss/search?q=Plural+Finance+raises+energy+tokenization
-    title: Plural Closes $7M Seed Led by Paradigm to Power the Electron Economy
+    url: https://www.prnewswire.com/news-releases/plural-closes-7m-seed-led-by-paradigm-to-power-the-electron-economy-302546425.html
+    title: "Plural Closes $7M Seed Led by Paradigm to Power the Electron Economy"
     publisher: PR Newswire
     kind: press
     published: 2025-09-04
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  pr-newswire-2024-05:
+    url: https://prnewswire.com/news-releases/plural-energy-raises-2-33m-to-pioneer-on-chain-investing-for-renewable-energy-projects-secures-solaris-as-first-investment-opportunity-302159694.html
+    title: "Plural Energy raises $2.33M to pioneer on-chain investing for renewable energy projects, secures Solaris as first investment opportunity"
+    publisher: PR Newswire
+    kind: press
+    published: 2024-05-30
+    retrieved: 2026-11-29
   pulse-2-0:
     url: https://pulse2.com/plural-7-13-million-seed-raised-for-expanding-tokenized-infrastructure
     title: https://pulse2.com/plural-7-13-million-seed-raised-for-expanding-tokenized-infrastructure

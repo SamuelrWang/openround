@@ -37,6 +37,9 @@ review:
   - "note: Round label not stated; set Other-equivalent Series A by timing is not claimed. (https://news.google.com/rss/search?q=pluang+raises)"
   - "note: Founded 2019 inferred from article saying the app launched in 2019; no explicit founding year found. (https://techcrunch.com/2022/01/12/jakarta-based-investment-app-pluang-raises-55m-led-by-accel/)"
   - "note: No valuation or total stated on TechNode (2026-05-19) or Pluang site; Preqin snippet shows a truncated 'USD 286.' valuation, unverified so left out. (https://technode.global/2026/05/19/indonesias-investment-app-pluang-raises-10m-expands-into-equities-marketgrows/)"
+  - "alt: 2026 round label = Series C, date = 2026-05-22 (old source: https://news.google.com/rss/search?q=pluang+raises); TechNode states no label, dated 2026-05-19"
+  - "alt: 2021-09 round label = Series A, date = 2021-09-12, leads = [] (old source: https://news.google.com/rss/search?q=pluang+raises); KrASIA states no label, led by Square Peg"
+  - "note: Jan 2022 $55M described by TechCrunch as a follow-on to its Series B, bringing that round to $110M. Mar 2021 $20M round (TechCrunch, pre-Series B) added as Other. Individual angels named on TechCrunch not added."
 field_sources:
   description: pluang-com
   founded: techcrunch
@@ -57,28 +60,48 @@ people:
     source: techcrunch
     confidence: high
 rounds:
-  - round: Series C
-    date: 2026-05-22
+  - round: Other
+    date: 2026-05-19
     amount_usd_m: 10
     leads:
       - mufg-innovation-partners
-    investors: []
-    source: krasia-via-google-news-2021-09
+    investors:
+      - accel
+      - square-peg
+    source: technode-2026-05
     confidence: medium
   - round: Series B
     date: 2022-01-12
     amount_usd_m: 55
     leads:
       - accel
-    investors: []
-    source: krasia-via-google-news-2021-09
+    investors:
+      - square-peg
+      - go-ventures
+      - openspace-ventures
+      - bri-ventures
+    source: techcrunch
     confidence: medium
-  - round: Series A
-    date: 2021-09-12
+  - round: Other
+    date: 2021-09-13
     amount_usd_m: 35
-    leads: []
-    investors: []
-    source: krasia-via-google-news-2021-09
+    leads:
+      - square-peg
+    investors:
+      - susquehanna-international-group
+      - uob-venture-management
+      - go-ventures
+      - openspace-ventures
+    source: krasia-2021-09
+    confidence: medium
+  - round: Other
+    date: 2021-03-21
+    amount_usd_m: 20
+    leads:
+      - openspace-ventures
+    investors:
+      - go-ventures
+    source: techcrunch-2021-03
     confidence: medium
 sources:
   pluang-com:
@@ -89,14 +112,29 @@ sources:
     retrieved: 2026-11-18
   techcrunch:
     url: https://techcrunch.com/2022/01/12/jakarta-based-investment-app-pluang-raises-55m-led-by-accel/
-    title: https://techcrunch.com/2022/01/12/jakarta-based-investment-app-pluang-raises-55m-led-by-accel/
+    title: "Jakarta-based investment app Pluang raises $55M led by Accel"
     publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-18
-  krasia-via-google-news-2021-09:
-    url: https://news.google.com/rss/search?q=pluang+raises
-    title: Personal wealth-building app Pluang raises USD 35 million amid investment frenzy in Indonesia
-    publisher: KrASIA (via Google News)
+    published: 2022-01-12
+    retrieved: 2026-11-29
+  krasia-2021-09:
+    url: https://kr-asia.com/personal-wealth-building-app-pluang-raises-usd-35-million-amid-investment-frenzy-in-indonesia
+    title: "Personal wealth-building app Pluang raises USD 35 million amid investment frenzy in Indonesia"
+    publisher: KrASIA
     kind: press
-    published: 2021-09-12
-    retrieved: 2026-11-18
+    published: 2021-09-13
+    retrieved: 2026-11-29
+  technode-2026-05:
+    url: https://technode.global/2026/05/19/indonesias-investment-app-pluang-raises-10m-expands-into-equities-marketgrows/
+    title: "Indonesia's investment app Pluang raises $10M"
+    publisher: TechNode Global
+    kind: press
+    published: 2026-05-19
+    retrieved: 2026-11-29
+  techcrunch-2021-03:
+    url: https://techcrunch.com/2021/03/21/indonesian-savings-and-investment-app-pluang-gets-20m-in-pre-series-b-funding
+    title: "Indonesian savings and investment app Pluang gets $20M in pre-Series B funding"
+    publisher: TechCrunch
+    kind: press
+    published: 2021-03-21
+    retrieved: 2026-11-29

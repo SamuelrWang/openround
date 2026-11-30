@@ -35,6 +35,9 @@ review:
   - "note: Dealroom lists founded 2016; press says 2018 (kept). (https://dealroom.co/companies/plotlogic/)"
   - "note: Series B co-led by Galvanize Climate Solutions and SE Ventures. (https://dcvc.com/press-releases/top-sustainability-vcs-lead-us28-million-series-b-for-australian-breakthrough-mining-tech-plotlogic)"
   - "note: ZoomInfo also lists $46M (https://www.zoominfo.com/financial/plotlogic-pty-ltd/450042743)"
+  - "alt: Series B date = 2023-07-30 (old source: https://news.google.com/rss/search?q=Plotlogic+raised)"
+  - "alt: 2022 round label = Other, investors = bhp-ventures (old source: https://news.google.com/rss/search?q=Plotlogic+raised); opened press release says Series A and does not name BHP Ventures"
+  - "note: 2022 press release says $18M without a currency code; some outlets say AUD. GRIDS Capital named as Series A and Series B investor but not added (ambiguous with existing grids-capital, a Brazil firm). Series B page also names Innovation Endeavors, DCVC, Main Sequence Three fund."
 field_sources:
   founded: plotlogic
   description: plotlogic
@@ -48,20 +51,29 @@ people:
     confidence: high
 rounds:
   - round: Series B
-    date: 2023-07-30
+    date: 2023-07-31
     amount_usd_m: 28
-    leads: []
-    investors: []
-    source: wsj-via-google-news-rss-2023-07
-    confidence: medium
-  - round: Other
+    leads:
+      - galvanize-climate-solutions
+      - se-ventures
+    investors:
+      - innovation-endeavors
+      - dcvc
+      - bentley-itwin-ventures
+      - main-sequence
+    source: dcvc-series-b
+    confidence: high
+  - round: Series A
     date: 2022-03-21
     amount_usd_m: 18
-    leads: []
+    leads:
+      - innovation-endeavors
     investors:
-      - bhp-ventures
-    source: wsj-via-google-news-rss-2023-07
-    confidence: medium
+      - dcvc
+      - baidu-venture
+      - bentley-itwin-ventures
+    source: prnewswire-2022-03
+    confidence: high
 sources:
   plotlogic-com:
     url: https://plotlogic.com/
@@ -75,13 +87,20 @@ sources:
     publisher: Plotlogic
     kind: company
     retrieved: 2026-11-18
-  wsj-via-google-news-rss-2023-07:
-    url: https://news.google.com/rss/search?q=Plotlogic+raised
-    title: Mining Tech Startup Raises $28 Million Amid Critical Minerals Rush
-    publisher: WSJ (via Google News RSS)
+  dcvc-series-b:
+    url: https://dcvc.com/press-releases/top-sustainability-vcs-lead-us28-million-series-b-for-australian-breakthrough-mining-tech-plotlogic
+    title: "Top Sustainability VCs Lead $US28 Million Series B for Australian Breakthrough Mining Tech Plotlogic"
+    publisher: DCVC
+    kind: company
+    published: 2023-07-31
+    retrieved: 2026-11-29
+  prnewswire-2022-03:
+    url: https://prnewswire.com/news-releases/mining-technology-startup-plotlogic-announces-18m-series-a-301507239.html
+    title: "Mining technology startup Plotlogic Announces $18M Series A"
+    publisher: PR Newswire
     kind: press
-    published: 2023-07-30
-    retrieved: 2026-11-18
+    published: 2022-03-21
+    retrieved: 2026-11-29
   overnight-success:
     url: https://www.overnightsuccess.vc/p/how-andrew-job-plotlogic-are-bringing-sustainability-to-australias-biggest-export-market
     title: https://www.overnightsuccess.vc/p/how-andrew-job-plotlogic-are-bringing-sustainability-to-australias-biggest-export-market
