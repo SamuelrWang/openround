@@ -17,7 +17,7 @@ export function insertKey(d: Document, map: YAMLMap, key: string, value: unknown
 export const get = (m: YAMLMap, k: string): unknown => m.get(k, true);
 export const plain = (v: unknown) => (v && typeof v === "object" && "toJSON" in (v as object) ? (v as { toJSON(): unknown }).toJSON() : v);
 
-export const slug = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+export const slug = (s: string) => s.toLowerCase().replace(/ß/g, "ss").replace(/[øØ]/g, "o").replace(/[æÆ]/g, "ae").replace(/[łŁ]/g, "l").replace(/[đĐ]/g, "d").normalize("NFKD").replace(/\p{M}/gu, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 export const normName = (s: string) => s.toLowerCase().replace(/&/g, "and").replace(/\b(inc|llc|lp|ltd|the)\b\.?/g, "").replace(/[^a-z0-9]/g, "");
 export const host = (u?: string) => {
   try {
