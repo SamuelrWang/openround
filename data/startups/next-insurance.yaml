@@ -44,6 +44,10 @@ review:
   - "note: CNBC Disruptor 50 (May 2022) total raised figure predates the 2023 $265M round; Munich Re/ERGO acquisition at $2.6B reported separately. TechCrunch 2019 reported $381M total at Series C. (https://techcrunch.com/2019/10/07/next-insurance-raises-250m-from-munich-re-becomes-a-unicorn)"
   - "note: CNBC lists HQ San Francisco; existing record Palo Alto (MarketScreener). Calcalist reports Tapiro and Huri have left the company. (https://www.cnbc.com/2022/05/17/next-insurance-disruptor-50.html)"
   - "not promoted: exited (acquired)"
+  - "alt: 2023 round leads = [], investors = [] (old source: https://news.google.com/rss/search?q=Next+Insurance+raises+funding); CNBC names Allstate and Allianz, no lead, no round label (kept Other). 'Allianz' left off as it could be Allianz Group or Allianz X; Allianz also named as existing reinsurance partner. No valuation disclosed. (https://www.cnbc.com/2023/11/01/allstate-allianz-invest-265-million-in-next-insurance.html)"
+  - "alt: 2021 round label = Other, leads = [] (old source: https://news.google.com/rss/search?q=Next+Insurance+raises+funding); Insurance & Investment Reporter calls it Series E led by FinTLV Ventures and Battery Ventures; Next's own post says a new $250M round that doubles valuation, no figure, so no round valuation recorded. (https://iireporter.com/next-insurance-raises-250m-in-series-e-financing-round/)"
+  - "alt: Series D leads = [] (old source: https://news.google.com/rss/search?q=Next+Insurance+raises+funding); release says led by CapitalG with FinTLV and Munich Re; valuation 'more than $2 billion' without pre/post, not recorded. (https://prnewswire.com/news-releases/next-insurance-raises-250-million-in-series-d-financing-to-lead-major-shift-in-insurance-for-small-business-owners-301136293.html)"
+  - "alt: 2019 round label = Other (old source: https://news.google.com/rss/search?q=Next+Insurance+raises+funding); TechCrunch calls it Series C, Munich Re alone funded it (no 'led'); valuation over $1B per startup, no pre/post. (https://techcrunch.com/2019/10/07/next-insurance-raises-250m-from-munich-re-becomes-a-unicorn)"
 field_sources:
   status: beinsure
   description: nextinsurance-com
@@ -75,31 +79,42 @@ rounds:
     date: 2023-11-01
     amount_usd_m: 265
     leads: []
-    investors: []
-    source: beinsure
-    confidence: medium
-  - round: Other
+    investors:
+      - allstate
+    source: cnbc-2023-11
+    confidence: high
+  - round: Series E
     date: 2021-03-31
     amount_usd_m: 250
-    leads: []
-    investors: []
-    source: beinsure
-    confidence: medium
+    leads:
+      - fintlv-ventures
+      - battery-ventures
+    investors:
+      - capitalg
+      - group-11
+      - zeev-ventures
+      - founders-circle-capital
+      - g-squared
+    source: iireporter-2021-03
+    confidence: high
   - round: Series D
     date: 2020-09-23
     amount_usd_m: 250
-    leads: []
-    investors: []
-    source: beinsure
-    confidence: medium
-  - round: Other
+    leads:
+      - capitalg
+    investors:
+      - fintlv-ventures
+      - munich-re
+    source: prnewswire-2020-09
+    confidence: high
+  - round: Series C
     date: 2019-10-07
     amount_usd_m: 250
     leads: []
     investors:
       - munich-re
-    source: beinsure
-    confidence: medium
+    source: techcrunch-2019-10
+    confidence: high
 sources:
   nextinsurance-com:
     url: https://www.nextinsurance.com/
@@ -113,6 +128,34 @@ sources:
     publisher: Beinsure
     kind: press
     retrieved: 2026-11-18
+  cnbc-2023-11:
+    url: https://www.cnbc.com/2023/11/01/allstate-allianz-invest-265-million-in-next-insurance.html
+    title: Allstate, Allianz invest $265 million in Next Insurance in a big bet on insuretech
+    publisher: CNBC
+    kind: press
+    published: 2023-11-01
+    retrieved: 2026-11-29
+  iireporter-2021-03:
+    url: https://iireporter.com/next-insurance-raises-250m-in-series-e-financing-round/
+    title: Next Insurance Raises $250M in Series E Financing Round
+    publisher: Insurance & Investment Reporter
+    kind: press
+    published: 2021-03-31
+    retrieved: 2026-11-29
+  prnewswire-2020-09:
+    url: https://prnewswire.com/news-releases/next-insurance-raises-250-million-in-series-d-financing-to-lead-major-shift-in-insurance-for-small-business-owners-301136293.html
+    title: Next Insurance Raises $250 Million in Series D Financing to Lead Major Shift in Insurance for Small Business Owners
+    publisher: PR Newswire
+    kind: press
+    published: 2020-09-23
+    retrieved: 2026-11-29
+  techcrunch-2019-10:
+    url: https://techcrunch.com/2019/10/07/next-insurance-raises-250m-from-munich-re-becomes-a-unicorn
+    title: Next Insurance raises $250M from Munich Re, becomes a unicorn
+    publisher: TechCrunch
+    kind: press
+    published: 2019-10-07
+    retrieved: 2026-11-29
   cnbc-2022-05:
     url: https://www.cnbc.com/2022/05/17/next-insurance-disruptor-50.html
     title: https://www.cnbc.com/2022/05/17/next-insurance-disruptor-50.html

@@ -34,6 +34,10 @@ review:
   - "note: Existing record founded=2021 is the YC batch year; YC page states 2020. HQ Mumbai inferred from YC job listing; page says India. (https://www.ycombinator.com/companies/neodocs)"
   - "note: Pre-seed rounds (2020-12 and 2021-08) amounts undisclosed in YourStory/Entrepreneur. Clay lists $0.3M Dec 2020 and total $2.4M; ZoomInfo $4M (likely double count). (https://yourstory.com/2021/08/healthtech-startup-neodocs-raises-pre-seed-round)"
   - "note: No valuation found. (https://www.clay.com/fr/dossier/neodocs-funding)"
+  - "alt: lead = omidyar-network (old source: https://news.google.com/rss/search?q=Neodocs+raises+funding)"
+  - "alt: date = 2021-08-25, leads = [] (old source: https://news.google.com/rss/search?q=Neodocs+raises+funding)"
+  - "alt: date = 2020-12-02 (old source: https://news.google.com/rss/search?q=Neodocs+raises+funding)"
+  - "note: Dec 2020 and Aug 2021 pre-seed pages state amount undisclosed; the 2020 page names angels only, so investors left empty. (https://www.indianweb2.com/2020/12/iit-bombay-alumni-founded-ai-based.html)"
   - "note: Company homepage links no LinkedIn or X. (https://neodocs.in/)"
 field_sources:
   founded: y-combinator
@@ -61,26 +65,32 @@ rounds:
     date: 2024-02-08
     amount_usd_m: 2
     leads:
-      - omidyar-network
-    investors: []
-    source: firstpost-2020-12
-    confidence: medium
-  - round: Pre-seed
-    date: 2021-08-25
-    leads: []
+      - omidyar-network-india
     investors:
       - y-combinator
       - 9unicorns
+      - gemba-capital
       - titan-capital
-    source: firstpost-2020-12
-    confidence: medium
+    source: inc42-2024-02
+    confidence: high
   - round: Pre-seed
-    date: 2020-12-02
+    date: 2021-08-26
+    leads:
+      - 9unicorns
+    investors:
+      - y-combinator
+      - titan-capital
+      - gemba-capital
+      - prophetic-ventures
+    source: dqindia-2021-08
+    confidence: high
+  - round: Pre-seed
+    date: 2020-12-01
     leads:
       - 9unicorns
     investors: []
-    source: firstpost-2020-12
-    confidence: medium
+    source: indianweb2-2020-12
+    confidence: high
 programs:
   - program: y-combinator
     batch: S21
@@ -105,13 +115,27 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  firstpost-2020-12:
-    url: https://news.google.com/rss/search?q=Neodocs+raises+funding
-    title: Health-tech startup NeoDocs raises an undisclosed amount of funds in pre-seed funding led by 9Unicorns
-    publisher: Firstpost
+  inc42-2024-02:
+    url: https://inc42.com/buzz/neodocs-bags-seed-funding-to-scale-up-health-test-kit-offerings-expand-globally
+    title: Neodocs Bags Seed Funding To Scale Up Health Test Kit Offerings, Expand Globally
+    publisher: Inc42
     kind: press
-    published: 2020-12-02
-    retrieved: 2026-11-18
+    published: 2024-02-08
+    retrieved: 2026-11-29
+  dqindia-2021-08:
+    url: https://www.dqindia.com/healthtech-startup-neodocs-raises-pre-seed-y-combinator-9unicorns-titan-capital
+    title: Healthtech startup Neodocs raises pre-seed from Y Combinator, 9Unicorns and Titan Capital
+    publisher: DQ India
+    kind: press
+    published: 2021-08-26
+    retrieved: 2026-11-29
+  indianweb2-2020-12:
+    url: https://www.indianweb2.com/2020/12/iit-bombay-alumni-founded-ai-based.html
+    title: IIT Bombay Alumni Founded AI-based Health Tech Platform NeoDocs Raised Funding led by 9Unicorns
+    publisher: IndianWeb2
+    kind: press
+    published: 2020-12-01
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/neodocs/financials
     title: https://www.cbinsights.com/company/neodocs/financials

@@ -40,6 +40,8 @@ review:
   - "note: Wealth Management/FF News/Pulse 2.0 report $40M (Ventureburn: convertible notes); using $35M (Finextra, FinTech Futures, InvestmentNews). FF News names Sequoia Capital, ICONIQ and Ribbit. (https://news.google.com/rss/search?q=Nevis+AI+financial+advisors+raises)"
   - "note: EU-Startups reports EUR 62M for the same round. Schwab and QuantumLight per Tech Funding News. (https://news.google.com/rss/search?q=Nevis+AI+financial+advisors+raises)"
   - "note: Founders described only as an ex-Revolut trio in headlines (Tech Funding News, Dec 2025); names, founded year, HQ not found. (https://news.google.com/rss/search?q=Nevis+wealth+AI+founded+raised)"
+  - "alt: Series A leads = [] and seed leads = [sequoia-capital] (old sources: https://news.google.com/rss/search?q=Nevis+AI+financial+advisors+raises and https://sequoiacap.com/article/nevis-bringing-ai-to-wealth-management); FinTech Global says Series A led by Sequoia Capital; Sequoia page states the $5M seed from Sequoia in September 2024 without the word lead, so kept as investor and year-only date."
+  - "note: Series B: Fortune (2026-10-26) says $70M led by EQT Ventures with QuantumLight, Charles Schwab, Sequoia, Iconiq, Ribbit; duplicate 'schwab' investor id removed. Pulse 2.0 dates it Nov 2 2026; the $500M valuation is from an anonymous source, not recorded as round valuation. (https://fortune.com/2026/10/26/former-revolut-execs-70-million-financial-advisor-shortage/)"
   - "note: Series B valuation about $500M reported from anonymous source, unconfirmed by Nevis. (https://magica.com/news/nevis-raises-70m-ai-wealth-platform-500m-valuation)"
   - "note: Founders per Pulse 2.0: Mark Swan, Philipp Burda, Ivan Chalov (ex-Revolut). Founding year not found; HQ New York vs London conflict. (https://pulse2.com/nevis-40-million-funding/amp/)"
   - "note: Series A reported as $40M by Pulse 2.0 (includes seed). (https://pulse2.com/nevis-40-million-funding/)"
@@ -77,32 +79,31 @@ rounds:
     leads:
       - eqt-ventures
     investors:
-      - schwab
       - quantumlight
       - charles-schwab
       - sequoia-capital
       - iconiq
       - ribbit-capital
-    source: fintech-futures-2025-12
-    confidence: medium
+    source: fortune
+    confidence: high
   - round: Series A
     date: 2025-12-02
     amount_usd_m: 35
-    leads: []
-    investors:
+    leads:
       - sequoia-capital
+    investors:
       - iconiq
       - ribbit-capital
-    source: fintech-futures-2025-12
-    confidence: medium
+    source: fintech-global-2025-12
+    confidence: high
   - round: Seed
     date: "2024"
     amount_usd_m: 5
-    leads:
+    leads: []
+    investors:
       - sequoia-capital
-    investors: []
     source: sequoia-capital
-    confidence: medium
+    confidence: high
 sources:
   neviswealth-com:
     url: https://www.neviswealth.com/
@@ -110,25 +111,26 @@ sources:
     publisher: neviswealth.com
     kind: company
     retrieved: 2026-11-18
-  fintech-futures-2025-12:
-    url: https://news.google.com/rss/search?q=Nevis+AI+financial+advisors+raises
-    title: AI fintech start-up Nevis raises $35m Series A
-    publisher: FinTech Futures
+  fintech-global-2025-12:
+    url: https://fintech.global/2025/12/02/nevis-bags-35m-to-build-ai-for-wealth-management/
+    title: Nevis bags $35m to build AI for wealth management
+    publisher: FinTech Global
     kind: press
     published: 2025-12-02
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   fortune:
     url: https://fortune.com/2026/10/26/former-revolut-execs-70-million-financial-advisor-shortage/
-    title: https://fortune.com/2026/10/26/former-revolut-execs-70-million-financial-advisor-shortage/
+    title: Former Revolut execs raise $70 million to tackle a looming financial advisor shortage
     publisher: Fortune
     kind: press
-    retrieved: 2026-11-18
+    published: 2026-10-26
+    retrieved: 2026-11-29
   sequoia-capital:
     url: https://sequoiacap.com/article/nevis-bringing-ai-to-wealth-management
-    title: https://sequoiacap.com/article/nevis-bringing-ai-to-wealth-management
+    title: Bringing AI to Wealth Management
     publisher: Sequoia Capital
     kind: company
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   sifted:
     url: https://sifted.eu/articles/revolut-alumni-nevis-wealth-tech-management-funding-round/
     title: https://sifted.eu/articles/revolut-alumni-nevis-wealth-tech-management-funding-round/

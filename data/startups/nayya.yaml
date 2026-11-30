@@ -34,12 +34,18 @@ found_via:
     url: https://www.felicis.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "note: 2021-06 $37M Series B added from spot check (Mercom; Business Wire 403). CNO Financial also named, no investor file, not linked."
   - one_liner_truncated
   - "note: Round labels for 2020 ($2.7M) and 2022 ($55M) not stated in headlines; 2020 labelled Seed by judgment. (https://news.google.com/rss/search?q=Nayya+raises+Series)"
   - "note: CEO Sina Chehrazi named in HRTech Series interview headline; founder status not stated, so not recorded as a person. (https://news.google.com/rss/search?q=Nayya+founder+CEO)"
   - "note: Conference Board bio gives Chehrazi title Founder & Executive Chairman; Crunchbase also names Sarah Liebel CEO. TheOrg says founded 2013 (conflicts with recorded 2020). (https://www.conference-board.org/bio/sina-chehrazi)"
   - "note: Sep 2024 round is a strategic investment from Workday Ventures; amount not stated. ZoomInfo total $105.7M. (https://fintech.global/2024/09/06/nayya-captures-strategic-investment-from-workday-ventures-to-refine-benefits-technology/)"
   - "note: No valuation found. (https://www.zoominfo.com/financial/nayya/481313482)"
+  - "alt: date = 2024-09-16 (old source: https://news.google.com/rss/search?q=Nayya+raises+Series)"
+  - "alt: date = 2022-03-02, round = Other, leads = [] (old source: https://news.google.com/rss/search?q=Nayya+raises+Series)"
+  - "alt: date = 2021-01-14, leads = [] (old source: https://news.google.com/rss/search?q=Nayya+raises+Series)"
+  - "alt: date = 2020-07-08 (old source: https://news.google.com/rss/search?q=Nayya+raises+Series)"
+  - "note: $55M Series C page gives no pre/post valuation figure, so no round valuation recorded. Series B $37M (2021) not added: only a Nayya blog (dated 2022-04-07) was opened and BusinessWire/MobiHealthNews returned 403, so its date is unconfirmed. (https://www.nayya.com/blog/why-nayya-raised-a-37m-series-b)"
 field_sources:
   description: nayya-com
   founded: nayya
@@ -59,35 +65,70 @@ people:
     source: medical-startups
     confidence: medium
 rounds:
+  - round: Series B
+    date: 2021-06-02
+    amount_usd_m: 37
+    leads:
+      - svb-capital
+      - iconiq-growth
+    investors:
+      - bow-capital
+      - felicis
+      - social-leverage
+      - sempervirens
+      - guardian-strategic-ventures
+      - unum-business-ventures
+    source: mercom-nayya-2021-06
+    confidence: high
   - round: Other
-    date: 2024-09-16
+    date: 2024-09-05
     leads: []
     investors:
       - workday-ventures
-    source: coverager-2020-07
-    confidence: medium
-  - round: Other
-    date: 2022-03-02
+    source: prnewswire-2024-09
+    confidence: high
+  - round: Series C
+    date: 2022-03-01
     amount_usd_m: 55
-    leads: []
-    investors: []
-    source: coverager-2020-07
-    confidence: medium
+    leads:
+      - iconiq-growth
+    investors:
+      - transformation-capital
+      - felicis
+      - sempervirens
+    source: prnewswire-2022-03
+    confidence: high
   - round: Series A
-    date: 2021-01-14
+    date: 2021-01-13
     amount_usd_m: 11
-    leads: []
-    investors: []
-    source: coverager-2020-07
-    confidence: medium
+    leads:
+      - felicis
+    investors:
+      - social-leverage
+      - guardian-life
+      - cameron-ventures
+      - unum-business-ventures
+    source: venturebeat-2021-01
+    confidence: high
   - round: Seed
-    date: 2020-07-08
+    date: 2020-07-07
     amount_usd_m: 2.7
-    leads: []
-    investors: []
-    source: coverager-2020-07
-    confidence: medium
+    leads:
+      - social-leverage
+    investors:
+      - guardian-strategic-ventures
+      - cameron-ventures
+      - soma-capital
+    source: techcrunch-2020-07
+    confidence: high
 sources:
+  mercom-nayya-2021-06:
+    url: https://mercomcapital.com/nayya-raises-37-million-co-led-by-svb-capital-and-iconiq-growth/
+    title: Nayya Raises $37 Million Co-led by SVB Capital and ICONIQ Growth
+    publisher: Mercom Capital Group
+    kind: press
+    published: 2021-06-02
+    retrieved: 2026-11-29
   nayya-com:
     url: https://www.nayya.com/
     title: Nayya — one-liner source
@@ -100,13 +141,34 @@ sources:
     publisher: Nayya
     kind: company
     retrieved: 2026-11-18
-  coverager-2020-07:
-    url: https://news.google.com/rss/search?q=Nayya+raises+Series
-    title: Nayya raises $2.7 million
-    publisher: Coverager
+  prnewswire-2024-09:
+    url: https://prnewswire.com/news-releases/nayya-secures-strategic-investment-from-workday-ventures-to-enhance-employee-benefits-experience-302239804.html
+    title: Nayya Secures Strategic Investment from Workday Ventures to Enhance Employee Benefits Experience
+    publisher: PR Newswire
     kind: press
-    published: 2020-07-08
-    retrieved: 2026-11-18
+    published: 2024-09-05
+    retrieved: 2026-11-29
+  prnewswire-2022-03:
+    url: https://prnewswire.com/news-releases/nayya-raises-55-million-doubling-its-valuation-to-transform-the-way-americans-select-and-utilize-benefits-301492507.html
+    title: Nayya Raises $55 Million, Doubling its Valuation, to Transform the Way Americans Select and Utilize Benefits
+    publisher: PR Newswire
+    kind: press
+    published: 2022-03-01
+    retrieved: 2026-11-29
+  venturebeat-2021-01:
+    url: https://venturebeat.com/business/nayya-raises-10-million-to-guide-employee-health-benefits-decisions-with-ai
+    title: Nayya raises $11 million to guide employee health benefits decisions with AI
+    publisher: VentureBeat
+    kind: press
+    published: 2021-01-13
+    retrieved: 2026-11-29
+  techcrunch-2020-07:
+    url: https://techcrunch.com/2020/07/07/nayya-bringing-transparency-to-choosing-and-managing-healthcare-plans-raises-2-7-million/
+    title: Nayya, bringing transparency to choosing and managing healthcare plans, raises $2.7 million
+    publisher: TechCrunch
+    kind: press
+    published: 2020-07-07
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/nayya/people
     title: https://www.cbinsights.com/company/nayya/people

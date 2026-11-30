@@ -33,6 +33,9 @@ found_via:
 review:
   - "note: Entrackr and BW Disrupt (2025-11-28) report a $112M valuation; pre/post not stated, so not set on round. Indian Startup News reports Rs 109 crore from existing investors (https://news.google.com/rss/search?q=Newme+fashion+raised+funding)"
   - "note: Amount stated in INR (45 Cr) only; no USD figure on the page (https://news.google.com/rss/search?q=Newme+fashion+raised+funding)"
+  - "alt: round = Other, date = 2025-11-27, amount = 12, investors incl. accel (old source: https://news.google.com/rss/search?q=Newme+fashion+raised+funding); Apparel Resources (2025-12-01) reports Rs 108.66 crore (US $12.14 million) Series B first close co-led by Accel India and Fireside Ventures; other outlets date it Nov 28-29 2025, date here is the article date. Entrackr's earlier piece said the round was still in progress. (https://in.apparelresources.com/business-news/retail/fashion-brand-newme-raises-us-12-14-million-series-b-first-close/)"
+  - "alt: Series A leads = [] (old source: https://news.google.com/rss/search?q=Newme+fashion+raised+funding); Indian Startup News says led by Accel. (https://indianstartupnews.com/funding/fashion-tech-brand-newme-raises-usd-18-million-in-a-series-a-round-6238692)"
+  - "note: Seed (Inc42, 25 Jan 2024) confirmed on reopened page: INR 45 Cr (about $5.4M) led by Fireside Ventures with AUM Ventures, 2AM Ventures and Allin Capital. (https://inc42.com/buzz/fashion-startup-newme-nets-5-4-mn-to-boost-supply-chain-offline-footprint)"
   - "note: No founders or founded year found on newme.asia or Google News headlines. (https://newme.asia/about-us)"
   - "note: Founders per search summary: Sumit Jasoria (CEO), Shivam Tripathi, Vinod Naik, Himanshu Chaudhary; Bengaluru. Seed USD 5.4M from Inc42 headline. (https://inc42.com/buzz/fashion-startup-newme-nets-5-4-mn-to-boost-supply-chain-offline-footprint)"
   - "note: StartupIntros gives May 2022 launch; Inc42 says June 2022. (https://startupintros.com/orgs/newme)"
@@ -66,25 +69,29 @@ people:
     source: preqin
     confidence: medium
 rounds:
-  - round: Other
-    date: 2025-11-27
-    amount_usd_m: 12
-    leads: []
+  - round: Series B
+    date: 2025-12-01
+    amount_usd_m: 12.14
+    leads:
+      - accel-india
+      - fireside-ventures
     investors:
       - point72-ventures
-      - accel
-    source: inc42-2025-11
-    confidence: medium
+      - aum-ventures
+      - 2am-vc
+      - a-paul-src-spv-v
+    source: apparelresources-2025-12
+    confidence: high
   - round: Series A
     date: 2024-07-18
     amount_usd_m: 18
-    leads: []
-    investors:
+    leads:
       - accel
+    investors:
       - fireside-ventures
       - aum-ventures
-    source: inc42-2025-11
-    confidence: medium
+    source: indian-startup-news
+    confidence: high
   - round: Seed
     date: 2024-01-25
     leads:
@@ -115,19 +122,20 @@ sources:
     publisher: NEWME
     kind: company
     retrieved: 2026-11-18
-  inc42-2025-11:
-    url: https://news.google.com/rss/search?q=Newme+fashion+raised+funding
-    title: Newme raises $12M (Inc42)
-    publisher: Inc42
+  apparelresources-2025-12:
+    url: https://in.apparelresources.com/business-news/retail/fashion-brand-newme-raises-us-12-14-million-series-b-first-close/
+    title: Fashion brand Newme raises US $ 12.14 million in Series B First Close
+    publisher: Apparel Resources
     kind: press
-    published: 2025-11-27
-    retrieved: 2026-11-18
+    published: 2025-12-01
+    retrieved: 2026-11-29
   indian-startup-news:
     url: https://indianstartupnews.com/funding/fashion-tech-brand-newme-raises-usd-18-million-in-a-series-a-round-6238692
-    title: https://indianstartupnews.com/funding/fashion-tech-brand-newme-raises-usd-18-million-in-a-series-a-round-6238692
+    title: Fashion-tech brand NEWME raises $18 million in a Series A round
     publisher: Indian Startup News
     kind: press
-    retrieved: 2026-11-18
+    published: 2024-07-18
+    retrieved: 2026-11-29
   preqin:
     url: https://www.preqin.com/data/profile/asset/newme/618469
     title: https://www.preqin.com/data/profile/asset/newme/618469

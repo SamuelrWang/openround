@@ -34,10 +34,13 @@ found_via:
     url: https://multicoin.capital/portfolio/
     retrieved: 2026-11-17
 review:
+  - "note: the 2022-01-13 $150M round was raised by the NEAR Foundation as a private token sale (The Block, Cointelegraph), not equity. (https://www.theblock.co/news/deals/2022-01-13-near-raises-150-million-as-it-looks-to-become-a-hub-of-web3-development-130179)"
   - "note: Blockworks items dated 2026-03-12/13 ('$150M led by Three Arrows Capital', '$350M') conflict with the 2022 items and look misdated; left out. (https://news.google.com/rss/search?q=NEAR+Protocol+raised+funding)"
   - "note: Wikipedia gives 2018 in the lead but says the project began in early 2017 as Near.ai. Quote not verbatim so omitted. HQ not stated. (https://en.wikipedia.org/wiki/NEAR_Protocol)"
   - "note: Totals differ: ZoomInfo $383.7M, Seedtable $533.6M, TheCompanyCheck $542.29M; some mix token sales with venture rounds. SiliconANGLE: venture funding $162M to date at Jan 2022. (https://siliconangle.com/2022/01/13/near-foundation-raises-150m-accelerate-web3-mass-adoption/)"
   - "note: HQ conflict: Dealroom San Francisco, TheCompanyCheck Zug; not set. (https://dealroom.co/companies/near-protocol-project/)"
+  - "note: Jan 2022 $150M page says the raising entity is the NEAR Foundation and does not say equity or token; kept as Other. Leads/participants per that page; Alameda and Jump mapped to existing files named exactly 'Alameda' and 'Jump'. (https://siliconangle.com/2022/01/13/near-foundation-raises-150m-accelerate-web3-mass-adoption/)"
+  - "note: Apr 2022 $350M page names only Tiger Global (lead) plus Republic Capital, Hashed, FTX Ventures, Dragonfly Capital 'and others'; no valuation. (https://theblock.co/news/ecosystems/2022-04-06-near-protocol-raises-350-million-in-new-funding-round-led-by-tiger-global-140751)"
 field_sources:
   description: wikipedia
   founded: wikipedia
@@ -59,16 +62,32 @@ rounds:
     amount_usd_m: 350
     leads:
       - tiger-global
-    investors: []
-    source: coindesk-2022-01
-    confidence: medium
+    investors:
+      - republic-capital
+      - hashed
+      - ftx-ventures
+      - dragonfly-capital
+    source: theblock-2022-04
+    confidence: high
   - round: Other
     date: 2022-01-13
     amount_usd_m: 150
-    leads: []
-    investors: []
-    source: coindesk-2022-01
-    confidence: medium
+    leads:
+      - three-arrows-capital
+    investors:
+      - mechanism-capital
+      - dragonfly-capital
+      - andreessen-horowitz
+      - jump-2
+      - alameda
+      - zee-prime-capital
+      - folius-ventures
+      - amber-group
+      - 6th-man-ventures
+      - circle-ventures
+      - metaweb-vc
+    source: siliconangle-2022-01
+    confidence: high
 sources:
   near-org:
     url: https://near.org/
@@ -82,13 +101,20 @@ sources:
     publisher: Wikipedia
     kind: database
     retrieved: 2026-11-18
-  coindesk-2022-01:
-    url: https://news.google.com/rss/search?q=NEAR+Protocol+raised+funding
-    title: Near Raises $150M From Major Crypto Investment Firms
-    publisher: CoinDesk
+  theblock-2022-04:
+    url: https://theblock.co/news/ecosystems/2022-04-06-near-protocol-raises-350-million-in-new-funding-round-led-by-tiger-global-140751
+    title: NEAR Protocol raises $350 million in new funding round led by Tiger Global
+    publisher: The Block
+    kind: press
+    published: 2022-04-06
+    retrieved: 2026-11-29
+  siliconangle-2022-01:
+    url: https://siliconangle.com/2022/01/13/near-foundation-raises-150m-accelerate-web3-mass-adoption/
+    title: NEAR Foundation raises $150M to accelerate web3 mass adoption
+    publisher: SiliconANGLE
     kind: press
     published: 2022-01-13
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   multiples:
     url: https://multiples.vc/private-comps/near
     title: https://multiples.vc/private-comps/near

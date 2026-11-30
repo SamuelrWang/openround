@@ -46,6 +46,8 @@ review:
   - "note: GC jobs page lists locations University of Washington, Seattle and Seattle, WA; not labelled HQ, so hq not set. (https://jobs.generalcatalyst.com/companies/newdays)"
   - "note: 2026-09-02 seed expansion: GeekWire states seed closed with $16M total, expansion amount not stated; led by Madrona and General Catalyst. No valuation. (https://www.geekwire.com/2026/newdays-brings-its-ai-driven-dementia-care-platform-to-nevada-expands-seed-round-to-16m/)"
   - "note: Homepage links no LinkedIn or X. (https://www.newdays.ai/)"
+  - "note: One seed raise in stages: $7M (2025-09-03) + additional $4.5M (2025-10-09, total $11.5M per GeekWire), closed at $16M total (GeekWire 2026-09-02). Removed 2026-09-02 seed round (no stage amount stated, would double count) and a duplicate Other 2025 $4.5M round (old source: https://news.google.com/rss/search?q=NewDays+cognitive+health+Alzheimer%27s+raises). (https://www.geekwire.com/2026/newdays-brings-its-ai-driven-dementia-care-platform-to-nevada-expands-seed-round-to-16m/)"
+  - "note: Neither GeekWire round page states a lead; both name Madrona Venture Group and General Catalyst as backers. (https://www.geekwire.com/2025/amazon-and-google-alums-land-7m-to-build-a-personal-ai-therapist-for-people-with-dementia/)"
 field_sources:
   description: newdays
   total_raised_usd_m: geekwire-3
@@ -69,18 +71,14 @@ people:
     confidence: high
 rounds:
   - round: Seed
-    date: 2026-09-02
-    leads: []
-    investors: []
-    source: geekwire-via-google-news-rss-2025-10
-    confidence: medium
-  - round: Seed
     date: 2025-10-09
     amount_usd_m: 4.5
     leads: []
-    investors: []
-    source: geekwire-via-google-news-rss-2025-10
-    confidence: medium
+    investors:
+      - general-catalyst
+      - madrona
+    source: geekwire-2
+    confidence: high
   - round: Seed
     date: 2025-09-03
     amount_usd_m: 7
@@ -88,15 +86,8 @@ rounds:
     investors:
       - general-catalyst
       - madrona
-    source: geekwire-3
-    confidence: medium
-  - round: Other
-    date: "2025"
-    amount_usd_m: 4.5
-    leads: []
-    investors: []
-    source: geekwire-2
-    confidence: medium
+    source: geekwire-2025-09
+    confidence: high
 sources:
   newdays-ai:
     url: https://www.newdays.ai/
@@ -104,13 +95,13 @@ sources:
     publisher: newdays.ai
     kind: company
     retrieved: 2026-11-18
-  geekwire-via-google-news-rss-2025-10:
-    url: https://news.google.com/rss/search?q=NewDays+cognitive+health+Alzheimer%27s+raises
-    title: NewDays raises additional $4.5M for platform that uses generative AI to treat people with dementia
-    publisher: GeekWire (via Google News RSS)
+  geekwire-2025-09:
+    url: https://www.geekwire.com/2025/amazon-and-google-alums-land-7m-to-build-a-personal-ai-therapist-for-people-with-dementia/
+    title: Amazon and Google alums land $7M to build a personal AI therapist for people with dementia
+    publisher: GeekWire
     kind: press
-    published: 2025-10-09
-    retrieved: 2026-11-18
+    published: 2025-09-03
+    retrieved: 2026-11-29
   geekwire:
     url: https://www.geekwire.com/2026/newdays-brings-its-ai-driven-dementia-care-platform-to-nevada-expands-seed-round-to-16m/
     title: https://www.geekwire.com/2026/newdays-brings-its-ai-driven-dementia-care-platform-to-nevada-expands-seed-round-to-16m/
@@ -119,10 +110,11 @@ sources:
     retrieved: 2026-11-18
   geekwire-2:
     url: https://www.geekwire.com/2025/newdays-raises-additional-4-5m-for-platform-that-uses-generative-ai-to-treat-people-with-dementia/
-    title: https://www.geekwire.com/2025/newdays-raises-additional-4-5m-for-platform-that-uses-generative-ai-to-treat-people-with-dementia/
+    title: NewDays raises additional $4.5M for platform that uses generative AI to treat people with dementia
     publisher: GeekWire
     kind: press
-    retrieved: 2026-11-18
+    published: 2025-10-09
+    retrieved: 2026-11-29
   geekwire-3:
     url: https://news.google.com/rss/search?q=NewDays+Babak+Parviz+raises
     title: https://news.google.com/rss/search?q=NewDays+Babak+Parviz+raises

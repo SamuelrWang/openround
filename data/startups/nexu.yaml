@@ -33,6 +33,10 @@ found_via:
 review:
   - needs description
   - "note: YC page does not state founded year; batch-based 2020 kept. (https://www.ycombinator.com/companies/nexu)"
+  - "alt: BBVA Spark debt date = 2026-11-10, amount = 54.6 (old source: https://news.google.com/rss/search?q=Nexu+Mexico+car+financing+raises); BBVA states 1,013 million pesos with no USD figure, so none recorded (LatAm Fintech, 2026-11-13, gives US$55M for the same line). (https://www.bbva.com/es/mx/empresas/bbva-spark-y-nexu-acercan-a-mas-personas-a-tener-su-automovil-sellan-linea-de-credito-revolvente-por-1013-mdp/)"
+  - "alt: Series B round = Other, date = 2023-10-17, leads = [] (old source: https://news.google.com/rss/search?q=Nexu+Mexico+car+financing+raises); Techloy (2023-10-30) says $20M Series B led by Valor Capital; date here is the article date, Axios URL dated Oct 17 was not opened (403). (https://www.techloy.com/nexu-mexico-series-b-funding.md)"
+  - "alt: Jan 2022 round = Other (old source: https://news.google.com/rss/search?q=Nexu+Mexico+car+financing+raises); Bloomberg Línea calls it Series A, no lead stated, debt and equity mixed, split not disclosed. (https://bloomberglinea.com/english/nexu-a-mexican-fintech-in-the-auto-loans-space-raises-50m-in-debt-and-equity)"
+  - "note: HSBC credit line: LatamList page states $143M credit line (debt), 2026-07-08. (https://latamlist.com/nexu-secures-143m-credit-line-from-hsbc/)"
   - "note: Mix of debt and equity; split not stated. (https://news.google.com/rss/search?q=Nexu+Mexico+car+financing+raises)"
   - "note: Mexico Business News: MX$2.5 billion HSBC line. (https://news.google.com/rss/search?q=Nexu+Mexico+car+financing+raises)"
   - "note: LatamList reports $55M. (https://news.google.com/rss/search?q=Nexu+Mexico+car+financing+raises)"
@@ -58,35 +62,54 @@ people:
     confidence: medium
 rounds:
   - round: Debt
-    date: 2026-11-10
-    amount_usd_m: 54.6
+    date: 2026-11-09
     leads: []
     investors:
       - bbva-spark
-    source: bloomberg-li-nea-2022-01
-    confidence: medium
+    source: bbva-2026-11
+    confidence: high
   - round: Debt
     date: 2026-07-08
     amount_usd_m: 143
     leads: []
     investors:
       - hsbc
-    source: bloomberg-li-nea-2022-01
-    confidence: medium
-  - round: Other
-    date: 2023-10-17
+    source: latamlist-2026-07
+    confidence: high
+  - round: Series B
+    date: 2023-10-30
     amount_usd_m: 20
-    leads: []
-    investors: []
-    source: bloomberg-li-nea-2022-01
-    confidence: medium
-  - round: Other
+    leads:
+      - valor-capital-group
+    investors:
+      - fintech-collective
+      - endeavor-catalyst
+      - altos-ventures
+      - wollef
+      - squareone
+      - clocktower-ventures
+      - gilgamesh-ventures
+      - fjlabs
+      - ivernet
+      - capem
+    source: techloy-2023-10
+    confidence: high
+  - round: Series A
     date: 2022-01-25
     amount_usd_m: 50
     leads: []
-    investors: []
+    investors:
+      - altos-ventures
+      - wollef
+      - squareone
+      - architect-capital
+      - clocktower
+      - tresalia
+      - fjlabs
+      - gilgamesh-ventures
+      - capem
     source: bloomberg-li-nea-2022-01
-    confidence: medium
+    confidence: high
 programs:
   - program: y-combinator
     batch: W20
@@ -112,15 +135,29 @@ sources:
     kind: database
     retrieved: 2026-11-18
   bloomberg-li-nea-2022-01:
-    url: https://news.google.com/rss/search?q=Nexu+Mexico+car+financing+raises
+    url: https://bloomberglinea.com/english/nexu-a-mexican-fintech-in-the-auto-loans-space-raises-50m-in-debt-and-equity
     title: Nexu, a Mexican Fintech in the Auto Loans Space, Raises $50M in Debt and Equity
     publisher: Bloomberg Línea
     kind: press
     published: 2022-01-25
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  bbva-2026-11:
+    url: https://www.bbva.com/es/mx/empresas/bbva-spark-y-nexu-acercan-a-mas-personas-a-tener-su-automovil-sellan-linea-de-credito-revolvente-por-1013-mdp/
+    title: BBVA Spark y Nexu acercan a más personas a tener su automóvil; sellan línea de crédito revolvente por 1,013 mdp
+    publisher: BBVA
+    kind: company
+    published: 2026-11-09
+    retrieved: 2026-11-29
+  latamlist-2026-07:
+    url: https://latamlist.com/nexu-secures-143m-credit-line-from-hsbc/
+    title: Nexu secures $143M credit line from HSBC
+    publisher: LatamList
+    kind: press
+    published: 2026-07-08
+    retrieved: 2026-11-29
   techloy-2023-10:
     url: https://www.techloy.com/nexu-mexico-series-b-funding.md
-    title: https://www.techloy.com/nexu-mexico-series-b-funding.md
+    title: This Mexican car financing platform bags $20 million in Series B funding
     publisher: Techloy
     kind: press
     published: 2023-10-30

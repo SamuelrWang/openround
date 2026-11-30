@@ -39,6 +39,11 @@ review:
   - "note: $15M (VCCircle) used for Rs 100 cr Series C. ADB round type/amount not stated. (https://news.google.com/rss/search?q=NephroPlus+raises+funding)"
   - "note: Founded 2010 means pre-2016; HQ Hyderabad inferred from first clinic location only. (https://nephroplus.com/about-us)"
   - "not promoted: pre-2016 (founded 2010)"
+  - "alt: round = Other, date = 2014-06-12, amount = 10 (old source: https://news.google.com/rss/search?q=NephroPlus+raises+funding)"
+  - "note: 2014 round: Hans India (2014-06-25) calls it Series B, $10M from IFC and Bessemer, no lead stated; the 2014-06-12 date came from an unopened IFC release (page errored), so the date here is the article date. (https://thehansindia.com/posts/index/Business/2014-06-24/NephroPlus-eyes-bigger-growth-in-dialysis-space/99522)"
+  - "alt: amount = 15 (old source: https://news.google.com/rss/search?q=NephroPlus+raises+funding); Series C page states Rs 100 Crores only, no USD figure, so amount_usd_m dropped. (https://newsvoir.com/release/nephroplus-raises-rs-100-crores-from-sealink-capital-partners-and-international-finance-corporation-7332.html)"
+  - "alt: leads = [] (old source: https://news.google.com/rss/search?q=NephroPlus+raises+funding); Series E page says led by IIFL Asset Management with InvestCorp and Bessemer as existing investors. (https://telanganatoday.com/nephroplus-raises-24-million-from-iifl-amc-existing-investors)"
+  - "note: Debt round: ADB release says borrower is Nephrocare Health Services Central Asia LLC (Uzbekistan subsidiary), up to USD 8.39M; NephroPlus's own release says INR 69.5 Crores (date 2023-01-04, was 2023-01-03); no USD amount on that page so none recorded. Kept on parent per company release. (https://www.adb.org/ru/news/adb-nephroplus-sign-loan-dialysis-centers-uzbekistan)"
   - "note: Listed on NSE and BSE 2025-12-17 (issue Rs 460), confirming the Dec 2025 IPO headlines above; Business Standard page returned 403. (https://www.hdfcsky.com/news/nephrocare-health-services-pvt-ltd-lists-on-nse-and-bse-at-premium)"
   - "note: Existing rounds rest on a Google News RSS URL; primary pages (IFC press, YourStory, Business Standard) returned 403/errors so rounds not re-sourced. Search snippet (not opened) says Series C Rs 100 cr Aug 2016 led by SeaLink and IFC. (https://yourstory.com/2016/08/nephroplus-funding)"
   - "note: About page gives no founded year or HQ; says first clinic opened 2010 in Hyderabad. (https://nephroplus.com/about-us)"
@@ -64,38 +69,39 @@ people:
     confidence: high
 rounds:
   - round: Debt
-    date: 2023-01-03
+    date: 2023-01-04
     leads: []
     investors:
       - asian-development-bank
-    source: livemint-2014-06
-    confidence: medium
+    source: nephroplus-adb-2023-01
+    confidence: high
   - round: Series E
     date: 2021-12-13
     amount_usd_m: 24
-    leads: []
-    investors:
+    leads:
       - iifl-asset-management
-    source: livemint-2014-06
-    confidence: medium
+    investors:
+      - investcorp
+      - bessemer-venture-partners
+    source: telangana-today-2021-12
+    confidence: high
   - round: Series C
     date: 2016-08-24
-    amount_usd_m: 15
     leads:
       - sealink-capital
       - ifc
     investors: []
-    source: livemint-2014-06
-    confidence: medium
-  - round: Other
-    date: 2014-06-12
+    source: newsvoir-2016-08
+    confidence: high
+  - round: Series B
+    date: 2014-06-25
     amount_usd_m: 10
     leads: []
     investors:
       - ifc
       - bessemer-venture-partners
-    source: livemint-2014-06
-    confidence: medium
+    source: hans-india-2014-06
+    confidence: high
 sources:
   hdfcsky-nephroplus:
     url: https://www.hdfcsky.com/news/nephrocare-health-services-pvt-ltd-lists-on-nse-and-bse-at-premium
@@ -122,10 +128,31 @@ sources:
     publisher: NephroPlus
     kind: company
     retrieved: 2026-11-18
-  livemint-2014-06:
-    url: https://news.google.com/rss/search?q=NephroPlus+raises+funding
-    title: NephroPlus raises $10 mn from IFC, Bessemer
-    publisher: Livemint
+  nephroplus-adb-2023-01:
+    url: https://nephroplus.com/press/nephroplus-signs-inr-69-5-crores-loan-with-asian-development-bank-to-expand-in-uzbekistan
+    title: NephroPlus signs INR 69.5 Crores loan with Asian Development Bank to expand in Uzbekistan
+    publisher: NephroPlus
+    kind: company
+    published: 2023-01-04
+    retrieved: 2026-11-29
+  telangana-today-2021-12:
+    url: https://telanganatoday.com/nephroplus-raises-24-million-from-iifl-amc-existing-investors
+    title: NephroPlus raises $24 million from IIFL AMC, existing investors
+    publisher: Telangana Today
     kind: press
-    published: 2014-06-12
-    retrieved: 2026-11-18
+    published: 2021-12-13
+    retrieved: 2026-11-29
+  newsvoir-2016-08:
+    url: https://newsvoir.com/release/nephroplus-raises-rs-100-crores-from-sealink-capital-partners-and-international-finance-corporation-7332.html
+    title: NephroPlus Raises RS. 100 Crores from SeaLink Capital Partners and International Finance Corporation
+    publisher: Newsvoir
+    kind: press
+    published: 2016-08-24
+    retrieved: 2026-11-29
+  hans-india-2014-06:
+    url: https://thehansindia.com/posts/index/Business/2014-06-24/NephroPlus-eyes-bigger-growth-in-dialysis-space/99522
+    title: NephroPlus eyes bigger growth in dialysis space
+    publisher: The Hans India
+    kind: press
+    published: 2014-06-25
+    retrieved: 2026-11-29
