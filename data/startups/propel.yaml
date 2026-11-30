@@ -35,6 +35,10 @@ found_via:
     url: https://a16z.com/portfolio/
     retrieved: 2026-11-17
 review:
+  - "alt: Series B investors kleiner-perkins, flourish-ventures dropped (old source: https://news.google.com/rss/search?q=Propel+EBT+app+raises); the opened Forbes repost names only Nyca (lead), JPMorgan Chase, Salesforce Ventures, Andreessen Horowitz."
+  - "alt: round Other 2024-08-29 $3.5M = label Grant (old source: https://news.google.com/rss/search?q=Propel+EBT+app+raises); FinTech Global says a grant from the Bill & Melinda Gates Foundation."
+  - "note: removed duplicate Other 2018-12-18 $12.8M round (Samuel 2026-11-29): same raise as the Series A, only source was a Google News search. Series A 2018 re-sourced from an unopened Medium post to TechCrunch 2018-12-14."
+  - "note: Seed investors not mapped (no investor file confirmed): The Durant Company, Jay Borenstein, WinWin, Financial Solutions Lab, Nas (per TechCrunch 2017)."
   - "note: Amounts from headlines only; round labels other than Series B not stated. (https://news.google.com/rss/search?q=Propel+EBT+app+raises)"
   - "note: No founders, founding year or HQ stated on propel.app or its about page; web search budget exhausted. (https://www.propel.app/about-us/)"
   - "note: Search summary says Jimmy Chen founded Propel in 2014 via Blue Ridge Labs fellowship and total ~$80M since 2018 Series A; Series A and seed amounts/dates are search-summary only. (https://en.wikipedia.org/wiki/Propel_(company))"
@@ -52,12 +56,13 @@ people:
     source: wikipedia
     confidence: medium
 rounds:
-  - round: Other
+  - round: Grant
     date: 2024-08-29
     amount_usd_m: 3.5
     leads: []
-    investors: []
-    source: forbes-2022-03
+    investors:
+      - bill-melinda-gates-foundation
+    source: fintech-global-2024
     confidence: medium
   - round: Series B
     date: 2022-03-08
@@ -66,31 +71,31 @@ rounds:
       - nyca-partners
     investors:
       - andreessen-horowitz
-      - kleiner-perkins
-      - flourish-ventures
       - jpmorgan-chase
       - salesforce-ventures
     source: forbes-2022-03
     confidence: medium
-  - round: Other
-    date: 2018-12-18
-    amount_usd_m: 12.8
-    leads: []
-    investors: []
-    source: forbes-2022-03
-    confidence: medium
   - round: Series A
-    date: "2018"
+    date: 2018-12-14
     amount_usd_m: 12.8
-    leads: []
-    investors: []
-    source: propel-medium-2018
+    leads:
+      - nyca-partners
+    investors:
+      - andreessen-horowitz
+      - kleiner-perkins
+      - omidyar-network
+      - alexa-von-tobel
+      - thirty-five-ventures
+    source: techcrunch-2018
     confidence: medium
   - round: Seed
-    date: "2017"
+    date: 2017-04-27
     amount_usd_m: 4
     leads: []
-    investors: []
+    investors:
+      - andreessen-horowitz
+      - omidyar-network
+      - scifi-vc
     source: techcrunch-2017
     confidence: medium
 sources:
@@ -101,29 +106,36 @@ sources:
     kind: company
     retrieved: 2026-11-18
   forbes-2022-03:
-    url: https://news.google.com/rss/search?q=Propel+EBT+app+raises
-    title: Fintech Startup Helps Families Keep Track Of Food Stamps..., Raises $50 Million In Series B Round Led By Nyca Partners
-    publisher: Forbes
+    url: https://flourishventures.com/news/fintech-startup-helps-families-keep-track-of-food-stamps-and-other-government-benefits-forbes/
+    title: Fintech Startup Helps Families Keep Track Of Food Stamps And Other Government Benefits
+    publisher: Forbes (repost on Flourish Ventures)
     kind: press
     published: 2022-03-08
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  fintech-global-2024:
+    url: https://fintech.global/2024/08/29/propel-rebrands-app-receives-3-5m-to-modernise-safety-net-technology/
+    title: Propel rebrands app, receives $3.5m to modernise safety net technology
+    publisher: FinTech Global
+    kind: press
+    published: 2024-08-29
+    retrieved: 2026-11-29
   wikipedia:
     url: https://en.wikipedia.org/wiki/Propel_(company)
     title: https://en.wikipedia.org/wiki/Propel_(company)
     publisher: Wikipedia
     kind: database
     retrieved: 2026-11-18
-  propel-medium-2018:
-    url: https://medium.com/@JoinPropel/propel-raises-50m-series-b-to-help-americans-with-low-income-make-it-through-the-month-every-3b7ea2ad3d54
-    title: https://medium.com/@JoinPropel/propel-raises-50m-series-b-to-help-americans-with-low-income-make-it-through-the-month-every-3b7ea2ad3d54
-    publisher: Propel (Medium)
-    kind: company
-    published: "2018"
-    retrieved: 2026-11-18
+  techcrunch-2018:
+    url: https://techcrunch.com/2018/12/14/propel-series-a
+    title: Propel raises $12.8M for its free app to manage government benefits
+    publisher: TechCrunch
+    kind: press
+    published: 2018-12-14
+    retrieved: 2026-11-29
   techcrunch-2017:
     url: https://techcrunch.com/?p=1482085
     title: Propel raises $4M to make the social safety net more tech savvy and user friendly
     publisher: TechCrunch
     kind: press
-    published: "2017"
-    retrieved: 2026-11-18
+    published: 2017-04-27
+    retrieved: 2026-11-29

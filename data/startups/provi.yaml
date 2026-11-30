@@ -28,6 +28,9 @@ found_via:
     url: https://www.bvp.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "note: removed Other 2021-09-20 $75M round (Samuel 2026-11-29): duplicate of the Series C (PR Newswire 2021-09-21); its only source was a Google News search."
+  - "alt: round Other 2018-05-17 $5M = Other 2018-05 $3.5M (old source: https://news.google.com/rss/search?q=Provi+alcohol+marketplace+raises); Brewbound page returned 403; PYMNTS (2018-05-25) says $3.5M round led by Hyde Park Angels, Hyde Park Venture Partners, Ludlow Ventures, Sandalphon Capital; $5M was the total. No stage or exact date stated."
+  - "note: Series B date left as year 2021 (PR Newswire and Provi blog say only 'earlier this year'); valuation $750M is Series C, pre/post not stated, so not set on the round."
   - "note: Digital Commerce 360 Oct 2025 and Built In Chicago Jan 2022 headlines mention Provi/Southern Glazer's settlement and Provi/SevenFifty combination; ownership should be re-checked. (https://news.google.com/rss/search?q=Provi+alcohol+marketplace+raises)"
   - "note: PR Newswire 2021-09-21 headline: 'Provi Announces $75M In New Funding On $750M Valuation'; pre/post not stated. (https://news.google.com/rss/search?q=Provi+alcohol+marketplace+raises)"
   - "note: Founders and founding year not stated on pages opened; HQ from footer mailing address. (https://www.provi.com/)"
@@ -48,35 +51,37 @@ people:
     source: provi
     confidence: medium
 rounds:
-  - round: Other
-    date: 2021-09-20
-    amount_usd_m: 75
-    leads: []
-    investors: []
-    source: brewbound-2018-05
-    confidence: medium
   - round: Series C
-    date: 2021-09
+    date: 2021-09-21
     amount_usd_m: 75
     leads:
       - d1-capital-partners
-    investors: []
-    source: provi-2
+    investors:
+      - bessemer-venture-partners
+      - nosara-capital
+      - cpmg
+    source: pr-newswire
     confidence: medium
   - round: Series B
     date: "2021"
     amount_usd_m: 25
     leads:
       - cpmg
-    investors: []
-    source: provi-2
+    investors:
+      - bessemer-venture-partners
+      - nosara-capital
+    source: pr-newswire
     confidence: medium
   - round: Other
-    date: 2018-05-17
-    amount_usd_m: 5
-    leads: []
+    date: 2018-05
+    amount_usd_m: 3.5
+    leads:
+      - hyde-park-angels
+      - hyde-park-venture-partners
+      - ludlow-ventures
+      - sandalphon-capital
     investors: []
-    source: brewbound-2018-05
+    source: pymnts-provi-2018
     confidence: medium
 sources:
   provi-com:
@@ -85,31 +90,26 @@ sources:
     publisher: provi.com
     kind: company
     retrieved: 2026-11-18
-  brewbound-2018-05:
-    url: https://news.google.com/rss/search?q=Provi+alcohol+marketplace+raises
-    title: With $5 Million Raised, Provi Aims to Streamline Alcohol Ordering for Retailers
-    publisher: Brewbound
+  pymnts-provi-2018:
+    url: https://www.pymnts.com/?p=508979
+    title: Apps Simplify Beverage Orders For Bars And Distributors
+    publisher: PYMNTS
     kind: press
-    published: 2018-05-17
-    retrieved: 2026-11-18
+    published: 2018-05-25
+    retrieved: 2026-11-29
   provi:
     url: https://www.provi.com/company-news/provi-recognized-as-crunchbase-2022-emerging-unicorn
     title: https://www.provi.com/company-news/provi-recognized-as-crunchbase-2022-emerging-unicorn
     publisher: Provi
     kind: company
     retrieved: 2026-11-18
-  provi-2:
-    url: https://provi.com/blog/company/provi-announces-100m-in-new-funding-on-750m-valuation-to-take-the-alcohol-industry-online
-    title: Provi announces $100M in new funding on $750M valuation
-    publisher: Provi
-    kind: company
-    retrieved: 2026-11-18
   pr-newswire:
     url: https://www.prnewswire.com/news-releases/provi-announces-75m-in-new-funding-on-750m-valuation-to-take-the-alcohol-industry-online-301381087.html
-    title: https://www.prnewswire.com/news-releases/provi-announces-75m-in-new-funding-on-750m-valuation-to-take-the-alcohol-industry-online-301381087.html
+    title: Provi Announces $75M In New Funding On $750M Valuation To Take The Alcohol Industry Online
     publisher: PR Newswire
     kind: company
-    retrieved: 2026-11-26
+    published: 2021-09-21
+    retrieved: 2026-11-29
   bevnet:
     url: https://www.bevnet.com/spirits/2021/provi-announces-75m-series-c-funding
     title: https://www.bevnet.com/spirits/2021/provi-announces-75m-series-c-funding

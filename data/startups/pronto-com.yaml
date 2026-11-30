@@ -31,6 +31,11 @@ found_via:
     url: https://www.generalcatalyst.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "note: removed Other 2026-05-07 $20M round (Samuel 2026-11-29): duplicate of the May 2026 Series B extension (TechCrunch 2026-05-06); only source was a Google News search."
+  - "alt: round Other 2026-03-02 $25M = Series B 2026-03-03, leads [] (old source: https://news.google.com/rss/search?q=Pronto+house+help+India+raises); Entrepreneur India says led by Epiq Capital."
+  - "alt: round Series B 2026-05 = 2026-05-06 (old source: https://www.dealstreetasia.com/stories/pronto-raises-funding-481497); TechCrunch calls it an extension of Series B, $200M valuation after the investment."
+  - "alt: round Series A leads = [] (old source: https://news.google.com/rss/search?q=Pronto+house+help+India+raises); Entrepreneur India says co-led by General Catalyst and Glade Brook Capital."
+  - "alt: round Other 2025-05-15 $2M = Seed 2025-05-19 (old source: https://news.google.com/rss/search?q=Pronto+house+help+India+raises); Business Wire 2025-05-15 page returned 403, Entrepreneur India article (2025-05-19) calls it seed, names Bain Capital only; Entrepreneur states a $12.5M valuation, not recorded (pre/post unstated)."
   - "note: Instagram snippet (Jul 2025) says the ~$2M came from Bain Capital; unverified. (https://news.google.com/rss/search?q=Pronto+house+help+India+raises)"
   - "note: Instagram snippet says General Catalyst, Glade Brook and Untitled VC joining cap table; not confirmed on a press page. (https://news.google.com/rss/search?q=Pronto+house+help+India+raises)"
   - "note: Tech Funding News 2026-03-03: 'Pronto's valuation hits $100M on $25M raise'; pre/post not stated. TechCrunch 2026-03-02: 'valuation jumps 8x in under a year'. (https://news.google.com/rss/search?q=Pronto+house+help+India+raises)"
@@ -53,50 +58,44 @@ people:
     source: moneycontrol-via-google-news
     confidence: low
 rounds:
-  - round: Other
-    date: 2026-05-07
-    amount_usd_m: 20
-    leads: []
-    investors: []
-    source: business-wire-2025-05
-    confidence: medium
   - round: Series B
-    date: 2026-05
+    date: 2026-05-06
     amount_usd_m: 20
     leads:
       - lachy-groom
     investors: []
-    source: dealstreetasia
+    source: techcrunch-pronto-2026-05
     confidence: medium
     valuation_usd_m: 200
     valuation_basis: post
-  - round: Other
-    date: 2026-03-02
+  - round: Series B
+    date: 2026-03-03
     amount_usd_m: 25
-    leads: []
-    investors:
+    leads:
       - epiq-capital
+    investors:
       - glade-brook-capital
       - general-catalyst
       - bain-capital-ventures
-    source: business-wire-2025-05
+    source: entrepreneur-india
     confidence: medium
   - round: Series A
     date: 2025-08-12
     amount_usd_m: 11
-    leads: []
-    investors:
+    leads:
       - general-catalyst
       - glade-brook-capital
+    investors:
       - bain-capital-ventures
-    source: business-wire-2025-05
+    source: entrepreneur-pronto-series-a
     confidence: medium
-  - round: Other
-    date: 2025-05-15
+  - round: Seed
+    date: 2025-05-19
     amount_usd_m: 2
     leads: []
-    investors: []
-    source: business-wire-2025-05
+    investors:
+      - bain-capital-ventures
+    source: entrepreneur-pronto-seed
     confidence: medium
 sources:
   withpronto-com:
@@ -111,25 +110,34 @@ sources:
     publisher: Moneycontrol (via Google News)
     kind: press
     retrieved: 2026-11-18
-  business-wire-2025-05:
-    url: https://news.google.com/rss/search?q=Pronto+house+help+India+raises
-    title: Pronto Raises $2M to Reimagine India's Domestic Labor Market
-    publisher: Business Wire
-    kind: press
-    published: 2025-05-15
-    retrieved: 2026-11-18
   entrepreneur-india:
     url: https://india.entrepreneur.com/news-and-trends/home-services-startup-pronto-raises-usd-25-mn-in-series-b/503128
-    title: https://india.entrepreneur.com/news-and-trends/home-services-startup-pronto-raises-usd-25-mn-in-series-b/503128
+    title: Home Services Startup Pronto Raises USD 25 Mn in Series B Round
     publisher: Entrepreneur India
     kind: press
-    retrieved: 2026-11-18
-  dealstreetasia:
-    url: https://www.dealstreetasia.com/stories/pronto-raises-funding-481497
-    title: Indian instant home services startup Pronto raises $20m, valuation doubles from March
-    publisher: DealStreetAsia
+    published: 2026-03-03
+    retrieved: 2026-11-29
+  techcrunch-pronto-2026-05:
+    url: https://techcrunch.com/2026/05/06/a-20-minute-pitch-wins-indian-startup-pronto-backing-from-lachy-groom
+    title: A 20-minute pitch wins Indian startup Pronto backing from Lachy Groom
+    publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-18
+    published: 2026-05-06
+    retrieved: 2026-11-29
+  entrepreneur-pronto-series-a:
+    url: https://india.entrepreneur.com/news-and-trends/pronto-raises-usd-11-million-in-series-a-to-expand/495772
+    title: Pronto Raises USD 11 Million in Series A to Expand 10-Minute Household Help
+    publisher: Entrepreneur India
+    kind: press
+    published: 2025-08-12
+    retrieved: 2026-11-29
+  entrepreneur-pronto-seed:
+    url: https://india.entrepreneur.com/news-and-trends/pronto-raises-usd-2-mn-from-bain-capital-to-scale-rapid/491825
+    title: Pronto Raises USD 2 Mn from Bain Capital to Scale Rapid Home Services
+    publisher: Entrepreneur India
+    kind: press
+    published: 2025-05-19
+    retrieved: 2026-11-29
   pitchbook:
     url: https://pitchbook.com/profiles/company/770478-76
     title: https://pitchbook.com/profiles/company/770478-76

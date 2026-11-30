@@ -34,6 +34,9 @@ found_via:
     url: https://www.8vc.com/companies
     retrieved: 2026-11-17
 review:
+  - "note: Series B valuation 520 dropped from round (page says 'north of $520 million', no pre/post); top-level valuation_usd_m kept from Multiples."
+  - "alt: Series A date = 2021-03-10, leads = [] (old source: https://news.google.com/rss/search?q=Promise+Phaedra+Ellis-Lamkins+raises); Crowdfund Insider dated 2021-02-23 names Kapor Capital and XYZ as leads. Series A investor 'Bronze' not matched to an investor file, left off."
+  - "alt: round Seed 2018-03 $3M = label Other 2018-03-19, leads [] (old source: https://www.ycombinator.com/companies/promise); TechCrunch says round led by First Round Capital, no stage named, 'over $3 million'."
   - needs description
   - "note: YC says founded 2017; existing file 2018 from batch. (https://www.ycombinator.com/companies/promise)"
   - "note: YC page cites a $25M raise reported by TechCrunch Feb 2022 - likely a different round; amount/label not verified. (https://news.google.com/rss/search?q=Promise+Phaedra+Ellis-Lamkins+raises)"
@@ -63,27 +66,38 @@ rounds:
   - round: Series B
     date: 2022-02-24
     amount_usd_m: 25
-    valuation_usd_m: 520
-    valuation_basis: post
-    leads: []
-    investors: []
+    leads:
+      - the-general-partnership
+    investors:
+      - kapor-capital
+      - xyz-venture-capital
+      - bronze-investments
+      - first-round-capital
+      - y-combinator
+      - howard-schultz
     source: crowdfund-insider-2022-02
     confidence: medium
   - round: Series A
-    date: 2021-03-10
+    date: 2021-02-23
     amount_usd_m: 20
-    leads: []
-    investors: []
-    source: afrotech-2021-03
+    leads:
+      - kapor-capital
+      - xyz-venture-capital
+    investors:
+      - first-round-capital
+      - y-combinator
+    source: crowdfund-insider-2021-02
     confidence: medium
-  - round: Seed
-    date: 2018-03
+  - round: Other
+    date: 2018-03-19
     amount_usd_m: 3
-    leads: []
+    leads:
+      - first-round-capital
     investors:
       - roc-nation
-      - first-round-capital
-    source: y-combinator
+      - 8vc
+      - kapor-capital
+    source: techcrunch-promise-2018
     confidence: medium
 programs:
   - program: y-combinator
@@ -104,13 +118,20 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  afrotech-2021-03:
-    url: https://news.google.com/rss/search?q=Promise+Phaedra+Ellis-Lamkins+raises
-    title: Promise CEO Phaedra Ellis-Lamkins Talks Securing a $20M Series A
-    publisher: AfroTech
+  crowdfund-insider-2021-02:
+    url: https://www.crowdfundinsider.com/2021/02/172537-u-s-payment-tech-platform-promise-secures-more-than-20-million-through-series-a-funding-round/
+    title: U.S. Payment Tech Platform Promise Secures More Than $20 Million through Series A Funding Round
+    publisher: Crowdfund Insider
     kind: press
-    published: 2021-03-10
-    retrieved: 2026-11-18
+    published: 2021-02-23
+    retrieved: 2026-11-29
+  techcrunch-promise-2018:
+    url: https://techcrunch.com/2018/03/19/jay-zs-roc-nation-and-first-round-capital-invest-3-million-in-bail-reform-startup-promise
+    title: "Jay-Z's Roc Nation and First Round Capital invest $3 million in bail reform startup Promise"
+    publisher: TechCrunch
+    kind: press
+    published: 2018-03-19
+    retrieved: 2026-11-29
   multiples:
     url: https://multiples.vc/private-comps/promise
     title: https://multiples.vc/private-comps/promise
@@ -119,8 +140,8 @@ sources:
     retrieved: 2026-11-19
   crowdfund-insider-2022-02:
     url: https://www.crowdfundinsider.com/2022/02/187477-promise-raises-25m-series-b-round-howard-schultz-among-investors/
-    title: https://www.crowdfundinsider.com/2022/02/187477-promise-raises-25m-series-b-round-howard-schultz-among-investors/
+    title: "Promise Raises $25M Series B Round, Howard Schultz Among Investors"
     publisher: Crowdfund Insider
     kind: press
-    published: 2022-02
-    retrieved: 2026-11-19
+    published: 2022-02-24
+    retrieved: 2026-11-29
