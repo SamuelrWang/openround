@@ -38,6 +38,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "alt: Seed date = 2019-11-18 (old source: https://news.google.com/rss/search?q=TRM+Labs+raises+Series); The Block article dated 2019-11-19 used. Series B date 2021-12-06 replaced by 2021-12-07 per TRM Labs post."
+  - "note: added Series A 2021-06-17 $14M, Series B expansion 2022-11-09 $70M and Series C expansion 2026-09-09 (amount not disclosed on page) from opened TRM Labs pages. Series A existing investors (Y Combinator, Alumni Ventures Group, MBA Fund, Tapas Capital, SGH Capital) not added: page lists them as existing, not as round participants. (https://www.trmlabs.com/resources/blog/our-series-a-funding-annoucement)"
   - "note: Founded conflict: YC page says 2018 (existing entry 2019 is from YC batch year Summer 2019). Using 2018. A 'Series B $60M' item dated 2026-03-06 (Blockworks) looks inconsistent with the 2021 Series B; not used. (https://news.google.com/rss/search?q=TRM+Labs+raises+Series)"
   - "note: Amount not stated in headline. (https://news.google.com/rss/search?q=TRM+Labs+raises+Series)"
   - "note: Headlines state $1B valuation (Fortune, SecurityWeek, Yahoo Finance) with no pre/post stated; left off. Investors not named. A 2026-09-09 TRM Labs post announces a Series C expansion at $2B valuation (amount not stated). (https://news.google.com/rss/search?q=TRM+Labs+raises+Series)"
@@ -66,11 +68,18 @@ people:
     confidence: medium
 rounds:
   - round: Series C
+    date: 2026-09-09
+    leads:
+      - blockchain-capital
+    investors: []
+    source: trm-labs-2026-09
+    confidence: high
+  - round: Series C
     date: 2026-02-04
     amount_usd_m: 70
-    leads: []
-    investors:
+    leads:
       - blockchain-capital
+    investors:
       - cmt-digital
       - goldman-sachs
       - bessemer-venture-partners
@@ -81,18 +90,67 @@ rounds:
       - citi-ventures
       - brevan-howard-digital
       - galaxy-ventures
-    source: trm-labs
-    confidence: medium
+    source: siliconangle-2026-02
+    confidence: high
   - round: Series B
-    date: 2021-12-06
+    date: 2022-11-09
+    amount_usd_m: 70
+    leads:
+      - thoma-bravo
+    investors:
+      - goldman-sachs
+      - brevan-howard
+      - geodesic-capital
+      - cmt-digital
+      - b-capital-group
+      - paypal-ventures
+      - citi-ventures
+      - marshall-wace
+      - amex-ventures
+      - drw-venture-capital
+      - alumni-ventures
+      - bessemer-venture-partners
+    source: trm-series-b-expansion
+    confidence: high
+  - round: Series B
+    date: 2021-12-07
+    amount_usd_m: 60
     leads:
       - tiger-global
-    investors: []
-    source: business-wire-2021-12
+    investors:
+      - amex-ventures
+      - visa
+      - citi-ventures
+      - drw-venture-capital
+      - jump-capital
+      - marshall-wace
+      - block
+      - paypal-ventures
+      - b-capital-group
+      - bessemer-venture-partners
+      - blockchain-capital
+      - cap-table-coalition
+      - castle-island-ventures
+      - initialized-capital
+      - operator-partners
+    source: trm-series-b
     confidence: high
-    amount_usd_m: 60
+  - round: Series A
+    date: 2021-06-17
+    amount_usd_m: 14
+    leads:
+      - bessemer-venture-partners
+    investors:
+      - paypal-ventures
+      - initialized-capital
+      - jump-capital
+      - salesforce-ventures
+      - operator-partners
+      - blockchain-capital
+    source: trm-series-a
+    confidence: high
   - round: Seed
-    date: 2019-11-18
+    date: 2019-11-19
     amount_usd_m: 4.2
     leads: []
     investors:
@@ -100,8 +158,8 @@ rounds:
       - paypal-ventures
       - blockchain-capital
       - y-combinator
-    source: trm-labs
-    confidence: medium
+    source: theblock-trm-seed-2019
+    confidence: high
 programs:
   - program: y-combinator
     batch: S19
@@ -121,12 +179,34 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  trm-labs:
-    url: https://news.google.com/rss/search?q=TRM+Labs+raises+Series
-    title: TRM Labs $4.2M raise (TRM Labs, Google News result)
+  theblock-trm-seed-2019:
+    url: https://www.theblock.co/news/deals/2019-11-19-crypto-risk-management-platform-trm-labs-raises-4-2m-from-investors-including-paypal-and-y-combinator-47604
+    title: Crypto risk management platform TRM Labs raises $4.2M from investors including PayPal and Y Combinator
+    publisher: The Block
+    kind: press
+    published: 2019-11-19
+    retrieved: 2026-11-29
+  trm-series-a:
+    url: https://www.trmlabs.com/resources/blog/our-series-a-funding-annoucement
+    title: Announcing Our Series A Funding Round, Led By Bessemer Venture Partners
     publisher: TRM Labs
     kind: company
-    retrieved: 2026-11-18
+    published: 2021-06-17
+    retrieved: 2026-11-29
+  trm-series-b:
+    url: https://www.trmlabs.com/post/announcing-our-series-b-fundraise-led-by-tiger-global
+    title: Announcing Our Series B Financing Led By Tiger Global
+    publisher: TRM Labs
+    kind: company
+    published: 2021-12-07
+    retrieved: 2026-11-29
+  trm-series-b-expansion:
+    url: https://www.trmlabs.com/resources/blog/series-b-expansion-led-by-thoma-bravo
+    title: TRM Announces $70 Million Expansion to Series B Led by Thoma Bravo
+    publisher: TRM Labs
+    kind: company
+    published: 2022-11-09
+    retrieved: 2026-11-29
   siliconangle-2026-02:
     url: https://siliconangle.com/2026/02/04/trm-labs-raises-70m-1b-valuation-demand-surges-blockchain-intelligence/
     title: TRM Labs raises $70M at $1B valuation
@@ -152,11 +232,4 @@ sources:
     publisher: TRM Labs
     kind: company
     published: 2026-09-09
-    retrieved: 2026-11-26
-  business-wire-2021-12:
-    url: https://www.businesswire.com/news/home/20211207005367/en/Blockchain-Intelligence-Company-TRM-Labs-Announces-60-million-Series-B-Led-by-Tiger-Global
-    title: Blockchain Intelligence Company TRM Labs Announces 60 million Series B Led by Tiger Global
-    publisher: Business Wire
-    kind: press
-    published: 2021-12-07
     retrieved: 2026-11-26

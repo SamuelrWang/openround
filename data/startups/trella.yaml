@@ -32,6 +32,10 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "note: removed Other 2026-04-28 $42M round (Samuel 2026-11-29): only source was a Google News search; no page found, a search for a 2026 Trella round found only the June 2021 one."
+  - "note: MENAbytes states $42M Series A = $30M equity + $12M debt (Lendable and other institutions); recorded as Series A $30M plus Debt $12M. (https://www.menabytes.com/trella-series-a/)"
+  - "note: 2023 $3.5M investment from Avanz Capital Egypt: page gives no round type or lead; label Other. Previous date 2023-06-13 replaced by 2023-06-12 per Wamda. (https://www.wamda.com/2023/06/logistics-startup-trella-raises-3-5-million-avanz-capital-egypt)"
+  - "note: Pre-seed angels Esther Dyson and Jambu Palaniappan named by MENAbytes not added as investors (no people files confirmed). (https://www.menabytes.com/trella-pre-seed/)"
   - one_liner_truncated
   - needs description
   - "note: Apr 2026 jawlah.co headline ($42M, spelled 'Trela') may be a republication of the June 2021 $42M Series A; treat as unverified. (https://news.google.com/rss/search?q=Trella+Egypt+raises)"
@@ -62,35 +66,44 @@ people:
     confidence: medium
 rounds:
   - round: Other
-    date: 2026-04-28
-    amount_usd_m: 42
-    leads: []
-    investors: []
-    source: menabytes
-    confidence: low
-  - round: Other
-    date: 2023-06-13
+    date: 2023-06-12
     amount_usd_m: 3.5
     leads: []
-    investors: []
-    source: menabytes
-    confidence: medium
+    investors:
+      - avanz-capital-egypt
+    source: wamda-2023-06
+    confidence: high
   - round: Series A
     date: 2021-06-21
-    amount_usd_m: 42
+    amount_usd_m: 30
     leads:
       - maersk-growth
       - raed-ventures
-    investors: []
-    source: menabytes
-    confidence: medium
+    investors:
+      - algebra-ventures
+      - vision-ventures
+      - next-billion-ventures
+      - venture-souq
+      - foundation-ventures
+      - flexport
+    source: menabytes-series-a
+    confidence: high
+  - round: Debt
+    date: 2021-06-21
+    amount_usd_m: 12
+    leads: []
+    investors:
+      - lendable
+    source: menabytes-series-a
+    confidence: high
   - round: Pre-seed
     date: 2019-02-24
     amount_usd_m: 0.6
-    leads: []
+    leads:
+      - algebra-ventures
     investors: []
-    source: menabytes
-    confidence: medium
+    source: menabytes-pre-seed
+    confidence: high
 programs:
   - program: y-combinator
     batch: S19
@@ -115,12 +128,27 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  menabytes:
-    url: https://news.google.com/rss/search?q=Trella+Egypt+raises
-    title: Cairo-based trucking marketplace Trella raises over $600,000 in pre-seed (Google News RSS, 24 Feb 2019)
+  menabytes-pre-seed:
+    url: https://www.menabytes.com/trella-pre-seed/
+    title: Cairo-based trucking marketplace Trella raises over $600,000 in pre-seed to connect shippers with carriers
     publisher: MENAbytes
     kind: press
-    retrieved: 2026-11-18
+    published: 2019-02-24
+    retrieved: 2026-11-29
+  menabytes-series-a:
+    url: https://www.menabytes.com/trella-series-a/
+    title: Egypt's Trella raises $42 million Series A led by Maersk and Raed Ventures
+    publisher: MENAbytes
+    kind: press
+    published: 2021-06-21
+    retrieved: 2026-11-29
+  wamda-2023-06:
+    url: https://www.wamda.com/2023/06/logistics-startup-trella-raises-3-5-million-avanz-capital-egypt
+    title: Logistics startup Trella raises $3.5 million from Avanz Capital Egypt
+    publisher: Wamda
+    kind: press
+    published: 2023-06-12
+    retrieved: 2026-11-29
   forbes-middle-east:
     url: https://www.forbesmiddleeast.com/lists/50-most-funded-startups-2022/trella/
     title: https://www.forbesmiddleeast.com/lists/50-most-funded-startups-2022/trella/

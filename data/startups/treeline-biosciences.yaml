@@ -33,6 +33,10 @@ found_via:
     retrieved: 2026-11-17
 review:
   - wikidata_name_match
+  - "alt: 2025 round date = 2025-09-03 (old source: https://news.google.com/rss/search?q=Treeline+Biosciences+raised); BioSpace press release dated 2025-09-04 used"
+  - "note: 2025 round is described as a Series A extension by the press release; labelled Series A. (https://www.biospace.com/press-releases/treeline-announces-first-clinical-trials-and-secures-200m-in-additional-funding)"
+  - "note: 2024-10-17 $421M round: only the SEC Form D filing date and amount sold ($421.78M, 43 investors) as listed on formds.com; no article could be opened (Endpoints, Labiotech 403). Round label and investors not stated. (https://formds.com/issuers/treeline-biosciences-inc)"
+  - "note: 2022 round labelled Series A by Crunchbase News (article dated 2022-10-17); lead not stated. (https://news.crunchbase.com/health-wellness-biotech/treeline-biosciences-raises-261m/)"
   - "note: Fierce Biotech 2026-06-08 headline: Treeline sees path to public markets via reverse merger with Standard (FirstWord Pharma same date). Possible change in private status; not verified on an opened page. (https://news.google.com/rss/search?q=Treeline+Biosciences+raised)"
   - "note: Round amounts/leads come from headlines only; articles returned 403/404. Investors not named. (https://news.google.com/rss/search?q=Treeline+Biosciences+raised)"
   - "note: Page does not say who led and does not separate new from existing investors. Investor list as the press release gives it. (https://www.biospace.com/press-releases/treeline-announces-first-clinical-trials-and-secures-200m-in-additional-funding)"
@@ -59,7 +63,7 @@ people:
     confidence: high
 rounds:
   - round: Series A
-    date: 2025-09-03
+    date: 2025-09-04
     amount_usd_m: 200
     leads: []
     investors:
@@ -75,22 +79,26 @@ rounds:
       - aisling-capital
       - rock-springs-capital
       - exor
-    source: fierce-biotech-via-google-news-rss-2025-09
-    confidence: medium
+    source: biospace-treeline-2025-09
+    confidence: high
   - round: Other
     date: 2024-10-17
     amount_usd_m: 421
     leads: []
     investors: []
-    source: fierce-biotech-via-google-news-rss-2025-09
-    confidence: medium
-  - round: Other
+    source: formds-treeline
+    confidence: low
+  - round: Series A
     date: 2022-10-17
     amount_usd_m: 261
     leads: []
-    investors: []
-    source: fierce-biotech-via-google-news-rss-2025-09
-    confidence: medium
+    investors:
+      - rock-springs-capital
+      - orbimed
+      - access-industries
+      - arch-venture-partners
+    source: crunchbase-news-treeline-2022
+    confidence: high
 sources:
   treeline-bio:
     url: https://treeline.bio/
@@ -111,13 +119,27 @@ sources:
     publisher: Treeline Biosciences
     kind: company
     retrieved: 2026-11-18
-  fierce-biotech-via-google-news-rss-2025-09:
-    url: https://news.google.com/rss/search?q=Treeline+Biosciences+raised
-    title: Treeline reaps $200M series A extension, plucks first 3 clinical candidates
-    publisher: Fierce Biotech (via Google News RSS)
+  biospace-treeline-2025-09:
+    url: https://www.biospace.com/press-releases/treeline-announces-first-clinical-trials-and-secures-200m-in-additional-funding
+    title: Treeline Announces First Clinical Trials and Secures $200M in Additional Funding
+    publisher: BioSpace
     kind: press
-    published: 2025-09-03
-    retrieved: 2026-11-18
+    published: 2025-09-04
+    retrieved: 2026-11-29
+  formds-treeline:
+    url: https://formds.com/issuers/treeline-biosciences-inc
+    title: Treeline Biosciences, Inc. - fund raising filing
+    publisher: formds.com (SEC Form D listing)
+    kind: registry
+    published: 2024-10-17
+    retrieved: 2026-11-29
+  crunchbase-news-treeline-2022:
+    url: https://news.crunchbase.com/health-wellness-biotech/treeline-biosciences-raises-261m/
+    title: Stealth Biotech Startup Treeline Biosciences Raises $261M
+    publisher: Crunchbase News
+    kind: press
+    published: 2022-10-17
+    retrieved: 2026-11-29
   forge-global:
     url: https://forgeglobal.com/treeline-biosciences_ipo/
     title: https://forgeglobal.com/treeline-biosciences_ipo/
