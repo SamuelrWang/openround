@@ -32,7 +32,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_truncated
-  - "note: Bloomberg headline: valuation $750M; pre/post not stated, left off round. Investors for this round not read. About page lists Ribbit Capital, Thrive Capital, GIC, Notable Capital, Redpoint Ventures as backers (https://www.parafin.com/about). (https://news.google.com/rss/search?q=Parafin+raises)"
+  - "note: Series C release states $750M valuation; pre/post not stated, left off round. (https://www.silicon.co.uk/press-release/parafin-raises-100m-series-c-to-redefine-small-business-financial-services)"
+  - "alt: round label = Other for 2022-08-03 $60M round (old source: https://news.google.com/rss/search?q=Parafin+raises); Parafin blog states Series B. Series C leads were [], now Notable Capital."
   - "note: FinTech Futures (2025-03-26) headlines a $60m 'Series B'; unclear whether same round as this 2022 $60M (https://news.google.com/rss/search?q=Parafin+raises). (https://news.google.com/rss/search?q=Parafin+raises)"
   - "note: No single total-raised statement: ZoomInfo $319M, CB Insights $412M, Clay $520M; 2022 report said $94M total equity after Series B. None used. (https://ibsintelligence.com/ibsi-news/parafin-raises-60m-bringing-its-total-equity-funding-to-94m/)"
 field_sources:
@@ -63,23 +64,25 @@ rounds:
   - round: Series C
     date: 2024-12-17
     amount_usd_m: 100
-    leads: []
-    investors:
+    leads:
       - notable-capital
+    investors:
       - redpoint
       - ribbit-capital
       - thrive-capital
       - gic
-    source: business-wire-bloomberg-via-google-news-2024-12
-    confidence: medium
-  - round: Other
+    source: silicon-uk-series-c
+    confidence: high
+  - round: Series B
     date: 2022-08-03
     amount_usd_m: 60
     leads:
       - gic
-    investors: []
-    source: business-wire-bloomberg-via-google-news-2024-12
-    confidence: medium
+    investors:
+      - thrive-capital
+      - ribbit-capital
+    source: parafin-blog-series-b
+    confidence: high
 sources:
   parafin-com:
     url: https://www.parafin.com/
@@ -99,13 +102,20 @@ sources:
     publisher: Parafin
     kind: company
     retrieved: 2026-11-18
-  business-wire-bloomberg-via-google-news-2024-12:
-    url: https://news.google.com/rss/search?q=Parafin+raises
+  silicon-uk-series-c:
+    url: https://www.silicon.co.uk/press-release/parafin-raises-100m-series-c-to-redefine-small-business-financial-services
     title: Parafin Raises $100M Series C to Redefine Small Business Financial Services
-    publisher: Business Wire / Bloomberg (via Google News)
+    publisher: Silicon UK (press release)
     kind: press
     published: 2024-12-17
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  parafin-blog-series-b:
+    url: https://www.parafin.com/blog/parafin-series-b-financing
+    title: Parafin raises $60MM from GIC for embedded financial services
+    publisher: Parafin
+    kind: company
+    published: 2022-08-03
+    retrieved: 2026-11-29
   entrepreneur-india-2024-12:
     url: https://india.entrepreneur.com/news-and-trends/parafin-secures-usd-100mn-in-series-c-funding-at-usd-750mn/484530
     title: https://india.entrepreneur.com/news-and-trends/parafin-secures-usd-100mn-in-series-c-funding-at-usd-750mn/484530

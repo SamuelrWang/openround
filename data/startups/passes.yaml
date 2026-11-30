@@ -31,6 +31,8 @@ found_via:
 review:
   - wikidata_ambiguous
   - one_liner_truncated
+  - "alt: Seed date = 2023-07-13 (old source: https://news.google.com/rss/search?q=Passes+creator+platform+Lucy+Guo+raises); Refresh Miami article dated 2023-07-12. Fortune (2024-02-28) says seed was 2022; unresolved."
+  - "note: Series A page also names Emma Jens Grede and Alexandra Botez as participants; Emma Grede and Botez have no people file, not added (https://www.passes.com/blog/posts/passes-announces-40m-series-a)"
   - "note: Passes team page says it is based in-person in LA and New York. (https://www.passes.com/team)"
   - "note: Another report cites $49M total ($9M seed + $40M Series A); Passes declined to disclose valuation. (https://fortune.com/2024/02/28/lucy-guo-self-made-millionaire-series-a-passes-creator-economy/)"
 field_sources:
@@ -53,17 +55,27 @@ rounds:
   - round: Series A
     date: 2024-02-28
     amount_usd_m: 40
-    leads: []
-    investors: []
-    source: fortune-2024-02
-    confidence: medium
+    leads:
+      - bond
+    investors:
+      - ramtin-naimi
+      - michael-ovitz
+      - jens-grede
+    source: passes-blog-series-a
+    confidence: high
   - round: Seed
-    date: 2023-07-13
+    date: 2023-07-12
     amount_usd_m: 9
-    leads: []
-    investors: []
-    source: fortune-2024-02
-    confidence: medium
+    leads:
+      - multicoin-capital
+    investors:
+      - florida-funders
+      - anti-fund
+      - craft-ventures
+      - menlo-ventures
+      - 11-11-media
+    source: refresh-miami-seed
+    confidence: high
 sources:
   passes-com:
     url: https://www.passes.com/
@@ -77,13 +89,20 @@ sources:
     publisher: Wikipedia
     kind: database
     retrieved: 2026-11-18
-  fortune-2024-02:
-    url: https://news.google.com/rss/search?q=Passes+creator+platform+Lucy+Guo+raises
-    title: 29-year-old self-made millionaire Lucy Guo wins $40 million Series A (Fortune headline)
-    publisher: Fortune
-    kind: press
+  passes-blog-series-a:
+    url: https://www.passes.com/blog/posts/passes-announces-40m-series-a
+    title: Passes announces $40m Series A
+    publisher: Passes
+    kind: company
     published: 2024-02-28
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  refresh-miami-seed:
+    url: https://refreshmiami.com/passes-pounces-on-9m-to-further-develop-paywall-platform-for-creators/
+    title: Lucy Guo's Passes pounces on $9M to further develop paywall platform for creators
+    publisher: Refresh Miami
+    kind: press
+    published: 2023-07-12
+    retrieved: 2026-11-29
   passes:
     url: https://www.passes.com/team
     title: https://www.passes.com/team

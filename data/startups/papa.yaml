@@ -38,6 +38,9 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "alt: round label = Growth for 2021-04-13 $60M round (old source: https://news.google.com/rss/search?q=Papa+Inc+seniors+raises+Series); TechCrunch states Series C"
+  - "note: Series D lead was 'softbank' in file; HIT Consultant names SoftBank Vision Fund 2. TCG named as Series D participant but not added: existing TCG file identity unconfirmed (https://hitconsultant.net/2021/11/04/papa-senior-companion-platform-funding/)"
+  - "note: Series D valuation $1.4B stated by HIT Consultant without pre/post basis, not recorded on round."
   - "note: Existing record founded 2018 derived from batch S18; YC page states 2017 so 2017 used. (https://www.ycombinator.com/companies/papa)"
   - "note: YC page lists Founded: 2017; record keeps 2018 from the YC batch year. Alternative 2017. (https://www.ycombinator.com/companies/papa)"
   - "alt: founded = 2018 (https://www.ycombinator.com/companies/papa)"
@@ -60,33 +63,49 @@ rounds:
     date: 2021-11-04
     amount_usd_m: 150
     leads:
-      - softbank
-    investors: []
-    source: pr-newswire-2019-10
-    confidence: medium
-  - round: Growth
+      - softbank-vision-fund-2
+    investors:
+      - tiger-global
+      - canaan-partners
+      - initialized-capital
+      - seven-seven-six
+    source: hitconsultant-series-d
+    confidence: high
+  - round: Series C
     date: 2021-04-13
     amount_usd_m: 60
     leads:
       - tiger-global
     investors: []
-    source: pr-newswire-2019-10
-    confidence: medium
+    source: techcrunch-series-c
+    confidence: high
   - round: Series B
     date: 2020-09-22
     amount_usd_m: 18
     leads:
       - comcast-ventures
-    investors: []
-    source: pr-newswire-2019-10
-    confidence: medium
+    investors:
+      - canaan-partners
+      - initialized-capital
+      - sound-ventures
+      - pivotal-ventures
+      - magnify-ventures
+      - scott-belsky
+      - operator-partners
+    source: crunchbase-news-series-b
+    confidence: high
   - round: Series A
     date: 2019-10-09
     amount_usd_m: 10
-    leads: []
-    investors: []
+    leads:
+      - canaan-partners
+    investors:
+      - pivotal-ventures
+      - initialized-capital
+      - y-combinator
+      - sound-ventures
     source: pr-newswire-2019-10
-    confidence: medium
+    confidence: high
 programs:
   - program: y-combinator
     batch: S18
@@ -107,12 +126,33 @@ sources:
     kind: database
     retrieved: 2026-11-18
   pr-newswire-2019-10:
-    url: https://news.google.com/rss/search?q=Papa+Inc+seniors+raises+Series
-    title: Papa Series A $10M
+    url: https://prnewswire.com/news-releases/papa-announces-10-million-series-a-round-and-partnerships-with-large-health-insurance-plans-to-curb-loneliness-and-social-isolation-in-seniors-300934454.html
+    title: Papa announces $10 million Series A round and partnerships with large health insurance plans to curb loneliness and social isolation in seniors
     publisher: PR Newswire
     kind: press
     published: 2019-10-09
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  crunchbase-news-series-b:
+    url: https://news.crunchbase.com/startups/papa-secures-18m-series-b-to-connect-older-adults-with-companions/
+    title: Papa Secures $18M Series B To Connect Older Adults With Companions
+    publisher: Crunchbase News
+    kind: press
+    published: 2020-09-22
+    retrieved: 2026-11-29
+  techcrunch-series-c:
+    url: https://techcrunch.com/2021/04/13/2137375
+    title: "Elder tech company, Papa, raises $60M Led by Tiger Global"
+    publisher: TechCrunch
+    kind: press
+    published: 2021-04-13
+    retrieved: 2026-11-29
+  hitconsultant-series-d:
+    url: https://hitconsultant.net/2021/11/04/papa-senior-companion-platform-funding/
+    title: Senior Companion Platform Papa Raises $150M at $1.4B Valuation
+    publisher: HIT Consultant
+    kind: press
+    published: 2021-11-04
+    retrieved: 2026-11-29
   medcity-news:
     url: https://medcitynews.com/2021/11/senior-care-startup-papa-valued-at-1-4b/
     title: https://medcitynews.com/2021/11/senior-care-startup-papa-valued-at-1-4b/

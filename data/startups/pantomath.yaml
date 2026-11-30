@@ -32,6 +32,7 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "note: Series A round source was a Google News search (https://news.google.com/rss/search?q=Pantomath+data+operations+raises), replaced with opened SiliconANGLE articles; 'Epic Ventures' named as participant in both rounds but not added: existing data/investors/epic-ventures.yaml is a Salt Lake City firm, identity not confirmed."
   - "note: Founded year is launch year per article; Series A headline dated Oct 2023. (https://pulse2.com/pantomath-30-million-series-b-raised/)"
   - "note: ZoomInfo lists $44M across two rounds. (https://www.zoominfo.com/financial/pantomath-inc/1316191066)"
 field_sources:
@@ -58,17 +59,23 @@ rounds:
     amount_usd_m: 30
     leads:
       - general-catalyst
-    investors: []
-    source: business-wire
-    confidence: medium
+    investors:
+      - sierra-ventures
+      - bowery-capital
+      - hitachi-ventures
+      - cintrifuse-capital
+      - foster-ventures
+    source: siliconangle-series-b
+    confidence: high
   - round: Series A
     date: 2023-10-16
     amount_usd_m: 14
     leads:
       - sierra-ventures
-    investors: []
-    source: business-wire
-    confidence: medium
+    investors:
+      - bowery-capital
+    source: siliconangle-series-a
+    confidence: high
 sources:
   pantomath-com:
     url: https://www.pantomath.com/
@@ -82,12 +89,20 @@ sources:
     publisher: Pulse 2.0
     kind: press
     retrieved: 2026-11-18
-  business-wire:
-    url: https://news.google.com/rss/search?q=Pantomath+data+operations+raises
-    title: Pantomath Raises $14 Million in Series A Led by Sierra Ventures
-    publisher: Business Wire
+  siliconangle-series-b:
+    url: https://siliconangle.com/2025/08/04/automated-data-operations-platform-raises-30m-pantomath-led-general-catalyst/
+    title: Automated data operations platform Pantomath raises $30M led by General Catalyst
+    publisher: SiliconANGLE
     kind: press
-    retrieved: 2026-11-18
+    published: 2025-08-04
+    retrieved: 2026-11-29
+  siliconangle-series-a:
+    url: https://siliconangle.com/2023/10/16/pantomath-bags-14m-funding-expand-data-observability-platform/
+    title: Pantomath bags $14M in funding to expand its data observability platform
+    publisher: SiliconANGLE
+    kind: press
+    published: 2023-10-16
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/pantomath
     title: https://www.cbinsights.com/company/pantomath

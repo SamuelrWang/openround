@@ -32,7 +32,8 @@ found_via:
     url: https://menlovc.com/portfolio/
     retrieved: 2026-11-17
 review:
-  - "note: Founding year not found on opened pages. (https://news.google.com/rss/search?q=Particle+Health+raises+Series)"
+  - "note: Founding year not found on opened pages."
+  - "note: Added Series B 2022-07-12 $25M led by Canvas Ventures (page opened: https://hitconsultant.net/2022/07/12/particle-health-health-data-exchange-api-platform). Dec 2024 $10M page names no investors, no round label, so leads and investors stay empty."
   - "note: Founders, founding year, HQ not found on pages opened. (https://www.particlehealth.com/)"
   - "note: Founding year 2018 from search summary of profiles (Jan 22 2018, founders Dan Horbatt and Troy Bannister); direct page not opened. (https://clay.com/dossier/particle-health-funding)"
   - "note: No 2025-2026 round confirmed; Dec 2024 $10M from existing investors already recorded. A Simplify Jobs page mentions June 2026 funding from existing investors, unconfirmed. (https://simplify.jobs/c/Particle-Health)"
@@ -69,16 +70,30 @@ rounds:
     amount_usd_m: 10
     leads: []
     investors: []
-    source: pr-newswire-2020-04
+    source: ground-news-2024-12
     confidence: medium
+  - round: Series B
+    date: 2022-07-12
+    amount_usd_m: 25
+    leads:
+      - canvas-ventures
+    investors:
+      - menlo-ventures
+      - story-ventures
+      - pruven-capital
+    source: hitconsultant-2022-07
+    confidence: high
   - round: Series A
     date: 2020-04-28
     amount_usd_m: 12
     leads:
       - menlo-ventures
-    investors: []
+    investors:
+      - collaborative-fund
+      - story-ventures
+      - company-ventures
     source: pr-newswire-2020-04
-    confidence: medium
+    confidence: high
 sources:
   particlehealth-com:
     url: https://www.particlehealth.com/
@@ -87,12 +102,26 @@ sources:
     kind: company
     retrieved: 2026-11-18
   pr-newswire-2020-04:
-    url: https://news.google.com/rss/search?q=Particle+Health+raises+Series
+    url: https://prnewswire.com/news-releases/particle-health-raises-12m-series-a-led-by-menlo-ventures-301048397.html
     title: Particle Health Raises $12M Series A led by Menlo Ventures
     publisher: PR Newswire
     kind: press
     published: 2020-04-28
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  hitconsultant-2022-07:
+    url: https://hitconsultant.net/2022/07/12/particle-health-health-data-exchange-api-platform
+    title: Particle Health Raises $25M to Scale Health Data Exchange API Platform
+    publisher: HIT Consultant
+    kind: press
+    published: 2022-07-12
+    retrieved: 2026-11-29
+  ground-news-2024-12:
+    url: https://ground.news/article/scoop-particle-health-lands-10-million-in-funding-after-lobbing-antitrust-lawsuit-against-medical-records-giant-epic
+    title: "Scoop: Particle Health lands $10 million in funding after lobbing antitrust lawsuit against medical records giant Epic"
+    publisher: Ground News (Business Insider)
+    kind: press
+    published: 2024-12-10
+    retrieved: 2026-11-29
   citybiz-via-google-news:
     url: https://news.google.com/rss/search?q=Particle+Health+founded+founder+CEO
     title: https://news.google.com/rss/search?q=Particle+Health+founded+founder+CEO

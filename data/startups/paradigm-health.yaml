@@ -35,6 +35,9 @@ found_via:
 review:
   - category_unsure
   - one_liner_truncated
+  - "alt: Series A date = 2023-01-25 (old source: https://fiercehealthcare.com/health-tech/tech-startup-paradigm-lands-203m-get-more-patients-clinical-research-accelerate-drug); HIT Consultant article is dated 2023-01-27"
+  - "note: removed Other 2023-01-27 $203M round (Samuel 2026-11-29): duplicate of the Series A launch round, same amount and article."
+  - "note: Series B 2025-12-04 $78M was sourced to the 2023 launch article; re-sourced to opened Dec 2025 release (leads were [], now ARCH Venture Partners)."
   - "note: Clinical Trials Arena headline (2025-12-05) calls it ARCH-backed. Same Dec 2025 announcement: acquired Flatiron Health's clinical research business. Investors beyond ARCH and founding year not seen. (https://news.google.com/rss/search?q=Paradigm+Health+clinical+trial+raises)"
   - "note: One source lists founding year 2021; not set (no URL for the statement). (https://www.mobihealthnews.com/news/paradigm-launches-203m-funding-round-expand-clinical-trial-access)"
   - "note: Launched publicly 25 Jan 2023 with $203M Series A; conceived by ARCH, co-incubated by ARCH and General Catalyst. Launch coverage calls Thoelke CEO; later releases call him Founder and CEO. (https://medcitynews.com/2023/01/paradigm-launches-with-203m-to-transform-clinical-trial-recruitment/)"
@@ -58,21 +61,20 @@ rounds:
   - round: Series B
     date: 2025-12-04
     amount_usd_m: 78
-    leads: []
-    investors:
+    leads:
       - arch-venture-partners
+    investors:
       - dfj-growth
-    source: mobihealthnews-2023-01
-    confidence: medium
-  - round: Other
-    date: 2023-01-27
-    amount_usd_m: 203
-    leads: []
-    investors: []
-    source: mobihealthnews-2023-01
-    confidence: medium
+      - general-catalyst
+      - gv
+      - f-prime-capital
+      - lux-capital
+      - mubadala-capital
+      - brightedge
+    source: webull-series-b
+    confidence: high
   - round: Series A
-    date: 2023-01-25
+    date: 2023-01-27
     amount_usd_m: 203
     leads:
       - arch-venture-partners
@@ -84,8 +86,8 @@ rounds:
       - mubadala-capital
       - magnetic-ventures
       - brightedge
-    source: fierce-healthcare
-    confidence: medium
+    source: hitconsultant-series-a
+    confidence: high
 sources:
   paradigmhealth-ai:
     url: https://www.paradigmhealth.ai/
@@ -99,19 +101,20 @@ sources:
     publisher: Paradigm Health
     kind: company
     retrieved: 2026-11-18
-  mobihealthnews-2023-01:
-    url: https://news.google.com/rss/search?q=Paradigm+Health+clinical+trial+raises
-    title: Paradigm launches with $203M funding round to expand clinical trial access
-    publisher: MobiHealthNews
+  webull-series-b:
+    url: https://www.webull.com/news/13968293338522624
+    title: Paradigm Health Raises $78 Million Series B to Make Clinical Trials Part of Routine Care Across the U.S. and Globally
+    publisher: Webull (newswire repost)
+    kind: press
+    published: 2025-12-04
+    retrieved: 2026-11-29
+  hitconsultant-series-a:
+    url: https://hitconsultant.net/2023/01/27/paradigm-launches-with-203m-to-improve-clinical-research-access
+    title: Paradigm Launches with $203M to Improve Clinical Research Access
+    publisher: HIT Consultant
     kind: press
     published: 2023-01-27
-    retrieved: 2026-11-18
-  fierce-healthcare:
-    url: https://fiercehealthcare.com/health-tech/tech-startup-paradigm-lands-203m-get-more-patients-clinical-research-accelerate-drug
-    title: Tech startup Paradigm lands $203M
-    publisher: Fierce Healthcare
-    kind: press
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/paradigm-7/financials
     title: https://www.cbinsights.com/company/paradigm-7/financials

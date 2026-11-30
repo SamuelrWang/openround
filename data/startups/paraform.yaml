@@ -35,6 +35,9 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "note: TechCrunch names 'Evan Moore, a DoorDash co-founder' as seed investor; not added, existing data/people/evan-moore.yaml (Kindred, Opendoor alum) identity not confirmed as the same person."
+  - "note: Series B date 2026-03-18 is from Paraform's own blog (https://paraform.com/blog/series-b), which states lead and investors but not the amount; $40M amount from The SaaS News (https://www.thesaasnews.com/news/paraform-raises-40-million-in-series-b/); Axios page 403."
+  - "note: Series A and seed sources were Google News search URLs, replaced with opened Paraform blog and TechCrunch pages. Business Wire Series A release (not opened) mentions DST Global; not added."
   - "note: $40M amount from Axios headline 2026-03-18 'Paraform raises $40M for automated recruiting' (Forbes same day); Pulse 2.0 gives round and total only. (https://news.google.com/rss/search?q=Paraform+recruiting+raises)"
   - "note: Founders not named on about page. Mar 2026: Pulse 2.0 reports $65M, Axios $40M; relation unclear. (https://news.google.com/rss/search?q=paraform+recruiting+founders+raised)"
   - "note: Page gives no round size; $40M per Axios. (https://www.axios.com/pro/all-deals/2026/03/18/paraform-ai-recruiting-series-b)"
@@ -68,23 +71,28 @@ rounds:
       - felicis
       - a-capital
       - liquid2
-    source: pulse-2-0-2026-03
+    source: thesaasnews-series-b
     confidence: medium
   - round: Series A
     date: 2025-06-24
     amount_usd_m: 20
     leads:
       - felicis
-    investors: []
-    source: techcrunch-2024-04
-    confidence: medium
+    investors:
+      - a-capital
+      - bond
+      - liquid2
+    source: paraform-blog-series-a
+    confidence: high
   - round: Seed
     date: 2024-04-15
     amount_usd_m: 3.6
-    leads: []
-    investors: []
+    leads:
+      - a-capital
+    investors:
+      - primer-sazze-partners
     source: techcrunch-2024-04
-    confidence: medium
+    confidence: high
 sources:
   paraform-com:
     url: https://www.paraform.com/
@@ -106,12 +114,26 @@ sources:
     kind: company
     retrieved: 2026-11-18
   techcrunch-2024-04:
-    url: https://news.google.com/rss/search?q=Paraform+recruiting+raises
+    url: https://techcrunch.com/2024/04/15/paraform-a-recruiting-platform-that-connects-recruiters-and-startups-raises-funding
     title: Paraform raises $3.6M seed round to connect startups with recruiter networks
     publisher: TechCrunch
     kind: press
     published: 2024-04-15
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  paraform-blog-series-a:
+    url: https://www.paraform.com/blog/Series-A-Announcement
+    title: Announcing Paraform's $20M Series A
+    publisher: Paraform
+    kind: company
+    published: 2025-06-24
+    retrieved: 2026-11-29
+  thesaasnews-series-b:
+    url: https://www.thesaasnews.com/news/paraform-raises-40-million-in-series-b/
+    title: Paraform Raises $40 Million in Series B
+    publisher: The SaaS News
+    kind: press
+    published: 2026-03-22
+    retrieved: 2026-11-29
   scale-venture-partners:
     url: https://www.scalevp.com/blog/hire-on-easy-mode-announcing-our-investment-in-paraform
     title: https://www.scalevp.com/blog/hire-on-easy-mode-announcing-our-investment-in-paraform
