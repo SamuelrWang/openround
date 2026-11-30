@@ -34,6 +34,8 @@ review:
   - "note: HQ Cologne per most sources. (https://www.boersen-zeitung.de/english/naroiq-fund-market-infrastructure-of-future)"
   - "note: Founded year not found. Seed $6.5M per Finance Magnates. (https://www.financemagnates.com/fintech/german-fintech-naroiq-closes-65m-seed-round-to-take-on-us-etf-giants/amp)"
   - "note: The existing 'Other' round dated 2025-06-18 is the same event as the $6.5M Seed (EU-Startups: EUR 5.8M; BeBeez: EUR 5.85M; Finance Magnates $6.5M); no separate amount for it. Pre-seed was EUR 2.7M (~$3M) per EU-Startups 2024-03-14. (https://bebeez.eu/2025/06/18/german-fintech-startup-naroiq-raises-e5-8-million-to-establish-european-fund-infrastructure/)"
+  - "note: removed duplicate Other 2025-06-18 round with no amount (Samuel 2026-11-29): same event as the Seed; only source was a Google News search."
+  - "note: Seed investors 14peaks-capital, angel-invest, discovery-ventures removed: Finance Magnates names only Magnetic (lead), Redstone and General Catalyst. Pre-seed Tech.eu names La Famiglia and Discovery Ventures as leads, plus Angel Invest and Robin Capital."
 field_sources:
   description: naroiq-com
   links.careers: naroiq-com
@@ -47,12 +49,6 @@ people:
     source: naroiq-com
     confidence: high
 rounds:
-  - round: Other
-    date: 2025-06-18
-    leads: []
-    investors: []
-    source: eu-startups-2025-06
-    confidence: medium
   - round: Seed
     date: 2025-06-18
     amount_usd_m: 6.5
@@ -60,21 +56,20 @@ rounds:
       - magnetic-2
     investors:
       - redstone
-      - 14peaks-capital
-      - angel-invest
       - general-catalyst
-      - discovery-ventures
     source: finance-magnates
-    confidence: medium
+    confidence: high
   - round: Pre-seed
     date: 2024-03-14
     amount_usd_m: 3
     leads:
       - la-famiglia
       - discovery-ventures
-    investors: []
+    investors:
+      - angel-invest
+      - robin-capital
     source: tech-eu
-    confidence: medium
+    confidence: high
 sources:
   naroiq-com:
     url: https://www.naroiq.com/
@@ -82,19 +77,13 @@ sources:
     publisher: naroiq.com
     kind: company
     retrieved: 2026-11-18
-  eu-startups-2025-06:
-    url: https://news.google.com/rss/search?q=NaroIQ+ETF+raises
-    title: German FinTech startup NaroIQ raises €5.8 million to establish European fund infrastructure
-    publisher: EU-Startups
-    kind: press
-    published: 2025-06-18
-    retrieved: 2026-11-18
   finance-magnates:
     url: https://www.financemagnates.com/fintech/german-fintech-naroiq-closes-65m-seed-round-to-take-on-us-etf-giants/
-    title: https://www.financemagnates.com/fintech/german-fintech-naroiq-closes-65m-seed-round-to-take-on-us-etf-giants/
+    title: German Fintech NaroIQ Closes $6.5M Seed Round to Take On US ETF Giants
     publisher: Finance Magnates
     kind: press
-    retrieved: 2026-11-18
+    published: 2025-06-18
+    retrieved: 2026-11-29
   boersen-zeitung:
     url: https://www.boersen-zeitung.de/english/naroiq-fund-market-infrastructure-of-future
     title: https://www.boersen-zeitung.de/english/naroiq-fund-market-infrastructure-of-future

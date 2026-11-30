@@ -41,6 +41,8 @@ review:
   - "note: Credit financing, not equity; lender not named in feed. (https://news.google.com/rss/search?q=NALA+money+transfer+raises+Series)"
   - "note: YC page lists founded 2022 but also a Winter 2019 batch; existing record used 2019 from batch. Chose the page's stated founded year. (https://www.ycombinator.com/companies/nala)"
   - "note: Total raised ambiguous: search snippet of Tech Funding News says total equity funding $50M; CB Insights lists $50M over 5 rounds. Rounds on record sum higher (10+40 equity plus 50 debt). No valuation disclosed in any source seen. (https://www.cbinsights.com/company/nala-4/financials)"
+  - "note: Debt round: Tech Funding News says up to $50M credit facility from Liquidity through Mars Growth Capital, initial commitment $25M, scaling with volumes."
+  - "note: Series A: Tech.eu says led by Lauren Kolodny of Acrew Capital; also names an unnamed Klarna founder as individual investor, not recorded. Seed: Tech.eu-era angels and early Revolut/TransferWise employees (unnamed) not recorded."
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -59,23 +61,41 @@ rounds:
     date: 2026-05-28
     amount_usd_m: 50
     leads: []
-    investors: []
-    source: ff-news-2022-01
-    confidence: medium
+    investors:
+      - liquidity
+      - mars-growth-capital
+    source: tech-funding-news
+    confidence: high
   - round: Series A
     date: 2024-07-09
     amount_usd_m: 40
-    leads: []
-    investors: []
-    source: ff-news-2022-01
-    confidence: medium
+    leads:
+      - acrew-capital
+    investors:
+      - dst-global
+      - amplo
+      - norrsken22
+      - hof-capital
+      - ryan-king
+      - vladimir-tenev
+    source: tech-eu-2024-07
+    confidence: high
   - round: Seed
     date: 2022-01-27
     amount_usd_m: 10
-    leads: []
-    investors: []
-    source: ff-news-2022-01
-    confidence: medium
+    leads:
+      - amplo
+    investors:
+      - accel
+      - bessemer-venture-partners
+      - dfs-lab
+      - jonas-templestein
+      - vladimir-tenev
+      - alex-bouaziz
+      - laura-spiekerman
+      - peeyush-ranjan
+    source: techcrunch-2022-01
+    confidence: high
 programs:
   - program: y-combinator
     batch: W19
@@ -100,13 +120,20 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  ff-news-2022-01:
-    url: https://news.google.com/rss/search?q=NALA+money+transfer+raises+Series
-    title: NALA $10M raise (FF News, 2022-01-27)
-    publisher: FF News
+  techcrunch-2022-01:
+    url: https://techcrunch.com/2022/01/27/tanzanian-fintech-nala-raises-10m-seed-to-build-revolut-for-africa/
+    title: Tanzanian fintech NALA raises $10M seed to build Revolut for Africa
+    publisher: TechCrunch
     kind: press
     published: 2022-01-27
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  tech-eu-2024-07:
+    url: https://tech.eu/2024/07/09/nala-raises-40m/
+    title: NALA raises $40M to improve payments in Africa and beyond
+    publisher: Tech.eu
+    kind: press
+    published: 2024-07-09
+    retrieved: 2026-11-29
   tech-funding-news:
     url: https://techfundingnews.com/4-yc-rejections-and-a-government-shutdown-couldnt-stop-this-tanzanian-founder-nala-just-snaps-50m-to-build-stablecoin-rails-connecting-emerging-markets-to-the-world/
     title: https://techfundingnews.com/4-yc-rejections-and-a-government-shutdown-couldnt-stop-this-tanzanian-founder-nala-just-snaps-50m-to-build-stablecoin-rails-connecting-emerging-markets-to-the-world/

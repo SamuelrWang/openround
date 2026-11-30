@@ -49,6 +49,8 @@ review:
   - "note: The Block reports fresh funding at $750M valuation (basis not stated). (https://www.theblock.co/amp/post/127747/data-startup-nansen-secures-fresh-funding-at-750-million-valuation)"
   - "note: Founding year sources differ: late 2019 (Cointelegraph) vs 2020 (site, already recorded). (https://cointelegraph.com/news/man-and-machine-nansen-s-analytics-slowly-labeling-worldwide-wallets)"
   - "note: Valuation basis not stated; Silicon Valley Investclub lists $1B (Sep 2022) without a primary source. (https://siliconvalleyinvestclub.com/companies/nansen/)"
+  - "alt: Seed date = 2021 (old source: https://www.nansen.ai/post/nansen-raises-1-2m-seed-round); Nansen post is dated Oct 27, 2020. Series A date = 2021 (old); The Block dated June 29, 2021."
+  - "note: Angel investors named by Nansen seed and Series B posts (e.g. Cristobal Conde, Adam White, Ryan Rabaglia, Prabhakar Reddy, Kevin Hu) not recorded; no people files created."
 field_sources:
   description: nansen
   founded: nansen
@@ -79,32 +81,48 @@ rounds:
   - round: Series B
     date: 2021-12-16
     amount_usd_m: 75
-    leads: []
-    investors:
+    leads:
       - accel
+    investors:
       - gic
       - andreessen-horowitz
       - tiger-global
       - scb-10x
-    source: globenewswire-2021-12
-    confidence: medium
+      - amplify-partners
+      - l1-digital
+      - skyfall-ventures
+      - folius-ventures
+      - old-fashion-research
+    source: nansen-series-b-2021-12
+    confidence: high
+  - round: Series A
+    date: 2021-06-29
+    amount_usd_m: 12
+    leads:
+      - andreessen-horowitz
+    investors:
+      - skyfall-ventures
+      - coinbase-ventures
+      - imtoken
+      - mechanism-capital
+      - qcp
+    source: the-block-2021
+    confidence: high
   - round: Seed
-    date: "2021"
+    date: 2020-10-27
     amount_usd_m: 1.2
     leads:
       - mechanism-capital
       - skyfall-ventures
-    investors: []
+    investors:
+      - robot-ventures
+      - fabric-ventures
+      - sparq
+      - volt-capital
+      - ctf-capital
+      - blockrock-capital
     source: nansen-2021
     confidence: high
-  - round: Series A
-    date: "2021"
-    amount_usd_m: 12
-    leads:
-      - andreessen-horowitz
-    investors: []
-    source: the-block-2021
-    confidence: medium
 sources:
   nansen-ai:
     url: https://nansen.ai/
@@ -118,13 +136,13 @@ sources:
     publisher: Nansen
     kind: company
     retrieved: 2026-11-18
-  globenewswire-2021-12:
-    url: https://news.google.com/rss/search?q=Nansen+blockchain+analytics+raised
-    title: Blockchain Analytics Firm Nansen Raises $75M Series B Led
-    publisher: GlobeNewswire
-    kind: press
+  nansen-series-b-2021-12:
+    url: https://www.nansen.ai/post/nansen-raises-75-million-in-series-b-funding
+    title: Nansen Raises $75 Million in Series B Funding
+    publisher: Nansen
+    kind: company
     published: 2021-12-16
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   nansen-2:
     url: https://www.nansen.ai/post/four-team-memebers-join-nansen
     title: https://www.nansen.ai/post/four-team-memebers-join-nansen
@@ -136,15 +154,15 @@ sources:
     title: Nansen Raises $1.2m Seed Round
     publisher: Nansen
     kind: company
-    published: "2021"
-    retrieved: 2026-11-18
+    published: 2020-10-27
+    retrieved: 2026-11-29
   the-block-2021:
     url: https://www.theblock.co/linked/109959/blockchain-data-nansen-12-million-series-a-a16z
     title: Blockchain data tracer Nansen raises $12 million in Series A led by a16z
     publisher: The Block
     kind: press
-    published: "2021"
-    retrieved: 2026-11-18
+    published: 2021-06-29
+    retrieved: 2026-11-29
   the-block:
     url: https://theblock.co/news/business/2021-12-16-data-startup-nansen-secures-fresh-funding-at-750-million-valuation-127747
     title: https://theblock.co/news/business/2021-12-16-data-startup-nansen-secures-fresh-funding-at-750-million-valuation-127747

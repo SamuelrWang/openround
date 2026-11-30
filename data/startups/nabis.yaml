@@ -35,6 +35,9 @@ review:
   - "note: Business Insider 2021-07-01 headline reports $23M raised by former Microsoft and Facebook engineers; Nabis not named in feed, not recorded. (https://news.google.com/rss/search?q=Nabis+cannabis+raised)"
   - "note: Existing record has founded 2019 (batch year); YC page states 2018. (https://www.ycombinator.com/companies/nabis)"
   - "note: Totals conflict: CB Insights $33.4M, Caplight $47.75M, Arc $44M, Wellfound $15.8M. Valuation only third-party estimates (Dealroom $50-100M range); not recorded. (https://www.cbinsights.com/company/nabis/financials)"
+  - "alt: Series A date = 2020-11-04 (old source: https://news.google.com/rss/search?q=Nabis+cannabis+raised); TechCrunch dated 2020-10-15. Label was Other; TechCrunch says Series A. Seed label was Other, press release says seed round."
+  - "note: Series A TechCrunch names no lead. Seed press release also names Jeremy Gardner, Scott Robinson and Y Combinator alumni as investors; not added (no people files)."
+  - "note: added Series B 2021-07-07 $23M (FreightWaves), previously missing from rounds."
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -48,20 +51,41 @@ people:
     source: y-combinator
     confidence: medium
 rounds:
-  - round: Other
-    date: 2020-11-04
+  - round: Series B
+    date: 2021-07-07
+    amount_usd_m: 23
+    leads:
+      - liquid2
+      - fjlabs
+      - stanley-tang
+    investors:
+      - silverleaf-venture-partners
+      - artemis-growth-partners
+    source: freightwaves
+    confidence: high
+  - round: Series A
+    date: 2020-10-15
     amount_usd_m: 5
     leads: []
-    investors: []
-    source: forbes-2020-11
-    confidence: medium
-  - round: Other
+    investors:
+      - y-combinator
+      - stanley-tang
+      - paul-buchheit
+      - justin-kan
+      - babel-ventures
+      - liquid2
+      - soma-capital
+    source: techcrunch-2020-10
+    confidence: high
+  - round: Seed
     date: 2018-10-01
     amount_usd_m: 1.25
     leads: []
-    investors: []
-    source: forbes-2020-11
-    confidence: medium
+    investors:
+      - babel-ventures
+      - cannaangels
+    source: nabis-press-2018-10
+    confidence: high
 programs:
   - program: y-combinator
     batch: W19
@@ -86,16 +110,24 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  forbes-2020-11:
-    url: https://news.google.com/rss/search?q=Nabis+cannabis+raised
-    title: Nabis Raises $5 Million To Take The Cannabis Industry To A New High
-    publisher: Forbes
+  techcrunch-2020-10:
+    url: https://techcrunch.com/2020/10/15/nabis-raises-5m-series-a-to-grow-its-cannabis-distribution-platform/
+    title: Nabis raises $5m Series A to grow its cannabis distribution platform
+    publisher: TechCrunch
     kind: press
-    published: 2020-11-04
-    retrieved: 2026-11-18
+    published: 2020-10-15
+    retrieved: 2026-11-29
+  nabis-press-2018-10:
+    url: https://www.nabis.com/press-release/california-cannabis-distributor-nabis-raises-1-25-million
+    title: California Cannabis Distributor Nabis Raises $1.25 Million
+    publisher: Nabis
+    kind: company
+    published: 2018-10-01
+    retrieved: 2026-11-29
   freightwaves:
     url: https://www.freightwaves.com/news/nabis-diversifies-cannabis-brands-with-23m-raise-for-distributor-marketplace
-    title: https://www.freightwaves.com/news/nabis-diversifies-cannabis-brands-with-23m-raise-for-distributor-marketplace
+    title: Nabis diversifies cannabis brands with $23M raise for distributor marketplace
     publisher: FreightWaves
     kind: press
-    retrieved: 2026-11-26
+    published: 2021-07-07
+    retrieved: 2026-11-29

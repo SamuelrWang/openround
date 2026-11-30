@@ -40,6 +40,15 @@ review:
   - "note: Search for a March 2026 $150M round found only the Nov 2021 Series C; existing 2026-03-19 round in data not re-verified. Valuation basis (pre/post) not confirmed from snippet. (https://www.coindesk.com/business/2021/11/04/a16z-leads-150m-round-for-nft-game-platform-mythical-games-at-125b-valuation/)"
   - "note: Founder lists differ by source (also Cameron Thacker, Chris Downs per Patsnap). HQ: Employbl says Thousand Oaks, VCBacked Sherman Oaks; CB Insights and BuiltIn Los Angeles used. (https://discovery.patsnap.com/company/mythical-games/)"
   - "note: 2025-10-13 Series D: Eightco, ARK Invest and World Foundation invested; amount not disclosed in any source found. (https://seekingalpha.com/news/4503584-eightco-invests-in-mythical-games-series-d-financing)"
+  - "note: removed Other 2026-03-19 $150M round (Samuel 2026-11-29): only source was a Google News search, no opened page confirmed it (the $150M round found is the Nov 2021 Series C)."
+  - "note: removed duplicate Other 2021-11-04 $150M round (Samuel 2026-11-29): same raise as the Series C, only source was a Google News search."
+  - "note: 2021-11-04 Series C valuation $1.25B dropped from the round: CoinDesk page does not say pre or post (old valuation_basis = post, old source: https://www.businesswire.com/news/home/20211104005468/en/Mythical-Games-Raises-150M-in-Series-C-Funding-Led-by-Andreessen-Horowitz-at-1.25B-Valuation, page returned 403 this run)."
+  - "alt: Series C investors binance-labs, ftx-ventures = binance, ftx (CoinDesk names Binance and FTX; old source: Business Wire release, 403 this run)."
+  - "note: 2023-06-27 $37M labelled Series C (CoinDesk: first part of a Series C extension; other outlets call it C1). Signum Growth, named by CoinDesk, left off: no matching investor file (signum-capital not confirmed same firm)."
+  - "note: 2019-11-20 $19M round: The Block gives no series label. Stuck Capital and Avon Ventures (named by The Block) left off: not matched to an investor file."
+  - "note: 2021-06-09 Series B: Decrypt names Stuck Capital as previous investor, left off (name not matched to an investor file). Old Other round listed gary-vee and galaxy as investors; Decrypt names VaynerFund and Galaxy Digital."
+  - "note: 2025-10-13 Series D: DL News (PR Newswire release) says round led by ARK Invest and World Foundation; amount not disclosed."
+  - "alt: 2019 round date = 2019-11-21 (old source: https://news.google.com/rss/search?q=Mythical+Games+raised)"
 field_sources:
   total_raised_usd_m: getlatka-via-google-news-2025-09
   description: mythical-games
@@ -67,65 +76,70 @@ people:
     source: hackernoon
     confidence: medium
 rounds:
-  - round: Other
-    date: 2026-03-19
-    amount_usd_m: 150
-    leads: []
-    investors: []
-    source: getlatka-via-google-news-2025-09
-    confidence: medium
-  - round: Other
+  - round: Series D
     date: 2025-10-13
-    leads: []
+    leads:
+      - ark-invest
+      - world-foundation
     investors:
       - eightco-holdings
-    source: pr-newswire-via-google-news-2025-10
-    confidence: medium
-  - round: Other
+    source: dlnews-eightco-2025-10
+    confidence: high
+  - round: Series C
     date: 2023-06-27
     amount_usd_m: 37
-    leads: []
-    investors: []
-    source: getlatka-via-google-news-2025-09
-    confidence: medium
-  - round: Other
-    date: 2021-11-04
-    amount_usd_m: 150
-    leads: []
-    investors: []
-    source: getlatka-via-google-news-2025-09
-    confidence: medium
+    leads:
+      - scytale-digital
+    investors:
+      - ark-invest
+      - andreessen-horowitz
+      - animoca-brands
+      - proof-vc
+      - stanford-athletics
+      - moonpay-2
+      - westcap
+      - gaingels
+      - struck-capital
+    source: coindesk-2023-06
+    confidence: high
   - round: Series C
     date: 2021-11-04
     amount_usd_m: 150
-    valuation_usd_m: 1250
-    valuation_basis: post
     leads:
       - andreessen-horowitz
     investors:
-      - binance-labs
-      - ftx-ventures
+      - binance
+      - ftx
       - d1-capital
       - redbird-capital
       - the-raine-group
-    source: business-wire-2021-11
+      - galaxy-interactive
+    source: coindesk-2021-11
     confidence: high
-  - round: Other
+  - round: Series B
     date: 2021-06-09
     amount_usd_m: 75
-    leads: []
+    leads:
+      - westcap
     investors:
-      - gary-vee
-      - galaxy
-    source: getlatka-via-google-news-2025-09
-    confidence: medium
+      - vaynerfund
+      - 01-advisors
+      - galaxy-digital
+      - alumni-ventures
+      - javelin-venture-partners
+    source: decrypt-2021-06
+    confidence: high
   - round: Other
-    date: 2019-11-21
+    date: 2019-11-20
     amount_usd_m: 19
-    leads: []
-    investors: []
-    source: getlatka-via-google-news-2025-09
-    confidence: medium
+    leads:
+      - javelin-venture-partners
+    investors:
+      - galaxy-digital
+      - alumni-ventures
+      - hashed
+    source: the-block-2019-11
+    confidence: high
 sources:
   mythicalgames-com:
     url: https://mythicalgames.com/
@@ -146,25 +160,46 @@ sources:
     publisher: Mythical Games
     kind: company
     retrieved: 2026-11-18
-  pr-newswire-via-google-news-2025-10:
-    url: https://news.google.com/rss/search?q=Mythical+Games+Series+C+Series+D+led+by
-    title: "Google News feed: PR Newswire, Eightco Holdings strategic investment in Mythical Games"
-    publisher: PR Newswire (via Google News)
-    kind: feed
+  dlnews-eightco-2025-10:
+    url: https://dlnews.com/external/eightco-holdings-inc-orbs-makes-strategic-investment-into-mythical-games-to-accelerate-human-verification-and-digital-identity-in-gaming/
+    title: "Eightco Holdings Inc. ($ORBS) Makes Strategic Investment into Mythical Games"
+    publisher: DL News (PR Newswire release)
+    kind: press
     published: 2025-10-13
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  coindesk-2023-06:
+    url: https://www.coindesk.com/web3/2023/06/27/a16z-ark-invest-back-37m-round-for-mythical-games/
+    title: A16z, ARK Invest Back $37M Round for Mythical Games
+    publisher: CoinDesk
+    kind: press
+    published: 2023-06-27
+    retrieved: 2026-11-29
+  coindesk-2021-11:
+    url: https://www.coindesk.com/business/2021/11/04/a16z-leads-150m-round-for-nft-game-platform-mythical-games-at-125b-valuation/
+    title: A16z Leads $150M Round for NFT Game Platform Mythical Games at $1.25B Valuation
+    publisher: CoinDesk
+    kind: press
+    published: 2021-11-04
+    retrieved: 2026-11-29
+  decrypt-2021-06:
+    url: https://decrypt.co/73186/nft-startup-mythical-games-75m-gary-vee-galaxy
+    title: NFT Startup Mythical Games Raises $75M From Gary Vee, Galaxy, Others
+    publisher: Decrypt
+    kind: press
+    published: 2021-06-09
+    retrieved: 2026-11-29
+  the-block-2019-11:
+    url: https://www.theblock.co/post/47748/mythical-games-secures-19-million-in-venture-funding-to-develop-player-owned-economies
+    title: Mythical Games secures $19 million in venture funding to develop "player-owned economies"
+    publisher: The Block
+    kind: press
+    published: 2019-11-20
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/mythical-games
     title: https://www.cbinsights.com/company/mythical-games
     publisher: CB Insights
     kind: database
-    retrieved: 2026-11-18
-  business-wire-2021-11:
-    url: https://www.businesswire.com/news/home/20211104005468/en/Mythical-Games-Raises-150M-in-Series-C-Funding-Led-by-Andreessen-Horowitz-at-1.25B-Valuation
-    title: Mythical Games Raises $150M in Series C Funding Led by Andreessen Horowitz at $1.25B Valuation
-    publisher: Business Wire
-    kind: company
-    published: 2021-11-04
     retrieved: 2026-11-18
   hackernoon:
     url: https://hackernoon.com/company/mythical-games/about

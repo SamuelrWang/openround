@@ -36,6 +36,8 @@ review:
   - "note: Founded August 2025 per Yes Press; Series A $30M led by Forerunner. (https://yespress.io/natural)"
   - "note: Leung role: CPO per Yes Press, unspecified elsewhere. (https://yespress.io/natural)"
   - "note: Valuation $150M is from an Axios report before the round was announced (page not opened, 403; taken from search snippet); company has not confirmed. Total 'more than $40M' per snippet of TechCrunch; another profile says ~$39.8M. (https://techcrunch.com/?p=3144335)"
+  - "alt: Series A valuation_usd_m = 150, basis post (old source: https://news.google.com/rss/search?q=Natural+payments+AI+agents+raises+seed); Pulse 2.0 and TechCrunch state no valuation, removed from the round."
+  - "note: Series A Pulse 2.0 names Kirsten Green of Forerunner as lead; Human Capital and Abstract named as investors. Other named participants are founders or executives of companies (Notion, Brex, etc.) and Jake and Logan Paul via Antifund; not recorded. Seed: Pulse 2.0 also names angels (Immad Akhund, Eric Glyman, Guillermo Rauch and others), not recorded."
 field_sources:
   description: natural-com
   founded: fintech-global
@@ -62,26 +64,26 @@ rounds:
   - round: Series A
     date: 2026-07-21
     amount_usd_m: 30
-    leads: []
-    investors:
+    leads:
       - forerunner-ventures
-    source: business-wire-2025-10
-    confidence: medium
-    valuation_usd_m: 150
-    valuation_basis: post
+    investors:
+      - human-capital
+      - abstract
+    source: pulse-2-0
+    confidence: high
   - round: Seed
     date: 2025-10-23
     amount_usd_m: 9.8
-    leads: []
-    investors:
+    leads:
       - abstract
       - human-capital
+    investors:
       - forerunner-ventures
       - terrain
       - restive-ventures
       - genius-ventures
-    source: business-wire-2025-10
-    confidence: medium
+    source: pulse-2-0-seed-2025-10
+    confidence: high
 sources:
   natural-com:
     url: https://www.natural.com/
@@ -89,13 +91,13 @@ sources:
     publisher: natural.com
     kind: company
     retrieved: 2026-11-18
-  business-wire-2025-10:
-    url: https://news.google.com/rss/search?q=Natural+payments+AI+agents+raises+seed
-    title: Fintech Natural Launches With $9.8M Seed Round to Power Agentic Payments
-    publisher: Business Wire
+  pulse-2-0-seed-2025-10:
+    url: https://pulse2.com/natural-9-8-million-seed-funding-raised-for-building-financial-infrastructure-for-ai-agents/
+    title: "Natural: $9.8 Million Seed Funding Raised For Building Financial Infrastructure For AI Agents"
+    publisher: Pulse 2.0
     kind: press
     published: 2025-10-23
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   fintech-global:
     url: https://fintech.global/2026/07/21/natural-raises-30m-to-power-payments-for-ai-agents/
     title: https://fintech.global/2026/07/21/natural-raises-30m-to-power-payments-for-ai-agents/
@@ -110,10 +112,11 @@ sources:
     retrieved: 2026-11-18
   pulse-2-0:
     url: https://pulse2.com/natural-raises-30-million-series-a-to-build-payments-infrastructure-for-ai-agents/
-    title: https://pulse2.com/natural-raises-30-million-series-a-to-build-payments-infrastructure-for-ai-agents/
+    title: Natural Raises $30 Million Series A To Build Payments Infrastructure For AI Agents
     publisher: Pulse 2.0
     kind: press
-    retrieved: 2026-11-18
+    published: 2026-07-21
+    retrieved: 2026-11-29
   axios-2026-05:
     url: https://www.axios.com/pro/fintech-deals/2026/05/05/natural-ai-agent-payments-series-a
     title: https://www.axios.com/pro/fintech-deals/2026/05/05/natural-ai-agent-payments-series-a

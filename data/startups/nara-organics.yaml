@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: tracked
+tier: discovered
 id: nara-organics
 name: Nara Organics
 one_liner: Organic whole milk infant formula made in Germany
@@ -14,6 +14,7 @@ tags:
 founded: 2018
 hq: New York, New York
 stage: Undisclosed
+total_raised_usd_m: 32
 links:
   website: https://nara.com/
 last_verified: 2026-11-17
@@ -24,14 +25,18 @@ found_via:
     url: https://initialized.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "note: moved to discovered (2026-11-29): no dated round on an opened page, only a $32M total."
+  - "note: removed 2025-07-29 $32M Other row (Samuel 2026-11-29): TechCrunch says Nara secured a total of $32M (backers AlleyCorp, BBG Ventures, Corazon, Gingerbread, Torch, Serena Williams, Nicky Hilton Rothschild); stored as total raised, not one round."
   - "note: WWD headline same day names Nicky Hilton Rothschild as a backer; round structure and other investors not stated in feed (https://news.google.com/rss/search?q=Nara+Organics+raised)"
   - "note: No founded year or HQ stated on TechCrunch or nara.com; TechCrunch says Hallam spent 'the past seven years' developing the formula. Not recorded. (https://techcrunch.com/2025/07/29/fed-up-with-brands-that-use-corn-syrup-and-skim-milk-this-mother-developed-her-own-clean-baby-formula/)"
   - "note: Nara website carries a voluntary recall notice for all US cans of Nara Organics infant formula. (https://nara.com/)"
   - "note: Dealroom omits Gingerbread Capital and says total includes an $18.9M Series A in Oct 2024; not recorded as separate round (single database source). (https://app.dealroom.co/companies/nara_organics)"
   - "note: TechCrunch says Hallam spent seven years developing the formula, consistent with 2018. (https://techcrunch.com/2025/07/29/fed-up-with-brands-that-use-corn-syrup-and-skim-milk-this-mother-developed-her-own-clean-baby-formula)"
   - "note: Totals conflict: VCBacked $14.1M, Caplight $18.9M, Premieralts $75.0M; TechCrunch reports a $32M round (Jul 2025), so none recorded as total. No valuation from company/press (Caplight estimate $58.9M). (https://www.vcbacked.co/company/nara-organics)"
+  - "note: TechCrunch and Femtech Insider (https://femtechinsider.com/nara-organics-launches-organic-infant-formula-with-32m-in-funding/) say Nara raised $32M but give no round label, no lead, and do not say whether it is one round or a cumulative total; kept as Other. Femtech Insider lists Mindy Grossman and Gina Rodriguez as individual investors and Nicky Hilton as advisor; TechCrunch lists Nicky Hilton as investor and advisor."
 field_sources:
   description: techcrunch
+  total_raised_usd_m: techcrunch
   founded: dealroom
   hq: dealroom
 people:
@@ -40,21 +45,6 @@ people:
     founder: true
     source: techcrunch
     confidence: high
-rounds:
-  - round: Other
-    date: 2025-07-29
-    amount_usd_m: 32
-    leads: []
-    investors:
-      - alleycorp
-      - bbg-ventures
-      - corazon-ventures
-      - gingerbread-capital
-      - torch-capital
-      - serena-williams
-      - nicky-hilton-rothschild
-    source: femtech-insider-2025-07
-    confidence: medium
 sources:
   nara-com:
     url: https://nara.com/
@@ -64,17 +54,11 @@ sources:
     retrieved: 2026-11-18
   techcrunch:
     url: https://techcrunch.com/2025/07/29/fed-up-with-brands-that-use-corn-syrup-and-skim-milk-this-mother-developed-her-own-clean-baby-formula/
-    title: https://techcrunch.com/2025/07/29/fed-up-with-brands-that-use-corn-syrup-and-skim-milk-this-mother-developed-her-own-clean-baby-formula/
+    title: "Fed up with brands that use corn syrup and skim milk, this mother developed her own 'clean' baby formula"
     publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-18
-  femtech-insider-2025-07:
-    url: https://news.google.com/rss/search?q=Nara+Organics+raised
-    title: Nara Organics Launches Organic Infant Formula with $32M in Funding
-    publisher: Femtech Insider
-    kind: press
     published: 2025-07-29
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   dealroom:
     url: https://app.dealroom.co/companies/nara_organics
     title: https://app.dealroom.co/companies/nara_organics
