@@ -39,6 +39,8 @@ review:
   - "not promoted: no inclusion signal"
   - "alt: links.website = https://mitti.com/ (https://mitti.com/about/)"
   - "alt: round 2024-09-09 amount_usd_m = 165 (https://news.google.com/rss/search?q=safetyculture+raises+valuation)"
+  - "alt: 2023-08-15 round amount_usd_m = 34, leads = [] (old source: https://news.google.com/rss/search?q=safetyculture+raises+valuation); SmartCompany gives '$34 million' with no currency stated, so no amount recorded; leads Morpheus Ventures and Marbruck, Index Ventures participated. (https://www.smartcompany.com.au/startupsmart/news/safetyculture-34-million-raise-blackbird-employee-share-sale/)"
+  - "alt: 2021 round date = 2021-05-04 (old source: https://news.google.com/rss/search?q=safetyculture+raises+valuation); Mitti release is dated May 3, 2021. (https://mitti.com/media-releases/safetycultures-valuation-doubles-to-2-2-billion)"
   - "alt: round 2021-05-04 amount_usd_m = 99 (https://news.google.com/rss/search?q=safetyculture+raises+valuation)"
   - "note: Company release states the 2024 round as AU$165M at a AU$2.5B valuation, no USD figure on the page, so the earlier US$ amount was removed from the field. (https://mitti.com/media-releases/safetyculture-closes-165-million-round)"
   - "note: The 2023-08-15 US$34M and the US$99M amount of the 2021 round are not confirmed by any page opened; the Mitti release states US$96M for the round valuing the company at $2.2B (basis not stated, so no valuation recorded). (https://mitti.com/media-releases/safetycultures-valuation-doubles-to-2-2-billion)"
@@ -103,13 +105,15 @@ rounds:
     confidence: high
   - round: Other
     date: 2023-08-15
-    amount_usd_m: 34
-    leads: []
-    investors: []
+    leads:
+      - morpheus-ventures
+      - marbruck
+    investors:
+      - index-ventures
     source: smartcompany
     confidence: medium
   - round: Other
-    date: 2021-05-04
+    date: 2021-05-03
     amount_usd_m: 96
     leads:
       - insight-partners
@@ -139,11 +143,12 @@ sources:
     kind: company
     retrieved: 2026-11-18
   smartcompany:
-    url: https://news.google.com/rss/search?q=safetyculture+raises+valuation
-    title: SafetyCulture raises $99 million at a $2.2 billion valuation
+    url: https://www.smartcompany.com.au/startupsmart/news/safetyculture-34-million-raise-blackbird-employee-share-sale/
+    title: SafetyCulture raises $34 million while planning a $500 million VC share sale
     publisher: SmartCompany
     kind: press
-    retrieved: 2026-11-18
+    published: 2023-08-15
+    retrieved: 2026-11-29
   mitti-team:
     url: https://mitti.com/meet-the-team
     title: Meet the team
@@ -162,4 +167,5 @@ sources:
     title: SafetyCulture's valuation doubles to $2.2 billion
     publisher: SafetyCulture (Mitti)
     kind: company
-    retrieved: 2026-11-28
+    published: 2021-05-03
+    retrieved: 2026-11-29

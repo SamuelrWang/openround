@@ -33,7 +33,9 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: Inc42 Mar 2025: Bessemer-backed Rupifi to raise $2M via rights issue; not recorded as round. (https://news.google.com/rss/search?q=Rupifi+raises)"
-  - "note: Headline says pre-series A; mapped to Pre-seed. (https://news.google.com/rss/search?q=Rupifi+raises)"
+  - "note: Page says Pre-Series A; mapped to Other. (https://india.entrepreneur.com/finance/rupifi-raises-41-mn-in-pre-series-a-round-led-by-quona/367991)"
+  - "alt: Pre-Series A label = Pre-seed, date = 2021-03-25 (old source: https://news.google.com/rss/search?q=Rupifi+raises)"
+  - "note: $8M venture debt (2022-03) described by Entrepreneur India as extension of the Series A; kept as Debt round."
   - "note: Total conflicts: CB Insights $63.1M, Caplight $38.75M (est. valuation $67.46M), ZoomInfo $30.1M. No disclosed valuation. (https://www.cbinsights.com/company/rupifi/financials)"
 field_sources:
   description: rupifi
@@ -58,27 +60,35 @@ rounds:
   - round: Debt
     date: 2022-03-22
     amount_usd_m: 8
-    leads: []
+    leads:
+      - alteria-capital
+      - trifecta-capital
+      - innoven-capital
     investors: []
-    source: yourstory-2022-01
-    confidence: medium
+    source: entrepreneur-2022-03
+    confidence: high
   - round: Series A
     date: 2022-01-07
     amount_usd_m: 25
-    leads: []
-    investors:
+    leads:
       - bessemer-venture-partners
       - tiger-global
-    source: yourstory-2022-01
-    confidence: medium
-  - round: Pre-seed
-    date: 2021-03-25
+    investors:
+      - quona-capital
+      - ankur-capital
+      - better-capital
+    source: entrepreneur-2022-01
+    confidence: high
+  - round: Other
+    date: 2021-03-26
     amount_usd_m: 4.1
     leads:
       - quona-capital
-    investors: []
-    source: yourstory-2022-01
-    confidence: medium
+    investors:
+      - ankur-capital
+      - binny-bansal
+    source: entrepreneur-2021-03
+    confidence: high
 sources:
   rupifi-com:
     url: https://www.rupifi.com/
@@ -92,13 +102,27 @@ sources:
     publisher: Rupifi
     kind: company
     retrieved: 2026-11-18
-  yourstory-2022-01:
-    url: https://news.google.com/rss/search?q=Rupifi+raises
-    title: "[Funding alert] B2B fintech startup Rupifi raises $25M from Bessemer Venture Partners, Tiger Global"
-    publisher: YourStory
+  entrepreneur-2022-03:
+    url: https://india.entrepreneur.com/news-and-trends/rupifi-raises-8-million-venture-debt-from-alteria-capital/422900
+    title: Rupifi Raises $8 Million Venture Debt From Alteria Capital, Trifecta Capital And Innoven Capital
+    publisher: Entrepreneur India
+    kind: press
+    published: 2022-03-23
+    retrieved: 2026-11-29
+  entrepreneur-2022-01:
+    url: https://india.entrepreneur.com/news-and-trends/rupifi-raises-25-million-series-a-from-bessemer-tiger/411960
+    title: Rupifi Raises $25 Million Series A From Bessemer, Tiger Global
+    publisher: Entrepreneur India
     kind: press
     published: 2022-01-07
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  entrepreneur-2021-03:
+    url: https://india.entrepreneur.com/finance/rupifi-raises-41-mn-in-pre-series-a-round-led-by-quona/367991
+    title: Rupifi Raises $4.1 Mn In Pre-Series A Round Led By Quona Capital
+    publisher: Entrepreneur India
+    kind: press
+    published: 2021-03-26
+    retrieved: 2026-11-29
   inc42:
     url: https://inc42.com/company/rupifi/funding
     title: https://inc42.com/company/rupifi/funding

@@ -38,6 +38,8 @@ review:
   - "note: Founders Justin Blau (3LAU) and JD Ross per CoinDesk via search summary; founded year not found. (https://www.coindesk.com/business/2021/11/22/nft-music-platform-royal-closes-55m-funding-round-led-by-a16z/)"
   - "note: Seed $16M led by Paradigm and Founders Fund; later $55M Series A led by a16z (Built In). Founded year not found. (https://builtin.com/articles/royal-raises-55m-music-nfts)"
   - "note: Founders Justin Blau (3LAU) and JD Ross; HQ Austin, Texas per search summary; $16M seed 2021-08-26 led by Paradigm and Founders Fund. (https://www.theblock.co/news/web3/2021-08-26-nft-music-platform-founded-3lau-16-million-seed-round-paradigm-founders-fund-115611)"
+  - "alt: Series A date = 2021-11-23, lead = andreessen-horowitz (old source: https://news.google.com/rss/search?q=Royal.io+raises+Series+A+Justin+Blau)"
+  - "note: Duplicate Other 2021-08-26 $16M round merged into the Seed round (same $16M raise). TechCrunch also names Logic and Kygo as Series A participants; not recorded as investor files."
   - "note: Coverage gives only the $16M seed (Aug 2021) and $55M Series A (Nov 2021); no stated total or valuation. (https://techcrunch.com/2021/11/22/nft-music-rights-startup-royal-banks-55m-investment-from-a16z-crypto)"
   - "note: royal.io homepage fetch exposed no links. (https://royal.io/)"
 field_sources:
@@ -57,37 +59,31 @@ people:
     confidence: medium
 rounds:
   - round: Series A
-    date: 2021-11-23
+    date: 2021-11-22
     amount_usd_m: 55
     leads:
-      - andreessen-horowitz
+      - a16z-crypto
     investors:
       - nas
-      - a16z-crypto
       - founders-fund
       - paradigm
       - coinbase-ventures
       - crush-music
       - caa
       - nea-connect-ventures
-    source: decrypt
-    confidence: medium
-  - round: Other
+      - the-chainsmokers
+    source: techcrunch-2021-11
+    confidence: high
+  - round: Seed
     date: 2021-08-26
     amount_usd_m: 16
-    leads: []
-    investors: []
-    source: decrypt
-    confidence: medium
-  - round: Seed
-    date: 2021-08
-    amount_usd_m: 16
-    leads: []
-    investors:
+    leads:
       - paradigm
       - founders-fund
-    source: coindesk-2021-08
-    confidence: medium
+    investors:
+      - atomic-2
+    source: theblock-2021-08
+    confidence: high
 sources:
   royal-io:
     url: https://royal.io/
@@ -95,12 +91,20 @@ sources:
     publisher: royal.io
     kind: company
     retrieved: 2026-11-18
-  decrypt:
-    url: https://news.google.com/rss/search?q=Royal.io+raises+Series+A+Justin+Blau
-    title: DJ 3LAU Raises $16M for NFT-based Music Platform Royal
-    publisher: Decrypt
+  techcrunch-2021-11:
+    url: https://techcrunch.com/2021/11/22/nft-music-rights-startup-royal-banks-55m-investment-from-a16z-crypto
+    title: NFT music rights startup Royal banks $55M investment led by a16z Crypto
+    publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-18
+    published: 2021-11-22
+    retrieved: 2026-11-29
+  theblock-2021-08:
+    url: https://www.theblock.co/news/web3/2021-08-26-nft-music-platform-founded-3lau-16-million-seed-round-paradigm-founders-fund-115611
+    title: Paradigm and Founders Fund lead $16 million investment in 3LAU's NFT music platform Royal
+    publisher: The Block
+    kind: press
+    published: 2021-08-26
+    retrieved: 2026-11-29
   coindesk:
     url: https://www.coindesk.com/business/2021/08/26/3lau-raises-16m-to-tokenize-music-royalties-for-artists-and-fans
     title: https://www.coindesk.com/business/2021/08/26/3lau-raises-16m-to-tokenize-music-royalties-for-artists-and-fans
@@ -112,13 +116,6 @@ sources:
     title: https://www.builtinaustin.com/articles/royal-raises-55m-music-nfts
     publisher: Built In Austin
     kind: press
-    retrieved: 2026-11-18
-  coindesk-2021-08:
-    url: https://www.coindesk.com/business/2021/11/22/nft-music-platform-royal-closes-55m-funding-round-led-by-a16z/
-    title: NFT Music Platform Royal Closes $55M Funding Round Led by A16z
-    publisher: CoinDesk
-    kind: press
-    published: 2021-08
     retrieved: 2026-11-18
   linkedin:
     url: https://linkedin.com/company/joinroyal
