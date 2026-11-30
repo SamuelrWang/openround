@@ -30,6 +30,9 @@ review:
   - "note: Founders and founding year not stated on company site; HQ New York inferred from clinic list (Brooklyn/Manhattan), medium. (https://oulahealth.com/leadership/)"
   - "note: Existing record leads list only Maverick; press release says Revolution Ventures and Maverick co-led. Series A $19M Jan 2023 per search summary, not opened. (https://femtechinsider.com/oula-series-b/)"
   - "note: Total conflict: company said $22.3M after Jan 2023 Series A; aggregators $47.1M-$53.5M. No valuation found. (https://prnewswire.com/news-releases/modern-maternity-care-center-oula-has-raised-19-1-million-series-a-round-to-continue-raising-the-standard-for-pregnancy-and-childbirth-301719775.html)"
+  - "alt: date = 2024-02-21 on Series B (old source: https://news.google.com/rss/search?q=Oula+Health+raises+midwives); Femtech Insider dated 2024-02-20."
+  - "alt: date = 2023-01-13 and label Other on Series A (old source: https://news.google.com/rss/search?q=Oula+Health+raises+midwives); PR Newswire states Series A on 2023-01-12, led by 8VC."
+  - "alt: date = 2020-10-22 and label Other on seed (old source: https://news.google.com/rss/search?q=Oula+Health+raises+midwives); BioSpace dated 2020-10-20 states Seed led by Collaborative Fund."
 field_sources:
   description: oula
   hq: oula
@@ -59,33 +62,49 @@ people:
     confidence: medium
 rounds:
   - round: Series B
-    date: 2024-02-21
+    date: 2024-02-20
     amount_usd_m: 28
     leads:
       - maverick-ventures
-    investors:
       - revolution-ventures
+    investors:
       - gv
       - female-founders-fund
       - 8vc
       - alumni-ventures
       - great-oaks-venture-capital
-    source: alleywatch-2020-10
-    confidence: medium
-  - round: Other
-    date: 2023-01-13
+    source: femtechinsider-2024-02
+    confidence: high
+  - round: Series A
+    date: 2023-01-12
     amount_usd_m: 19.1
-    leads: []
-    investors: []
-    source: alleywatch-2020-10
-    confidence: medium
-  - round: Other
-    date: 2020-10-22
+    leads:
+      - 8vc
+    investors:
+      - metrodora
+      - female-founders-fund
+      - collaborative-fund
+      - alumni-ventures
+      - great-oaks-venture-capital
+      - january-ventures
+      - rock-health-capital
+    source: prnewswire-2023-01
+    confidence: high
+  - round: Seed
+    date: 2020-10-20
     amount_usd_m: 3.2
-    leads: []
-    investors: []
-    source: alleywatch-2020-10
-    confidence: medium
+    leads:
+      - collaborative-fund
+    investors:
+      - female-founders-fund
+      - 8vc
+      - metrodora
+      - kapor-capital
+      - rock-health-capital
+      - january-ventures
+      - great-oaks-venture-capital
+    source: biospace-2020-10
+    confidence: high
 sources:
   oulahealth-com:
     url: https://oulahealth.com/
@@ -99,13 +118,27 @@ sources:
     publisher: Oula
     kind: company
     retrieved: 2026-11-18
-  alleywatch-2020-10:
-    url: https://news.google.com/rss/search?q=Oula+Health+raises+midwives
-    title: Oula Raises $3.2M to Modernize Maternity Care for Expectant Mothers
-    publisher: AlleyWatch
+  biospace-2020-10:
+    url: https://www.biospace.com/oula-launches-with-3-2-million-in-seed-financing-to-build-a-modern-maternity-center
+    title: Oula Launches with $3.2 Million in Seed Financing to Build a Modern Maternity Center
+    publisher: BioSpace
     kind: press
-    published: 2020-10-22
-    retrieved: 2026-11-18
+    published: 2020-10-20
+    retrieved: 2026-11-29
+  prnewswire-2023-01:
+    url: https://prnewswire.com/news-releases/modern-maternity-care-center-oula-has-raised-19-1-million-series-a-round-to-continue-raising-the-standard-for-pregnancy-and-childbirth-301719775.html
+    title: "Modern maternity care center Oula has raised $19.1 million Series A round to continue raising the standard for pregnancy and childbirth"
+    publisher: PR Newswire
+    kind: press
+    published: 2023-01-12
+    retrieved: 2026-11-29
+  femtechinsider-2024-02:
+    url: https://femtechinsider.com/oula-series-b/
+    title: Oula Secures $28M in Series B Funding for U.S. Wide Expansion of Modern Maternity Care Services
+    publisher: Femtech Insider
+    kind: press
+    published: 2024-02-20
+    retrieved: 2026-11-29
   oula-2:
     url: https://oulahealth.com/leadership/
     title: https://oulahealth.com/leadership/

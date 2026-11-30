@@ -36,6 +36,7 @@ review:
   - "note: Existing record has founded 2023 from YC batch; YC page states 2022 and is used. (https://www.ycombinator.com/companies/outset)"
   - "note: No valuation disclosed. (https://builtin.com/articles/outset-raises-30m-series-b-20251211)"
   - "note: CB Insights states $47.5M over 5 rounds. (https://www.cbinsights.com/company/outset/financials)"
+  - "alt: date = 2025-12-10 on Series B (old source: https://news.google.com/rss/search?q=Outset.ai+raises); Built In dated 2025-12-11 states Series B $30M led by Radical Ventures. Outset's own page (https://outset.ai/series-b) and Pulse 2.0 also name M12, 8VC, Y Combinator and Adverb Ventures as investors, but neither gives an announcement date matching the cited page, so they are not recorded on the round."
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -56,19 +57,22 @@ people:
     confidence: medium
 rounds:
   - round: Series B
-    date: 2025-12-10
+    date: 2025-12-11
     amount_usd_m: 30
-    leads: []
+    leads:
+      - radical-ventures
     investors: []
-    source: globenewswire
-    confidence: medium
+    source: builtin-2025-12
+    confidence: high
   - round: Series A
     date: 2025-06-11
     amount_usd_m: 17
-    leads: []
-    investors: []
-    source: globenewswire
-    confidence: medium
+    leads:
+      - 8vc
+    investors:
+      - future-back-ventures
+    source: venturebeat-2025-06
+    confidence: high
 programs:
   - program: y-combinator
     batch: S23
@@ -88,12 +92,20 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  globenewswire:
-    url: https://news.google.com/rss/search?q=Outset.ai+raises
-    title: Startup Outset Raises $17M Series A to Help Enterprises
-    publisher: GlobeNewswire
+  builtin-2025-12:
+    url: https://builtin.com/articles/outset-raises-30m-series-b-20251211
+    title: Outset Secures $30M to Launch AI-Native Customer Experience Tech
+    publisher: Built In
     kind: press
-    retrieved: 2026-11-18
+    published: 2025-12-11
+    retrieved: 2026-11-29
+  venturebeat-2025-06:
+    url: https://venturebeat.com/ai/outset-raises-17m-to-replace-human-interviewers-with-ai-agents-for-enterprise-research/
+    title: Outset raises $17M to replace human interviewers with AI agents for enterprise research
+    publisher: VentureBeat
+    kind: press
+    published: 2025-06-11
+    retrieved: 2026-11-29
   pulse-2-0:
     url: https://pulse2.com/outset-30-million-series-b/
     title: https://pulse2.com/outset-30-million-series-b/

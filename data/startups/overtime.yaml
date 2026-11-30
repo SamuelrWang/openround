@@ -37,6 +37,11 @@ review:
   - "note: Amount of the 2026-09-30 Eldridge Capital Management-led strategic round not disclosed (Sports Business Journal via SVG). (https://www.sportsvideo.org/2026/10/02/overtime-raises-new-strategic-investment-led-by-eldridge-capital-management/)"
   - "note: Valuation is from the Aug 2022 Series D; the Sept 2026 Eldridge-led round has no disclosed amount or valuation. (https://www.sportsvideo.org/2026/10/02/overtime-raises-new-strategic-investment-led-by-eldridge-capital-management/)"
   - "note: CB Insights says $225M over 8 rounds; Multiples.vc says $215M. All predate the 2026 round. (https://www.cbinsights.com/company/overtime-sports/financials)"
+  - "alt: date = 2026-09-30 on Eldridge-led round (old source: https://news.google.com/rss/search?q=Overtime+sports+media+raises+funding); SVG article dated 2026-10-02, amount not disclosed."
+  - "alt: label = Other and leads = [] on 2021-04-22 $80M round (old source: https://news.google.com/rss/search?q=Overtime+sports+media+raises+funding); PRWeb states Series C led by Sapphire Sport and Black Capital. Not recorded: investors PROOF (ambiguous, proof-vc or proof-group), Rogue Insight Capital, Chiney Ogwumike, Bakari Sellers, Nate Walton, Jeff Kearl's Pelion Capital and 27 NBA players named on the page; investor jeff-bezos replaced by Bezos Expeditions as named."
+  - "alt: investors msg-networks and valuation on Series B 2019-02-14 (old source: https://news.google.com/rss/search?q=Overtime+sports+media+raises+funding); Crunchbase News page names Spark Capital (lead), a16z Cultural Leadership Fund, Sapphire Sport, Afore, Correlation, Anthony, Oladipo, Davis; no MSG Networks."
+  - "alt: label = Other kept for 2018-02-14 $9.5M round; Yahoo page states no series label or lead; names Andreessen Horowitz, Kevin Durant and former NBA commissioner David Stern (not recorded, existing david-stern files are different people)."
+  - "alt: investors jeff-bezos, morgan-stanley, kevin-durant on Series D 2022-08-09 (old source: https://news.google.com/rss/search?q=Overtime+sports+media+raises+funding); Sportico page states leads Liberty Media and Counterpoint Global, Winslow Capital joined; valuation above $500M, no pre/post."
 field_sources:
   description: wikipedia
   founded: wikipedia
@@ -58,52 +63,69 @@ people:
     confidence: medium
 rounds:
   - round: Other
-    date: 2026-09-30
-    leads: []
-    investors:
+    date: 2026-10-02
+    leads:
       - eldridge
-    source: variety-2018-02
-    confidence: medium
+    investors: []
+    source: svg-2026-10
+    confidence: high
   - round: Series D
     date: 2022-08-09
     amount_usd_m: 100
     leads:
       - liberty-media
+      - counterpoint-global
     investors:
-      - jeff-bezos
-      - morgan-stanley
-      - kevin-durant
-    source: variety-2018-02
-    confidence: medium
-  - round: Other
+      - winslow-capital
+    source: sportico-2022-08
+    confidence: high
+  - round: Series C
     date: 2021-04-22
     amount_usd_m: 80
-    leads: []
+    leads:
+      - sapphire-sport
+      - black-capital
     investors:
-      - jeff-bezos
+      - bezos-expeditions
       - drake
-    source: variety-2018-02
-    confidence: medium
+      - micromanagement-ventures
+      - alexis-ohanian
+      - jeff-kearl
+      - counterpoint-global
+      - blackstone-strategic-partners
+      - gaingels
+      - concrete-rose-capital
+      - dentsu-ventures
+      - intersect-capital
+      - lightshed-ventures
+      - 10x-capital
+      - true-capital-management
+    source: prweb-2021-04
+    confidence: high
   - round: Series B
     date: 2019-02-14
     amount_usd_m: 23
-    leads: []
-    investors:
-      - andreessen-horowitz
+    leads:
       - spark-capital
-      - msg-networks
+    investors:
+      - a16z-cultural-leadership-fund
+      - sapphire-sport
+      - afore-capital
+      - correlation-ventures
       - carmelo-anthony
-    source: variety-2018-02
-    confidence: medium
+      - victor-oladipo
+      - baron-davis
+    source: crunchbase-news-2019-02
+    confidence: high
   - round: Other
     date: 2018-02-14
     amount_usd_m: 9.5
     leads: []
     investors:
-      - kevin-durant
       - andreessen-horowitz
-    source: variety-2018-02
-    confidence: medium
+      - kevin-durant
+    source: yahoo-2018-02
+    confidence: high
 sources:
   overtime-tv:
     url: https://overtime.tv/
@@ -123,13 +145,41 @@ sources:
     publisher: Craft
     kind: database
     retrieved: 2026-11-18
-  variety-2018-02:
-    url: https://news.google.com/rss/search?q=Overtime+sports+media+raises+funding
-    title: Sports-Media Startup Overtime Raises $9.5 Million From Kevin Durant, Andreessen Horowitz (Variety headline)
-    publisher: Variety
+  yahoo-2018-02:
+    url: https://www.yahoo.com/entertainment/overtime-scores-funding-bid-build-150712034.html
+    title: Overtime Scores Funding In Bid To Build Out Streaming Sports Network
+    publisher: Yahoo Entertainment
     kind: press
     published: 2018-02-14
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  crunchbase-news-2019-02:
+    url: https://news.crunchbase.com/venture/overtime-raises-23m-series-b-fueled-by-andreessen-horowitz-and-nba-players
+    title: Overtime Raises $23M Series B Fueled By Andreessen Horowitz And NBA Players
+    publisher: Crunchbase News
+    kind: press
+    published: 2019-02-14
+    retrieved: 2026-11-29
+  prweb-2021-04:
+    url: https://www.prweb.com/releases/overtime-raises-80-million-in-new-funding-from-notable-investor-group-including-bezos-expeditions-drake-and-25-nba-stars-844011964.html
+    title: Overtime raises $80M in Series C funding
+    publisher: PRWeb
+    kind: press
+    published: 2021-04-22
+    retrieved: 2026-11-29
+  sportico-2022-08:
+    url: https://sports.yahoo.com/overtime-raises-100-million-series-110000260.html
+    title: Overtime Raises $100 Million Series D, Eyes More Sports Properties
+    publisher: Sportico
+    kind: press
+    published: 2022-08-09
+    retrieved: 2026-11-29
+  svg-2026-10:
+    url: https://www.sportsvideo.org/2026/10/02/overtime-raises-new-strategic-investment-led-by-eldridge-capital-management/
+    title: Overtime Raises New Strategic Investment Led by Eldridge Capital Management
+    publisher: SVG
+    kind: press
+    published: 2026-10-02
+    retrieved: 2026-11-29
   bnn-bloomberg:
     url: https://www.bnnbloomberg.ca/overtime-sports-raises-100-million-to-expand-leagues-for-high-school-athletes-1.1803381
     title: https://www.bnnbloomberg.ca/overtime-sports-raises-100-million-to-expand-leagues-for-high-school-athletes-1.1803381

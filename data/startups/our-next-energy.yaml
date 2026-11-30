@@ -37,6 +37,7 @@ review:
   - "note: Search snippets mention a $62.5M convertible note Jan 2022 led by BMW i Ventures and 2020 founding, but no opened page confirms; not recorded. (https://www.dbusiness.com/daily-news/novis-our-next-energy-closes-300m-series-b-equity-raise-company-valued-at-1-2b/)"
   - "note: Other totals: PitchBook $483M (https://pitchbook.com/profiles/company/467907-31), CB Insights $610M over 10 rounds (https://www.cbinsights.com/company/our-next-energy/financials). Forge pages show conflicting 2025-26 data, unverified. (https://forgeglobal.com/one_ipo)"
   - "note: Valuation $1.2B also stated by ThePrint; Globe and Mail press release headline says valuing company at over $1 billion; post-money per Forge/Multiples search summaries. (https://theprint.in/tech/ev-battery-maker-one-raises-300-million-now-valued-at-1-2-billion/1346765)"
+  - "alt: valuation = 1200 post on Series B 2023-02-01 (old source: https://news.google.com/rss/search?q=Our+Next+Energy+raised+funding); ThePrint says 'now valued at $1.2 billion' without pre/post, so round valuation dropped. Leads were [] before; ThePrint names Franklin Templeton and Fifth Wall as lead investors."
 field_sources:
   description: one-ai
   hq: one-ai
@@ -70,19 +71,17 @@ rounds:
   - round: Series B
     date: 2023-02-01
     amount_usd_m: 300
-    leads: []
-    investors:
+    leads:
       - fifth-wall
       - franklin-templeton
+    investors:
       - temasek
       - riverstone-holdings
       - coatue
       - ai-capital-partners
       - sente-ventures
-    source: pr-newswire
-    confidence: medium
-    valuation_usd_m: 1200
-    valuation_basis: post
+    source: theprint-2023-02
+    confidence: high
   - round: Series A
     date: 2021-10-18
     leads:
@@ -102,12 +101,6 @@ sources:
     publisher: one.ai
     kind: company
     retrieved: 2026-11-18
-  pr-newswire:
-    url: https://news.google.com/rss/search?q=Our+Next+Energy+raised+funding
-    title: Battery Startup Our Next Energy (ONE) Closes Series A Led by Breakthrough Energy Ventures
-    publisher: PR Newswire
-    kind: feed
-    retrieved: 2026-11-18
   our-next-energy:
     url: https://one.ai/company/people
     title: https://one.ai/company/people
@@ -122,7 +115,7 @@ sources:
     retrieved: 2026-11-18
   theprint-2023-02:
     url: https://theprint.in/tech/ev-battery-maker-one-raises-300-million-now-valued-at-1-2-billion/1346765
-    title: https://theprint.in/tech/ev-battery-maker-one-raises-300-million-now-valued-at-1-2-billion/1346765
+    title: EV battery maker ONE raises $300 million, now valued at $1.2 billion
     publisher: ThePrint
     kind: press
     published: 2023-02-01
