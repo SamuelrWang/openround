@@ -36,6 +36,8 @@ found_via:
     url: https://www.redpoint.com/companies/
     retrieved: 2026-11-17
 review:
+  - "alt: Series B date = 2025-05-28, no leads or investors (old source: https://news.google.com/rss/search?q=Wander.com+vacation+rentals+raised)"
+  - "note: Latham page says QED Investors and Fifth Wall jointly led; names Starwood (mapped to starwood-capital, only Starwood file). (https://www.lw.com/en/news/2025/05/latham-watkins-advises-wander-in-us50-million-series-b)"
   - "note: Also reported by The Business Journals 2025-05-29; lead not stated in feed. (https://news.google.com/rss/search?q=Wander.com+vacation+rentals+raised)"
   - "note: Founded year and HQ not stated on company site. (https://www.wander.com/about)"
   - "note: Series B $50M 2025-05-28 co-led by QED Investors and Fifth Wall already recorded; founded year not stated in sources opened (https://www.lw.com/en/news/2025/05/latham-watkins-advises-wander-in-us50-million-series-b)"
@@ -68,20 +70,26 @@ people:
     confidence: high
 rounds:
   - round: Series B
-    date: 2025-05-28
+    date: 2025-05-29
     amount_usd_m: 50
-    leads: []
-    investors: []
-    source: forbes-2022-11
-    confidence: medium
+    leads:
+      - qed-investors
+      - fifth-wall
+    investors:
+      - redpoint
+      - uncork-capital
+      - starwood-capital
+      - breyer-capital
+    source: latham-wander-2025-05
+    confidence: high
   - round: Debt
     date: 2022-11-30
     amount_usd_m: 100
     leads:
       - credit-suisse
     investors: []
-    source: forbes-2022-11
-    confidence: medium
+    source: prnewswire-wander-2022-11
+    confidence: high
 sources:
   wander-com:
     url: https://www.wander.com/
@@ -95,13 +103,20 @@ sources:
     publisher: Wander
     kind: company
     retrieved: 2026-11-18
-  forbes-2022-11:
-    url: https://news.google.com/rss/search?q=Wander.com+vacation+rentals+raised
-    title: Wander Raises $100 Million From Credit Suisse, Jumpstarting New Captive REIT Model For Vacation Rentals
-    publisher: Forbes
+  prnewswire-wander-2022-11:
+    url: https://prnewswire.com/news-releases/wandercom-to-scale-smart-vacation-homes-across-the-us-with-100m-credit-facility-from-credit-suisse-and-launch-of-atlas-reit-301690502.html
+    title: Wander.com to scale smart vacation homes across the U.S. with $100M credit facility from Credit Suisse and launch of Atlas REIT
+    publisher: PR Newswire
     kind: press
     published: 2022-11-30
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  latham-wander-2025-05:
+    url: https://www.lw.com/en/news/2025/05/latham-watkins-advises-wander-in-us50-million-series-b
+    title: Latham & Watkins Advises Wander in US$50 Million Series B
+    publisher: Latham & Watkins
+    kind: company
+    published: 2025-05-29
+    retrieved: 2026-11-29
   yespress:
     url: https://yespress.io/wander.md
     title: https://yespress.io/wander.md

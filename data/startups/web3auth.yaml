@@ -33,6 +33,9 @@ found_via:
     url: https://multicoin.capital/portfolio/
     retrieved: 2026-11-17
 review:
+  - "note: removed duplicate Other 2022-01-12 $13M round (Samuel 2026-11-29): same raise as the Series A, only source was a Google News search. (https://www.coindesk.com/business/2022/01/12/torus-rebrands-to-web3auth-raises-13m-to-simplify-crypto-logins)"
+  - "alt: Series A investors = darma-capital, chainstry (old source: https://blog.web3auth.io/web3auth-raises-13m-series-a-to-drive-mass-adoption-on-web3-applications-and-wallets-via-simple/)"
+  - "note: CoinDesk names the Series A lead as Sequoia Capital India (alias of peak-xv-partners). Seed 2019 date is the July 9 2019 publish date; 'Terminal' also named as seed investor but not mapped (ambiguous). (https://www.theblock.co/linked/30492/private-key-management-startup-receives-funding-from-multicoin-binance-coinbase)"
   - "note: Fortune 2025-06-02: 'The company that owns MetaMask just acquired wallet infrastructure company Web3Auth' (acquired by Consensys); possible exited status. (https://news.google.com/rss/search?q=Web3Auth+raised+funding)"
   - "note: CoinDesk 2022-01-12: Torus rebranded to Web3Auth, raised $13M; round series not stated. (https://news.google.com/rss/search?q=Web3Auth+raised+funding)"
   - "note: Site links to docs.metamask.io and consensys.io; possible Consensys/MetaMask ownership, not stated on page. Verify. (https://web3auth.io/)"
@@ -73,14 +76,6 @@ people:
     source: peak-xv
     confidence: medium
 rounds:
-  - round: Other
-    date: 2022-01-12
-    amount_usd_m: 13
-    leads: []
-    investors:
-      - peak-xv-partners
-    source: techcrunch-2022-01
-    confidence: medium
   - round: Series A
     date: 2022-01-12
     amount_usd_m: 13
@@ -91,22 +86,31 @@ rounds:
       - multicoin-capital
       - ftx
       - bitcoin-com
-      - darma-capital
-      - chainstry
       - hash
       - kosmos-capital
       - kyros-ventures
       - ld-capital
       - minted-labs
-    source: web3auth-2022-01
+      - p2p-capital
+      - phoenix-vc
+      - staking-facilities
+      - ybb-capital
+      - moonwhale-ventures
+      - decentralab
+    source: coindesk-web3auth-2022-01
     confidence: high
   - round: Seed
-    date: 2019-07
+    date: 2019-07-09
     amount_usd_m: 2
-    leads: []
-    investors: []
-    source: finsmes
-    confidence: medium
+    leads:
+      - multicoin-capital
+    investors:
+      - binance-labs
+      - coinbase-ventures
+      - accomplice
+      - sixth-horizon
+    source: theblock-torus-2019-07
+    confidence: high
 sources:
   web3auth-io:
     url: https://web3auth.io/
@@ -114,20 +118,20 @@ sources:
     publisher: web3auth.io
     kind: company
     retrieved: 2026-11-18
-  techcrunch-2022-01:
-    url: https://news.google.com/rss/search?q=Web3Auth+raised+funding
-    title: Web3Auth secures $13M from Sequoia India to simplify crypto onboarding and authentication
-    publisher: TechCrunch
+  coindesk-web3auth-2022-01:
+    url: https://www.coindesk.com/business/2022/01/12/torus-rebrands-to-web3auth-raises-13m-to-simplify-crypto-logins
+    title: Torus Rebrands to Web3Auth, Raises $13M to Simplify Crypto Logins
+    publisher: CoinDesk
     kind: press
     published: 2022-01-12
-    retrieved: 2026-11-18
-  web3auth-2022-01:
-    url: https://blog.web3auth.io/web3auth-raises-13m-series-a-to-drive-mass-adoption-on-web3-applications-and-wallets-via-simple/
-    title: Web3Auth raises $13M Series A to drive mass adoption on Web3 applications and wallets
-    publisher: Web3Auth
-    kind: company
-    published: 2022-01-12
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  theblock-torus-2019-07:
+    url: https://www.theblock.co/linked/30492/private-key-management-startup-receives-funding-from-multicoin-binance-coinbase
+    title: Private-key management startup receives funding from Multicoin, Binance, Coinbase
+    publisher: The Block
+    kind: press
+    published: 2019-07-09
+    retrieved: 2026-11-29
   crowdfund-insider:
     url: https://www.crowdfundinsider.com/2025/06/241434-consensys-acquires-web3auth-to-enhance-metamask-ux-and-dev-offering/
     title: https://www.crowdfundinsider.com/2025/06/241434-consensys-acquires-web3auth-to-enhance-metamask-ux-and-dev-offering/

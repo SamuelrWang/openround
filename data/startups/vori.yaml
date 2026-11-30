@@ -41,6 +41,8 @@ review:
   - needs description
   - "note: YC page says founded 2019 (batch W20); existing record had 2020 from batch. Used 2019. (https://www.ycombinator.com/companies/vori)"
   - "note: YC page gives founded 2019; existing record has 2020 from batch year. (https://www.ycombinator.com/companies/vori)"
+  - "alt: round 2022 = Other, dated 2022-11-25, no investors (old source: https://news.google.com/rss/search?q=Vori+grocery+raised)"
+  - "note: citybiz says the 2022 Series A was led by 'The Factory'; not mapped to an investor id (Factory/Factory HQ ambiguous), so leads left empty. (https://www.citybiz.co/article/304229/vori-secures-10m-in-series-a/)"
   - "note: CB Insights lists $10.15M (appears to predate Series B); ZoomInfo/PitchBook ~$35.5M before Series B. (https://www.cbinsights.com/company/vori/financials)"
 field_sources:
   founded: y-combinator
@@ -77,12 +79,16 @@ rounds:
       - factory-2
     source: pulse-2-0-2026-05
     confidence: medium
-  - round: Other
-    date: 2022-11-25
+  - round: Series A
+    date: 2022-08-08
     amount_usd_m: 10
     leads: []
-    investors: []
-    source: business-insider-2022-11
+    investors:
+      - greylock
+      - e2jdj
+      - mkt1
+      - mollie-stones-markets
+    source: citybiz-vori-2022-08
     confidence: medium
 programs:
   - program: y-combinator
@@ -103,13 +109,13 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  business-insider-2022-11:
-    url: https://news.google.com/rss/search?q=Vori+grocery+raised
-    title: This Pitch Deck Got Grocery Startup Vori $10M for Inventory Software
-    publisher: Business Insider
-    kind: feed
-    published: 2022-11-25
-    retrieved: 2026-11-18
+  citybiz-vori-2022-08:
+    url: https://www.citybiz.co/article/304229/vori-secures-10m-in-series-a/
+    title: Vori Secures $10M in Series A
+    publisher: citybiz
+    kind: press
+    published: 2022-08-08
+    retrieved: 2026-11-29
   pulse-2-0-2026-05:
     url: https://pulse2.com/vori-22-million-series-b-raised-to-build-ai-operating-system-for-grocery-stores/
     title: "Vori: $22 Million Series B Raised To Build AI Operating System For Grocery Stores"

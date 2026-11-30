@@ -29,6 +29,10 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "alt: 2022-09-27 round = Other $250M, no leads or investors (old source: https://news.google.com/rss/search?q=Wasabi+Technologies+raises)"
+  - "alt: 2026-01-13 round valuation = 1800, basis post (old source: https://en.wikipedia.org/wiki/Wasabi_Technologies)"
+  - "note: Sept 2022 $250M split into $125M Series D equity and $125M debt expansion (MGG Investment Group) per the opened pages; $1.1B+ valuation, pre/post not stated. (https://www.helpnetsecurity.com/2022/09/29/wasabi-funding/)"
+  - "note: Jan 2026 release says the round 'values Wasabi at $1.8 billion', pre/post not stated; round valuation dropped, company valuation kept. (https://wasabi.com/company/newsroom/press-releases/wasabi-raises-70m-in-new-equity-to-power-the-next-era-of-data-infrastructure)"
   - "note: Wikipedia body says co-founded September 2015, infobox says founded June 1, 2017; recorded 2017. (https://en.wikipedia.org/wiki/Wasabi_Technologies)"
   - "note: Other rounds seen as headlines only: $32.5M (2025-10-06, Blocks & Files), $250M debt (2026-04-21, Business Journals; Wikipedia calls it a credit facility), $112M (2021-04-29), $30M (2020-08). (https://news.google.com/rss/search?q=Wasabi+Technologies+raises)"
   - "note: Tech Funding News headline gives $1.8B valuation for this round; pre/post not stated, so left off the round. (https://news.google.com/rss/search?q=Wasabi+Technologies+raises)"
@@ -62,18 +66,30 @@ rounds:
     amount_usd_m: 70
     leads:
       - l2-point-management
-    investors: []
-    source: wikipedia
-    confidence: medium
-    valuation_usd_m: 1800
-    valuation_basis: post
-  - round: Other
+    investors:
+      - pure-storage
+      - fidelity-management-research-company
+    source: wasabi-2
+    confidence: high
+  - round: Series D
     date: 2022-09-27
-    amount_usd_m: 250
-    leads: []
-    investors: []
+    amount_usd_m: 125
+    leads:
+      - l2-point-management
+    investors:
+      - cedar-pine
+      - fidelity-management-research-company
+      - forestay-capital
     source: techcrunch-2022-09
-    confidence: medium
+    confidence: high
+  - round: Debt
+    date: 2022-09-27
+    amount_usd_m: 125
+    leads: []
+    investors:
+      - mgg-investment-group
+    source: helpnetsecurity-wasabi-2022-09
+    confidence: high
 sources:
   wasabi-com:
     url: https://wasabi.com/
@@ -94,12 +110,19 @@ sources:
     kind: company
     retrieved: 2026-11-18
   techcrunch-2022-09:
-    url: https://news.google.com/rss/search?q=Wasabi+Technologies+raises
+    url: https://techcrunch.com/2022/09/27/wasabi-raises-250m-at-over-1-billion-valuation/
     title: Cloud storage startup Wasabi raises $250M to reach unicorn status
     publisher: TechCrunch
     kind: press
     published: 2022-09-27
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  helpnetsecurity-wasabi-2022-09:
+    url: https://www.helpnetsecurity.com/2022/09/29/wasabi-funding/
+    title: Wasabi raises $250 million to expand its cloud storage offering
+    publisher: Help Net Security
+    kind: press
+    published: 2022-09-29
+    retrieved: 2026-11-29
   wasabi-2:
     url: https://wasabi.com/company/newsroom/press-releases/wasabi-raises-70m-in-new-equity-to-power-the-next-era-of-data-infrastructure
     title: https://wasabi.com/company/newsroom/press-releases/wasabi-raises-70m-in-new-equity-to-power-the-next-era-of-data-infrastructure

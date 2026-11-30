@@ -39,6 +39,9 @@ found_via:
     url: https://a16z.com/portfolio/
     retrieved: 2026-11-17
 review:
+  - "note: removed duplicate Other 2022-01-04 $45M round (Samuel 2026-11-29): same raise as the Series A, only source was a Google News search. (https://www.prnewswire.com/news-releases/waymark-closes-45m-series-a-to-improve-healthcare-access-and-outcomes-among-medicaid-beneficiaries-301453153.html)"
+  - "alt: 2023-10-18 round = Other $42M, investor cvs-health, no lead (old source: https://news.google.com/rss/search?q=Waymark+care+raised+Series)"
+  - "note: Oct 2023 release says $42M new financing, $22M equity plus $20M line of credit, led by Lux Capital; recorded as Other $22M and Debt $20M. (https://www.newswire.com/news/waymark-secures-additional-42m-to-scale-tech-enabled-community-based-22151010)"
   - "note: Forbes 2022 headline does not name Waymark; matched by topic only (Medicaid community health workers). No founded year found. (https://news.google.com/rss/search?q=Waymark+care+raised+Series)"
   - "note: Founded year and HQ not stated on the about page; not found elsewhere this session. (https://www.waymarkcare.com/about)"
   - "note: Total funding USD 107M per Crunchbase-based SP Edge, unverified. (https://sp-edge.com/companies/3241408)"
@@ -72,19 +75,22 @@ people:
 rounds:
   - round: Other
     date: 2023-10-18
-    amount_usd_m: 42
-    leads: []
+    amount_usd_m: 22
+    leads:
+      - lux-capital
     investors:
-      - cvs-health
-    source: yahoo-finance-2023-10
-    confidence: medium
-  - round: Other
-    date: 2022-01-04
-    amount_usd_m: 45
+      - cvs-health-ventures
+      - andreessen-horowitz
+      - nea
+    source: newswire-waymark-press-release
+    confidence: high
+  - round: Debt
+    date: 2023-10-18
+    amount_usd_m: 20
     leads: []
     investors: []
-    source: yahoo-finance-2023-10
-    confidence: medium
+    source: newswire-waymark-press-release
+    confidence: high
   - round: Series A
     date: 2022-01-04
     amount_usd_m: 45
@@ -93,7 +99,7 @@ rounds:
       - nea
     investors:
       - lux-capital
-    source: andreessen-horowitz
+    source: prnewswire-waymark-2022-01
     confidence: high
 sources:
   waymarkcare-com:
@@ -108,13 +114,6 @@ sources:
     publisher: Waymark
     kind: company
     retrieved: 2026-11-18
-  yahoo-finance-2023-10:
-    url: https://news.google.com/rss/search?q=Waymark+care+raised+Series
-    title: Waymark Secures Additional $42M to Scale Tech-Enabled, Community-Based Care
-    publisher: Yahoo Finance
-    kind: press
-    published: 2023-10-18
-    retrieved: 2026-11-18
   vator:
     url: https://vator.tv/?p=41898
     title: https://vator.tv/?p=41898
@@ -127,12 +126,13 @@ sources:
     publisher: CB Insights
     kind: database
     retrieved: 2026-11-18
-  andreessen-horowitz:
-    url: https://a16z.com/2022/01/04/investing-in-waymark/
-    title: https://a16z.com/2022/01/04/investing-in-waymark/
-    publisher: Andreessen Horowitz
-    kind: company
-    retrieved: 2026-11-18
+  prnewswire-waymark-2022-01:
+    url: https://www.prnewswire.com/news-releases/waymark-closes-45m-series-a-to-improve-healthcare-access-and-outcomes-among-medicaid-beneficiaries-301453153.html
+    title: Waymark closes $45M Series A to improve healthcare access and outcomes among Medicaid beneficiaries
+    publisher: PR Newswire
+    kind: press
+    published: 2022-01-04
+    retrieved: 2026-11-29
   pear-healthcare-playbook:
     url: https://pearhealthcareplaybook.substack.com/p/lessons-from-afia-asamoah-and-dr
     title: https://pearhealthcareplaybook.substack.com/p/lessons-from-afia-asamoah-and-dr
