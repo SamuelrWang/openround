@@ -38,7 +38,7 @@ found_via:
     url: https://initialized.com/portfolio
     retrieved: 2026-11-17
 review:
-  - "note: Investors not named in headlines. (https://news.google.com/rss/search?q=Pano+AI+wildfire+raises)"
+  - "alt: Series B date = 2025-06-16 (old source: https://news.google.com/rss/search?q=Pano+AI+wildfire+raises); Latitude Media dated 2025-06-17, states round includes primary and secondary sales. Series A date was 2022-09-20, TechCrunch 2022-09-19 states $90M post-money. 2023 round is a Series A extension, labelled Series A."
   - "note: Futurism 2025-06-21 states $81M raised in total (company not named in title). (https://news.google.com/rss/search?q=Pano+AI+wildfire+raises)"
   - "note: Futurism 2025-06-21 states $81M total; Gunder and Builtin-era coverage state $89M. (https://builtin.com/articles/pano-raises-44m-series-b-20250623)"
   - "note: CB Insights and Dealroom say 2019; MassMutual Ventures and Komo say 2020. (https://massmutualventures.com/companies/pano/)"
@@ -70,31 +70,37 @@ people:
     confidence: high
 rounds:
   - round: Series B
-    date: 2025-06-16
+    date: 2025-06-17
     amount_usd_m: 44
-    leads: []
-    investors:
+    leads:
       - giant-ventures
+    investors:
       - liberty-mutual-strategic-ventures
       - tokio-marine-future-fund
       - initialized-capital
       - salesforce-ventures
       - congruent-ventures
-    source: the-business-journals
+    source: latitude-media-2025-06
     confidence: medium
   - round: Series A
     date: 2023-07-10
     amount_usd_m: 17
-    leads: []
-    investors: []
-    source: the-business-journals
+    leads:
+      - valor-equity-partners
+    investors:
+      - t-mobile-ventures
+      - salesforce-ventures
+    source: techcrunch-2023-07
     confidence: medium
   - round: Series A
-    date: 2022-09-20
+    date: 2022-09-19
     amount_usd_m: 20
-    leads: []
+    valuation_usd_m: 90
+    valuation_basis: post
+    leads:
+      - initialized-capital
     investors: []
-    source: the-business-journals
+    source: techcrunch-2022-09
     confidence: medium
 sources:
   pano-ai:
@@ -103,12 +109,27 @@ sources:
     publisher: pano.ai
     kind: company
     retrieved: 2026-11-18
-  the-business-journals:
-    url: https://news.google.com/rss/search?q=Pano+AI+wildfire+raises
-    title: Pano AI raises $20 million Series A to use AI imaging to combat wildfires
-    publisher: The Business Journals
-    kind: feed
-    retrieved: 2026-11-18
+  latitude-media-2025-06:
+    url: https://www.latitudemedia.com/industry-news/pano-ai-raises-44m-series-b-led-by-giant-ventures-to-scale-early-detection-infrastructure/
+    title: Pano AI raises $44M Series B, led by Giant Ventures, to scale early detection infrastructure
+    publisher: Latitude Media
+    kind: press
+    published: 2025-06-17
+    retrieved: 2026-11-29
+  techcrunch-2023-07:
+    url: https://techcrunch.com/2023/07/10/pano-series-a-extension
+    title: Wildfire detection startup Pano AI extends its $20M Series A with another $17M
+    publisher: TechCrunch
+    kind: press
+    published: 2023-07-10
+    retrieved: 2026-11-29
+  techcrunch-2022-09:
+    url: https://techcrunch.com/2022/09/19/pano-ai/
+    title: Pano has a burning desire to apply AI smarts to wildfire detection
+    publisher: TechCrunch
+    kind: press
+    published: 2022-09-19
+    retrieved: 2026-11-29
   pano-ai-2:
     url: https://www.pano.ai/about
     title: https://www.pano.ai/about

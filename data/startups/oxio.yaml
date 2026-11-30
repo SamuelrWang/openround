@@ -33,6 +33,8 @@ review:
   - category_unsure
   - "note: PEI (7 Nov 2026): Cogeco acquires assets of VC-backed Oxio; possibly exited. (https://news.google.com/rss/search?q=OXIO+telecom+raises)"
   - "note: Founded year, HQ and founder not found; no page stated them. (https://oxio.com/)"
+  - "alt: Series A = $25M dated 2021-07-19 (old source: https://news.google.com/rss/search?q=OXIO+telecom+raises); that headline concerns a different Montreal oxio. CoinDesk 2020-11-17 states $12M Series A led by monashees and Atlantico Capital."
+  - "alt: Series B investors also listed Multicoin, Monashees, Atlantico, FinTech Collective (old source: https://news.google.com/rss/search?q=OXIO+telecom+raises); TelecomTV names them only as existing investors, so moved out of the round."
   - "note: Series A reported as $12M (LatamList says $13M, led by Monashees and Atlantico); file says 25. Total $65M. (https://latamlist.com/?p=11108)"
   - "note: Girard described as co-founder and CEO in a 2025 press release; set founder true. (https://www.silicon.co.uk/press-release/oxio-adds-former-google-and-verizon-executives-to-strengthen-leadership-team-and-reimagine-telecom-as-a-service)"
   - "note: Dealroom: after the Cogeco deal the original entity shifted to licensing its TaaS platform. (https://app.dealroom.co/companies/oxio_1)"
@@ -58,24 +60,24 @@ rounds:
   - round: Series B
     date: 2022-03-16
     amount_usd_m: 40
-    leads: []
-    investors:
+    leads:
       - parafi-capital
+    investors:
       - digital-currency-group
       - ascendvc
       - leyden
-      - multicoin-capital
-      - monashees
-      - atlantico-capital
-      - fintech-collective
-    source: pr-newswire
+    source: telecomtv-2022-03
     confidence: medium
   - round: Series A
-    date: 2021-07-19
-    amount_usd_m: 25
-    leads: []
-    investors: []
-    source: pr-newswire
+    date: 2020-11-17
+    amount_usd_m: 12
+    leads:
+      - monashees
+      - atlantico-capital
+    investors:
+      - fintech-collective
+      - multicoin-capital
+    source: coindesk-2020-11
     confidence: medium
 sources:
   oxio-com:
@@ -84,12 +86,20 @@ sources:
     publisher: oxio.com
     kind: company
     retrieved: 2026-11-18
-  pr-newswire:
-    url: https://news.google.com/rss/search?q=OXIO+telecom+raises
-    title: oxio Raises $25M in Series A Funding, Bringing Total Funding to $40M
-    publisher: PR Newswire
+  telecomtv-2022-03:
+    url: https://www.telecomtv.com/content/digital-platforms-services/oxio-raises-40-million-to-launch-in-the-u-s-and-brazil-introduces-telecom-as-a-service-to-turn-established-brands-into-telecom-carriers-43955/amp/
+    title: OXIO Raises $40 Million to Launch in the U.S. and Brazil; Introduces Telecom-as-a-Service to Turn Established Brands into Telecom Carriers
+    publisher: TelecomTV
     kind: press
-    retrieved: 2026-11-18
+    published: 2022-03-18
+    retrieved: 2026-11-29
+  coindesk-2020-11:
+    url: https://www.coindesk.com/business/2020/11/17/blockchain-startup-raises-12m-series-a-to-turn-brands-into-cellular-networks
+    title: Blockchain Startup Raises $12M Series A to Turn Brands Into Cellular Networks
+    publisher: CoinDesk
+    kind: press
+    published: 2020-11-17
+    retrieved: 2026-11-29
   pulse-2-0:
     url: https://news.google.com/rss/search?q=OXIO+telecom+founder+CEO
     title: https://news.google.com/rss/search?q=OXIO+telecom+founder+CEO

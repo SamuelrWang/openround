@@ -38,7 +38,8 @@ found_via:
 review:
   - wikidata_name_match
   - "note: Feed also shows FinTech Futures Apr 2025 'Series D $200m at unicorn valuation', likely a re-dated repost of the 2022 round. (https://news.google.com/rss/search?q=Paddle+payments+raises+Series)"
-  - "note: $1.4B valuation reported; pre/post not stated. (https://news.google.com/rss/search?q=Paddle+payments+raises+Series)"
+  - "alt: Debt round date = 2025-07-17 (old source: https://news.google.com/rss/search?q=Paddle+payments+raises+Series); The SaaS News page shows 'Updated July 18, 2025'. Series D investors added from TechCrunch (previous backers, plus Silicon Valley Bank debt)."
+  - "note: $1.4B valuation reported; pre/post not stated. (https://techcrunch.com/2022/05/09/paddle-saas-series-d/)"
   - "note: Round type not stated; FinTech Futures says funding from CIBC Innovation Banking. (https://news.google.com/rss/search?q=Paddle+payments+raises+Series)"
   - "note: Founders and founded year not stated; site footer copyright starts 2012. Founded year and HQ left empty. Review whether a pre-2016 company. (https://www.paddle.com/about)"
   - "note: Total conflicts: Sacra $293M (https://sacra.com/c/paddle/filings/), Caplight ~$318M (https://www.caplight.com/company/paddle-financial-software), ZoomInfo $308.7M (https://zoominfo.com/financial/paddlecom-market-ltd/357243322). Valuation pre/post not stated. (https://multiples.vc/private-comps/paddle)"
@@ -77,19 +78,24 @@ people:
     confidence: medium
 rounds:
   - round: Debt
-    date: 2025-07-17
+    date: 2025-07-18
     amount_usd_m: 25
     leads: []
     investors:
       - cibc-innovation-banking
-    source: techcrunch-2022-05
+    source: the-saas-news-2025-07
     confidence: medium
   - round: Series D
     date: 2022-05-09
     amount_usd_m: 200
     leads:
       - kkr
-    investors: []
+    investors:
+      - ftv-capital
+      - 83north
+      - notion-capital
+      - kindred-capital
+      - silicon-valley-bank
     source: techcrunch-2022-05
     confidence: medium
 sources:
@@ -106,12 +112,12 @@ sources:
     kind: company
     retrieved: 2026-11-18
   techcrunch-2022-05:
-    url: https://news.google.com/rss/search?q=Paddle+payments+raises+Series
-    title: Paddle raises $200M at $1.4B valuation
+    url: https://techcrunch.com/2022/05/09/paddle-saas-series-d/
+    title: Paddle, the company that wants to take on Apple in IAP, raises $200M at a $1.4B valuation to supercharge SaaS payments
     publisher: TechCrunch
     kind: press
     published: 2022-05-09
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   multiples:
     url: https://multiples.vc/private-comps/paddle
     title: https://multiples.vc/private-comps/paddle
@@ -120,8 +126,8 @@ sources:
     retrieved: 2026-11-19
   the-saas-news-2025-07:
     url: https://www.thesaasnews.com/news/paddle-raises-25-million-in-funding/
-    title: https://www.thesaasnews.com/news/paddle-raises-25-million-in-funding/
+    title: Paddle Raises $25 Million in Funding
     publisher: The SaaS News
     kind: press
-    published: 2025-07
-    retrieved: 2026-11-19
+    published: 2025-07-18
+    retrieved: 2026-11-29

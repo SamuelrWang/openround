@@ -34,7 +34,7 @@ found_via:
     url: https://menlovc.com/portfolio/
     retrieved: 2026-11-17
 review:
-  - "note: Menlo lead per SaasRise snippet only. (https://news.google.com/rss/search?q=Pangram+Labs+AI+detection+raises)"
+  - "note: 2025-06 round was a pre-seed ($1.25M, Haystack VC lead) plus seed ($2.7M, ScOp lead) totalling $3.98M, kept as one Other round; old record was Seed $4M dated 2025-06-24 (old source: https://news.google.com/rss/search?q=Pangram+Labs+AI+detection+raises). 2026 round label not stated on TechCrunch page, so Other. Cadenza named as investor in both rounds, left off (ambiguous firm). (https://pulse2.com/pangram-4-million-seed-funding-raised-for-ai-detection-technology)"
   - "note: HQ not stated; company site says only founded in Brooklyn, NY. (https://www.pangram.com/)"
   - "note: SiliconANGLE says total almost $13M; Caplight lists 13.95M. (https://www.caplight.com/company/pangram)"
 field_sources:
@@ -56,15 +56,21 @@ rounds:
     amount_usd_m: 9
     leads:
       - menlo-ventures
-    investors: []
-    source: business-wire
+    investors:
+      - haystack-ventures
+      - scop-venture-capital
+      - script-capital
+    source: techcrunch-2026-07
     confidence: medium
-  - round: Seed
-    date: 2025-06-24
-    amount_usd_m: 4
-    leads: []
-    investors: []
-    source: business-wire
+  - round: Other
+    date: 2025-06-26
+    amount_usd_m: 3.98
+    leads:
+      - scop-venture-capital
+      - haystack-ventures
+    investors:
+      - script-capital
+    source: pulse2-pangram-seed-2025-06
     confidence: medium
 sources:
   pangram-com:
@@ -73,12 +79,20 @@ sources:
     publisher: pangram.com
     kind: company
     retrieved: 2026-11-18
-  business-wire:
-    url: https://news.google.com/rss/search?q=Pangram+Labs+AI+detection+raises
-    title: "Business Wire / Reuters: $4M seed for AI detection startup"
-    publisher: Business Wire
+  techcrunch-2026-07:
+    url: https://techcrunch.com/2026/07/29/as-ai-content-floods-the-internet-pangram-raises-9m-to-detect-it/
+    title: "As AI content floods the internet, Pangram raises $9M to detect it"
+    publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-18
+    published: 2026-07-29
+    retrieved: 2026-11-29
+  pulse2-pangram-seed-2025-06:
+    url: https://pulse2.com/pangram-4-million-seed-funding-raised-for-ai-detection-technology
+    title: "Pangram: $4 Million Seed Funding Raised For AI Detection Technology"
+    publisher: Pulse 2.0
+    kind: press
+    published: 2025-06-26
+    retrieved: 2026-11-29
   pulse-2-0:
     url: https://news.google.com/rss/search?q=Pangram+AI+detection+founder+CEO
     title: https://news.google.com/rss/search?q=Pangram+AI+detection+founder+CEO

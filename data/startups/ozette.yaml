@@ -26,7 +26,7 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
-  - "note: Founding year not found. (https://news.google.com/rss/search?q=Ozette+raises+seed)"
+  - "alt: Seed date = 2021 (year only); Crunchbase News dated 2021-02-16, also names Vulcan Capital. Series A label was Other; GeekWire states Series A led by Madrona (old source: https://news.google.com/rss/search?q=Ozette+raises+seed)"
   - "note: Founders and founding year not found; about page returned 404 and homepage lists no team. (https://www.ozette.com/)"
   - "note: Founding date conflicts across search snippets: spun out of Fred Hutchinson Cancer Center in 2020 vs 2021 in other profiles; not recorded. (https://www.geekwire.com/2022/madrona-backed-biotech-startup-ozette-lands-26-million-for-immune-cell-tech/)"
   - "note: Series A $26M (2022-07-28) already recorded; participants per search: Madrona (lead), Cercano Management, M12, OCV Partners, Duke University. (https://www.businesswire.com/news/home/20220728005160/en/Ozette-Announces-%2426MM-in-Series-A-Funding-for-AI-Powered-Single-Cell-Immune-Discovery-Technology-that-Accelerates-Therapeutics-Across-Research-and-Development)"
@@ -51,22 +51,26 @@ people:
     source: crunchbase-2
     confidence: medium
 rounds:
-  - round: Other
+  - round: Series A
     date: 2022-07-28
     amount_usd_m: 26
-    leads: []
-    investors:
-      - microsoft
+    leads:
       - madrona
+    investors:
+      - cercano-management
+      - m12
+      - ocv-partners
+      - duke-university
     source: geekwire-2022-07
     confidence: medium
   - round: Seed
-    date: "2021"
+    date: 2021-02-16
     amount_usd_m: 6
     leads:
       - madrona
     investors:
       - allen-institute-for-ai
+      - vulcan-capital
     source: crunchbase-news-2021
     confidence: medium
 sources:
@@ -83,7 +87,7 @@ sources:
     kind: company
     retrieved: 2026-11-18
   geekwire-2022-07:
-    url: https://news.google.com/rss/search?q=Ozette+raises+seed
+    url: https://www.geekwire.com/2022/madrona-backed-biotech-startup-ozette-lands-26-million-for-immune-cell-tech/
     title: Seattle biotech startup Ozette lands $26M from Microsoft, Madrona, others to analyze immune cells
     publisher: GeekWire
     kind: press
@@ -100,8 +104,8 @@ sources:
     title: "Insights From Cells: Ozette Brings In $6M Seed To Accelerate Drug Development"
     publisher: Crunchbase News
     kind: press
-    published: "2021"
-    retrieved: 2026-11-18
+    published: 2021-02-16
+    retrieved: 2026-11-29
   crunchbase:
     url: https://crunchbase.com/person/ali-ansary
     title: https://crunchbase.com/person/ali-ansary
