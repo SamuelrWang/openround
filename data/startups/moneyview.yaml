@@ -41,6 +41,7 @@ found_via:
     url: https://www.accel.com/companies
     retrieved: 2026-11-17
 review:
+  - "note: removed 2024-09 $30M debt row (Samuel 2026-11-29): source says Moneyview is set to receive up to INR 250 crore via an NCD issue approved by its board; no allotment reported. (https://india.entrepreneur.com/news-and-trends/lending-platform-moneyview-secures-inr-250-cr-in-debt/479265)"
   - "note: IPO: SEBI approval Jul 2026, price band set Sep 21 2026 for Rs 1,092 crore at Rs 6,000 crore valuation, anchor round Sep 2026 reported; listing itself not confirmed in feed. Check whether now public. (https://news.google.com/rss/search?q=Moneyview+raises+funding)"
   - "note: Founded year not found this session. (https://news.google.com/rss/search?q=Moneyview+raises+funding)"
   - "note: Valuation $900M reported by TechCrunch and YourStory; pre/post not stated, so not set on round. (https://news.google.com/rss/search?q=Moneyview+raises+funding)"
@@ -51,6 +52,8 @@ review:
   - "not promoted: pre-2016 (founded 2014)"
   - "note: Listed on BSE and NSE on 2026-10-01 at Rs 55.6 versus an issue price of Rs 34 (IPO of Rs 1,092 Cr); this settles the earlier IPO check. (https://inc42.com/buzz/moneyview-makes-bumper-debut-lists-at-64-premium-on-the-bse/)"
   - "note: About page also links careers at https://moneyview.darwinbox.in/ms/candidate/careers; HQ not stated on the page. (https://moneyview.in/about-us)"
+  - "alt: round = Series F, date = 2024-09-12 (old source: https://news.google.com/rss/search?q=Moneyview+raises+funding); Entrepreneur India gives no round label, Accel India INR 29 crore and Nexus Ventures INR 19 crore, no lead, post-money USD 1.2B per TheKredible; page does not state 2024-09-12 so date set to month; Nexus Ventures not recorded (page name matches an unrelated Turkish CVC in data, Nexus Venture Partners not stated on the page)."
+  - "alt: debt date = 2024-09-02 (old source: https://news.google.com/rss/search?q=Moneyview+raises+funding); Entrepreneur India (2024-09-03) says INR 250 crore (about USD 30M) non-convertible debentures the company is 'set to receive' after board approval; no lenders named."
 field_sources:
   description: moneyview
   founded: moneyview
@@ -69,18 +72,13 @@ people:
     source: moneyview
     confidence: high
 rounds:
-  - round: Series F
-    date: 2024-09-12
+  - round: Other
+    date: 2024-09
+    amount_usd_m: 4.65
     leads: []
-    investors: []
-    source: yourstory-2022-12
-    confidence: medium
-  - round: Debt
-    date: 2024-09-02
-    amount_usd_m: 30
-    leads: []
-    investors: []
-    source: yourstory-2022-12
+    investors:
+      - accel-india
+    source: entrepreneur-india-2024-09-unicorn
     confidence: medium
   - round: Series E
     date: 2022-12-26
@@ -116,13 +114,20 @@ sources:
     publisher: Moneyview
     kind: company
     retrieved: 2026-11-18
-  yourstory-2022-12:
-    url: https://news.google.com/rss/search?q=Moneyview+raises+funding
-    title: Moneyview Series E $75M led by Apis Partners (YourStory)
-    publisher: YourStory
+  entrepreneur-india-2024-09-unicorn:
+    url: https://india.entrepreneur.com/news-and-trends/moneyview-joins-unicorn-club-after-fresh-capital-raise/479816
+    title: "Moneyview Joins Unicorn Club After Fresh Capital Raise, Bolsters Services with Jify Acquisition"
+    publisher: Entrepreneur India
     kind: press
-    published: 2022-12-26
-    retrieved: 2026-11-18
+    published: 2024-09-13
+    retrieved: 2026-11-29
+  entrepreneur-india-2024-09-debt:
+    url: https://india.entrepreneur.com/news-and-trends/lending-platform-moneyview-secures-inr-250-cr-in-debt/479265
+    title: Lending Platform Moneyview Secures INR 250 Cr in Debt Funding
+    publisher: Entrepreneur India
+    kind: press
+    published: 2024-09-03
+    retrieved: 2026-11-29
   inc42-2026-10:
     url: https://inc42.com/buzz/moneyview-makes-bumper-debut-lists-at-64-premium-on-the-bse/
     title: https://inc42.com/buzz/moneyview-makes-bumper-debut-lists-at-64-premium-on-the-bse/

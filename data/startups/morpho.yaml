@@ -46,6 +46,8 @@ review:
   - "note: Founded 2021 / Paris per search snippet of a profile (student project); Fortune article does not state year. Other sources name Hugo Danet as early co-founder. (https://www.thebigwhale.io/articles-en/tbw-awards-2024-paul-frambot-morpho-labs-voted-best-young-talent)"
   - "note: Valuation basis (pre/post) not stated; round was a token sale, valuation described as 'up to $2 billion' elsewhere. (https://cryptobriefing.com/defi-lender-morpho-valued-2b-after-175m-raise-led-by-paradigm-and-a16z/)"
   - "note: Alphagrowth lists $244.35M total; CB Insights $69.3M excluding the 2026 round. (https://alphagrowth.io/morphoxyz/company)"
+  - "alt: 2026-06 round source = CoinDesk 2024 article about the $50M round (old source: https://news.google.com/rss/search?q=Morpho+Labs+raised); now Fortune, which says the investment was for Morpho's token."
+  - "note: The Block 2024-08-01 also names BlockTower, IOSG, Rockaway, L1D, Semantic, Mirana, Cherry, LeadBlock/Bitpanda Ventures and 40+ others; not added because names are ambiguous against existing investor files. (https://www.theblock.co/news/business/2024-08-01-ribbit-capital-50-million-raise-morpho-labs-308866)"
 field_sources:
   description: morpho-org
   founded: actuia
@@ -83,17 +85,29 @@ rounds:
       - a16z-crypto
       - paradigm
       - ribbit-capital
-    investors: []
-    source: coindesk-2024-08
-    confidence: medium
+    investors:
+      - apollo-funds
+      - circle-ventures
+      - vaneck
+    source: fortune
+    confidence: high
   - round: Other
     date: 2024-08-01
     amount_usd_m: 50
     leads:
       - ribbit-capital
-    investors: []
-    source: coindesk-2024-08
-    confidence: medium
+    investors:
+      - a16z-crypto
+      - coinbase-ventures
+      - variant
+      - pantera-capital
+      - brevan-howard
+      - kraken-ventures
+      - hack-vc
+      - robot-ventures
+      - fenbushi-capital
+    source: the-block-2024-08
+    confidence: high
 sources:
   morpho-org:
     url: https://morpho.org/
@@ -101,13 +115,13 @@ sources:
     publisher: morpho.org
     kind: company
     retrieved: 2026-11-18
-  coindesk-2024-08:
-    url: https://news.google.com/rss/search?q=Morpho+Labs+raised
-    title: Crypto Lending Firm Morpho Bags $50M in Funding Round Led by Ribbit Capital
-    publisher: CoinDesk
+  the-block-2024-08:
+    url: https://www.theblock.co/news/business/2024-08-01-ribbit-capital-50-million-raise-morpho-labs-308866
+    title: Ribbit Capital leads $50 million raise for decentralized lending developer Morpho
+    publisher: The Block
     kind: press
     published: 2024-08-01
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   actuia:
     url: https://www.actuia.com/en/news/morpho-labs-an-open-source-blockchain-software-company-has-raised-e1-2-million-in-funding/
     title: https://www.actuia.com/en/news/morpho-labs-an-open-source-blockchain-software-company-has-raised-e1-2-million-in-funding/

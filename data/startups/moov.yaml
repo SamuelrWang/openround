@@ -52,6 +52,7 @@ review:
 
     It raised a $5.5M seed round in 2020, a $27M Series A in 2020 and a $45M Series B led by Commerce Ventures in 2023. (https://moov.io/about)
   - "note: Total: CB Insights snippet says $108.63M across 8 rounds incl. a $4M convertible note Oct 2025; PitchBook snippet ~$109M; Moov's Series B post (Jan 2023) lists $5.5M seed, $27M Series A, $45M Series B. Valuation: Dealroom shows a range ($100-250M) only, not recorded. (https://www.clay.com/dossier/moov-funding)"
+  - "note: Series B 2023-01-31 was previously sourced to a 2020 HousingWire Series A item; now re-sourced to Moov's own Series B post. Series A post names Gokul Rajaram and existing investors (Abstract Ventures, Alloy Labs, Bain Capital Ventures, Canapi, Commerce Ventures, Gradient, RRE, Uncorrelated, Veridian Credit Union) without saying they invested in this round, so not added; seed article lists 27 angels, not added. Seed date kept 2020-08 (Crowdfund Insider article dated 2020-08-18; Moov blog says Oct 2020). (https://moov.io/blog/company/moov-announces-series-a-round/)"
 field_sources:
   description: moov
   links.careers: moov-io
@@ -84,24 +85,29 @@ rounds:
       - bain-capital-ventures
       - visa
       - sorenson-ventures
-    source: housingwire-2020-12
-    confidence: medium
+    source: moov-series-b
+    confidence: high
   - round: Series A
     date: 2020-12-04
     amount_usd_m: 27
     leads:
       - andreessen-horowitz
     investors: []
-    source: housingwire-2020-12
-    confidence: medium
+    source: moov-series-a
+    confidence: high
   - round: Seed
     date: 2020-08
     amount_usd_m: 5.5
     leads:
       - bain-capital-ventures
-    investors: []
+    investors:
+      - canapi-ventures
+      - commerce-ventures
+      - gradient-ventures
+      - rre-ventures
+      - uncorrelated-ventures
     source: crowdfund-insider
-    confidence: medium
+    confidence: high
 sources:
   moov-io:
     url: https://moov.io/
@@ -115,13 +121,20 @@ sources:
     publisher: Moov
     kind: company
     retrieved: 2026-11-18
-  housingwire-2020-12:
-    url: https://news.google.com/rss/search?q=Moov+payments+raises+Series
-    title: Moov raises $27 million in a16z-led Series A as embedded finance space heats up
-    publisher: HousingWire
-    kind: press
+  moov-series-b:
+    url: https://moov.io/blog/company/moov-announces-series-b-funding/
+    title: Announcing Moov's $45M Series B funding
+    publisher: Moov
+    kind: company
+    published: 2023-01-31
+    retrieved: 2026-11-29
+  moov-series-a:
+    url: https://moov.io/blog/company/moov-announces-series-a-round/
+    title: Announcing Moov's $27M Series A round
+    publisher: Moov
+    kind: company
     published: 2020-12-04
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   fintech-futures:
     url: https://www.fintechfutures.com/?p=15291200
     title: https://www.fintechfutures.com/?p=15291200

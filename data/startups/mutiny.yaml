@@ -38,6 +38,7 @@ review:
   - "note: TechCrunch reports the Series B at $600M valuation (https://techcrunch.com/?p=2293964)"
   - "note: Contrary lists $72M, ZoomInfo $68.6M (https://www.zoominfo.com/financial/mutiny-hq-corp/462393422)"
   - "note: Contrary Research and TechCrunch list San Francisco (https://research.contrary.com/company/mutiny)"
+  - "alt: round = Other, date = 2021-09-15, investors = several-cmos (old source: https://news.google.com/rss/search?q=Mutiny+marketing+raised+Series+B); The SaaS News calls it Series A led by Sequoia Capital, September 2021, with Cowboy Ventures and Uncork Capital (SiliconLegal: 'participation from ... Cowboy Ventures, Uncork Capital'); CMO angels from AngelList, Carta, Gong, Hopin, Salesforce, Snowflake not recorded. Series B leads previously empty; TechCrunch says co-led by Tiger Global and Insight Partners. (https://www.thesaasnews.com/news/no-code-platform-mutiny-raises-18-5-million-in-series-a)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -59,20 +60,25 @@ rounds:
   - round: Series B
     date: 2022-04-20
     amount_usd_m: 50
-    leads: []
-    investors: []
-    source: forbes-2021-09
-    confidence: medium
-  - round: Other
-    date: 2021-09-15
-    amount_usd_m: 18.5
-    leads: []
+    leads:
+      - tiger-global
+      - insight-partners
     investors:
       - sequoia-capital
       - cowboy-ventures
-      - several-cmos
-    source: forbes-2021-09
-    confidence: medium
+      - uncork-capital
+    source: techcrunch-2022-04
+    confidence: high
+  - round: Series A
+    date: 2021-09
+    amount_usd_m: 18.5
+    leads:
+      - sequoia-capital
+    investors:
+      - cowboy-ventures
+      - uncork-capital
+    source: thesaasnews-2021-09
+    confidence: high
 programs:
   - program: y-combinator
     batch: S18
@@ -92,13 +98,19 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  forbes-2021-09:
-    url: https://news.google.com/rss/search?q=Mutiny+marketing+raised+Series+B
-    title: Mutiny Raises $18.5 Million From Sequoia, Cowboy Ventures (Forbes)
-    publisher: Forbes
-    kind: feed
-    published: 2021-09-15
-    retrieved: 2026-11-18
+  techcrunch-2022-04:
+    url: https://techcrunch.com/?p=2293964
+    title: "Mutiny, which personalizes website copy and headlines using AI, raises $50M"
+    publisher: TechCrunch
+    kind: press
+    published: 2022-04-20
+    retrieved: 2026-11-29
+  thesaasnews-2021-09:
+    url: https://www.thesaasnews.com/news/no-code-platform-mutiny-raises-18-5-million-in-series-a
+    title: No-code Platform Mutiny Raises $18.5 Million in Series A
+    publisher: The SaaS News
+    kind: press
+    retrieved: 2026-11-29
   contrary-research:
     url: https://research.contrary.com/company/mutiny
     title: https://research.contrary.com/company/mutiny

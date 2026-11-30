@@ -43,6 +43,8 @@ review:
   - "note: No valuation stated: The Bridge says not stated in release (https://thebridge.jp/2026/05/moment-ai-series-c-78m-funding). (https://fintech.global/2026/05/20/moment-raises-78m-as-wealth-giants-adopt-its-ai-os/)"
   - "note: Existing record has a 'Series B' of $78M dated 2026-05-19 that looks wrong: FinTech Global says Series C was $78M and the Series B was $36M led by Index Ventures, closed <10 months earlier (https://fintech.global/2026/05/20/moment-raises-78m-as-wealth-giants-adopt-its-ai-os/). (https://fintech.global/2026/05/20/moment-raises-78m-as-wealth-giants-adopt-its-ai-os/)"
   - "note: Series B date conflicts (2024-07 vs 2025-07). (https://fintech.global/2026/05/20/moment-raises-78m-as-wealth-giants-adopt-its-ai-os/)"
+  - "note: removed duplicate Series B 2026-05-19 $78M and duplicate Other 2025-07-09 $36M rounds (Samuel 2026-11-29): their only source was a Google News search; the same raises are the Series C and Series B kept."
+  - "alt: Series B date = 2025-07 (old source: https://fintech.global/2026/05/20/moment-raises-78m-as-wealth-giants-adopt-its-ai-os/)"
 field_sources:
   description: moment-com
   founded: caproasia
@@ -67,13 +69,6 @@ people:
     source: yes-press
     confidence: medium
 rounds:
-  - round: Series B
-    date: 2026-05-19
-    amount_usd_m: 78
-    leads: []
-    investors: []
-    source: bloomberg-2026-05
-    confidence: medium
   - round: Series C
     date: 2026-05-19
     amount_usd_m: 78
@@ -82,23 +77,21 @@ rounds:
     investors:
       - andreessen-horowitz
       - avra
-    source: fintech-global
-    confidence: medium
-  - round: Other
-    date: 2025-07-09
-    amount_usd_m: 36
-    leads: []
-    investors: []
-    source: bloomberg-2026-05
-    confidence: medium
+    source: moment-series-c
+    confidence: high
   - round: Series B
-    date: 2025-07
+    date: 2025-07-09
     amount_usd_m: 36
     leads:
       - index-ventures
-    investors: []
-    source: fintech-global
-    confidence: medium
+    investors:
+      - andreessen-horowitz
+      - lightspeed-venture-partners
+      - venrock
+      - neo
+      - contrary-capital
+    source: ffnews-series-b
+    confidence: high
 sources:
   moment-com:
     url: https://moment.com/
@@ -106,13 +99,20 @@ sources:
     publisher: moment.com
     kind: company
     retrieved: 2026-11-18
-  bloomberg-2026-05:
-    url: https://news.google.com/rss/search?q=Moment.com+investment+management+AI+raises
-    title: Former Citadel Quants Raise $78 Million for AI Fintech Moment
-    publisher: Bloomberg
-    kind: press
+  moment-series-c:
+    url: https://moment.com/series-c
+    title: Moment Series C
+    publisher: Moment
+    kind: company
     published: 2026-05-19
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  ffnews-series-b:
+    url: https://ffnews.com/newsarticle/funding/moment-raises-36-million-to-automate-fixed-income-for-financial-institutions
+    title: Moment Raises $36 Million to Automate Fixed Income for Financial Institutions
+    publisher: FF News
+    kind: press
+    published: 2025-07-09
+    retrieved: 2026-11-29
   caproasia:
     url: https://www.caproasia.com/?p=73336
     title: https://www.caproasia.com/?p=73336
@@ -124,12 +124,6 @@ sources:
     title: https://yespress.io/moment
     publisher: Yes Press
     kind: database
-    retrieved: 2026-11-18
-  fintech-global:
-    url: https://fintech.global/2026/05/20/moment-raises-78m-as-wealth-giants-adopt-its-ai-os/
-    title: Moment raises $78m as wealth giants adopt its AI OS
-    publisher: Fintech Global
-    kind: press
     retrieved: 2026-11-18
   yes-press-2:
     url: https://yespress.io/dylan-parker

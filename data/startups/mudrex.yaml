@@ -34,6 +34,8 @@ review:
   - needs description
   - "note: YC page lists Founded: 2018, while the record has 2019 from the W19 batch year. Direct sourced year (2018) should override the batch-derived 2019. (https://www.ycombinator.com/companies/mudrex)"
   - "note: Totals differ: Clay/Crunchbase $22.1M, Wellfound $9.8M, ZoomInfo $9M, Seedtable $5.9M. CB Insights counts an unattributed $12.32M round on 2022-08-02. Dealroom gives valuation range $50-100M (no exact figure). (https://dealroom.co/companies/mudrex/)"
+  - "note: Pre-Series A $6.5M labelled Other. Entrackr names Arkam Ventures, Tribe Capital and Bolt by QED Investors; Bolt not recorded because the existing Bolt files are a different pre-seed firm and a firm called Bolt Ventures, ambiguous. Investors previously recorded as arkam, bolt replaced with arkam-ventures. (https://entrackr.com/2022/02/mudrex-raises-6-5-mn-in-pre-series-a-round)"
+  - "note: Seed also names Anand Chandrashekharan and Anjali Bansal (no role given); not added, spelling differs from existing person file and no headline on page. (https://inc42.com/buzz/crypto-platform-mudrex-raises-2-5-mn-led-by-nexus-venture-partners)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -53,19 +55,20 @@ rounds:
     amount_usd_m: 6.5
     leads: []
     investors:
-      - arkam
+      - arkam-ventures
       - tribe-capital
-      - bolt
-    source: yourstory-2021-08
-    confidence: medium
+    source: entrackr-2022-02
+    confidence: high
   - round: Seed
     date: 2021-08-10
     amount_usd_m: 2.5
     leads:
       - nexus-venture-partners
-    investors: []
-    source: yourstory-2021-08
-    confidence: medium
+    investors:
+      - village-global
+      - kunal-shah
+    source: inc42-2021-08
+    confidence: high
 programs:
   - program: y-combinator
     batch: W19
@@ -90,13 +93,20 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  yourstory-2021-08:
-    url: https://news.google.com/rss/search?q=Mudrex+raised
-    title: Mudrex $2.5M seed round led by Nexus Venture Partners (YourStory, Times of India)
-    publisher: YourStory
+  inc42-2021-08:
+    url: https://inc42.com/buzz/crypto-platform-mudrex-raises-2-5-mn-led-by-nexus-venture-partners
+    title: Nexus Venture Partners Back Indian Crypto Asset Management Platform Mudrex
+    publisher: Inc42
     kind: press
     published: 2021-08-10
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  entrackr-2022-02:
+    url: https://entrackr.com/2022/02/mudrex-raises-6-5-mn-in-pre-series-a-round
+    title: Mudrex raises $6.5 Mn in pre-Series A round
+    publisher: Entrackr
+    kind: press
+    published: 2022-02-08
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/mudrex/financials
     title: https://www.cbinsights.com/company/mudrex/financials

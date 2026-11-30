@@ -33,7 +33,8 @@ review:
   - one_liner_from_directory
   - needs description
   - "note: Website monet.com.co already recorded; matches YC S21 listing. (https://www.ycombinator.com/companies/monet)"
-  - "note: Round name and investors not stated in the headline. (https://news.google.com/rss/search?q=Monet+Colombia+payroll+loans+raised)"
+  - "alt: round = Other (old source: https://news.google.com/rss/search?q=Monet+Colombia+payroll+loans+raised)"
+  - "note: Contxto calls it a Series A with equity and debt combined, not split; Cuatrecasas (2025-12-29) says SixPoint Capital funded it, up to $18M structured financing, and gives no round label; SixPoint not recorded as investor since Contxto does not name it. (https://www.cuatrecasas.com/en/global/art/monet-secures-new-funds-consolidate-position-alternative-informal-credit-colombia)"
   - "note: CB Insights total $24.33M over 7 rounds may just round up the $24M Series A (equity $4M led by Comfama Ventures + up to $18M structured debt from SixPoint Capital; https://www.cuatrecasas.com/en/global/art/monet-secures-new-funds-consolidate-position-alternative-informal-credit-colombia). (https://www.contxto.com/en/funding/colombian-company-monet-raises-24-million-and-plans-to-expand-into-other-markets/)"
   - "note: No valuation found. (https://www.contxto.com/en/funding/colombian-company-monet-raises-24-million-and-plans-to-expand-into-other-markets/)"
 field_sources:
@@ -49,13 +50,14 @@ people:
     source: ycombinator-com
     confidence: medium
 rounds:
-  - round: Other
+  - round: Series A
     date: 2026-01-20
     amount_usd_m: 24
     leads: []
-    investors: []
+    investors:
+      - ventures-comfama
     source: contxto-2026-01
-    confidence: medium
+    confidence: high
 programs:
   - program: y-combinator
     batch: S21
@@ -75,12 +77,12 @@ sources:
     kind: database
     retrieved: 2026-11-18
   contxto-2026-01:
-    url: https://news.google.com/rss/search?q=Monet+Colombia+payroll+loans+raised
+    url: https://www.contxto.com/en/funding/colombian-company-monet-raises-24-million-and-plans-to-expand-into-other-markets/
     title: Colombian company Monet raises $24 million and plans to expand into other markets
     publisher: Contxto
     kind: press
     published: 2026-01-20
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/monet-2/financials
     title: https://www.cbinsights.com/company/monet-2/financials
