@@ -29,6 +29,9 @@ review:
   - "note: Fortune says the platform launched in 2011 (no explicit founded year); search summary also says founded 2011. Founders per Fortune: Melody McCloskey and Dan Levine. (https://fortune.com/2015/07/13/styleseat-series-b)"
   - "note: Existing 2016-07-26 $40M round conflicts with Fortune's July 2015 Series B date ($25M); CB Insights lists ~$42M over 9 rounds, ~2020 PPP-backed ~$1M debt round. (https://www.cbinsights.com/company/styleseat/financials)"
   - "note: Founded 2011 means pre-2016 per inclusion rule; flag for review. (https://thestoryexchange.org/creating-killer-beautybooking-app/)"
+  - "note: removed Other 2016-07-26 $40M round (Samuel 2026-11-29): only source was a Google News search, no opened page confirmed it; search results show $40M as cumulative total funding (Fortune 2016-01-19), not a round."
+  - "note: removed duplicate Other 2015-07-13 $25M round (Samuel 2026-11-29): same raise as the Series B; its source was a Google News search."
+  - "note: 2012-03-15 $775K round relabelled Seed to Other (TechCrunch names no series); alt: round label = Seed (old source: https://techcrunch.com/2012/03/15/ashton-kutcher-founders-fund-go-in-for-775k-on-opentable-for-stylists-styleseat). Series A TechCrunch lists Softtech (mapped to uncork-capital via alias SoftTech VC)."
   - "not promoted: pre-2016 (founded 2011)"
 field_sources:
   description: styleseat
@@ -46,20 +49,6 @@ people:
     source: the-story-exchange
     confidence: medium
 rounds:
-  - round: Other
-    date: 2016-07-26
-    amount_usd_m: 40
-    leads: []
-    investors: []
-    source: fortune-2015-07
-    confidence: medium
-  - round: Other
-    date: 2015-07-13
-    amount_usd_m: 25
-    leads: []
-    investors: []
-    source: fortune-2015-07
-    confidence: medium
   - round: Series B
     date: 2015-07-13
     amount_usd_m: 25
@@ -72,7 +61,7 @@ rounds:
     source: fortune-2015-07-2
     confidence: high
   - round: Series A
-    date: 2014-01
+    date: 2014-01-22
     amount_usd_m: 10.2
     leads:
       - lightspeed-venture-partners
@@ -81,16 +70,18 @@ rounds:
       - cowboy-ventures
       - uncork-capital
     source: techcrunch
-    confidence: medium
-  - round: Seed
-    date: 2012-03
+    confidence: high
+  - round: Other
+    date: 2012-03-15
     amount_usd_m: 0.775
     leads: []
     investors:
       - founders-fund
       - ashton-kutcher
+      - a-grade-investments
+      - sophia-bush
     source: techcrunch-2012-03
-    confidence: medium
+    confidence: high
 sources:
   styleseat-com:
     url: https://www.styleseat.com/m/
@@ -104,20 +95,13 @@ sources:
     publisher: StyleSeat
     kind: company
     retrieved: 2026-11-18
-  fortune-2015-07:
-    url: https://news.google.com/rss/search?q=StyleSeat+raised
+  fortune-2015-07-2:
+    url: https://fortune.com/2015/07/13/styleseat-series-b
     title: StyleSeat raises $25 million to help beauty pros manage their business
     publisher: Fortune
     kind: press
     published: 2015-07-13
-    retrieved: 2026-11-18
-  fortune-2015-07-2:
-    url: https://fortune.com/2015/07/13/styleseat-series-b
-    title: https://fortune.com/2015/07/13/styleseat-series-b
-    publisher: Fortune
-    kind: press
-    published: 2015-07-13
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   the-story-exchange:
     url: https://thestoryexchange.org/creating-killer-beautybooking-app/
     title: https://thestoryexchange.org/creating-killer-beautybooking-app/
@@ -130,10 +114,11 @@ sources:
     publisher: TechCrunch
     kind: press
     published: 2012-03-15
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   techcrunch:
     url: https://techcrunch.com/?p=944226
     title: StyleSeat, An Online Marketplace For Stylists & Beauty Pros, Raises $10.2M Series A From Lightspeed
     publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-18
+    published: 2014-01-22
+    retrieved: 2026-11-29

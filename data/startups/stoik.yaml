@@ -34,6 +34,8 @@ review:
   - "note: Alven press release gives 2020 as founding year; 2021 used (Alven portfolio page, InsurerBrain). (https://alven.co/news/stoik-the-first-cyber-insurance-company-in-europe-closes-its-first-round-of-financing-with-a-e3-8-million-seed)"
   - "note: Series C 2026-01-20 is EUR 20M; no page opened gives a USD figure so amount left out. Co-led by Impala and Opera Tech Ventures per Coverager. CB Insights total $77.22M agrees; Seedtable shows $116M (unreliable). No valuation stated anywhere. (https://coverager.com/stoik-raises-e20-million/)"
   - "note: No LinkedIn/X links on stoik.com homepage header/footer. (https://www.stoik.com/)"
+  - "alt: round date = 2023-09-18 (old source: https://news.google.com/rss/search?q=Stoik+cyber+insurance+raises)"
+  - "note: 2023-09-19 round amount EUR 10M; tech.eu gives no USD figure so amount left off (old value 10.7 from Google News search source). Page calls it additional to the EUR 11M Series A, no series label, so Other."
 field_sources:
   description: stoi-k
   hq: stoi-k
@@ -63,28 +65,37 @@ people:
 rounds:
   - round: Series C
     date: 2026-01-20
-    leads: []
-    investors:
+    leads:
       - impala
       - opera-tech-ventures
+    investors:
       - alven-2
       - andreessen-horowitz
-    source: financial-it-2026-01
-    confidence: medium
+    source: tech-eu-2026-01
+    confidence: high
   - round: Series B
     date: 2024-10-14
     amount_usd_m: 27
-    leads: []
-    investors: []
-    source: financial-it-2026-01
-    confidence: medium
+    leads:
+      - alven-2
+    investors:
+      - andreessen-horowitz
+      - munich-re-ventures
+      - opera-tech-ventures
+      - anthemis
+      - tokio-marine-hcc-international
+    source: techcrunch-2024-10
+    confidence: high
   - round: Other
-    date: 2023-09-18
-    amount_usd_m: 10.7
-    leads: []
-    investors: []
-    source: financial-it-2026-01
-    confidence: medium
+    date: 2023-09-19
+    leads:
+      - munich-re-ventures
+      - opera-tech-ventures
+    investors:
+      - andreessen-horowitz
+      - alven-2
+    source: tech-eu-2023-09
+    confidence: high
 sources:
   stoik-com:
     url: https://www.stoik.com/
@@ -98,13 +109,27 @@ sources:
     publisher: Stoïk
     kind: company
     retrieved: 2026-11-18
-  financial-it-2026-01:
-    url: https://news.google.com/rss/search?q=Stoik+cyber+insurance+raises
-    title: Stoïk Raises €20M in a Series C to Strengthen Its European Leadership in Cyber Risk
-    publisher: Financial IT
-    kind: feed
+  tech-eu-2026-01:
+    url: https://tech.eu/2026/01/20/stoik-raises-eur20m-to-strengthen-its-position-in-the-european-cyber-risk-market/
+    title: Stoïk raises €20M to strengthen its position in the European cyber risk market
+    publisher: Tech.eu
+    kind: press
     published: 2026-01-20
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  techcrunch-2024-10:
+    url: https://techcrunch.com/2024/10/14/european-cyber-insurance-startup-stoik-secures-27-million/
+    title: European cyber insurance startup Stoïk secures $27M
+    publisher: TechCrunch
+    kind: press
+    published: 2024-10-14
+    retrieved: 2026-11-29
+  tech-eu-2023-09:
+    url: https://tech.eu/2023/09/19/stoik-raises-additional-eur10-million-for-european-expansion-in-cybersecurity-insurance/
+    title: Stoïk raises additional €10 Million for European expansion in cybersecurity insurance
+    publisher: Tech.eu
+    kind: press
+    published: 2023-09-19
+    retrieved: 2026-11-29
   alven:
     url: https://alven.co/portfolio/stoik
     title: https://alven.co/portfolio/stoik

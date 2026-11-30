@@ -34,6 +34,7 @@ found_via:
 review:
   - one_liner_from_directory
   - "note: Radiology Business 2024-07-26 headline: 'Subtle Medical raises $50M'. (https://news.google.com/rss/search?q=Subtle+Medical+raises+Series)"
+  - "alt: round = Other 2024-07-24 $50M, investor samsung-ventures (old source: https://news.google.com/rss/search?q=Subtle+Medical+raises+Series); the $50M is cumulative financing, the July 2024 raise was nearly $10M Series B+ (relabelled Series B, date month only, page says updated 2024-07-26). Ignite Innovation also named but not mapped (ambiguous). (https://www.thesaasnews.com/news/subtle-medical-raises-nearly-10m-in-series-b-round)"
   - "note: Total funding conflicts: Caplight $62.13M, PitchBook $84.2M, a summary $86M; not entered. (https://www.caplight.com/company/subtle-medical)"
   - "note: Founded 2017 / Stanford spin-out and Menlo Park HQ come from search summaries of directory and press pages. (https://craft.co/subtle-medical)"
   - "note: No disclosed valuation. PitchBook lists $84.2M total. (https://pitchbook.com/profiles/company/226264-33)"
@@ -72,15 +73,18 @@ rounds:
       - fusion-fund
       - samsung-ventures
       - shinhan-venture-investment
-    source: pr-newswire-2026-06
-    confidence: medium
-  - round: Other
-    date: 2024-07-24
-    amount_usd_m: 50
+    source: citybiz-2026-06
+    confidence: high
+  - round: Series B
+    date: 2024-07
+    amount_usd_m: 10
     leads: []
     investors:
+      - fusion-fund
+      - envisionx
+      - brv
       - samsung-ventures
-    source: pr-newswire-2026-06
+    source: saasnews-2024-07
     confidence: medium
 sources:
   dcvc-com:
@@ -95,13 +99,20 @@ sources:
     publisher: Subtle Medical
     kind: company
     retrieved: 2026-11-18
-  pr-newswire-2026-06:
-    url: https://news.google.com/rss/search?q=Subtle+Medical+raises+Series
-    title: Subtle Medical Secures $33 Million in Growth Capital Led by Morgan Stanley Expansion Capital and Appoints Industry Veteran Ohad Arazi as CEO
-    publisher: PR Newswire
-    kind: company
+  citybiz-2026-06:
+    url: https://www.citybiz.co/article/854222/subtle-medical-raises-33m-and-names-ohad-arazi-ceo-to-expand-ai-imaging-platform/
+    title: Subtle Medical Raises $33M and Names Ohad Arazi CEO to Expand AI Imaging Platform
+    publisher: citybiz
+    kind: press
     published: 2026-06-02
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  saasnews-2024-07:
+    url: https://www.thesaasnews.com/news/subtle-medical-raises-nearly-10m-in-series-b-round
+    title: Subtle Medical Raises Nearly $10M in Series B+ Round
+    publisher: The SaaS News
+    kind: press
+    published: 2024-07-26
+    retrieved: 2026-11-29
   pr-newswire-via-google-news:
     url: https://news.google.com/rss/search?q=Subtle+Medical+founded+Zaharchuk
     title: https://news.google.com/rss/search?q=Subtle+Medical+founded+Zaharchuk

@@ -35,6 +35,9 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: ensun.io lists founded 2016; CB Insights 2017 used. One outlet dates Series E 2026-10-12. Total raised stated as 'more than $250M' per search summary of Fierce, not entered. (https://ensun.io/company/suki-649c729498e2d648be04ff3b)"
+  - "alt: round = Other 2020-03-04 $20M (old source: https://news.google.com/rss/search?q=Suki+AI+raises+Series); HIT Consultant says Series B led by Flare Capital Partners"
+  - "alt: Series C date = 2021-12-07 (old source: https://news.google.com/rss/search?q=Suki+AI+raises+Series); Healthcare IT Today published 2021-12-08"
+  - "note: Series E: Healthcare Dive names only the new investors; Pulse 2.0 (2026-10-20) says existing investors incl. Venrock, Flare, Hedosophia, Philips Ventures, Zoom Ventures took part; not mapped since that page is dated a week later. Series C page also names angels Pankaj Patel, Andrew Deutsch, Russell Farscht, not mapped (no unambiguous people file). 2018 round: HIT Consultant calls it Series A $20M, other outlets say seed plus Series A. (https://www.healthcaredive.com/news/suki-raises-90m-in-series-e-round-to-create-ai-agents/832862/)"
   - "note: Co-founder lists vary across directories (Anshu Sharma also named); MarketScreener lists Menlo Park HQ. (https://wellfound.com/company/sukihq)"
   - "note: Valuation ~$500M per a person familiar (Oct 2024 Series D), not company-disclosed; basis not stated. Bloomberg reported $400M in Dec 2021. Other sources put total at $165M. (https://www.bloomberg.com/news/articles/2021-12-07/suki-a-startup-selling-siri-for-doctors-valued-at-400-million)"
 field_sources:
@@ -69,31 +72,55 @@ rounds:
       - healthier-capital
       - crosslink-capital
       - hercules-capital
-      - zoom-ventures
-      - philips-ventures
-      - venrock
     source: healthcare-dive-2026-10
-    confidence: medium
+    confidence: high
   - round: Series D
     date: 2024-10-10
     amount_usd_m: 70
-    leads: []
-    investors: []
-    source: healthcare-dive-2026-10
-    confidence: medium
+    leads:
+      - hedosophia
+    investors:
+      - venrock
+      - march-capital
+    source: the-star-2024-10
+    confidence: high
   - round: Series C
-    date: 2021-12-07
+    date: 2021-12-08
     amount_usd_m: 55
-    leads: []
-    investors: []
-    source: healthcare-dive-2026-10
-    confidence: medium
-  - round: Other
+    leads:
+      - march-capital
+    investors:
+      - venrock
+      - flare-capital-partners
+      - breyer-capital
+      - inhealth-ventures
+      - philips-ventures
+      - gaingels
+    source: healthcareittoday-2021-12
+    confidence: high
+  - round: Series B
     date: 2020-03-04
     amount_usd_m: 20
-    leads: []
-    investors: []
-    source: healthcare-dive-2026-10
+    leads:
+      - flare-capital-partners
+    investors:
+      - breyer-capital
+      - epsilon-health-investors
+      - first-round-capital
+      - venrock
+    source: hitconsultant-2020-03
+    confidence: high
+  - round: Series A
+    date: 2018-05-01
+    amount_usd_m: 20
+    leads:
+      - venrock
+    investors:
+      - first-round-capital
+      - social-capital
+      - marc-benioff
+      - nat-turner
+    source: hitconsultant-2018-05
     confidence: medium
 sources:
   suki-ai:
@@ -109,12 +136,40 @@ sources:
     kind: company
     retrieved: 2026-11-18
   healthcare-dive-2026-10:
-    url: https://news.google.com/rss/search?q=Suki+AI+raises+Series
+    url: https://www.healthcaredive.com/news/suki-raises-90m-in-series-e-round-to-create-ai-agents/832862/
     title: Suki raises $90M in Series E round to create AI agents
     publisher: Healthcare Dive
     kind: press
     published: 2026-10-13
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  the-star-2024-10:
+    url: https://www.thestar.com.my/tech/tech-news/2024/10/10/healthcare-startup-suki-raises-70-million-to-build-ai-assistants-for-hospitals
+    title: Healthcare startup Suki raises $70 million to build AI assistants for hospitals
+    publisher: Reuters via The Star
+    kind: press
+    published: 2024-10-10
+    retrieved: 2026-11-29
+  healthcareittoday-2021-12:
+    url: https://www.healthcareittoday.com/2021/12/08/suki-announces-55-million-series-c-funding-round/
+    title: Suki Announces $55 Million Series C Funding Round
+    publisher: Healthcare IT Today
+    kind: press
+    published: 2021-12-08
+    retrieved: 2026-11-29
+  hitconsultant-2020-03:
+    url: https://hitconsultant.net/2020/03/04/suki-series-b-funding-digital-assistants
+    title: Suki Raises $20M to Expand AI-powered, Voice-Enabled Digital Assistant for Doctors
+    publisher: HIT Consultant
+    kind: press
+    published: 2020-03-04
+    retrieved: 2026-11-29
+  hitconsultant-2018-05:
+    url: https://hitconsultant.net/2018/05/01/suki-ai-driven-alexa-for-doctors
+    title: Suki Lands $20M to Create AI-Driven Alexa for Doctors Platform
+    publisher: HIT Consultant
+    kind: press
+    published: 2018-05-01
+    retrieved: 2026-11-29
   cb-insights-search-snippet:
     url: https://www.cbinsights.com/company/robin2
     title: https://www.cbinsights.com/company/robin2

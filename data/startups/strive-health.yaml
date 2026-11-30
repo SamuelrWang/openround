@@ -38,6 +38,9 @@ review:
   - "note: Headline gives $1.8B valuation, pre/post not stated. Healthcare IT Today (2025-10-13) labels it Series D. (https://news.google.com/rss/search?q=Strive+Health+kidney+raises)"
   - "note: citybiz 2021-03-17: 'Strive Health Raises $140 Million'. (https://news.google.com/rss/search?q=Strive+Health+kidney+raises)"
   - "note: Series D $550M = $300M equity + $250M debt per search summary; existing record amount kept. Totals differ: CB Insights $936M, Bouncewatch $386M. (https://pulse2.com/strive-health-550-million-raised-for-expanding-value-based-kidney-care-nationwide)"
+  - "alt: Series D amount = 550 (old source: https://news.google.com/rss/search?q=Strive+Health+kidney+raises); company release states $300M Series D equity plus $250M debt led by Hercules Capital, split into two rounds. (https://strivehealth.com/news/strive-health-raises-550-million-in-series-d-funding/)"
+  - "alt: Series B date = 2021-03-12 (old source: https://news.google.com/rss/search?q=Strive+Health+kidney+raises); company release dated 2021-03-10"
+  - "note: Series B page names Echo Ventures (not mapped to Echo Health Ventures, unconfirmed same firm); Series D page names BlackRock affiliates mapped to blackrock-inc-s-managed-funds. Valuation $1.8B not on company release; valuation_usd_m sourced to Fierce (not reopened, 403)."
   - "note: Directory listing giving 2026 as founded year ignored as auto-generated. (https://www.startuphub.ai/startups/strivehealth.md)"
   - "note: CB Insights lists $936M over 7 rounds; Multiples.vc $686M. Differences likely debt/equity treatment (unconfirmed). $1.8B valuation basis not stated in snippet. (https://www.cbinsights.com/company/strive-health/financials)"
 field_sources:
@@ -67,28 +70,52 @@ people:
 rounds:
   - round: Series D
     date: 2025-09-09
-    amount_usd_m: 550
-    leads: []
+    amount_usd_m: 300
+    leads:
+      - nea
+    investors:
+      - cvs-health-ventures
+      - capitalg
+      - echo-health-ventures
+      - town-hall-ventures
+      - redpoint
+      - blackrock-inc-s-managed-funds
+    source: strive-series-d-2025-09
+    confidence: high
+  - round: Debt
+    date: 2025-09-09
+    amount_usd_m: 250
+    leads:
+      - hercules-capital
     investors: []
-    source: modern-healthcare-2025-09
-    confidence: medium
+    source: strive-series-d-2025-09
+    confidence: high
   - round: Series C
-    date: 2023-05
+    date: 2023-05-31
     amount_usd_m: 166
     leads:
       - nea
     investors:
       - cvs-health-ventures
-    source: mobihealthnews
-    confidence: medium
+      - capitalg
+      - echo-health-ventures
+      - town-hall-ventures
+      - ascension-ventures
+      - redpoint
+    source: strive-series-c-2023-05
+    confidence: high
   - round: Series B
-    date: 2021-03-12
+    date: 2021-03-10
     amount_usd_m: 140
     leads:
       - capitalg
-    investors: []
-    source: modern-healthcare-2025-09
-    confidence: medium
+    investors:
+      - redpoint
+      - nea
+      - town-hall-ventures
+      - ascension-ventures
+    source: strive-series-b-2021-03
+    confidence: high
 sources:
   strivehealth-com:
     url: https://strivehealth.com/
@@ -102,24 +129,32 @@ sources:
     publisher: Strive Health
     kind: company
     retrieved: 2026-11-18
-  modern-healthcare-2025-09:
-    url: https://news.google.com/rss/search?q=Strive+Health+kidney+raises
-    title: Kidney-care focused Strive Health raises $550M, valued at $1.8B
-    publisher: Modern Healthcare
-    kind: press
+  strive-series-d-2025-09:
+    url: https://strivehealth.com/news/strive-health-raises-550-million-in-series-d-funding/
+    title: Strive Health Raises $550 Million in Series D Funding
+    publisher: Strive Health
+    kind: company
     published: 2025-09-09
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  strive-series-c-2023-05:
+    url: https://strivehealth.com/news/strive-health-raises-166-million-in-series-c-funding-from-nea-cvs-health-ventures-and-others/
+    title: Strive Health Raises $166 Million in Series C Funding from NEA, CVS Health Ventures and Others
+    publisher: Strive Health
+    kind: company
+    published: 2023-05-31
+    retrieved: 2026-11-29
+  strive-series-b-2021-03:
+    url: https://www.strivehealth.com/news/strive-health-raises-140-million-led-by-alphabets-capitalg-to-tackle-410-billion-of-unmanaged-kidney-disease-spend
+    title: "Strive Health Raises $140 Million Led by Alphabet's CapitalG to Tackle $410 Billion of Unmanaged Kidney Disease Spend"
+    publisher: Strive Health
+    kind: company
+    published: 2021-03-10
+    retrieved: 2026-11-29
   strive-health-search-snippet:
     url: https://strivehealth.com/news/strive-health-turns-seven-our-journey-to-transform-kidney-care-continues/
     title: https://strivehealth.com/news/strive-health-turns-seven-our-journey-to-transform-kidney-care-continues/
     publisher: Strive Health (search snippet)
     kind: company
-    retrieved: 2026-11-18
-  mobihealthnews:
-    url: https://mobihealthnews.com/node/153131
-    title: Strive Health scores $166M to scale value-based kidney care
-    publisher: MobiHealthNews
-    kind: press
     retrieved: 2026-11-18
   redpoint:
     url: https://redpoint.com/companies/strive-health

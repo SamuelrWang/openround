@@ -36,6 +36,8 @@ review:
   - "note: Existing 2021-10-05 round typed 'Other' is this Series B. Total raised conflicts: CB Insights $23M, other profile ~$25.6M vs company-stated $30M. (https://www.businesswire.com/news/home/20211005005673/en/Studs-Closes-%2420-Million-Series-B-to-Fuel-Offline-and-Online-Expansion)"
   - "note: Founders per AlleyWatch: Anna Harman (cofounder and CEO) and Lisa Bubbers (per search summary). (https://alleywatch.com/2021/10/studs-ear-piercing-online-and-in-store-earrings-studio-anna-harman/)"
   - "note: Founded 2019 inferred from November 2019 launch coverage; first store opened Nov 2019. (https://www.businesswire.com/news/home/20191119005257/en/Studs-Launches-New-Ear-Piercing-and-Jewelry-Retail-Experience-Offering-a-Modern-Solution-to-a-Fragmented-Industry)"
+  - "note: removed duplicate Other 2021-10-05 $20M round (Samuel 2026-11-29): same raise as the Series B; its source was a Google News search."
+  - "note: 2019-11-21 $3M round kept as Other: Pulse 2.0 calls it first funding round; AlleyWatch calls it seed but page carries no date. (https://alleywatch.com/2019/11/studs-ear-piercing-anna-harman-lisa-bubbers/)"
   - "note: No valuation disclosed for $20M Series B (2021-10-05, led by Spark Capital). Bloomberg $100M valuation story is about Rowan, a different company. (https://www.businesswire.com/news/home/20211005005673/en/Studs-Closes-%2420-Million-Series-B-to-Fuel-Offline-and-Online-Expansion)"
 field_sources:
   description: studs-com
@@ -55,13 +57,6 @@ people:
     source: fashionunited
     confidence: medium
 rounds:
-  - round: Other
-    date: 2021-10-05
-    amount_usd_m: 20
-    leads: []
-    investors: []
-    source: alleywatch-2019-11
-    confidence: medium
   - round: Series B
     date: 2021-10-05
     amount_usd_m: 20
@@ -71,15 +66,17 @@ rounds:
       - thrive-capital
       - first-round-capital
       - lerer-hippeau
-    source: alleywatch-2021-10
+    source: citybiz-2021-10
     confidence: high
   - round: Other
     date: 2019-11-21
     amount_usd_m: 3
-    leads: []
-    investors: []
-    source: alleywatch-2019-11
-    confidence: medium
+    leads:
+      - first-round-capital
+    investors:
+      - lerer-hippeau
+    source: pulse2-2019-11
+    confidence: high
 sources:
   studs-com:
     url: https://studs.com/
@@ -87,13 +84,20 @@ sources:
     publisher: studs.com
     kind: company
     retrieved: 2026-11-18
-  alleywatch-2019-11:
-    url: https://news.google.com/rss/search?q=Studs+ear+piercing+raised
-    title: Studs Raises $3M to Modernize the Ear Piercing Experience
-    publisher: AlleyWatch
+  pulse2-2019-11:
+    url: https://pulse2.com/studs-3-million/
+    title: Earring Personalization Company Studs Raises $3 Million
+    publisher: Pulse 2.0
     kind: press
     published: 2019-11-21
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  citybiz-2021-10:
+    url: https://www.citybiz.co/article/153939/studs-closes-20-million-series-b/
+    title: Studs Closes $20 Million Series B
+    publisher: citybiz
+    kind: press
+    published: 2021-10-05
+    retrieved: 2026-11-29
   alleywatch-2021-10:
     url: https://alleywatch.com/2021/10/studs-ear-piercing-online-and-in-store-earrings-studio-anna-harman/
     title: https://alleywatch.com/2021/10/studs-ear-piercing-online-and-in-store-earrings-studio-anna-harman/

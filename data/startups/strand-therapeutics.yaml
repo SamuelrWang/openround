@@ -36,6 +36,7 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: Business Wire release returned 403; leads/investors unread. (https://www.businesswire.com/news/home/20250807475027/en/Strand-Therapeutics-Raises-%24153-Million-Series-B-Financing-to-Further-Advance-Programmable-mRNA-Therapeutic-Pipeline)"
+  - "note: Series A 2022-11-28: page says Series A1 added $45M, bringing total Series A to $97M; kept one round at the stated total $97M. Series B page also names JIC-VGI and ANRI as investors; not mapped (ambiguous/no investor file). (https://www.biospace.com/strand-therapeutics-announces-series-a1-bringing-total-round-to-us-97-million)"
   - "note: Sacra estimates ~$550M valuation (third-party, not stated by company); not applied. (https://sacra.com/c/strand-therapeutics)"
   - "note: Kinnevik announcement confirms lead and $35M share. (https://www.kinnevik.com/insights/kinnevik-leads-strand-therapeutics/)"
   - "note: CB Insights dates round 2025-08-03; release 2025-08-07. (https://www.cbinsights.com/company/strand-therapeutics/financials)"
@@ -80,23 +81,32 @@ rounds:
   - round: Series B
     date: 2025-08-07
     amount_usd_m: 153
-    leads: []
-    investors:
+    leads:
       - kinnevik
+    investors:
       - regeneron-ventures
       - iconiq
       - amgen-ventures
       - alderline-group
-      - eli-lilly
-    source: strandtx-com
+      - lg-technology-ventures
+      - gradiant-corporation
+      - fpv-ventures
+      - playground-global
+      - eli-lilly-and-company
+      - potentum-partners
+    source: business-wire-2025-08
     confidence: high
   - round: Series A
     date: 2022-11-28
     amount_usd_m: 97
-    leads: []
-    investors: []
-    source: business-wire-via-google-news-rss-2022-11
-    confidence: medium
+    leads:
+      - fpv-ventures
+    investors:
+      - eli-lilly-and-company
+      - potentum-partners
+      - playground-global
+    source: biospace-2022-11
+    confidence: high
 sources:
   strandtx-com:
     url: https://www.strandtx.com/
@@ -110,13 +120,20 @@ sources:
     publisher: Strand Therapeutics
     kind: company
     retrieved: 2026-11-18
-  business-wire-via-google-news-rss-2022-11:
-    url: https://news.google.com/rss/search?q=Strand+Therapeutics+financing
+  biospace-2022-11:
+    url: https://www.biospace.com/strand-therapeutics-announces-series-a1-bringing-total-round-to-us-97-million
     title: Strand Therapeutics Announces Series A1 Bringing Total Round to US$97 Million
-    publisher: Business Wire (via Google News RSS)
+    publisher: BioSpace
     kind: press
     published: 2022-11-28
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  business-wire-2025-08:
+    url: https://markets.financialcontent.com/pennwell.renewableenergy/article/bizwire-2025-8-7-strand-therapeutics-raises-153-million-series-b-financing-to-further-advance-programmable-mrna-therapeutic-pipeline
+    title: Strand Therapeutics Raises $153 Million Series B Financing to Further Advance Programmable mRNA Therapeutic Pipeline
+    publisher: Business Wire (via FinancialContent)
+    kind: press
+    published: 2025-08-07
+    retrieved: 2026-11-29
   inc:
     url: https://www.inc.com/gabrielle-bienasz/mrna-strand-therapuetics-fundraise-healthcare.html
     title: https://www.inc.com/gabrielle-bienasz/mrna-strand-therapuetics-fundraise-healthcare.html
