@@ -36,7 +36,9 @@ found_via:
     url: https://variant.fund/portfolio/
     retrieved: 2026-11-17
 review:
-  - "note: Rounds belong to Matter Labs (company behind ZKsync); investors not named in feed. Binance Labs 2024 investment was in Sophon, an elastic chain, not Matter Labs; ignored. (https://news.google.com/rss/search?q=ZKsync+Matter+Labs+raised)"
+  - "note: Rounds belong to Matter Labs (company behind ZKsync). Binance Labs 2024 investment was in Sophon, an elastic chain, not Matter Labs; ignored. (https://www.theblock.co/news/deals/2024-10-03-binance-labs-zksync-elastic-chain-sophon-token-319355)"
+  - "note: removed Other 2022-11-16 $200M round (Samuel 2026-11-29): duplicate of the Series C of same date and amount; its only source was a Google News search."
+  - "alt: 2019-09-23 round label = Other (old source: https://news.google.com/rss/search?q=ZKsync+Matter+Labs+raised); press release says Series Seed, relabelled Seed."
   - "note: Founded year and HQ not stated on zksync.io or matterlabs.com (timeline starts 2019 with first ZK-rollup prototype). Founder status of Gluchowski not stated on opened pages; Wikipedia ZKsync page returned 404. (https://matterlabs.com/)"
   - "note: Rounds belong to Matter Labs. Prior: $50M Series B led by a16z and $8M earlier (snippet; dates not seen). (https://www.theblock.co/post/187503/matter-labs-raises-200-million-to-boost-zksync-adoption-and-grow-its-team)"
   - "note: Another source dates Matter Labs founding to 2019 (Berlin); Blockworks says incorporated in Cayman Islands per Crunchbase. (https://blockworks.co/news/zksync-sharpens-role-ethereum-200m-funding)"
@@ -76,13 +78,6 @@ people:
     source: a16z
     confidence: high
 rounds:
-  - round: Other
-    date: 2022-11-16
-    amount_usd_m: 200
-    leads: []
-    investors: []
-    source: techcrunch-2022-11
-    confidence: medium
   - round: Series C
     date: 2022-11-16
     amount_usd_m: 200
@@ -95,13 +90,18 @@ rounds:
       - andreessen-horowitz
     source: techcrunch-2022-11-2
     confidence: medium
-  - round: Other
+  - round: Seed
     date: 2019-09-23
     amount_usd_m: 2
-    leads: []
-    investors: []
-    source: techcrunch-2022-11
-    confidence: medium
+    leads:
+      - placeholder-vc
+    investors:
+      - 1kx
+      - dekrypt-capital
+      - hashed
+      - dragonfly-capital
+    source: pr-newswire-2019-09
+    confidence: high
 sources:
   zksync-io:
     url: https://www.zksync.io/
@@ -115,13 +115,13 @@ sources:
     publisher: Matter Labs
     kind: company
     retrieved: 2026-11-18
-  techcrunch-2022-11:
-    url: https://news.google.com/rss/search?q=ZKsync+Matter+Labs+raised
-    title: Matter Labs, the company behind zkSync, raises $200 million to scale Ethereum
-    publisher: TechCrunch
+  pr-newswire-2019-09:
+    url: https://prnewswire.com/news-releases/matter-labs-raises-2m-to-bring-scalability-to-ethereum-with-zero-knowledge-proofs-300923258.html
+    title: Matter Labs Raises $2M to Bring Scalability to Ethereum With Zero-Knowledge Proofs
+    publisher: PR Newswire
     kind: press
-    published: 2022-11-16
-    retrieved: 2026-11-18
+    published: 2019-09-23
+    retrieved: 2026-11-29
   dealroom:
     url: https://app.dealroom.co/companies/matter_labs
     title: https://app.dealroom.co/companies/matter_labs

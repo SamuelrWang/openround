@@ -36,8 +36,9 @@ review:
   - needs description
   - "note: Founders Lawrence Lin Murata and Alice Deng per YC page. (https://www.ycombinator.com/companies/slope)"
   - "note: Amount not stated. (https://www.ycombinator.com/companies/slope)"
-  - "note: Sam Altman named as backer in headline; round name not stated. (https://news.google.com/rss/search?q=Slope+slopepay+raises)"
-  - "note: Mixed equity and debt. (https://news.google.com/rss/search?q=Slope+slopepay+raises)"
+  - "note: 2023-09-27 round has no series label; page names Sam Altman and Jack Altman as individual investors, not added as investors. (https://techcrunch.com/2023/09/27/sam-altman-slope-30m-b2b-payments/)"
+  - "note: 2024-07-17 round is strategic equity and debt financing, split not given; page names Jack Altman too, and says nothing on Sam Altman in this round. (https://techcrunch.com/2024/07/17/sam-altman-jp-morgan-slope-65m)"
+  - "alt: 2024-07-17 investors = jp-morgan (old source: https://news.google.com/rss/search?q=Slope+slopepay+raises)"
   - "note: Round dated 2021-11 (Other) has no amount found in any source; TechCrunch 2022-04-15 states $32M total including Series A. (https://techcrunch.com/2022/04/15/slope-series-a-buy-now-pay-later-b2b-payments)"
 field_sources:
   founded: y-combinator
@@ -60,18 +61,23 @@ rounds:
   - round: Other
     date: 2024-07-17
     amount_usd_m: 65
-    leads: []
+    leads:
+      - jpmorgan-payments
     investors:
-      - jp-morgan
-    source: techcrunch-2023-09
-    confidence: medium
+      - y-combinator
+      - saga-ventures
+    source: techcrunch-2024-07
+    confidence: high
   - round: Other
     date: 2023-09-27
     amount_usd_m: 30
-    leads: []
-    investors: []
+    leads:
+      - union-square-ventures
+    investors:
+      - y-combinator
+      - monashees
     source: techcrunch-2023-09
-    confidence: medium
+    confidence: high
   - round: Series A
     date: 2022-04
     leads: []
@@ -114,12 +120,19 @@ sources:
     kind: database
     retrieved: 2026-11-18
   techcrunch-2023-09:
-    url: https://news.google.com/rss/search?q=Slope+slopepay+raises
+    url: https://techcrunch.com/2023/09/27/sam-altman-slope-30m-b2b-payments/
     title: Sam Altman backs Slope's $30M round to digitize, scale B2B payments
     publisher: TechCrunch
     kind: press
     published: 2023-09-27
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  techcrunch-2024-07:
+    url: https://techcrunch.com/2024/07/17/sam-altman-jp-morgan-slope-65m
+    title: How a B2B payments startup won Max, Jack and Sam Altman, JP Morgan as investors
+    publisher: TechCrunch
+    kind: press
+    published: 2024-07-17
+    retrieved: 2026-11-29
   techcrunch-2022-04:
     url: https://techcrunch.com/2022/04/15/slope-series-a-buy-now-pay-later-b2b-payments
     title: Slope Series A
