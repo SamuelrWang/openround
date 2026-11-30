@@ -35,6 +35,8 @@ found_via:
     url: https://www.bvp.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "note: Series D lead not stated on the MaintainX release (Bessemer and Bain Capital Ventures both listed as participants); Bloomberg reportedly says co-led, page not opened. Valuation 2.5B not stored (pre/post not stated)."
+  - "note: 2019-03-30 $3.8M round is seed per Pulse 2.0 (old label Other); the 2021 Crunchbase News article also mentions an $11M Series A in 2019 with no date or investors, not added."
   - "note: Acquired: Autodesk announced agreement 2026-05-28 to buy MaintainX for about $3.6B cash; completion reported 2026-08-03 (TradingView) and Autodesk News 'Welcoming MaintainX to Autodesk'. Company about page says MaintainX is now part of Autodesk. Status should be exited. (https://news.google.com/rss/search?q=Autodesk+acquire+MaintainX)"
   - "note: Valuation $2.5B on Series D per Crunchbase News headline; pre/post not stated, left off round. (https://news.google.com/rss/search?q=MaintainX+raised)"
   - "note: PR Newswire headline 'MaintainX Raises $50M' dated 2021-06-09 as well as $39M Series B headline; amounts conflict or are separate rounds, $39M used. (https://news.google.com/rss/search?q=MaintainX+raised)"
@@ -71,8 +73,17 @@ rounds:
     leads: []
     investors:
       - bessemer-venture-partners
-    source: pulse-2-0-via-google-news-rss
-    confidence: medium
+      - bain-capital-ventures
+      - d-e-shaw-ventures
+      - amity-ventures
+      - august-capital
+      - founders-circle-capital
+      - sozo-ventures
+      - fifth-down-capital
+      - rahul-mehta
+      - dave-mcjannet
+    source: maintainx-newsroom-2025-07
+    confidence: high
   - round: Series C
     date: 2023-12-06
     amount_usd_m: 50
@@ -85,22 +96,33 @@ rounds:
       - ridge-ventures
       - jeff-immelt
       - jeff-lawson
-    source: facilities-dive-2023-12
+    source: maintainx-blog-series-c-2023-12
     confidence: high
   - round: Series B
     date: 2021-06-09
     amount_usd_m: 39
-    leads: []
-    investors: []
-    source: pulse-2-0-via-google-news-rss
-    confidence: medium
-  - round: Other
+    leads:
+      - bessemer-venture-partners
+    investors:
+      - amity-ventures
+      - vulcan-capital
+      - august-capital
+      - ridge-ventures
+      - oldslip-group
+      - daniel-dines
+    source: crunchbase-news-2021-06
+    confidence: high
+  - round: Seed
     date: 2019-03-30
     amount_usd_m: 3.8
-    leads: []
-    investors: []
-    source: pulse-2-0-via-google-news-rss
-    confidence: medium
+    leads:
+      - august-capital
+      - amity-ventures
+    investors:
+      - ridge-ventures
+      - tcl-ventures
+    source: pulse-2-0-2019-03
+    confidence: high
 sources:
   getmaintainx-com:
     url: https://www.getmaintainx.com/
@@ -114,12 +136,34 @@ sources:
     publisher: MaintainX
     kind: company
     retrieved: 2026-11-18
-  pulse-2-0-via-google-news-rss:
-    url: https://news.google.com/rss/search?q=MaintainX+raised
+  pulse-2-0-2019-03:
+    url: https://pulse2.com/maintainx-raises-3-8-million/
     title: Mobile-First Workflow Management Company MaintainX Raises $3.8 Million
-    publisher: Pulse 2.0 (via Google News RSS)
+    publisher: Pulse 2.0
     kind: press
-    retrieved: 2026-11-18
+    published: 2019-03-30
+    retrieved: 2026-11-29
+  maintainx-newsroom-2025-07:
+    url: https://www.getmaintainx.com/newsroom/maintainx-raises-150m
+    title: MaintainX Raises $150M to Transform Asset Management and Industrial Operations with AI
+    publisher: MaintainX
+    kind: company
+    published: 2025-07-09
+    retrieved: 2026-11-29
+  maintainx-blog-series-c-2023-12:
+    url: https://getmaintainx.com/blog/maintainx-series-c-funding
+    title: "MaintainX Series C: Increasing Frontline Production Capacity by Reducing Equipment Downtime and Streamlining Regulatory Audits"
+    publisher: MaintainX
+    kind: company
+    published: 2023-12-06
+    retrieved: 2026-11-29
+  crunchbase-news-2021-06:
+    url: https://news.crunchbase.com/enterprise/maintainx-raises-39m-series-b-to-take-factory-floors-from-clipboards-to-digital
+    title: MaintainX Raises $39M Series B To Take Factory Floors From Clipboards To Digital
+    publisher: Crunchbase News
+    kind: press
+    published: 2021-06-09
+    retrieved: 2026-11-29
   fintech-futures-press-release-2025-07:
     url: https://www.fintechfutures.com/press-releases/maintainx-raises-150m-to-transform-asset-management-and-industrial-operations-with-ai
     title: https://www.fintechfutures.com/press-releases/maintainx-raises-150m-to-transform-asset-management-and-industrial-operations-with-ai
@@ -132,13 +176,6 @@ sources:
     title: https://research.contrary.com/company/maintainx
     publisher: Contrary Research
     kind: database
-    retrieved: 2026-11-18
-  facilities-dive-2023-12:
-    url: https://www.facilitiesdive.com/news/MaintainX-maintenance-work-executive-50-million-series-c/701846/
-    title: MaintainX $50 million
-    publisher: Facilities Dive
-    kind: press
-    published: 2023-12-06
     retrieved: 2026-11-18
   nasdaq-2025-07:
     url: https://www.nasdaq.com/articles/ai-effect-maintainx-sees-valuation-jump-25b-150m-series-d-raise

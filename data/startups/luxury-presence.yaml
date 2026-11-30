@@ -32,6 +32,9 @@ found_via:
     url: https://www.bvp.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "alt: round date 2020-01-08 (old source: https://news.google.com/rss/search?q=Luxury+Presence+raises+Series); TechCrunch article is dated 2020-01-07 and states no round label, so label stays Other."
+  - "note: Aug 2023 $19.2M round called Series B1 by TechCrunch; stored as Series B (nearest valid label). 2020 round: TechCrunch also names previous investors Gerald Risk, Peter Kelly, Jonathan Erlich and Blaine Vess as taking part; not added as ambiguous individuals."
+  - "note: Series C investors per Crunchbase News: NextEquity Partners, GSBackers, TriplePoint Capital, Jade and Adam Mills; replaced nextequity and tpc ids with nextequity-partners and triplepoint-capital to match page names."
   - "note: citybiz same day: also secured a $15M debt facility; HousingWire/Pulse 2.0 report $37M total. (https://news.google.com/rss/search?q=Luxury+Presence+raises+Series)"
   - "note: Founder/CEO name and HQ not stated in headlines found; Inman June 2026 headline refers to its CEO without a name in the feed. (https://news.google.com/rss/search?q=Luxury+Presence+founder+CEO)"
   - "note: Founder & CEO Malte Kramer per Pulse 2.0; CB Insights lists a Dec 2023 Series C led by Switch Ventures, conflicting. (https://www.cbinsights.com/company/luxury-presence/financials)"
@@ -55,38 +58,43 @@ rounds:
   - round: Series C
     date: 2026-01-08
     amount_usd_m: 22
-    leads: []
-    investors:
+    leads:
       - bessemer-venture-partners
-      - nextequity
+    investors:
+      - nextequity-partners
       - gsbackers
-      - tpc
+      - triplepoint-capital
       - adam-mills
       - jade-mills
-    source: finsmes-2020-01
-    confidence: medium
+    source: crunchbase-news-2026-01
+    confidence: high
   - round: Debt
     date: 2026-01-08
     amount_usd_m: 15
     leads: []
     investors:
       - jp-morgan
-    source: finsmes-2020-01
-    confidence: medium
-  - round: Other
+    source: crunchbase-news-2026-01
+    confidence: high
+  - round: Series B
     date: 2023-08-25
     amount_usd_m: 19.2
-    leads: []
-    investors: []
-    source: finsmes-2020-01
-    confidence: medium
+    leads:
+      - bessemer-venture-partners
+    investors:
+      - switch-ventures
+    source: techcrunch-2023-08
+    confidence: high
   - round: Other
-    date: 2020-01-08
+    date: 2020-01-07
     amount_usd_m: 5.4
-    leads: []
-    investors: []
-    source: finsmes-2020-01
-    confidence: medium
+    leads:
+      - switch-ventures
+    investors:
+      - bessemer-venture-partners
+      - toba-capital
+    source: techcrunch-2020-01
+    confidence: high
 sources:
   luxurypresence-com:
     url: https://www.luxurypresence.com/
@@ -100,13 +108,27 @@ sources:
     publisher: Google News (Business Wire, Inman, Crunchbase News, TechCrunch headlines)
     kind: press
     retrieved: 2026-11-18
-  finsmes-2020-01:
-    url: https://news.google.com/rss/search?q=Luxury+Presence+raises+Series
-    title: Luxury Presence Raises $5.4M in Funding
-    publisher: FinSMEs
+  crunchbase-news-2026-01:
+    url: https://news.crunchbase.com/real-estate-property-tech/luxury-presence-real-agent-platform-funding-jade-mills/
+    title: "Exclusive: Luxury Presence Raises $22M Series C For AI-Powered Marketing Aimed At Real Estate Agents"
+    publisher: Crunchbase News
     kind: press
-    published: 2020-01-08
-    retrieved: 2026-11-18
+    published: 2026-01-08
+    retrieved: 2026-11-29
+  techcrunch-2023-08:
+    url: https://techcrunch.com/2023/08/25/luxury-presence-which-builds-marketing-tools-for-realtors-raises-19-2m/
+    title: Luxury Presence, which builds marketing tools for realtors, raises $19.2M
+    publisher: TechCrunch
+    kind: press
+    published: 2023-08-25
+    retrieved: 2026-11-29
+  techcrunch-2020-01:
+    url: https://techcrunch.com/2020/01/07/los-angeles-based-luxury-presence-raised-5-4-million-for-its-real-estate-marketing-services
+    title: Los Angeles-based Luxury Presence raised $5.4 million for its real estate marketing services
+    publisher: TechCrunch
+    kind: press
+    published: 2020-01-07
+    retrieved: 2026-11-29
   la-business-journal:
     url: https://labusinessjournal.com/real-estate/luxury-presence-grows-offerings/
     title: https://labusinessjournal.com/real-estate/luxury-presence-grows-offerings/

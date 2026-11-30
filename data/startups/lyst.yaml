@@ -27,6 +27,9 @@ found_via:
     url: https://www.accel.com/companies
     retrieved: 2026-11-17
 review:
+  - "alt: 2021 round label = Series D, date 2021-05-11 (old source: https://news.google.com/rss/search?q=LYST+fashion+funding); Lyst release calls it a pre-IPO round dated May 2021, so label Other. Existing investors Draper Esprit, Accel, Balderton, LVMH etc. not added since the page does not say they took part in this round."
+  - "alt: 2018 round amount_usd_m = 50, date 2018-05-14 (old source: https://news.google.com/rss/search?q=LYST+fashion+funding); Retail Gazette dated 2018-05-24 says amount undisclosed (sources say 50 to 100 million pounds), so amount dropped."
+  - "alt: 2015 round label = Other (old source: https://news.google.com/rss/search?q=LYST+fashion+funding); Retail Dive calls it Series C and lists Groupe Arnault, Accel, Balderton, 14W and DFJ without a lead."
   - "note: Status: acquired. Tech Funding News 2025-04-10: 'Japanese giant Zozo acquires Lyst for $154M'. Likely exited; verify with Zozo/Lyst announcement. (https://news.google.com/rss/search?q=LYST+fashion+funding)"
   - "note: UK Tech Investment News 2021-05-14: 'Lyst secures £60 million Series D investment from investors including Fidelity International'; round/investor taken from it, USD amount from Sky News. (https://news.google.com/rss/search?q=LYST+fashion+funding)"
   - "note: Headline from Vogue, 13 Jul 2022; founder moved to executive chair. No founding year or HQ sourced (Wikipedia 404). (https://news.google.com/rss/search?q=Lyst+fashion+founder+Chris+Morton)"
@@ -55,29 +58,36 @@ people:
     source: hackernoon
     confidence: medium
 rounds:
-  - round: Series D
-    date: 2021-05-11
+  - round: Other
+    date: 2021-05
     amount_usd_m: 85
     leads: []
     investors:
       - fidelity-international
-    source: retail-dive-2015-04
-    confidence: medium
+      - novator
+      - giano-capital
+      - c4-ventures
+    source: lyst-pre-ipo-2021
+    confidence: high
   - round: Other
-    date: 2018-05-14
-    amount_usd_m: 50
+    date: 2018-05-24
     leads:
       - lvmh
     investors: []
-    source: retail-dive-2015-04
-    confidence: medium
-  - round: Other
+    source: retail-gazette-2018-05
+    confidence: high
+  - round: Series C
     date: 2015-04-30
     amount_usd_m: 40
     leads: []
-    investors: []
+    investors:
+      - groupe-arnault
+      - accel
+      - balderton-capital
+      - 14w
+      - dfj
     source: retail-dive-2015-04
-    confidence: medium
+    confidence: high
 sources:
   lyst-com:
     url: https://www.lyst.com/
@@ -86,12 +96,26 @@ sources:
     kind: company
     retrieved: 2026-11-18
   retail-dive-2015-04:
-    url: https://news.google.com/rss/search?q=LYST+fashion+funding
+    url: https://www.retaildive.com/news/e-commerce-startup-lyst-raises-40m-for-global-growth/
     title: E-commerce startup Lyst raises $40M for global growth
     publisher: Retail Dive
     kind: press
     published: 2015-04-30
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  lyst-pre-ipo-2021:
+    url: https://www.lyst.co.uk/news/lyst-raises-pre-ipo-round-users-150m/
+    title: Lyst Raises Pre-IPO Round as Users Surge to 150m
+    publisher: Lyst
+    kind: company
+    published: 2021-05
+    retrieved: 2026-11-29
+  retail-gazette-2018-05:
+    url: https://www.retailgazette.co.uk/blog/2018/05/lvmh-confirms-major-investment-lyst/
+    title: LVMH confirms major investment in Lyst
+    publisher: Retail Gazette
+    kind: press
+    published: 2018-05-24
+    retrieved: 2026-11-29
   vogue-via-google-news:
     url: https://news.google.com/rss/search?q=Lyst+fashion+founder+Chris+Morton
     title: https://news.google.com/rss/search?q=Lyst+fashion+founder+Chris+Morton

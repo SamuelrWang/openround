@@ -32,6 +32,10 @@ found_via:
     url: https://www.breakthroughenergy.org/portfolio
     retrieved: 2026-11-17
 review:
+  - "note: 2021 $6M seed restored from StartupIntros (spot check); Business Wire (403) title says led by Breakthrough Energy Ventures and Prelude Ventures, dated 2021-09-21, not opened so no leads set. (https://www.businesswire.com/news/home/20210921005480/en/)"
+  - "note: removed Seed 2021-09-21 $6M round (Samuel 2026-11-29): Business Wire page returned 403 and no other opened page confirmed the amount or round."
+  - "note: removed duplicate Other 2024-10-31 $51M round (same as the Series B); its $230M post valuation (multiples.vc) is not stated on any opened page, so dropped."
+  - "alt: Series A date = 2023-01-31 (old source: https://news.google.com/rss/search?q=LuxWall+raised); ImpactAlpha article dated 2023-02-01 gives no separate round date; lead 2150 per that page."
   - "note: LuxWall about page lists investor/partner logos (file names: Barclays, Breakthrough, Khosla, Prelude Ventures, Climate Investment/OGCI, SVB, Third Derivative, Clark Street, Baruch); roles not stated. No founding year on page. (https://www.luxwall.com/about)"
   - "note: DOE reversed course on funds for LuxWall Detroit expansion (ENR, 2026-09-10). (https://news.google.com/rss/search?q=LuxWall+raised)"
   - "note: No founding year found on company pages. (https://www.luxwall.com/about)"
@@ -57,17 +61,6 @@ people:
     source: usglass-magazine
     confidence: medium
 rounds:
-  - round: Other
-    date: 2024-10-31
-    leads: []
-    investors:
-      - climate-investment
-      - barclays-sustainable-impact-capital
-    source: glass-on-web-2024-10
-    confidence: medium
-    amount_usd_m: 51
-    valuation_usd_m: 230
-    valuation_basis: post
   - round: Series B
     date: 2024-10-31
     amount_usd_m: 51
@@ -85,26 +78,37 @@ rounds:
     source: luxwall-press-release-2024-10
     confidence: high
   - round: Series A
-    date: 2023-01-31
+    date: 2023-02-01
     amount_usd_m: 33
-    leads: []
-    investors:
+    leads:
       - "2150"
+    investors:
       - khosla-ventures
       - breakthrough-energy-ventures
       - prelude-ventures
-    source: finsmes-via-google-news-rss
-    confidence: medium
+    source: impactalpha-2023-02
+    confidence: high
   - round: Seed
-    date: 2021-09-21
+    date: 2021-09-01
     amount_usd_m: 6
-    leads:
+    leads: []
+    investors:
+      - bp-ventures
       - breakthrough-energy-ventures
+      - greycroft
+      - m34-capital
       - prelude-ventures
-    investors: []
-    source: business-wire-2021-09
+      - wayne-chang
+    source: startupintros-luxwall-seed
     confidence: medium
 sources:
+  startupintros-luxwall-seed:
+    url: https://startupintros.com/news/2021-09-01-luxwall-seed
+    title: LuxWall Seed
+    publisher: StartupIntros
+    kind: database
+    published: 2021-09-01
+    retrieved: 2026-11-29
   luxwall-com:
     url: https://www.luxwall.com/
     title: LuxWall — one-liner source
@@ -129,12 +133,13 @@ sources:
     publisher: LuxWall
     kind: company
     retrieved: 2026-11-18
-  finsmes-via-google-news-rss:
-    url: https://news.google.com/rss/search?q=LuxWall+raised
-    title: LuxWall Raises $33M in Series A Funding
-    publisher: FinSMEs (via Google News RSS)
+  impactalpha-2023-02:
+    url: https://impactalpha.com/startups-raise-green-to-reduce-the-carbon-footprints-of-buildings/
+    title: Startups raise green to reduce the carbon footprints of buildings
+    publisher: ImpactAlpha
     kind: press
-    retrieved: 2026-11-18
+    published: 2023-02-01
+    retrieved: 2026-11-29
   usglass-magazine:
     url: https://news.google.com/rss/search?q=LuxWall+CEO+founder+Scott+Thomsen
     title: https://news.google.com/rss/search?q=LuxWall+CEO+founder+Scott+Thomsen
@@ -154,13 +159,6 @@ sources:
     kind: company
     published: 2024-10-31
     retrieved: 2026-11-18
-  business-wire-2021-09:
-    url: https://www.businesswire.com/news/home/20210921005480/en/LuxWall-Receives-Funding-Led-by-Breakthrough-Energy-Ventures-and-Prelude-Ventures
-    title: LuxWall Receives Funding Led by Breakthrough Energy Ventures and Prelude Ventures
-    publisher: Business Wire
-    kind: press
-    published: 2021-09-21
-    retrieved: 2026-11-18
   multiples-vc:
     url: https://multiples.vc/private-comps/luxwall
     title: https://multiples.vc/private-comps/luxwall
@@ -172,11 +170,4 @@ sources:
     title: https://www.cbinsights.com/company/luxwall/financials
     publisher: CB Insights
     kind: database
-    retrieved: 2026-11-26
-  glass-on-web-2024-10:
-    url: https://www.glassonweb.com/news/luxwall-raises-51-million-funding-accelerate-decarbonization-buildings
-    title: LuxWall Raises $51 Million Funding to Accelerate Decarbonization of Buildings
-    publisher: Glass On Web
-    kind: press
-    published: 2024-10-31
     retrieved: 2026-11-26

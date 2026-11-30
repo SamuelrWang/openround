@@ -28,6 +28,10 @@ found_via:
     url: https://a16z.com/portfolio/
     retrieved: 2026-11-17
 review:
+  - "alt: Series B amount_usd_m = 19.5 (old source: https://www.bnnbloomberg.ca/andreessen-horowitz-leads-mainframe-s-19-5-million-funding-1.1688806); page did not open the claim, Northstack states $22.9M Series B led by a16z (Nordic9 says 20 million euros or 22.8M USD, no series label). Existing investors Riot Games, Maki.vc, Play Ventures, Sisu, Crowberry listed by Northstack as existing, not stated as taking part, so not added; individual co-investors (Kevin Lin, Riccardo Zacconi, Anton Gauffin, Cedric Marechal, Hilmar Veigar Petursson) not added."
+  - "alt: Series A date = 2020-03-19 (old source: https://gamedeveloper.com/game-platforms/finnish-icelandic-studio-mainframe-nets-8-3-million-to-create-cloud-native-games); Game Developer article dated 2020-03-23 states $8.3M Series A led by a16z with Riot Games. Tech.eu 2020-03-19 gives EUR 7.6M and lists Maki.vc, Play Ventures, Sisu, Crowberry as investors."
+  - "alt: Seed amount_usd_m = 2.2 (old source: https://gamedeveloper.com/game-platforms/finnish-icelandic-studio-mainframe-nets-8-3-million-to-create-cloud-native-games); Tech.eu 2019-10-01 states EUR 2 million, no USD figure; native amount kept here."
+  - "note: removed duplicate Other 2021-11-30 $22.8M round (same as Series B) and duplicate Other 2020-03-19 round (same as Series A)."
   - "note: Amount EUR 2M; no USD figure stated so amount_usd_m omitted. Investors not named in feed. (https://news.google.com/rss/search?q=Mainframe+Industries+raised)"
   - "note: Amount EUR 7.6M; no USD figure stated. Investors not named. (https://news.google.com/rss/search?q=Mainframe+Industries+raised)"
   - "note: Amount EUR 20M; no USD figure stated. Series label not stated. Investors not named. (https://news.google.com/rss/search?q=Mainframe+Industries+raised)"
@@ -62,38 +66,23 @@ people:
     source: crunchbase
     confidence: medium
 rounds:
-  - round: Other
-    date: 2021-11-30
-    leads: []
-    investors:
-      - andreessen-horowitz
-    source: nordic9
-    confidence: medium
-    amount_usd_m: 22.8
   - round: Series B
     date: 2021-11-30
-    amount_usd_m: 19.5
+    amount_usd_m: 22.9
     leads:
       - andreessen-horowitz
-    investors: []
-    source: bnn-bloomberg-2021-11
-    confidence: medium
-  - round: Other
-    date: 2020-03-19
-    leads: []
-    investors: []
-    source: tech-eu-via-google-news-2019-10
-    confidence: medium
+    investors:
+      - taavet-sten
+      - moon-holdings-fund
+      - dreamhaven
+    source: northstack-2021-11
+    confidence: high
   - round: Series A
-    date: 2020-03-19
+    date: 2020-03-23
     leads:
       - andreessen-horowitz
     investors:
       - riot-games
-      - maki-vc
-      - play-ventures
-      - sisu-game-ventures
-      - crowberry-capital
     source: game-developer-2020-03
     confidence: high
     amount_usd_m: 8.3
@@ -105,9 +94,8 @@ rounds:
       - play-ventures
       - sisu-game-ventures
       - crowberry-capital
-    source: game-developer-2020-03
-    confidence: medium
-    amount_usd_m: 2.2
+    source: tech-eu-2019-10
+    confidence: high
 sources:
   themainframe-com:
     url: https://themainframe.com/
@@ -121,13 +109,13 @@ sources:
     publisher: Google News RSS (GamesIndustry.biz headlines)
     kind: feed
     retrieved: 2026-11-18
-  tech-eu-via-google-news-2019-10:
-    url: https://news.google.com/rss/search?q=Mainframe+Industries+raised
-    title: "Google News feed: Tech.eu 'joins the game with EUR 2 million seed'"
-    publisher: Tech.eu (via Google News)
-    kind: feed
+  tech-eu-2019-10:
+    url: https://tech.eu/brief/new-pan-nordic-venture-mainframe-industries-joins-the-game-with-e2-million-seed/
+    title: New pan-Nordic venture Mainframe Industries joins the game with €2 million seed
+    publisher: Tech.eu
+    kind: press
     published: 2019-10-01
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   craft:
     url: https://craft.co/mainframe-industries
     title: https://craft.co/mainframe-industries
@@ -141,13 +129,13 @@ sources:
     kind: press
     published: 2020-03-19
     retrieved: 2026-11-18
-  bnn-bloomberg-2021-11:
-    url: https://www.bnnbloomberg.ca/andreessen-horowitz-leads-mainframe-s-19-5-million-funding-1.1688806
-    title: Andreessen Horowitz leads Mainframe's $19.5 million funding
-    publisher: BNN Bloomberg
+  northstack-2021-11:
+    url: https://www.northstack.is/mainframe-industries-raises-22-9m-series-b-led-by-a16z/
+    title: Mainframe Industries raises $22.9M Series B led by a16z
+    publisher: Northstack
     kind: press
     published: 2021-11-30
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   gamesbeat:
     url: https://gamesbeat.com/new-mmo-studio-from-ccp-and-remedy-vets-will-use-cloud-gaming/
     title: https://gamesbeat.com/new-mmo-studio-from-ccp-and-remedy-vets-will-use-cloud-gaming/
