@@ -35,6 +35,9 @@ found_via:
     url: https://www.felicis.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "note: Removed Series B 2025-04-20 $70M round (Samuel 2026-11-29): same $70M Series B as 2021-08-05; its only source was a Google News search and the 2025 date was not confirmed by any opened page."
+  - "alt: round label = Other for 2019-03-26 $14M, no leads/investors (old source: https://news.google.com/rss/search?q=SentiLink+raises+Series)"
+  - "note: 2019 Series A page (RegTech Analyst) says reported, not company-confirmed; also names Goldcrest (ambiguous id, left off) and angels Max Levchin, Zach Perret; TechCrunch 2021 says $15M, RegTech/SentiLink page say $14M (https://regtechanalyst.com/?p=27189)"
   - "note: Founded year and HQ not found; no company-page confirmation of founder titles. (https://news.google.com/rss/search?q=SentiLink+co-founder+CEO+Max+Blumenfeld)"
   - "note: Series A 2019 sized $14M or $15M depending on source (search summary of Business Wire / TechCrunch coverage). (https://businesswire.com/news/home/20210805005016/en/%C2%A0SentiLink-Secures-70-Million-to-Reinvent-Identity-Verification)"
   - "note: Existing record dates a $70M Series B to 2025-04-20 via fintechfutures; Business Wire shows 2021-08-05. Existing entry looks wrong. (https://www.fintechfutures.com/?p=15234678)"
@@ -59,13 +62,6 @@ people:
     confidence: medium
 rounds:
   - round: Series B
-    date: 2025-04-20
-    amount_usd_m: 70
-    leads: []
-    investors: []
-    source: fintech-futures-via-google-news-2025-04
-    confidence: medium
-  - round: Series B
     date: 2021-08-05
     amount_usd_m: 70
     leads:
@@ -74,14 +70,18 @@ rounds:
       - felicis
       - andreessen-horowitz
       - nyca-partners
-    source: business-wire-2021-08
-    confidence: medium
-  - round: Other
-    date: 2019-03-26
+    source: techcrunch-search-snippet
+    confidence: high
+  - round: Series A
+    date: 2019-03-27
     amount_usd_m: 14
-    leads: []
-    investors: []
-    source: fintech-futures-via-google-news-2025-04
+    leads:
+      - andreessen-horowitz
+    investors:
+      - nyca-partners
+      - felicis
+      - caffeinated-capital
+    source: regtech-analyst-2019-03
     confidence: medium
 sources:
   sentilink-com:
@@ -96,29 +96,23 @@ sources:
     publisher: Google News (Forbes, FICO)
     kind: press
     retrieved: 2026-11-18
-  fintech-futures-via-google-news-2025-04:
-    url: https://news.google.com/rss/search?q=SentiLink+raises+Series
-    title: Identity verification firm SentiLink lands $70m Series B funding
-    publisher: FinTech Futures (via Google News)
+  regtech-analyst-2019-03:
+    url: https://regtechanalyst.com/?p=27189
+    title: SentiLink said to raise $14m in Series A round
+    publisher: RegTech Analyst
     kind: press
-    published: 2025-04-20
-    retrieved: 2026-11-18
+    published: 2019-03-27
+    retrieved: 2026-11-29
   techcrunch-search-snippet:
     url: https://techcrunch.com/2021/08/05/ex-affirm-risk-leaders-raise-70m-for-sentilink-an-identity-verification-startup
-    title: https://techcrunch.com/2021/08/05/ex-affirm-risk-leaders-raise-70m-for-sentilink-an-identity-verification-startup
-    publisher: TechCrunch (search snippet)
+    title: Early Affirm employees raise $70M for SentiLink, an identity verification startup
+    publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-18
+    published: 2021-08-05
+    retrieved: 2026-11-29
   itpro-search-snippet:
     url: https://www.itpro.com/security/identity-theft/360488/sentilink-raises-70-million-for-its-identity-verification-platform
     title: https://www.itpro.com/security/identity-theft/360488/sentilink-raises-70-million-for-its-identity-verification-platform
     publisher: ITPro (search snippet)
     kind: press
-    retrieved: 2026-11-18
-  business-wire-2021-08:
-    url: https://businesswire.com/news/home/20210805005016/en/%C2%A0SentiLink-Secures-70-Million-to-Reinvent-Identity-Verification
-    title: SentiLink Secures $70 Million to Reinvent Identity Verification
-    publisher: Business Wire
-    kind: press
-    published: 2021-08-05
     retrieved: 2026-11-18

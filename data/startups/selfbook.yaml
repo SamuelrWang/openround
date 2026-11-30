@@ -33,6 +33,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "note: Removed duplicate Other 2022-03-08 $15M round (same Series A extension, only source was a Google News search). Added Seed 2021-04 $2M per TechCrunch 2022-03-08; leads/investors not stated. (https://techcrunch.com/2022/03/08/selfbook-raises-15m-at-a-300-valuation-in-tiger-led-extension-to-give-hotels-a-way-to-accept-one-click-payments)"
+  - "note: 2022-03 round is a Series A extension (TechCrunch); 2021-10 Series A details from Hospitality Net (https://www.hospitalitynet.org/news/4109350.html)"
   - "note: Headline says '$300M valuation' without pre/post; basis recorded as post is not stated, treat as unspecified. (https://news.google.com/rss/search?q=Selfbook+hotel+raised)"
   - "note: Selfbook site lists investors American Express, Tiger Global, Abstract Ventures, Lachy Groom, Affirm and others. (https://selfbook.com/about)"
   - "note: No founders or founded year stated on company site; CEO named in Forbes headline (2021-06-30) via Google News RSS. (https://news.google.com/rss/search?q=selfbook+hotel+founder+CEO)"
@@ -61,14 +63,6 @@ people:
     source: crunchbase
     confidence: medium
 rounds:
-  - round: Other
-    date: 2022-03-08
-    amount_usd_m: 15
-    leads:
-      - tiger-global
-    investors: []
-    source: techcrunch-2022-03
-    confidence: medium
   - round: Series A
     date: 2022-03-08
     amount_usd_m: 15
@@ -77,14 +71,24 @@ rounds:
     investors:
       - jaws
     source: techcrunch-2022-03-2
-    confidence: medium
+    confidence: high
   - round: Series A
     date: 2021-10
     amount_usd_m: 25
     leads:
       - tiger-global
-    investors: []
+    investors:
+      - lachy-groom-2
+      - valia-ventures
+      - fin-venture-capital
     source: hospitality-net-2021-10
+    confidence: high
+  - round: Seed
+    date: 2021-04
+    amount_usd_m: 2
+    leads: []
+    investors: []
+    source: techcrunch-2022-03-2
     confidence: medium
 sources:
   selfbook-com:
@@ -92,13 +96,6 @@ sources:
     title: Selfbook — one-liner source
     publisher: selfbook.com
     kind: company
-    retrieved: 2026-11-18
-  techcrunch-2022-03:
-    url: https://news.google.com/rss/search?q=Selfbook+hotel+raised
-    title: Selfbook raises $15M at a $300M valuation in Tiger-led extension
-    publisher: TechCrunch
-    kind: press
-    published: 2022-03-08
     retrieved: 2026-11-18
   forbes:
     url: https://news.google.com/rss/search?q=selfbook+hotel+founder+CEO
@@ -108,18 +105,18 @@ sources:
     retrieved: 2026-11-18
   techcrunch-2022-03-2:
     url: https://techcrunch.com/2022/03/08/selfbook-raises-15m-at-a-300-valuation-in-tiger-led-extension-to-give-hotels-a-way-to-accept-one-click-payments
-    title: Selfbook raises $15M at a $300M valuation in Tiger-led extension
+    title: Selfbook raises $15M at a $300M valuation in Tiger-led extension to give hotels a way to accept 'one-click' payments
     publisher: TechCrunch
     kind: press
     published: 2022-03-08
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   hospitality-net-2021-10:
     url: https://www.hospitalitynet.org/news/4109350.html
     title: Hotel Payment Software Selfbook Valued at $300m after Series A Extension
     publisher: Hospitality Net
     kind: press
-    published: 2021-10
-    retrieved: 2026-11-18
+    published: 2022-03-09
+    retrieved: 2026-11-29
   hotel-technology-news:
     url: https://hoteltechnologynews.com/2022/03/selfbook-lands-an-additional-15-million-for-its-hotel-direct-booking-payment-platform/
     title: https://hoteltechnologynews.com/2022/03/selfbook-lands-an-additional-15-million-for-its-hotel-direct-booking-payment-platform/

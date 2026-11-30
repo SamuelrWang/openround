@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: tracked
+tier: discovered
 id: sequence-holdings
 name: Sequence Holdings
 one_liner: Technology holding company acquiring service businesses to refound as market leaders
@@ -29,6 +29,9 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "note: removed Other 2026-11-11 Sequoia round (Samuel 2026-11-29): reported only as Sequoia 'to invest' (The Information headline; Dealroom news 2026-11-12 gives no amount, round name or close), not a completed round. (https://dealroom.co/news/talk-TCpRwJBQvW0-re-founding-incumbents-sequences-7-7b-baldwin-bet/)"
+  - "note: removed Series A 2026-03 $75M round (Samuel 2026-11-29): reported only by the aggregator Signalbase, which cites the company site and does not tie investors to the round; Dealroom news says only that it 'previously raised at least $75 million' from 8VC, Lux Capital and Conviction (no date or label). (https://www.trysignalbase.com/news/funding/sequence-holdings-raises-75m-series-a-funding)"
+  - "note: tier set to discovered: no confirmed round >=$5M with dated source after round removals."
   - one_liner_truncated
   - "note: Headline-only evidence (The Information 2026-11-11; Dealroom 2026-11-12 'Sequoia backs Sequence, AI holdco behind $7.7B Baldwin take-private'). Amount and round name not opened; articles not fetched. (https://news.google.com/rss/search?q=Sequence+Holdings+8VC+raised)"
   - "note: No founding year on the company site. (https://seqholdings.com/)"
@@ -53,26 +56,7 @@ people:
     founder: true
     source: caplight
     confidence: medium
-rounds:
-  - round: Other
-    date: 2026-11-11
-    leads: []
-    investors:
-      - sequoia-capital
-    source: google-news-the-information-dealroom-headlines
-    confidence: medium
-  - round: Series A
-    date: 2026-03
-    amount_usd_m: 75
-    leads: []
-    investors:
-      - conviction
-      - 8vc
-      - lux-capital
-      - definition
-      - avenir-growth
-    source: signalbase-2026-03
-    confidence: medium
+rounds: []
 sources:
   seqholdings-com:
     url: https://seqholdings.com/
@@ -85,12 +69,6 @@ sources:
     title: https://seqholdings.com/about
     publisher: Sequence Holdings
     kind: company
-    retrieved: 2026-11-18
-  google-news-the-information-dealroom-headlines:
-    url: https://news.google.com/rss/search?q=Sequence+Holdings+8VC+raised
-    title: Sequoia Capital to Invest in AI Holding Co. Sequence
-    publisher: Google News (The Information, Dealroom headlines)
-    kind: press
     retrieved: 2026-11-18
   dealroom:
     url: https://dealroom.co/companies/sequence-holdings/
@@ -110,10 +88,3 @@ sources:
     publisher: Caplight
     kind: database
     retrieved: 2026-11-18
-  signalbase-2026-03:
-    url: https://www.trysignalbase.com/news/funding/sequence-holdings-raises-75m-series-a-funding
-    title: Sequence Holdings raises $75M Series A funding
-    publisher: Signalbase
-    kind: database
-    published: 2026-03-19
-    retrieved: 2026-11-20

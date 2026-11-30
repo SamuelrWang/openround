@@ -35,6 +35,8 @@ found_via:
     url: https://www.dcvc.com/companies
     retrieved: 2026-11-17
 review:
+  - "note: removed Other 2026-11-12 $0.3M round (Samuel 2026-11-29): only source was a Google News search, no opened page confirmed it."
+  - "alt: 2015 Seed date = \"2015\", investors without klister-credit-corp (old source: https://entrevestor.com/blog/sequence-announces-us3m-funding)"
   - "note: Other headlines: $1M seed Oct 2015 (BetaKit); 'Sequence Announces US$3M Funding' (Entrevestor, 2016-08-04) vs $3.9M in PEI Private Equity. Company site states no founding year or funding. (https://news.google.com/rss/search?q=Sequence+Bio+raised)"
   - "note: Amount assumed USD from headline; currency not stated (likely CAD). Verify. (https://news.google.com/rss/search?q=Sequence+Bio+raised)"
   - "note: Existing record has founded 2019 from the YC batch year; the YC page states founded 2013 directly, which takes precedence over the batch-year rule. (https://www.ycombinator.com/companies/sequence-bio)"
@@ -76,14 +78,6 @@ people:
     source: sequence-bio-about-us
     confidence: high
 rounds:
-  - round: Other
-    date: 2026-11-12
-    amount_usd_m: 0.3
-    leads: []
-    investors:
-      - venture-newfoundland-and-labrador
-    source: pei-private-equity-via-google-news-rss-2016-08
-    confidence: medium
   - round: Seed
     date: 2016-08-04
     amount_usd_m: 3
@@ -97,14 +91,15 @@ rounds:
     source: entrevestor-2016-08
     confidence: high
   - round: Seed
-    date: "2015"
+    date: 2015-10-20
     amount_usd_m: 1
     leads: []
     investors:
       - killick-capital
       - venture-newfoundland-and-labrador
-    source: entrevestor-2016-08
-    confidence: medium
+      - klister-credit-corp
+    source: betakit-2015-10
+    confidence: high
 programs:
   - program: y-combinator
     batch: S19
@@ -124,13 +119,13 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  pei-private-equity-via-google-news-rss-2016-08:
-    url: https://news.google.com/rss/search?q=Sequence+Bio+raised
-    title: Sequence Bio raises $3.9 mln in seed funding led by DCVC
-    publisher: PEI Private Equity (via Google News RSS)
+  betakit-2015-10:
+    url: https://betakit.com/sequence-bio-raises-1-million-in-seed-capital-partners-with-newfoundland-and-labrador-government/
+    title: Sequence Bio raises $1 million seed, partners with Newfoundland and Labrador government
+    publisher: BetaKit
     kind: press
-    published: 2016-08-03
-    retrieved: 2026-11-18
+    published: 2015-10-20
+    retrieved: 2026-11-29
   entrevestor-2016-08:
     url: https://entrevestor.com/blog/sequence-announces-us3m-funding
     title: Sequence Bio Announces US$3M Seed Round

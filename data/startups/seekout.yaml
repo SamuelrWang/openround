@@ -35,12 +35,15 @@ found_via:
     url: https://www.cbinsights.com/research-unicorn-companies
     retrieved: 2026-11-17
 review:
+  - "alt: Series C 2022-01-12 investors = tiger-global as investor, leads empty (old source: https://news.google.com/rss/search?q=SeekOut+raised)"
+  - "alt: round label = Other for 2021-03-09 $65M (old source: https://news.google.com/rss/search?q=SeekOut+raised)"
+  - "note: Founders Circle Capital bought common shares in a secondary sale alongside Series C (TechCrunch); not listed as round investor."
   - "note: TechCrunch 2024-05-20 headline: last valued at $1.2B, laid off 30% (no new round since) (https://news.google.com/rss/search?q=SeekOut+raised)"
   - "note: Valuation pre/post not stated so left off the round; TechCrunch headline says Tiger 'doubles down'; lead not visible (https://news.google.com/rss/search?q=SeekOut+raised)"
   - "note: Series label not in headline (https://news.google.com/rss/search?q=SeekOut+raised)"
   - "note: CB Insights $188.2M, Clay $188.6M; no round after Jan 2022 found. (https://clay.com/dossier/seekout-funding)"
 field_sources:
-  valuation_usd_m: business-wire-google-news-feed-headline
+  valuation_usd_m: techcrunch
   description: seekout
   founded: seekout
   hq: seekout-com
@@ -62,18 +65,23 @@ rounds:
   - round: Series C
     date: 2022-01-12
     amount_usd_m: 115
-    leads: []
-    investors:
+    leads:
       - tiger-global
-    source: business-wire-google-news-feed-headline
-    confidence: medium
-  - round: Other
+    investors:
+      - madrona
+      - mayfield
+    source: techcrunch
+    confidence: high
+  - round: Series B
     date: 2021-03-09
     amount_usd_m: 65
-    leads: []
-    investors: []
-    source: business-wire-google-news-feed-headline
-    confidence: medium
+    leads:
+      - tiger-global
+    investors:
+      - madrona
+      - mayfield
+    source: geekwire-seekout-series-b
+    confidence: high
 sources:
   seekout-com:
     url: https://www.seekout.com/
@@ -81,12 +89,13 @@ sources:
     publisher: seekout.com
     kind: company
     retrieved: 2026-11-18
-  business-wire-google-news-feed-headline:
-    url: https://news.google.com/rss/search?q=SeekOut+raised
-    title: https://news.google.com/rss/search?q=SeekOut+raised
-    publisher: Business Wire (Google News feed headline)
-    kind: feed
-    retrieved: 2026-11-18
+  geekwire-seekout-series-b:
+    url: https://www.geekwire.com/2021/seattle-startup-seekout-raises-65m-take-linkedin-recruiting-giants/
+    title: Recruiting startup SeekOut raises $65M to take on LinkedIn and other talent acquisition companies
+    publisher: GeekWire
+    kind: press
+    published: 2021-03-09
+    retrieved: 2026-11-29
   seekout:
     url: https://www.seekout.com/company/about
     title: https://www.seekout.com/company/about

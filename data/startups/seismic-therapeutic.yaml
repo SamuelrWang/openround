@@ -33,6 +33,9 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_truncated
+  - "alt: round label = Other for 2022-02-09 $101M, leads empty (old source: https://news.google.com/rss/search?q=Seismic+Therapeutic+Series+B+financing)"
+  - "note: Removed 2022 Series A round valuation 210.35 post-money; BioSpace page does not state a valuation (old source: https://news.google.com/rss/search?q=Seismic+Therapeutic+Series+B+financing)"
+  - "note: BioSpace Series A page names Timothy A. Springer as lead founding investor alongside Polaris; person not added as investor (https://www.biospace.com/with-101m-launch-seismic-seeks-place-as-important-immunology-innovator)"
   - "note: Site investor logos by filename: Bessemer, Lightspeed, TA Springer, Polaris, Amgen Ventures, GV and others; not tied to rounds. (https://seismictx.com/about/)"
   - "note: Founded year and HQ not stated on pages opened. (https://seismictx.com/about/)"
   - "note: Fierce headline frames Amgen Ventures as key new backer; other sources name Bessemer as lead. (https://www.fiercebiotech.com/biotech/amgen-backed-seismic-therapeutic-snags-121m-series-b-preclinical-immunology-programs)"
@@ -73,10 +76,10 @@ rounds:
   - round: Series B
     date: 2023-12-04
     amount_usd_m: 121
-    leads: []
+    leads:
+      - bessemer-venture-partners
     investors:
       - amgen-ventures
-      - bessemer-venture-partners
       - codon-capital
       - alexandria-venture-investments
       - lightspeed-venture-partners
@@ -84,17 +87,22 @@ rounds:
       - boxer-capital
       - gaingels
       - gc-h
-    source: fierce-biotech-via-google-news-rss-2022-02
-    confidence: medium
-  - round: Other
+      - gv
+      - samsara-biocapital
+    source: biospace-series-b
+    confidence: high
+  - round: Series A
     date: 2022-02-09
     amount_usd_m: 101
-    leads: []
-    investors: []
-    source: fierce-biotech-via-google-news-rss-2022-02
-    confidence: medium
-    valuation_usd_m: 210.35
-    valuation_basis: post
+    leads:
+      - lightspeed-venture-partners
+    investors:
+      - polaris-partners
+      - gv
+      - boxer-capital
+      - samsara-biocapital
+    source: biospace
+    confidence: high
 sources:
   seismictx-com:
     url: https://seismictx.com/
@@ -108,19 +116,20 @@ sources:
     publisher: Seismic Therapeutic
     kind: company
     retrieved: 2026-11-18
-  fierce-biotech-via-google-news-rss-2022-02:
-    url: https://news.google.com/rss/search?q=Seismic+Therapeutic+Series+B+financing
-    title: Seismic emerges with $101M, Harvard billionaire founder and leadership team fresh off $1.9B exit
-    publisher: Fierce Biotech (via Google News RSS)
-    kind: press
-    published: 2022-02-09
-    retrieved: 2026-11-18
   biospace:
     url: https://www.biospace.com/with-101m-launch-seismic-seeks-place-as-important-immunology-innovator
-    title: https://www.biospace.com/with-101m-launch-seismic-seeks-place-as-important-immunology-innovator
+    title: With $101M Launch, Seismic Seeks Place as Important Immunology Innovator
     publisher: BioSpace
     kind: press
-    retrieved: 2026-11-18
+    published: 2022-02-09
+    retrieved: 2026-11-29
+  biospace-series-b:
+    url: https://www.biospace.com/seismic-therapeutic-closes-121-million-series-b-financing-to-advance-immunology-pipeline-optimized-by-its-machine-learning-platform
+    title: Seismic Therapeutic Closes $121 Million Series B Financing to Advance Immunology Pipeline Optimized by its Machine Learning Platform
+    publisher: BioSpace
+    kind: press
+    published: 2023-12-04
+    retrieved: 2026-11-29
   fierce-biotech:
     url: https://www.fiercebiotech.com/biotech/amgen-backed-seismic-therapeutic-snags-121m-series-b-preclinical-immunology-programs
     title: Amgen-backed Seismic shakes up $121M financing
