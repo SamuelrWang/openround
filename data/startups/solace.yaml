@@ -40,6 +40,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - wikidata_name_match
+  - "alt: Series C investors torch-capital, inspired-capital, riverpark-ventures removed; opened Series C page names only IVP (lead), Menlo Ventures, SignalFire (old source: https://news.google.com/rss/search?q=Solace+health+patient+advocates+raised)"
+  - "alt: Aug 2024 round label = Other (old source: https://news.google.com/rss/search?q=Solace+health+patient+advocates+raised); page states Series A led by Inspired Capital"
   - "note: Series C valuation reported as over $1B (Fitt Insider, Pulse 2.0; no pre/post stated). Menlo Ventures named in Business Insider headline on Mar 2025 round at $300M+ valuation. Founders per Solace about page: Jeremy Gurewitz, Sara Sargent; founding year not stated. (https://www.solace.health/about)"
   - "note: Founded year and HQ not stated on solace.health about page. (https://www.solace.health/about)"
   - "note: Series C valuation 'over $1 billion' (no pre/post stated). Cumulative funding conflicts: ~$204M vs $211M after Series C. (https://hlth.com/insights/news/solace-health-raises-130m-in-series-c-led-by-ivp-surpasses-1b-valuation-2026-02-11)"
@@ -67,36 +69,61 @@ rounds:
   - round: Series C
     date: 2026-02
     amount_usd_m: 130
-    leads: []
-    investors:
+    leads:
       - ivp
+    investors:
       - menlo-ventures
       - signalfire
-      - torch-capital
-      - inspired-capital
-      - riverpark-ventures
-    source: wsj
-    confidence: medium
+    source: hitconsultant-series-c
+    confidence: high
   - round: Series B
     date: 2025-04
     amount_usd_m: 60
-    leads: []
-    investors:
+    leads:
       - menlo-ventures
+    investors:
       - craft-ventures
       - inspired-capital
       - torch-capital
       - signalfire
-    source: wsj
-    confidence: medium
-  - round: Other
+    source: hlth-series-b
+    confidence: high
+  - round: Series A
     date: 2024-08
     amount_usd_m: 14
-    leads: []
-    investors: []
-    source: wsj
-    confidence: medium
+    leads:
+      - inspired-capital
+    investors:
+      - craft-ventures
+      - torch-capital
+      - riverpark-ventures
+      - coalition-operators
+      - anne-wojcicki
+      - susan-wojcicki
+    source: hitconsultant-series-a
+    confidence: high
 sources:
+  hitconsultant-series-c:
+    url: https://hitconsultant.net/2026/02/10/solace-health-raises-130m-series-c-healthcare-advocacy/
+    title: Solace Health Raises $130M to Expand Patient Advocacy Network
+    publisher: HIT Consultant
+    kind: press
+    published: 2026-02-10
+    retrieved: 2026-11-29
+  hlth-series-b:
+    url: https://hlth.com/insights/news/solace-secures-60m-in-series-b-funding-to-expand-healthcare-advocacy-network-2025-04-04
+    title: Solace Secures $60M in Series B Funding to Expand Healthcare Advocacy Network
+    publisher: HLTH
+    kind: press
+    published: 2025-04-04
+    retrieved: 2026-11-29
+  hitconsultant-series-a:
+    url: https://hitconsultant.net/2024/08/23/solace-raises-14m-to-expand-healthcare-advocacy-platform
+    title: Solace Raises $14M to Expand Healthcare Advocacy Platform
+    publisher: HIT Consultant
+    published: 2024-08-23
+    kind: press
+    retrieved: 2026-11-29
   solace-health:
     url: https://www.solace.health/
     title: Solace — one-liner source
@@ -108,12 +135,6 @@ sources:
     title: https://www.solace.health/about
     publisher: Solace
     kind: company
-    retrieved: 2026-11-18
-  wsj:
-    url: https://news.google.com/rss/search?q=Solace+health+patient+advocates+raised
-    title: Exclusive | Solace Health, a Patient-Advocate Startup, Lands $14 Million
-    publisher: WSJ
-    kind: press
     retrieved: 2026-11-18
   business-wire:
     url: https://www.businesswire.com/news/home/20250403748114/en

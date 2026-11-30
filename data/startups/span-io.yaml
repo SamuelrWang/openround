@@ -30,7 +30,9 @@ found_via:
     url: https://www.congruentvc.com/portfolio
     retrieved: 2026-11-17
 review:
-  - "note: Business Journals headline 2026-01-28 on a former-Tesla-exec startup valued above $1B does not name Span; not used. (https://news.google.com/rss/search?q=SPAN+smart+electrical+panel+raises)"
+  - "note: removed Series C 2026-01 $176M round (Samuel 2026-11-29): Latitude Media page says Span 'is raising' it (SEC filing), not completed; the Feb 2026 Series C kept from Canary Media. Round valuation $1000M post removed (not on any opened page). (https://www.latitudemedia.com/news/span-is-raising-a-176-million-series-c/)"
+  - "note: Series C investors eaton, wellington-management, fifth-wall, munich-re-ventures removed: opened page names none as participants. Eaton $75M kept as separate Other round (page calls it an investment tied to a strategic partnership); its valuation $1070M post removed (page states none). (https://www.canarymedia.com/articles/climatetech-finance/span-smart-panel-75m-eaton-partnership)"
+  - "alt: 2023-04 round label = Series B (old source: https://www.canarymedia.com/articles/electrification/span-snags-96m-to-become-a-swiss-army-knife-for-electric-homes); page does not name a series"
   - "note: Article says total funding $134M after round; valuation not disclosed. (https://www.canarymedia.com/articles/electrification/span-raises-90m-to-make-smart-panels-the-gateway-to-home-electrification)"
   - "note: TechCrunch headline calls it Series B2; Canary names no series. Article says total funding $231M. (https://news.google.com/rss/search?q=SPAN+smart+electrical+panel+raises)"
   - "note: Leads not stated; Eaton is separately investing $75M (article 2026-03-09). Latitude Media 2026-02-02 headline: Span is raising a $176 million Series C. (https://www.canarymedia.com/articles/electrification/span-looks-to-cut-smart-panel-costs-with-75m-eaton-partnership)"
@@ -64,30 +66,15 @@ rounds:
     investors:
       - eaton
     source: canary-media-2026-03
-    confidence: medium
-    valuation_usd_m: 1070
-    valuation_basis: post
+    confidence: high
   - round: Series C
     date: 2026-02
     amount_usd_m: 176
     leads: []
-    investors:
-      - eaton
-      - wellington-management
-      - fifth-wall
-      - munich-re-ventures
+    investors: []
     source: canary-media-2026-02
     confidence: high
-  - round: Series C
-    date: 2026-01
-    amount_usd_m: 176
-    leads: []
-    investors: []
-    source: latitude-media-2026-02
-    confidence: medium
-    valuation_usd_m: 1000
-    valuation_basis: post
-  - round: Series B
+  - round: Other
     date: 2023-04-24
     amount_usd_m: 96
     leads:
@@ -114,10 +101,21 @@ rounds:
   - round: Series A
     date: 2020-05-12
     amount_usd_m: 10.2
-    leads: []
-    investors: []
+    leads:
+      - arctern-ventures
+    investors:
+      - capricorn-investment-group
+      - incite-ventures
+      - matt-rogers
+      - wireframe-ventures
+      - congruent-ventures
+      - ulu-ventures
+      - energy-foundry
+      - hardware-club
+      - 1-0-capital
+      - wells-fargo-strategic-capital
     source: solar-power-world-2020-05
-    confidence: medium
+    confidence: high
 sources:
   span-io:
     url: https://www.span.io/
@@ -127,10 +125,11 @@ sources:
     retrieved: 2026-11-18
   canary-media:
     url: https://www.canarymedia.com/articles/electrification/span-snags-96m-to-become-a-swiss-army-knife-for-electric-homes
-    title: https://www.canarymedia.com/articles/electrification/span-snags-96m-to-become-a-swiss-army-knife-for-electric-homes
+    title: Span snags $96M to become a "Swiss Army knife" for electric homes
     publisher: Canary Media
     kind: press
-    retrieved: 2026-11-18
+    published: 2023-04-24
+    retrieved: 2026-11-29
   span:
     url: https://www.span.io/about
     title: https://www.span.io/about
@@ -138,40 +137,33 @@ sources:
     kind: company
     retrieved: 2026-11-18
   solar-power-world-2020-05:
-    url: https://news.google.com/rss/search?q=SPAN+smart+electrical+panel+raises
+    url: https://www.solarpowerworldonline.com/2020/05/span-raises-10-2-million-for-electrical-panel-innovation-to-expand-solar-storage-adoption/
     title: Span raises $10.2 million for electrical panel innovation to expand solar + storage adoption
     publisher: Solar Power World
-    kind: feed
+    kind: press
     published: 2020-05-12
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   canary-media-2022-03:
     url: https://www.canarymedia.com/articles/electrification/span-raises-90m-to-make-smart-panels-the-gateway-to-home-electrification
     title: Span raises $90M to make smart panels the gateway to home electrification
     publisher: Canary Media
     kind: press
     published: 2022-03-22
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   canary-media-2026-02:
     url: https://www.canarymedia.com/articles/electrification/span-looks-to-cut-smart-panel-costs-with-75m-eaton-partnership
     title: Span looks to cut smart panel costs with $75M Eaton partnership
     publisher: Canary Media
     kind: press
-    published: 2026-02
-    retrieved: 2026-11-18
-  latitude-media-2026-02:
-    url: https://www.latitudemedia.com/news/span-is-raising-a-176-million-series-c/
-    title: Span is raising a $176 million Series C
-    publisher: Latitude Media
-    kind: press
-    published: 2026-02-02
-    retrieved: 2026-11-18
+    published: 2026-03-09
+    retrieved: 2026-11-29
   canary-media-2026-03:
     url: https://www.canarymedia.com/articles/climatetech-finance/span-smart-panel-75m-eaton-partnership
     title: Span smart panel $75M Eaton partnership
     publisher: Canary Media
     kind: press
     published: 2026-03-09
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   span-2:
     url: https://www.span.io/our-decade-to-decarbonize
     title: https://www.span.io/our-decade-to-decarbonize

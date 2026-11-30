@@ -26,7 +26,10 @@ found_via:
     url: https://greylock.com/portfolio/
     retrieved: 2026-11-17
 review:
-  - "note: Investors and round names not stated in snippets; founding year not found. (https://news.google.com/rss/search?q=Solv+Health+raised)"
+  - "note: Nov 2020 round called Series B+ on the page; kept as Series B. (https://prnewswire.com/news-releases/solv-raises-27-million-to-build-a-national-scheduling-network-and-make-convenient-healthcare-accessible-to-more-americans-301171671.html)"
+  - "note: Theresia Gouw and Malay Gandhi are named on the 2017 page as investors in the round. (https://hitconsultant.net/2017/04/21/solv-raises-6-25m-expand-day-urgent-care-booking-app)"
+  - "alt: round labels 2017/2018/2020/2021 = Other (old source: https://news.google.com/rss/search?q=Solv+Health+raised)"
+  - "note: Founding year not found. (https://www.solvhealth.com/about-us)"
   - "note: Founded year and HQ not stated on solvhealth.com about page. (https://www.solvhealth.com/about-us)"
   - "note: Series C $45M date conflict: Dealroom/existing record 2021-09; Seedtable says May 2022. Total raised conflicts: CB Insights $95.05M over 5 rounds vs Seedtable $72M over 3. (https://seedtable.com/startups/Solv_Health-AMBJ8D3)"
   - "note: CB Insights describes Solv as Oakland-based; outlier. (https://www.cbinsights.com/compare/carbon-health-vs-solv-health)"
@@ -49,35 +52,49 @@ people:
     source: solv
     confidence: high
 rounds:
-  - round: Other
+  - round: Series C
     date: 2021-09
     amount_usd_m: 45
-    leads: []
-    investors: []
-    source: forbes
-    confidence: medium
-  - round: Other
+    leads:
+      - acrew-capital
+      - corner-ventures
+    investors:
+      - greylock
+      - benchmark
+    source: hitconsultant-2021-09
+    confidence: high
+  - round: Series B
     date: 2020-11
     amount_usd_m: 27
-    leads: []
-    investors: []
-    source: forbes
-    confidence: medium
-  - round: Other
+    leads:
+      - acrew-capital
+    investors:
+      - multicare-health-system
+      - light-street-capital
+      - benchmark
+      - greylock
+    source: prnewswire-2020-11
+    confidence: high
+  - round: Series B
     date: 2018-05
     amount_usd_m: 16.8
-    leads: []
-    investors: []
-    source: forbes
-    confidence: medium
-  - round: Other
-    date: 2017-04
-    amount_usd_m: 6.25
-    leads: []
+    leads:
+      - greylock
     investors:
       - benchmark
-    source: mobihealthnews
-    confidence: medium
+      - aspect-ventures
+    source: medcitynews-2018-05
+    confidence: high
+  - round: Series A
+    date: 2017-04
+    amount_usd_m: 6.25
+    leads:
+      - benchmark
+    investors:
+      - theresia-gouw
+      - malay-gandhi
+    source: hitconsultant-2017-04
+    confidence: high
 sources:
   solvhealth-com:
     url: https://www.solvhealth.com/
@@ -91,12 +108,34 @@ sources:
     publisher: Solv
     kind: company
     retrieved: 2026-11-18
-  forbes:
-    url: https://news.google.com/rss/search?q=Solv+Health+raised
-    title: Healthcare Startup Solv Raises $16.8 Million To Build The OpenTable For Urgent Care
-    publisher: Forbes
+  hitconsultant-2021-09:
+    url: https://hitconsultant.net/2021/09/02/solv-series-c-funding
+    title: Solv Raises $45M to Expand Same-Day Appts & Virtual Care Options Nationwide
+    publisher: HIT Consultant
     kind: press
-    retrieved: 2026-11-18
+    published: 2021-09-02
+    retrieved: 2026-11-29
+  prnewswire-2020-11:
+    url: https://prnewswire.com/news-releases/solv-raises-27-million-to-build-a-national-scheduling-network-and-make-convenient-healthcare-accessible-to-more-americans-301171671.html
+    title: Solv Raises $27 Million To Build A National Scheduling Network And Make Convenient Healthcare Accessible To More Americans
+    publisher: PR Newswire
+    kind: company
+    published: 2020-11-12
+    retrieved: 2026-11-29
+  medcitynews-2018-05:
+    url: http://medcitynews.com/2018/05/solv-secures-series-b-round/
+    title: Solv secures $16.8M Series B round to improve urgent care appointment booking
+    publisher: MedCity News
+    kind: press
+    published: 2018-05-22
+    retrieved: 2026-11-29
+  hitconsultant-2017-04:
+    url: https://hitconsultant.net/2017/04/21/solv-raises-6-25m-expand-day-urgent-care-booking-app
+    title: Solv Raises $6.25M to Expand Same-Day Urgent Care Booking App
+    publisher: HIT Consultant
+    kind: press
+    published: 2017-04-21
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/solv-health
     title: https://www.cbinsights.com/company/solv-health
@@ -108,12 +147,6 @@ sources:
     title: https://www.builtinsf.com/company/solv
     publisher: Built In
     kind: database
-    retrieved: 2026-11-18
-  mobihealthnews:
-    url: https://www.mobihealthnews.com/news/appointment-booking-app-solv-announces-168m-funding-round-launch-new-payments-product
-    title: Appointment booking app Solv announces $16.8M funding round, launch new payments product
-    publisher: MobiHealthNews
-    kind: press
     retrieved: 2026-11-18
   solv-2:
     url: https://solvhealth.com/about-us

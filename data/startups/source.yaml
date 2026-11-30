@@ -21,7 +21,8 @@ review:
   - category_unsure
   - one_liner_from_directory
   - "note: Business Wire headline (2020-09-23) says Zero Mass Water became SOURCE Global, PBC. Founded year not stated in any opened page; likely pre-2016 predecessor so inclusion needs check. (https://news.google.com/rss/search?q=Source+Global+hydropanels+raised)"
-  - "note: Amount is 'more than $130M' per headline; investors not named in the feed. CNBC headline (2022-03-28) names Bill Gates and BlackRock as backers. (https://news.google.com/rss/search?q=Source+Global+hydropanels+raised)"
+  - "alt: 2022 round label = Other, date = 2022-07-19, no leads (old source: https://news.google.com/rss/search?q=Source+Global+hydropanels+raised); citybiz page states Series D dated 2022-07-20, co-led by Breakthrough Energy Ventures and Drawdown Fund"
+  - "note: 2020 round is called 'Series C1' on the page; kept as Series C. Date set to 2020-06 (page dated 2020-06-29; old date 2020-06-17 not on the opened page). (https://smartwatermagazine.com/news/zero-mass-water/zero-mass-water-raises-50-million-scale-global-access-renewable-drinking-water)"
   - "note: Site returned HTTP 402; Google News RSS names no founders. Nothing recorded. Zero Mass Water became SOURCE Global PBC in 2020 per Business Wire headline. (https://news.google.com/rss/search?q=Source+Global+hydropanels+founder)"
   - "note: Search snippet describes it as Series C1 equity, BlackRock-managed funds leading. Company was then Zero Mass Water, Scottsdale AZ, ASU spin-out, reported founded 2015 (pre-2016: inclusion check). Existing 2022 $130M round has no investors named. (https://pv-magazine-usa.com/2020/06/21/energy-investment-roundup-solid-state-batteries-microgrids-in-africa-new-6b-fund)"
   - "note: Zero Mass Water (founded ~late 2014/2015) renamed SOURCE Global PBC in 2020; likely pre-2016 predecessor, inclusion needs check. Lemelson case study says near end of 2014; other sources 2015. (https://lemelson.mit.edu/resources/cody-friesen)"
@@ -37,15 +38,26 @@ people:
     source: lemelson-mit-2
     confidence: medium
 rounds:
-  - round: Other
-    date: 2022-07-19
+  - round: Series D
+    date: 2022-07-20
     amount_usd_m: 130
-    leads: []
-    investors: []
-    source: business-wire-2022-07
-    confidence: medium
-  - round: Other
-    date: 2020-06-17
+    leads:
+      - breakthrough-energy-ventures
+      - drawdown-fund
+    investors:
+      - microsoft-climate-innovation-fund
+      - fifth-wall
+      - blackrock
+      - wind-ventures
+      - duke-energy
+      - harvard-management-company
+      - material-impact
+      - monashee-capital
+      - lightsmith-group
+    source: citybiz-2022-07
+    confidence: high
+  - round: Series C
+    date: 2020-06
     amount_usd_m: 50
     leads:
       - blackrock
@@ -53,8 +65,8 @@ rounds:
       - breakthrough-energy-ventures
       - material-impact-fund
       - duke-energy
-    source: business-wire-2020-06
-    confidence: medium
+    source: smartwater-2020-06
+    confidence: high
 sources:
   breakthroughenergy-org:
     url: https://www.breakthroughenergy.org/portfolio
@@ -62,26 +74,26 @@ sources:
     publisher: breakthroughenergy.org
     kind: database
     retrieved: 2026-11-18
-  business-wire-2022-07:
-    url: https://news.google.com/rss/search?q=Source+Global+hydropanels+raised
-    title: SOURCE Global, PBC, Innovator of Renewable Drinking Water Technology, Raises More Than $130 Million
-    publisher: Business Wire
-    kind: feed
-    published: 2022-07-19
-    retrieved: 2026-11-18
+  citybiz-2022-07:
+    url: https://www.citybiz.co/article/295832/source-global-raises-130-million-series-d/
+    title: SOURCE Global Raises $130 Million Series D
+    publisher: citybiz
+    kind: press
+    published: 2022-07-20
+    retrieved: 2026-11-29
   lemelson-mit:
     url: https://lemelson.mit.edu/sites/default/files/2021-02/%20LMIT_Friesen_CaseStudy.pdf
     title: https://lemelson.mit.edu/sites/default/files/2021-02/%20LMIT_Friesen_CaseStudy.pdf
     publisher: Lemelson-MIT
     kind: database
     retrieved: 2026-11-18
-  business-wire-2020-06:
-    url: https://www.businesswire.com/news/home/20200617005708/en/Zero-Mass-Water-Raises-$50-Million-to-Scale-Global-Access-to-Renewable-Drinking-Water
-    title: Zero Mass Water Raises $50 Million to Scale Global Access to Renewable Drinking Water
-    publisher: Business Wire
+  smartwater-2020-06:
+    url: https://smartwatermagazine.com/news/zero-mass-water/zero-mass-water-raises-50-million-scale-global-access-renewable-drinking-water
+    title: Zero Mass Water raises $50 million to scale global access to renewable drinking water
+    publisher: Smart Water Magazine
     kind: press
-    published: 2020-06-17
-    retrieved: 2026-11-18
+    published: 2020-06-29
+    retrieved: 2026-11-29
   lemelson-mit-2:
     url: https://lemelson.mit.edu/resources/cody-friesen
     title: https://lemelson.mit.edu/resources/cody-friesen

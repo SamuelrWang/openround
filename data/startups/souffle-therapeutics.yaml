@@ -31,6 +31,9 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_from_directory
+  - "note: Removed duplicate 'Other' 2025-10-07 $200M round (same raise as the Series A; only source a Google News search). Series A: opened page names no lead or investors and gives only an article date of 2025-10-10, so date set to 2025-10; Bessemer lead dropped. (https://pharmaphorum.com/news/souffles-tasty-200m-raise-and-other-biofinancings)"
+  - "alt: Series A leads = bessemer-venture-partners, date = 2025-10-07 (old source: https://pharmaphorum.com/news/souffles-tasty-200m-raise-and-other-biofinancings)"
+  - "note: Series B investors tcgx and fidelity removed (duplicates of tcg-crossover-management and fidelity-management-research-company; not named on the press release). (https://www.souffletx.com/news/press-releases/101326/)"
   - "note: Also a sovereign wealth fund participated (unnamed). Founding year not stated; launch 2025-10-07 suggests formed shortly before but not stated. (https://www.souffletx.com/news/press-releases/101326/)"
   - "note: Another source dates the $200M Series A to December 2024; existing record has it as 'Other' 2025-10-07. (https://auth.startupintros.com/news/2024-12-01-souffl-therapeutics-series-a)"
   - "note: Founding year conflict: Dealroom 2022, Watertown Bio says operating since 2023; left empty. (https://dealroom.co/companies/souffle-therapeutics/)"
@@ -107,25 +110,15 @@ rounds:
       - tas-partners
       - temasek
       - vida-ventures
-      - tcgx
-      - fidelity
     source: souffle-therapeutics-2026-10
     confidence: high
-  - round: Other
-    date: 2025-10-07
+  - round: Series A
+    date: 2025-10
     amount_usd_m: 200
     leads: []
     investors: []
-    source: endpoints-news-via-google-news-rss-2025-10
-    confidence: medium
-  - round: Series A
-    date: 2025-10-07
-    amount_usd_m: 200
-    leads:
-      - bessemer-venture-partners
-    investors: []
     source: pharmaphorum-2025-10
-    confidence: medium
+    confidence: high
 sources:
   souffletx-com:
     url: https://www.souffletx.com/
@@ -140,20 +133,13 @@ sources:
     kind: company
     published: 2026-10-13
     retrieved: 2026-11-18
-  endpoints-news-via-google-news-rss-2025-10:
-    url: https://news.google.com/rss/search?q=Souffl%C3%A9+Therapeutics+financing
-    title: Soufflé Therapeutics, co-founded by Bob Langer, launches with $200M
-    publisher: Endpoints News (via Google News RSS)
-    kind: press
-    published: 2025-10-07
-    retrieved: 2026-11-18
   pharmaphorum-2025-10:
     url: https://pharmaphorum.com/news/souffles-tasty-200m-raise-and-other-biofinancings
     title: Soufflé's tasty $200m raise, and other biofinancings
     publisher: pharmaphorum
     kind: press
-    published: 2025-10-07
-    retrieved: 2026-11-18
+    published: 2025-10-10
+    retrieved: 2026-11-29
   fierce-biotech:
     url: https://www.fiercebiotech.com/biotech/langer-family-souffle-rises-200m-and-big-pharma-backed-rna-recipe
     title: https://www.fiercebiotech.com/biotech/langer-family-souffle-rises-200m-and-big-pharma-backed-rna-recipe
