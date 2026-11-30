@@ -37,6 +37,7 @@ review:
   - "note: Pulse 2.0 and ColombiaOne report US$42M for the same period; $33M used (LatamList, MobiHealthNews, HLTH agree). (https://news.google.com/rss/search?q=Telepatia+AI+raised)"
   - "note: No founded year found; a16z article gives only July 2025 platform launch. (https://a16z.com/announcement/investing-in-telepatia/)"
   - "alt: hq = Medellín (https://www.telepatia.ai/)"
+  - "note: Seed also named Nido and Picus (LatamList); not mapped to an investor file because name forms are ambiguous. (https://latamlist.com/telepatia-ai-raises-9m-seed-round/)"
   - "note: Pulse 2.0 headline says $42M total (seed $9M + Series A $33M). HQ conflict: São Paulo (simplify.jobs) vs Medellín (seedtable). (https://pulse2.com/telepatia-raises-42-million-to-expand-ai-doctor-platform-across-latin-america/)"
   - "note: Founding year from one directory page; Abad background differs across profiles. (https://yespress.io/nicolas-abad)"
   - "note: No stated valuation; Dealroom estimate $100-250M is a range only. Simplify lists $34.6M total (stale). (https://dealroom.co/companies/telepatia-ai/)"
@@ -64,15 +65,19 @@ rounds:
     leads:
       - andreessen-horowitz
     investors: []
-    source: dealroom
-    confidence: medium
+    source: andreessen-horowitz
+    confidence: high
   - round: Seed
     date: 2025-10-20
     amount_usd_m: 9
-    leads: []
-    investors: []
-    source: dealroom
-    confidence: medium
+    leads:
+      - a-star-capital
+    investors:
+      - canary
+      - abstract
+      - sv-angel
+    source: latamlist-seed
+    confidence: high
 sources:
   telepatia-ai:
     url: https://www.telepatia.ai/pt
@@ -86,18 +91,20 @@ sources:
     publisher: Telepatia AI
     kind: company
     retrieved: 2026-11-18
-  dealroom:
-    url: https://news.google.com/rss/search?q=Telepatia+AI+raised
-    title: Telepatia AI raises $33M Series A led by a16z to build an AI Doctor for Latin American hospitals
-    publisher: Dealroom
+  latamlist-seed:
+    url: https://latamlist.com/telepatia-ai-raises-9m-seed-round/
+    title: Telepatia AI raises $9M seed round
+    publisher: LatamList
     kind: press
-    retrieved: 2026-11-18
+    published: 2025-10-20
+    retrieved: 2026-11-29
   andreessen-horowitz:
     url: https://a16z.com/announcement/investing-in-telepatia/
-    title: https://a16z.com/announcement/investing-in-telepatia/
+    title: Investing in Telepatia
     publisher: Andreessen Horowitz
-    kind: press
-    retrieved: 2026-11-18
+    kind: company
+    published: 2026-06-17
+    retrieved: 2026-11-29
   latamlist-search-snippet:
     url: https://latamlist.com/telepatia-raises-33m-series-a-led-by-andreessen-horowitz/
     title: https://latamlist.com/telepatia-raises-33m-series-a-led-by-andreessen-horowitz/

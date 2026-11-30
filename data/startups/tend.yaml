@@ -37,6 +37,10 @@ review:
   - "note: Global Venturing says publicly launched late 2019; 2018 from directory profiles. Series C led by Addition with GV, Juxtapose, Redpoint, Zigg Capital per press release. (https://www.thetrustedinsight.com/investment-news/tend-raises-125m-in-series-c-funding-led-by-addition-20210412277/)"
   - "note: Debut Oct 2019 in Manhattan; one source spells co-founder surname Stenclick. (https://www.drbicuspid.com/dental-practice/article/15375551/startup-targets-dental-offices-with-comfortfocused-care)"
   - "alt: founded = 2018 (https://www.clay.com/dossier/tend-funding)"
+  - "note: removed Other 2024-08-13 $72M round (Samuel 2026-11-29): only source was a Google News search; the Crain's article (crainsnewyork.com/health-pulse/tend-raises-72m-it-opens-more-new-york-city-clinics/) returned 403 and no other opened page confirmed it."
+  - "alt: Series C date = 2021-04-12 (old source: https://news.google.com/rss/search?q=Tend+dental+raised+Series)"
+  - "alt: Other round date = 2019-10-18 (old source: https://news.google.com/rss/search?q=Tend+dental+raised+Series)"
+  - "note: MedCity (Oct 2019) does not state the round label or lead for the $36M raise, so it stays Other with no leads; named backers are individuals/companies not mapped. (https://medcitynews.com/2019/10/new-york-startup-tend-funded-by-flatiron-health-reimagines-the-dental-experience/)"
   - "note: Conflicts: Forge total funding $475.01M; ZoomInfo/Seedtable ~$198M (pre-2024). Forge valuation $276.08M looks low vs totals; Dealroom range $500M-1B (2021). (https://www.zoominfo.com/financial/tend/476954073)"
 field_sources:
   description: tend
@@ -67,35 +71,35 @@ people:
     source: medcity-news
     confidence: medium
 rounds:
-  - round: Other
-    date: 2024-08-13
-    amount_usd_m: 72
-    leads: []
-    investors: []
-    source: crain-s-new-york-business
-    confidence: medium
   - round: Series C
-    date: 2021-04-12
+    date: 2021-04-13
     amount_usd_m: 125
     leads:
       - addition
-    investors: []
-    source: crain-s-new-york-business
-    confidence: medium
+    investors:
+      - gv
+      - redpoint
+      - zigg-capital
+    source: globalventuring-series-c
+    confidence: high
   - round: Series B
     date: 2020-10-01
     amount_usd_m: 37
     leads:
       - gv
-    investors: []
-    source: crain-s-new-york-business
-    confidence: medium
+    investors:
+      - tiger-global
+      - zigg-capital
+      - good-friends
+      - redpoint
+    source: biospace-series-b
+    confidence: high
   - round: Other
-    date: 2019-10-18
+    date: 2019-10-21
     amount_usd_m: 36
     leads: []
     investors: []
-    source: crain-s-new-york-business
+    source: medcity-news
     confidence: medium
 sources:
   hellotend-com:
@@ -110,12 +114,20 @@ sources:
     publisher: Tend
     kind: company
     retrieved: 2026-11-18
-  crain-s-new-york-business:
-    url: https://news.google.com/rss/search?q=Tend+dental+raised+Series
-    title: Glitzy dental startup raises another $72M
-    publisher: Crain's New York Business
+  globalventuring-series-c:
+    url: https://globalventuring.com/blog/2021/04/13/tend-drills-into-125m-series-c/?format=md
+    title: Tend drills into $125m series C
+    publisher: Global Venturing
     kind: press
-    retrieved: 2026-11-18
+    published: 2021-04-13
+    retrieved: 2026-11-29
+  biospace-series-b:
+    url: https://www.biospace.com/tend-raises-37m-series-b-led-by-gv
+    title: Tend Raises $37M Series B Led By GV
+    publisher: BioSpace
+    kind: press
+    published: 2020-10-01
+    retrieved: 2026-11-29
   tend-2:
     url: https://www.hellotend.com/site/leadership
     title: https://www.hellotend.com/site/leadership

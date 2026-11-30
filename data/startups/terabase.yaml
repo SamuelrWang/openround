@@ -38,6 +38,10 @@ found_via:
     url: https://www.preludeventures.com/portfolio/terabase-energy
     retrieved: 2026-11-17
 review:
+  - "alt: 2020 round = Other, 2020-09-09, no amount (old source: https://news.google.com/rss/search?q=Terabase+Energy+raises+solar)"
+  - "alt: 2025 round date = 2025-03-14 (old source: https://news.google.com/rss/search?q=Terabase+Energy+raises+solar)"
+  - "note: PV Tech (2023-07-20) says Fifth Wall provided the majority of the $25M but does not say 'led'; Business Wire release (403, not opened) reportedly says led by Fifth Wall, so leads left empty. (https://www.pv-tech.org/terabase-raises-us25-million-in-funding-for-automated-solar-panel-manufacturing)"
+  - "note: The Star/Reuters (2025-03-13) names SoftBank as lead and does not state the round label or equity/debt. (https://www.thestar.com.my/tech/tech-news/2025/03/13/terabase-energy-secures-130-million-to-expand-solar-technology-deployment)"
   - "note: Conflict: the same feed lists Causeartist 'Terabase Raises $130M Series C for Solar…' dated 2026-06-03, while PV Tech dates a $130M raise 2025-03-14. Could be one round or two; unresolved. Date of 2020 round per pv magazine USA headline date; amount and investors not stated in headline. (https://news.google.com/rss/search?q=Terabase+Energy+raises+solar)"
   - "note: Saur Energy headline 2022-08-05: 'Terabase Energy Raises Fund From Bill Gates' Breakthrough Energy Ventures'. (https://news.google.com/rss/search?q=Terabase+Energy+raises+solar)"
   - "note: Founded year and HQ not stated on company pages opened. (https://www.terabase.energy/company/meet-the-team)"
@@ -70,33 +74,47 @@ people:
     confidence: high
 rounds:
   - round: Other
-    date: 2025-03-14
+    date: 2025-03-13
     amount_usd_m: 130
-    leads: []
-    investors: []
-    source: pv-magazine-usa-2020-09
-    confidence: medium
+    leads:
+      - softbank
+    investors:
+      - breakthrough-energy-ventures
+      - fifth-wall
+      - sjf-ventures
+      - edp-ventures
+    source: the-star-reuters
+    confidence: high
   - round: Other
     date: 2023-07-20
     amount_usd_m: 25
     leads: []
-    investors: []
-    source: pv-magazine-usa-2020-09
-    confidence: medium
+    investors:
+      - fifth-wall
+      - edp-ventures
+    source: pv-tech-2023-07
+    confidence: high
   - round: Series B
     date: 2022-08-02
     amount_usd_m: 44
-    leads: []
-    investors:
+    leads:
       - breakthrough-energy-ventures
-    source: pv-magazine-usa-2020-09
-    confidence: medium
-  - round: Other
-    date: 2020-09-09
-    leads: []
-    investors: []
-    source: pv-magazine-usa-2020-09
-    confidence: medium
+      - prelude-ventures
+    investors:
+      - sjf-ventures
+    source: terabase-series-b
+    confidence: high
+  - round: Series A
+    date: 2020-09-10
+    amount_usd_m: 6
+    leads:
+      - sjf-ventures
+    investors:
+      - powerhouse-ventures
+      - city-light-capital
+      - trancoso-partners
+    source: pv-tech-2020-09
+    confidence: high
 sources:
   terabase-energy:
     url: https://www.terabase.energy/
@@ -116,13 +134,27 @@ sources:
     publisher: Terabase
     kind: company
     retrieved: 2026-11-18
-  pv-magazine-usa-2020-09:
-    url: https://news.google.com/rss/search?q=Terabase+Energy+raises+solar
-    title: Terabase Energy raises funding to break the $0.01/kWh utility-scale solar barrier with software
-    publisher: pv magazine USA
+  pv-tech-2020-09:
+    url: https://www.pv-tech.org/terabase-energy-lands-us6m-funding-round-to-deliver-ultra-cheap-solar
+    title: Terabase Energy lands US$6m funding round to deliver ultra-cheap solar
+    publisher: PV Tech
     kind: press
-    published: 2020-09-09
-    retrieved: 2026-11-18
+    published: 2020-09-10
+    retrieved: 2026-11-29
+  pv-tech-2023-07:
+    url: https://www.pv-tech.org/terabase-raises-us25-million-in-funding-for-automated-solar-panel-manufacturing
+    title: Terabase raises US$25 million in funding for automated solar panel manufacturing
+    publisher: PV Tech
+    kind: press
+    published: 2023-07-20
+    retrieved: 2026-11-29
+  terabase-series-b:
+    url: https://www.terabase.energy/resources/terabase-energy-raises-44-million-series-b-to-digitalize-and-automate-the-deployment-of-utility-scale-solar-power-plants
+    title: Terabase Energy Raises $44 Million Series B to Digitalize and Automate the Deployment of Utility-Scale Solar Power Plants
+    publisher: Terabase
+    kind: company
+    published: 2022-08-02
+    retrieved: 2026-11-29
   the-star-reuters:
     url: https://www.thestar.com.my/tech/tech-news/2025/03/13/terabase-energy-secures-130-million-to-expand-solar-technology-deployment
     title: https://www.thestar.com.my/tech/tech-news/2025/03/13/terabase-energy-secures-130-million-to-expand-solar-technology-deployment

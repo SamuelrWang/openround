@@ -42,6 +42,7 @@ review:
   - "note: Series A $22M led by .406 Ventures; total $45M per search summary; founding year not found in any page seen. (https://pulse2.com/teal-health-raises-22-million-series-a-to-expand-fda-authorized-at-home-cervical-cancer-screening/)"
   - "note: PitchBook lists 2018; Built In lists 2020 and an Alexandria HQ; most sources 2020 and San Francisco. (https://pitchbook.com/profiles/company/494319-43)"
   - "note: No Series A valuation found. Premier Alternatives lists $48.0M as of 2025-06 (pre-Series A, likely stale). (https://www.premieralts.com/companies/teal-health/funding-history)"
+  - "note: TechCrunch calls the Jan 2025 $10M a seed extension; recorded as Seed."
   - "note: Other totals: CB Insights $20.48M, PitchBook $23.5M (pre-Series A). (https://www.cbinsights.com/company/teal-health-2/financials)"
 field_sources:
   description: getteal-com
@@ -64,25 +65,32 @@ rounds:
   - round: Series A
     date: 2026-09-22
     amount_usd_m: 22
-    leads: []
-    investors: []
-    source: pr-newswire
-    confidence: medium
+    leads:
+      - 406-ventures
+    investors:
+      - emerson-collective
+      - forerunner-ventures
+      - serena-ventures
+      - mpower-partners
+    source: pulse2-series-a
+    confidence: high
   - round: Seed
     date: 2025-01-16
     amount_usd_m: 10
-    leads: []
+    leads:
+      - emerson-collective
+      - forerunner-ventures
     investors:
       - serena-ventures
-    source: pr-newswire
-    confidence: medium
+    source: techcrunch-seed
+    confidence: high
   - round: Grant
     date: 2024-10-17
     amount_usd_m: 1.68
     leads: []
     investors: []
-    source: pr-newswire
-    confidence: medium
+    source: teal-sbir-grant
+    confidence: high
 sources:
   getteal-com:
     url: https://www.getteal.com/
@@ -90,12 +98,27 @@ sources:
     publisher: getteal.com
     kind: company
     retrieved: 2026-11-18
-  pr-newswire:
-    url: https://news.google.com/rss/search?q=Teal+Health+at-home+cervical+raised
-    title: Teal Health Raises $22 Million Series A to Expand Access to the Most Accurate FDA-Authorized At-Home HPV Cervical Cancer Screening
-    publisher: PR Newswire
+  pulse2-series-a:
+    url: https://pulse2.com/teal-health-raises-22-million-series-a-to-expand-fda-authorized-at-home-cervical-cancer-screening/
+    title: Teal Health Raises $22 Million Series A To Expand FDA-Authorized At-Home Cervical Cancer Screening
+    publisher: Pulse 2.0
     kind: press
-    retrieved: 2026-11-18
+    published: 2026-09-22
+    retrieved: 2026-11-29
+  techcrunch-seed:
+    url: https://techcrunch.com/2025/01/16/teal-health-raises-10m-to-create-at-home-cervical-cancer-screenings
+    title: Teal Health raises $10M to create at-home cervical cancer screenings
+    publisher: TechCrunch
+    kind: press
+    published: 2025-01-16
+    retrieved: 2026-11-29
+  teal-sbir-grant:
+    url: https://www.getteal.com/news/teal-health-is-awarded-1-68-million-sbir-grant-from-national-cancer-institute-nci-of-the-national-institutes-of-health-nih-for-at-home-cervical-cancer-screening
+    title: Teal Health is Awarded $1.68 Million SBIR Grant
+    publisher: Teal Health
+    kind: company
+    published: 2024-10-17
+    retrieved: 2026-11-29
   teal-health:
     url: https://www.getteal.com/about-us
     title: https://www.getteal.com/about-us

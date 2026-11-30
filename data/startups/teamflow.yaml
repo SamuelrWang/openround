@@ -29,6 +29,8 @@ review:
   - "note: Founded year inferred from press page: emerged from stealth 2020-01-06 and said it raised $50M in one year since founding (July 2021 release). Founders not named on site. (https://www.teamflowhq.com/press)"
   - "note: Founded conflict: Dealroom 2020 (https://dealroom.co/companies/teamflow/), CB Insights 2021 (https://www.cbinsights.com/company/teamflow-1/financials). (https://dealroom.co/companies/teamflow/)"
   - "note: CB Insights lists founded 2021 and Brooklyn, New York; Dealroom lists 2020 and San Francisco. TechCrunch notes Teamflow was formerly Huddle. (https://www.cbinsights.com/company/teamflow-1)"
+  - "note: removed duplicate Other 2021-07-26 $35M round (Samuel 2026-11-29): same raise as the Series B; only source was a Google News search."
+  - "note: SiliconANGLE (Mar 2021) also states a $3.9M seed led by Menlo Ventures closed two months before the Series A; no date given, so no seed round added. (https://siliconangle.com/2021/03/23/teamflow-raises-11m-series-funding-provide-virtual-office-spaces/)"
   - "note: Teamflow's own post gives no valuation. (https://www.teamflowhq.com/blog/teamflow-raises-35m-series-b)"
 field_sources:
   description: teamflowhq-com
@@ -43,13 +45,6 @@ people:
     source: we-work-remotely
     confidence: medium
 rounds:
-  - round: Other
-    date: 2021-07-26
-    amount_usd_m: 35
-    leads: []
-    investors: []
-    source: siliconangle
-    confidence: medium
   - round: Series B
     date: 2021-07-26
     amount_usd_m: 35
@@ -59,15 +54,15 @@ rounds:
       - menlo-ventures
       - battery-ventures
     source: siliconangle-2021-07
-    confidence: medium
+    confidence: high
   - round: Series A
     date: 2021-03-23
     amount_usd_m: 11
-    leads: []
-    investors:
+    leads:
       - battery-ventures
+    investors: []
     source: siliconangle
-    confidence: medium
+    confidence: high
 sources:
   teamflowhq-com:
     url: https://www.teamflowhq.com/
@@ -82,18 +77,19 @@ sources:
     kind: company
     retrieved: 2026-11-18
   siliconangle:
-    url: https://news.google.com/rss/search?q=Teamflow+virtual+office+raised
-    title: Teamflow raises $11M in Series A funding (SiliconANGLE headline)
+    url: https://siliconangle.com/2021/03/23/teamflow-raises-11m-series-funding-provide-virtual-office-spaces/
+    title: Teamflow raises $11M in Series A funding to provide virtual office spaces
     publisher: SiliconANGLE
     kind: press
-    retrieved: 2026-11-18
+    published: 2021-03-23
+    retrieved: 2026-11-29
   siliconangle-2021-07:
     url: https://siliconangle.com/?p=553949
-    title: https://siliconangle.com/?p=553949
+    title: Virtual office startup Teamflow raises $35M in new funding
     publisher: SiliconANGLE
     kind: press
     published: 2021-07-26
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   dealroom:
     url: https://dealroom.co/companies/teamflow/
     title: https://dealroom.co/companies/teamflow/

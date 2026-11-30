@@ -35,6 +35,9 @@ found_via:
     url: https://shieldcap.com/
     retrieved: 2026-11-17
 review:
+  - "alt: Series A date = 2025-09-15 (old source: https://news.google.com/rss/search?q=Tenex.AI+raises)"
+  - "alt: Series B investors = andreessen-horowitz, shield-capital, dtcp, deepwork-capital, florida-opportunity-fund (old source: https://news.google.com/rss/search?q=Tenex.AI+raises)"
+  - "note: TENEX press release names Shield Capital, DTCP, Deepwork and Florida Opportunity Fund only as existing backers, not tied to the Series B, so none listed on it. (https://tenex.ai/news/series-b/)"
   - "note: Founding year and founders not found on tenex.ai/about (404); left empty. Business Journals headline calls it a Sarasota startup. (https://news.google.com/rss/search?q=Tenex.AI+raises)"
   - "note: Dealroom headline in same feed: 'TENEX.AI raises $27 million Series A led by Crosspoint Capital'. (https://news.google.com/rss/search?q=Tenex.AI+raises)"
   - "note: Also reported by Bloomberg, The Business Journals (Sarasota), SiliconANGLE, SC Media on 2026-03-31/04-03 as $250M Series B; valuation not stated in headlines. (https://news.google.com/rss/search?q=Tenex.AI+raises)"
@@ -83,25 +86,20 @@ rounds:
     date: 2026-03-31
     amount_usd_m: 250
     leads:
-      - crosspoint-capital
-    investors:
       - crosspoint-capital-partners
-      - andreessen-horowitz
-      - shield-capital
-      - dtcp
-      - deepwork-capital
-      - florida-opportunity-fund
-    source: financial-it
-    confidence: medium
+    investors: []
+    source: tenex-series-b
+    confidence: high
   - round: Series A
-    date: 2025-09-15
+    date: 2025-09-11
     amount_usd_m: 27
     leads:
-      - crosspoint-capital
-    investors:
       - crosspoint-capital-partners
-    source: financial-it
-    confidence: medium
+    investors:
+      - andreessen-horowitz
+      - shield-capital
+    source: tenex-series-a
+    confidence: high
 sources:
   tenex-ai:
     url: https://tenex.ai/
@@ -109,12 +107,20 @@ sources:
     publisher: tenex.ai
     kind: company
     retrieved: 2026-11-18
-  financial-it:
-    url: https://news.google.com/rss/search?q=Tenex.AI+raises
-    title: TENEX Raises $27M Series A to Lead the AI-Native Security Operations Era (Financial IT, Google News result)
-    publisher: Financial IT
-    kind: press
-    retrieved: 2026-11-18
+  tenex-series-b:
+    url: https://tenex.ai/news/series-b/
+    title: TENEX.AI Secures $250M Series B to Bring Elite Cyber Defense to Every Organization
+    publisher: TENEX.AI
+    kind: company
+    published: 2026-03-31
+    retrieved: 2026-11-29
+  tenex-series-a:
+    url: https://tenex.ai/news/tenex-seriesa/
+    title: Crosspoint Capital Partners leads $27M Series A as revenue passes $10M
+    publisher: TENEX.AI
+    kind: company
+    published: 2025-09-11
+    retrieved: 2026-11-29
   dealroom:
     url: https://dealroom.co/news/127130-tenex-ai-raises-250m-series-b-to-scale-ai-native-cybersecurity-with-huma/
     title: https://dealroom.co/news/127130-tenex-ai-raises-250m-series-b-to-scale-ai-native-cybersecurity-with-huma/

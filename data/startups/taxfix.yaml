@@ -38,6 +38,9 @@ review:
   - "note: Founding year conflicting and not confirmed on an opened page: search summary says 2016 (Index Ventures note), relocate.me says 2017; not recorded. (https://relocate.me/company/taxfix)"
   - "note: Same round as existing Other 2019-04-04 entry; EUR 27M per eu-startups. Date ranges Apr 1-4 across sources. No valuation for taxfix found (a Series D unicorn headline exists at pymnts). (https://www.eu-startups.com/2019/04/berlin-based-taxfix-raises-e27-million-to-help-users-file-taxes-and-claim-their-refund-via-its-app/)"
   - "note: No X link on taxfix.de homepage; only Instagram. (https://taxfix.de/)"
+  - "alt: date = 2022-04-27 (old source: https://news.google.com/rss/search?q=Taxfix+raises+funding)"
+  - "alt: Series D investors = ontario-teachers-pension-plan (old source: https://news.google.com/rss/search?q=Taxfix+raises+funding)"
+  - "note: removed duplicate Other 2020-04-15 $65M and Other 2019-04-04 rounds (Samuel 2026-11-29): same raises as Series C and Series B; only source was a Google News search."
 field_sources:
   total_raised_usd_m: getlatka
   description: taxfix-de
@@ -57,20 +60,17 @@ people:
     confidence: medium
 rounds:
   - round: Series D
-    date: 2022-04-27
+    date: 2022-04-28
     amount_usd_m: 220
-    leads: []
+    leads:
+      - teachers-venture-growth
     investors:
-      - ontario-teachers-pension-plan
-    source: getlatka
-    confidence: medium
-  - round: Other
-    date: 2020-04-15
-    amount_usd_m: 65
-    leads: []
-    investors: []
-    source: getlatka
-    confidence: medium
+      - index-ventures
+      - valar-ventures
+      - creandum
+      - redalpine
+    source: otpp-series-d
+    confidence: high
   - round: Series C
     date: 2020-04-15
     amount_usd_m: 65
@@ -81,13 +81,7 @@ rounds:
       - creandum
       - redalpine
     source: techcrunch
-    confidence: medium
-  - round: Other
-    date: 2019-04-04
-    leads: []
-    investors: []
-    source: getlatka
-    confidence: medium
+    confidence: high
   - round: Series B
     date: 2019-04-04
     amount_usd_m: 30
@@ -125,10 +119,18 @@ sources:
     retrieved: 2026-11-18
   techcrunch:
     url: https://techcrunch.com/2020/04/15/taxfix-raises-65-million-for-its-mobile-tax-filing-app
-    title: https://techcrunch.com/2020/04/15/taxfix-raises-65-million-for-its-mobile-tax-filing-app
+    title: Taxfix raises $65M for its mobile tax filing app
     publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-18
+    published: 2020-04-15
+    retrieved: 2026-11-29
+  otpp-series-d:
+    url: https://otpp.com/en-ca/about-us/news-and-insights/2022/taxfix-announces--220-million-funding-round/
+    title: Taxfix announces $220 million funding round
+    publisher: Ontario Teachers' Pension Plan
+    kind: company
+    published: 2022-04-28
+    retrieved: 2026-11-29
   marketscreener:
     url: https://ca.marketscreener.com/insider/LINO-TEUTEBERG-A28GHM
     title: https://ca.marketscreener.com/insider/LINO-TEUTEBERG-A28GHM
