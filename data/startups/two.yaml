@@ -30,6 +30,9 @@ found_via:
     url: https://sequoiacap.com/our-companies
     retrieved: 2026-11-17
 review:
+  - "alt: 2025-07 round amount_usd_m = 15 (Seedtable USD figure; pages give only EUR 13M) (old source: https://seedtable.com/companies/two/funding-rounds/series-a-2025-07)"
+  - "alt: 2023-03 Series A amount_usd_m = 19.3, leads = [] (old source: https://news.google.com/rss/search?q=two.inc+B2B+payments+raises); opened pages give EUR 18M with no USD figure, led by Shine Capital and Antler"
+  - "note: 2025-07 round is a EUR 13M strategic funding round led by Idekapital and Shine Capital per Tech.eu; Alliance Ventures (named by Tech.eu) left off as ambiguous with Alliance VC. (https://tech.eu/2025/07/11/two-raises-eur13m-to-scale-its-b2b-payments-solutions/)"
   - "note: Founded year not found this session. (https://news.google.com/rss/search?q=two.inc+B2B+payments+raises)"
   - "note: Amount is EUR 13M; page gives no USD figure so amount_usd_m omitted. (https://news.google.com/rss/search?q=two.inc+B2B+payments+raises)"
   - "note: No founders, founding year or HQ found; press describes Two as a Norwegian fintech. (https://news.google.com/rss/search?q=Two.inc+B2B+payments+founder+Oslo)"
@@ -59,33 +62,31 @@ people:
 rounds:
   - round: Other
     date: 2025-07-11
-    leads: []
-    investors:
+    leads:
       - ide-kapital
-      - shine
+      - shine-capital
+    investors:
       - investinor
       - sequoia-capital
       - antler
-      - alliance-vc
       - arkwright
       - localglobe
-      - shine-capital
-    source: seedtable-2025-07
-    confidence: medium
-    amount_usd_m: 15
+    source: tech-eu-2025-07
+    confidence: high
   - round: Series A
     date: 2023-03-21
-    amount_usd_m: 19.3
-    leads: []
-    investors:
+    leads:
       - shine-capital
       - antler
+    investors:
       - sequoia-capital
       - day-one-ventures
       - alumni-ventures
       - localglobe
-    source: business-insider-via-google-news-2023-03
-    confidence: medium
+      - visionaries
+      - alliance-vc
+    source: tech-eu-2023-03
+    confidence: high
 sources:
   two-inc:
     url: https://www.two.inc/
@@ -93,13 +94,20 @@ sources:
     publisher: two.inc
     kind: company
     retrieved: 2026-11-18
-  business-insider-via-google-news-2023-03:
-    url: https://news.google.com/rss/search?q=two.inc+B2B+payments+raises
-    title: "Two: B2B Payments Fintech Startup Raises $19.3 Million Series a Round"
-    publisher: Business Insider (via Google News)
+  tech-eu-2023-03:
+    url: https://tech.eu/2023/03/21/norwegian-fintech-two-raises-eur18-million-series-a/
+    title: Norwegian fintech Two raises €18 million Series A
+    publisher: Tech.eu
     kind: press
     published: 2023-03-21
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  tech-eu-2025-07:
+    url: https://tech.eu/2025/07/11/two-raises-eur13m-to-scale-its-b2b-payments-solutions/
+    title: Two raises €13M to scale its B2B payments solutions
+    publisher: Tech.eu
+    kind: press
+    published: 2025-07-11
+    retrieved: 2026-11-29
   two:
     url: https://www.two.inc/company/about
     title: https://www.two.inc/company/about
@@ -112,10 +120,3 @@ sources:
     publisher: Axios
     kind: press
     retrieved: 2026-11-18
-  seedtable-2025-07:
-    url: https://seedtable.com/companies/two/funding-rounds/series-a-2025-07
-    title: Two funding round (Seedtable)
-    publisher: Seedtable
-    kind: database
-    published: 2025-07-11
-    retrieved: 2026-11-19

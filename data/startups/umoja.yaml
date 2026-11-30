@@ -32,6 +32,8 @@ found_via:
     url: https://www.dcvc.com/companies
     retrieved: 2026-11-17
 review:
+  - "alt: Series A date = 2020-11-18, leads = [] (old source: https://news.google.com/rss/search?q=Umoja+Biopharma+financing)"
+  - "note: Series B (2021-06-15, $210M) added from the PR Newswire release; an unnamed SVB Leerink-associated fund also took part and is left off. (https://www.prnewswire.com/news-releases/umoja-biopharma-closes-an-oversubscribed-210-million-series-b-financing-to-expand-integrated-immunotherapy-platforms-and-advance-programs-to-the-clinic-301312026.html)"
   - "note: Feed lists Series A with 2020-11-18 date; may not equal true announcement date. Leads not opened. (https://news.google.com/rss/search?q=Umoja+Biopharma+financing)"
   - "note: Founders and founding year not found on opened pages. (https://www.umoja-biopharma.com/)"
   - "note: Not researched this run: WebSearch budget exhausted. (https://www.generalcatalyst.com/portfolio)"
@@ -66,10 +68,10 @@ rounds:
   - round: Series C
     date: 2025-01-14
     amount_usd_m: 100
-    leads: []
-    investors:
+    leads:
       - double-point-ventures
       - dcvc-bio
+    investors:
       - ark-invest
       - cormorant-asset-management
       - mpm-capital
@@ -82,15 +84,37 @@ rounds:
       - k2-healthventures
       - myeloma-investment-fund
       - university-of-minnesota-endowment
-    source: yahoo-finance-via-google-news-rss-2025-01
-    confidence: medium
+    source: biospace-2025-01
+    confidence: high
+  - round: Series B
+    date: 2021-06-15
+    amount_usd_m: 210
+    leads:
+      - softbank-vision-fund-2
+      - cormorant-asset-management
+    investors:
+      - rtw-investments
+      - temasek
+      - presight-capital
+      - caas-capital
+      - mpm-capital
+      - dcvc-bio
+      - qiming-venture-partners-usa
+      - casdin-capital
+      - emerson-collective
+      - alexandria-venture-investments
+    source: prnewswire-2021-06
+    confidence: high
   - round: Series A
-    date: 2020-11-18
+    date: 2020-11-19
     amount_usd_m: 53
-    leads: []
-    investors: []
-    source: yahoo-finance-via-google-news-rss-2025-01
-    confidence: medium
+    leads:
+      - mpm-capital
+      - qiming-venture-partners-usa
+    investors:
+      - dcvc-bio
+    source: geekwire
+    confidence: high
 sources:
   umoja-biopharma-com:
     url: https://www.umoja-biopharma.com/
@@ -98,13 +122,20 @@ sources:
     publisher: umoja-biopharma.com
     kind: company
     retrieved: 2026-11-18
-  yahoo-finance-via-google-news-rss-2025-01:
-    url: https://news.google.com/rss/search?q=Umoja+Biopharma+financing
+  biospace-2025-01:
+    url: https://www.biospace.com/press-releases/umoja-biopharma-announces-oversubscribed-100-million-series-c-financing-to-advance-in-vivo-car-t-pipeline-through-key-oncology-clinical-milestones
     title: Umoja Biopharma Announces Oversubscribed $100 Million Series C Financing to Advance In Vivo CAR T Pipeline through Key Oncology Clinical Milestones
-    publisher: Yahoo Finance (via Google News RSS)
+    publisher: BioSpace (press release)
     kind: press
     published: 2025-01-14
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  prnewswire-2021-06:
+    url: https://www.prnewswire.com/news-releases/umoja-biopharma-closes-an-oversubscribed-210-million-series-b-financing-to-expand-integrated-immunotherapy-platforms-and-advance-programs-to-the-clinic-301312026.html
+    title: Umoja Biopharma Closes an Oversubscribed $210 Million Series B Financing to Expand Integrated Immunotherapy Platforms and Advance Programs to the Clinic
+    publisher: PR Newswire
+    kind: press
+    published: 2021-06-15
+    retrieved: 2026-11-29
   startupintros:
     url: https://startupintros.com/orgs/umoja-biopharma
     title: https://startupintros.com/orgs/umoja-biopharma
@@ -113,7 +144,8 @@ sources:
     retrieved: 2026-11-18
   geekwire:
     url: https://www.geekwire.com/2020/seattle-biotech-firm-umoja-biopharma-raises-53m-tackles-unique-approach-immunotherapy/
-    title: https://www.geekwire.com/2020/seattle-biotech-firm-umoja-biopharma-raises-53m-tackles-unique-approach-immunotherapy/
+    title: Seattle biotech firm Umoja Biopharma raises $53M as it tackles unique approach to immunotherapy
+    published: 2020-11-19
     publisher: GeekWire
     kind: press
     retrieved: 2026-11-18

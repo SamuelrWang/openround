@@ -37,6 +37,7 @@ found_via:
     url: https://a16z.com/portfolio/
     retrieved: 2026-11-17
 review:
+  - "alt: 2022 round label = Other, date = 2022-05-11 (old source: https://news.google.com/rss/search?q=Turquoise+Health+raises)"
   - "note: Company about page shows investor logos (Oak HC/FT, a16z, Adams Street, Yosemite, Bessemer, Box Group, Tiger Global) without rounds; founders Chris Severn, Adam Geitgey; HQ San Diego. Founded year not found. (https://turquoise.health/about)"
   - "note: Founded year not found. (https://turquoise.health/about)"
   - "note: Founded 2021 per SiliconANGLE (alt to 2020). (https://siliconangle.com/2026/03/17/turquoise-vows-bring-transparent-pricing-day-payments-healthcare-raising-40m/)"
@@ -69,28 +70,36 @@ rounds:
   - round: Series C
     date: 2026-03-17
     amount_usd_m: 40
-    leads: []
-    investors:
+    leads:
       - oak-hcft
+    investors:
       - andreessen-horowitz
       - adams-street-partners
       - yosemite
-    source: business-wire-2026-03
-    confidence: medium
+    source: siliconangle-2026-03
+    confidence: high
   - round: Series B
     date: 2024-01-23
     amount_usd_m: 30
-    leads: []
-    investors: []
-    source: business-wire-2026-03
-    confidence: medium
-  - round: Other
-    date: 2022-05-11
+    leads:
+      - adams-street-partners
+    investors:
+      - yosemite
+      - andreessen-horowitz
+      - boxgroup
+    source: healthcareittoday-2024-01
+    confidence: high
+  - round: Series A
+    date: 2022-05-12
     amount_usd_m: 20
-    leads: []
-    investors: []
-    source: business-wire-2026-03
-    confidence: medium
+    leads:
+      - andreessen-horowitz
+    investors:
+      - bessemer-venture-partners
+      - boxgroup
+      - tiger-global
+    source: healthcareittoday-2022-05
+    confidence: high
 sources:
   turquoise-health:
     url: https://turquoise.health/
@@ -98,13 +107,27 @@ sources:
     publisher: turquoise.health
     kind: company
     retrieved: 2026-11-18
-  business-wire-2026-03:
-    url: https://news.google.com/rss/search?q=Turquoise+Health+raises
-    title: Turquoise Health Announces $40 Million Series C to Become the Operating System for Healthcare Contracts and Payments
-    publisher: Business Wire
+  siliconangle-2026-03:
+    url: https://siliconangle.com/2026/03/17/turquoise-vows-bring-transparent-pricing-day-payments-healthcare-raising-40m/
+    title: Turquoise vows to bring transparent pricing and same-day payments to healthcare after raising $40M
+    publisher: SiliconANGLE
     kind: press
     published: 2026-03-17
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  healthcareittoday-2024-01:
+    url: https://www.healthcareittoday.com/2024/01/31/turquoise-health-raises-30m-series-b-financing-expanding-healthcare-pricing-platform-offerings/
+    title: Turquoise Health Raises $30M Series B Financing, Expanding Healthcare Pricing Platform Offerings
+    publisher: Healthcare IT Today
+    kind: press
+    published: 2024-01-31
+    retrieved: 2026-11-29
+  healthcareittoday-2022-05:
+    url: https://www.healthcareittoday.com/2022/05/12/turquoise-health-raises-20m-series-a-financing-launches-direct-contracting-platform/
+    title: Turquoise Health Raises $20M Series A Financing, Launches Direct Contracting Platform
+    publisher: Healthcare IT Today
+    kind: press
+    published: 2022-05-12
+    retrieved: 2026-11-29
   turquoise-health-2:
     url: https://turquoise.health/about
     title: https://turquoise.health/about

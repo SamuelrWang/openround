@@ -34,6 +34,9 @@ found_via:
     url: https://www.breakthroughenergy.org/portfolio
     retrieved: 2026-11-17
 review:
+  - "alt: Series B investor siemens-energy removed (not named on opened page); leads = [] (old source: https://news.google.com/rss/search?q=Type+One+Energy+raises+fusion+stellarator)"
+  - "note: 2023 seed also named 'Darco' (TechCrunch); left off as ambiguous with Darco Capital. (https://techcrunch.com/2023/03/28/fusion-startup-type-one-fundraising)"
+  - "note: 2024 seed extension amount and leads rest on TechCrunch (Breakthrough led; Foxglove Ventures and GD1 participated); Axios source not openable (403). (https://techcrunch.com/2024/07/30/bill-gates-backed-type-one-energy-lands-massive-seed-extension-to-commercialize-fusion-power)"
   - "note: Company about page names Breakthrough Energy Ventures as investor and Siemens Energy Ventures as strategic partner; co-founders John Canik, Chris Hegna, David Anderson. No founding year seen. (https://typeoneenergy.com/about/)"
   - "note: Series B headline numbers: TechCrunch 2026-01 says '$250M Series B' target vs Reuters/ESG Today $200M raise 2026-10-06; I used $200M. (https://typeoneenergy.com/about/)"
   - "note: Founded year not stated. (https://typeoneenergy.com/about/)"
@@ -75,37 +78,48 @@ rounds:
   - round: Series B
     date: 2026-10-06
     amount_usd_m: 200
-    leads: []
-    investors:
-      - siemens-energy
+    leads:
       - breakthrough-energy-ventures
       - clutterbuck-capital
+    investors:
       - lowercarbon-capital
       - siemens-energy-ventures
       - siteground-capital
-    source: business-wire-2023-03
-    confidence: medium
+    source: techfundingnews-2026-10
+    confidence: high
   - round: Other
     date: 2026-01-14
     amount_usd_m: 87
     leads: []
     investors: []
-    source: business-wire-2023-03
-    confidence: medium
+    source: techcrunch
+    confidence: high
   - round: Seed
     date: 2024-07-30
-    leads: []
-    investors: []
-    source: axios-pro-2024-07
-    confidence: medium
+    leads:
+      - breakthrough-energy-ventures
+    investors:
+      - foxglove-ventures
+      - gd1
+    source: techcrunch-2024-07
+    confidence: high
     amount_usd_m: 53.5
   - round: Seed
     date: 2023-03-28
     amount_usd_m: 29
-    leads: []
-    investors: []
-    source: business-wire-2023-03
-    confidence: medium
+    leads:
+      - breakthrough-energy-ventures
+      - tdk-ventures
+      - doral-energy-tech-ventures
+    investors:
+      - grantham-foundation
+      - milfam
+      - orbia-ventures
+      - shorewind-capital
+      - trirec
+      - vahoca
+    source: techcrunch-2023-03
+    confidence: high
 sources:
   typeoneenergy-com:
     url: https://typeoneenergy.com/
@@ -119,13 +133,27 @@ sources:
     publisher: Type One Energy
     kind: company
     retrieved: 2026-11-18
-  business-wire-2023-03:
-    url: https://news.google.com/rss/search?q=Type+One+Energy+raises+fusion+stellarator
-    title: Stellarator Fusion Company, Type One Energy Group, Raises $29 Million in First Financing, Appointing Christofer Mowry as CEO
-    publisher: Business Wire
-    kind: company
+  techcrunch-2023-03:
+    url: https://techcrunch.com/2023/03/28/fusion-startup-type-one-fundraising
+    title: Fusion startup Type One Energy gets $29M seed round to fast-track its reactor designs
+    publisher: TechCrunch
+    kind: press
     published: 2023-03-28
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  techcrunch-2024-07:
+    url: https://techcrunch.com/2024/07/30/bill-gates-backed-type-one-energy-lands-massive-seed-extension-to-commercialize-fusion-power
+    title: Bill Gates-backed Type One Energy lands massive seed extension to commercialize fusion power
+    publisher: TechCrunch
+    kind: press
+    published: 2024-07-30
+    retrieved: 2026-11-29
+  techfundingnews-2026-10:
+    url: https://techfundingnews.com/type-one-energy-snaps-200m-series-b-to-build-commercial-fusion-plant-in-tennessee/
+    title: Type One Energy snaps $200M Series B to build commercial fusion plant in Tennessee
+    publisher: Tech Funding News
+    kind: press
+    published: 2026-10-06
+    retrieved: 2026-11-29
   dealroom:
     url: https://dealroom.co/companies/type-one-energy/
     title: https://dealroom.co/companies/type-one-energy/
@@ -134,14 +162,7 @@ sources:
     retrieved: 2026-11-18
   techcrunch:
     url: https://techcrunch.com/2026/01/14/bill-gates-backed-type-one-energy-raises-87m-ahead-of-250m-series-b
-    title: https://techcrunch.com/2026/01/14/bill-gates-backed-type-one-energy-raises-87m-ahead-of-250m-series-b
+    title: Bill Gates-backed Type One Energy raises $87M ahead of $250M Series B
     publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-26
-  axios-pro-2024-07:
-    url: https://www.axios.com/pro/climate-deals/2024/07/30/type-one-seed-fusion
-    title: Type One Energy seed extension
-    publisher: Axios Pro
-    kind: press
-    published: 2024-07-30
     retrieved: 2026-11-26
