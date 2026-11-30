@@ -40,7 +40,10 @@ review:
   - "note: Round label not stated in feed."
   - "note: Founded year and HQ not found on opened pages. (https://www.sardine.ai/about)"
   - "note: Fortune says founded 2021; Blockworks and Contrary say 2020 (used). (https://fortune.com/2022/09/20/crypto-fraud-prevention-service-sardine-raises-51m-from-a16z-google-ventures/)"
-  - "note: A $25M extension led by National Bank of Canada in 2025 reported in search summary; no page URL opened. (https://multiples.vc/private-comps/sardine)"
+  - "note: $25M round labeled Series C by the article, which calls it a Series C extension; total raised $170M per article. (https://fintech.global/2026/05/21/sardine-lands-25m-as-national-bank-of-canada-deepens-bet/)"
+  - "note: removed duplicate Other 2022-09-20 $51.5M round (Samuel 2026-11-29): same raise as the Series B; its only source was a Google News search."
+  - "alt: Seed date = 2022-06-02 (old source: https://news.google.com/rss/search?q=Sardine+fraud+founded+Soups+Ranjan); The Block article dated 2021-03-25."
+  - "note: Seed lead named as XYZ Ventures in search results and as XYZ in the Series B article only; The Block page names XYZ Ventures as lead, but matching to the XYZ Venture Capital file was not confirmed, so left off. (https://www.theblock.co/news/business/2021-03-25-coinbase-alumni-soups-ranjan-startup-sardine-4-6-million-99345)"
   - "note: Valuation $660M reported by other sources; pre/post not stated. (https://multiples.vc/private-comps/sardine)"
   - "note: Solana Compass says founded February 2020 by Soups Ranjan, Aditya Goel and Zahid Shaikh, all ex-Revolut. (https://solanacompass.com/projects/sardine)"
 field_sources:
@@ -80,24 +83,24 @@ rounds:
     leads:
       - national-bank-of-canada
     investors: []
-    source: business-wire-via-google-news-2022-02
-    confidence: medium
+    source: fintech-global-2026-05
+    confidence: high
   - round: Series C
     date: 2025-02-11
     amount_usd_m: 70
     leads:
       - activant-capital
-    investors: []
-    source: business-wire-via-google-news-2022-02
-    confidence: medium
-  - round: Other
-    date: 2022-09-20
-    amount_usd_m: 51.5
-    leads:
+    investors:
       - andreessen-horowitz
-    investors: []
-    source: business-wire-via-google-news-2022-02
-    confidence: medium
+      - nyca-partners
+      - gv
+      - geodesic-capital
+      - cross-creek
+      - moodys-analytics
+      - experian-ventures
+      - naventures
+    source: pulse-2-0
+    confidence: high
   - round: Series B
     date: 2022-09-20
     amount_usd_m: 51.5
@@ -106,16 +109,12 @@ rounds:
     investors:
       - gv
       - visa
+      - ing-ventures
       - consensys-2
+      - cross-river-digital-ventures
+      - uniswap-labs-ventures
     source: fortune-2022-09
-    confidence: medium
-  - round: Seed
-    date: 2022-06-02
-    amount_usd_m: 4.6
-    leads: []
-    investors: []
-    source: housingwire-via-google-news-2022-06
-    confidence: medium
+    confidence: high
   - round: Series A
     date: 2022-02-10
     amount_usd_m: 19.5
@@ -123,8 +122,20 @@ rounds:
     investors:
       - andreessen-horowitz
       - nyca
-    source: business-wire-via-google-news-2022-02
-    confidence: medium
+      - experian-ventures
+    source: coindesk-2022-02
+    confidence: high
+  - round: Seed
+    date: 2021-03-25
+    amount_usd_m: 4.6
+    leads:
+      - xyz-venture-capital
+    investors:
+      - coinbase-ventures
+      - dan-romero
+      - adam-nash
+    source: theblock-2021-03
+    confidence: high
 sources:
   sardine-ai:
     url: https://www.sardine.ai/
@@ -138,20 +149,27 @@ sources:
     publisher: Sardine
     kind: company
     retrieved: 2026-11-18
-  housingwire-via-google-news-2022-06:
-    url: https://news.google.com/rss/search?q=Sardine+fraud+founded+Soups+Ranjan
-    title: Sardine raises $4.6M seed round to prevent fraud in Fintech
-    publisher: HousingWire (via Google News)
+  theblock-2021-03:
+    url: https://www.theblock.co/news/business/2021-03-25-coinbase-alumni-soups-ranjan-startup-sardine-4-6-million-99345
+    title: Coinbase alum Soups Ranjan reveals his anti-fraud startup, raises $4.6 million
+    publisher: The Block
     kind: press
-    published: 2022-06-02
-    retrieved: 2026-11-18
-  business-wire-via-google-news-2022-02:
-    url: https://news.google.com/rss/search?q=Sardine+fraud+raised+Series
-    title: Sardine Closes $19.5 Million in Series A Funding from Andreessen Horowitz and NYCA
-    publisher: Business Wire (via Google News)
+    published: 2021-03-25
+    retrieved: 2026-11-29
+  coindesk-2022-02:
+    url: https://www.coindesk.com/business/2022/02/10/compliance-platform-sardine-closes-195m-funding-round-to-eliminate-fishy-crypto-transactions/
+    title: Compliance Platform Sardine Closes $19.5M Funding Round to Eliminate Fishy Crypto Transactions
+    publisher: CoinDesk
     kind: press
     published: 2022-02-10
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  fintech-global-2026-05:
+    url: https://fintech.global/2026/05/21/sardine-lands-25m-as-national-bank-of-canada-deepens-bet/
+    title: Sardine lands $25m as National Bank of Canada deepens bet
+    publisher: FinTech Global
+    kind: press
+    published: 2026-05-21
+    retrieved: 2026-11-29
   contrary-research-search-snippet:
     url: https://research.contrary.com/company/sardine
     title: https://research.contrary.com/company/sardine
@@ -160,10 +178,11 @@ sources:
     retrieved: 2026-11-18
   pulse-2-0:
     url: https://pulse2.com/sardine-ai-based-risk-platform-raises-70-million/
-    title: https://pulse2.com/sardine-ai-based-risk-platform-raises-70-million/
+    title: "Sardine: AI-Based Risk Platform Raises $70 Million"
     publisher: Pulse 2.0
     kind: press
-    retrieved: 2026-11-18
+    published: 2025-02-11
+    retrieved: 2026-11-29
   fortune-2022-09:
     url: https://fortune.com/2022/09/20/crypto-fraud-prevention-service-sardine-raises-51m-from-a16z-google-ventures/
     title: Crypto fraud prevention service Sardine raises $51M from a16z, Google Ventures

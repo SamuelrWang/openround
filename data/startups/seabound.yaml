@@ -36,7 +36,7 @@ review:
   - one_liner_from_directory
   - needs description
   - "note: YC page says founded 2021; existing record has 2022 from batch. (https://www.ycombinator.com/companies/seabound)"
-  - "note: Round type not stated in headline."
+  - "alt: round label = Other, investors = y-combinator (old source: https://news.google.com/rss/search?q=Seabound+carbon+capture+ships+raises); TechCrunch calls it a seed led by Lowercarbon Capital and does not name Y Combinator as a participant."
   - "note: Existing record has founded 2022; YC page says 2021 (picked YC). (https://www.ycombinator.com/companies/seabound)"
   - "note: No valuation found in any source. (https://seedtable.com/companies/seabound/funding-rounds/seed-2022-05)"
   - "note: Seedtable: $10.8M total on one page, $4.9M over 3 rounds on another; Caplight $13.06M. (https://seedtable.com/startups/Seabound-GZV9MNP)"
@@ -54,14 +54,19 @@ people:
     source: ycombinator-com
     confidence: medium
 rounds:
-  - round: Other
+  - round: Seed
     date: 2022-05-20
     amount_usd_m: 4.4
-    leads: []
+    leads:
+      - lowercarbon-capital
     investors:
-      - y-combinator
-    source: google-news-techcrunch-headline-2022-05
-    confidence: medium
+      - eastern-pacific-shipping
+      - emles-venture-partners
+      - hawktail
+      - rebel-fund
+      - soma-capital
+    source: techcrunch-2022-05
+    confidence: high
 programs:
   - program: y-combinator
     batch: W22
@@ -75,13 +80,13 @@ sources:
     publisher: ycombinator.com
     kind: database
     retrieved: 2026-11-18
-  google-news-techcrunch-headline-2022-05:
-    url: https://news.google.com/rss/search?q=Seabound+carbon+capture+ships+raises
-    title: Y Combinator-backed carbon capture firm Seabound lands $4.4M
-    publisher: Google News (TechCrunch headline)
-    kind: feed
+  techcrunch-2022-05:
+    url: https://techcrunch.com/2022/05/20/carbon-capture-container-ships
+    title: Carbon capture is headed for the high seas
+    publisher: TechCrunch
+    kind: press
     published: 2022-05-20
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/seabound/financials
     title: https://www.cbinsights.com/company/seabound/financials

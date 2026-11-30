@@ -34,7 +34,8 @@ review:
   - wikidata_name_match_would_drop_pre_2016
   - needs description
   - "note: Santé about page lists investors Bonfire Ventures, Operator Collective, Y Combinator, UpHonest Capital; round attribution not stated. (https://www.santehq.com/about)"
-  - "note: Feb 2026 $7.6M round labeled seed by round-size inference only; headline does not state a stage. (https://news.google.com/rss/search?q=Sante+POS+liquor+raised)"
+  - "alt: Series A date = 2026-10-06 (old source: https://news.google.com/rss/search?q=Sante+POS+liquor+raised); Pulse 2.0 article is dated 2026-10-07."
+  - "note: Seed label and leads/investors now from the Tech Startups article, whose headline calls it a seed. Santé's own blog also names angels Ian Crosby and Luke Sophinos and TipTop (https://www.santehq.com/blog/sante-liquor-pos-raises-seed-round-bonfire); not added."
   - "note: YC page also lists CTO 'Antoine' (first name only, LinkedIn linked as /in/antoinebalaresque); omitted, no surname stated. (https://www.ycombinator.com/companies/sante)"
   - "alt: hq = New York City, NY (https://www.ycombinator.com/companies/sante)"
   - "note: No valuation disclosed in announcements. Series A led by FINTOP per Pulse 2.0 snippet. (https://pulse2.com/sante-raises-15-million-series-a-to-expand-ai-operating-system-for-wine-and-spirits-retail/)"
@@ -51,19 +52,28 @@ people:
     confidence: medium
 rounds:
   - round: Series A
-    date: 2026-10-06
+    date: 2026-10-07
     amount_usd_m: 15
-    leads: []
-    investors: []
-    source: webwire-2026-02
-    confidence: medium
+    leads:
+      - fintop
+    investors:
+      - bonfire-ventures
+      - operator-collective
+      - y-combinator
+      - veridical-ventures
+    source: pulse2-series-a-2026-10
+    confidence: high
   - round: Seed
     date: 2026-02-12
     amount_usd_m: 7.6
-    leads: []
-    investors: []
-    source: webwire-2026-02
-    confidence: medium
+    leads:
+      - bonfire-ventures
+    investors:
+      - operator-collective
+      - y-combinator
+      - veridical-ventures
+    source: techstartups-seed-2026-02
+    confidence: high
 programs:
   - program: y-combinator
     batch: S23
@@ -94,13 +104,20 @@ sources:
     publisher: Santé
     kind: company
     retrieved: 2026-11-18
-  webwire-2026-02:
-    url: https://news.google.com/rss/search?q=Sante+POS+liquor+raised
-    title: Santé Raises $7.6M to Build the First AI Operating System for the Wine & Liquor Industry
-    publisher: WebWire
+  pulse2-series-a-2026-10:
+    url: https://pulse2.com/sante-raises-15-million-series-a-to-expand-ai-operating-system-for-wine-and-spirits-retail/
+    title: Santé Raises $15 Million Series A To Expand AI Operating System For Wine And Spirits Retail
+    publisher: Pulse 2.0
+    kind: press
+    published: 2026-10-07
+    retrieved: 2026-11-29
+  techstartups-seed-2026-02:
+    url: https://techstartups.com/2026/02/12/sante-raises-7-6m-seed-to-build-the-first-ai-and-fintech-infrastructure-for-the-wine-and-liquor-industry/
+    title: Santé raises $7.6M seed to build the first AI and fintech infrastructure for the wine and liquor industry
+    publisher: Tech Startups
     kind: press
     published: 2026-02-12
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   alleywatch:
     url: https://alleywatch.com/2026/10/sante-wine-spirits-retail-software-ai-liquor-store-pos-darren-fike/
     title: https://alleywatch.com/2026/10/sante-wine-spirits-retail-software-ai-liquor-store-pos-darren-fike/
