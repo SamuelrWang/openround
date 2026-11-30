@@ -32,6 +32,7 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "alt: Seed date = 2025-02-03 (old source: https://news.google.com/rss/search?q=Tandem+office+leasing+raised, Axios Pro 3 Feb headline); press release dated 4 Feb 2025. Release says the $6.1M seed total includes a $750k pre-seed raised in 2023. (https://www.prnewswire.com/news-releases/yc-backed-tandem-raises-6-1m-to-ease-return-to-office-302367071.html)"
   - "note: Investors not named in headline; also citybiz 2025-02-05. Axios headline describes excess-office sharing; matches Tandem office-space business per feed, tandemspace.com not named in snippet. (https://news.google.com/rss/search?q=Tandem+office+leasing+raised)"
   - "note: Record currently has founded 2024 (batch-derived); YC page states 2023, used here. (https://www.ycombinator.com/companies/tandem-2)"
   - "note: PitchBook profile is for Tandem Space (SF, founded 2023). No valuation found. (https://pitchbook.com/profiles/company/594111-43)"
@@ -55,12 +56,16 @@ people:
     confidence: medium
 rounds:
   - round: Seed
-    date: 2025-02-03
+    date: 2025-02-04
     amount_usd_m: 6.1
-    leads: []
-    investors: []
-    source: axios-2025-02
-    confidence: medium
+    leads:
+      - collide-capital
+      - 1984-ventures
+      - y-combinator
+    investors:
+      - nick-bloom
+    source: prnewswire-2025-02
+    confidence: high
 programs:
   - program: y-combinator
     batch: S24
@@ -85,13 +90,13 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  axios-2025-02:
-    url: https://news.google.com/rss/search?q=Tandem+office+leasing+raised
-    title: Excess office sharing startup Tandem raises $6.1M
-    publisher: Axios
-    kind: press
-    published: 2025-02-03
-    retrieved: 2026-11-18
+  prnewswire-2025-02:
+    url: https://www.prnewswire.com/news-releases/yc-backed-tandem-raises-6-1m-to-ease-return-to-office-302367071.html
+    title: YC-Backed Tandem Raises $6.1M to Ease Return-to-Office
+    publisher: PR Newswire
+    kind: company
+    published: 2025-02-04
+    retrieved: 2026-11-29
   pitchbook:
     url: https://pitchbook.com/profiles/company/594111-43
     title: https://pitchbook.com/profiles/company/594111-43

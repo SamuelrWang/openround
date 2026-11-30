@@ -34,6 +34,8 @@ found_via:
 review:
   - wikidata_name_match
   - wikidata_name_match_would_drop_defunct
+  - "alt: Series A date = 2021-04-23 (old source: https://news.google.com/rss/search?q=Tamara+BNPL+Saudi+raises); Wamda states 22 April 2021, $110M mix of debt and equity. (https://www.wamda.com/en/2021/04/tamara-raises-110-million-series-round)"
+  - "note: Series C TechCrunch page also says some secondary shares included. Series C valuation not set on the round (page gives no pre/post). (https://techcrunch.com/2023/12/18/saudi-shopping-and-bnpl-platform-tamara-tops-1b-valuation-in-340m-series-c-funding)"
   - "note: Series C $340M also dated Mar 2025 by FinTech Futures; used TechCrunch Dec 2023. Valuation over $1B, no pre/post stated. Sep 2025: up to $2.4B Shariah-compliant financing (FinTech Weekly). No founding year found. (https://news.google.com/rss/search?q=Tamara+BNPL+Saudi+raises)"
   - "note: Founders and founding year not found on opened pages. (https://tamara.co/en-sa)"
   - "note: Valuation about $1B, pre/post not stated. Founders Abdulmajeed Alsukhan, Turki bin Zarah, Abdulmohsen Al Babtain. (https://www.wamda.com/en/2023/12/tamara-raises-340-million-series-c-round-1-billion-valuation)"
@@ -66,35 +68,44 @@ rounds:
   - round: Series C
     date: 2023-12-18
     amount_usd_m: 340
-    leads: []
-    investors:
+    leads:
       - snb-capital
       - sanabil-investments
-    source: techcrunch-2023-12
-    confidence: medium
+    investors:
+      - shorooq-partners
+      - pinnacle-capital
+      - impulse
+      - checkout-com
+    source: techcrunch
+    confidence: high
   - round: Debt
     date: 2023-03-16
     amount_usd_m: 150
     leads: []
     investors:
       - goldman-sachs
-    source: techcrunch-2023-12
-    confidence: medium
+    source: wamda-2023-03
+    confidence: high
   - round: Series B
     date: 2022-08-22
     amount_usd_m: 100
-    leads: []
-    investors: []
-    source: techcrunch-2023-12
-    confidence: medium
+    leads:
+      - sanabil-investments
+    investors:
+      - coatue
+      - shorooq-partners
+      - endeavor-catalyst
+      - checkout-com
+    source: wamda-2022-08
+    confidence: high
   - round: Series A
-    date: 2021-04-23
+    date: 2021-04-22
     amount_usd_m: 110
     leads:
       - checkout-com
     investors: []
-    source: techcrunch-2023-12
-    confidence: medium
+    source: wamda-2021-04
+    confidence: high
 sources:
   tamara-co:
     url: https://tamara.co/en-sa
@@ -102,13 +113,27 @@ sources:
     publisher: tamara.co
     kind: company
     retrieved: 2026-11-18
-  techcrunch-2023-12:
-    url: https://news.google.com/rss/search?q=Tamara+BNPL+Saudi+raises
-    title: Saudi shopping and BNPL platform Tamara tops $1B valuation in $340M Series C funding
-    publisher: TechCrunch
-    kind: feed
-    published: 2023-12-18
-    retrieved: 2026-11-18
+  wamda-2021-04:
+    url: https://www.wamda.com/en/2021/04/tamara-raises-110-million-series-round
+    title: Tamara raises $110 million in Series A round
+    publisher: Wamda
+    kind: press
+    published: 2021-04-22
+    retrieved: 2026-11-29
+  wamda-2022-08:
+    url: https://www.wamda.com/en/2022/08/tamara-raises-100-million-series-b-round
+    title: Tamara raises $100 million Series B round
+    publisher: Wamda
+    kind: press
+    published: 2022-08-22
+    retrieved: 2026-11-29
+  wamda-2023-03:
+    url: https://www.wamda.com/en/2023/03/tamara-raises-150-million-debt-financing-goldman-sachs
+    title: Tamara raises $150 million debt financing from Goldman Sachs
+    publisher: Wamda
+    kind: press
+    published: 2023-03-16
+    retrieved: 2026-11-29
   the-national:
     url: https://thenationalnews.com/business/start-ups/2023/12/18/saudi-fintech-start-up-tamara-gains-unicorn-status-after-latest-funding-round
     title: https://thenationalnews.com/business/start-ups/2023/12/18/saudi-fintech-start-up-tamara-gains-unicorn-status-after-latest-funding-round
@@ -129,10 +154,11 @@ sources:
     retrieved: 2026-11-18
   techcrunch:
     url: https://techcrunch.com/2023/12/18/saudi-shopping-and-bnpl-platform-tamara-tops-1b-valuation-in-340m-series-c-funding
-    title: https://techcrunch.com/2023/12/18/saudi-shopping-and-bnpl-platform-tamara-tops-1b-valuation-in-340m-series-c-funding
+    title: Saudi shopping and BNPL platform Tamara tops $1B valuation in $340M Series C funding
     publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-19
+    published: 2023-12-18
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/tamara/financials
     title: https://www.cbinsights.com/company/tamara/financials

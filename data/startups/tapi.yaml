@@ -34,6 +34,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_truncated
+  - "alt: Series B investors = endeavor (old source: https://news.google.com/rss/search?q=Tapi+payments+latam+raises); LatamList names Endeavor Catalyst and Latitud. (https://latamlist.com/tapi-raises-27m-series-b-led-by-kaszek/)"
+  - "alt: Series A date = 2024-07-12, leads = none, investors = kaszek, andreessen-horowitz (old source: https://news.google.com/rss/search?q=Tapi+payments+latam+raises); LatamList page dated 30 Jul 2024 says led by Kaszek with a16z participating. Other outlets (Bloomberg) date the news 12 Jul 2024, not opened. (https://latamlist.com/tapi-raises-22m-series-a/)"
   - "note: Lead not stated in the feed. (https://news.google.com/rss/search?q=Tapi+payments+latam+raises)"
   - "note: Headlines call Tapi an Argentine fintech; HQ city not stated on its site. (https://news.google.com/rss/search?q=Tapi+Latam+payments+Mindlin+raised)"
   - "note: Total: Bloomberg and LatamList say >$60M since 2022; CB Insights $59.48M. No valuation found. (https://www.cbinsights.com/company/tapi/financials)"
@@ -60,18 +62,19 @@ rounds:
     leads:
       - kaszek
     investors:
-      - endeavor
-    source: latamlist-2026-02
-    confidence: medium
+      - endeavor-catalyst
+      - latitud
+    source: latamlist
+    confidence: high
   - round: Series A
-    date: 2024-07-12
+    date: 2024-07-30
     amount_usd_m: 22
-    leads: []
-    investors:
+    leads:
       - kaszek
+    investors:
       - andreessen-horowitz
-    source: latamlist-2026-02
-    confidence: medium
+    source: latamlist-series-a
+    confidence: high
 sources:
   tapi-la:
     url: https://tapi.la/
@@ -79,19 +82,20 @@ sources:
     publisher: tapi.la
     kind: company
     retrieved: 2026-11-18
-  latamlist-2026-02:
-    url: https://news.google.com/rss/search?q=Tapi+payments+latam+raises
+  latamlist:
+    url: https://latamlist.com/tapi-raises-27m-series-b-led-by-kaszek/
     title: tapi raises $27M Series B led by Kaszek
     publisher: LatamList
     kind: press
     published: 2026-02-04
-    retrieved: 2026-11-18
-  latamlist:
-    url: https://latamlist.com/tapi-raises-27m-series-b-led-by-kaszek/
-    title: https://latamlist.com/tapi-raises-27m-series-b-led-by-kaszek/
+    retrieved: 2026-11-29
+  latamlist-series-a:
+    url: https://latamlist.com/tapi-raises-22m-series-a/
+    title: Tapi raises $22M Series A
     publisher: LatamList
     kind: press
-    retrieved: 2026-11-19
+    published: 2024-07-30
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/tapi/financials
     title: https://www.cbinsights.com/company/tapi/financials

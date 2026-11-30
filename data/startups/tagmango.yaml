@@ -31,6 +31,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "alt: Dec 2020 seed leads = y-combinator (old source: https://news.google.com/rss/search?q=TagMango+raised); Tech Herald states no lead, so leads empty and YC moved to investors."
+  - "alt: Dec 2021 round investors = jam-fund, ta-venture (old source: https://news.google.com/rss/search?q=TagMango+raised); Venture Intelligence names 10 investors, no lead; labelled pre-Series A, mapped to Other. TA Ventures mapped to ta-ventures. (https://news.ventureintelligence.com/private-equity/creator-monetisation-startup-tagmango-raises-funds-from-jam-fund,-others)"
   - "note: Batch-year basis gave 2020; YC page states 2019. (https://www.ycombinator.com/companies/tagmango)"
   - "note: YourStory/TechStory (same feed) report Rs 5.5 Cr from Y Combinator, Kevin Lin, XRM Media, others. (https://news.google.com/rss/search?q=TagMango+raised)"
   - "note: Amount not shown in feed; round series not stated. (https://news.google.com/rss/search?q=TagMango+raised)"
@@ -55,23 +57,32 @@ people:
     confidence: medium
 rounds:
   - round: Other
-    date: 2021-12
+    date: 2021-12-16
     leads: []
     investors:
       - jam-fund
-      - ta-venture
-    source: tech-in-asia-2020-12
-    confidence: medium
+      - ankur-nagpal
+      - soma-capital
+      - ta-ventures
+      - belief-partners
+      - varun-duggirala
+      - evan-luthra
+      - prakhar-gupta
+      - msb-vision
+      - pioneer-fund
+    source: ventureintelligence-2021-12
+    confidence: high
   - round: Seed
-    date: 2020-12
+    date: 2020-12-04
     amount_usd_m: 0.75
-    leads:
-      - y-combinator
+    leads: []
     investors:
+      - y-combinator
       - kevin-lin
       - xrm-media
-    source: tech-in-asia-2020-12
-    confidence: medium
+      - pioneer-fund
+    source: techherald-2020-12
+    confidence: high
 programs:
   - program: y-combinator
     batch: W20
@@ -96,10 +107,17 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  tech-in-asia-2020-12:
-    url: https://news.google.com/rss/search?q=TagMango+raised
-    title: Creator monetization startup banks $750k in YC-led round
-    publisher: Tech in Asia
+  ventureintelligence-2021-12:
+    url: https://news.ventureintelligence.com/private-equity/creator-monetisation-startup-tagmango-raises-funds-from-jam-fund,-others
+    title: Creator monetisation startup TagMango raises funds from JAM Fund, others
+    publisher: Venture Intelligence
+    kind: press
+    published: 2021-12-16
+    retrieved: 2026-11-29
+  techherald-2020-12:
+    url: https://techherald.in/emerging-business/creator-monetization-startup-tagmango-raises-rs-5-5-crore-3/
+    title: Creator monetization startup TagMango raises Rs 5.5 crore
+    publisher: Tech Herald
     kind: press
     published: 2020-12-04
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29

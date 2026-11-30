@@ -31,13 +31,14 @@ found_via:
     url: https://variant.fund/portfolio/
     retrieved: 2026-11-17
 review:
+  - "alt: Nov 2026 round leads = none, investors = north-island-ventures, road-capital-management (old source: https://news.google.com/rss/search?q=Takenos+raises); El Economista says led by North Island Ventures and Road Capital Management, with Variant, Lattice and Reverie. Page shows date as 04-11-2026. (https://eleconomista.com.ar/finanzas/takenos-levanta-us-7-millones-apuesta-mas-15-paises-america-latina-2027-n99427/amp)"
   - "note: Argentina-based per Dealroom headline. No founding year found. (https://news.google.com/rss/search?q=Takenos+raises)"
   - "note: Founders, founding year and HQ not found on opened pages. (https://takenos.com/)"
   - "note: Buenos Aires-based; founders Lucas Posada, Simon Bouche, Joaquin Herrera, Francisco Goulu per El Economista. Total US$12M per El Economista; iProfesional says Seed of $10M, CB Insights $5.08M. (https://eleconomista.com.ar/finanzas/takenos-levanta-us-7-millones-apuesta-mas-15-paises-america-latina-2027-n99427/amp)"
   - "note: Startup-seeker lists only Bouché and Alessandro Prioni as founders. (https://startup-seeker.com/company/takenos~com)"
   - "note: Seed extension $7M brings total to $12M; valuation not disclosed. (https://cryptorank.io/insights/deals/takenos-extended-seed-2026-11-04)"
 field_sources:
-  total_raised_usd_m: tokenpost-2026-11
+  total_raised_usd_m: el-economista-2026-11
   description: takenos-com
   founded: latam-list
   hq: el-cronista
@@ -68,12 +69,15 @@ rounds:
   - round: Seed
     date: 2026-11-04
     amount_usd_m: 7
-    leads: []
-    investors:
+    leads:
       - north-island-ventures
       - road-capital-management
-    source: tokenpost-2026-11
-    confidence: medium
+    investors:
+      - variant
+      - lattice-2
+      - reverie
+    source: el-economista-2026-11
+    confidence: high
   - round: Seed
     date: 2025-10-06
     amount_usd_m: 5
@@ -87,8 +91,10 @@ rounds:
       - gumi-cryptos-capital
       - nascent
       - polaris
-    source: tokenpost-2026-11
-    confidence: medium
+      - chuk-okpalugo
+      - ivan-soto-wright
+    source: latam-list
+    confidence: high
 sources:
   takenos-com:
     url: https://takenos.com/
@@ -96,19 +102,20 @@ sources:
     publisher: takenos.com
     kind: company
     retrieved: 2026-11-18
-  tokenpost-2026-11:
-    url: https://news.google.com/rss/search?q=Takenos+raises
-    title: https://news.google.com/rss/search?q=Takenos+raises
-    publisher: TOKENPOST
-    kind: feed
-    published: 2026-11-07
-    retrieved: 2026-11-18
+  el-economista-2026-11:
+    url: https://eleconomista.com.ar/finanzas/takenos-levanta-us-7-millones-apuesta-mas-15-paises-america-latina-2027-n99427/amp
+    title: Takenos levanta US$ 7 millones y apuesta a más de 15 países de América Latina para 2027
+    publisher: El Economista
+    kind: press
+    published: 2026-11-04
+    retrieved: 2026-11-29
   latam-list:
     url: https://latamlist.com/takenos-raises-5m-seed-round-co-led-by-variant-and-lattice/
-    title: https://latamlist.com/takenos-raises-5m-seed-round-co-led-by-variant-and-lattice/
+    title: Takenos raises $5M seed round co-led by Variant and Lattice
     publisher: LatAm List
     kind: press
-    retrieved: 2026-11-18
+    published: 2025-10-06
+    retrieved: 2026-11-29
   el-cronista:
     url: https://www.cronista.com/brand-strategy/egresados-de-digital-house-crean-una-fintech-para-que-freelancers-cobren-sus-servicios-en-el-exterior
     title: https://www.cronista.com/brand-strategy/egresados-de-digital-house-crean-una-fintech-para-que-freelancers-cobren-sus-servicios-en-el-exterior

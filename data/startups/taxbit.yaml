@@ -35,6 +35,8 @@ found_via:
     url: https://www.paradigm.xyz/portfolio
     retrieved: 2026-11-17
 review:
+  - "alt: Aug 2021 round label = Other, leads/investors = none (old source: https://news.google.com/rss/search?q=TaxBit+raises+series); TechCrunch says Series B co-led by IVP and Insight Partners. Round valuation not set: no pre/post stated. (https://techcrunch.com/2021/08/12/crypto-tax-software-provider-taxbit-raises-130m-at-a-1-33b-valuation/)"
+  - "alt: Mar 2021 Series A leads = none, investors = paypal-ventures (old source: https://news.google.com/rss/search?q=TaxBit+raises+series); PayPal newsroom lists leads Paradigm and Tiger Global plus 14 named investors. 'Collaborative' mapped to collaborative-fund, 'Ryan Smith' to ryan-smith, 'Madrona Venture Group' (Series B) to madrona. (https://newsroom.paypal-corp.com/2021-03-02-PayPal-Ventures-Invests-In-TaxBits-Series-A-Funding-Round)"
   - "note: Founded year not found on any page opened. (https://news.google.com/rss/search?q=TaxBit+raises+series)"
   - "note: Forbes headline does not name TaxBit; PayPal Newsroom headline confirms PayPal Ventures in TaxBit Series A. Lead not stated. (https://news.google.com/rss/search?q=TaxBit+raises+series)"
   - "note: Valuation $1.33B stated in headline; pre/post not stated. (https://news.google.com/rss/search?q=TaxBit+raises+series)"
@@ -82,21 +84,44 @@ people:
     source: techcrunch
     confidence: medium
 rounds:
-  - round: Other
+  - round: Series B
     date: 2021-08-12
     amount_usd_m: 130
-    leads: []
-    investors: []
-    source: forbes-2021-03
-    confidence: medium
+    leads:
+      - ivp
+      - insight-partners
+    investors:
+      - tiger-global
+      - paradigm
+      - 9yards-capital
+      - sapphire-ventures
+      - madrona
+      - anthony-pompliano
+    source: techcrunch-2
+    confidence: high
   - round: Series A
     date: 2021-03-02
     amount_usd_m: 100
-    leads: []
+    leads:
+      - paradigm
+      - tiger-global
     investors:
       - paypal-ventures
-    source: forbes-2021-03
-    confidence: medium
+      - coinbase-ventures
+      - winklevoss-capital
+      - bill-ackman
+      - ryan-smith
+      - anthony-pompliano
+      - michael-vaughan
+      - galaxy-digital
+      - valar-ventures
+      - collaborative-fund
+      - global-founders-capital
+      - album-ventures
+      - ttv-capital
+      - original-capital
+    source: paypal-newsroom-2021-03
+    confidence: high
 sources:
   taxbit-com:
     url: https://www.taxbit.com/
@@ -110,13 +135,13 @@ sources:
     publisher: TaxBit
     kind: company
     retrieved: 2026-11-18
-  forbes-2021-03:
-    url: https://news.google.com/rss/search?q=TaxBit+raises+series
-    title: This Utah Startup Just Raised $100 Million To Solve Cryptocurrency's Looming Tax Problem
-    publisher: Forbes
-    kind: press
+  paypal-newsroom-2021-03:
+    url: https://newsroom.paypal-corp.com/2021-03-02-PayPal-Ventures-Invests-In-TaxBits-Series-A-Funding-Round
+    title: PayPal Ventures Invests In TaxBit's Series A Funding Round
+    publisher: PayPal
+    kind: company
     published: 2021-03-02
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   techcrunch:
     url: https://techcrunch.com/?p=2188981
     title: https://techcrunch.com/?p=2188981
@@ -125,10 +150,11 @@ sources:
     retrieved: 2026-11-18
   techcrunch-2:
     url: https://techcrunch.com/2021/08/12/crypto-tax-software-provider-taxbit-raises-130m-at-a-1-33b-valuation/
-    title: https://techcrunch.com/2021/08/12/crypto-tax-software-provider-taxbit-raises-130m-at-a-1-33b-valuation/
+    title: Crypto tax software provider TaxBit raises $130M at a $1.33B valuation
     publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-19
+    published: 2021-08-12
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/taxbit/financials
     title: https://www.cbinsights.com/company/taxbit/financials

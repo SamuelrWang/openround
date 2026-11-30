@@ -36,6 +36,7 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "alt: Series A amount = 13.6, date = 2026-02-24, leads = none (old source: https://news.google.com/rss/search?q=Tamarind+Bio+raised); company blog says $13.6M total including a $12M Series A led by Dimension Capital with Y Combinator; GEN News (24 Feb 2026) calls all $13.6M the Series A. Used the company figure. (https://www.tamarind.bio/blog/series-a-13.6m-core-infrastructure-for-ai-drug-discovery-inference)"
   - "note: Headline-only via Google News RSS; investors not opened. YC page states founded 2023 (record uses 2024 batch year). (https://www.ycombinator.com/companies/tamarind-bio)"
   - "note: Existing record has founded 2024 from batch year; YC page states 2023. (https://www.ycombinator.com/companies/tamarind-bio)"
   - "note: Dealroom lists Series A at $54M valuation, basis unstated; PremierAlts estimates $57.5M; no company-disclosed valuation (https://www.premieralts.com/companies/tamarind-bio/valuation)"
@@ -60,12 +61,14 @@ people:
     confidence: medium
 rounds:
   - round: Series A
-    date: 2026-02-24
-    amount_usd_m: 13.6
-    leads: []
-    investors: []
-    source: genetic-engineering-and-biotechnology-news
-    confidence: medium
+    date: 2026-02-26
+    amount_usd_m: 12
+    leads:
+      - dimension-capital
+    investors:
+      - y-combinator
+    source: tamarind-blog-series-a
+    confidence: high
 programs:
   - program: y-combinator
     batch: W24
@@ -90,12 +93,13 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  genetic-engineering-and-biotechnology-news:
-    url: https://news.google.com/rss/search?q=Tamarind+Bio+raised
-    title: Tamarind Bio Secures $13.6M Series A to Make AI More Accessible for Biology
-    publisher: Genetic Engineering and Biotechnology News
-    kind: press
-    retrieved: 2026-11-18
+  tamarind-blog-series-a:
+    url: https://www.tamarind.bio/blog/series-a-13.6m-core-infrastructure-for-ai-drug-discovery-inference
+    title: Raising $13.6M to Build the Infrastructure for AI-Powered Drug Discovery
+    publisher: Tamarind Bio
+    kind: company
+    published: 2026-02-26
+    retrieved: 2026-11-29
   dealroom:
     url: https://dealroom.co/companies/tamarind-bio/
     title: https://dealroom.co/companies/tamarind-bio/

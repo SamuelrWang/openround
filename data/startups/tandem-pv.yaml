@@ -35,6 +35,8 @@ found_via:
     url: https://eclipse.capital/all-investments
     retrieved: 2026-11-17
 review:
+  - "alt: Apr 2022 round label = Other, investors = bioeconomy-capital, leads = none (old source: https://news.google.com/rss/search?q=Tandem+PV+perovskite+raised); PV Tech dated 25 Apr 2022 says first half of a $12M Series A led by Bioeconomy Capital via its Planetary Technologies fund; company page on the same close reads as 1 Mar 2023, so PV Tech date kept. (https://www.pv-tech.org/perovskite-solar-company-tandem-pv-raises-us6m-to-build-californian-manufacturing-facility)"
+  - "alt: Mar 2025 round leads = none (old source: https://news.google.com/rss/search?q=Tandem+PV+perovskite+raised); company page says $50M of Series A funding and debt led by Eclipse, debt split not given, so label kept Other. (https://www.tandempv.com/news/tandem-pv-raises-$50m-to-take-back-u.s.-leadership-with-new-perovskite-solar-manufacturing)"
   - "note: Axios Pro item on the 2025 round has URL slug naming Eclipse Ventures (page returned 403, not read): https://www.axios.com/pro/climate-deals/2025/03/04/tandem-pv-perovskite-solar-eclipse-ventures . Eclipse also lists Tandem PV in its portfolio. Lead not confirmed. No founding year seen. (https://www.axios.com/pro/climate-deals/2025/03/04/tandem-pv-perovskite-solar-eclipse-ventures)"
   - "note: Company calls it Series A funding and debt; file label Other kept. Page About section says $83M raised in total (file has 87). (https://www.tandempv.com/news/tandem-pv-raises-$50m-to-take-back-u.s.-leadership-with-new-perovskite-solar-manufacturing)"
   - "note: Page states $27M total in venture capital and government support after this round. Round name not stated. (https://www.tandempv.com/news/tandem-pv-raises-additional-$6m-to-accelerate-perovskite-commercialization)"
@@ -68,9 +70,9 @@ rounds:
   - round: Other
     date: 2025-03-04
     amount_usd_m: 50
-    leads: []
-    investors:
+    leads:
       - eclipse-ventures
+    investors:
       - constellation-energy
       - planetary-technologies
       - uncorrelated-ventures
@@ -78,8 +80,8 @@ rounds:
       - tom-werner
       - stifel-bank
       - csc-leasing
-    source: pr-newswire-2025-03
-    confidence: medium
+    source: tandempv-2025-03
+    confidence: high
   - round: Other
     date: 2024-01-15
     amount_usd_m: 6
@@ -90,14 +92,14 @@ rounds:
       - tom-werner
     source: tandem-pv-2024-01
     confidence: high
-  - round: Other
+  - round: Series A
     date: 2022-04-25
     amount_usd_m: 6
-    leads: []
-    investors:
+    leads:
       - bioeconomy-capital
-    source: pr-newswire-2025-03
-    confidence: medium
+    investors: []
+    source: pv-tech-2022-04
+    confidence: high
 sources:
   tandempv-com:
     url: https://www.tandempv.com/
@@ -105,13 +107,20 @@ sources:
     publisher: tandempv.com
     kind: company
     retrieved: 2026-11-18
-  pr-newswire-2025-03:
-    url: https://news.google.com/rss/search?q=Tandem+PV+perovskite+raised
+  tandempv-2025-03:
+    url: https://www.tandempv.com/news/tandem-pv-raises-$50m-to-take-back-u.s.-leadership-with-new-perovskite-solar-manufacturing
     title: Tandem PV Raises $50M to Take Back U.S. Leadership With New Perovskite Solar Manufacturing
-    publisher: PR Newswire
+    publisher: Tandem PV
     kind: company
     published: 2025-03-04
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  pv-tech-2022-04:
+    url: https://www.pv-tech.org/perovskite-solar-company-tandem-pv-raises-us6m-to-build-californian-manufacturing-facility
+    title: Perovskite solar company Tandem PV raises US$6m to build Californian manufacturing facility
+    publisher: PV Tech
+    kind: press
+    published: 2022-04-25
+    retrieved: 2026-11-29
   tandem-pv-2024-01:
     url: https://www.tandempv.com/news/tandem-pv-raises-additional-$6m-to-accelerate-perovskite-commercialization
     title: Tandem PV raises additional $6M to accelerate perovskite commercialization
