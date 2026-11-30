@@ -33,6 +33,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "alt: Series A date = 2026-06-11 (old source: https://news.google.com/rss/search?q=Theker+robotics+Series+A+CRV+Cathay); Tech Funding News is dated 2026-06-12"
+  - "note: Series A investors Henkel Ventures and Mission (Tech Funding News) and seed investors JME, Mission, Calafia and other angels (El Español) not mapped: ambiguous firm names or no matching file. Seed was EUR 18M, about 21M USD per El Español."
   - "note: THEKER is an AI robotics company (Barcelona) per theker.ai and press; one-liner/category 'process automation' may be inaccurate. Iberian Lawyer gives €73.7M for the Series A. (https://news.google.com/rss/search?q=Theker+robotics+Series+A+CRV+Cathay)"
   - "note: Site is a teaser page: no founders, founded year or HQ. Earlier lead said Barcelona process automation; site now says robotics. (https://www.theker.ai/)"
   - "note: Series A $85M (EUR 73M) 2026-06-11 led by CRV already recorded; Cathay Innovation, 20VC, Henkel, Korelya, Sonae, Mercadona also joined. Founding date not found. (https://www.cathaycapital.com/theker-raises-85m-in-europes-largest-ever-robotics-series-a-led-by-crv-with-backing-from-samsung-and-lvmh/)"
@@ -60,7 +62,7 @@ people:
     confidence: medium
 rounds:
   - round: Series A
-    date: 2026-06-11
+    date: 2026-06-12
     amount_usd_m: 85
     leads:
       - crv
@@ -68,15 +70,29 @@ rounds:
       - samsung
       - lvmh
       - bright-pixel-capital
-    source: cathay-capital
-    confidence: medium
+      - cathay-innovation
+      - 20vc
+      - korelya
+      - carles-reina
+      - itnig
+      - inditex
+      - kfund
+      - kibo-ventures
+    source: tech-funding-news
+    confidence: high
   - round: Seed
     date: 2025-07-15
     amount_usd_m: 21
-    leads: []
-    investors: []
-    source: fashionnetwork-usa
-    confidence: medium
+    leads:
+      - kibo-ventures
+    investors:
+      - kfund
+      - inditex
+      - itnig
+      - s16vc
+      - carles-reina
+    source: el-espanol-seed
+    confidence: high
 sources:
   theker-ai:
     url: https://www.theker.ai/
@@ -84,18 +100,13 @@ sources:
     publisher: theker.ai
     kind: company
     retrieved: 2026-11-18
-  fashionnetwork-usa:
-    url: https://news.google.com/rss/search?q=THEKER+Barcelona+raised
-    title: Barcelona's Theker raises $21 million to scale real-time AI robotics
-    publisher: FashionNetwork USA
+  el-espanol-seed:
+    url: https://www.elespanol.com/invertia/mis-finanzas/fondos-de-inversion/20250715/theker-cierra-ronda-semilla-grande-espana-millones-inversores-kibo-inditex/1003743848634_0.amp.html
+    title: Theker cierra la ronda semilla más grande de España con 18 millones e inversores como Kibo e Inditex
+    publisher: El Español
     kind: press
-    retrieved: 2026-11-18
-  cathay-capital:
-    url: https://news.google.com/rss/search?q=Theker+robotics+Series+A+CRV+Cathay
-    title: THEKER raises $85M in Europe's largest ever robotics Series A, led by CRV with backing from Samsung and LVMH
-    publisher: Cathay Capital
-    kind: press
-    retrieved: 2026-11-18
+    published: 2025-07-15
+    retrieved: 2026-11-29
   dealroom:
     url: https://dealroom.co/companies/theker-robotics/
     title: https://dealroom.co/companies/theker-robotics/
@@ -122,7 +133,8 @@ sources:
     retrieved: 2026-11-27
   tech-funding-news:
     url: https://techfundingnews.com/theker-85m-series-a-robotics-europe-crv-samsung-lvmh/
-    title: https://techfundingnews.com/theker-85m-series-a-robotics-europe-crv-samsung-lvmh/
+    title: "Largest robotics Series A ever raised in Europe: How THEKER pulled CRV, Samsung, and LVMH to Barcelona with $85M"
     publisher: Tech Funding News
     kind: press
-    retrieved: 2026-11-27
+    published: 2026-06-12
+    retrieved: 2026-11-29

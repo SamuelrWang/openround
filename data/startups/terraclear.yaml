@@ -34,6 +34,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "note: removed duplicate Series A 2024-04 $15.31M round (Samuel 2026-11-29): only source was a CB Insights database page, same raise as the $15M round GeekWire reports without a series label."
+  - "note: removed duplicate Other 2021-05-26 $25M round; same raise as the Series A confirmed by GeekWire."
   - "note: Series labels and investors not stated in headlines (https://news.google.com/rss/search?q=TerraClear+raises)"
   - "note: No founders or year found; about pages 404. First listed address Issaquah WA; other sites Grangeville ID, Raymond IA, Sioux Falls SD. (https://www.terraclear.com/)"
   - "note: Founded December 2017 per search summary (not tied to an opened page). Totals: CB Insights $53.11M, ZoomInfo $46.5M (https://www.zoominfo.com/financial/terraclear-inc/456231451). (https://www.cbinsights.com/company/terraclear/financials)"
@@ -62,39 +64,26 @@ rounds:
     date: 2024-04-01
     amount_usd_m: 15
     leads: []
-    investors: []
-    source: geekwire
-    confidence: medium
-  - round: Series A
-    date: 2024-04-01
-    amount_usd_m: 15.31
-    leads: []
-    investors: []
-    source: cb-insights-2024-04
-    confidence: medium
-  - round: Other
-    date: 2021-05-26
-    amount_usd_m: 25
-    leads: []
-    investors: []
-    source: geekwire
-    confidence: medium
+    investors:
+      - madrona
+    source: geekwire-2024
+    confidence: high
   - round: Series A
     date: 2021-05-26
     amount_usd_m: 25
     leads:
       - madrona
     investors: []
-    source: business-wire-2021-05
-    confidence: medium
+    source: geekwire-2021
+    confidence: high
   - round: Other
     date: 2019-05-01
     amount_usd_m: 6.1
-    leads: []
-    investors:
+    leads:
       - madrona
-    source: geekwire
-    confidence: medium
+    investors: []
+    source: geekwire-2019
+    confidence: high
 sources:
   terraclear-com:
     url: https://www.terraclear.com/
@@ -102,12 +91,27 @@ sources:
     publisher: terraclear.com
     kind: company
     retrieved: 2026-11-18
-  geekwire:
-    url: https://news.google.com/rss/search?q=TerraClear+raises
-    title: More cash crops up for TerraClear as startup raises $6.1M
+  geekwire-2019:
+    url: https://www.geekwire.com/2019/cash-crops-terraclear-startup-raises-6-1m-bid-change-farming-advanced-tech/
+    title: More cash crops up for TerraClear as startup raises $6.1M in bid to change farming with advanced tech
     publisher: GeekWire
     kind: press
-    retrieved: 2026-11-18
+    published: 2019-05-01
+    retrieved: 2026-11-29
+  geekwire-2021:
+    url: https://www.geekwire.com/2021/terraclear-raises-25m-rock-picking-farm-tech-sees-fully-autonomous-version-horizon/
+    title: TerraClear raises $25M for its rock-picking farm tech as it sees fully autonomous version on horizon
+    publisher: GeekWire
+    kind: press
+    published: 2021-05-26
+    retrieved: 2026-11-29
+  geekwire-2024:
+    url: https://www.geekwire.com/2024/ag-tech-startup-terraclear-raises-15m-to-grow-its-end-to-end-solution-for-ridding-fields-of-rocks/
+    title: Ag tech startup TerraClear raises $15M to grow its end-to-end solution for ridding fields of rocks
+    publisher: GeekWire
+    kind: press
+    published: 2024-04-01
+    retrieved: 2026-11-29
   business-wire-2021-05:
     url: https://www.businesswire.com/news/home/20210526005367/en/TerraClear-Raises-25-Million-for-Robotic-Rock-Picker
     title: https://www.businesswire.com/news/home/20210526005367/en/TerraClear-Raises-25-Million-for-Robotic-Rock-Picker
@@ -120,13 +124,6 @@ sources:
     title: https://www.geekwire.com/2018/robot-rock-picking-smartsheet-founders-next-big-thing-aims-solve-weighty-issue-farming/
     publisher: GeekWire
     kind: press
-    retrieved: 2026-11-18
-  cb-insights-2024-04:
-    url: https://www.cbinsights.com/company/terraclear/financials
-    title: TerraClear financials
-    publisher: CB Insights
-    kind: database
-    published: 2024-04-01
     retrieved: 2026-11-18
   geekwire-3:
     url: https://www.geekwire.com/2024/tech-moves-terraclears-new-ceo-coreweave-hires-ex-oracle-svp-amperity-adds-revenue-chief/

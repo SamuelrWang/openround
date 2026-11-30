@@ -31,6 +31,9 @@ found_via:
     url: https://lsvp.com/companies/
     retrieved: 2026-11-17
 review:
+  - "note: 2022-08-11 $2.16M pre-seed restored from spot check (press release, Yahoo Finance); Entrackr 2023 says Pear VC and Tenacity co-led, release names no lead. (https://entrackr.com/2023/05/thena-raises-5-mn-seed-fund-co-led-by-lightspeed-and-first-round-capital)"
+  - "note: removed Pre-seed 2022-08 $2.16M round (Samuel 2026-11-29): the Newsfile release would not load and Entrackr (2023-05-24) mentions $2.2M pre-seed co-led by Pear VC and Tenacity Venture Capital without a date."
+  - "note: Seed lead 'Lightspeed' mapped to lightspeed-venture-partners (Entrackr and LSVP say only Lightspeed); Sidley says Lightspeed India Partners, unresolved."
   - "note: GetLatka headline cites $7.2M total raised (2024-05-27); database, alternative. (https://news.google.com/rss/search?q=Thena+ai+customer+support+raised)"
   - "note: Thena site links LinkedIn profiles for Ankit Saxena, Govind Kavaturi, Mike Molinet but no page opened states roles or founder status. (https://www.thena.ai/)"
   - "note: Seed $5M May 2023 per Entrackr headline (Lightspeed, First Round co-led). (https://news.google.com/rss/search?q=Thena+AI+customer+support+founder+raised)"
@@ -67,6 +70,15 @@ people:
     source: yespress
     confidence: medium
 rounds:
+  - round: Pre-seed
+    date: 2022-08-11
+    amount_usd_m: 2.16
+    leads: []
+    investors:
+      - pear-vc
+      - tenacity-venture-capital
+    source: yahoo-thena-2022-08
+    confidence: medium
   - round: Seed
     date: 2023-05-24
     amount_usd_m: 5
@@ -75,17 +87,15 @@ rounds:
       - first-round-capital
     investors: []
     source: entrackr
-    confidence: medium
-  - round: Pre-seed
-    date: 2022-08
-    amount_usd_m: 2.16
-    leads: []
-    investors:
-      - pear-vc
-      - tenacity-venture-capital
-    source: newsfile
-    confidence: medium
+    confidence: high
 sources:
+  yahoo-thena-2022-08:
+    url: https://finance.yahoo.com/news/customer-communication-platform-thena-launches-144500846.html
+    title: Customer communication platform Thena launches
+    publisher: Yahoo Finance
+    kind: press
+    published: 2022-08-11
+    retrieved: 2026-11-29
   thena-ai:
     url: https://www.thena.ai/
     title: Thena — one-liner source
@@ -93,11 +103,12 @@ sources:
     kind: company
     retrieved: 2026-11-18
   entrackr:
-    url: https://news.google.com/rss/search?q=Thena+ai+customer+support+raised
+    url: https://entrackr.com/2023/05/thena-raises-5-mn-seed-fund-co-led-by-lightspeed-and-first-round-capital
     title: Thena raises $5 Mn seed fund co-led by Lightspeed and First Round Capital
     publisher: Entrackr
     kind: press
-    retrieved: 2026-11-18
+    published: 2023-05-24
+    retrieved: 2026-11-29
   yourstory:
     url: https://yourstory.com/2023/05/b2b-saas-startup-thena-seed-funding-lightspeed-first-round-capital
     title: https://yourstory.com/2023/05/b2b-saas-startup-thena-seed-funding-lightspeed-first-round-capital
@@ -109,12 +120,6 @@ sources:
     title: https://bouncewatch.com/company/thena
     publisher: Bouncewatch
     kind: database
-    retrieved: 2026-11-18
-  newsfile:
-    url: https://www.newsfilecorp.com/release/133456/Customer-Communication-Platform-Thena-Launches-Raised-2.16M-from-Pear-VC-and-Tenacity-VC
-    title: Thena launches, raised $2.16M from Pear VC and Tenacity VC
-    publisher: Newsfile
-    kind: press
     retrieved: 2026-11-18
   yespress:
     url: https://yespress.io/thena.md

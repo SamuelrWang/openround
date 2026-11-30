@@ -33,6 +33,8 @@ found_via:
     url: https://www.felicis.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "alt: seed date = 2025-04-22 (old source: https://news.google.com/rss/search?q=Terra+Security+raises+funding)"
+  - "note: seed lead FXP Ventures mapped to lama-partners (company release calls LAMA Partners 'FKA FXP')"
   - "note: Terra Industries (African defense tech) appears in the same search; different company, nothing taken from it. Terra's homepage states no founding year. (https://news.google.com/rss/search?q=Terra+Security+raises+funding)"
   - "note: Investors not named in feed headlines. (https://news.google.com/rss/search?q=Terra+Security+raises+funding)"
   - "note: CTech headline same day calls it a $30M Series A. Investors not named in feed headlines. (https://news.google.com/rss/search?q=Terra+Security+raises+funding)"
@@ -64,23 +66,26 @@ rounds:
   - round: Series A
     date: 2025-09-15
     amount_usd_m: 30
-    leads: []
-    investors:
+    leads:
       - felicis
+    investors:
       - dell-technologies-capital
       - svci
       - syn-ventures
       - lama-partners
       - underscore-vc
-    source: yahoo-finance
-    confidence: medium
+    source: terra-security-3
+    confidence: high
   - round: Seed
-    date: 2025-04-22
+    date: 2025-04-23
     amount_usd_m: 8
-    leads: []
-    investors: []
-    source: yahoo-finance
-    confidence: medium
+    leads:
+      - syn-ventures
+      - lama-partners
+    investors:
+      - underscore-vc
+    source: securityweek-seed
+    confidence: high
 sources:
   terra-security:
     url: https://www.terra.security/
@@ -88,12 +93,13 @@ sources:
     publisher: terra.security
     kind: company
     retrieved: 2026-11-18
-  yahoo-finance:
-    url: https://news.google.com/rss/search?q=Terra+Security+raises+funding
-    title: Terra Security raises $8M in Seed round for its agentic AI pen testing solution (Yahoo Finance, Google News result)
-    publisher: Yahoo Finance
+  securityweek-seed:
+    url: https://www.securityweek.com/terra-security-raises-8m-for-agentic-ai-penetration-testing-platform/
+    title: Terra Security Raises $8M for Agentic AI Penetration Testing Platform
+    publisher: SecurityWeek
     kind: press
-    retrieved: 2026-11-18
+    published: 2025-04-23
+    retrieved: 2026-11-29
   terra-security-2:
     url: https://www.terra.security/about
     title: https://www.terra.security/about
@@ -108,7 +114,7 @@ sources:
     retrieved: 2026-11-18
   terra-security-3:
     url: https://www.terra.security/blog/terra-security-raises-30m-series-a-to-redefine-penetration-testing-with-agentic-ai
-    title: https://www.terra.security/blog/terra-security-raises-30m-series-a-to-redefine-penetration-testing-with-agentic-ai
+    title: Terra Security Raises $30M Series A From Felicis to Redefine penetration testing with Agentic-AI
     publisher: Terra Security
     kind: company
     retrieved: 2026-11-18
