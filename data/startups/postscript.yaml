@@ -41,6 +41,8 @@ review:
   - needs description
   - "note: Recorded founded 2018 from YC page; YC batch W19 implied 2019 (existing batch-based value). Round name for the $35M March 2021 raise not stated in headline. (https://www.ycombinator.com/companies/postscript)"
   - "note: YC page states founded 2018; the batch-year value 2019 recorded earlier is overridden by this direct year. (https://www.ycombinator.com/companies/postscript)"
+  - "alt: round label = Other, date = 2021-03-03 for the $35M round (old source: https://news.google.com/rss/search?q=Postscript+SMS+raised+Series); company page states Series B, March 2, 2021"
+  - "note: Series C page lists 'Elephant' (ambiguous, no matching investor file) and Series B page lists angels TJ Mahony, Blake Bartlett, Moiz Ali, Ramy Adeeb, Drew Leahy, Larry Fitzgerald and 'Team OV'; left off, not identified to existing files."
   - "note: Another source gives $639M for Series C-1 May 2023 (https://sacra.com/c/postscript)"
   - "note: ZoomInfo $104.5M (https://www.zoominfo.com/financial/postscript/465652803)"
   - "note: Clay $104.7M (https://clay.com/dossier/postscript-funding)"
@@ -73,17 +75,27 @@ rounds:
   - round: Series C
     date: 2022-06-15
     amount_usd_m: 65
-    leads: []
-    investors: []
-    source: crunchbase-news
-    confidence: medium
-  - round: Other
-    date: 2021-03-03
+    leads:
+      - 01-advisors
+    investors:
+      - twilio-ventures
+      - expanding-capital
+      - mxv-capital
+      - greylock
+      - accomplice
+      - openview
+    source: postscript-series-c
+    confidence: high
+  - round: Series B
+    date: 2021-03-02
     amount_usd_m: 35
-    leads: []
-    investors: []
-    source: crunchbase-news
-    confidence: medium
+    leads:
+      - greylock
+    investors:
+      - y-combinator
+      - mathilde-collin
+    source: postscript-series-b
+    confidence: high
 programs:
   - program: y-combinator
     batch: W19
@@ -103,12 +115,20 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  crunchbase-news:
-    url: https://news.google.com/rss/search?q=Postscript+SMS+raised+Series
-    title: PostScript Raises $65M Series C For SMS Marketing
-    publisher: Crunchbase News
-    kind: press
-    retrieved: 2026-11-18
+  postscript-series-c:
+    url: https://postscript.io/blog/series-c-funding-announcement
+    title: "We've Raised $65M in Series C Funding—Here's What's Next for Us"
+    publisher: Postscript
+    kind: company
+    published: 2022-06-15
+    retrieved: 2026-11-29
+  postscript-series-b:
+    url: https://postscript.io/blog/announcing-series-b
+    title: "Announcing our $35 Million Series B Funding"
+    publisher: Postscript
+    kind: company
+    published: 2021-03-02
+    retrieved: 2026-11-29
   multiples:
     url: https://multiples.vc/private-comps/postscript
     title: https://multiples.vc/private-comps/postscript

@@ -37,7 +37,9 @@ review:
   - "note: Aug 2025 Series A extension of about Rs 17.13 crore (about $2M) from Accel India and Surge; amount in USD not stated by an opened page. (https://www.caplight.com/company/powerplay-1)"
   - "note: Founded reported 2019 and 2020 by different sources; no page opened states it. (https://www.thecompanycheck.com/company/b/powerplay/9pj58w7a09581ek6v)"
   - "note: Search summary states founded 2020 by two IIT Roorkee graduates; registration number hint of 2019 in existing review is not a stated year. (https://www.getpowerplay.in/our-story/)"
-  - "alt: Series A 2022-09-08 amount = 7.14 (https://inc42.com/buzz/construction-management-startup-powerplay-bags-7-14-mn-in-funding-round-led-by-accel)"
+  - "alt: Series A 2022-09-08 amount = 7 (old source: https://news.google.com/rss/search?q=Powerplay+construction+raised); leads = accel + sequoia-surge (Inc42 says led by Accel only)"
+  - "alt: round label = Seed, date = 2021-07 for the $5.2M round (old source: https://yourstory.com/2021/07/funding-construction-management-app-powerplay-sequoia-surge-accel-partners/amp); Entrepreneur India states no label, July 9 2021, led by Accel Partners and Surge"
+  - "note: removed Other 2025-08-01 round (Samuel 2026-11-29): Entrackr says Powerplay 'is set to raise' Rs 17.13 crore (Series A2 CCPS, board resolution), only planned, and its only source was a Google News search."
 field_sources:
   description: getpowerplay-in
   hq: getpowerplay-in
@@ -57,33 +59,28 @@ people:
     source: powerplay
     confidence: high
 rounds:
-  - round: Other
-    date: 2025-08-01
-    leads: []
-    investors:
-      - accel
-      - surge-ventures
-    source: yourstory
-    confidence: medium
   - round: Series A
     date: 2022-09-08
-    amount_usd_m: 7
+    amount_usd_m: 7.14
+    leads:
+      - accel
+    investors:
+      - sequoia-surge
+      - india-quotient
+      - kunal-bahl
+      - rohit-bansal
+    source: powerplay-inc42-2022-09
+    confidence: high
+  - round: Other
+    date: 2021-07-09
+    amount_usd_m: 5.2
     leads:
       - accel
       - sequoia-surge
     investors:
       - india-quotient
-    source: yourstory
-    confidence: medium
-  - round: Seed
-    date: 2021-07
-    amount_usd_m: 5.2
-    leads: []
-    investors:
-      - accel
-      - sequoia-surge
-    source: yourstory-2
-    confidence: medium
+    source: powerplay-entrepreneur-2021-07
+    confidence: high
 sources:
   getpowerplay-in:
     url: https://www.getpowerplay.in/
@@ -91,12 +88,20 @@ sources:
     publisher: getpowerplay.in
     kind: company
     retrieved: 2026-11-18
-  yourstory:
-    url: https://news.google.com/rss/search?q=Powerplay+construction+raised
-    title: Powerplay raises $7M in Series A led by Accel and Sequoia Surge
-    publisher: YourStory
+  powerplay-inc42-2022-09:
+    url: https://inc42.com/buzz/construction-management-startup-powerplay-bags-7-14-mn-in-funding-round-led-by-accel
+    title: "Construction Management Startup Powerplay Bags $7.14 Mn In Funding Round Led By Accel"
+    publisher: Inc42
     kind: press
-    retrieved: 2026-11-18
+    published: 2022-09-08
+    retrieved: 2026-11-29
+  powerplay-entrepreneur-2021-07:
+    url: https://india.entrepreneur.com/finance/construction-management-app-powerplay-raises-52-mn-funding/376825
+    title: "Construction Management App Powerplay Raises $5.2 Mn Funding"
+    publisher: Entrepreneur India
+    kind: press
+    published: 2021-07-09
+    retrieved: 2026-11-29
   powerplay:
     url: https://www.getpowerplay.in/our-team
     title: https://www.getpowerplay.in/our-team
@@ -107,11 +112,5 @@ sources:
     url: https://india.entrepreneur.com/finance/construction-management-app-powerplay-raises-52-mn-funding/376825
     title: https://india.entrepreneur.com/finance/construction-management-app-powerplay-raises-52-mn-funding/376825
     publisher: Entrepreneur India
-    kind: press
-    retrieved: 2026-11-18
-  yourstory-2:
-    url: https://yourstory.com/2021/07/funding-construction-management-app-powerplay-sequoia-surge-accel-partners/amp
-    title: Construction management app Powerplay raises $5.2M from Sequoia's Surge and Accel Partners
-    publisher: YourStory
     kind: press
     retrieved: 2026-11-18

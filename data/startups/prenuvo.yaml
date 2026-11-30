@@ -30,6 +30,8 @@ confidence: high
 review:
   - "note: Google News RSS lists a Business Wire headline of 18 Oct 2022: 'Prenuvo Raises $70M Series A Led By Felicis to Reimagine Preventive Healthcare' (MedCity News 19 Oct 2022 same). Article page not opened, so no round recorded; recheck. (https://news.google.com/rss/search?q=Prenuvo+raises+OR+funding)"
   - "note: Existing record lists Felicis among Series B leads; Business Wire 2025 page returned 403, so investor roles not re-verified. (https://www.businesswire.com/news/home/20250213432032/en/Prenuvo-Announces-it-Had-Raised-120M-to-Advance-Preventative-Health-Launches-Novel-FDA-Cleared-AI-Powered-Products)"
+  - "alt: Series B leads = [forerunner-ventures, left-lane-capital, felicis] (old source: https://www.businesswire.com/news/home/20250213432032/en/Prenuvo-Announces-it-Had-Raised-120M-to-Advance-Preventative-Health-Launches-Novel-FDA-Cleared-AI-Powered-Products, 403 on reopen); HIT Consultant and Pulse 2.0 say co-led by Forerunner and Left Lane with Felicis as existing investor. Date 2025-02-13 is the announcement; Pulse 2.0 says funds were raised earlier."
+  - "alt: Series A date = 2022-10-18 (old source: https://news.google.com/rss/search?q=Prenuvo+raises+Series+A); MedCity News page dated 2022-10-19, round combines equity and debt"
   - "note: Founders not named on prenuvo.com about page; none found in sources opened."
   - "note: Founders and HQ not named on prenuvo.com about pages; Wikipedia page not found. (https://www.prenuvo.com/about)"
   - |-
@@ -77,18 +79,24 @@ rounds:
     leads:
       - forerunner-ventures
       - left-lane-capital
+    investors:
       - felicis
-    investors: []
-    source: r
-    confidence: medium
+    source: hitconsultant-2025-02
+    confidence: high
   - round: Series A
-    date: 2022-10-18
+    date: 2022-10-19
     amount_usd_m: 70
     leads:
       - felicis
-    investors: []
-    source: business-wire-2022-10
-    confidence: medium
+    investors:
+      - anne-wojcicki
+      - tony-fadell
+      - cindy-crawford
+      - timothy-a-springer
+      - rande-gerber
+      - steel-perlot
+    source: medcity-news
+    confidence: high
 sources:
   r:
     url: https://www.businesswire.com/news/home/20250213432032/en/Prenuvo-Announces-it-Had-Raised-120M-to-Advance-Preventative-Health-Launches-Novel-FDA-Cleared-AI-Powered-Products
@@ -103,19 +111,20 @@ sources:
     publisher: Prenuvo
     kind: company
     retrieved: 2026-11-18
-  business-wire-2022-10:
-    url: https://news.google.com/rss/search?q=Prenuvo+raises+Series+A
-    title: Prenuvo Raises $70M Series A Led By Felicis to Reimagine Preventive Healthcare
-    publisher: Business Wire
+  hitconsultant-2025-02:
+    url: https://hitconsultant.net/2025/02/13/prenuvo-raises-120m-to-expand-whole-body-mri-screening/
+    title: "Prenuvo Raises $120M to Expand Whole-Body MRI Screening"
+    publisher: HIT Consultant
     kind: press
-    published: 2022-10-18
-    retrieved: 2026-11-18
+    published: 2025-02-13
+    retrieved: 2026-11-29
   medcity-news:
     url: https://medcitynews.com/2022/10/investors-pour-70m-into-prenuvos-speedy-whole-body-mri-machine/
-    title: https://medcitynews.com/2022/10/investors-pour-70m-into-prenuvos-speedy-whole-body-mri-machine/
+    title: "Investors pour $70M into Prenuvo's speedy whole-body MRI machine"
     publisher: MedCity News
     kind: press
-    retrieved: 2026-11-18
+    published: 2022-10-19
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/prenuvo/financials
     title: https://www.cbinsights.com/company/prenuvo/financials

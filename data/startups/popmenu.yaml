@@ -35,6 +35,8 @@ review:
   - "note: Total raised reported $82M (ZoomInfo) to $90.7M (Caplight); no company-stated total. (https://www.zoominfo.com/financial/popmenu-inc/476970254)"
   - "note: No 2025-2026 round found."
   - "note: altss.com names different founders and 2014; looks unreliable, ignored. (https://altss.com/profile/popmenu)"
+  - "note: removed duplicate Other 2021-06-11 $65M round (Samuel 2026-11-29): same raise as the Series C; its only source was a Google News search."
+  - "note: Series B names 'Mantis VC' (TechCrunch) vs 'Mantis Ventures' (Pulse 2.0, Restaurant Technology News); used mantis-ventures as on the cited Pulse 2.0 page. Series B date 2020-10-15 per TechCrunch/Restaurant Technology News; Pulse 2.0 page is dated 2020-10-20."
   - needs description
   - "note: Pre/post not stated by snippet; Forge lists post-money $524.35M for June 2021 round. (https://forgeglobal.com/popmenu_ipo)"
   - "note: ZoomInfo says $82M (https://www.zoominfo.com/financial/popmenu-inc/476970254)"
@@ -66,14 +68,6 @@ people:
     source: techcrunch
     confidence: medium
 rounds:
-  - round: Other
-    date: 2021-06-11
-    amount_usd_m: 65
-    leads:
-      - tiger-global
-    investors: []
-    source: business-wire-2020-10
-    confidence: medium
   - round: Series C
     date: 2021-06-11
     amount_usd_m: 65
@@ -81,15 +75,23 @@ rounds:
       - tiger-global
     investors:
       - salesforce-ventures
-    source: hospitality-tech
-    confidence: medium
+      - bedrock-capital
+      - base10-partners
+      - felicis
+    source: pymnts-2021-06
+    confidence: high
   - round: Series B
     date: 2020-10-15
     amount_usd_m: 17
-    leads: []
-    investors: []
-    source: business-wire-2020-10
-    confidence: medium
+    leads:
+      - bedrock-capital
+    investors:
+      - base10-partners
+      - felicis
+      - mantis-ventures
+      - chapter-one-ventures
+    source: pulse2-2020-10
+    confidence: high
 sources:
   get-popmenu-com:
     url: https://get.popmenu.com/
@@ -97,13 +99,20 @@ sources:
     publisher: get.popmenu.com
     kind: company
     retrieved: 2026-11-18
-  business-wire-2020-10:
-    url: https://news.google.com/rss/search?q=Popmenu+raised+funding
-    title: Popmenu Raises $17M Series B to Expand Platform Capabilities
-    publisher: Business Wire
+  pymnts-2021-06:
+    url: https://www.pymnts.com/?p=1092677
+    title: "ResTech Startup Popmenu Notches $65 Million Led By Tiger Global"
+    publisher: PYMNTS
     kind: press
-    published: 2020-10-15
-    retrieved: 2026-11-18
+    published: 2021-06-11
+    retrieved: 2026-11-29
+  pulse2-2020-10:
+    url: https://pulse2.com/customer-engagement-platform-company-popmenu-closes-17-million/
+    title: "Customer Engagement Platform Company Popmenu Closes $17 Million"
+    publisher: Pulse 2.0
+    kind: press
+    published: 2020-10-20
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/popmenu
     title: https://www.cbinsights.com/company/popmenu
@@ -114,12 +123,6 @@ sources:
     url: https://techcrunch.com/2020/10/15/popmenu-earns-raves-from-investors-for-its-marketing-and-delivery-software-for-restaurants
     title: https://techcrunch.com/2020/10/15/popmenu-earns-raves-from-investors-for-its-marketing-and-delivery-software-for-restaurants
     publisher: TechCrunch
-    kind: press
-    retrieved: 2026-11-18
-  hospitality-tech:
-    url: https://hospitalitytech.com/popmenu-raises-65m-funding
-    title: Popmenu Raises $65M Funding
-    publisher: Hospitality Tech
     kind: press
     retrieved: 2026-11-18
   digital-hospitality:

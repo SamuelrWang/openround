@@ -35,6 +35,8 @@ review:
   - "note: Series A ($10M, 2018) seen only as a search-result summary; exact date not found. (https://pulse2.com/predicthq-22-million/)"
   - "note: Founded 2015 (CB Insights, Yespress): pre-2016. Total raised $34M (CB Insights) vs $33M (Yespress). (https://yespress.io/predicthq)"
   - "note: Some aggregator sites give 2014; company's own timeline says 2015. (https://yespress.io/predicthq)"
+  - "alt: leads = [sutter-hill-ventures] for the Series B (old source: https://pulse2.com/predicthq-22-million/); the company's own post names Sutter Hill as new investor but not as lead, so leads left empty"
+  - "note: removed duplicate Other 2020-02-12 round (Samuel 2026-11-29): same raise as the Series B; its only source was a Google News search. Series A date was year-only 2018 (old source: https://pulse2.com/predicthq-22-million/, which does not mention a Series A); Startup Daily states 2018-11-07."
   - "not promoted: pre-2016 (founded 2015)"
 field_sources:
   description: predicthq
@@ -60,25 +62,19 @@ people:
     source: predicthq
     confidence: high
 rounds:
-  - round: Other
-    date: 2020-02-12
-    leads: []
-    investors: []
-    source: nz-herald
-    confidence: medium
   - round: Series B
     date: 2020-02-12
     amount_usd_m: 22
-    leads:
-      - sutter-hill-ventures
+    leads: []
     investors:
+      - sutter-hill-ventures
       - lightspeed-venture-partners
       - aspect-ventures
       - rampersand-vc
     source: predicthq-4
     confidence: high
   - round: Series A
-    date: "2018"
+    date: 2018-11-07
     amount_usd_m: 10
     leads:
       - aspect-ventures
@@ -86,8 +82,8 @@ rounds:
       - lightspeed-venture-partners
       - rampersand-vc
       - addventure-fund
-    source: pulse-2-0
-    confidence: medium
+    source: startupdaily-2018-11
+    confidence: high
 sources:
   predicthq-com:
     url: https://www.predicthq.com/
@@ -100,12 +96,6 @@ sources:
     title: https://www.predicthq.com/our-story
     publisher: PredictHQ
     kind: company
-    retrieved: 2026-11-18
-  nz-herald:
-    url: https://news.google.com/rss/search?q=PredictHQ+raised
-    title: The $34m fund injection PredictHQ didn't see coming
-    publisher: NZ Herald
-    kind: press
     retrieved: 2026-11-18
   predicthq-2:
     url: https://www.predicthq.com/company
@@ -121,13 +111,15 @@ sources:
     retrieved: 2026-11-18
   predicthq-4:
     url: https://www.predicthq.com/blog/announcing-our-series-b-fundraising-and-whats-next
-    title: Announcing Our Series B fundraising Round
+    title: "Announcing Our Series B fundraising Round and What's Next"
     publisher: PredictHQ
     kind: company
-    retrieved: 2026-11-18
-  pulse-2-0:
-    url: https://pulse2.com/predicthq-22-million/
-    title: Demand Intelligence Company PredictHQ Secures $22 Million
-    publisher: Pulse 2.0
+    published: 2020-02-12
+    retrieved: 2026-11-29
+  startupdaily-2018-11:
+    url: https://www.startupdaily.net/2018/11/auckland-startup-predicthq-raises-us10-million-series-round/
+    title: "Auckland startup PredictHQ raises US$10 million Series A round"
+    publisher: Startup Daily
     kind: press
-    retrieved: 2026-11-18
+    published: 2018-11-07
+    retrieved: 2026-11-29

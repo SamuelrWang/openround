@@ -36,6 +36,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: A TechCrunch headline dated 2024-04-22 'Send now, pay later startup Pomelo lands $35M Series A from Vy Capital, Founders Fund' is a different company (Pomelo Pay, Sri Lanka/Maldives) - ignored. Wikipedia page for Pomelo returned 404; no founded year found. (https://news.google.com/rss/search?q=Pomelo+payments+raises+Series)"
+  - "alt: round label = Other for the 2024-01-17 $40M round (old source: https://news.google.com/rss/search?q=Pomelo+payments+raises+Series); TechCrunch states Series B"
+  - "note: Series A 2021-10-21 page says 'Greyhound' and 'QED'; mapped to greyhound-capital and qed (only name matches). Series A extension (Series A+) Aug 2022 $15M added from LAVCA, no lead stated, labelled Other."
   - "note: Round label not stated in headline. (https://news.google.com/rss/search?q=Pomelo+payments+raises+Series)"
   - "note: Founded year and HQ not stated on company pages opened; web search budget exhausted. Left empty. (https://pomelo.la/empresa/sobre-nosotros)"
   - "note: Series C Jan 2026 $55M co-led by Kaszek and Insight Partners; Series B (recorded as Other) Jan 2024 $40M led by Kaszek per TechCrunch. (https://techcrunch.com/2024/01/17/pomelo-stacks-40m-to-scale-its-payments-infra-business-in-latam/)"
@@ -72,24 +74,73 @@ rounds:
   - round: Series C
     date: 2026-01-20
     amount_usd_m: 55
-    leads: []
-    investors: []
-    source: bloomberg-2026-01
-    confidence: medium
-  - round: Other
+    leads:
+      - kaszek
+      - insight-partners
+    investors:
+      - index-ventures
+      - adams-street-partners
+      - s32
+      - endeavor-catalyst
+      - monashees
+      - tq-ventures
+    source: insight-partners
+    confidence: high
+  - round: Series B
     date: 2024-01-17
     amount_usd_m: 40
+    leads:
+      - kaszek
+    investors:
+      - monashees
+      - index-ventures
+      - s32
+      - tq-ventures
+      - endeavor-catalyst
+    source: pomelo-techcrunch-2024-01
+    confidence: high
+  - round: Other
+    date: 2022-08-18
+    amount_usd_m: 15
     leads: []
-    investors: []
-    source: bloomberg-2026-01
-    confidence: medium
+    investors:
+      - s32
+      - monashees
+      - scifi-vc
+      - index-ventures
+    source: pomelo-lavca-2022-08
+    confidence: high
   - round: Series A
     date: 2021-10-21
     amount_usd_m: 35
-    leads: []
-    investors: []
-    source: bloomberg-2026-01
-    confidence: medium
+    leads:
+      - tiger-global
+    investors:
+      - monashees
+      - index-ventures
+      - insight-partners
+      - qed
+      - scifi-vc
+      - greyhound-capital
+      - boxgroup
+      - latitud
+    source: pomelo-bloomberglinea-2021-10
+    confidence: high
+  - round: Seed
+    date: 2021-05-12
+    amount_usd_m: 9
+    leads:
+      - index-ventures
+      - monashees
+    investors:
+      - scifi-vc
+      - latitud
+      - future-positive
+      - 20vc
+      - addition
+      - fjlabs
+    source: pomelo-techcrunch-2021-05
+    confidence: high
 sources:
   pomelo-la:
     url: https://pomelo.la/
@@ -97,13 +148,34 @@ sources:
     publisher: pomelo.la
     kind: company
     retrieved: 2026-11-18
-  bloomberg-2026-01:
-    url: https://news.google.com/rss/search?q=Pomelo+payments+raises+Series
-    title: Argentina's Pomelo Raises $55 Million in Series C to Boost Payment Offerings
-    publisher: Bloomberg
+  pomelo-techcrunch-2024-01:
+    url: https://techcrunch.com/2024/01/17/pomelo-stacks-40m-to-scale-its-payments-infra-business-in-latam/
+    title: "Pomelo stacks $40M to scale its payments infra business in LatAm"
+    publisher: TechCrunch
     kind: press
-    published: 2026-01-20
-    retrieved: 2026-11-18
+    published: 2024-01-17
+    retrieved: 2026-11-29
+  pomelo-lavca-2022-08:
+    url: https://www.lavca.org/argentinas-pomelo-raises-usd15m-series-a-from-monashees-scifi-index-others/
+    title: "Argentina's Pomelo Raises USD15m Series A+ from Monashees, SciFi, Index, Others"
+    publisher: LAVCA
+    kind: press
+    published: 2022-08-18
+    retrieved: 2026-11-29
+  pomelo-bloomberglinea-2021-10:
+    url: https://www.bloomberglinea.com/2021/10/21/la-fintech-argentina-pomelo-recaudo-us35m-para-desembarcar-en-brasil-y-mexico/
+    title: "La fintech argentina Pomelo recaudó US$35M para desembarcar en Brasil y México"
+    publisher: Bloomberg Línea
+    kind: press
+    published: 2021-10-21
+    retrieved: 2026-11-29
+  pomelo-techcrunch-2021-05:
+    url: https://techcrunch.com/2021/05/12/argentinas-pomelo-raises-9m-to-build-a-new-payments-infrastructure-for-latam-fintechs
+    title: "Pomelo raises $9M to build a payments infrastructure for LatAm fintechs"
+    publisher: TechCrunch
+    kind: press
+    published: 2021-05-12
+    retrieved: 2026-11-29
   pomelo:
     url: https://pomelo.la/empresa/sobre-nosotros
     title: https://pomelo.la/empresa/sobre-nosotros
@@ -118,10 +190,11 @@ sources:
     retrieved: 2026-11-18
   insight-partners:
     url: https://www.insightpartners.com/ideas/pomelo-raises-55-million-series-c-to-accelerate-the-modernization-of-payments-infrastructure/
-    title: https://www.insightpartners.com/ideas/pomelo-raises-55-million-series-c-to-accelerate-the-modernization-of-payments-infrastructure/
+    title: "Pomelo raises $55 million Series C to accelerate the modernization of payments infrastructure"
     publisher: Insight Partners
     kind: press
-    retrieved: 2026-11-18
+    published: 2026-01-20
+    retrieved: 2026-11-29
   pomelo-2:
     url: https://pomelo.la/en/about-us
     title: https://pomelo.la/en/about-us
