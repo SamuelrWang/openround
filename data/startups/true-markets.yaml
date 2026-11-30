@@ -31,8 +31,9 @@ found_via:
 review:
   - "note: truemarkets.co homepage lists Variant, PayPal, Paxos, Solana Foundation, Reciprocal Ventures, RRE Ventures, Accomplice, HackVC, Aptos, Prove as logos; not stated as investors. (https://truemarkets.co/)"
   - "note: Founding year not found."
-  - "note: Round series and investors not stated in feed headline."
-  - "note: Token/NFT sale, not equity; headline names Truemarkets, may be earlier incarnation of same company; not confirmed."
+  - "note: removed Other 2025-05-20 $11M round (Samuel 2026-11-29): duplicate of the Series A, only source was a Google News search."
+  - "note: removed Other 2024-11-21 $4M round (Samuel 2026-11-29): only source was a Google News search; Fortune article and other opened pages do not mention a $4M raise."
+  - "note: Seed $9M added from Pulse 2.0 (Sept 2024); Aptos is named there as investor but not mapped (ambiguous Aptos Labs/Foundation). Series A page lists Paxos Ventures and Solana Foundation as returning seed investors, not listed under Series A."
   - "note: No founders, founding year or HQ on truemarkets.co; /about returns 404. (https://truemarkets.co/about)"
   - "note: Earlier seed of $9M (Reciprocal Ventures etc.) mentioned in coverage; date not stated, not recorded as round. (https://finance.yahoo.com/news/true-markets-raises-11m-series-140000346.html)"
   - "note: Founders per coverage: Vishal Gupta (CEO), Patrick McCreary. (https://fortune.com/crypto/2025/05/20/true-markets-truex-vishal-gupta-crypto-solana-exchange/)"
@@ -56,13 +57,6 @@ people:
     source: business-wire
     confidence: medium
 rounds:
-  - round: Other
-    date: 2025-05-20
-    amount_usd_m: 11
-    leads: []
-    investors: []
-    source: fortune-2025-05
-    confidence: medium
   - round: Series A
     date: 2025-05-20
     amount_usd_m: 11
@@ -73,30 +67,41 @@ rounds:
       - reciprocal-ventures
       - variant
       - paypal-ventures
-      - paxos-ventures
-      - solana-foundation
-    source: business-wire-2025-05
+    source: yahoo-finance-2025-05
     confidence: high
-  - round: Other
-    date: 2024-11-21
-    amount_usd_m: 4
+  - round: Seed
+    date: 2024-09-20
+    amount_usd_m: 9
     leads: []
-    investors: []
-    source: fortune-2025-05
-    confidence: medium
+    investors:
+      - rre-ventures
+      - reciprocal-ventures
+      - paxos
+      - accomplice
+      - hack-vc
+      - solana-foundation
+    source: pulse2-2024-09
+    confidence: high
 sources:
+  yahoo-finance-2025-05:
+    url: https://finance.yahoo.com/news/true-markets-raises-11m-series-140000346.html
+    title: True Markets Raises $11M in Series A, Launches Mobile-First DeFi Trading App on Solana
+    publisher: Yahoo Finance
+    kind: press
+    published: 2025-05-20
+    retrieved: 2026-11-29
+  pulse2-2024-09:
+    url: https://pulse2.com/true-markets-stablecoin-native-exchange-company-raises-9-million-seed-funding/
+    title: "True Markets: Stablecoin-Native Exchange Company Raises $9 Million (Seed) Funding"
+    publisher: Pulse 2.0
+    kind: press
+    published: 2024-09-20
+    retrieved: 2026-11-29
   truemarkets-co:
     url: https://truemarkets.co/
     title: True Markets — one-liner source
     publisher: truemarkets.co
     kind: company
-    retrieved: 2026-11-18
-  fortune-2025-05:
-    url: https://news.google.com/rss/search?q=True+Markets+truemarkets+raised
-    title: "Exclusive: True Markets raises $11 million and launches new Solana-focused crypto trading app"
-    publisher: Fortune
-    kind: press
-    published: 2025-05-20
     retrieved: 2026-11-18
   business-wire-2025-05:
     url: https://www.businesswire.com/news/home/20250519507974/en

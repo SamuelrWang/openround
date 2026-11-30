@@ -37,6 +37,8 @@ review:
     alt: description = Truvian Health makes TruVerus, an FDA-cleared benchtop blood analyzer that brings comprehensive blood testing to the point of care.
 
     The company is based in San Diego. (https://www.truvianhealth.com/)
+  - "alt: 2024-07-17 round label = Growth (old source: https://news.google.com/rss/search?q=Truvian+Health+raises); VentureBeat does not state a series, so label is Other. Page names TYH Capital as existing investor; not mapped to TYH Ventures (name differs)."
+  - "note: removed duplicate Other 2019-11-20 $27.1M entry (Samuel 2026-11-29): same raise as the Series B, only source was a Google News search."
   - "not promoted: pre-2016 (founded 2015)"
 field_sources:
   description: truvianhealth-com
@@ -61,51 +63,64 @@ people:
     source: craft
     confidence: low
 rounds:
-  - round: Growth
+  - round: Other
     date: 2024-07-17
     amount_usd_m: 74
-    leads: []
-    investors: []
-    source: mobihealthnews-2024-07
-    confidence: medium
+    leads:
+      - wittington-ventures
+      - greatpoint-ventures
+    investors:
+      - dns-capital
+      - medical-excellence-capital
+      - tao-capital
+      - 7wireventures
+    source: venturebeat-2024-07
+    confidence: high
   - round: Series C
     date: 2021-02-24
     amount_usd_m: 105
-    leads: []
-    investors:
+    leads:
       - tyh-ventures
       - 7wireventures
       - wittington-ventures
-    source: mobihealthnews-2024-07
-    confidence: medium
-  - round: Other
-    date: 2019-11-20
-    amount_usd_m: 27.1
-    leads: []
-    investors: []
-    source: mobihealthnews-2024-07
-    confidence: medium
+    investors:
+      - general-catalyst
+      - greatpoint-ventures
+      - dns-capital
+      - wasson-enterprise
+    source: biospace-series-c-2021-02
+    confidence: high
   - round: Series B
-    date: 2019-11
+    date: 2019-11-20
     amount_usd_m: 27.1
     leads:
       - greatpoint-ventures
-    investors: []
+    investors:
+      - dns-capital
+      - tao-capital-partners
+      - domain-associates
     source: biospace
     confidence: high
 sources:
+  venturebeat-2024-07:
+    url: https://venturebeat.com/business/truvian-health-raises-74m-to-bring-blood-testing-to-anyone-anywhere/
+    title: Truvian Health raises $74M to bring blood testing to anyone, anywhere
+    publisher: VentureBeat
+    kind: press
+    published: 2024-07-17
+    retrieved: 2026-11-29
+  biospace-series-c-2021-02:
+    url: https://www.biospace.com/truvian-sciences-raises-more-than-105-million-in-oversubscribed-series-c-financing
+    title: Truvian Sciences Raises More Than $105 Million in Oversubscribed Series C Financing
+    publisher: BioSpace (press release)
+    kind: press
+    published: 2021-02-24
+    retrieved: 2026-11-29
   truvianhealth-com:
     url: https://www.truvianhealth.com/
     title: Truvian — one-liner source
     publisher: truvianhealth.com
     kind: company
-    retrieved: 2026-11-18
-  mobihealthnews-2024-07:
-    url: https://news.google.com/rss/search?q=Truvian+Health+raises
-    title: Truvian Health raises $74M for automated blood diagnostics platform
-    publisher: MobiHealthNews
-    kind: press
-    published: 2024-07-17
     retrieved: 2026-11-18
   truvian:
     url: https://www.truvianhealth.com/about
