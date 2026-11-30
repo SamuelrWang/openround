@@ -34,6 +34,9 @@ review:
   - wikidata_name_match
   - needs description
   - "note: KrASIA 2026-01-26 snippet mentions Toku Singapore IPO; unclear whether same company, not verified. (https://news.google.com/rss/search?q=Toku+Latin+America+payments+raises)"
+  - "alt: Series A date = 2025-04-16 (old source: https://news.google.com/rss/search?q=Toku+Latin+America+payments+raises); PYMNTS says announced Thursday April 17"
+  - "alt: 2024-04-17 round label = Other (old source: https://news.google.com/rss/search?q=Toku+Latin+America+payments+raises); FinTech Global calls it Series A"
+  - "alt: Seed date = 2023-03-23 (old source: https://news.google.com/rss/search?q=Toku+Latin+America+payments+raises); Crowdfund Insider dated 2023-03-24, headline $7.15M while body says USD $7 million"
   - "note: Existing record has founded 2021 from batch year; YC page states 2020, used. (https://www.ycombinator.com/companies/toku)"
   - "note: Press release total $55M; CB Insights $66.62M, ZoomInfo $64.3M. No valuation found (CB Insights paywalled). (https://www.cbinsights.com/company/toku/financials)"
 field_sources:
@@ -61,27 +64,42 @@ people:
     confidence: medium
 rounds:
   - round: Series A
-    date: 2025-04-16
+    date: 2025-04-17
     amount_usd_m: 48
-    leads: []
+    leads:
+      - oak-hcft
     investors: []
-    source: pr-newswire-via-google-news-2023-03
-    confidence: medium
-  - round: Other
+    source: pymnts-2025-04
+    confidence: high
+  - round: Series A
     date: 2024-04-17
     amount_usd_m: 9.3
     leads:
       - gradient-ventures
-    investors: []
-    source: pr-newswire-via-google-news-2023-03
-    confidence: medium
+    investors:
+      - f-prime-capital
+      - clocktower
+      - y-combinator
+      - fundersclub
+      - wollef
+    source: fintech-global-2024-04
+    confidence: high
   - round: Seed
-    date: 2023-03-23
+    date: 2023-03-24
     amount_usd_m: 7.15
-    leads: []
-    investors: []
-    source: pr-newswire-via-google-news-2023-03
-    confidence: medium
+    leads:
+      - f-prime-capital
+    investors:
+      - wollef
+      - honey-island
+      - fundersclub
+      - clocktower
+      - matias-muchnik
+      - sebastian-kreis
+      - santiago-lira
+      - daniel-guajardo
+    source: crowdfundinsider-2023-03
+    confidence: high
 programs:
   - program: y-combinator
     batch: S21
@@ -106,13 +124,27 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  pr-newswire-via-google-news-2023-03:
-    url: https://news.google.com/rss/search?q=Toku+Latin+America+payments+raises
-    title: Toku announces $7.15M seed round for subscription payments in Latin America
-    publisher: PR Newswire (via Google News)
+  crowdfundinsider-2023-03:
+    url: https://www.crowdfundinsider.com/2023/03/204159-latin-america-fintech-toku-raises-7-15m-to-enhance-subscription-payments-in-latam/
+    title: "Latin America: Fintech Toku Raises $7.15M to Enhance Subscription Payments in LatAm"
+    publisher: Crowdfund Insider
     kind: press
-    published: 2023-03-23
-    retrieved: 2026-11-18
+    published: 2023-03-24
+    retrieved: 2026-11-29
+  fintech-global-2024-04:
+    url: https://fintech.global/2024/04/17/tokus-series-a-infusion-of-9-3m-to-bolster-digital-collections-in-latin-america/
+    title: "Toku's Series A infusion of $9.3m to bolster digital collections in Latin America"
+    publisher: FinTech Global
+    kind: press
+    published: 2024-04-17
+    retrieved: 2026-11-29
+  pymnts-2025-04:
+    url: https://www.pymnts.com/accounts-receivable/2025/toku-raises-48-million-to-expand-ar-automation-platform-in-latin-america/
+    title: Toku Raises $48 Million to Expand AR Automation Platform in Latin America
+    publisher: PYMNTS
+    kind: press
+    published: 2025-04-18
+    retrieved: 2026-11-29
   business-wire:
     url: https://www.businesswire.com/news/home/20250416064243/en/Toku-Raises-$48-Million-Series-A
     title: https://www.businesswire.com/news/home/20250416064243/en/Toku-Raises-$48-Million-Series-A

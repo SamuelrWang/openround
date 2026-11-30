@@ -38,6 +38,8 @@ review:
   - one_liner_truncated
   - "note: No founders or founding year found on pages opened. (https://www.tilled.com/)"
   - "note: Founder Caleb Avery (founder and CEO) per company blog. Other sources: StartupIntros total $23.5M, credits UPC alone. (https://pulse2.com/tilled-payfac-as-a-service-company-raises-12-5-million)"
+  - "note: Series A 2021 page also names existing investor Clocktower Technology Group, left off because no matching investor file name; 2022 Series A extension led by G Squared not added (page not opened). (https://news.crunchbase.com/fintech-ecommerce/tilled-takes-a-new-approach-to-payfac-as-a-service-banks-11m-series-a/)"
+  - "alt: 2024 round leads = [] with canvas-ventures and upc-capital-ventures as investors (old source: https://news.google.com/rss/search?q=Tilled+payfac+raises); company release says round led by both"
   - "note: Canvas Ventures and Employbl list founded 2018. (https://www.canvas.vc/companies/tilled)"
 field_sources:
   description: tilled-com
@@ -57,19 +59,24 @@ rounds:
   - round: Other
     date: 2024-10-29
     amount_usd_m: 12.5
-    leads: []
-    investors:
+    leads:
       - canvas-ventures
       - upc-capital-ventures
-    source: pr-newswire-2024-10
-    confidence: medium
+    investors: []
+    source: tilled-2024-11
+    confidence: high
   - round: Series A
     date: 2021-05-26
     amount_usd_m: 11
-    leads: []
-    investors: []
-    source: pr-newswire-2024-10
-    confidence: medium
+    leads:
+      - canvas-ventures
+    investors:
+      - abhinav-tiwari
+      - henry-ward
+      - abstract-ventures
+      - peterson-ventures
+    source: crunchbase-news-2021-05
+    confidence: high
 sources:
   tilled-com:
     url: https://www.tilled.com/
@@ -77,13 +84,13 @@ sources:
     publisher: tilled.com
     kind: company
     retrieved: 2026-11-18
-  pr-newswire-2024-10:
-    url: https://news.google.com/rss/search?q=Tilled+payfac+raises
-    title: Tilled Raises $12.5M, Expands Card-Present Strategy Internationally
-    publisher: PR Newswire
-    kind: company
-    published: 2024-10-29
-    retrieved: 2026-11-18
+  crunchbase-news-2021-05:
+    url: https://news.crunchbase.com/fintech-ecommerce/tilled-takes-a-new-approach-to-payfac-as-a-service-banks-11m-series-a/
+    title: Tilled takes a new approach to PayFac-as-a-Service, banks $11M Series A
+    publisher: Crunchbase News
+    kind: press
+    published: 2021-05-26
+    retrieved: 2026-11-29
   tilled-2024-11:
     url: https://tilled.com/blog/tilled-raises-12-5m-expands-card-present-strategy-internationally
     title: https://tilled.com/blog/tilled-raises-12-5m-expands-card-present-strategy-internationally
