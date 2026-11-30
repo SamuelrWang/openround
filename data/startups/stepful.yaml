@@ -39,6 +39,9 @@ review:
   - needs description
   - "note: Seed and Series A dates come from YC page summary (seed May 2023, Series A Feb 2024); TechCrunch confirms $12M Series A less than nine months before Nov 2024. Leads unknown. YC page labels the Jun 2026 $55M round without series; press feed calls it Series C. (https://www.ycombinator.com/companies/stepful)"
   - "note: Totals conflict: CB Insights $52.99M (8 rounds), ZoomInfo $39M, Clay $56.0M, Komo $105M, Multiples.vc $111M (6 rounds, includes Jun 2026 $55M). Multiples.vc chosen as it counts the Series C. $270M valuation is Multiples.vc estimate as of Nov 2024; Komo says not disclosed. (https://komo.ai/directory/stepful-funding)"
+  - "alt: date = 2026-06-08 (old source: https://news.google.com/rss/search?q=Stepful+raises+Series); Pulse 2.0 dated 2026-06-09, led by Oak HC/FT; Intermountain Health named as existing investor, not added (ambiguous vs intermountain-ventures)"
+  - "alt: date = 2024-02, amount page lists no leads (old source: https://www.ycombinator.com/companies/stepful); ImpactAlpha dated 2024-03-05, led by AlleyCorp Impact (mapped to alleycorp)"
+  - "alt: amount = 8, date = 2023-05 (old source: https://www.ycombinator.com/companies/stepful); Reach Capital post says $7.5M, dated 2023-05-25"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -61,12 +64,19 @@ people:
     confidence: medium
 rounds:
   - round: Series C
-    date: 2026-06-08
+    date: 2026-06-09
     amount_usd_m: 55
-    leads: []
-    investors: []
-    source: fierce-healthcare-citybiz-via-google-news-rss-2026-06
-    confidence: medium
+    leads:
+      - oak-hcft
+    investors:
+      - foresite-capital
+      - hearst-ventures
+      - citi-impact-fund
+      - sempervirens
+      - y-combinator
+      - ecmc-education-impact-fund
+    source: pulse-2-0-2026-06
+    confidence: high
   - round: Series B
     date: 2024-11-13
     amount_usd_m: 31.5
@@ -79,19 +89,30 @@ rounds:
     source: techcrunch-2024-11
     confidence: high
   - round: Series A
-    date: 2024-02
+    date: 2024-03-05
     amount_usd_m: 12
-    leads: []
-    investors: []
-    source: y-combinator
-    confidence: medium
+    leads:
+      - alleycorp
+    investors:
+      - reach-capital
+      - y-combinator
+      - sempervirens
+      - company-ventures
+      - green-sands-equity
+      - 01-advisors
+    source: impactalpha-2024-03
+    confidence: high
   - round: Seed
-    date: 2023-05
-    amount_usd_m: 8
-    leads: []
-    investors: []
-    source: y-combinator
-    confidence: medium
+    date: 2023-05-25
+    amount_usd_m: 7.5
+    leads:
+      - reach-capital
+    investors:
+      - y-combinator
+      - grand-central-tech
+      - eo-ventures
+    source: reach-capital-2023-05
+    confidence: high
 programs:
   - program: y-combinator
     batch: S21
@@ -123,13 +144,27 @@ sources:
     kind: press
     published: 2024-11-13
     retrieved: 2026-11-18
-  fierce-healthcare-citybiz-via-google-news-rss-2026-06:
-    url: https://news.google.com/rss/search?q=Stepful+raises+Series
-    title: Stepful Raises $55 Million Series C to Expand AI-Powered Healthcare Workforce Training Platform
-    publisher: Fierce Healthcare / citybiz (via Google News RSS)
+  pulse-2-0-2026-06:
+    url: https://pulse2.com/stepful-55-million-series-c-raised-to-expand-ai-powered-healthcare-workforce-training-platform/
+    title: "Stepful: $55 Million Series C Raised To Expand AI-Powered Healthcare Workforce Training Platform"
+    publisher: Pulse 2.0
     kind: press
-    published: 2026-06-08
-    retrieved: 2026-11-18
+    published: 2026-06-09
+    retrieved: 2026-11-29
+  impactalpha-2024-03:
+    url: https://stg.impactalpha.com/?p=105953
+    title: Stepful scores $12 million to upskill workers for entry-level healthcare jobs
+    publisher: ImpactAlpha
+    kind: press
+    published: 2024-03-05
+    retrieved: 2026-11-29
+  reach-capital-2023-05:
+    url: https://www.reachcapital.com/?p=5901
+    title: "Allied Healthcare Training Reimagined: Why We Invested in Stepful"
+    publisher: Reach Capital
+    kind: company
+    published: 2023-05-25
+    retrieved: 2026-11-29
   multiples-vc:
     url: https://multiples.vc/private-comps/stepful
     title: https://multiples.vc/private-comps/stepful

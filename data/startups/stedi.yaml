@@ -35,6 +35,8 @@ review:
   - "note: Founded year and website not stated in feed headlines. (https://news.google.com/rss/search?q=Stedi+raises+Series)"
   - "note: Company blog dates Series C March 24, 2026 (file has 2026-03-30 from FinSMEs) and Series B August 14, 2025 (file has 2025-09-09); file dates reused so merge dedupes. (https://www.stedi.com/blog/series-c)"
   - "note: Preqin says Boulder, PrivCo says Denver; most sources New York. Homepage shows no LinkedIn/X links. (https://www.preqin.com/data/profile/asset/stedi--inc-/219528)"
+  - "alt: date = 2026-03-30, leads = [] (old source: https://news.google.com/rss/search?q=Stedi+raises+Series); company blog dated 2026-03-24, led by Addition"
+  - "alt: date = 2025-09-09, leads = [] (old source: https://news.google.com/rss/search?q=Stedi+raises+Series); company blog dated 2025-08-14, co-led by Stripe and Addition; includes a previously unannounced $50M round plus $20M new capital"
 field_sources:
   description: stedi-com
   founded: stedi
@@ -48,33 +50,33 @@ people:
     confidence: high
 rounds:
   - round: Series C
-    date: 2026-03-30
+    date: 2026-03-24
     amount_usd_m: 50
-    leads: []
-    investors:
+    leads:
       - addition
+    investors:
       - stripe
       - ribbit
       - usv
       - first-round
       - boxgroup
       - bloomberg-beta
-    source: finsmes-2026-03
-    confidence: medium
+    source: stedi-2026-03
+    confidence: high
   - round: Series B
-    date: 2025-09-09
+    date: 2025-08-14
     amount_usd_m: 70
-    leads: []
-    investors:
+    leads:
       - stripe
       - addition
+    investors:
       - usv
       - first-round
       - bloomberg-beta
       - boxgroup
       - ribbit-capital
-    source: finsmes-2026-03
-    confidence: medium
+    source: stedi-2025-08
+    confidence: high
 sources:
   stedi-com:
     url: https://www.stedi.com/
@@ -88,20 +90,20 @@ sources:
     publisher: Stedi
     kind: company
     retrieved: 2026-11-18
-  finsmes-2026-03:
-    url: https://news.google.com/rss/search?q=Stedi+raises+Series
-    title: Stedi Raises $50M in Series C Funding
-    publisher: FinSMEs
-    kind: press
-    published: 2026-03-30
-    retrieved: 2026-11-18
+  stedi-2025-08:
+    url: https://www.stedi.com/blog/series-b
+    title: Announcing Stedi's $70 million Series B to build the only AI-enabled clearinghouse
+    publisher: Stedi
+    kind: company
+    published: 2025-08-14
+    retrieved: 2026-11-29
   stedi-2026-03:
     url: https://www.stedi.com/blog/series-c
-    title: https://www.stedi.com/blog/series-c
+    title: Announcing Stedi's $50 million Series C
     publisher: Stedi
     kind: company
     published: 2026-03-24
-    retrieved: 2026-11-20
+    retrieved: 2026-11-29
   simplify:
     url: https://simplify.jobs/c/Stedi
     title: https://simplify.jobs/c/Stedi

@@ -44,6 +44,8 @@ review:
   - "note: Founders and founded year not found on company site. (https://www.standinsurance.com/careers/)"
   - "note: Series C valuation $1B, pre/post not stated. Co-founders Dan Preston (CEO) and Jason Mueller per Fortune photo caption. Founded year not stated; CEO says started about two-and-a-half years before Oct 2026. (https://fortune.com/2026/10/15/stand-insurance-wildfire-unicorn-raises-70-million-1-billion-valuation/)"
   - "note: Simplify lists total funding $135M; most sources say $130M. (https://simplify.jobs/c/Stand-Insurance)"
+  - "note: removed duplicate Other 2026-10-15 $70M round (Samuel 2026-11-29): same raise as the Series C (old source: https://news.google.com/rss/search?q=Stand+Insurance+wildfire+raises)."
+  - "alt: date = 2025-10-16, leads = [] (old source: https://news.google.com/rss/search?q=Stand+Insurance+wildfire+raises); Pulse 2.0 dates the Series B 2025-10-17, led by Eclipse"
 field_sources:
   description: stand-insurance
   hq: stand-insurance
@@ -72,13 +74,6 @@ people:
     source: insurance-canada
     confidence: medium
 rounds:
-  - round: Other
-    date: 2026-10-15
-    amount_usd_m: 70
-    leads: []
-    investors: []
-    source: fortune-2026-10
-    confidence: medium
   - round: Series C
     date: 2026-10-15
     amount_usd_m: 70
@@ -94,13 +89,16 @@ rounds:
     source: fortune
     confidence: high
   - round: Series B
-    date: 2025-10-16
+    date: 2025-10-17
     amount_usd_m: 35
-    leads: []
-    investors:
+    leads:
       - eclipse-ventures
-    source: fortune-2026-10
-    confidence: medium
+    investors:
+      - inspired-capital
+      - lowercarbon-capital
+      - equal-ventures
+    source: pulse-2-0-2025-10
+    confidence: high
 sources:
   standinsurance-com:
     url: https://www.standinsurance.com/
@@ -114,13 +112,13 @@ sources:
     publisher: Stand Insurance
     kind: company
     retrieved: 2026-11-18
-  fortune-2026-10:
-    url: https://news.google.com/rss/search?q=Stand+Insurance+wildfire+raises
-    title: "Exclusive: Stand raises $70 million at $1 billion valuation to price wildfire risk by treating homes like airplanes in flight"
-    publisher: Fortune
+  pulse-2-0-2025-10:
+    url: https://pulse2.com/stand-insurance-35-million-series-b-raised-for-expanding-into-florida/amp/
+    title: "Stand Insurance: $35 Million Series B Raised For Expanding Into Florida"
+    publisher: Pulse 2.0
     kind: press
-    published: 2026-10-15
-    retrieved: 2026-11-18
+    published: 2025-10-17
+    retrieved: 2026-11-29
   insurance-canada:
     url: https://insurance-canada.ca/2024/12/19/stand-launch-climate-impacted-properties/
     title: https://insurance-canada.ca/2024/12/19/stand-launch-climate-impacted-properties/
@@ -129,10 +127,11 @@ sources:
     retrieved: 2026-11-18
   fortune:
     url: https://fortune.com/2026/10/15/stand-insurance-wildfire-unicorn-raises-70-million-1-billion-valuation/
-    title: https://fortune.com/2026/10/15/stand-insurance-wildfire-unicorn-raises-70-million-1-billion-valuation/
+    title: "Exclusive: Stand raises $70 million at $1 billion valuation to price wildfire risk by treating homes like airplanes in flight"
     publisher: Fortune
     kind: press
-    retrieved: 2026-11-18
+    published: 2026-10-15
+    retrieved: 2026-11-29
   pulse-2-0-2026-10:
     url: https://pulse2.com/stand-raises-70-million-series-c-at-1-billion-valuation-led-by-saga-ventures/
     title: https://pulse2.com/stand-raises-70-million-series-c-at-1-billion-valuation-led-by-saga-ventures/

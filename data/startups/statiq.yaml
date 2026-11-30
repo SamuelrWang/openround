@@ -35,6 +35,7 @@ review:
   - "note: Total conflicts: Clay lists $43.7M (two disclosed rounds); ZoomInfo $25.7M (Series A only). (https://clay.com/dossier/statiq-funding)"
   - "note: No reliable valuation: CB Insights shows $857M for June 2022, implausible vs $25.7M Series A, uncorroborated; Clay says not disclosed. (https://clay.com/dossier/statiq-funding)"
   - "note: Company LinkedIn/X not obtainable via search; not constructed."
+  - "note: 2026-02-18 $18M round is a mix of equity and debt, split not stated; kept as Other. (https://entrackr.com/news/ev-charging-startup-statiq-raises-18-mn-led-by-tenacity-ventures-11127182)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -57,17 +58,20 @@ rounds:
     amount_usd_m: 18
     leads:
       - tenacity-ventures
-    investors: []
-    source: moneycontrol-2022-06
-    confidence: medium
+    investors:
+      - y-combinator
+      - shell-ventures
+      - rcd-holdings
+    source: entrackr-2026-02
+    confidence: high
   - round: Series A
     date: 2022-06-23
     amount_usd_m: 25.7
     leads:
       - shell-ventures
     investors: []
-    source: moneycontrol-2022-06
-    confidence: medium
+    source: outlook-business-2022-06
+    confidence: high
 programs:
   - program: y-combinator
     batch: S20
@@ -92,13 +96,20 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  moneycontrol-2022-06:
-    url: https://news.google.com/rss/search?q=Statiq+EV+charging+raises+funding
-    title: Statiq raises $25.7 million in funding round led by Shell Ventures
-    publisher: Moneycontrol
-    kind: feed
+  outlook-business-2022-06:
+    url: https://www.outlookbusiness.com/news/statiq-raises-25-7-million-in-funding-round-led-by-shell-ventures-news-204187
+    title: Statiq Raises $25.7 Million In Funding Round Led By Shell Ventures
+    publisher: Outlook Business
+    kind: press
     published: 2022-06-23
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  entrackr-2026-02:
+    url: https://entrackr.com/news/ev-charging-startup-statiq-raises-18-mn-led-by-tenacity-ventures-11127182
+    title: EV charging startup Statiq raises $18 Mn led by Tenacity Ventures
+    publisher: Entrackr
+    kind: press
+    published: 2026-02-18
+    retrieved: 2026-11-29
   cb-insights-search-snippet:
     url: https://www.cbinsights.com/company/statiq-1/financials
     title: https://www.cbinsights.com/company/statiq-1/financials
