@@ -34,6 +34,7 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: Investors not read. (https://news.google.com/rss/search?q=ModernFi+raises)"
+  - "alt: Series A date = 2024-01-23 (old source: https://news.google.com/rss/search?q=ModernFi+raises); opened FinTech Global page is dated 2024-01-24, so month only"
   - "note: No founders, founded year or HQ found on company pages fetched. (https://modernfi.com/)"
   - "note: Search summary says seed $4.5M was led by Andreessen Horowitz; total funding over $60M. (https://pulse2.com/modernfi-30-million-series-b-raised-for-deposit-management-technology)"
   - "note: Founders per search: Paolo Bertolotti (CEO), Adam DeVita. (https://crunchbase.com/organization/modernfi-d92e)"
@@ -55,29 +56,36 @@ rounds:
   - round: Series B
     date: 2025-09-03
     amount_usd_m: 30
-    leads: []
-    investors:
+    leads:
       - canapi-ventures
+    investors:
       - andreessen-horowitz
       - curql
       - remarkable-ventures
       - intercontinental-exchange
-    source: business-wire-2025-09
-    confidence: medium
+    source: pulse2-modernfi-series-b
+    confidence: high
   - round: Series A
-    date: 2024-01-23
+    date: "2024-01"
     amount_usd_m: 18.7
-    leads: []
-    investors: []
-    source: business-wire-2025-09
-    confidence: medium
+    leads:
+      - canapi-ventures
+    investors:
+      - andreessen-horowitz
+      - remarkable-ventures
+      - huntington-national-bank
+      - first-horizon-bank
+      - regions-bank
+    source: fintech-global-modernfi-2024
+    confidence: high
   - round: Seed
     date: 2023-02-14
     amount_usd_m: 4.5
-    leads: []
+    leads:
+      - andreessen-horowitz
     investors: []
-    source: business-wire-2025-09
-    confidence: medium
+    source: techcrunch-modernfi-seed
+    confidence: high
 sources:
   modernfi-com:
     url: https://modernfi.com/
@@ -85,13 +93,27 @@ sources:
     publisher: modernfi.com
     kind: company
     retrieved: 2026-11-18
-  business-wire-2025-09:
-    url: https://news.google.com/rss/search?q=ModernFi+raises
-    title: ModernFi Raises $30 Million Series B Strengthening Its Position as Foundational Infrastructure for the U.S. Banking System
-    publisher: Business Wire
+  pulse2-modernfi-series-b:
+    url: https://pulse2.com/modernfi-30-million-series-b-raised-for-deposit-management-technology
+    title: "ModernFi: $30 Million Series B Raised For Deposit Management Technology"
+    publisher: Pulse 2.0
     kind: press
     published: 2025-09-03
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  fintech-global-modernfi-2024:
+    url: https://fintech.global/2024/01/24/deposit-network-firm-modernfi-clinches-18-7m-for-banking-transformation/
+    title: Deposit network firm ModernFi clinches $18.7m for banking transformation
+    publisher: FinTech Global
+    kind: press
+    published: 2024-01-24
+    retrieved: 2026-11-29
+  techcrunch-modernfi-seed:
+    url: https://techcrunch.com/2023/02/14/andreessen-horowitz-modernfi-deposit-marketplace-fintech
+    title: Andreessen Horowitz backs ModernFi's deposit marketplace for banks
+    publisher: TechCrunch
+    kind: press
+    published: 2023-02-14
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/modernfi/customers
     title: https://www.cbinsights.com/company/modernfi/customers

@@ -38,6 +38,9 @@ review:
   - "note: CB Insights labels the Dec 2025 round Series B (2025-12-08); other sources say strategic investments, amount not stated. Amex Ventures not confirmed by every source. (https://www.cbinsights.com/company/mindtrip/financials)"
   - "note: Founded by a group of 12; only Moss and Matteson named in sources opened. (https://techcrunch.com/2023/09/07/mindtrip-ai-travel-agent/)"
   - "note: Dec 2025 round amount not disclosed (Airguide: companies did not disclose the investment amount). Dealroom valuation $60M is for April 2025, $48M Sept 2024; Dec 2025 round valuation $0/not stated. Total conflicts: Airguide $22.5M (recorded), CB Insights $19M. (https://airguide.info/united-airlines-and-capital-one-invest-in-mindtrip/)"
+  - "alt: Dec 2025 round date = 2025-12-04, investors incl. amex-ventures (old source: https://news.google.com/rss/search?q=Mindtrip+AI+travel+funding); opened Pulse 2.0 page dated 2025-12-15 lists Amex Ventures as existing investor, no amount or round label"
+  - "alt: Sep 2024 round label = Series A, leads = forerunner-ventures, investors = costanoa-ventures (old source: https://www.phocuswire.com/mindtrip-secures-12m-funding-launches-group-chat, not opened, 403); Skift page only says $12M second funding round, no label or investors"
+  - "note: removed duplicate Other 2024-09-17 $12M and duplicate Other 2023-09-08 $7M rounds (Samuel 2026-11-29): same rounds as Sep 2024 and Seed, only source was a Google News search."
 field_sources:
   description: mindtrip
   links.x: mindtrip
@@ -60,45 +63,28 @@ people:
     confidence: medium
 rounds:
   - round: Other
-    date: 2025-12-04
+    date: "2025-12"
     leads: []
     investors:
       - capital-one-ventures
       - united-airlines-ventures
-      - amex-ventures
-    source: phocuswire-2025-12
-    confidence: medium
+    source: pulse2-mindtrip-2025-12
+    confidence: high
   - round: Other
     date: 2024-09-17
     amount_usd_m: 12
     leads: []
     investors: []
-    source: phocuswire-2025-12
-    confidence: medium
-  - round: Series A
-    date: 2024-09-17
-    amount_usd_m: 12
-    leads:
-      - forerunner-ventures
-    investors:
-      - costanoa-ventures
-    source: phocuswire-2
-    confidence: medium
-  - round: Other
-    date: 2023-09-08
-    amount_usd_m: 7
-    leads: []
-    investors: []
-    source: phocuswire-2025-12
-    confidence: medium
+    source: skift
+    confidence: high
   - round: Seed
     date: 2023-09-08
     amount_usd_m: 7
     leads:
       - costanoa-ventures
     investors: []
-    source: skift-2
-    confidence: medium
+    source: skift-2023-09
+    confidence: high
 sources:
   mindtrip-ai:
     url: https://mindtrip.ai/
@@ -112,13 +98,20 @@ sources:
     publisher: Mindtrip
     kind: company
     retrieved: 2026-11-18
-  phocuswire-2025-12:
-    url: https://news.google.com/rss/search?q=Mindtrip+AI+travel+funding
-    title: Capital One Ventures, United Airlines Ventures invest in Mindtrip
-    publisher: PhocusWire
+  pulse2-mindtrip-2025-12:
+    url: https://pulse2.com/mindtrip-strategic-investments/
+    title: "Mindtrip: New Strategic Investments Raised From Capital One Ventures And United Airlines Ventures"
+    publisher: Pulse 2.0
     kind: press
-    published: 2025-12-04
-    retrieved: 2026-11-18
+    published: 2025-12-15
+    retrieved: 2026-11-29
+  skift-2023-09:
+    url: https://skift.com/2023/09/08/mindtrip-raises-7-million-for-ai-trip-planner-startup-funding-roundup/
+    title: "Mindtrip Raises $7 Million for AI Trip Planner: Startup Funding Roundup"
+    publisher: Skift
+    kind: press
+    published: 2023-09-08
+    retrieved: 2026-11-29
   phocuswire:
     url: https://www.phocuswire.com/mindtrip-ai-travel-planning-capital-one-ventures-united-airlines-ventures
     title: https://www.phocuswire.com/mindtrip-ai-travel-planning-capital-one-ventures-united-airlines-ventures
@@ -127,19 +120,7 @@ sources:
     retrieved: 2026-11-18
   skift:
     url: https://skift.com/2024/09/17/mindtrip-raises-12-million-in-tough-funding-environment-for-ai-trip-planners/
-    title: https://skift.com/2024/09/17/mindtrip-raises-12-million-in-tough-funding-environment-for-ai-trip-planners/
-    publisher: Skift
-    kind: press
-    retrieved: 2026-11-18
-  phocuswire-2:
-    url: https://www.phocuswire.com/mindtrip-secures-12m-funding-launches-group-chat
-    title: Mindtrip secures $12M funding, launches group chat
-    publisher: PhocusWire
-    kind: press
-    retrieved: 2026-11-18
-  skift-2:
-    url: https://skiftstaging.dev/?p=622229
-    title: Mindtrip Raises $7 Million for AI Trip Planner
+    title: Mindtrip Raises $12 Million in Tough Funding Environment for AI Trip Planners
     publisher: Skift
     kind: press
     retrieved: 2026-11-18

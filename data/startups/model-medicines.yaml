@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: tracked
+tier: discovered
 id: model-medicines
 name: Model Medicines
 one_liner: AI-engineered first-in-class small-molecule therapeutics against biological choke points
@@ -35,6 +35,8 @@ review:
   - "note: The 2021 release does not say which investor led. It places the company in San Diego, California; a database snippet says La Jolla (a San Diego neighbourhood). (https://prnewswire.com/news-releases/model-medicines-raises-4-1-million-to-discover-and-advance-therapeutics-using-its-ai-drug-discovery-platform-301415008.html)"
   - "note: Total funding conflicts: Craft/Caplight $4.1M (2021 round only), Dealroom $10-50M range, CB Insights Series A-II; no clean total stated. (https://dealroom.co/companies/model-medicines/)"
   - "note: CB Insights and MTEC list La Jolla (San Diego neighborhood). (https://www.cbinsights.com/company/model-medicines)"
+  - "note: removed Series A 2025-11-13 $3.2M round (Samuel 2026-11-29): only source was a CB Insights tracker page, no company or press page found confirming it."
+  - "note: set tier discovered (Samuel 2026-11-29): only confirmed round is $4.1M (2021); no round of $5M or more, no top accelerator. The stage field 'Series A' came from the removed round."
 field_sources:
   description: modelmedicines-com
   founded: cb-insights
@@ -66,13 +68,6 @@ people:
     source: craft
     confidence: medium
 rounds:
-  - round: Series A
-    date: 2025-11-13
-    amount_usd_m: 3.2
-    leads: []
-    investors: []
-    source: cb-insights-2025-11
-    confidence: medium
   - round: Other
     date: 2021-11-03
     amount_usd_m: 4.1
@@ -83,7 +78,7 @@ rounds:
       - particle-x
       - nex-cubed
     source: pr-newswire-2021-11
-    confidence: medium
+    confidence: high
 sources:
   modelmedicines-com:
     url: https://modelmedicines.com/
@@ -92,12 +87,12 @@ sources:
     kind: company
     retrieved: 2026-11-18
   pr-newswire-2021-11:
-    url: https://news.google.com/rss/search?q=Model+Medicines+raised+Series
-    title: Model Medicines Raises $4.1 Million to Discover and Advance Therapeutics
+    url: https://prnewswire.com/news-releases/model-medicines-raises-4-1-million-to-discover-and-advance-therapeutics-using-its-ai-drug-discovery-platform-301415008.html
+    title: Model Medicines Raises $4.1 Million to Discover and Advance Therapeutics Using its AI Drug Discovery Platform
     publisher: PR Newswire
     kind: press
     published: 2021-11-03
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   model-medicines:
     url: https://modelmedicines.com/about
     title: https://modelmedicines.com/about
@@ -109,13 +104,6 @@ sources:
     title: Model Medicines
     publisher: CB Insights
     kind: database
-    retrieved: 2026-11-18
-  cb-insights-2025-11:
-    url: https://www.cbinsights.com/company/model-medicines/financials
-    title: Model Medicines financials
-    publisher: CB Insights
-    kind: database
-    published: 2025-11-13
     retrieved: 2026-11-18
   bio:
     url: https://bigs.bio.org/presenting-companies/model-medicines
