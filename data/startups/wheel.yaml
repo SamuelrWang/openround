@@ -42,7 +42,9 @@ found_via:
 review:
   - "note: Forbes 2021-05-19 headline about a telehealth startup raising $50M not confirmed to be Wheel. No founded year found. (https://news.google.com/rss/search?q=Wheel.com+virtual+care+raised+Series)"
   - "note: HQ not stated on about page. (https://www.wheel.com/about)"
-  - "note: Source labels the 2022-01 round Series C (file says Other). It also mentions a $50M Series B in May 2021 and total $216M; investors of that Series B not named. (https://techcrunch.com/2022/01/19/to-reinvent-itself-in-telehealth-wheel-lands-150-million-series-c)"
+  - "note: TechCrunch labels the 2022-01 round Series C, co-led by Lightspeed Venture Partners and Tiger Global; names Salesforce (not Salesforce Ventures). It also states a $50M Series B in May 2021 (investors not named) and total $216M. (https://techcrunch.com/2022/01/19/to-reinvent-itself-in-telehealth-wheel-lands-150-million-series-c)"
+  - "alt: round label = Other for the 2022-01-19 round, leads = none (old source: Google News search); 2020-01-28 round label Other, now Series A per Crunchbase News"
+  - "note: added Series B 2021-05 $50M (page states month and year only). (https://techcrunch.com/2022/01/19/to-reinvent-itself-in-telehealth-wheel-lands-150-million-series-c)"
   - "note: Valuation ~$1.0B stated for the Jan 2022 Series C; Silicon Valley Investclub lists $1.3B (Dec 2021). Basis (pre/post) not stated. Trackers show total funding $200M-$216M. (https://siliconvalleyinvestclub.com/companies/wheel/)"
   - "note: Company homepage has no X link (LinkedIn only). (https://www.wheel.com/)"
 field_sources:
@@ -59,27 +61,37 @@ people:
     source: wheel
     confidence: high
 rounds:
-  - round: Other
+  - round: Series C
     date: 2022-01-19
     amount_usd_m: 150
-    leads: []
-    investors:
+    leads:
       - lightspeed-venture-partners
       - tiger-global
+    investors:
       - coatue
-      - salesforce-ventures
+      - salesforce
       - crv
       - tusk-venture-partners
       - silverton-partners
-    source: austin-american-statesman-2022-01
-    confidence: medium
-  - round: Other
-    date: 2020-01-28
-    amount_usd_m: 13.9
+    source: techcrunch
+    confidence: high
+  - round: Series B
+    date: "2021-05"
+    amount_usd_m: 50
     leads: []
     investors: []
-    source: austin-american-statesman-2022-01
+    source: techcrunch
     confidence: medium
+  - round: Series A
+    date: 2020-01-28
+    amount_usd_m: 13.9
+    leads:
+      - crv
+    investors:
+      - tusk-venture-partners
+      - silverton-partners
+    source: crunchbase-news-2020-01
+    confidence: high
 sources:
   wheel-com:
     url: https://www.wheel.com/
@@ -93,13 +105,13 @@ sources:
     publisher: Wheel
     kind: company
     retrieved: 2026-11-18
-  austin-american-statesman-2022-01:
-    url: https://news.google.com/rss/search?q=Wheel.com+virtual+care+raised+Series
-    title: Austin health tech startup Wheel lands $150 million to fuel growth
-    publisher: Austin American-Statesman
+  crunchbase-news-2020-01:
+    url: https://news.crunchbase.com/news/as-telemedicine-market-matures-wheel-gets-13-9m-from-crv-tusk-ventures
+    title: As Telemedicine Market Matures, Wheel Gets $13.9M From CRV, Tusk Ventures
+    publisher: Crunchbase News
     kind: press
-    published: 2022-01-19
-    retrieved: 2026-11-18
+    published: 2020-01-28
+    retrieved: 2026-11-29
   latka:
     url: https://getlatka.com/companies/wheel.com
     title: https://getlatka.com/companies/wheel.com
@@ -108,10 +120,11 @@ sources:
     retrieved: 2026-11-26
   techcrunch:
     url: https://techcrunch.com/2022/01/19/to-reinvent-itself-in-telehealth-wheel-lands-150-million-series-c
-    title: https://techcrunch.com/2022/01/19/to-reinvent-itself-in-telehealth-wheel-lands-150-million-series-c
+    title: To reinvent itself in telehealth, Wheel lands $150 million Series C
     publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-26
+    published: 2022-01-19
+    retrieved: 2026-11-29
   yahoo-news:
     url: https://news.yahoo.com/austin-health-tech-startup-wheel-202523024.html
     title: https://news.yahoo.com/austin-health-tech-startup-wheel-202523024.html

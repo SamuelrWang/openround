@@ -47,9 +47,13 @@ review:
     Its site names Ellen Rudolph as founder. (https://www.welltheory.com/)
   - "note: Valuation is a third-party estimate (Premier Alternatives, as of 2026-02-03), not a company disclosure. Dealroom lists a $50-100M range. Premier also lists $45.3M raised, which conflicts with $26.2-26.3M elsewhere. (https://dealroom.co/companies/welltheory/)"
   - "note: CB Insights total $26.32M over 6 rounds. (https://www.cbinsights.com/company/welltheory/financials)"
+  - "note: removed duplicate Other 2025-10-14 $14M round (Samuel 2026-11-29): same raise as the Series A; its only source was a Google News search."
+  - "alt: round date = 2025-05-22 for the $5M round (old source: Google News search; opened page dated 2025-05-23)"
+  - "alt: investor = samsung-ventures on the $5M round (opened page names Samsung Next)"
+  - "note: Series A re-sourced from Business Wire (403 on fetch) to HIT Consultant; page names General Catalyst lead, 7wire Ventures, Accel, Box Group. (https://hitconsultant.net/2025/10/14/welltheory-raises-14m-to-scale-whole-person-autoimmune-care-for-employers/)"
   - "note: HQ conflict: Simplify lists Austin TX; Business Wire release datelined San Francisco. Company site shows no address or social links. (https://simplify.jobs/c/WellTheory)"
 field_sources:
-  total_raised_usd_m: newsweek-2025-10
+  total_raised_usd_m: hitconsultant-2025-10
   description: welltheory-com
   founded: pulse-2-0
   valuation_usd_m: premier-alternatives
@@ -61,16 +65,6 @@ people:
     source: welltheory-com
     confidence: medium
 rounds:
-  - round: Other
-    date: 2025-10-14
-    amount_usd_m: 14
-    leads: []
-    investors:
-      - general-catalyst
-      - accel
-      - 7wireventures
-    source: newsweek-2025-10
-    confidence: medium
   - round: Series A
     date: 2025-10-14
     amount_usd_m: 14
@@ -79,21 +73,22 @@ rounds:
     investors:
       - 7wireventures
       - accel
-    source: business-wire
+      - boxgroup
+    source: hitconsultant-2025-10
     confidence: high
   - round: Other
-    date: 2025-05-22
+    date: 2025-05-23
     amount_usd_m: 5
     leads: []
     investors:
-      - samsung-ventures
+      - samsung-next
       - opal-ventures
       - up2-fund
       - accel
       - ovo-fund
       - boxgroup
-    source: newsweek-2025-10
-    confidence: medium
+    source: hitconsultant-2025-05
+    confidence: high
 sources:
   welltheory-com:
     url: https://www.welltheory.com/
@@ -101,24 +96,25 @@ sources:
     publisher: welltheory.com
     kind: company
     retrieved: 2026-11-18
-  newsweek-2025-10:
-    url: https://news.google.com/rss/search?q=WellTheory+raised+funding
-    title: https://news.google.com/rss/search?q=WellTheory+raised+funding
-    publisher: Newsweek
+  hitconsultant-2025-10:
+    url: https://hitconsultant.net/2025/10/14/welltheory-raises-14m-to-scale-whole-person-autoimmune-care-for-employers/
+    title: WellTheory Raises $14M to Scale Whole-Person Autoimmune Care for Employers
+    publisher: HIT Consultant
     kind: press
     published: 2025-10-14
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  hitconsultant-2025-05:
+    url: https://hitconsultant.net/2025/05/23/welltheory-secures-5m-to-launch-ai-tools-to-transform-autoimmune-care/
+    title: WellTheory Secures $5M to Launch AI Tools to Transform Autoimmune Care
+    publisher: HIT Consultant
+    kind: press
+    published: 2025-05-23
+    retrieved: 2026-11-29
   pulse-2-0:
     url: https://pulse2.com/welltheory-ellen-rudolph-profile/
     title: https://pulse2.com/welltheory-ellen-rudolph-profile/
     publisher: Pulse 2.0
     kind: press
-    retrieved: 2026-11-18
-  business-wire:
-    url: https://www.businesswire.com/news/home/20251014695952/en
-    title: https://www.businesswire.com/news/home/20251014695952/en
-    publisher: Business Wire
-    kind: company
     retrieved: 2026-11-18
   premier-alternatives:
     url: https://www.premieralts.com/companies/welltheory/valuation

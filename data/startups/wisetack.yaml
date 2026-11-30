@@ -36,7 +36,9 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: Founded 2020 inferred from website footer copyright range; no explicit founding statement. Investors shown on site: Greylock, Insight Partners, Bain Capital, Quadrille. Founders Bobby Tzekin, Kolya Klymenko. (https://www.wisetack.com/about)"
-  - "note: Round label not stated in headline; $19M reported Feb 2021. (https://news.google.com/rss/search?q=Wisetack+raises)"
+  - "alt: round = one Seed $19M 2021-02-23 led by none, investor greylock (old source: Google News search); TechCrunch splits it into Seed $4M and Series A $15M, Greylock led both. (https://techcrunch.com/2021/02/23/wisetack-raises-19m-as-its-buy-now-pay-later-service-for-irl-services-scales/)"
+  - "note: TechCrunch 2021-02-23 names Bain Capital Ventures as an investor in the $19M but not which stage; left off both. Page dated 2021-02-23 (announcement); it says both closed earlier. (https://techcrunch.com/2021/02/23/wisetack-raises-19m-as-its-buy-now-pay-later-service-for-irl-services-scales/)"
+  - "alt: Series B lead = none, insight-partners as investor (Insight release and TechCrunch state Insight led)"
   - "note: Founded year not stated on site (footer 2020-2026); Feb 2021 press launch coverage suggests 2020 or 2021. Left empty. (https://www.wisetack.com/about)"
   - "note: Total conflicts: Insight Partners said $64M at Series B (Sept 2021); CB Insights $123.65M; PitchBook $149M (search snippets). Dealroom valuation range $50-100M (2024). (https://www.insightpartners.com/?p=6821)"
   - "note: Basis (pre/post) not stated."
@@ -71,20 +73,28 @@ rounds:
   - round: Series B
     date: 2021-09-09
     amount_usd_m: 45
-    leads: []
-    investors:
+    leads:
       - insight-partners
+    investors:
       - greylock
       - bain-capital-ventures
-    source: the-business-journals-via-google-news-2021-02
+    source: insight-partners-2021-09
+    confidence: high
+  - round: Series A
+    date: 2021-02-23
+    amount_usd_m: 15
+    leads:
+      - greylock
+    investors: []
+    source: techcrunch-2021-02
     confidence: medium
   - round: Seed
     date: 2021-02-23
-    amount_usd_m: 19
-    leads: []
-    investors:
+    amount_usd_m: 4
+    leads:
       - greylock
-    source: the-business-journals-via-google-news-2021-02
+    investors: []
+    source: techcrunch-2021-02
     confidence: medium
 sources:
   wisetack-com:
@@ -99,13 +109,13 @@ sources:
     publisher: Wisetack
     kind: company
     retrieved: 2026-11-18
-  the-business-journals-via-google-news-2021-02:
-    url: https://news.google.com/rss/search?q=Wisetack+raises
-    title: Fintech veterans build 'buy now, pay later' feature for brick-and-mortar businesses, raise $19M
-    publisher: The Business Journals (via Google News)
+  techcrunch-2021-02:
+    url: https://techcrunch.com/2021/02/23/wisetack-raises-19m-as-its-buy-now-pay-later-service-for-irl-services-scales/
+    title: Wisetack raises $19M as its buy-now-pay-later service for IRL services scales
+    publisher: TechCrunch
     kind: press
     published: 2021-02-23
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   multiples:
     url: https://multiples.vc/private-comps/wisetack
     title: https://multiples.vc/private-comps/wisetack
@@ -120,8 +130,8 @@ sources:
     retrieved: 2026-11-19
   insight-partners-2021-09:
     url: https://www.insightpartners.com/ideas/wisetack-raises-45m-in-series-b-funding-to-accelerate-buy-now-pay-later-for-in-person-services/
-    title: https://www.insightpartners.com/ideas/wisetack-raises-45m-in-series-b-funding-to-accelerate-buy-now-pay-later-for-in-person-services/
+    title: Wisetack Raises $45M in Series B Funding to Accelerate Buy Now, Pay Later for In-Person Services
     publisher: Insight Partners
     kind: company
     published: 2021-09-09
-    retrieved: 2026-11-20
+    retrieved: 2026-11-29

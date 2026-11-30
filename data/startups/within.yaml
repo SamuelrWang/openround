@@ -36,7 +36,8 @@ review:
   - wikidata_name_match_would_drop_pre_2016
   - needs description
   - "note: YC page lists Within as formerly Klarity, founded 2017, YC S18. Existing record keeps founded 2018 (batch); alternative 2017 per YC page. (https://www.ycombinator.com/companies/within)"
-  - "note: Rounds below are for Klarity (same company per YC page); 2024 coverage describes Klarity as accounting/document-review startup. (https://news.google.com/rss/search?q=Klarity+raises+Series+A+Within)"
+  - "note: Rounds below are for Klarity (same company per YC page); 2024 coverage describes Klarity as accounting/document-review startup. (https://siliconangle.com/2024/06/24/klarity-intelligence-raises-70m-automate-document-review-process/)"
+  - "alt: Series B source = TechCrunch Series A article (wrong round); re-sourced to SiliconANGLE; Series B led by Nat Friedman and Daniel Gross (individuals, mapped to people files)"
   - "note: Existing record has founded 2018 from YC batch year; YC page states 2017, which is direct, so 2017 used. (https://www.ycombinator.com/companies/within)"
   - "note: Figures are for Klarity (Within, formerly Klarity). VCBacked says $70.0M total; another report says $85M after $70M Series B. CB Insights shows conflicting 2022 valuations ($72.5-90.5M vs $22M), none used. (https://www.vcbacked.co/company/klarity)"
 field_sources:
@@ -62,17 +63,30 @@ rounds:
   - round: Series B
     date: 2024-06-24
     amount_usd_m: 70
-    leads: []
-    investors: []
-    source: techcrunch
-    confidence: medium
+    leads:
+      - nat-friedman
+      - daniel-gross
+    investors:
+      - scale-venture-partners
+      - tola-capital
+      - picus-capital
+      - invus
+      - y-combinator
+    source: siliconangle-2024-06
+    confidence: high
   - round: Series A
     date: 2022-01-24
     amount_usd_m: 18
-    leads: []
-    investors: []
+    leads:
+      - tola-capital
+    investors:
+      - invus-opportunities
+      - elad-gil
+      - daniel-gross
+      - nat-friedman
+      - picus-capital
     source: techcrunch
-    confidence: medium
+    confidence: high
 programs:
   - program: y-combinator
     batch: S18
@@ -98,11 +112,19 @@ sources:
     kind: database
     retrieved: 2026-11-18
   techcrunch:
-    url: https://news.google.com/rss/search?q=Klarity+raises+Series+A+Within
+    url: https://techcrunch.com/2022/01/24/klarity-lands-18m-to-read-scores-of-documents-so-you-dont-have-to
     title: Klarity lands $18M to read scores of documents so you don't have to
     publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-18
+    published: 2022-01-24
+    retrieved: 2026-11-29
+  siliconangle-2024-06:
+    url: https://siliconangle.com/2024/06/24/klarity-intelligence-raises-70m-automate-document-review-process/
+    title: Klarity Intelligence raises $70M to automate the document review process
+    publisher: SiliconANGLE
+    kind: press
+    published: 2024-06-24
+    retrieved: 2026-11-29
   clay:
     url: https://clay.com/dossier/klarity-funding
     title: https://clay.com/dossier/klarity-funding

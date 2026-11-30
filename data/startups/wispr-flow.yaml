@@ -40,6 +40,9 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "alt: 2025-11-20 round label = Other (old source: Google News search); VCA Online labels it Series A Extension, mapped to Series A"
+  - "alt: 2025-06-24 round leads = none, investor menlo-ventures (TechCrunch and Wispr post state Menlo led)"
+  - "note: $25M extension page lists AIX Ventures, Menlo Ventures, NEA and 8VC only as company investors, not as participants in this round. (https://www.vcaonline.com/news/2025112004/wispr-raises-25m-to-build-its-voice-operating-system/)"
   - "note: Valuation $2B stated without pre/post basis; Series B announced 2026-08-17 (TechCrunch, Reuters). Founded year not found on any opened page. (https://techcrunch.com/2026/08/17/wispr-raises-280m-at-2b-valuation-as-it-looks-beyond-dictation/)"
   - "note: May 2026 reports of ~$260M talks (Tech Funding News) differ from final $280M. (https://news.google.com/rss/search?q=Wispr+Flow+raised)"
   - "note: HQ not found on any opened page. (https://wisprflow.ai/about)"
@@ -85,22 +88,29 @@ rounds:
       - plus-capital
     source: techcrunch
     confidence: high
-  - round: Other
+  - round: Series A
     date: 2025-11-20
     amount_usd_m: 25
-    leads: []
-    investors:
+    leads:
       - notable-capital
-    source: techcrunch-2
-    confidence: medium
+    investors:
+      - flight-fund
+    source: vcaonline-2025-11
+    confidence: high
   - round: Series A
     date: 2025-06-24
     amount_usd_m: 30
-    leads: []
-    investors:
+    leads:
       - menlo-ventures
-    source: techcrunch-2
-    confidence: medium
+    investors:
+      - nea
+      - 8vc
+      - evan-sharp
+      - henry-ward
+      - kenneth-schlenker
+      - flo-crivello
+    source: techcrunch-2025-06
+    confidence: high
 sources:
   wisprflow-ai:
     url: https://wisprflow.ai/
@@ -110,10 +120,11 @@ sources:
     retrieved: 2026-11-18
   techcrunch:
     url: https://techcrunch.com/2026/08/17/wispr-raises-280m-at-2b-valuation-as-it-looks-beyond-dictation/
-    title: https://techcrunch.com/2026/08/17/wispr-raises-280m-at-2b-valuation-as-it-looks-beyond-dictation/
+    title: Wispr raises $280M at $2B valuation as it looks beyond dictation
     publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-18
+    published: 2026-08-17
+    retrieved: 2026-11-29
   wikipedia:
     url: https://en.wikipedia.org/wiki/Wispr_Flow
     title: https://en.wikipedia.org/wiki/Wispr_Flow
@@ -126,12 +137,20 @@ sources:
     publisher: Wispr
     kind: company
     retrieved: 2026-11-18
-  techcrunch-2:
-    url: https://news.google.com/rss/search?q=Wispr+Flow+raised
-    title: As its voice dictation app takes off, Wispr secures $25M from Notable Capital
+  vcaonline-2025-11:
+    url: https://www.vcaonline.com/news/2025112004/wispr-raises-25m-to-build-its-voice-operating-system/
+    title: Wispr Raises $25M To Build Its Voice Operating System
+    publisher: VCA Online
+    kind: press
+    published: 2025-11-20
+    retrieved: 2026-11-29
+  techcrunch-2025-06:
+    url: https://techcrunch.com/2025/06/24/wispr-flow-raises-30m-from-menlo-ventures-for-its-ai-powered-dictation-app/
+    title: Wispr Flow raises $30M from Menlo Ventures for its AI-powered dictation app
     publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-18
+    published: 2025-06-24
+    retrieved: 2026-11-29
   the-star:
     url: https://www.thestar.com.my/tech/tech-news/2026/08/18/wispr-flow-valued-at-2-billion-on-investor-demand-for-ai-voice-to-text-startups
     title: https://www.thestar.com.my/tech/tech-news/2026/08/18/wispr-flow-valued-at-2-billion-on-investor-demand-for-ai-voice-to-text-startups
