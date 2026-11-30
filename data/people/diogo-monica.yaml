@@ -1,13 +1,29 @@
 # yaml-language-server: $schema=../../schemas/person.schema.json
 id: diogo-monica
-name: Diogo Monica
-headline: "Co-founder, Anchorage Digital"
-source: role
-confidence: medium
+name: Diogo Mónica
+headline: General Partner, Haun Ventures
+links:
+  x: https://twitter.com/diogomonica
+source: haun-ventures
+confidence: high
+field_sources:
+  links.x: haun-ventures
+affiliations:
+  - investor: haun-ventures
+    role: General Partner
+    focus: Security, cryptography, and payments infrastructure
+    source: haun-ventures
+    confidence: high
 sources:
-  role:
+  wikipedia:
     url: https://en.wikipedia.org/wiki/Anchorage_Digital
     title: Anchorage Digital - Wikipedia
     publisher: Wikipedia
     kind: database
     retrieved: 2026-11-17
+  haun-ventures:
+    url: https://haun.co/team
+    title: https://haun.co/team
+    publisher: Haun Ventures
+    kind: company
+    retrieved: 2026-11-19

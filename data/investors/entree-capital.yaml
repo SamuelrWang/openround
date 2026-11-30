@@ -1,31 +1,64 @@
 # yaml-language-server: $schema=../../schemas/investor.schema.json
 id: entree-capital
-name: Entree Capital
+name: Entrée Capital
 type: vc
-one_liner: Israel-focused venture firm investing from pre-seed to early growth in deep tech, fintech and SaaS.
-source: the-quantum-insider-2026-05
-confidence: high
+one_liner: Venture firm of former founders investing from pre-seed in AI, deeptech, fintech and enterprise software.
+description: |-
+  Entrée Capital is a venture capital firm run by former founders, managing $1.5bn across several funds. It invests in AI, physical AI, vertical AI, deeptech, fintech, enterprise software and defense, and backs pre-seed, seed and Series A companies in Israel, the UK, Europe and the US.
+
+  In November 2025 it announced $300M in new funds. It has offices in Tel Aviv, London and New York, and a biotech arm, Entrée Bio.
+hq: International
+offices:
+  - Tel Aviv
+  - London
+  - New York
+aum_usd_m: 1500
+logo:
+  file: logos/investors/entree-capital.png
+  source_url: https://entreecap.com/wp-content/uploads/2025/11/cropped-favicon-192x192.png
+  retrieved: 2026-11-18
+links:
+  website: https://www.entreecap.com
+  x: https://x.com/EntreeCapitalVC
+  linkedin: https://www.linkedin.com/company/entree-capital/
+source: first-seen
+confidence: medium
 field_sources:
-  one_liner: techcrunch
+  one_liner: entree-capital
+  description: entree-capital-2
+  offices: entree-capital
+  aum_usd_m: entree-capital
+  links.x: entree-capital
+  links.linkedin: entree-capital
+  portfolio_url: entree-capital
+  links.website: entree-capital
+review:
+  - "note: merged duplicate file entree-capital (Entree Capital) into this one (Samuel 2026-11-30); its 2018/2020/2022 Israel funds added."
+  - "note: File hq 'International' is not a place; site states offices in Tel Aviv, London, New York but no HQ. Founded year not stated ('over 200 startups in the past 15 years'). (https://www.entreecap.com)"
+  - "note: Team page shows first names only (summary read); surnames taken from the Nov 2025 announcement naming the same people, titles from team page. (https://entreecap.com/resource/news/announcing-300-million-in-new-funds-to-back-ai-deep-tech-crypto-and-generational-founders)"
+  - 'alt: thesis = {"stages":["Pre-seed","Seed","Series A"],"sectors":["AI","deeptech","fintech","enterprise software","defense","crypto"],"geography":"Israel, UK, Europe, US"} (https://entreecap.com/resource/news/announcing-300-million-in-new-funds-to-back-ai-deep-tech-crypto-and-generational-founders)'
 thesis:
   stages:
     - Pre-seed
     - Seed
     - Series A
-    - Series B
-  check_min_usd_m: 0.5
-  check_max_usd_m: 15
   sectors:
-    - deep tech
+    - ai
+    - deeptech
     - fintech
-    - saas
-    - web3
-    - data and cloud infrastructure
-    - consumer and food tech
-  geography: Israel
-  source: techcrunch
-  confidence: medium
+    - enterprise software
+    - defense
+    - crypto
+  geography: Israel, UK, Europe, US
+  source: entree-capital-2
+  confidence: high
 funds:
+  - name: Entrée Capital 2025 funds (names not given)
+    vintage: 2025
+    size_usd_m: 300
+    focus: AI, deep-tech, crypto and generational founders
+    source: entree-capital-2
+    confidence: high
   - name: Entree Israel early-stage Fund IV and early growth Fund II
     vintage: 2022
     size_usd_m: 300
@@ -41,16 +74,35 @@ funds:
     size_usd_m: 80
     source: en-globes-co-il
     confidence: medium
-reputation_tier: 3
-tier_reason: "computed from data/startups: led 0 rounds, in 4; no ranking, no fund ≥ $100M"
+portfolio_url: https://www.entreecap.com/companies
+reputation_tier: 1
+tier_reason: on Everything Startups Top 50 AI Investors 2026
+tier_source: everything-startups-top-50-ai-investors-2026
 sources:
-  the-quantum-insider-2026-05:
-    url: https://thequantuminsider.com/2026/05/13/nvision-quantum-sensing-quantum-computing-therapies/
-    title: NVision Secures $55 Million Series B to Advance Quantum Healthcare Platform
-    publisher: The Quantum Insider
+  first-seen:
+    url: https://www.vcsheet.com/fund/entree-capital
+    title: VC Sheet
+    publisher: VC Sheet
+    kind: database
+    retrieved: 2026-11-18
+  everything-startups-top-50-ai-investors-2026:
+    url: https://www.everythingstartups.com/article/top-50-ai-investors-venture-capital-firms-backing-ai-startups
+    title: "Everything Startups: Top 50 AI Investors 2026"
+    publisher: Everything Startups Top 50 AI Investors 2026
     kind: press
-    published: 2026-05-13
-    retrieved: 2026-11-17
+    retrieved: 2026-11-18
+  entree-capital:
+    url: https://www.entreecap.com
+    title: https://www.entreecap.com
+    publisher: Entrée Capital
+    kind: company
+    retrieved: 2026-11-19
+  entree-capital-2:
+    url: https://entreecap.com/resource/news/announcing-300-million-in-new-funds-to-back-ai-deep-tech-crypto-and-generational-founders
+    title: https://entreecap.com/resource/news/announcing-300-million-in-new-funds-to-back-ai-deep-tech-crypto-and-generational-founders
+    publisher: Entrée Capital
+    kind: company
+    retrieved: 2026-11-19
   techcrunch:
     url: https://techcrunch.com/2022/01/21/israels-entree-capital-raises-300m-for-israel-focused-fund-adi-gozes-becomes-partner
     title: https://techcrunch.com/2022/01/21/israels-entree-capital-raises-300m-for-israel-focused-fund-adi-gozes-becomes-partner
