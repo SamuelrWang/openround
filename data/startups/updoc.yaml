@@ -32,6 +32,9 @@ found_via:
     url: https://pear.vc/companies/
     retrieved: 2026-11-17
 review:
+  - "note: Grant round: ARPA-H award is 'up to' $9.2M, grant vs contract not specified on the page; kept as Grant. (https://hitconsultant.net/2026/09/10/arpa-h-selects-updoc-microsoft-openai-nvidia-9-2m-autonomous-clinical-ai-cardiovascular/)"
+  - "alt: Seed investors = polaris-partners, american-diabetes-association, eli-lilly-and-company, mayo-clinic, oxeon-partners (old source: https://dealroom.co/news/135981-updoc-debuts-first-fda-cleared-clinical-ai-platform-closes-18m-seed-roun/); Cathay release names also Cathay Innovation, Pear VC, Section 32, and Oxeon (mapped to oxeon). (https://cathayinnovation.com/updoc-debuts-first-fda-cleared-clinical-ai-platform-built-for-real-time-patient-care-delivery-and-intelligent-care-coordination/)"
+  - "note: 2026-06-02 ADA Innovation Fund investment: amount not disclosed, no round label stated, release calls it a strategic investment. (https://www.prnewswire.com/news-releases/the-american-diabetes-associations-innovation-fund-invests-in-updoc-to-accelerate-the-future-of-ai-driven-chronic-disease-management-and-prevention-302788939.html)"
   - "note: AllSci headline 2026-09-10: UpDoc receives up to USD 9.2m from ARPA-H (government award, not a venture round); article not opened. (https://news.google.com/rss/search?q=UpDoc+AI+raises+seed)"
   - "note: updoc.ai says 'Backed by the healthcare ecosystem'; no founded year, investors or round stated. No venture round found. (https://updoc.ai/)"
   - "note: Founded year not stated on company pages. A job-board profile in search results lists 2023 and a MarketScreener profile gives March 2023 for the CEO start; neither opened, so not recorded as founded. (https://simplify.jobs/c/UpDoc)"
@@ -88,28 +91,32 @@ rounds:
     date: 2026-09-10
     amount_usd_m: 9.2
     leads: []
-    investors: []
-    source: pr-newswire-2026-06
+    investors:
+      - arpa-h
+    source: hitconsultant-arpah-2026-09
     confidence: medium
   - round: Seed
     date: 2026-06-25
     amount_usd_m: 18
     leads: []
     investors:
-      - polaris-partners
       - american-diabetes-association
+      - cathay-innovation
       - eli-lilly-and-company
       - mayo-clinic
-      - oxeon-partners
-    source: dealroom
-    confidence: medium
+      - oxeon
+      - pear-vc
+      - polaris-partners
+      - section-32
+    source: cathay-updoc-2026-06
+    confidence: high
   - round: Other
     date: 2026-06-02
     leads: []
     investors:
       - american-diabetes-association-innovation-fund
     source: pr-newswire-2026-06
-    confidence: medium
+    confidence: high
 sources:
   updoc-ai:
     url: https://updoc.ai/
@@ -130,12 +137,26 @@ sources:
     kind: company
     retrieved: 2026-11-18
   pr-newswire-2026-06:
-    url: https://news.google.com/rss/search?q=UpDoc+clinical+AI+funding
-    title: American Diabetes Association Innovation Fund invests in UpDoc for AI-driven chronic disease management
+    url: https://www.prnewswire.com/news-releases/the-american-diabetes-associations-innovation-fund-invests-in-updoc-to-accelerate-the-future-of-ai-driven-chronic-disease-management-and-prevention-302788939.html
+    title: The American Diabetes Association's Innovation Fund Invests in UpDoc to Accelerate the Future of AI-Driven Chronic Disease Management and Prevention
     publisher: PR Newswire
     kind: press
     published: 2026-06-02
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  hitconsultant-arpah-2026-09:
+    url: https://hitconsultant.net/2026/09/10/arpa-h-selects-updoc-microsoft-openai-nvidia-9-2m-autonomous-clinical-ai-cardiovascular/
+    title: ARPA-H Awards UpDoc Up to $9.2M to Lead ADVOCATE Autonomous Clinical AI Program
+    publisher: HIT Consultant
+    kind: press
+    published: 2026-09-10
+    retrieved: 2026-11-29
+  cathay-updoc-2026-06:
+    url: https://cathayinnovation.com/updoc-debuts-first-fda-cleared-clinical-ai-platform-built-for-real-time-patient-care-delivery-and-intelligent-care-coordination/
+    title: UpDoc Debuts First FDA-Cleared Clinical AI Platform Built for Real-Time Patient Care Delivery and Intelligent Care Coordination
+    publisher: Cathay Innovation
+    kind: company
+    published: 2026-06-25
+    retrieved: 2026-11-29
   dealroom:
     url: https://dealroom.co/news/135981-updoc-debuts-first-fda-cleared-clinical-ai-platform-closes-18m-seed-roun/
     title: UpDoc debuts first FDA-cleared clinical AI platform, closes $18M seed round

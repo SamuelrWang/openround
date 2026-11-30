@@ -33,6 +33,10 @@ found_via:
     url: https://www.bvp.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "alt: Series C amount_usd_m = 100 (old source: https://news.google.com/rss/search?q=Unrivaled+Basketball+raised+funding); release says the round exceeded a $100M target, amount not stated, so dropped. Release states a $650M league valuation, pre/post not stated, so not recorded as round valuation. (https://www.unrivaled.basketball/news/unrivaled-oversubscribes-series-c-fundraise-led-by-ten-pillars-sports-fund-exceeding-100-million-target-at-new-league-valuation-of-650-million-ler51aahcnya)"
+  - "alt: Series C investors included uc-investments (release says Ten Pillars is backed by UC Investments; not named as a round participant) (old source: https://news.google.com/rss/search?q=Unrivaled+Basketball+raised+funding)"
+  - "alt: round label = Other for 2025-09-08 round; release states Series B, amount not stated (old source: https://news.google.com/rss/search?q=Unrivaled+Basketball+raised+funding)"
+  - "alt: Seed amount_usd_m = 7 (old source: https://insider.fitt.co/press-release/unrivaled-closes-an-oversubscribed-series-a-investment-round-bringing-the-leagues-total-capital-raise-to-35-million/); CNBC seed page gives no amount. CNBC lists Tyrus Jones, not mapped (unsure of person)."
   - "note: Seed oversubscribed, amount not disclosed. (https://www.cnbc.com/2024/05/30/new-womens-pro-basketball-league-unrivaled-nets-star-investors.html)"
   - "note: Bleacher Report says $35M in new funding; PR Newswire headline says Series A brought total capital to $35M, so $28M used for the round. (https://bleacherreport.com/articles/10147478-giannis-michael-phelps-juju-watkins-among-investors-in-unrivaled-basketball-league)"
   - "note: Valuation basis not stated in the headline; amount of the Sept 2025 raise not stated. (https://news.google.com/rss/search?q=Unrivaled+Basketball+raised+funding)"
@@ -59,51 +63,102 @@ people:
 rounds:
   - round: Series C
     date: 2026-08-26
-    amount_usd_m: 100
-    leads: []
+    leads:
+      - ten-pillars-sports-fund
     investors:
       - carmelo-anthony
+      - geno-auriemma
+      - berman-family
+      - bessemer-venture-partners
+      - jenny-just
       - ashton-kutcher
       - alex-morgan
-      - uc-investments
-    source: front-office-sports-2024-12
-    confidence: medium
-  - round: Other
+      - trybe-ventures
+      - dan-rosensweig
+      - trae-young
+    source: unrivaled-series-c
+    confidence: high
+  - round: Series B
     date: 2025-09-08
     valuation_usd_m: 340
     valuation_basis: post
-    leads: []
-    investors:
+    leads:
       - bessemer-venture-partners
-    source: front-office-sports-2024-12
-    confidence: medium
+    investors:
+      - serena-ventures
+      - warner-bros-discovery
+      - trybe-ventures
+      - trae-young
+      - darryll-j-pines
+      - sylvia-pines
+      - sam-rapoport
+      - franz-wagner
+      - moritz-wagner
+      - next-legacy-partners
+    source: unrivaled-series-b
+    confidence: high
   - round: Series A
     date: 2024-12-16
     amount_usd_m: 28
-    leads: []
+    leads:
+      - berman-family
     investors:
       - giannis-antetokounmpo
+      - build-your-legacy-ventures
+      - linda-henry
+      - avenue-sports-fund
+      - marc-lasry
       - michael-phelps
+      - nicole-phelps
       - dawn-staley
+      - warner-bros-discovery
       - juju-watkins
-    source: front-office-sports-2024-12
-    confidence: medium
+      - amy-banse
+      - black-economic-alliance-venture-fund
+      - threadneedle-ventures
+      - off-court-ventures
+      - rip-hamilton
+      - joe-ingles
+      - alex-morgan
+      - trybe-ventures
+      - dan-benton
+      - carmelo-anthony
+      - geno-auriemma
+      - moira-forbes
+      - tyus-jones
+      - tre-jones
+      - ashton-kutcher
+      - dan-rosensweig
+      - john-skipper
+      - richard-sarnoff
+      - gary-vaynerchuk
+    source: unrivaled-press-release
+    confidence: high
   - round: Seed
     date: 2024-05-30
     leads: []
     investors:
       - john-skipper
       - david-levy
-      - ashton-kutcher
+      - ann-sarnoff
       - carmelo-anthony
       - steve-nash
+      - michelle-wie-west
       - megan-rapinoe
+      - koby-altman
+      - geno-auriemma
+      - tre-jones
+      - richard-sarnoff
+      - ashton-kutcher
+      - moira-forbes
       - gary-vaynerchuk
-      - trybe-ventures
+      - desiree-gruber
+      - dan-rosensweig
+      - dan-benton
       - range-group
-    source: unrivaled-press-release
-    confidence: medium
-    amount_usd_m: 7
+      - trybe-ventures
+    source: cnbc-2024-05
+    confidence: high
 sources:
   unrivaled-basketball:
     url: https://www.unrivaled.basketball/
@@ -124,16 +179,24 @@ sources:
     kind: press
     published: 2024-05-30
     retrieved: 2026-11-18
-  front-office-sports-2024-12:
-    url: https://news.google.com/rss/search?q=Unrivaled+Basketball+raised+funding
-    title: Unrivaled Announces $28 Million Investment Round (Front Office Sports headline via Google News RSS)
-    publisher: Front Office Sports
-    kind: press
-    published: 2024-12-16
-    retrieved: 2026-11-18
+  unrivaled-series-c:
+    url: https://www.unrivaled.basketball/news/unrivaled-oversubscribes-series-c-fundraise-led-by-ten-pillars-sports-fund-exceeding-100-million-target-at-new-league-valuation-of-650-million-ler51aahcnya
+    title: Unrivaled Oversubscribes Series C Fundraise Led by Ten Pillars Sports Fund, Exceeding $100 Million Target at New League Valuation of $650 Million
+    publisher: Unrivaled
+    kind: company
+    published: 2026-08-26
+    retrieved: 2026-11-29
+  unrivaled-series-b:
+    url: https://www.unrivaled.basketball/news/unrivaled-closes-oversubscribed-series-b-investment-round-headlined-by-bessemer-venture-partners-increasing-league-valuation-to-340-million-3w2xqm3rmszj
+    title: Unrivaled Closes Oversubscribed Series B Investment Round Headlined by Bessemer Venture Partners, Increasing League Valuation to $340 Million
+    publisher: Unrivaled
+    kind: company
+    published: 2025-09-08
+    retrieved: 2026-11-29
   unrivaled-press-release:
     url: https://insider.fitt.co/press-release/unrivaled-closes-an-oversubscribed-series-a-investment-round-bringing-the-leagues-total-capital-raise-to-35-million/
-    title: https://insider.fitt.co/press-release/unrivaled-closes-an-oversubscribed-series-a-investment-round-bringing-the-leagues-total-capital-raise-to-35-million/
+    title: Unrivaled Closes an Oversubscribed Series A Investment Round, Bringing the League's Total Capital Raise to $35 Million
     publisher: Unrivaled (press release)
     kind: company
-    retrieved: 2026-11-26
+    published: 2024-12-16
+    retrieved: 2026-11-29

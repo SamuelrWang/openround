@@ -33,6 +33,13 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "alt: 2026-03-05 $85M Other round, no leads (old source: https://news.google.com/rss/search?q=UniUni+last-mile+raised)"
+  - "note: March 2026 $85M USD announcement split per company release into $30M equity (led by Rockets Capital; round label not stated, Other) and $55M RBC credit facility (Debt). (https://www.uniuni.com/?p=14533)"
+  - "alt: Series D date = 2025-06-26 (Techcouver, no round label or leads stated; BetaKit dated 2025-07-02 used) (old source: https://news.google.com/rss/search?q=UniUni+last-mile+raised)"
+  - "alt: Nov 2024 round date = 2024-11-14, label Other (old source: https://news.google.com/rss/search?q=UniUni+last-mile+raised)"
+  - "note: Nov 2024 round is called Series C2 (a Series C extension) by Vancouver Tech Journal; labelled Series C. (https://vantechjournal.com/p/richmonds-uniuni-closes-usd-30-million-series-c2-round)"
+  - "alt: April 2024 round date = 2024-04-19, label Other; The Logic 2024-04-16 states Series C, led by DCM (old source: https://news.google.com/rss/search?q=UniUni+last-mile+raised)"
+  - "alt: March 2023 round label = Other (old source: https://news.google.com/rss/search?q=UniUni+last-mile+raised)"
   - "note: Globe and Mail 2026-05-13: 'UniUni to go public in merger with SPAC led by Matthew Proud'; announced, not completed as of feed. (https://news.google.com/rss/search?q=UniUni+last-mile+raised)"
   - "note: BetaKit 2025-07-02 calls it a $95.4-million CAD Series D round; treated as the same round. (https://news.google.com/rss/search?q=UniUni+last-mile+raised)"
   - "note: BetaKit headline says $85 million USD (2026-03-06). (https://news.google.com/rss/search?q=UniUni+last-mile+raised)"
@@ -55,41 +62,67 @@ people:
     source: techcrunch
     confidence: high
 rounds:
-  - round: Other
-    date: 2026-03-05
-    amount_usd_m: 85
-    leads: []
+  - round: Debt
+    date: 2026-03-03
+    amount_usd_m: 55
+    leads:
+      - royal-bank-of-canada
     investors: []
-    source: techcouver-2023-03
-    confidence: medium
-  - round: Series D
-    date: 2025-06-26
-    amount_usd_m: 70
-    leads: []
-    investors: []
-    source: techcouver-2023-03
-    confidence: medium
+    source: uniuni-2026-03
+    confidence: high
   - round: Other
-    date: 2024-11-14
+    date: 2026-03-03
     amount_usd_m: 30
-    leads: []
+    leads:
+      - rockets-capital
     investors: []
-    source: techcouver-2023-03
-    confidence: medium
-  - round: Other
-    date: 2024-04-19
+    source: uniuni-2026-03
+    confidence: high
+  - round: Series D
+    date: 2025-07-02
+    amount_usd_m: 70
+    leads:
+      - bessemer-venture-partners
+      - sinovation-ventures
+    investors:
+      - redpoint
+      - brightway-future-capital
+      - dcm-ventures
+      - lfx-venture-partners
+      - vision-plus-capital
+      - joy-capital
+      - mindworks-ventures
+    source: betakit-series-d-2025-07
+    confidence: high
+  - round: Series C
+    date: 2024-11-19
+    amount_usd_m: 30
+    leads:
+      - bessemer-venture-partners
+    investors:
+      - celtic-house-venture-partners
+      - lfx-venture-partners
+      - lanchi-ventures
+      - joy-capital
+    source: vantech-series-c2-2024-11
+    confidence: high
+  - round: Series C
+    date: 2024-04-16
     amount_usd_m: 50
-    leads: []
+    leads:
+      - dcm
     investors: []
-    source: techcouver-2023-03
-    confidence: medium
-  - round: Other
+    source: the-logic-2024-04
+    confidence: high
+  - round: Series B
     date: 2023-03-08
-    leads: []
-    investors: []
-    source: techcouver
-    confidence: medium
     amount_usd_m: 20
+    leads: []
+    investors:
+      - celtic-house-venture-partners
+      - freshwave-capital
+    source: techcouver
+    confidence: high
 sources:
   uniuni-com:
     url: https://www.uniuni.com/
@@ -115,13 +148,34 @@ sources:
     publisher: TechCrunch
     kind: press
     retrieved: 2026-11-18
-  techcouver-2023-03:
-    url: https://news.google.com/rss/search?q=UniUni+last-mile+raised
-    title: UniUni Raises Capital to Power Gig Ecosystem of Last-Mile Delivery
-    publisher: Techcouver
+  uniuni-2026-03:
+    url: https://www.uniuni.com/?p=14533
+    title: UniUni Secures $85M USD in Funding to Power Next Phase of Automation and Network Growth
+    publisher: UniUni
+    kind: company
+    published: 2026-03-03
+    retrieved: 2026-11-29
+  betakit-series-d-2025-07:
+    url: https://betakit.com/uniuni-series-d-round/
+    title: Last-mile delivery startup UniUni to continue North American expansion with $95.4-million CAD Series D round
+    publisher: BetaKit
     kind: press
-    published: 2023-03-08
-    retrieved: 2026-11-18
+    published: 2025-07-02
+    retrieved: 2026-11-29
+  vantech-series-c2-2024-11:
+    url: https://vantechjournal.com/p/richmonds-uniuni-closes-usd-30-million-series-c2-round
+    title: Richmond's UniUni closes USD $30 million Series C2 round
+    publisher: Vancouver Tech Journal
+    kind: press
+    published: 2024-11-19
+    retrieved: 2026-11-29
+  the-logic-2024-04:
+    url: https://thelogic.co/briefing/b-c-delivery-firm-uniuni-raises-us50m-amid-boom-in-online-fast-fashion-sales/
+    title: B.C. delivery firm UniUni raises US$50M amid boom in online fast-fashion sales
+    publisher: The Logic
+    kind: press
+    published: 2024-04-16
+    retrieved: 2026-11-29
   betakit:
     url: https://betakit.com/uniuni-to-reportedly-go-public-on-tsx-in-1-billion-usd-spac-deal/
     title: https://betakit.com/uniuni-to-reportedly-go-public-on-tsx-in-1-billion-usd-spac-deal/
@@ -136,7 +190,8 @@ sources:
     retrieved: 2026-11-26
   techcouver:
     url: https://techcouver.com/2023/03/08/uniuni-raises-capital-power-gig-last-mile-delivery/
-    title: UniUni raises capital to power gig last-mile delivery
+    title: UniUni Raises Capital to Power Gig Ecosystem of Last-Mile Delivery
     publisher: Techcouver
     kind: press
-    retrieved: 2026-11-26
+    published: 2023-03-08
+    retrieved: 2026-11-29
