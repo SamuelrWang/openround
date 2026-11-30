@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: tracked
+tier: discovered
 id: trackk
 name: Trackk
 one_liner: Investing and trading platform for India's young investors
@@ -30,6 +30,9 @@ found_via:
     url: https://lsvp.com/companies/
     retrieved: 2026-11-17
 review:
+  - "note: moved to discovered (2026-11-29): sourced rounds total under $5M; no top accelerator or recognised press."
+  - "note: removed duplicate Other 2026-05-18 $3.7M round (Samuel 2026-11-29): same raise as the Seed, only source was a Google News search."
+  - "alt: Seed date = 2026-05-18, lead = lightspeed-india (old source: https://inc42.com/buzz/investment-platform-trackk-raises-3-7-mn-to-strengthen-broking-infra/)"
   - "note: Round name not stated in headlines; Exchange4Media headline says led by Lightspeed. INR 30 Cr per Entrepreneur India. (https://news.google.com/rss/search?q=Trackk+trackk.in+raises)"
   - "note: Founded 2021 inferred from CIN incorporation year on company site registered-address section, not an explicit statement. Directors not called founders by the site. (https://trackk.in/)"
   - "note: Existing YAML has a separate 2025-08 $1M seed; not re-verified. Angels Gaurav Munjal and Tanmay Bhatt named by Exchange4media. (https://www.exchange4media.com/announcements-news/trackk-raises-37-million-led-by-lightspeed-154761.html)"
@@ -58,31 +61,31 @@ people:
     source: trackk-in
     confidence: medium
 rounds:
-  - round: Other
-    date: 2026-05-18
+  - round: Seed
+    date: 2026-05-19
     amount_usd_m: 3.7
     leads:
       - lightspeed-venture-partners
     investors:
       - info-edge-ventures
-    source: entrackr-via-google-news-2025-08
-    confidence: medium
-  - round: Seed
-    date: 2026-05-18
-    amount_usd_m: 3.7
-    leads:
-      - lightspeed-india
-    investors:
-      - info-edge-ventures
+      - tanmay-bhatt
+      - varun-mayya
+      - gaurav-munjal
+      - roman-saini
+      - gaurav-kapoor
     source: inc42-2026-05
-    confidence: medium
+    confidence: high
   - round: Seed
     date: 2025-08-12
     amount_usd_m: 1
     leads: []
-    investors: []
-    source: entrackr-via-google-news-2025-08
-    confidence: medium
+    investors:
+      - mga-ventures
+      - gsf-ventures
+      - gnp-group
+      - paras-defence
+    source: entrackr-2025-08
+    confidence: high
 sources:
   trackk-in:
     url: https://trackk.in/
@@ -90,17 +93,17 @@ sources:
     publisher: trackk.in
     kind: company
     retrieved: 2026-11-18
-  entrackr-via-google-news-2025-08:
-    url: https://news.google.com/rss/search?q=Trackk+trackk.in+raises
+  entrackr-2025-08:
+    url: https://entrackr.com/snippets/trading-platform-trackk-raises-1-mn-in-seed-round-9652110
     title: Trading platform Trackk raises $1 Mn in seed round
-    publisher: Entrackr (via Google News)
+    publisher: Entrackr
     kind: press
     published: 2025-08-12
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   inc42-2026-05:
     url: https://inc42.com/buzz/investment-platform-trackk-raises-3-7-mn-to-strengthen-broking-infra/
     title: Investment Platform Trackk Raises $3.7 Mn To Strengthen Broking Infra
     publisher: Inc42
     kind: press
     published: 2026-05-19
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
