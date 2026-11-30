@@ -32,6 +32,10 @@ found_via:
     url: https://news.crunchbase.com/venture/biggest-funding-rounds-anduril-voltagrid-mind-robotics/
     retrieved: 2026-11-17
 review:
+  - "note: the May 2026 $775M primary closed on 2026-10-05 per Yahoo Finance (secondary upsized to $800M). (https://finance.yahoo.com/energy/articles/voltagrid-completes-775-million-primary-120000881.html)"
+  - "alt: round amount 2026-05-11 = 1000 (old source: https://voltagrid.com/voltagrid-announces-1-billion-strategic-equity-investment-from-blackstone-and-halliburton-to-fund-growth-and-acquisition-of-propell); page splits $1.0B into $775M primary capital raise and $225M secondary purchase (secondary not a round); label Growth changed to Other (page says 'strategic equity investment'). Release says closing expected mid-2026 subject to conditions; no completion page found in search, so confidence medium."
+  - "alt: round date 2022-10 = 2022-10-17 (old source: https://news.google.com/rss/search?q=VoltaGrid+raised); release dated 2022-10-13, names no lead, investors CPP Investments, Longbow Capital, Pilot Company, Walter Ventures (https://www.einpresswire.com/article/595771407/voltagrid-closes-usd-150-million-equity-raise)"
+  - "note: 2025-11-10 Debt round is $2.0B second lien notes plus $3.0B ABL facility per VoltaGrid release; banks named as bookrunners/lenders not recorded as investors."
   - "note: $1.0B strategic equity: $775M primary plus $225M secondary purchase from existing investors; valuation not disclosed. (https://voltagrid.com/voltagrid-announces-1-billion-strategic-equity-investment-from-blackstone-and-halliburton-to-fund-growth-and-acquisition-of-propell)"
   - "note: $2.0B senior secured second lien notes plus $3.0B asset-based loan facility. (https://voltagrid.com/)"
   - "note: Founders and founding year not found on opened pages. (https://voltagrid.com/)"
@@ -56,9 +60,9 @@ people:
     source: atce
     confidence: medium
 rounds:
-  - round: Growth
+  - round: Other
     date: 2026-05-11
-    amount_usd_m: 1000
+    amount_usd_m: 775
     leads: []
     investors:
       - blackstone-tactical-opportunities
@@ -73,13 +77,24 @@ rounds:
     source: voltagrid-2025-11
     confidence: high
   - round: Other
-    date: 2022-10-17
+    date: 2022-10-13
     amount_usd_m: 150
     leads: []
-    investors: []
-    source: google-news-rss-the-business-journals-2022-10
-    confidence: medium
+    investors:
+      - cpp-investments
+      - longbow-capital
+      - pilot-company
+      - walter-ventures
+    source: einpresswire-voltagrid-2022
+    confidence: high
 sources:
+  yahoo-voltagrid-2026-10:
+    url: https://finance.yahoo.com/energy/articles/voltagrid-completes-775-million-primary-120000881.html
+    title: VoltaGrid completes $775 million primary
+    publisher: Yahoo Finance
+    kind: press
+    published: 2026-10-05
+    retrieved: 2026-11-29
   voltagrid-com:
     url: https://voltagrid.com/
     title: VoltaGrid — one-liner source
@@ -99,13 +114,13 @@ sources:
     kind: company
     published: 2025-11-10
     retrieved: 2026-11-18
-  google-news-rss-the-business-journals-2022-10:
-    url: https://news.google.com/rss/search?q=VoltaGrid+raised
-    title: VoltaGrid closes $150M equity raise to scale microgrid, alternative-fuel platform
-    publisher: Google News RSS (The Business Journals)
+  einpresswire-voltagrid-2022:
+    url: https://www.einpresswire.com/article/595771407/voltagrid-closes-usd-150-million-equity-raise
+    title: VoltaGrid Closes USD $150 Million Equity Raise
+    publisher: EIN Presswire
     kind: press
-    published: 2022-10-17
-    retrieved: 2026-11-18
+    published: 2022-10-13
+    retrieved: 2026-11-29
   atce:
     url: https://www.atce.org/speakers/nathan-ough
     title: https://www.atce.org/speakers/nathan-ough

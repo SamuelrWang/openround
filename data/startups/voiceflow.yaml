@@ -34,6 +34,9 @@ found_via:
     url: https://www.abstract.com/companies-list/
     retrieved: 2026-11-17
 review:
+  - "alt: round date Series A = 2021-07-29 (old source: https://news.google.com/rss/search?q=Voiceflow+raised); CX Today page dated 2021-08-03 is the only opened page stating the Series A label and lead."
+  - "note: Series A investors per Voiceflow's own story (Craft Ventures, True Ventures, Google, Amazon and others) not recorded on this round because the story gives no date or round label (https://www.voiceflow.com/stories/voiceflow-raises-20m-to-build-the-future-of-conversation-design-tooling); CX Today names only Felicis Ventures as lead plus Google Assistant Investments Program."
+  - "note: 2023-08-15 $15M round has no label on TechCrunch (led by OpenView, $105M post-money), recorded as Other. (https://techcrunch.com/2023/08/15/voiceflow-a-platform-for-building-conversational-ai-experiences-raises-15m/)"
   - wikidata_ambiguous
   - "note: Founded 2019 per TechCrunch; about page gives no year. (https://www.voiceflow.com/about)"
   - "note: Series not stated; company about page lists Felicis, Craft, Google, True, Ripple, OpenView, Amazon as investors. (https://www.voiceflow.com/about)"
@@ -61,22 +64,29 @@ rounds:
       - openview
     investors: []
     source: techcrunch-2023-08
-    confidence: medium
+    confidence: high
   - round: Series A
-    date: 2021-07-29
+    date: 2021-08-03
     amount_usd_m: 20
-    leads: []
+    leads:
+      - felicis
     investors: []
-    source: voicebot-ai-2019-04
+    source: cxtoday-voiceflow-series-a
     confidence: medium
   - round: Seed
     date: 2019-04-23
     amount_usd_m: 3.5
     leads:
       - true-ventures
-    investors: []
+    investors:
+      - ryan-hoover
+      - kevin-hartz
+      - julia-hartz
+      - clark-valberg
+      - vlad-magdalin
+      - jack-einhorn
     source: voicebot-ai-2019-04
-    confidence: medium
+    confidence: high
 sources:
   voiceflow-com:
     url: https://www.voiceflow.com/
@@ -104,12 +114,19 @@ sources:
     kind: press
     retrieved: 2026-11-18
   voicebot-ai-2019-04:
-    url: https://news.google.com/rss/search?q=Voiceflow+raised
+    url: https://voicebot.ai/2019/04/23/voiceflow-completes-3-5m-seed-funding-round-led-by-true-ventures
     title: Voiceflow Completes $3.5M Seed Funding Round Led by True Ventures
     publisher: Voicebot.ai
-    kind: feed
+    kind: press
     published: 2019-04-23
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  cxtoday-voiceflow-series-a:
+    url: https://cxtoday.com/voiceflow-closes-20m-funding-round
+    title: Voiceflow Closes $20M Funding Round
+    publisher: CX Today
+    kind: press
+    published: 2021-08-03
+    retrieved: 2026-11-29
   voiceflow-2:
     url: https://www.voiceflow.com/stories/voiceflow-raises-15m.md
     title: https://www.voiceflow.com/stories/voiceflow-raises-15m.md
