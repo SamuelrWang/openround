@@ -34,7 +34,13 @@ found_via:
     url: https://www.indexventures.com/companies/
     retrieved: 2026-11-17
 review:
+  - "note: merged duplicate rec-room-com (2026-11-29), same company; alt website https://recroom.com/."
   - one_liner_from_directory
+  - "alt: valuation (2021-03 round) = 1250 post (old source: https://en.wikipedia.org/wiki/Rec_Room_(video_game)); TechCrunch gives $1.25B without pre/post, so valuation dropped from the round. (https://techcrunch.com/2021/03/24/rec-room-raises-at-1-25b-valuation-from-sequoia-and-index-as-vcs-push-to-find-another-roblox/)"
+  - "alt: date (2021 $100M round) = 2021-03-23 (old source: https://en.wikipedia.org/wiki/Rec_Room_(video_game))"
+  - "note: 2019-06 round: TechCrunch says $24M across a Series A (Sequoia lead) and a Series B (Index lead) in one announcement; kept as one Other round. (https://techcrunch.com/2019/06/12/against-gravity-is-building-a-vr-world-that-wont-stop-growing/)"
+  - "alt: round label (2019-06) = Series A (old source: https://news.google.com/rss/search?q=Rec+Room+raises+funding)"
+  - "note: Seed 2017 UploadVR also names Vulcan (firm ambiguous, not linked); date on page 1 February 2017. (https://uploadvr.com/rec-room-dev-raises-5-million-keep-social-vr-free-updates-teased/)"
   - "note: Rec Room Inc shut down 2026-03-30 (Wikipedia). Duplicate startup record exists under id rec-room-com / rec-room; same company. (https://en.wikipedia.org/wiki/Rec_Room_(video_game))"
   - "note: Valuation 1.25B per PR Newswire Mar 24 2021 headline in RSS; pre/post not stated. Sequoia and Index named in TechCrunch title cited by Wikipedia; lead not stated. (https://en.wikipedia.org/wiki/Rec_Room_(video_game))"
   - "note: Valuation 3.5B stated in TechCrunch headline 'Rec Room raises $145M at a $3.5B valuation'; pre/post not stated. Private Equity Insights Aug 2024 headline says Coatue-led (round date unclear, may be same round). (https://news.google.com/rss/search?q=Rec+Room+raises+funding)"
@@ -82,42 +88,65 @@ rounds:
   - round: Other
     date: 2021-12-20
     amount_usd_m: 145
-    leads: []
-    investors: []
-    source: uploadvr-road-to-vr-google-news-rss-2017-02
-    confidence: medium
+    leads:
+      - coatue
+    investors:
+      - sequoia-capital
+      - index-ventures
+      - madrona
+    source: techcrunch-2021-12
+    confidence: high
   - round: Other
-    date: 2021-03-23
+    date: 2021-03-24
     amount_usd_m: 100
-    valuation_usd_m: 1250
-    valuation_basis: post
     leads: []
     investors:
       - sequoia-capital
       - index-ventures
-    source: wikipedia
-    confidence: medium
+      - madrona
+    source: techcrunch-2021-03
+    confidence: high
   - round: Series C
     date: 2020-12-17
     amount_usd_m: 20
-    leads: []
-    investors: []
-    source: uploadvr-road-to-vr-google-news-rss-2017-02
-    confidence: medium
-  - round: Series A
+    leads:
+      - madrona
+    investors:
+      - first-round-capital
+      - index-ventures
+      - sequoia-capital
+      - dag-ventures
+    source: techcrunch-2020-12
+    confidence: high
+  - round: Other
     date: 2019-06-12
     amount_usd_m: 24
-    leads: []
-    investors: []
-    source: uploadvr-road-to-vr-google-news-rss-2017-02
-    confidence: medium
+    leads:
+      - sequoia-capital
+      - index-ventures
+    investors:
+      - first-round-capital
+      - maveron
+      - anorak-ventures
+      - acequia-capital
+      - beta-works
+      - dag-ventures
+    source: techcrunch-2019-06
+    confidence: high
   - round: Seed
-    date: 2017-02
+    date: 2017-02-01
     amount_usd_m: 5
     leads: []
-    investors: []
-    source: uploadvr-road-to-vr-google-news-rss-2017-02
-    confidence: medium
+    investors:
+      - sequoia-capital
+      - first-round-capital
+      - acequia-capital
+      - maveron
+      - anorak-ventures
+      - beta-works
+      - the-venture-reality-fund
+    source: uploadvr-2017-02
+    confidence: high
 sources:
   indexventures-com:
     url: https://www.indexventures.com/companies/rec-room/
@@ -131,13 +160,41 @@ sources:
     publisher: Wikipedia
     kind: database
     retrieved: 2026-11-18
-  uploadvr-road-to-vr-google-news-rss-2017-02:
-    url: https://news.google.com/rss/search?q=Rec+Room+raises+funding
-    title: Rec Room Dev Raises $5 Million To Keep Social VR Free
-    publisher: UploadVR / Road to VR (Google News RSS)
-    kind: feed
-    published: 2017-02-02
-    retrieved: 2026-11-18
+  uploadvr-2017-02:
+    url: https://uploadvr.com/rec-room-dev-raises-5-million-keep-social-vr-free-updates-teased/
+    title: Rec Room Dev Raises $5 Million To Keep Social VR Free, Updates Teased
+    publisher: UploadVR
+    kind: press
+    published: 2017-02-01
+    retrieved: 2026-11-29
+  techcrunch-2019-06:
+    url: https://techcrunch.com/2019/06/12/against-gravity-is-building-a-vr-world-that-wont-stop-growing/
+    title: Against Gravity is building a VR world that won't stop growing
+    publisher: TechCrunch
+    kind: press
+    published: 2019-06-12
+    retrieved: 2026-11-29
+  techcrunch-2020-12:
+    url: https://techcrunch.com/2020/12/17/social-gaming-platform-rec-room-scores-20-million-series-c
+    title: Social gaming platform Rec Room scores $20 million Series C
+    publisher: TechCrunch
+    kind: press
+    published: 2020-12-17
+    retrieved: 2026-11-29
+  techcrunch-2021-03:
+    url: https://techcrunch.com/2021/03/24/rec-room-raises-at-1-25b-valuation-from-sequoia-and-index-as-vcs-push-to-find-another-roblox/
+    title: Rec Room raises at $1.25B valuation from Sequoia and Index as VCs push to find another Roblox
+    publisher: TechCrunch
+    kind: press
+    published: 2021-03-24
+    retrieved: 2026-11-29
+  techcrunch-2021-12:
+    url: https://techcrunch.com/2021/12/20/rec-room-raises-145m-at-a-3-5b-valuation-for-its-user-generated-immersive-gaming-platform/
+    title: Rec Room raises $145M at a $3.5B valuation for its user-generated, immersive gaming platform
+    publisher: TechCrunch
+    kind: press
+    published: 2021-12-20
+    retrieved: 2026-11-29
   cb-insights:
     url: https://www.cbinsights.com/company/against-gravity-corp/financials
     title: https://www.cbinsights.com/company/against-gravity-corp/financials

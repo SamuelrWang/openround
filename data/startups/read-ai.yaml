@@ -36,7 +36,7 @@ found_via:
     url: https://www.madrona.com/companies/
     retrieved: 2026-11-17
 review:
-  - "note: Series B label not stated in headline; round name is a judgment call. Direct article pages returned 403/404; headlines seen via Google News RSS. (https://news.google.com/rss/search?q=Read+AI+meeting+raised+Series)"
+  - "note: Series B and Series A pages opened 2026-11-29; GeekWire states the Series B label and Smash Capital as lead, Goodwater as lead of Series A. (https://www.geekwire.com/2024/seattle-startup-read-ai-raises-50m/)"
   - "note: Reuters headline same day: 'AI startup Read announces new funding at $450 mln valuation'; pre/post basis not stated, valuation left off round. (https://news.google.com/rss/search?q=Read+AI+meeting+raised+Series)"
   - "note: TechCrunch: CEO did not disclose valuation; figure comes from Reuters (https://techcrunch.com/2024/10/28/read-ai-raises-50m-to-integrate-its-bot-with-slack-email-and-more)"
   - "note: ZoomInfo lists $71M (https://www.zoominfo.com/financial/read-ai/558777455)"
@@ -69,19 +69,22 @@ rounds:
   - round: Series B
     date: 2024-10-28
     amount_usd_m: 50
-    leads: []
-    investors: []
-    source: geekwire-via-google-news-rss
-    confidence: medium
-  - round: Series A
-    date: 2024-04-02
-    amount_usd_m: 21
-    leads: []
+    leads:
+      - smash-capital
     investors:
       - goodwater-capital
       - madrona
-    source: geekwire-via-google-news-rss
-    confidence: medium
+    source: geekwire-2024-10
+    confidence: high
+  - round: Series A
+    date: 2024-04-02
+    amount_usd_m: 21
+    leads:
+      - goodwater-capital
+    investors:
+      - madrona
+    source: geekwire-2024-04
+    confidence: high
 sources:
   read-ai:
     url: https://www.read.ai/
@@ -95,12 +98,13 @@ sources:
     publisher: Read AI
     kind: company
     retrieved: 2026-11-18
-  geekwire-via-google-news-rss:
-    url: https://news.google.com/rss/search?q=Read+AI+meeting+raised+Series
-    title: GeekWire headline, 2024-04-02
-    publisher: GeekWire (via Google News RSS)
-    kind: feed
-    retrieved: 2026-11-18
+  geekwire-2024-04:
+    url: https://www.geekwire.com/2024/read-ai-raises-21m-from-goodwater-and-madrona-adds-ai-summaries-for-email-and-messaging/
+    title: Read AI raises $21M from Goodwater and Madrona, adds AI summaries for email and messaging
+    publisher: GeekWire
+    kind: press
+    published: 2024-04-02
+    retrieved: 2026-11-29
   the-star-reuters-2024-10:
     url: https://www.thestar.com.my/tech/tech-news/2024/10/28/ai-startup-read-announces-new-funding-at-450-million-valuation
     title: https://www.thestar.com.my/tech/tech-news/2024/10/28/ai-startup-read-announces-new-funding-at-450-million-valuation
@@ -110,8 +114,8 @@ sources:
     retrieved: 2026-11-26
   geekwire-2024-10:
     url: https://www.geekwire.com/2024/seattle-startup-read-ai-raises-50m/
-    title: https://www.geekwire.com/2024/seattle-startup-read-ai-raises-50m/
+    title: "Seattle startup Read AI raises $50M to fuel 'copilot everywhere' vision for enterprise software"
     publisher: GeekWire
     kind: press
     published: 2024-10-28
-    retrieved: 2026-11-26
+    retrieved: 2026-11-29

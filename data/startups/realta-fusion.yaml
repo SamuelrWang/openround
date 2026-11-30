@@ -34,7 +34,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: Jul 2026 $55M incentives package headline (not equity), Business Journals. (https://news.google.com/rss/search?q=Realta+Fusion+Series+A)"
-  - "note: Growth capital facility per headline snippet; type assumed Debt from 'facility' wording."
+  - "note: Growth capital facility is debt financing per page (Pulse 2.0). Other outlets date the release 2026-02-17; opened page says 2026-02-18. (https://pulse2.com/realta-fusion-secures-9-5-million-growth-capital-facility-from-silicon-valley-bank/)"
+  - "alt: date (seed) = 2023 (old source: https://realtafusion.com/timeline/)"
   - "note: Date 2025-05-13 from PR Newswire/TechCrunch headlines via Google News; Future Ventures lead per 'Future Ventures Leads $36M Funding Round' headline on company news page. (https://realtafusion.com/news/)"
   - "note: $9M seed per headline 'Realta Fusion lights up with $9M seed for industrial heat led by Khosla Ventures' listed on company news page; also 'Launches with $12 Million' headline. (https://realtafusion.com/news/)"
   - "note: Founded year not stated on company pages. (https://realtafusion.com/about)"
@@ -76,29 +77,35 @@ people:
     confidence: high
 rounds:
   - round: Debt
-    date: 2026-02-17
+    date: 2026-02-18
     amount_usd_m: 9.5
     leads: []
     investors:
       - silicon-valley-bank
-    source: google-news-pr-newswire-headline-2026-02
-    confidence: medium
+    source: pulse2-2026-02
+    confidence: high
   - round: Series A
     date: 2025-05-13
     amount_usd_m: 36
     leads:
       - future-ventures
     investors:
+      - avila-vc
+      - gsbackers
       - khosla-ventures
-    source: realta-fusion
+      - mayfield
+      - siteground
+      - titletowntech
+      - wisconsin-alumni-research-foundation
+    source: techcrunch-2025-05
     confidence: high
   - round: Seed
-    date: "2023"
+    date: 2023-05-31
     amount_usd_m: 9
     leads:
       - khosla-ventures
     investors: []
-    source: realta-fusion
+    source: techcrunch-2023-05
     confidence: high
 sources:
   realtafusion-com:
@@ -113,13 +120,27 @@ sources:
     publisher: Realta Fusion
     kind: company
     retrieved: 2026-11-18
-  google-news-pr-newswire-headline-2026-02:
-    url: https://news.google.com/rss/search?q=Realta+Fusion+Series+A
-    title: Realta Fusion secures $9.5 million from Silicon Valley Bank
-    publisher: Google News (PR Newswire headline)
-    kind: feed
-    published: 2026-02-17
-    retrieved: 2026-11-18
+  pulse2-2026-02:
+    url: https://pulse2.com/realta-fusion-secures-9-5-million-growth-capital-facility-from-silicon-valley-bank/
+    title: Realta Fusion Secures $9.5 Million Growth Capital Facility From Silicon Valley Bank
+    publisher: Pulse 2.0
+    kind: press
+    published: 2026-02-18
+    retrieved: 2026-11-29
+  techcrunch-2025-05:
+    url: https://techcrunch.com/2025/05/13/realta-fusion-taps-36m-in-fresh-funds-for-its-fusion-in-a-bottle-reactor
+    title: Realta Fusion taps $36M in fresh funds for its fusion-in-a-bottle reactor
+    publisher: TechCrunch
+    kind: press
+    published: 2025-05-13
+    retrieved: 2026-11-29
+  techcrunch-2023-05:
+    url: https://techcrunch.com/2023/05/31/realta-fusion-seed-round-industrial-heat
+    title: Realta Fusion lights up with $9M seed led by Khosla Ventures
+    publisher: TechCrunch
+    kind: press
+    published: 2023-05-31
+    retrieved: 2026-11-29
   realta-fusion-2:
     url: https://realtafusion.com/about
     title: https://realtafusion.com/about

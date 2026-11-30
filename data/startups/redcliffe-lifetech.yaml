@@ -32,6 +32,9 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_from_directory
+  - "alt: valuation (Series C round) = 269.94 post (old source: https://news.google.com/rss/search?q=Redcliffe+Labs+raised); pre/post not stated on the opened Series C pages, so dropped from the round (company-level valuation field kept)."
+  - "alt: round label (2022-05-06) = Other (old source: https://news.google.com/rss/search?q=Redcliffe+Labs+raised); Inc42 labels it Series B."
+  - "note: Series C: Entrepreneur India says IFU and LeapFrog lead; Entrackr says IFU led, LeapFrog added $15M. 2022 round names 'Growth Spark Ventures' (2024 page: 'Spark Growth Ventures'); not linked on the 2022 round because identity is unconfirmed. (https://india.entrepreneur.com/news-and-trends/ifu-and-leapfrog-investments-lead-usd-42-mn-series-c/479964)"
   - needs description
   - "note: VCCircle 2026-04-22: LeapFrog-backed Redcliffe Labs taps another offshore equity investor (amount and investor unnamed); not recorded. (https://news.google.com/rss/search?q=Redcliffe+Labs+raised)"
   - "note: YC states Founded 2018; earlier batch-based year 2021 superseded. (https://www.ycombinator.com/companies/redcliffe-lifetech)"
@@ -61,19 +64,25 @@ rounds:
     amount_usd_m: 42
     leads:
       - ifu
-    investors: []
-    source: entrackr
-    confidence: medium
-    valuation_usd_m: 269.94
-    valuation_basis: post
-  - round: Other
+      - leapfrog-investments
+    investors:
+      - healthquad
+      - spark-growth-ventures
+    source: entrepreneur-india-2024-09
+    confidence: high
+  - round: Series B
     date: 2022-05-06
     amount_usd_m: 61
     leads:
       - leapfrog-investments
-    investors: []
-    source: entrackr
-    confidence: medium
+    investors:
+      - healthquad
+      - schroders
+      - lc-nueva
+      - chiratae-ventures
+      - alkemi-venture-partners
+    source: inc42-2022-05
+    confidence: high
 programs:
   - program: y-combinator
     batch: W21
@@ -92,12 +101,20 @@ sources:
     publisher: ycombinator.com
     kind: database
     retrieved: 2026-11-18
-  entrackr:
-    url: https://news.google.com/rss/search?q=Redcliffe+Labs+raised
-    title: Redcliffe Lifetech raises $61 Mn led by LeapFrog
-    publisher: Entrackr
+  entrepreneur-india-2024-09:
+    url: https://india.entrepreneur.com/news-and-trends/ifu-and-leapfrog-investments-lead-usd-42-mn-series-c/479964
+    title: IFU and LeapFrog Investments Lead USD 42 Mn Series C Funding Round for Redcliffe Labs' Diagnostic Expansion
+    publisher: Entrepreneur India
     kind: press
-    retrieved: 2026-11-18
+    published: 2024-09-17
+    retrieved: 2026-11-29
+  inc42-2022-05:
+    url: https://inc42.com/buzz/leapfrog-investments-leads-61-mn-series-b-funding-in-healthtech-startup-redcliffe
+    title: LeapFrog Leads $61 Mn Series B Funding In Healthtech Startup Redcliffe
+    publisher: Inc42
+    kind: press
+    published: 2022-05-06
+    retrieved: 2026-11-29
   inc42:
     url: https://inc42.com/company/redcliffe-labs/funding/
     title: https://inc42.com/company/redcliffe-labs/funding/
