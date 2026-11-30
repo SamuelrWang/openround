@@ -33,7 +33,8 @@ found_via:
     url: https://lsvp.com/companies/
     retrieved: 2026-11-17
 review:
-  - "note: Series label not in headline (Series A inferred only from sequence with Series B 2022); kept as Other. (https://news.google.com/rss/search?q=Vegrow+raises+funding)"
+  - "alt: round = Other (Series A label now stated on page) (old source: https://news.google.com/rss/search?q=Vegrow+raises+funding)"
+  - "note: Series C $46M is primary and secondary funding per GIC release. (https://www.gic.com.sg/newsroom/all/vegrow-raises-us46m-in-series-c-funding-round-led-by-gic/)"
   - "note: Registered office is in Hyderabad per site footer; no named founders on opened page. (https://www.vegrow.in/)"
   - "note: Series C $46M led by GIC Dec 2023; no 2024-2026 round found in search (https://yourstory.com/2023/12/vegrow-funding-seriesc-fruits-marketplace-agritech-gic-prosus-matrix)"
   - "note: Co-founder said Series B post-money $170-180M; Entrackr total $40.5M as of July 2022 (before later rounds). (https://entrackr.com/?p=152906)"
@@ -72,35 +73,49 @@ rounds:
     amount_usd_m: 46
     leads:
       - gic
-    investors: []
-    source: yourstory-2020-07
-    confidence: medium
+    investors:
+      - prosus-ventures
+      - z47
+      - elevation-capital
+      - lightspeed-venture-partners
+    source: gic-2023-12
+    confidence: high
   - round: Series B
     date: 2022-07-11
     amount_usd_m: 25
     leads:
       - prosus-ventures
-    investors: []
-    source: yourstory-2020-07
-    confidence: medium
-  - round: Other
+    investors:
+      - z47
+      - elevation-capital
+      - lightspeed-venture-partners
+      - ankur-capital
+    source: technode-2022-07
+    confidence: high
+  - round: Series A
     date: 2021-07-20
     amount_usd_m: 13
-    leads: []
-    investors:
+    leads:
       - lightspeed-venture-partners
       - elevation-capital
-    source: yourstory-2020-07
-    confidence: medium
+    investors:
+      - z47
+      - ankur-capital
+      - better-capital
+      - titan-capital
+    source: entrepreneur-2021-07
+    confidence: high
   - round: Seed
     date: 2020-07-21
     amount_usd_m: 2.5
     leads:
       - z47
       - ankur-capital
-    investors: []
-    source: yourstory-2020-07
-    confidence: medium
+    investors:
+      - better-capital
+      - titan-capital
+    source: entrepreneur-2020-07
+    confidence: high
 sources:
   vegrow-in:
     url: https://www.vegrow.in/
@@ -108,13 +123,34 @@ sources:
     publisher: vegrow.in
     kind: company
     retrieved: 2026-11-18
-  yourstory-2020-07:
-    url: https://news.google.com/rss/search?q=Vegrow+raises+funding
-    title: "[Funding alert] Agritech startup Vegrow raises $2.5M led by Matrix Partners India, Ankur Capital"
-    publisher: YourStory
+  entrepreneur-2020-07:
+    url: https://india.entrepreneur.com/news-and-trends/funding-alert-vegrow-raises-25m-led-by-matrix-partners/353593
+    title: "[Funding Alert] Vegrow Raises $2.5M led by Matrix Partners India & Ankur Capital"
+    publisher: Entrepreneur India
     kind: press
     published: 2020-07-21
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  entrepreneur-2021-07:
+    url: https://india.entrepreneur.com/finance/vegrow-raises-13-mn-co-led-by-lightspeed-venture-partners/377827
+    title: Vegrow Raises $13 Mn Co-led By Lightspeed Venture Partners And Elevation Capital
+    publisher: Entrepreneur India
+    kind: press
+    published: 2021-07-20
+    retrieved: 2026-11-29
+  technode-2022-07:
+    url: https://technode.global/2022/07/11/indias-vegrow-raises-25m-series-b-funding-led-by-prosus-ventures/
+    title: India's Vegrow raises $25M Series B funding led by Prosus Ventures
+    publisher: TechNode Global
+    kind: press
+    published: 2022-07-11
+    retrieved: 2026-11-29
+  gic-2023-12:
+    url: https://www.gic.com.sg/newsroom/all/vegrow-raises-us46m-in-series-c-funding-round-led-by-gic/
+    title: Vegrow raises US$46M in Series C funding round led by GIC
+    publisher: GIC
+    kind: company
+    published: 2023-12-13
+    retrieved: 2026-11-29
   yourstory:
     url: https://yourstory.com/2022/07/iit-alumni-b2b-fruits-marketplace-startup-vegrow-25m-series-b-prosus-ventures
     title: https://yourstory.com/2022/07/iit-alumni-b2b-fruits-marketplace-startup-vegrow-25m-series-b-prosus-ventures

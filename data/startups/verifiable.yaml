@@ -35,6 +35,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "alt: round = Other (old source: https://news.google.com/rss/search?q=Verifiable+credentialing+raised)"
+  - "note: TechCrunch also names existing investors The Altman Fund (ambiguous firm, not mapped) as participant. (https://techcrunch.com/2023/07/10/verifiable-healthcare-credentialing-software-27m)"
   - "note: Fierce Healthcare (2026-02-26) headline calls Verifiable 'Altman-backed'; no investor list or earlier round details seen. (https://news.google.com/rss/search?q=Verifiable+credentialing+raised)"
   - "note: Valuation is Preqin estimate; Dealroom range $100-250M (2023). Company undisclosed. (https://dealroom.co/companies/verifiable/)"
 field_sources:
@@ -55,13 +57,18 @@ people:
     source: y-combinator
     confidence: medium
 rounds:
-  - round: Other
+  - round: Series B
     date: 2023-07-10
     amount_usd_m: 27
-    leads: []
-    investors: []
-    source: techcrunch-2023-07
-    confidence: medium
+    leads:
+      - craft-ventures
+    investors:
+      - highland-capital-partners
+      - 137-ventures
+      - cooley
+      - struck-capital
+    source: techcrunch
+    confidence: high
 programs:
   - program: y-combinator
     batch: S20
@@ -85,13 +92,6 @@ sources:
     title: Y Combinator company directory (batch Summer 2020)
     publisher: Y Combinator
     kind: database
-    retrieved: 2026-11-18
-  techcrunch-2023-07:
-    url: https://news.google.com/rss/search?q=Verifiable+credentialing+raised
-    title: Verifiable validates its healthcare credentialing software with another $27M
-    publisher: TechCrunch
-    kind: press
-    published: 2023-07-10
     retrieved: 2026-11-18
   preqin:
     url: https://www.preqin.com/data/profile/asset/verifiable-inc-/396306

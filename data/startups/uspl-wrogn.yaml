@@ -23,8 +23,10 @@ found_via:
     url: https://www.accel.com/companies
     retrieved: 2026-11-17
 review:
-  - "note: INR amount only; USD not given on page. (https://news.google.com/rss/search?q=Wrogn+USPL+funding+raises)"
-  - "note: INR amount only; strategic stake. (https://news.google.com/rss/search?q=Wrogn+USPL+funding+raises)"
+  - "alt: date = 2017-11-14 for 2017 round, no amount, no investors (old source: https://news.google.com/rss/search?q=Wrogn+USPL+funding+raises)"
+  - "alt: investor = aditya-birla-fashion-and-retail for 2024-06-19 round (old source: https://news.google.com/rss/search?q=Wrogn+USPL+funding+raises)"
+  - "note: Added 2024-10-18 round: Aditya Birla Digital Fashion Ventures about INR 75 crore (about USD 9M) per page, published date used. (https://india.entrepreneur.com/news-and-trends/aditya-birla-boosts-stake-in-wrogn-to-33-with-inr-75-cr/481537)"
+  - "note: 2017 round: DealStreetAsia headline says $15m from existing investor Accel; other outlets say about INR 100 crore, not recorded. (https://www.dealstreetasia.com/?p=86521)"
   - "note: wrogn.com title reads 'WROGN by Virat Kohli | Official Online Store'; no founders, year or HQ found on opened pages. Wikipedia Wrogn URL is the Kohli biography, not usable. (https://wrogn.com/)"
   - "note: Aggregator lists $15M venture round led by TMRW House of Brands on 2024-06-20, total $37.5M; no founders/founding year found (https://startupintros.com/news/2024-06-20-wrogn-other-equity)"
   - "note: CB Insights profile says Universal Sportsbiz was acquired by GOAT Brand Labs on 2023-01-25 (status unverified; TMRW invested INR 125 Cr in USPL June 2024). (https://www.cbinsights.com/company/universal-sportsbiz-imara)"
@@ -45,18 +47,29 @@ people:
     confidence: medium
 rounds:
   - round: Other
-    date: 2024-06-19
+    date: 2024-10-18
+    amount_usd_m: 9
     leads: []
     investors:
-      - aditya-birla-fashion-and-retail
-    source: the-hindu-2017-11
-    confidence: medium
+      - aditya-birla-digital-fashion-ventures
+    source: entrepreneur-wrogn-2024-10
+    confidence: high
   - round: Other
-    date: 2017-11-14
+    date: 2024-06-19
+    amount_usd_m: 15
     leads: []
-    investors: []
-    source: the-hindu-2017-11
-    confidence: medium
+    investors:
+      - tmrw-house-of-brands
+    source: entrackr-wrogn-2024-06
+    confidence: high
+  - round: Other
+    date: 2017-11-15
+    amount_usd_m: 15
+    leads: []
+    investors:
+      - accel
+    source: dealstreetasia-uspl-2017-11
+    confidence: high
 sources:
   wrogn-com:
     url: https://wrogn.com/
@@ -64,13 +77,27 @@ sources:
     publisher: wrogn.com
     kind: company
     retrieved: 2026-11-18
-  the-hindu-2017-11:
-    url: https://news.google.com/rss/search?q=Wrogn+USPL+funding+raises
-    title: Sachin Tendulkar-backed fashion startup USPL raises ₹100 crore
-    publisher: The Hindu
+  dealstreetasia-uspl-2017-11:
+    url: https://www.dealstreetasia.com/?p=86521
+    title: "India: Fashion retailer Universal Sportsbiz raises $15m from existing investor Accel"
+    publisher: DealStreetAsia
     kind: press
-    published: 2017-11-14
-    retrieved: 2026-11-18
+    published: 2017-11-15
+    retrieved: 2026-11-29
+  entrackr-wrogn-2024-06:
+    url: https://entrackr.com/2024/06/aditya-birlas-tmrw-invests-15-mn-in-virat-kohli-backed-wrogn
+    title: Aditya Birla's TMRW invests $15 Mn in Virat Kohli-backed WROGN
+    publisher: Entrackr
+    kind: press
+    published: 2024-06-19
+    retrieved: 2026-11-29
+  entrepreneur-wrogn-2024-10:
+    url: https://india.entrepreneur.com/news-and-trends/aditya-birla-boosts-stake-in-wrogn-to-33-with-inr-75-cr/481537
+    title: Aditya Birla Boosts Stake in WROGN to 33% with INR 75 Cr Investment
+    publisher: Entrepreneur India
+    kind: press
+    published: 2024-10-18
+    retrieved: 2026-11-29
   inc42:
     url: https://inc42.com/buzz/exclusive-virat-kohli-invests-1-8-mn-in-sachin-tendulkar-backed-universal-sportsbiz
     title: https://inc42.com/buzz/exclusive-virat-kohli-invests-1-8-mn-in-sachin-tendulkar-backed-universal-sportsbiz

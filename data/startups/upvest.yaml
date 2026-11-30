@@ -30,8 +30,11 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_truncated
-  - "note: EU-Startups same day reports €108M; USD $125M used. Valuation €640M, no USD/pre-post. (https://news.google.com/rss/search?q=Upvest+raises)"
-  - "note: Axios reports €100M Series C. (https://news.google.com/rss/search?q=Upvest+raises)"
+  - "note: 2026 round = $90M equity plus $35M debt facility still being finalised at publication; $125M total recorded, label Other (page gives no series). Valuation EUR 640M has no pre/post so left off the round. (https://thenextweb.com/news/upvest-125m-raise-tencent-sapphire-ventures)"
+  - "alt: amount_usd_m = 105 for Series C 2024-12-11 (old source: https://news.google.com/rss/search?q=Upvest+raises)"
+  - "note: Series C amount EUR 100m (page gives no USD, so amount_usd_m omitted); Series A+ total EUR 12m with EUR 5m extension led by Earlybird, no USD, label Series A, old value 14.5 USD removed (old source: https://news.google.com/rss/search?q=Upvest+raises). (https://upvest.co/blog/upvest-closes-eu12m-series-a-with-additional-financing-from-earlybird-to-offer-the-first-european-securities-api-for-fintechs)"
+  - "alt: round label = Other for 2022-06-16 (old source: https://news.google.com/rss/search?q=Upvest+raises)"
+  - "note: 10x Group (Series B participant), Felix Haas and Reiner Mauch (Series A angels) not mapped: no confirmed matching file. (https://upvest.co/blog/series-b)"
   - "note: Valuation conflicts: Bloomberg-attributed ~USD 736M; TNW EUR 640M. Basis not stated. No cumulative total found in any source. (https://thenextweb.com/news/upvest-125m-raise-tencent-sapphire-ventures)"
 field_sources:
   founded: upvest
@@ -59,33 +62,50 @@ rounds:
   - round: Other
     date: 2026-03-17
     amount_usd_m: 125
-    leads: []
+    leads:
+      - sapphire-ventures
+      - tencent
     investors: []
-    source: finance-magnates-via-google-news-2026-03
-    confidence: medium
+    source: tnw-2026-03
+    confidence: high
   - round: Series C
-    date: 2024-12-11
-    amount_usd_m: 105
-    leads: []
-    investors: []
-    source: finance-magnates-via-google-news-2026-03
-    confidence: medium
-  - round: Other
+    date: 2024-12-12
+    leads:
+      - hedosophia
+      - sapphire-ventures
+    investors:
+      - bessemer-venture-partners
+      - blackrock
+      - earlybird
+      - hv-capital
+      - motive-ventures
+      - notion-capital
+    source: upvest-series-c-2024-12
+    confidence: high
+  - round: Series B
     date: 2022-06-16
     amount_usd_m: 42
     leads:
       - bessemer-venture-partners
-    investors: []
-    source: finance-magnates-via-google-news-2026-03
-    confidence: medium
-  - round: Series A
-    date: 2020-12-10
-    amount_usd_m: 14.5
-    leads: []
     investors:
       - earlybird
-    source: finance-magnates-via-google-news-2026-03
-    confidence: medium
+      - abn-amro-ventures
+      - notion-capital
+      - partech
+      - speedinvest
+    source: upvest-series-b-2022-06
+    confidence: high
+  - round: Series A
+    date: 2020-12-10
+    leads:
+      - earlybird
+    investors:
+      - notion-capital
+      - hv-capital
+      - partech
+      - maximilian-tayenthal
+    source: upvest-series-a-2020-12
+    confidence: high
 sources:
   upvest-co:
     url: https://upvest.co/
@@ -99,13 +119,34 @@ sources:
     publisher: Upvest
     kind: company
     retrieved: 2026-11-18
-  finance-magnates-via-google-news-2026-03:
-    url: https://news.google.com/rss/search?q=Upvest+raises
-    title: Upvest Raises $125 Million as Valuation Climbs to €640 Million
-    publisher: Finance Magnates (via Google News)
+  tnw-2026-03:
+    url: https://thenextweb.com/news/upvest-125m-raise-tencent-sapphire-ventures
+    title: Upvest raises $125M at €640M valuation as European retail investing accelerates
+    publisher: The Next Web
     kind: press
     published: 2026-03-17
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
+  upvest-series-c-2024-12:
+    url: https://upvest.co/blog/upvest-raises-100m-series-c-to-empower-100m-people-to-invest
+    title: Investment API Upvest raises €100m Series C to empower 100m people to invest
+    publisher: Upvest
+    kind: company
+    published: 2024-12-12
+    retrieved: 2026-11-29
+  upvest-series-b-2022-06:
+    url: https://upvest.co/blog/series-b
+    title: Upvest secures $42M in Series B financing led by Bessemer Venture Partners
+    publisher: Upvest
+    kind: company
+    published: 2022-06-16
+    retrieved: 2026-11-29
+  upvest-series-a-2020-12:
+    url: https://upvest.co/blog/upvest-closes-eu12m-series-a-with-additional-financing-from-earlybird-to-offer-the-first-european-securities-api-for-fintechs
+    title: Upvest closes €12m Series A+ with additional financing from Earlybird to offer the first European Securities API for fintechs
+    publisher: Upvest
+    kind: company
+    published: 2020-12-10
+    retrieved: 2026-11-29
   pe-insights-2026-03:
     url: https://pe-insights.com/blackrock-backs-125m-upvest-funding-round-at-735m-valuation/
     title: https://pe-insights.com/blackrock-backs-125m-upvest-funding-round-at-735m-valuation/

@@ -31,9 +31,10 @@ found_via:
     url: https://sequoiacap.com/our-companies
     retrieved: 2026-11-17
 review:
-  - "note: EU-Startups 2022-06-01 says over 23 million euros. (https://news.google.com/rss/search?q=Upway+e-bike+raises)"
-  - "note: Business Insider 2023-11-15: 'Sequoia-backed Upway'. (https://news.google.com/rss/search?q=Upway+e-bike+raises)"
-  - "note: Bike Europe 2025-11-07 says 52 million euros. (https://news.google.com/rss/search?q=Upway+e-bike+raises)"
+  - "alt: date = 2025-11-06 for Series C (old source: https://news.google.com/rss/search?q=Upway+e-bike+raises)"
+  - "alt: amount_usd_m = 5 and round label = Other for 2021-11-29 round (old source: https://news.google.com/rss/search?q=Upway+e-bike+raises)"
+  - "alt: round label = Other for 2022-05-31 round (old source: https://news.google.com/rss/search?q=Upway+e-bike+raises)"
+  - "note: Series C page also lists Transition as investor; not mapped (ambiguous with existing Transition files). (https://upway.co/blogs/news/upway-raises-60-million-series-c)"
   - "note: Totals vary: CB Insights $120.7M, Multiples.vc $106M, CleanTechnica over $125M. (https://cleantechnica.com/2025/11/19/e-bike-refurbisher-upway-raises-60m-in-funding/)"
 field_sources:
   description: upway-co
@@ -55,33 +56,47 @@ people:
     confidence: medium
 rounds:
   - round: Series C
-    date: 2025-11-06
+    date: 2025-11-15
     amount_usd_m: 60
-    leads: []
-    investors: []
-    source: business-insider-2021-11
-    confidence: medium
+    leads:
+      - a-p-moller-holding
+    investors:
+      - galvanize
+      - ora-global
+      - sequoia-capital
+      - exor-ventures
+      - origins
+      - korelya
+    source: upway-series-c-2025-11
+    confidence: high
   - round: Series B
     date: 2023-11-16
     amount_usd_m: 30
-    leads: []
+    leads:
+      - korelya
     investors: []
-    source: business-insider-2021-11
-    confidence: medium
-  - round: Other
+    source: prnewswire-upway-series-b-2023-11
+    confidence: high
+  - round: Series A
     date: 2022-05-31
     amount_usd_m: 25
-    leads: []
-    investors: []
-    source: business-insider-2021-11
-    confidence: medium
-  - round: Other
+    leads:
+      - exor-seeds
+      - sequoia-capital
+    investors:
+      - origins
+      - global-founders-capital
+    source: techcrunch-upway-2022-05
+    confidence: high
+  - round: Seed
     date: 2021-11-29
-    amount_usd_m: 5
+    amount_usd_m: 5.7
     leads: []
-    investors: []
-    source: business-insider-2021-11
-    confidence: medium
+    investors:
+      - sequoia-capital
+      - global-founders-capital
+    source: techcrunch-upway-2021-11
+    confidence: high
 sources:
   upway-co:
     url: https://upway.co/
@@ -95,13 +110,34 @@ sources:
     publisher: Wikipedia
     kind: database
     retrieved: 2026-11-18
-  business-insider-2021-11:
-    url: https://news.google.com/rss/search?q=Upway+e-bike+raises
-    title: Ex-Uber Execs Raise $5m for Secondhand E-Bike Startup Upway
-    publisher: Business Insider
+  upway-series-c-2025-11:
+    url: https://upway.co/blogs/news/upway-raises-60-million-series-c
+    title: Upway Raises $60 Million in Series C Funding Round
+    publisher: Upway
+    kind: company
+    published: 2025-11-15
+    retrieved: 2026-11-29
+  prnewswire-upway-series-b-2023-11:
+    url: https://www.prnewswire.com/news-releases/upway-raises-30m-series-b-funding-as-the-brand-continues-to-disrupt-the-e-bike-industry-301990401.html
+    title: Upway Raises $30M Series B Funding As The Brand Continues To Disrupt The E-Bike Industry
+    publisher: PR Newswire
+    kind: press
+    published: 2023-11-16
+    retrieved: 2026-11-29
+  techcrunch-upway-2022-05:
+    url: https://techcrunch.com/2022/05/31/upway-lands-25-million-to-sell-more-refurbished-electric-bikes
+    title: Upway lands $25 million to sell more refurbished electric bikes
+    publisher: TechCrunch
+    kind: press
+    published: 2022-05-31
+    retrieved: 2026-11-29
+  techcrunch-upway-2021-11:
+    url: https://techcrunch.com/2021/11/29/upway-is-building-an-online-marketplace-to-buy-and-sell-used-electric-bikes
+    title: Upway is building an online marketplace to buy and sell used electric bikes
+    publisher: TechCrunch
     kind: press
     published: 2021-11-29
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   sifted:
     url: https://sifted.eu/articles/e-bike-upway-series-b-60m
     title: https://sifted.eu/articles/e-bike-upway-series-b-60m

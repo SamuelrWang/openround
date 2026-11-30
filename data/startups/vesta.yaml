@@ -30,6 +30,8 @@ found_via:
     url: https://a16z.com/portfolio/
     retrieved: 2026-11-17
 review:
+  - "alt: Series B leads = [], investors = pennymac only (old source: https://news.google.com/rss/search?q=Vesta+mortgage+origination+raises)"
+  - "note: HousingWire also names First American Financial's venture capital arm as an existing investor (firm name not given, not mapped). (https://housingwire.com/articles/vesta-raises-30-million-series-b-ai-loan-origination-system)"
   - "note: Founded year not found in any page opened. (https://news.google.com/rss/search?q=Vesta+mortgage+origination+raises)"
   - "note: Foro3D headline (2026-10-11) says $85 million; TechCrunch, HousingWire, citybiz and others say $30M, so $30M used. (https://news.google.com/rss/search?q=Vesta+mortgage+origination+raises)"
   - "note: No valuation found for either round (a16z page blank). (https://a16z.com/announcement/investing-in-vesta/)"
@@ -54,19 +56,31 @@ rounds:
   - round: Series B
     date: 2026-10-08
     amount_usd_m: 30
-    leads: []
+    leads:
+      - conversion-capital
     investors:
+      - new-american-funding
       - pennymac
-    source: business-wire-2022-01
-    confidence: medium
+      - nbkc-bank
+      - citi-ventures
+      - firstkey-mortgage
+      - navitas-capital
+      - andreessen-horowitz
+      - zigg-capital
+      - parker89
+    source: housingwire
+    confidence: high
   - round: Series A
     date: 2022-01-27
     amount_usd_m: 30
     leads:
       - andreessen-horowitz
-    investors: []
-    source: business-wire-2022-01
-    confidence: medium
+    investors:
+      - zigg-capital
+      - conversion-capital
+      - bain-capital-ventures
+    source: techcrunch-2022-01
+    confidence: high
 sources:
   vesta-com:
     url: https://www.vesta.com/
@@ -80,13 +94,13 @@ sources:
     publisher: Vesta
     kind: company
     retrieved: 2026-11-18
-  business-wire-2022-01:
-    url: https://news.google.com/rss/search?q=Vesta+mortgage+origination+raises
-    title: Vesta Raises $30 Million Series A, Led by Andreessen Horowitz
-    publisher: Business Wire
+  techcrunch-2022-01:
+    url: https://techcrunch.com/2022/01/27/vesta-closes-on-30m-in-an-a16z-led-series-a-to-build-a-new-kind-of-mortgage-infrastructure
+    title: Vesta closes on $30M in an a16z-led Series A to build a new kind of mortgage infrastructure
+    publisher: TechCrunch
     kind: press
     published: 2022-01-27
-    retrieved: 2026-11-18
+    retrieved: 2026-11-29
   housingwire:
     url: https://housingwire.com/articles/vesta-raises-30-million-series-b-ai-loan-origination-system
     title: https://housingwire.com/articles/vesta-raises-30-million-series-b-ai-loan-origination-system

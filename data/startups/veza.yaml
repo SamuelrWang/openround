@@ -13,7 +13,13 @@ tags:
   - access
 founded: 2020
 hq: Los Gatos
-stage: Series D+
+stage: Acquired
+status: acquired
+exit:
+  date: 2026-03-02
+  note: Acquired by ServiceNow; the ServiceNow press release says the acquisition closed on March 2, 2026
+  source: servicenow-veza
+  confidence: high
 logo:
   file: logos/startups/veza.png
   source_url: https://veza.com/wp-content/uploads/2024/02/cropped-veza-cropped-rounded-192x192.png
@@ -34,6 +40,8 @@ found_via:
     url: https://www.accel.com/companies
     retrieved: 2026-11-17
 review:
+  - "alt: Series D investors += atlassian-ventures, snowflake-ventures, workday-ventures; leads = [] (old source: https://news.google.com/rss/search?q=Veza+identity+security+raises). SecurityWeek page names none of the three and says NEA led."
+  - "note: Other 2023-08-10 round label not stated by TechCrunch; $415M valuation reported there without pre/post, left off. (https://techcrunch.com/2023/08/10/identity-management-platform-veza-secures-15m-from-capital-one-and-servicenow)"
   - "note: SecurityWeek headline 2025-12-03: ServiceNow to acquire Veza in reported $1B deal; completion not confirmed here. (https://news.google.com/rss/search?q=Veza+identity+security+raises)"
   - "note: $808M valuation stated, pre/post not seen. CNBC headline: Atlassian, Snowflake and Workday betting on Veza; lead not seen. (https://news.google.com/rss/search?q=Veza+identity+security+raises)"
   - "note: Veza page says work began in early 2020 but gives no founding date; founded year left out. (https://veza.com/company/)"
@@ -71,12 +79,9 @@ rounds:
   - round: Series D
     date: 2025-04-28
     amount_usd_m: 108
-    leads: []
-    investors:
-      - atlassian-ventures
-      - snowflake-ventures
-      - workday-ventures
+    leads:
       - nea
+    investors:
       - accel
       - gv
       - true-ventures
@@ -84,17 +89,17 @@ rounds:
       - ballistic-ventures
       - jp-morgan
       - blackstone-innovations-investments
-    source: business-wire
-    confidence: medium
+    source: securityweek-2025-04
+    confidence: high
   - round: Other
     date: 2023-08-10
     amount_usd_m: 15
-    leads: []
-    investors:
+    leads:
       - capital-one-ventures
       - servicenow-ventures-2
-    source: business-wire
-    confidence: medium
+    investors: []
+    source: techcrunch-2023-08
+    confidence: high
 sources:
   veza-com:
     url: https://veza.com/
@@ -108,12 +113,19 @@ sources:
     publisher: Veza
     kind: company
     retrieved: 2026-11-18
-  business-wire:
-    url: https://news.google.com/rss/search?q=Veza+identity+security+raises
-    title: Veza Raises $108 Million in Series D at $808 Million Valuation
-    publisher: Business Wire
+  techcrunch-2023-08:
+    url: https://techcrunch.com/2023/08/10/identity-management-platform-veza-secures-15m-from-capital-one-and-servicenow
+    title: Identity management platform Veza secures $15M from Capital One and ServiceNow
+    publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-18
+    published: 2023-08-10
+    retrieved: 2026-11-29
+  servicenow-veza:
+    url: https://newsroom.servicenow.com/press-releases/details/2025/ServiceNow-to-Expand-Security-Portfolio-With-Acquisition-of-Vezas-Leading-AI-native-Identity-Security-Platform/default.aspx
+    title: ServiceNow to Expand Security Portfolio With Acquisition of Veza's Leading AI-native Identity Security Platform
+    publisher: ServiceNow
+    kind: company
+    retrieved: 2026-11-29
   business-wire-2:
     url: https://www.businesswire.com/news/home/20241030779454/en
     title: https://www.businesswire.com/news/home/20241030779454/en
