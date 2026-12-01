@@ -2,6 +2,7 @@ import { Briefcase, ExternalLink, Globe, Inbox } from "lucide-react";
 import { byRank, getCategories, getInvestor, getInvestorProfiles, getPeople, latestRounds, getPerson, getStartup, getStartups, startupsIn, summarize } from "@/data";
 import { SearchBox } from "@/design/search";
 import { ConnectCard, CopyCode } from "@/design/connect";
+import { AccountKey } from "@/design/account-key";
 import { mcpSnippets } from "@/mcp/snippets";
 import { Suspense } from "react";
 import { CategoryExplorer, PortfolioTable, StartupTable } from "@/design/tracker-table";
@@ -68,6 +69,20 @@ export async function Tracker() {
           </Stack>
         </Specimen>
       </Grid>
+      <Grid min="lg">
+        <Specimen name="AccountKey · no key yet (/connect)">
+          <AccountKey prefix={null} lastUsed={null} />
+        </Specimen>
+        <Specimen name="AccountKey · key just made: shown once, snippets carry it">
+          <AccountKey prefix="ork_demo00" lastUsed={null} demoKey="ork_demo00ExampleKeyNotReal000000" />
+        </Specimen>
+      </Grid>
+      <Specimen name="Button plain · same-tab link, never prefetched (sign in, sign out, checkout)">
+        <Row gap={2}>
+          <Button plain variant="primary" href="#">Continue with GitHub</Button>
+          <Button plain href="#">Continue with Google</Button>
+        </Row>
+      </Specimen>
       <Specimen name="NeedsInfo · core facts missing (complete pages render nothing)">
         <Row gap={2}>
           <NeedsInfo show />

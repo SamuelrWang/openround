@@ -26,6 +26,12 @@ Flow: browse (`list_categories`) → filter (`list_startups`, `list_rounds`, `li
 | `get_person` | One person; sections: profile, companies, experience, education, affiliations, deals, cofounders, coinvestors, media, sources |
 | `how_to_contribute` | The agent contribution guide, also served at [`/contribute.md`](src/mcp/contribute-guide.ts) and as an MCP resource |
 
+### Paid access (off until switched on)
+
+With `MCP_PAYWALL=on`, every tool call needs an account key: 75 free calls per account (lifetime), then $7/month (fair-use cap 10,000 calls a month). `initialize` and `tools/list` stay open. Sign in, keys and billing live at `/connect`; code in `src/paywall/` (gate in `gate.ts`, Supabase / Auth / Stripe in `server.ts`), tables in the `openround` Supabase project's private `paywall` schema (migration `mcp_paywall`). Keys are stored as SHA-256 hashes only. Agents send the key as `Authorization: Bearer ork_…` (or `?key=`); `/connect` shows ready-made snippets.
+
+Setup: Supabase dashboard → Authentication → Providers: enable GitHub and Google, and add `<site>/api/auth/callback` to the redirect URLs. Stripe: a $7/month recurring price, a webhook to `<site>/api/billing/webhook` for `checkout.session.completed` and `customer.subscription.*`, and the customer portal turned on. Env: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID`, `STRIPE_WEBHOOK_SECRET`, optional `PAYWALL_SESSION_SECRET`, then `MCP_PAYWALL=on`. Tests: `npm run test:paywall`.
+
 Money is US$ millions, missing fields are unknown, and every fact carries its source URL. The public endpoint comes from `NEXT_PUBLIC_SITE_URL` (`src/config.ts`); replace `https://openround.example` below with it, or `http://localhost:3000` in dev.
 
 ```bash
@@ -77,6 +83,7 @@ npm run dev            # next dev; pages, search and downloads re-read data/ whe
 npm run build          # data:check, then next build (bad data fails the build)
 npm run data:schemas   # rewrite schemas/ after changing src/data/files.ts
 npm run test:mcp       # call every MCP tool against data/
+npm run test:paywall   # MCP paywall gate, sessions, Stripe signatures (no network)
 npm run collect:roles | collect:news | collect:formd | collect:yc | collect:logos
 ```
 

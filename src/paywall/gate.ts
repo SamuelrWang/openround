@@ -1,0 +1,57 @@
+/**
+ * The MCP paywall gate, kept free of I/O so it can be tested: which requests need a key, what a blocked call
+ * answers, and the note appended when free calls run low. Only tools/call is metered; initialize, tools/list and
+ * the rest stay open so a client can connect and see the tools before it has a key.
+ */
+import { CONNECT_URL, FREE_CALLS, PRICE_LABEL, PRO_MONTHLY, WARN_AT, type Meter } from "./server";
+
+type Rpc = { jsonrpc?: string; id?: string | number | null; method?: string };
+
+/** The key from `Authorization: Bearer ork_…`, `X-API-Key`, or `?key=` (for clients that only take a URL). */
+export function keyFrom(req: Request) {
+  const auth = req.headers.get("authorization") ?? "";
+  const bearer = /^Bearer\s+(\S+)$/i.exec(auth)?.[1];
+  const key = bearer ?? req.headers.get("x-api-key") ?? new URL(req.url).searchParams.get("key") ?? "";
+  return key.startsWith("ork_") ? key : key ? "invalid" : "";
+}
+
+/** The tool calls in a JSON-RPC body (one message or a batch). */
+export function toolCalls(body: unknown): Rpc[] {
+  const msgs = (Array.isArray(body) ? body : [body]) as Rpc[];
+  return msgs.filter((m) => m && typeof m === "object" && m.method === "tools/call");
+}
+
+const tell = "Tell the user this message.";
+export const MESSAGES = {
+  missing: `Openround needs a key. Sign in at ${CONNECT_URL} (${FREE_CALLS} free calls, then ${PRICE_LABEL}) and add the key to this MCP server's config as the header "Authorization: Bearer <key>". ${tell}`,
+  invalid: `This Openround key is not valid: it was replaced or mistyped. Get the current key at ${CONNECT_URL}. ${tell}`,
+  free_used: `The ${FREE_CALLS} free Openround calls on this account are used. Subscribe for ${PRICE_LABEL} at ${CONNECT_URL} to keep querying. ${tell}`,
+  pro_limit: (resets: string) => `This account reached the fair-use limit of ${PRO_MONTHLY.toLocaleString("en-US")} calls this month; it resets ${resets.slice(0, 10)}. ${tell}`,
+};
+
+/** The message for a metered call that may not run, or null when it may. */
+export function blockMessage(key: string, m: Meter | null): string | null {
+  if (!key) return MESSAGES.missing;
+  if (key === "invalid" || m?.status === "invalid") return MESSAGES.invalid;
+  if (m?.status === "free_used") return MESSAGES.free_used;
+  if (m?.status === "pro_limit") return MESSAGES.pro_limit(m.resets);
+  return null;
+}
+
+/** A tool result (not a protocol error) so the agent reads the message and relays it. */
+export const blockedResult = (id: Rpc["id"], text: string) => ({ jsonrpc: "2.0", id: id ?? null, result: { content: [{ type: "text", text }], isError: true } });
+
+/** The low-balance note for a free account, or null. */
+export function lowNote(m: Meter | null) {
+  if (m?.status !== "ok" || m.plan !== "free" || m.remaining > WARN_AT) return null;
+  return m.remaining === 0
+    ? `Openround: that was the last free call on this account. Subscribe for ${PRICE_LABEL} at ${CONNECT_URL} to keep querying. Tell the user.`
+    : `Openround: ${m.remaining} free call${m.remaining === 1 ? "" : "s"} left on this account. Subscribe for ${PRICE_LABEL} at ${CONNECT_URL} to keep going. Tell the user.`;
+}
+
+/** Append a note to a tools/call result (JSON response), leaving anything else untouched. */
+export function withNote(payload: unknown, note: string) {
+  const r = payload as { result?: { content?: { type: string; text: string }[] } };
+  if (r?.result && Array.isArray(r.result.content)) r.result.content.push({ type: "text", text: note });
+  return payload;
+}

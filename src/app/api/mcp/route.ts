@@ -1,9 +1,13 @@
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { createServer } from "@/mcp/tools";
+import { blockedResult, blockMessage, keyFrom, lowNote, toolCalls, withNote } from "@/paywall/gate";
+import { meter, paywallOn, type Meter } from "@/paywall/server";
 
 /**
- * The read-only MCP server: streamable HTTP, stateless (no sessions), JSON responses. Public data, so no
- * auth; a per-IP rate limit keeps one client from hogging it. Tools live in src/mcp/tools.ts.
+ * The read-only MCP server: streamable HTTP, stateless (no sessions), JSON responses. A per-IP rate limit keeps
+ * one client from hogging it. Tools live in src/mcp/tools.ts. With MCP_PAYWALL=on every tool call needs an
+ * account key and is metered (src/paywall: 75 free calls per account, then a subscription); handshakes and
+ * tools/list stay open so clients can connect first.
  */
 
 /** Requests per IP per window. In memory, so per server instance: a soft guard, not a quota. */
@@ -29,7 +33,7 @@ const ipOf = (req: Request) => req.headers.get("x-forwarded-for")?.split(",")[0]
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Session-Id, Mcp-Protocol-Version, Last-Event-ID",
+  "Access-Control-Allow-Headers": "Content-Type, Accept, Authorization, X-API-Key, Mcp-Session-Id, Mcp-Protocol-Version, Last-Event-ID",
   "Access-Control-Expose-Headers": "Mcp-Session-Id, Mcp-Protocol-Version",
 };
 
@@ -40,6 +44,36 @@ export async function POST(req: Request) {
   const wait = rateLimited(ipOf(req));
   if (wait) return rpcError(429, -32000, `Rate limit: ${LIMIT} requests per minute. Retry in ${wait}s.`, { "Retry-After": String(wait) });
 
+  // Metering: read the body once, decide, then hand the transport a fresh request with the same body.
+  let note: string | null = null;
+  if (paywallOn()) {
+    const raw = await req.text();
+    let body: unknown;
+    try {
+      body = JSON.parse(raw);
+    } catch {
+      return rpcError(400, -32700, "Parse error");
+    }
+    const calls = toolCalls(body);
+    if (calls.length) {
+      if (Array.isArray(body)) return rpcError(400, -32600, "Batched tool calls are not supported. Send one tools/call per request.");
+      const key = keyFrom(req);
+      let m: Meter | null = null;
+      if (key && key !== "invalid") {
+        try {
+          m = await meter(key);
+        } catch (e) {
+          // Billing store unreachable: serve the call (the data is public anyway) rather than fail the user.
+          console.error(e);
+        }
+      }
+      const blocked = blockMessage(key, m);
+      if (blocked) return Response.json(blockedResult(calls[0].id, blocked), { headers: CORS });
+      note = lowNote(m);
+    }
+    req = new Request(req.url, { method: "POST", headers: req.headers, body: raw });
+  }
+
   const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
   const server = createServer();
   await server.connect(transport);
@@ -47,6 +81,10 @@ export async function POST(req: Request) {
     const res = await transport.handleRequest(req);
     const headers = new Headers(res.headers);
     for (const [k, v] of Object.entries(CORS)) headers.set(k, v);
+    if (note && res.status === 200 && headers.get("content-type")?.includes("application/json")) {
+      headers.delete("content-length");
+      return new Response(JSON.stringify(withNote(await res.json(), note)), { status: 200, headers });
+    }
     return new Response(res.body, { status: res.status, headers });
   } finally {
     // JSON responses are complete once handleRequest returns.
