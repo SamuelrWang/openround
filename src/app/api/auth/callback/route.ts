@@ -5,12 +5,12 @@ import { cookieOptions, exchangeCode, PKCE_COOKIE, sealSession, SESSION_COOKIE, 
 export async function GET(req: NextRequest) {
   const code = req.nextUrl.searchParams.get("code");
   const verifier = req.cookies.get(PKCE_COOKIE)?.value;
-  const fail = NextResponse.redirect(new URL("/connect?error=signin", req.url));
+  const fail = NextResponse.redirect(new URL("/profile?error=signin", req.url));
   if (!code || !verifier) return fail;
   try {
     const user = await exchangeCode(code, verifier);
     await upsertAccount(user.id, user.email);
-    const res = NextResponse.redirect(new URL("/connect", req.url));
+    const res = NextResponse.redirect(new URL("/profile", req.url));
     res.cookies.set(SESSION_COOKIE, sealSession(user), cookieOptions(SESSION_MAX_AGE));
     res.cookies.delete(PKCE_COOKIE);
     return res;

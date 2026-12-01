@@ -1,19 +1,22 @@
 import { Eye, Pencil } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { SavedLists } from "@/design/saved-lists";
 import { SectionHead } from "@/design/ui-page";
-import { Button, Page, Pill } from "@/design/ui";
+import { Button, Page, Pill, Skeleton } from "@/design/ui";
 import { getMockProfile, ME } from "../_profile/mock-profile";
+import { McpAccess } from "../_profile/mcp-access";
 import { ProfileBody, ProfileHead } from "../_profile/public-profile";
 
 export const metadata: Metadata = { title: "Profile" };
 
 /**
  * Your profile: the public half exactly as visitors see it (MOCK person: no auth yet), then your saved
- * companies, investors and roles (real, from this browser's store in src/saved).
+ * companies, investors and roles (real, from this browser's store in src/saved). MCP access (real: sign in, key,
+ * calls left, billing) sits between them.
  */
-export default async function ProfilePage() {
+export default async function ProfilePage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const me = getMockProfile(ME);
   if (!me) notFound();
   return (
@@ -29,6 +32,11 @@ export default async function ProfilePage() {
         }
       />
       <ProfileBody p={me} />
+
+      <SectionHead title="MCP access" />
+      <Suspense fallback={<Skeleton width="lg" />}>
+        <McpAccess searchParams={searchParams} />
+      </Suspense>
 
       <SectionHead title="Saved" end={<Pill tone="ink" dot>On this device</Pill>} />
       <SavedLists />

@@ -18,7 +18,8 @@ export const PRO_MONTHLY = 10_000;
 /** Answers start saying how many free calls are left from here down. */
 export const WARN_AT = 15;
 export const PRICE_LABEL = "$7/month";
-export const CONNECT_URL = `${SITE_URL}/connect`;
+/** Where accounts, keys and billing live: the profile page. */
+export const CONNECT_URL = `${SITE_URL}/profile`;
 
 const env = () => ({
   url: (process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(/\/$/, ""),
