@@ -44,7 +44,7 @@ Editors that support the YAML language server pick up the schema from each file'
 The tracker covers startups people in the industry would want to follow, not every company that exists. A startup is included only if **all** of these hold:
 
 1. **Private, independent and operating.** Companies that are acquired, listed or shut down stay in the data with `status` and `exit`, and drop out of the active tables.
-2. **Founded in 2016 or later.** With no sourced founding year, a top-accelerator batch year counts (YC "Winter 2025" = 2025), stored as `founded` with `founded_basis: accelerator_batch` and the program page as its source. It never replaces a directly sourced year; a batch before 2016 means pre-2016.
+2. **Founded in 2016 or later.** With no sourced founding year, a top-accelerator batch year counts (YC "Winter 2025" = 2025), stored as `founded` with `founded_basis: accelerator_batch` and the program page as its source. It never replaces a directly sourced year; a batch before 2016 means pre-2016. Failing both, the year of incorporation counts (`founded_basis: incorporation`, source = registry or SEC filing), else the year of the earliest dated public mention (`founded_basis: first_mention`, source = that page).
 3. **Builds a product**, not services, consulting or an agency.
 4. **At least one public source confirms a funding round**, or a top-accelerator program page lists the company (the program counts as backing).
 

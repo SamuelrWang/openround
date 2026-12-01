@@ -6,7 +6,9 @@
  *      counts as the sourced round too (no later round needed), with the program page as the source.
  *   c  coverage by a recognised outlet, as the publisher of one of its sources
  * Founding year: a sourced `founded`, or (Samuel ruling 2026-11-18) the top-accelerator batch year,
- * recorded as `founded_basis: accelerator_batch` and never overriding a directly sourced year.
+ * recorded as `founded_basis: accelerator_batch` and never overriding a directly sourced year. Failing both,
+ * (Samuel ruling 2026-11-30) the year of incorporation (`founded_basis: incorporation`), else the year of the
+ * earliest dated public mention (`founded_basis: first_mention`).
  */
 import type { InvestorDoc, StartupDoc } from "./files";
 

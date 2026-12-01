@@ -50,7 +50,7 @@ The file name is the id and the URL slug. Ids never change. Portfolios, co-inves
 
 All of:
 1. Private, independent and operating (acquired, listed or shut-down companies stay with ´status´ and ´exit´).
-2. Founded in 2016 or later. With no sourced founding year, a top-accelerator batch year counts (YC "Winter 2025" = 2025), stored as ´founded´ + ´founded_basis: accelerator_batch´ with the program page in ´field_sources.founded´. Never override a directly sourced year.
+2. Founded in 2016 or later. With no sourced founding year, a top-accelerator batch year counts (YC "Winter 2025" = 2025), stored as ´founded´ + ´founded_basis: accelerator_batch´ with the program page in ´field_sources.founded´. Never override a directly sourced year. Failing that, the incorporation year (´founded_basis: incorporation´), else the year of the earliest dated public mention (´founded_basis: first_mention´), each with that page as source.
 3. Builds a product, not services, consulting or an agency.
 4. At least one public source confirms a funding round, or a top-accelerator program page lists the company.
 

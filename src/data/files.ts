@@ -115,7 +115,7 @@ export const StartupFile = z.strictObject({
   category: slug.describe("Primary category id from data/categories.yaml"),
   tags: z.array(z.string().regex(/^[a-z0-9 &+.-]+$/)).default([]),
   founded: z.number().int().min(1900).max(2100).optional(),
-  founded_basis: z.enum(["accelerator_batch"]).optional().describe("Set when founded is the top-accelerator batch year (Samuel ruling 2026-11-18); its source is the program page in field_sources.founded"),
+  founded_basis: z.enum(["accelerator_batch", "incorporation", "first_mention"]).optional().describe("Set when founded is not a directly stated founding year: accelerator_batch = top-accelerator batch year (Samuel ruling 2026-11-18, source = program page); incorporation = year of incorporation from a registry or SEC filing; first_mention = year of the earliest dated public mention found (Samuel ruling 2026-11-30). Source in field_sources.founded"),
   hq: z.string().optional(),
   stage: z.enum(STARTUP_STAGES).optional().describe("Required for tracked"),
   logo,
