@@ -4,19 +4,25 @@
  * SDKs. Tables sit in the unexposed `paywall` schema; only the service role may call the functions that touch
  * them (migration `mcp_paywall`).
  *
- * Plan (Samuel 2026-12-01): an account is required; every tool call counts; one lifetime allowance of
- * FREE_CALLS, then a subscription with unlimited calls. Pages and downloads stay free; only the MCP server is metered.
+ * Plan (Samuel 2026-12-01): an account is required; every tool call counts. Free accounts get FREE_FIRST_DAY calls
+ * in the 24 hours after their first call, then FREE_DAILY per UTC day; a subscription gives unlimited calls. The data
+ * is open on GitHub anyway, so the free tier is a daily taste, the subscription is for real use. Pages and downloads
+ * stay free; only the MCP server is metered (migration `mcp_paywall_daily_free_allowance`).
  *
  * Off unless MCP_PAYWALL=on and the Supabase keys are set, so dev and tests run the open server.
  */
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { SITE_URL } from "@/config";
 
-export const FREE_CALLS = 75;
+/** Free calls in the first 24 hours after an account's first call. */
+export const FREE_FIRST_DAY = 75;
+/** Free calls per UTC day after that. */
+export const FREE_DAILY = 25;
+export const FREE_LABEL = `${FREE_FIRST_DAY} free MCP calls on day one, then ${FREE_DAILY} a day`;
 /** Monthly cap for subscribers; 0 = unlimited (Samuel 2026-12-01: Pro is full, unlimited MCP access). The per-IP rate limit in the route still applies. */
 export const PRO_MONTHLY = 0;
-/** Answers start saying how many free calls are left from here down. */
-export const WARN_AT = 15;
+/** Answers start saying how many of today's free calls are left from here down. */
+export const WARN_AT = 5;
 export const PRICE_LABEL = "$7/month";
 /** Where accounts, keys and billing live: the profile page. */
 export const CONNECT_URL = `${SITE_URL}/profile`;
@@ -58,13 +64,13 @@ async function rpc<T>(fn: string, args: Record<string, unknown>): Promise<T> {
 }
 
 export type Meter =
-  | { status: "ok"; plan: "free"; remaining: number }
+  | { status: "ok"; plan: "free"; remaining: number; limit: number; resets: string }
   | { status: "ok"; plan: "pro"; remaining: number | null }
-  | { status: "free_used"; plan: "free"; used: number }
+  | { status: "free_used"; plan: "free"; used: number; limit: number; resets: string }
   | { status: "pro_limit"; plan: "pro"; resets: string }
   | { status: "invalid" };
 
-export const meter = (key: string) => rpc<Meter>("mcp_meter", { p_hash: hashKey(key), p_free: FREE_CALLS, p_pro: PRO_MONTHLY });
+export const meter = (key: string) => rpc<Meter>("mcp_meter", { p_hash: hashKey(key), p_first: FREE_FIRST_DAY, p_daily: FREE_DAILY, p_pro: PRO_MONTHLY });
 
 export const upsertAccount = (id: string, email: string) => rpc<null>("mcp_account_upsert", { p_id: id, p_email: email });
 
@@ -77,7 +83,13 @@ export async function createKey(account: string) {
 
 export type AccountStatus = {
   email: string;
+  /** Lifetime tool calls. */
   calls_used: number;
+  /** Free plan today: calls used, the day's limit, when it resets (null before the first call), and whether it is day one. */
+  day_calls: number;
+  day_limit: number;
+  day_resets: string | null;
+  first_day: boolean;
   pro: boolean;
   period_calls: number;
   period_start: string | null;
@@ -89,7 +101,7 @@ export type AccountStatus = {
   key_prefix: string | null;
   key_last_used: string | null;
 };
-export const accountStatus = (id: string) => rpc<AccountStatus | null>("mcp_account_status", { p_account: id });
+export const accountStatus = (id: string) => rpc<AccountStatus | null>("mcp_account_status", { p_account: id, p_first: FREE_FIRST_DAY, p_daily: FREE_DAILY });
 export const accountCustomer = (id: string) => rpc<string | null>("mcp_account_customer", { p_account: id });
 export const linkCustomer = (account: string, customer: string, subscription: string) => rpc<null>("mcp_link_customer", { p_account: account, p_customer: customer, p_subscription: subscription });
 /** Mirror a Stripe subscription onto the account: Pro while active or trialing. */

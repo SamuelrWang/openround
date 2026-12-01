@@ -6,7 +6,7 @@ import { meter, paywallOn, type Meter } from "@/paywall/server";
 /**
  * The read-only MCP server: streamable HTTP, stateless (no sessions), JSON responses. A per-IP rate limit keeps
  * one client from hogging it. Tools live in src/mcp/tools.ts. With MCP_PAYWALL=on every tool call needs an
- * account key and is metered (src/paywall: 75 free calls per account, then a subscription); handshakes and
+ * account key and is metered (src/paywall: 75 free calls on day one, then 25 a day, or unlimited with a subscription); handshakes and
  * tools/list stay open so clients can connect first.
  */
 

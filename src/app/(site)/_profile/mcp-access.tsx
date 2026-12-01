@@ -1,9 +1,10 @@
 import { CreditCard, KeyRound, LogOut, Sparkles } from "lucide-react";
 import { cookies } from "next/headers";
 import { AccountKey } from "@/design/account-key";
+import { untilText } from "@/paywall/gate";
 import { Card, CardHead } from "@/design/ui-page";
 import { Button, EmptyState, Pill, Row, Stack, Text } from "@/design/ui";
-import { accountsReady, accountStatus, billingReady, FREE_CALLS, openSession, PRICE_LABEL, SESSION_COOKIE, type AccountStatus } from "@/paywall/server";
+import { accountsReady, accountStatus, billingReady, FREE_LABEL, openSession, PRICE_LABEL, SESSION_COOKIE, type AccountStatus } from "@/paywall/server";
 
 const ERRORS: Record<string, string> = { signin: "Sign-in did not finish. Try again.", billing: "Billing could not open. Try again." };
 
@@ -21,7 +22,7 @@ export async function McpAccess({ searchParams }: { searchParams: Promise<Record
   if (!user)
     return (
       <Card>
-        <CardHead title="Connect your agent" sub={`${FREE_CALLS} free MCP calls, then ${PRICE_LABEL}`} />
+        <CardHead title="Connect your agent" sub={`${FREE_LABEL}, or unlimited for ${PRICE_LABEL}`} />
         <Row gap={2} wrap>
           <Button plain variant="primary" href="/api/auth/login?provider=github">Continue with GitHub</Button>
           <Button plain href="/api/auth/login?provider=google">Continue with Google</Button>
@@ -52,7 +53,9 @@ const date = (iso: string) => new Date(iso).toLocaleDateString("en-US", { month:
 function PlanCard({ st, subscribed }: { st: AccountStatus | null; subscribed: boolean }) {
   const billing = billingReady();
   const pro = !!st?.pro;
-  const left = Math.max(0, FREE_CALLS - (st?.calls_used ?? 0));
+  const limit = st?.day_limit ?? 0;
+  const left = Math.max(0, limit - (st?.day_calls ?? 0));
+  const resets = st?.day_resets ? ` · resets ${untilText(st.day_resets)}` : "";
   const manage = billing && st?.has_customer && <Button plain icon={CreditCard} href="/api/billing/portal">Manage billing</Button>;
   if (pro) {
     const when = st?.period_end ? (st.cancel_at_period_end ? ` · ends ${date(st.period_end)}` : ` · renews ${date(st.period_end)}`) : "";
@@ -69,7 +72,7 @@ function PlanCard({ st, subscribed }: { st: AccountStatus | null; subscribed: bo
     <Card>
       <CardHead
         title="Free"
-        sub={`${ended}${left} of ${FREE_CALLS} free MCP calls left`}
+        sub={`${ended}${left} of ${limit} free MCP calls left ${st?.first_day ? "on day one" : "today"}${resets}`}
         end={
           <>
             {manage}
@@ -78,7 +81,7 @@ function PlanCard({ st, subscribed }: { st: AccountStatus | null; subscribed: bo
         }
       />
       {subscribed && <Text size="small" tone="muted">Payment received. Pro turns on within a minute; reload to see it.</Text>}
-      {billing && <Text size="small" tone="muted">Pro: unlimited MCP access.</Text>}
+      <Text size="small" tone="muted">{FREE_LABEL}{billing ? ". Pro: unlimited." : ""}</Text>
     </Card>
   );
 }

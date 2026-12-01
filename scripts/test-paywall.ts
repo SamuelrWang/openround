@@ -41,19 +41,31 @@ test("block messages: missing, invalid, used up, monthly limit; ok passes", () =
   assert.match(gate.blockMessage("", null)!, /needs a key/);
   assert.match(gate.blockMessage("invalid", null)!, /not valid/);
   assert.match(gate.blockMessage("ork_x", { status: "invalid" })!, /not valid/);
-  assert.match(gate.blockMessage("ork_x", { status: "free_used", plan: "free", used: server.FREE_CALLS })!, new RegExp(`${server.FREE_CALLS} free`));
+  const soon = new Date(Date.now() + 3 * 3600e3 + 20 * 60e3 - 1000).toISOString();
+  const used = gate.blockMessage("ork_x", { status: "free_used", plan: "free", used: server.FREE_FIRST_DAY, limit: server.FREE_FIRST_DAY, resets: soon })!;
+  assert.match(used, new RegExp(`${server.FREE_FIRST_DAY} free`));
+  assert.match(used, new RegExp(`${server.FREE_DAILY} more in 3h 20m`));
   assert.match(gate.blockMessage("ork_x", { status: "pro_limit", plan: "pro", resets: "2027-01-01T00:00:00Z" })!, /resets 2027-01-01/);
-  assert.equal(gate.blockMessage("ork_x", { status: "ok", plan: "free", remaining: 3 }), null);
+  assert.equal(gate.blockMessage("ork_x", { status: "ok", plan: "free", remaining: 3, limit: 25, resets: soon }), null);
   assert.equal(gate.blockMessage("ork_x", null), null, "store unreachable: serve, do not block");
 });
 
 test("low-balance note from WARN_AT down, free plan only", () => {
-  assert.equal(gate.lowNote({ status: "ok", plan: "free", remaining: server.WARN_AT + 1 }), null);
-  assert.match(gate.lowNote({ status: "ok", plan: "free", remaining: server.WARN_AT })!, new RegExp(`${server.WARN_AT} free calls left`));
-  assert.match(gate.lowNote({ status: "ok", plan: "free", remaining: 0 })!, /last free call/);
+  const free = (remaining: number) => ({ status: "ok" as const, plan: "free" as const, remaining, limit: server.FREE_DAILY, resets: new Date(Date.now() + 90 * 60e3).toISOString() });
+  assert.equal(gate.lowNote(free(server.WARN_AT + 1)), null);
+  assert.match(gate.lowNote(free(server.WARN_AT))!, new RegExp(`${server.WARN_AT} free calls left today`));
+  assert.match(gate.lowNote(free(0))!, /last free call for today/);
   assert.equal(gate.lowNote({ status: "ok", plan: "pro", remaining: 3 }), null);
   const out = gate.withNote({ jsonrpc: "2.0", id: 1, result: { content: [{ type: "text", text: "{}" }] } }, "note") as { result: { content: { text: string }[] } };
   assert.deepEqual(out.result.content.map((c) => c.text), ["{}", "note"]);
+});
+
+test("reset times read as hours and minutes", () => {
+  const now = Date.parse("2026-12-01T20:00:00Z");
+  assert.equal(gate.untilText("2026-12-02T00:00:00Z", now), "in 4h");
+  assert.equal(gate.untilText("2026-12-01T23:05:00Z", now), "in 3h 5m");
+  assert.equal(gate.untilText("2026-12-01T20:00:30Z", now), "in 1m");
+  assert.equal(gate.untilText("2026-12-01T19:00:00Z", now), "in 1m", "past resets never read as negative");
 });
 
 test("Stripe webhook signatures: valid, tampered, stale", () => {

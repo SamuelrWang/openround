@@ -3,7 +3,7 @@
  * answers, and the note appended when free calls run low. Only tools/call is metered; initialize, tools/list and
  * the rest stay open so a client can connect and see the tools before it has a key.
  */
-import { CONNECT_URL, FREE_CALLS, PRICE_LABEL, PRO_MONTHLY, WARN_AT, type Meter } from "./server";
+import { CONNECT_URL, FREE_DAILY, FREE_FIRST_DAY, PRICE_LABEL, PRO_MONTHLY, WARN_AT, type Meter } from "./server";
 
 type Rpc = { jsonrpc?: string; id?: string | number | null; method?: string };
 
@@ -22,10 +22,19 @@ export function toolCalls(body: unknown): Rpc[] {
 }
 
 const tell = "Tell the user this message.";
+
+/** "in 3h 20m" until an ISO time (at least "in 1m"). */
+export function untilText(iso: string, now = Date.now()) {
+  const min = Math.max(1, Math.ceil((Date.parse(iso) - now) / 60000));
+  const h = Math.floor(min / 60);
+  return `in ${h ? `${h}h ` : ""}${min % 60 || !h ? `${min % 60}m` : ""}`.trim();
+}
+
 export const MESSAGES = {
-  missing: `Openround needs a key. Sign in at ${CONNECT_URL} (${FREE_CALLS} free calls, then ${PRICE_LABEL}) and add the key to this MCP server's config as the header "Authorization: Bearer <key>". ${tell}`,
+  missing: `Openround needs a key. Sign in at ${CONNECT_URL} (free: ${FREE_FIRST_DAY} calls on day one, then ${FREE_DAILY} a day; ${PRICE_LABEL} for unlimited) and add the key to this MCP server's config as the header "Authorization: Bearer <key>". ${tell}`,
   invalid: `This Openround key is not valid: it was replaced or mistyped. Get the current key at ${CONNECT_URL}. ${tell}`,
-  free_used: `The ${FREE_CALLS} free Openround calls on this account are used. Subscribe for ${PRICE_LABEL} at ${CONNECT_URL} to keep querying. ${tell}`,
+  free_used: (limit: number, resets: string) =>
+    `Today's ${limit} free Openround calls on this account are used; ${FREE_DAILY} more ${untilText(resets)}. For unlimited calls now, subscribe for ${PRICE_LABEL} at ${CONNECT_URL}. ${tell}`,
   // Only reachable if PRO_MONTHLY is set above 0 (today Pro is unlimited).
   pro_limit: (resets: string) => `This account reached its monthly limit of ${PRO_MONTHLY.toLocaleString("en-US")} calls; it resets ${resets.slice(0, 10)}. ${tell}`,
 };
@@ -34,7 +43,7 @@ export const MESSAGES = {
 export function blockMessage(key: string, m: Meter | null): string | null {
   if (!key) return MESSAGES.missing;
   if (key === "invalid" || m?.status === "invalid") return MESSAGES.invalid;
-  if (m?.status === "free_used") return MESSAGES.free_used;
+  if (m?.status === "free_used") return MESSAGES.free_used(m.limit, m.resets);
   if (m?.status === "pro_limit") return MESSAGES.pro_limit(m.resets);
   return null;
 }
@@ -45,9 +54,10 @@ export const blockedResult = (id: Rpc["id"], text: string) => ({ jsonrpc: "2.0",
 /** The low-balance note for a free account, or null. */
 export function lowNote(m: Meter | null) {
   if (m?.status !== "ok" || m.plan !== "free" || m.remaining > WARN_AT) return null;
+  const more = `${FREE_DAILY} more ${untilText(m.resets)}, or unlimited for ${PRICE_LABEL} at ${CONNECT_URL}. Tell the user.`;
   return m.remaining === 0
-    ? `Openround: that was the last free call on this account. Subscribe for ${PRICE_LABEL} at ${CONNECT_URL} to keep querying. Tell the user.`
-    : `Openround: ${m.remaining} free call${m.remaining === 1 ? "" : "s"} left on this account. Subscribe for ${PRICE_LABEL} at ${CONNECT_URL} to keep going. Tell the user.`;
+    ? `Openround: that was the last free call for today. ${more}`
+    : `Openround: ${m.remaining} free call${m.remaining === 1 ? "" : "s"} left today. ${more}`;
 }
 
 /** Append a note to a tools/call result (JSON response), leaving anything else untouched. */
