@@ -10,18 +10,20 @@ An open dataset of startups (profiles, founders, funding rounds and participants
 
 Agents can query the data through a read-only [MCP](https://modelcontextprotocol.io) server at `/api/mcp` (streamable HTTP, stateless, no auth, 120 requests per minute per IP). It reads the same build-time snapshot as the pages; `data/archive/` is never served. Code: `src/app/api/mcp/route.ts` (transport, rate limit) and `src/mcp/tools.ts` (tools).
 
-Flow: browse (`list_categories`) → filter (`list_startups`, `list_rounds`, `list_investors`, `search`) → fetch (`get_startup`, `get_investor`, `get_person`). Lists return compact rows with stable ids and an opaque `next_cursor` (≤50 rows a page); fetches take `sections`; no answer exceeds 60,000 characters (longest lists are halved and flagged `truncated`).
+Flow: browse (`list_categories`) → filter (`list_startups`, `list_rounds`, `list_investors`, `list_roles`, `list_news`, `search`) → fetch (`get_startup`, `get_investor`, `get_person`). Lists return compact rows with stable ids and an opaque `next_cursor` (≤50 rows a page; ≤200 for roles and news); a page that would pass the cap ends early and the cursor resumes there, so paging reaches every row. Keyword filters match whole words (`match: "any"` takes synonyms). Fetches take `sections`; no answer exceeds 60,000 characters.
 
 | Tool | Does |
 | --- | --- |
 | `list_categories` | Every category: id, counts (active, tracked, exited), top tags |
-| `list_startups` | Startups by category, tag, stage, region/HQ, founded range, raised range, investor (or led by), tier, status, open roles, job function, keywords; `fields` adds columns, `sources` adds each fact's URL |
-| `list_rounds` | Rounds by date range, category, round type, investor (or led by), startup, amount; sort by date or amount |
+| `list_startups` | Startups by category, tag, stage, region/HQ, founded range, raised and valuation range, latest-round date, investor (or led by), tier, status, open roles, job function, keywords (relevance-ranked); `fields` adds columns, `sources` adds each fact's URL |
+| `list_rounds` | Rounds by date range, round type, amount, investor (or led by), startup, and the company's category, tag, region/HQ or keywords; sort by date or amount |
+| `list_roles` | Open jobs across startups by function, seniority hint (from the title), title keywords, location, remote, date first seen, and company stage, category, tag, region; first page adds counts by seniority and function |
+| `list_news` | News and media links about startups by kind, date range, headline keywords, and company stage, category, tag, region |
 | `list_investors` | Investors by type, category they back, stage, HQ, reputation tier, portfolio size, name |
 | `search` | Startups, investors and people by name or keyword |
-| `get_startup` | One startup; sections: profile, people, rounds, programs, roles, sources |
-| `get_investor` | One investor; sections: profile, team, stats, portfolio, alumni, sources |
-| `get_person` | One person; sections: profile, companies, experience, education, affiliations, deals, sources |
+| `get_startup` | One startup; sections: profile, people, rounds, programs, roles, news, media, headcount, sources |
+| `get_investor` | One investor; sections: profile, team, stats, portfolio, alumni, media, sources |
+| `get_person` | One person; sections: profile, companies, experience, education, affiliations, deals, cofounders, coinvestors, media, sources |
 | `how_to_contribute` | The agent contribution guide, also served at [`/contribute.md`](src/mcp/contribute-guide.ts) and as an MCP resource |
 
 Money is US$ millions, missing fields are unknown, and every fact carries its source URL. The public endpoint comes from `NEXT_PUBLIC_SITE_URL` (`src/config.ts`); replace `https://openround.example` below with it, or `http://localhost:3000` in dev.

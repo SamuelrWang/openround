@@ -8,10 +8,11 @@ import { test } from "node:test";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { getStartups, getStore } from "../src/data";
+import { regionOf } from "../src/data/regions";
 import { CONTRIBUTE_GUIDE } from "../src/mcp/contribute-guide";
-import { createServer, fit, MAX_CHARS, PAGE } from "../src/mcp/tools";
+import { createServer, fit, MAX_CHARS, NEWS_PAGE, PAGE, ROLE_PAGE, seniorityOf, tokenize } from "../src/mcp/tools";
 
-const TOOLS = ["get_investor", "get_person", "get_startup", "how_to_contribute", "list_categories", "list_investors", "list_rounds", "list_startups", "search"];
+const TOOLS = ["get_investor", "get_person", "get_startup", "how_to_contribute", "list_categories", "list_investors", "list_news", "list_roles", "list_rounds", "list_startups", "search"];
 
 const [a, b] = InMemoryTransport.createLinkedPair();
 await createServer().connect(a);
@@ -26,6 +27,7 @@ async function call(name: string, args: Record<string, unknown> = {}) {
   assert.ok(text.length <= MAX_CHARS, `${name} stays under the response cap (${text.length})`);
   return { error: !!r.isError, text, json: () => JSON.parse(text) as Json };
 }
+const regionOfSlug = (slug: string) => regionOf(startups.find((s) => s.slug === slug)!.hq);
 const isUrl = (u: unknown) => typeof u === "string" && /^https?:\/\//.test(u);
 const sorted = (xs: number[]) => xs.every((x, i) => i === 0 || xs[i - 1] >= x);
 
@@ -35,6 +37,7 @@ const sample = startups.find((s) => s.tier === "tracked" && s.status === "active
 const investor = sample.rounds.flatMap((r) => r.participants).find((p) => p.lead && p.investor.type !== "person")!.investor;
 const person = sample.people[0];
 const hiring = startups.find((s) => s.roles.length > 3)!;
+const covered = startups.find((s) => s.status === "active" && s.news.length > 2);
 
 test("lists every tool, read-only, with a description that teaches the flow", async () => {
   const { tools } = await client.listTools();
@@ -49,6 +52,11 @@ test("lists every tool, read-only, with a description that teaches the flow", as
     const props = t.inputSchema.properties as Json;
     assert.ok(props.cursor && props.limit, `${name} pages by cursor`);
     assert.equal(props.limit.maximum, PAGE.max, `${name} caps the page at ${PAGE.max}`);
+  }
+  for (const [name, max] of [["list_roles", ROLE_PAGE.max], ["list_news", NEWS_PAGE.max]] as const) {
+    const props = tools.find((x) => x.name === name)!.inputSchema.properties as Json;
+    assert.ok(props.cursor, `${name} pages by cursor`);
+    assert.equal(props.limit.maximum, max, `${name} caps the page at ${max}`);
   }
 });
 
@@ -66,7 +74,7 @@ test("list_startups: compact rows by default", async () => {
   assert.ok(r.total >= 1 && r.results.length <= 5);
   for (const row of r.results) {
     assert.ok(row.id && row.name && row.one_liner && row.stage);
-    assert.deepEqual(Object.keys(row).filter((k) => !["id", "name", "one_liner", "stage", "raised_usd_m"].includes(k)), [], "no extra columns unless asked");
+    assert.deepEqual(Object.keys(row).filter((k) => !["id", "name", "one_liner", "stage", "raised_usd_m", "raised_basis"].includes(k)), [], "no extra columns unless asked");
   }
 });
 
@@ -76,7 +84,8 @@ test("list_startups: filters combine and fields add sourced columns", async () =
     assert.equal(row.tier, "tracked");
     assert.equal(row.category, sample.category.slug);
     assert.ok(isUrl(row.sources.profile));
-    if (row.raised_usd_m !== undefined) assert.ok(isUrl(row.sources.raised));
+    // A published total cites its page; a total summed from rounds says so (each round cites its own source).
+    if (row.raised_usd_m !== undefined) assert.ok(isUrl(row.sources.raised) || row.raised_basis === "sum_of_rounds");
     if (row.latest_round) assert.ok(isUrl(row.latest_round.source_url));
   }
   assert.ok(sorted(r.results.map((x: Json) => x.raised_usd_m ?? -1)), "sorted by raised");
@@ -186,6 +195,98 @@ test("search: exact name first, across kinds", async () => {
   assert.ok(i.results.some((x: Json) => x.id === investor.slug));
   const p = (await call("search", { query: person.name, type: "person" })).json();
   assert.equal(p.results[0].id, person.slug);
+});
+
+test("keywords match whole words, any-of widens, relevance ranks", async () => {
+  const all = (await call("list_startups", { query: "sdr", status: "all", fields: ["tags"], limit: 50 })).json();
+  for (const row of all.results) {
+    const words = tokenize([row.name, row.one_liner, ...(row.tags ?? [])].join(" "));
+    const d = startups.find((s) => s.slug === row.id)!;
+    const desc = tokenize(d.description.join(" "));
+    assert.ok([...words, ...desc].some((w) => w === "sdr" || w === "sdrs"), `${row.id} has the word sdr, not just the letters`);
+  }
+  const any = (await call("list_startups", { query: "sdr bdr", match: "any", status: "all", limit: 50 })).json();
+  assert.ok(any.total >= all.total, "any-of finds at least what all-of finds");
+  assert.equal(any.sort, "relevance", "keywords sort by relevance by default");
+  const phrase = (await call("list_startups", { query: '"humanoid robots"', status: "all", limit: 5 })).json();
+  assert.ok(phrase.total >= 0);
+  const robot = (await call("list_startups", { query: "robot", status: "all", fields: ["category"], limit: 50 })).json();
+  assert.ok(robot.total > 0, "4+ letter words match longer forms (robot → robotics)");
+});
+
+test("seniority hint reads the title only", () => {
+  assert.equal(seniorityOf("Software Engineer, New Grad"), "entry");
+  assert.equal(seniorityOf("Software Engineer I"), "entry");
+  assert.equal(seniorityOf("Software Engineer II"), "unspecified");
+  assert.equal(seniorityOf("Associate Product Manager"), "entry");
+  assert.equal(seniorityOf("Senior Software Engineer"), "senior");
+  assert.equal(seniorityOf("Staff / Principal Product Designer"), "senior");
+  assert.equal(seniorityOf("Mechatronics Intern"), "intern");
+  assert.equal(seniorityOf("Software Engineer"), "unspecified");
+});
+
+test("list_roles: job and company filters, big pages, facets, sourced rows", async () => {
+  const r = (await call("list_roles", { stage: ["Series A", "Series B", "Series C"], function: ["Engineering"], limit: ROLE_PAGE.max })).json();
+  assert.ok(r.total > 0 && r.results.length <= ROLE_PAGE.max && r.companies >= 1);
+  assert.ok(r.by_seniority && r.by_function?.Engineering === r.total, "first page carries facets for the whole result");
+  for (const x of r.results) {
+    assert.ok(["Series A", "Series B", "Series C"].includes(x.stage) && x.function === "Engineering");
+    assert.ok(x.title && x.company_id && isUrl(x.url), "every role links its posting");
+  }
+  if (r.next_cursor) {
+    const next = (await call("list_roles", { stage: ["Series A", "Series B", "Series C"], function: ["Engineering"], limit: ROLE_PAGE.max, cursor: r.next_cursor })).json();
+    assert.equal(next.by_seniority, undefined, "facets only on the first page");
+    const seen = new Set(r.results.map((x: Json) => x.url));
+    assert.ok(next.results.every((x: Json) => !seen.has(x.url)), "pages do not overlap");
+  }
+  // Paging reaches every row: pages that would pass the response cap end early and the cursor resumes there.
+  const urls = new Set<string>();
+  let cur: string | undefined;
+  let pages = 0;
+  do {
+    const pg = (await call("list_roles", { stage: ["Series A", "Series B", "Series C"], function: ["Engineering"], limit: ROLE_PAGE.max, cursor: cur })).json();
+    assert.equal(pg.truncated, undefined, "pages end early instead of being cut");
+    for (const x of pg.results ?? []) urls.add(`${x.company_id}|${x.url}|${x.title}|${x.location}`);
+    cur = pg.next_cursor;
+    pages++;
+  } while (cur && pages < 200);
+  assert.equal(urls.size <= r.total && pages > 0, true);
+  assert.equal([...urls].length, r.total, "every role reached by paging");
+  const entry = (await call("list_roles", { seniority: ["entry", "intern"], limit: 50 })).json();
+  for (const x of entry.results ?? []) assert.ok(["entry", "intern"].includes(x.seniority));
+  const one = (await call("list_roles", { startup: hiring.slug, limit: ROLE_PAGE.max })).json();
+  assert.equal(one.total, hiring.status === "active" ? hiring.roles.length : 0);
+  const titled = (await call("list_roles", { query: "engineer", limit: 20 })).json();
+  for (const x of titled.results ?? []) assert.ok(tokenize(x.title).some((w) => w.startsWith("engineer")));
+  assert.ok((await call("list_roles", { startup: "no-such-startup-xyz" })).error);
+});
+
+test("list_news and dossier news, media, headcount", async () => {
+  const r = (await call("list_news", { limit: 30 })).json();
+  const dates = r.results.map((x: Json) => x.date);
+  assert.deepEqual(dates, [...dates].sort().reverse(), "newest first");
+  for (const x of r.results) assert.ok(x.startup_id && x.headline && isUrl(x.url) && ["news", "media"].includes(x.kind));
+  const cat = (await call("list_news", { category: sample.category.slug, kind: "media", limit: 20 })).json();
+  for (const x of cat.results ?? []) assert.equal(x.kind, "media");
+  if (covered) {
+    const d = (await call("get_startup", { id: covered.slug, sections: ["news", "media", "headcount"] })).json();
+    assert.equal(d.news_total, covered.news.length);
+    assert.ok(d.news.length <= 25 && d.news.every((n: Json) => isUrl(n.url)));
+    for (const h of d.headcount ?? []) assert.ok(isUrl(h.source_url));
+    const all = (await call("list_news", { startup: covered.slug, kind: "news", limit: NEWS_PAGE.max })).json();
+    assert.equal(all.total, covered.news.length);
+  }
+});
+
+test("list_rounds: company region and keyword filters", async () => {
+  const r = (await call("list_rounds", { region: "Europe", fields: ["category"], limit: 20 })).json();
+  for (const x of r.results ?? []) assert.equal(regionOfSlug(x.startup_id), "Europe");
+});
+
+test("get_person: cofounders, coinvestors and media sections", async () => {
+  const d = (await call("get_person", { id: person.slug, sections: ["cofounders", "coinvestors", "media"] })).json();
+  assert.deepEqual(d.sections, ["cofounders", "coinvestors", "media"]);
+  for (const m of d.media ?? []) assert.ok(isUrl(m.url));
 });
 
 test("how_to_contribute returns the guide", async () => {
