@@ -26,7 +26,8 @@ export const MESSAGES = {
   missing: `Openround needs a key. Sign in at ${CONNECT_URL} (${FREE_CALLS} free calls, then ${PRICE_LABEL}) and add the key to this MCP server's config as the header "Authorization: Bearer <key>". ${tell}`,
   invalid: `This Openround key is not valid: it was replaced or mistyped. Get the current key at ${CONNECT_URL}. ${tell}`,
   free_used: `The ${FREE_CALLS} free Openround calls on this account are used. Subscribe for ${PRICE_LABEL} at ${CONNECT_URL} to keep querying. ${tell}`,
-  pro_limit: (resets: string) => `This account reached the fair-use limit of ${PRO_MONTHLY.toLocaleString("en-US")} calls this month; it resets ${resets.slice(0, 10)}. ${tell}`,
+  // Only reachable if PRO_MONTHLY is set above 0 (today Pro is unlimited).
+  pro_limit: (resets: string) => `This account reached its monthly limit of ${PRO_MONTHLY.toLocaleString("en-US")} calls; it resets ${resets.slice(0, 10)}. ${tell}`,
 };
 
 /** The message for a metered call that may not run, or null when it may. */

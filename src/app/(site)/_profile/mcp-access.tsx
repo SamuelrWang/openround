@@ -1,14 +1,14 @@
-import { CreditCard, KeyRound, LogOut } from "lucide-react";
+import { CreditCard, KeyRound, LogOut, Sparkles } from "lucide-react";
 import { cookies } from "next/headers";
 import { AccountKey } from "@/design/account-key";
 import { Card, CardHead } from "@/design/ui-page";
 import { Button, EmptyState, Pill, Row, Stack, Text } from "@/design/ui";
-import { accountsReady, accountStatus, billingReady, FREE_CALLS, openSession, PRICE_LABEL, PRO_MONTHLY, SESSION_COOKIE } from "@/paywall/server";
+import { accountsReady, accountStatus, billingReady, FREE_CALLS, openSession, PRICE_LABEL, SESSION_COOKIE, type AccountStatus } from "@/paywall/server";
 
-const ERRORS: Record<string, string> = { signin: "Sign-in did not finish. Try again.", billing: "Checkout could not start. Try again." };
+const ERRORS: Record<string, string> = { signin: "Sign-in did not finish. Try again.", billing: "Billing could not open. Try again." };
 
 /**
- * MCP access on /profile: sign in, calls left, the key, billing. Reads the session cookie, so render it inside
+ * MCP access on /profile: sign in, the plan (calls left, upgrade, billing), the key. Reads the session cookie, so render it inside
  * <Suspense>. Pages and downloads stay free without an account.
  */
 export async function McpAccess({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
@@ -31,34 +31,54 @@ export async function McpAccess({ searchParams }: { searchParams: Promise<Record
     );
 
   const st = await accountStatus(user.id);
-  const pro = !!st?.pro;
-  const used = st?.calls_used ?? 0;
   return (
     <Stack gap={4}>
       <Card>
-        <CardHead
-          title={user.email || "Your account"}
-          sub={pro ? `${(st?.period_calls ?? 0).toLocaleString("en-US")} of ${PRO_MONTHLY.toLocaleString("en-US")} calls this month` : `${Math.max(0, FREE_CALLS - used)} of ${FREE_CALLS} free calls left`}
-          end={
-            <>
-              <Pill tone={pro ? "accent" : "well"}>{pro ? "Subscribed" : "Free"}</Pill>
-              <Button plain variant="ghost" size="sm" icon={LogOut} href="/api/auth/logout">Sign out</Button>
-            </>
-          }
-        />
-        {q.subscribed && !pro && <Text size="small" tone="muted">Payment received. Access turns on within a minute.</Text>}
-        {billingReady() && (
-          <Row gap={2}>
-            {pro ? (
-              <Button plain icon={CreditCard} href="/api/billing/portal">Manage billing</Button>
-            ) : (
-              <Button plain variant={used >= FREE_CALLS ? "primary" : "secondary"} icon={CreditCard} href="/api/billing/checkout">Subscribe · {PRICE_LABEL}</Button>
-            )}
-          </Row>
-        )}
+        <CardHead title={user.email || "Your account"} sub="Signed in" end={<Button plain variant="ghost" size="sm" icon={LogOut} href="/api/auth/logout">Sign out</Button>} />
         {error && <Text size="small" tone="negative">{error}</Text>}
       </Card>
+      <PlanCard st={st} subscribed={!!q.subscribed} />
       <AccountKey prefix={st?.key_prefix ?? null} lastUsed={st?.key_last_used ?? null} />
     </Stack>
+  );
+}
+
+const date = (iso: string) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+
+/**
+ * The plan: Free shows calls left and Upgrade; Pro shows unlimited access, renewal or end date, and Manage
+ * billing (Stripe's portal: cancel, resume, card, invoices). Buttons only when Stripe is configured.
+ */
+function PlanCard({ st, subscribed }: { st: AccountStatus | null; subscribed: boolean }) {
+  const billing = billingReady();
+  const pro = !!st?.pro;
+  const left = Math.max(0, FREE_CALLS - (st?.calls_used ?? 0));
+  const manage = billing && st?.has_customer && <Button plain icon={CreditCard} href="/api/billing/portal">Manage billing</Button>;
+  if (pro) {
+    const when = st?.period_end ? (st.cancel_at_period_end ? ` · ends ${date(st.period_end)}` : ` · renews ${date(st.period_end)}`) : "";
+    return (
+      <Card>
+        <CardHead title="Pro" sub={`Unlimited MCP access · ${PRICE_LABEL}${when}`} end={<>{st?.cancel_at_period_end ? <Pill tone="outline">Cancels at period end</Pill> : <Pill tone="accent">Active</Pill>}{manage}</>} />
+        {st?.sub_status === "past_due" && <Text size="small" tone="negative">Last payment failed. Update the card in Manage billing to keep access.</Text>}
+        <Text size="small" tone="muted">{(st?.period_calls ?? 0).toLocaleString("en-US")} calls this month</Text>
+      </Card>
+    );
+  }
+  const ended = st?.sub_status === "canceled" && st.period_end ? `Pro ended ${date(st.period_end)} · ` : "";
+  return (
+    <Card>
+      <CardHead
+        title="Free"
+        sub={`${ended}${left} of ${FREE_CALLS} free MCP calls left`}
+        end={
+          <>
+            {manage}
+            {billing && <Button plain variant={left === 0 ? "primary" : "secondary"} icon={Sparkles} href="/api/billing/checkout">Upgrade · {PRICE_LABEL}</Button>}
+          </>
+        }
+      />
+      {subscribed && <Text size="small" tone="muted">Payment received. Pro turns on within a minute; reload to see it.</Text>}
+      {billing && <Text size="small" tone="muted">Pro: unlimited MCP access.</Text>}
+    </Card>
   );
 }

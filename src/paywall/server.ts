@@ -5,7 +5,7 @@
  * them (migration `mcp_paywall`).
  *
  * Plan (Samuel 2026-12-01): an account is required; every tool call counts; one lifetime allowance of
- * FREE_CALLS, then a subscription. Pages and downloads stay free; only the MCP server is metered.
+ * FREE_CALLS, then a subscription with unlimited calls. Pages and downloads stay free; only the MCP server is metered.
  *
  * Off unless MCP_PAYWALL=on and the Supabase keys are set, so dev and tests run the open server.
  */
@@ -13,8 +13,8 @@ import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypt
 import { SITE_URL } from "@/config";
 
 export const FREE_CALLS = 75;
-/** Fair-use ceiling for subscribers, per month: stops one runaway bot, never a person. */
-export const PRO_MONTHLY = 10_000;
+/** Monthly cap for subscribers; 0 = unlimited (Samuel 2026-12-01: Pro is full, unlimited MCP access). The per-IP rate limit in the route still applies. */
+export const PRO_MONTHLY = 0;
 /** Answers start saying how many free calls are left from here down. */
 export const WARN_AT = 15;
 export const PRICE_LABEL = "$7/month";
@@ -58,7 +58,8 @@ async function rpc<T>(fn: string, args: Record<string, unknown>): Promise<T> {
 }
 
 export type Meter =
-  | { status: "ok"; plan: "free" | "pro"; remaining: number }
+  | { status: "ok"; plan: "free"; remaining: number }
+  | { status: "ok"; plan: "pro"; remaining: number | null }
   | { status: "free_used"; plan: "free"; used: number }
   | { status: "pro_limit"; plan: "pro"; resets: string }
   | { status: "invalid" };
@@ -74,11 +75,26 @@ export async function createKey(account: string) {
   return k;
 }
 
-export type AccountStatus = { email: string; calls_used: number; pro: boolean; period_calls: number; period_start: string | null; has_customer: boolean; key_prefix: string | null; key_last_used: string | null };
+export type AccountStatus = {
+  email: string;
+  calls_used: number;
+  pro: boolean;
+  period_calls: number;
+  period_start: string | null;
+  has_customer: boolean;
+  /** Stripe subscription status (active, past_due, canceled…), its current period end, and whether it ends there. */
+  sub_status: string | null;
+  period_end: string | null;
+  cancel_at_period_end: boolean;
+  key_prefix: string | null;
+  key_last_used: string | null;
+};
 export const accountStatus = (id: string) => rpc<AccountStatus | null>("mcp_account_status", { p_account: id });
 export const accountCustomer = (id: string) => rpc<string | null>("mcp_account_customer", { p_account: id });
 export const linkCustomer = (account: string, customer: string, subscription: string) => rpc<null>("mcp_link_customer", { p_account: account, p_customer: customer, p_subscription: subscription });
-export const setPro = (customer: string, subscription: string, pro: boolean) => rpc<null>("mcp_set_pro", { p_customer: customer, p_subscription: subscription, p_pro: pro });
+/** Mirror a Stripe subscription onto the account: Pro while active or trialing. */
+export const syncSubscription = (customer: string, subscription: string, status: string, periodEnd: string | null, cancel: boolean) =>
+  rpc<null>("mcp_sync_subscription", { p_customer: customer, p_subscription: subscription, p_status: status, p_period_end: periodEnd, p_cancel: cancel });
 
 // ---------- session (our own signed cookie: account id + email) ----------
 

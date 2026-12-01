@@ -30,11 +30,15 @@ export const MCP_URL = `${SITE_URL}${MCP_PATH}`;
 export const MCP_NAME = SITE_NAME.toLowerCase();
 
 /**
- * Profiles and saving. Off in production until accounts exist: /profile and /u/* 404 there (src/proxy.ts), so
- * Save buttons are hidden too (a save nobody can open would be a dead button). Saved items live in the browser
- * (src/saved/) until then.
+ * /profile, Save buttons and the Profile nav link: live everywhere (Samuel 2026-12-01, shipped with accounts and
+ * MCP access). Saved items live in the browser (src/saved/).
  */
-export const PROFILE_LIVE = process.env.NODE_ENV !== "production";
+export const PROFILE_LIVE = true;
+/**
+ * The made-up sample people (the mock head on /profile, demo /u/* pages): dev only, never in production, until
+ * real public profiles exist.
+ */
+export const SAMPLE_PROFILES = process.env.NODE_ENV !== "production";
 
 /**
  * Contributor preview (Samuel 2026-11-28, to see the flow on the live site before anyone has contributed): while
