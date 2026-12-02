@@ -37,6 +37,9 @@ review:
   - "note: Ankit Chandra (CTO per speedrun page) not named in any other page seen. (https://speedrun.a16z.com/companies/kairo)"
   - "note: Ankit Chandra (CTO per speedrun page) not named as co-founder by any page seen; left founder=false in existing data. (https://speedrun.a16z.com/companies/kairo)"
   - "note: kairo.security footer shows no LinkedIn/X links; no round, total or valuation found. Tuskira's Kairo is a different product. (https://kairo.security/)"
+  - "note: not funded publicly: a16z speedrun page (Residency007) and kairo.security list no amount or investors ('Backed by' heading without names). Web search found no funding news for kairo.security. Kai Cyber Inc ($125M) is a different company, not added. (https://speedrun.a16z.com/companies/kairo)"
+  - "note: Co-founder Ankit Chandra not confirmed as founder by any opened page. (https://www.arr.club/kairo/kairo-hit-372k-arr-in-5-weeks)"
+  - "note: no public source found for: x, linkedin, careers, headcount (kairo.security has no links in page source) (2026-12-02 max-enrich)"
 field_sources:
   founded: a16z-speedrun
   description: a16z-speedrun
@@ -44,8 +47,8 @@ field_sources:
 people:
   - person: siddharth-dhanasekar
     role: CEO
-    founder: false
-    source: a16z-speedrun
+    founder: true
+    source: arr-club
     confidence: medium
   - person: ankit-chandra
     role: CTO
@@ -56,7 +59,21 @@ programs:
   - program: a16z-speedrun
     source: a16z-speedrun
     confidence: high
+press:
+  - date: 2026-10-14
+    headline: "Kairo hit $372K ARR in 5 weeks with AI code review"
+    outlet: arr.club
+    url: https://www.arr.club/kairo/kairo-hit-372k-arr-in-5-weeks
+    type: feature
+    retrieved: 2026-12-02
 sources:
+  arr-club:
+    url: https://www.arr.club/kairo/kairo-hit-372k-arr-in-5-weeks
+    title: Kairo hit $372K ARR in 5 weeks with AI code review
+    publisher: arr.club
+    kind: press
+    published: 2026-10-14
+    retrieved: 2026-12-02
   kairo-security:
     url: https://kairo.security/
     title: Kairo — one-liner source

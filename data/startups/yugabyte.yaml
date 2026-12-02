@@ -50,6 +50,11 @@ review:
   - "note: Basis (pre/post) not stated in the snippet seen; BDaily headline says 'bringing valuation to over $1.3B' (https://bdaily.co.uk/articles/2021/10/28/yugabyte-closes-188-million-series-c-funding-round-bringing-valuation-to-over-13b)"
   - "note: Forge Global lists $291.37M; ZoomInfo lower at ~$282M (https://forgeglobal.com/yugabyte_ipo)"
   - "note: CB Insights gives 771 Vaqueros Avenue, Sunnyvale (https://www.cbinsights.com/company/yugabyte)"
+  - "alt: Series A date = 2016-02-10, $8M, Lightspeed and Jeff Rothschild (https://en.wikipedia.org/wiki/YugabyteDB) — conflicts with PR Newswire 2017-11-02 launch from stealth; same raise, the 2016 entry replaced by the 2017 round (it looks like a founding-date error)"
+  - "note: Series A 2018-06-12 page states no series label; kept 'Series A' as in the earlier record. Yugabyte blog says combined total $24M with the earlier $8M. (https://www.yugabyte.com/blog/yugabyte-raises-16m-to-expand-reach-to-large-enterprises)"
+  - "note: Series B 2021-03-03 was originally reported by TechCrunch as Series C; the company clarified B-1 extending the June 2020 Series B; total $103 million. (https://techcrunch.com/2021/03/03/yugabyte-announces-48m-series-c-as-cloud-native-database-makes-enterprise-push/)"
+  - "note: Series C 2021-10-28 re-sourced to TechCrunch (names Sapphire as lead); valuation basis (pre/post) not stated. (https://techcrunch.com/2021/10/28/yugabyte-stores-up-188m-more-for-its-open-source-distributed-sql-database-model-now-valued-at-1-3b/amp/)"
+  - "note: no public source found for: headcount (pages opened state none) (2026-12-02 max-enrich)"
 field_sources:
   founded: yugabyte
   description: yugabyte
@@ -81,58 +86,101 @@ rounds:
   - round: Series C
     date: 2021-10-28
     amount_usd_m: 188
-    leads: []
-    investors:
-      - wells-fargo-strategic-capital
+    leads:
       - sapphire-ventures
+    investors:
+      - alkeon-capital
       - meritech-capital
+      - wells-fargo-strategic-capital
       - lightspeed-venture-partners
-      - dell-technology-capital
       - 8vc
-    source: wikipedia
-    confidence: medium
+      - dell-technologies-capital
+      - wipro-ventures
+    source: techcrunch
+    confidence: high
   - round: Series B
     date: 2021-03-03
     amount_usd_m: 48
-    leads: []
-    investors:
-      - wipro-ventures
+    leads:
       - lightspeed-venture-partners
+    investors:
       - greenspring-associates
-      - dell-technology-capital
+      - dell-technologies-capital
+      - wipro-ventures
       - 8vc
-    source: wikipedia
-    confidence: medium
+    source: techcrunch-2021-03
+    confidence: high
   - round: Series B
     date: 2020-06-09
     amount_usd_m: 30
-    leads: []
+    leads:
+      - 8vc
     investors:
       - wipro-ventures
       - lightspeed-venture-partners
-      - dell-technology-capital
-      - 8vc
-    source: wikipedia
-    confidence: medium
+      - dell-technologies-capital
+    source: yugabyte-blog-2020-06
+    confidence: high
   - round: Series A
     date: 2018-06-12
     amount_usd_m: 16
-    leads: []
-    investors:
+    leads:
+      - dell-technologies-capital
       - lightspeed-venture-partners
-      - dell-technology-capital
-    source: wikipedia
-    confidence: medium
+    investors: []
+    source: techcrunch-2018-06
+    confidence: high
   - round: Series A
-    date: 2016-02-10
+    date: 2017-11-02
     amount_usd_m: 8
-    leads: []
-    investors:
+    leads:
       - lightspeed-venture-partners
+    investors:
       - jeff-rothschild
-    source: wikipedia
-    confidence: medium
+    source: prnewswire-2017-11
+    confidence: high
+press:
+  - date: 2021-10-28
+    headline: "Yugabyte stores up $188M more for its open-source distributed SQL database model, now valued at $1.3B+"
+    outlet: TechCrunch
+    url: https://techcrunch.com/2021/10/28/yugabyte-stores-up-188m-more-for-its-open-source-distributed-sql-database-model-now-valued-at-1-3b/amp/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2021-03-03
+    headline: "Yugabyte Secures $48M in Funding and Sets the Stage for Global Growth"
+    outlet: Yugabyte
+    url: https://www.yugabyte.com/blog/yugabyte-secures-48m-in-funding/
+    type: press
+    retrieved: 2026-12-02
 sources:
+  prnewswire-2017-11:
+    url: https://prnewswire.com/news-releases/yugabyte-launches-from-stealth-with-8m-in-series-a-funding-300548284.html
+    title: YugaByte launches from stealth with $8M in Series A funding
+    publisher: PR Newswire
+    kind: company
+    published: 2017-11-02
+    retrieved: 2026-12-02
+  techcrunch-2018-06:
+    url: https://techcrunch.com/2018/06/12/yugabytes-new-database-software-rakes-in-16-million-so-developers-can-move-to-any-cloud
+    title: YugaByte's new database software rakes in $16 million
+    publisher: TechCrunch
+    kind: press
+    published: 2018-06-12
+    retrieved: 2026-12-02
+  yugabyte-blog-2020-06:
+    url: https://www.yugabyte.com/blog/yugabyte-raises-30-million-series-b/
+    title: Yugabyte Raises a $30 Million Series B
+    publisher: Yugabyte
+    kind: company
+    published: 2020-06-09
+    retrieved: 2026-12-02
+  techcrunch-2021-03:
+    url: https://techcrunch.com/2021/03/03/yugabyte-announces-48m-series-c-as-cloud-native-database-makes-enterprise-push/
+    title: Yugabyte announces $48M investment as cloud-native database makes enterprise push
+    publisher: TechCrunch
+    kind: press
+    published: 2021-03-03
+    retrieved: 2026-12-02
   yugabyte-com:
     url: https://www.yugabyte.com/
     title: YugaByte — one-liner source

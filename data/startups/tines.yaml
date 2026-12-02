@@ -34,6 +34,11 @@ review:
   - "note: Series A (2019, $11M vs $15.1M vs $4.1M across outlets) and a May 2024 $50M B extension (Pulse 2.0 snippet) not recorded; sources conflict/unopened. Series C Feb 2025 already recorded. Founded 2018 confirmed by Tines blog 'founded Tines in 2018'. (https://www.tines.com/blog/extending-our-series-b/)"
   - "note: Series B extension. Page states no valuation; tech.eu headline says 'north of' $300M. (https://tech.eu/2022/10/05/dublin-s-no-code-automation-for-security-firm-tines-brings-in-55-million-at-north-of-300-million-valuation)"
   - "note: Page dated April 27, 2021 by fetch; press reports (VentureBeat, Crunchbase) date it April 8, 2021. (https://venturebeat.com/2021/04/08/tines-which-helps-enterprise-security-teams-automate-repetitive-workflows-raises-26m/)"
+  - "note: re-sourced Series C 2025-02 to Goldman Sachs release; old source https://tines.com/blog/series-c-fundraise does not state leads or investors (says 'new and existing investors'). Bloomberg headline also reports Goldman/SoftBank, not opened. (https://am.gs.com/en-us/advisors/news/press-release/2025/growth-equity-tines)"
+  - "note: Dec 2019 round is an extension of the Oct 2019 Series A; combined about $15.1M per search snippets, not opened. (https://techcrunch.com/2019/12/11/accel-index-back-tines)"
+  - "note: 2024-04 round is the second Series B extension (Tines blog); TechCrunch: valuation close to $600M post per unnamed sources, not disclosed by company; total about $146.2M. (https://techcrunch.com/2024/04/24/tines-taps-50m-to-expand-its-workflow-automation-beyond-security-teams)"
+  - "note: Existing Series B 2021-04 and 2022-10 sources re-verified open and confirm amount, lead and participants. (https://www.tines.com/blog/announcing-our-26m-series-b/)"
+  - "note: no public source found for: headcount (2026-12-02 max-enrich)"
 field_sources:
   links.careers: tines
   links.x: tines
@@ -76,7 +81,19 @@ rounds:
       - felicis
       - crowdstrike-falcon-fund
       - addition
-    source: rd
+    source: goldman-2025-02
+    confidence: high
+  - round: Series B
+    date: 2024-04-24
+    amount_usd_m: 50
+    leads:
+      - accel
+      - felicis
+    investors:
+      - addition
+      - crowdstrike-falcon-fund
+      - silicon-valley-ciso-investments
+    source: techcrunch-2024-04
     confidence: high
   - round: Series B
     date: 2022-10-04
@@ -102,7 +119,66 @@ rounds:
       - silicon-valley-ciso-investments
     source: tines-2021-04
     confidence: high
+  - round: Series A
+    date: 2019-12-11
+    amount_usd_m: 11
+    leads:
+      - accel
+    investors:
+      - index-ventures
+      - blossom-capital
+    source: techcrunch-2019-12
+    confidence: high
+  - round: Series A
+    date: 2019-10-24
+    amount_usd_m: 4.1
+    leads:
+      - blossom-capital
+    investors: []
+    source: techcrunch-2019-10
+    confidence: high
+press:
+  - date: 2024-05-02
+    headline: "Announcing our $50M Series B extension"
+    outlet: Tines
+    url: https://www.tines.com/blog/series-b-extension-2024/
+    type: press
+    retrieved: 2026-12-02
+  - date: 2024-04-24
+    headline: "Tines taps $50M to expand its workflow automation beyond security teams"
+    outlet: TechCrunch
+    url: https://techcrunch.com/2024/04/24/tines-taps-50m-to-expand-its-workflow-automation-beyond-security-teams
+    type: news
+    retrieved: 2026-12-02
 sources:
+  goldman-2025-02:
+    url: https://am.gs.com/en-us/advisors/news/press-release/2025/growth-equity-tines
+    title: Goldman Sachs Alternatives leads $125M Series C in Tines
+    publisher: Goldman Sachs Asset Management
+    kind: company
+    published: 2025-02-11
+    retrieved: 2026-12-02
+  techcrunch-2024-04:
+    url: https://techcrunch.com/2024/04/24/tines-taps-50m-to-expand-its-workflow-automation-beyond-security-teams
+    title: Tines taps $50M to expand its workflow automation beyond security teams
+    publisher: TechCrunch
+    kind: press
+    published: 2024-04-24
+    retrieved: 2026-12-02
+  techcrunch-2019-12:
+    url: https://techcrunch.com/2019/12/11/accel-index-back-tines
+    title: Accel and Index back Tines, as the cybersecurity startup adds another $11M to its Series A
+    publisher: TechCrunch
+    kind: press
+    published: 2019-12-11
+    retrieved: 2026-12-02
+  techcrunch-2019-10:
+    url: https://techcrunch.com/2019/10/24/tines/
+    title: Cybersecurity automation startup Tines scores $4.1M Series A led by Blossom Capital
+    publisher: TechCrunch
+    kind: press
+    published: 2019-10-24
+    retrieved: 2026-12-02
   rd:
     url: https://tines.com/blog/series-c-fundraise
     title: Announcing our $125M Series C fundraise
