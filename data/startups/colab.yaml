@@ -22,6 +22,7 @@ valuation_usd_m: 500
 total_raised_usd_m: 116.88
 links:
   website: https://www.colabsoftware.com/
+  careers: https://www.colabsoftware.com/careers
   x: https://twitter.com/colab_software
   linkedin: https://www.linkedin.com/company/colabsoftware
 last_verified: 2026-11-17
@@ -33,6 +34,9 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "note: re-sourced Series B (2024-05-16): old source was a news.google.com RSS link that does not state the round; Insight Partners page opened (Insight led; Y Combinator, Killick Capital, Pelorus VC named). Other participants named only in a search summary, not opened: Spider Capital, Panache Ventures. (https://www.insightpartners.com/ideas/colab-software-raises-21m-to-help-hardware-engineering-teams-accelerate-product-development/)"
+  - "note: re-sourced Series A (2021-10-19) to TechCrunch: old source was a news.google.com RSS link. Article names no individual participants, only angels tied to Xometry, Onshape, GrabCAD, Bosch, Tesla, Atlassian. (https://techcrunch.com/2021/10/19/web-based-collaboration-platform-colab-raises-17-million-in-series-a-funding-led-by-insight-partners)"
+  - "note: colabsoftware.com/careers opened (200, Careers - CoLab) but homepage did not show a link to it; recorded as careers. (https://www.colabsoftware.com/careers)"
   - needs description
   - "note: Headline only via Google News RSS; BetaKit (Series C article) confirms USD 21M Series B in 2024. (https://betakit.com/colab-cashes-in-on-ai-demand-with-72-million-usd-funding-round/)"
   - "note: YC page links a BetaKit Oct 2021 article about $21 million (likely CAD); BetaKit Series C article says USD 17M. Used USD 17M. (https://www.ycombinator.com/companies/colab)"
@@ -43,6 +47,7 @@ field_sources:
   description: y-combinator
   hq: y-combinator
   links.x: y-combinator
+  links.careers: colabsoftware-careers
   links.linkedin: y-combinator
   valuation_usd_m: betakit-2025-11
   total_raised_usd_m: cb-insights
@@ -74,10 +79,14 @@ rounds:
   - round: Series B
     date: 2024-05-16
     amount_usd_m: 21
-    leads: []
-    investors: []
-    source: techcrunch
-    confidence: medium
+    leads:
+      - insight-partners
+    investors:
+      - y-combinator
+      - killick-capital
+      - pelorus-vc
+    source: insight-partners-colab
+    confidence: high
   - round: Series A
     date: 2021-10-19
     amount_usd_m: 17
@@ -85,7 +94,7 @@ rounds:
       - insight-partners
     investors: []
     source: techcrunch-2
-    confidence: medium
+    confidence: high
 programs:
   - program: y-combinator
     batch: S19
@@ -97,7 +106,37 @@ headcount:
     count: 150
     source: y-combinator
     confidence: high
+  - date: 2024-05-16
+    count: 86
+    source: techcrunch
+    confidence: medium
+press:
+  - date: 2024-05-16
+    headline: "CoLab's collaborative tools for engineers line up $21M in new funding"
+    outlet: TechCrunch
+    url: https://techcrunch.com/2024/05/16/colab-is-building-collaborative-tools-for-mechanical-engineers/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2024-05-16
+    headline: "CoLab Software raises $21M to help hardware engineering teams accelerate product development"
+    outlet: CoLab
+    url: https://www.colabsoftware.com/post/colab-software-raises-21m-to-help-hardware-engineering-teams-accelerate-product-development
+    type: press
+    retrieved: 2026-12-02
 sources:
+  insight-partners-colab:
+    url: https://www.insightpartners.com/ideas/colab-software-raises-21m-to-help-hardware-engineering-teams-accelerate-product-development/
+    title: CoLab Software raises $21M to help hardware engineering teams accelerate product development
+    publisher: Insight Partners
+    kind: company
+    published: 2024-05-16
+    retrieved: 2026-12-02
+  colabsoftware-careers:
+    url: https://www.colabsoftware.com/careers
+    title: Careers - CoLab
+    publisher: CoLab
+    kind: company
+    retrieved: 2026-12-02
   colabsoftware-com:
     url: https://www.colabsoftware.com/
     title: CoLab — one-liner source
@@ -118,17 +157,19 @@ sources:
     published: 2025-11-11
     retrieved: 2026-11-18
   techcrunch:
-    url: https://news.google.com/rss/articles/CBMingFBVV95cUxNXzdJcVVILTlWbnQ5R3ZUV3VqcnNYWVdPN19USURqUi1XX3ZpeGZmVENQVko3RTZPWVNqM2M3NjgzVENxck5HUDNRajFXYzRTZlNNOFhJSmhLYTREUDkyRG1WM004dkZ2TlV3Ump6Y0dQLUhTd09ZLUtoWlVPMi16TnRiVlZXZFBMZTk5bWZOd0xwS3ViUmNaNzlfem50dw
-    title: https://news.google.com/rss/articles/CBMingFBVV95cUxNXzdJcVVILTlWbnQ5R3ZUV3VqcnNYWVdPN19USURqUi1XX3ZpeGZmVENQVko3RTZPWVNqM2M3NjgzVENxck5HUDNRajFXYzRTZlNNOFhJSmhLYTREUDkyRG1WM004dkZ2TlV3Ump6Y0dQLUhTd09ZLUtoWlVPMi16TnRiVlZXZFBMZTk5bWZOd0xwS3ViUmNaNzlfem50dw
+    url: https://techcrunch.com/2024/05/16/colab-is-building-collaborative-tools-for-mechanical-engineers/
+    title: CoLab's collaborative tools for engineers line up $21M in new funding
     publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-18
+    published: 2024-05-16
+    retrieved: 2026-12-02
   techcrunch-2:
-    url: https://news.google.com/rss/articles/CBMi0AFBVV95cUxOZm9md0R3OGhza1dEUGQ0anNhbV9lbDRoV3lyOEN1RFVadkVaTlZIRFVSQVZnYTVRbnJNTnRuWE1uZHFnVXFDbXNpT3BOY2hpczQ2YVBFVXRFX0RlMzVwN01PZ0d0ay0tU3I4bEFsUlN3dnhiS2JLaUI4c21ZclY5ODBOTEhIbkJvRjVUbi10NzE1dU82NW43Q1pGaVdCejJsaTBDZ0ZhNXNmYm0xSkloa291YTZtSkpjVDJESmRndzZMYktaZVRVbF9HcEN2Wklx
-    title: https://news.google.com/rss/articles/CBMi0AFBVV95cUxOZm9md0R3OGhza1dEUGQ0anNhbV9lbDRoV3lyOEN1RFVadkVaTlZIRFVSQVZnYTVRbnJNTnRuWE1uZHFnVXFDbXNpT3BOY2hpczQ2YVBFVXRFX0RlMzVwN01PZ0d0ay0tU3I4bEFsUlN3dnhiS2JLaUI4c21ZclY5ODBOTEhIbkJvRjVUbi10NzE1dU82NW43Q1pGaVdCejJsaTBDZ0ZhNXNmYm0xSkloa291YTZtSkpjVDJESmRndzZMYktaZVRVbF9HcEN2Wklx
+    url: https://techcrunch.com/2021/10/19/web-based-collaboration-platform-colab-raises-17-million-in-series-a-funding-led-by-insight-partners
+    title: Collaboration platform CoLab raises $17M in Series A funding led by Insight Partners
     publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-18
+    published: 2021-10-19
+    retrieved: 2026-12-02
   cb-insights:
     url: https://www.cbinsights.com/company/colab-software/financials
     title: https://www.cbinsights.com/company/colab-software/financials
