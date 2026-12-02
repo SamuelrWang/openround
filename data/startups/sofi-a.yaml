@@ -18,7 +18,7 @@ logo:
   file: logos/startups/sofi-a.png
   source_url: https://cdn.prod.website-files.com/630e3b76fb8990e10c16240e/6340894933cc7017c266f81a_Sabi_256x256.png
   retrieved: 2026-11-18
-total_raised_usd_m: 38.8
+total_raised_usd_m: 46
 links:
   website: https://www.sofiasalud.com/
   x: https://twitter.com/SOMOSSOFIA
@@ -36,12 +36,17 @@ review:
   - "note: Site names founders Arturo Sánchez Correa, Manuel Andere, Sebastián Jiménez. (https://www.sofiasalud.com/)"
   - "note: Feed does not confirm this is sofiasalud.com; investors not stated. (https://news.google.com/rss/search?q=Sofia+Salud+Mexico+health+insurance+raises)"
   - "note: Total conflicts: Caplight $46.3M, Seedtable only the $13.5M round, ZoomInfo $19M. Gunderson page states no amount for the 2026-05 round. (https://www.caplight.com/company/sofia)"
+  - "alt: total_raised_usd_m = 38.8 (https://www.cbinsights.com/company/sofia-salud/financials)"
+  - "note: 2026 round: Gunderson Dettmer (2026-05-05) names 'new financing' led by KFund with Kayyak and IDB Lab, no amount; Dealroom News (2026-06-03) gives $21M led by Kfund, total $46M. Not proven to be the same raise, so both kept (possibly one round: May announcement vs June article); Dealroom lists BID Lab, a separate id bid-lab created (possibly the same org as idb-lab, not assumed). (https://www.gunder.com/en/news-insights/client-news/mexico-based-sofia-announces-new-financing)"
+  - "note: 2020 $19M labelled Series A by LatamList (and Coverager); TechCrunch no label. Existing round 'Other' dated 2020 re-labelled Series A 2020-11-20. Seed $6.3M March 2020 from Coverager ('earlier $6.3 million seed announced March 2020'). LatamList 2024 article says total $37.5M; Dealroom 2026 says $46M. (https://latamlist.com/sofia-raises-13-5m-round/)"
+  - "note: Staged people Sebastian Jimenez (CPO) and Manuel Andere (CTO) per TechCrunch 2020 already on file as founders from company page; Jimenez/Andere may also be co-founders, opened TechCrunch page does not say so. (https://techcrunch.com/2020/11/20/index-ventures-into-latin-america-to-back-sofia-a-mexico-city-based-telemedicine-and-health-insurer)"
+  - "note: no public source found for: careers, headcount (TechCrunch gives 100 physicians, not employees) (2026-12-02 max-enrich)"
 field_sources:
   description: sofi-a
   founded: sofi-a
   links.x: sofi-a
   links.linkedin: sofi-a
-  total_raised_usd_m: cb-insights
+  total_raised_usd_m: dealroom-2026-06
   hq: techcrunch-2020-11
 people:
   - person: arturo-sanchez-correa
@@ -60,6 +65,18 @@ people:
     source: sofi-a
     confidence: high
 rounds:
+  - round: Other
+    date: 2026-06-03
+    amount_usd_m: 21
+    leads:
+      - kfund
+    investors:
+      - index-ventures
+      - kaszek
+      - bid-lab
+      - kayyak-ventures
+    source: dealroom-2026-06
+    confidence: medium
   - round: Other
     date: 2026-05-05
     leads:
@@ -80,17 +97,53 @@ rounds:
       - idb-lab
     source: latamlist-2024-12
     confidence: high
-  - round: Other
-    date: "2020"
+  - round: Series A
+    date: 2020-11-20
     amount_usd_m: 19
     leads:
       - index-ventures
     investors:
       - kaszek
       - ribbit-capital
-    source: techcrunch-2020-11
+      - cavalry-ventures
+      - david-velez
+    source: latamlist-2020-11
     confidence: high
+  - round: Seed
+    date: 2020-03
+    amount_usd_m: 6.3
+    leads: []
+    investors: []
+    source: coverager-2020-11
+    confidence: medium
+press:
+  - date: 2020-11-20
+    headline: Index ventures into Latin America to back Sofia, a Mexico City-based telemedicine and health insurer
+    outlet: TechCrunch
+    url: https://techcrunch.com/2020/11/20/index-ventures-into-latin-america-to-back-sofia-a-mexico-city-based-telemedicine-and-health-insurer
+    type: news
+    retrieved: 2026-12-02
 sources:
+  dealroom-2026-06:
+    url: https://dealroom.co/news/133470-mexican-healthtech-sof-a-raises-21m-to-shake-up-healthcare-access/
+    title: Mexican healthtech Sofia raises $21M
+    publisher: Dealroom News
+    kind: press
+    published: 2026-06-03
+    retrieved: 2026-12-02
+  latamlist-2020-11:
+    url: https://latamlist.com/indexventures-leads-19m-seriesa-in-sofia-healthtech/
+    title: Index Ventures leads $19M Series A in Sofia healthtech
+    publisher: LatamList
+    kind: press
+    published: 2020-11-20
+    retrieved: 2026-12-02
+  coverager-2020-11:
+    url: https://coverager.com/health-and-technology-startup-sofia-announces-series-a-investment/
+    title: Health and technology startup Sofia announces Series A investment
+    publisher: Coverager
+    kind: press
+    retrieved: 2026-12-02
   sofiasalud-com:
     url: https://www.sofiasalud.com/
     title: Sofía — one-liner source

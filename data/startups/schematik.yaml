@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: tracked
+tier: discovered
 id: schematik
 name: Schematik
 one_liner: AI hardware builder generating code, wiring diagrams and steps for ESP32 and Arduino
@@ -39,6 +39,9 @@ review:
   - "note: Lightspeed listing shows Sam Beek Founder & CEO, Amsterdam-based; no founded year found. (https://lsvp.com/company/schematik/)"
   - "note: Founded 2026 from PitchBook and CB Insights search snippets only (pages not opened); no company page states it. (https://www.cbinsights.com/company/schematik)"
   - "note: Same $4.6M round is recorded as Pre-seed elsewhere (Lightspeed-linked listings); PitchBook calls it Seed dated 2026-04-20 (https://www.cbinsights.com/company/schematik)"
+  - "note: moved to discovered: no inclusion signal after re-sourcing (2026-12-02 max-enrich; no USD amount removed, Seed $4.6M kept)"
+  - "note: duplicate round removed: Pre-seed 2026-04 $4.6M (Lightspeed, Puzzle Ventures; AI Directory) is the same Lightspeed raise as the Seed 2026-04-22. Stibbe says seed; Lightspeed's page lists stage Pre-Seed (2026). Kept the Seed (source now Stibbe; amount 4.6 from AI Directory, which states $4.6M from Lightspeed with no round and no date); investors merged. No page opened states total raised, valuation or other investors (Puzzle Ventures appears only in a search snippet). (https://lsvp.com/company/schematik/)"
+  - "note: no public source found for: linkedin, careers, headcount, press (schematik.io homepage content lists no social links; Wired/DNYUZ link did not open the article) (2026-12-02 max-enrich)"
 field_sources:
   description: schematik
   hq: schematik
@@ -56,19 +59,11 @@ rounds:
     date: 2026-04-22
     leads:
       - lightspeed-venture-partners
-    investors: []
-    source: pitchbook
-    confidence: medium
-    amount_usd_m: 4.6
-  - round: Pre-seed
-    date: 2026-04
-    amount_usd_m: 4.6
-    leads:
-      - lightspeed-venture-partners
     investors:
       - puzzle-ventures
-    source: ai-directory-2026-04
+    source: stibbe-2026-04
     confidence: medium
+    amount_usd_m: 4.6
 sources:
   schematik-io:
     url: https://www.schematik.io/

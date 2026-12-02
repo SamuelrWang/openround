@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: tracked
+tier: discovered
 id: ridge-ai
 name: Ridge AI
 one_liner: Embedded dashboards and AI data agents for SaaS products
@@ -34,6 +34,9 @@ review:
   - "note: Founded year and HQ not stated on ridgedata.ai; no other source opened. (https://www.ridgedata.ai/)"
   - "note: Founded year still not found; emerged from stealth 2026-04-06. Heer title varies (Chief Scientist vs Chief Science Officer). (https://www.geekwire.com/2026/data-visualization-all-stars-unveil-ridge-ai-with-2-6m-to-fix-the-analytics-problem-for-saas-apps/)"
   - "note: HQ unconfirmed: PrivCo says Mercer Island WA, AI Market Watch says Seattle; not set. (https://system.privco.com/company/ridge-ai)"
+  - "note: moved to discovered: no inclusion signal after re-sourcing (2026-12-02 max-enrich; no USD amount removed, Seed $2.6M kept)"
+  - "note: duplicate round removed: Pre-seed 2026-04-06 $2.6M (Madrona, TheFounderVC; Business Wire) is the same raise as the Seed. Ridge's own blog says 'Seed', Madrona's post says pre-seed, Business Wire headline says Pre-Seed; kept the company-blog Seed and merged investors. No total raised or valuation stated. (https://madrona.com/embedded-analytics-reimagined-why-we-invested-in-ridge-ai/)"
+  - "note: no public source found for: x, careers, headcount (ridgedata.ai shows no X or careers link; no employee count). Founder status from homepage structured data lists both as founders. (2026-12-02 max-enrich)"
 field_sources:
   description: ridgedata-ai
   links.linkedin: ridgedata-ai
@@ -64,17 +67,19 @@ rounds:
       - carlos-guestrin
       - diego-oppenheimer
       - jeff-hammerbacher
+      - elissa-fink
+      - mark-nelson
+      - sean-kandel
+      - adam-wilson
     source: ridge-ai-2026-04
     confidence: high
-  - round: Pre-seed
-    date: 2026-04-06
-    amount_usd_m: 2.6
-    leads:
-      - madrona
-    investors:
-      - thefoundervc
-    source: business-wire-2026-04
-    confidence: medium
+press:
+  - date: 2026-04-06
+    headline: Data visualization all-stars unveil Ridge AI with $2.6M to fix the analytics problem for SaaS apps
+    outlet: GeekWire
+    url: https://www.geekwire.com/2026/data-visualization-all-stars-unveil-ridge-ai-with-2-6m-to-fix-the-analytics-problem-for-saas-apps/
+    type: news
+    retrieved: 2026-12-02
 sources:
   ridgedata-ai:
     url: https://www.ridgedata.ai/
