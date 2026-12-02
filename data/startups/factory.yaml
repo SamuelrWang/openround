@@ -21,6 +21,10 @@ valuation_usd_m: 5000
 total_raised_usd_m: 420
 links:
   website: https://factory.com/
+  x: https://x.com/factory
+  linkedin: https://www.linkedin.com/company/factory-hq
+  github: https://github.com/Factory-AI
+  careers: https://factory.com/company#careers
 last_verified: 2026-11-17
 source: c
 confidence: medium
@@ -33,10 +37,17 @@ review:
   - "note: Sept 2026 post says total funding 'over $400 million' (lower bound); total_raised 420 rests on Sacra database. (https://factory.com/news/5-billion-valuation)"
   - "note: Search snippets (not opened) from TechFundingNews/Cryptobriefing mention a $120M Series C-2 at $4B in July 2026; not confirmed on any opened page. (https://techfundingnews.com/factory-jumps-to-5b-in-5-months-with-200m-for-its-ai-droids/)"
   - "note: Series B page says round led by NEA, Sequoia, J.P. Morgan, Nvidia, Abstract Ventures, Mantis Ventures; Business Wire title only says 'from'. TechCrunch says Sequoia backed seed; Fast Company (403, not opened) reportedly says $5M seed. (https://factory.com/news/series-b)"
+  - "note: Seed $5M (2023-11, co-led Sequoia + Lux) added from TechCrunch; it was missing from rounds. Headcount 6 is from Nov 2023. (https://techcrunch.com/2023/11/02/factory-wants-to-use-ai-to-automate-the-software-dev-lifecycle)"
+  - "note: staged valuation $5B (post) for the 2026-09-15 round not written to the round: the company page quotes '$200M at $5B valuation' without saying pre- or post-money. (https://factory.com/news/5-billion-valuation)"
+  - "note: no public source found for: hq. Titles CEO/CTO for Grinberg and Reyes appear only in a search snippet, roles left as Co-founder. (https://techcrunch.com/2023/11/02/factory-wants-to-use-ai-to-automate-the-software-dev-lifecycle)"
 field_sources:
   links.website: factory-home
   valuation_usd_m: factory-5b
   total_raised_usd_m: c
+  links.x: factory-series-c
+  links.linkedin: factory-series-c
+  links.github: factory-series-c
+  links.careers: factory-series-c
 people:
   - person: matan-grinberg
     role: Co-founder
@@ -110,6 +121,37 @@ rounds:
       - mantis-vc
     source: factory-series-a
     confidence: high
+  - round: Seed
+    date: 2023-11-02
+    amount_usd_m: 5
+    leads:
+      - sequoia-capital
+      - lux-capital
+    investors:
+      - sv-angel
+      - boxgroup
+      - ali-ghodsi
+      - clem-delangue
+    source: techcrunch
+    confidence: high
+headcount:
+  - date: 2023-11-02
+    count: 6
+    source: techcrunch
+    confidence: medium
+press:
+  - date: 2026-04-16
+    headline: Factory raises $150M Series C
+    outlet: Factory
+    url: https://factory.com/news/series-c
+    type: press
+    retrieved: 2026-12-02
+  - date: 2023-11-02
+    headline: Factory wants to use AI to automate the software dev lifecycle
+    outlet: TechCrunch
+    url: https://techcrunch.com/2023/11/02/factory-wants-to-use-ai-to-automate-the-software-dev-lifecycle
+    type: news
+    retrieved: 2026-12-02
 sources:
   factory-5b:
     url: https://factory.com/news/5-billion-valuation
