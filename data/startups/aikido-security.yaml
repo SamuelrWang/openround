@@ -37,6 +37,10 @@ review:
   - "note: Month inferred from PR 'just 6 months' before May 2024; a search summary says Notion Capital and Connect Ventures co-led per TechCrunch (page not opened)."
   - "note: Total raised not stated on the Series B company blog; a SecurityWeek snippet (not opened) says over $84M and a Reuters-via-MarketScreener snippet (not opened) says $24M before the Series B. (https://www.securityweek.com/aikido-security-raises-60-million-at-1-billion-valuation/)"
   - "note: About page lists two HQs: US HQ in San Francisco and European HQ in Ghent, Belgium; hq field left empty. (https://www.aikido.dev/about)"
+  - "note: Seed 2023-11 leads and investors from the company blog (co-led by Notion Capital and Connect Ventures; Inovia Capital Precede Fund I, Christina Cacioppo). (https://aikido.dev/blog/aikido-security-raises-eur5m-to-offer-a-seamless-security-solution-to-growing-saas-businesses)"
+  - "alt: Seed amount = EUR 5m (https://aikido.dev/blog/aikido-security-raises-eur5m-to-offer-a-seamless-security-solution-to-growing-saas-businesses); recorded $5.3M from PR Newswire"
+  - "note: HQ not set: about page lists San Francisco as US HQ and Ghent as European HQ, no single HQ (staged Ghent medium); decide on display. (https://www.aikido.dev/about)"
+  - "note: headcount 412 (careers page) and 350+ (about page) both dated 2026-12-02; 180 per Tech.eu 2026-01-14. (https://www.aikido.dev/company/careers)"
 field_sources:
   links.careers: aikido-security
   links.x: aikido-security
@@ -104,11 +108,61 @@ rounds:
   - round: Seed
     date: 2023-11
     amount_usd_m: 5.3
-    leads: []
-    investors: []
+    leads:
+      - notion-capital
+      - connect-ventures
+    investors:
+      - inovia-capital-precede-fund-i
+      - christina-cacioppo
     source: pr-newswire-2024-05
     confidence: medium
+headcount:
+  - date: 2026-12-02
+    count: 412
+    source: aikido-careers
+    confidence: medium
+  - date: 2026-12-02
+    count: 350
+    source: aikido-security
+    confidence: medium
+  - date: 2026-01-14
+    count: 180
+    source: techeu-2026-01
+    confidence: medium
+press:
+  - date: 2026-01-14
+    headline: $60M Series B propels Aikido into the global unicorn ranks
+    outlet: Tech.eu
+    url: https://tech.eu/2026/01/14/60m-series-b-propels-aikido-into-the-global-unicorn-ranks/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-01-14
+    headline: Aikido Security Raises $60 Million at $1 Billion Valuation
+    outlet: SecurityWeek
+    url: https://www.securityweek.com/aikido-security-raises-60-million-at-1-billion-valuation/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  aikido-careers:
+    url: https://www.aikido.dev/company/careers
+    title: Careers - Aikido Security
+    publisher: Aikido Security
+    kind: company
+    retrieved: 2026-12-02
+  techeu-2026-01:
+    url: https://tech.eu/2026/01/14/60m-series-b-propels-aikido-into-the-global-unicorn-ranks/
+    title: $60M Series B propels Aikido into the global unicorn ranks
+    publisher: Tech.eu
+    kind: press
+    published: 2026-01-14
+    retrieved: 2026-12-02
+  aikido-2023-11:
+    url: https://aikido.dev/blog/aikido-security-raises-eur5m-to-offer-a-seamless-security-solution-to-growing-saas-businesses
+    title: Aikido Security raises EUR5M
+    publisher: Aikido Security
+    kind: company
+    published: 2023-11-14
+    retrieved: 2026-12-02
   rd:
     url: https://www.securityweek.com/aikido-security-raises-60-million-at-1-billion-valuation/
     title: Aikido Security raises $60 million at $1 billion valuation

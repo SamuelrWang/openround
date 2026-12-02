@@ -38,6 +38,10 @@ found_via:
 review:
   - "note: Seed amount not stated by a page I opened (one snippet says Bain Capital Ventures led a $5M seed); left out. No valuation found. Announced 2023-07-19 per Business Wire. (https://www.businesswire.com/news/home/20230719773647/en)"
   - "note: Goodwin also calls it a $20M Series A led by Madrona; other write-ups call the Series A $25M (combined seed + A total). (https://www.goodwinlaw.com/en/news-and-events/news/2023/07/announcements-technology-cm-madrona-lead-investor-unstructured)"
+  - "alt: Seed and Series A date = 2023-07-19 (https://www.newcomer.co/p/unstructured-raises-25-million-to); recorded 2023-08-03 from Pulse 2.0 byline, same rounds, not duplicates"
+  - "note: Seed $5M and Series A participants from Newcomer and Pulse 2.0; Newcomer gives amount and lead. (https://pulse2.com/unstructured-llm-data-preprocessing-solutions-company-raises-25-million)"
+  - "note: HQ Sacramento, CA appears only on a Great Place To Work listing and a search snippet (not opened) suggested San Francisco; not recorded, re-verify HQ. (https://www.greatplacetowork.com/certified-company/7056209)"
+  - "note: no public source found for: headcount (2026-12-02 max-enrich); unstructured.io/press lists Fast Company 2025/2026 lists and Forbes AI 50, Fast Company and Business Wire pages returned 403 so not staged."
 field_sources:
   founded: pulse-2-0-2024-03
   total_raised_usd_m: pulse-2-0-2024-03
@@ -83,16 +87,18 @@ rounds:
     confidence: medium
   - round: Seed
     date: 2023-08-03
+    amount_usd_m: 5
     leads:
       - bain-capital-ventures
     investors: []
-    source: pulse-2-0-2023-08
+    source: newcomer
     confidence: medium
   - round: Series A
     date: 2023-08-03
     leads:
       - madrona
     investors:
+      - bain-capital-ventures
       - m12
       - mango-capital
       - mongodb-ventures
@@ -103,6 +109,19 @@ rounds:
     source: newcomer
     confidence: medium
     amount_usd_m: 20
+press:
+  - date: 2025-10-16
+    headline: "IBM watsonx.data and Unstructured: Turning unstructured data into AI-ready fuel"
+    outlet: IBM
+    url: https://www.ibm.com/new/announcements/ibm-and-unstructured-io-partner-to-accelerate-ai-ready-data-in-watsonx-data
+    type: news
+    retrieved: 2026-12-02
+  - date: 2023-07-19
+    headline: Unstructured raises $25M for large language model data processing expansion
+    outlet: SiliconANGLE
+    url: https://siliconangle.com/2023/07/19/unstructured-raises-25m-large-language-model-data-processing-expansion/
+    type: news
+    retrieved: 2026-12-02
 sources:
   unstructured-io:
     url: https://unstructured.io/
