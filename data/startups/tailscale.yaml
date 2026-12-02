@@ -46,6 +46,8 @@ review:
   - "note: Wikipedia gives HQ Toronto, Ontario; Tailscale's About page says it is a fully remote company, so HQ left empty. (https://tailscale.com/about)"
   - "note: About page lists Avery Pennarun as CEO and David Carney as Chief Strategy Officer. (https://tailscale.com/about)"
   - "note: Valuation $1.45B USD post-money per BetaKit; Multiples.vc rounds to $1.5B. Total: CB Insights shows $274.12M. (https://www.cbinsights.com/company/tailscale/financials)"
+  - "note: HQ Toronto staged from a 2022 TechCrunch article (https://techcrunch.com/2022/05/04/tailscale-lands-100-million-to-transform-enterprise-vpns-with-mesh-technology/) not recorded: tailscale.com/about says fully remote, so no current HQ is stated. Headcount 30 is dated 2022-05 and stale. (https://tailscale.com/about)"
+  - "note: Series C valuation $1.45B post-money per BetaKit, put on the round from BetaKit (Tailscale post states none). Seed date not exact: BetaKit says announced with the April 2020 product launch, about 7 months before Series A. (https://betakit.com/vpn-startup-tailscale-raises-14-5-million-cad-series-a/)"
 field_sources:
   founded: tailscale-2025-04
   description: tailscale
@@ -81,6 +83,8 @@ rounds:
   - round: Series C
     date: 2025-04-08
     amount_usd_m: 160
+    valuation_usd_m: 1450
+    valuation_basis: post
     leads:
       - accel
     investors:
@@ -92,7 +96,88 @@ rounds:
       - anthony-casalena
     source: tailscale-2025-04
     confidence: high
+  - round: Series B
+    date: 2022-05-04
+    amount_usd_m: 100
+    leads:
+      - crv
+      - insight-partners
+    investors:
+      - accel
+      - heavybit
+      - uncork-capital
+    source: tailscale-series-b
+    confidence: high
+  - round: Series A
+    date: 2020-11-10
+    amount_usd_m: 12
+    leads:
+      - accel
+    investors:
+      - heavybit
+      - uncork-capital
+    source: techcrunch-2020-11
+    confidence: high
+  - round: Seed
+    date: "2020"
+    amount_usd_m: 3
+    leads:
+      - heavybit
+    investors: []
+    source: betakit-series-a
+    confidence: medium
+headcount:
+  - date: 2022-05
+    count: 30
+    source: techcrunch-2022-05
+    confidence: medium
+press:
+  - date: 2025-04-08
+    headline: Building the New Internet, together — our Series C and what's next
+    outlet: Tailscale
+    url: https://tailscale.com/blog/series-c
+    type: press
+    retrieved: 2026-12-02
+  - date: 2023-04-18
+    headline: Tailscale launches zero-trust virtual private network solution for enterprise customers
+    outlet: SiliconANGLE
+    url: https://siliconangle.com/2023/04/18/tailscale-launches-zero-trust-vpn-solution-enterprise-customers/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2022-05-04
+    headline: Tailscale lands $100 million to 'transform' enterprise VPNs with mesh technology
+    outlet: TechCrunch
+    url: https://techcrunch.com/2022/05/04/tailscale-lands-100-million-to-transform-enterprise-vpns-with-mesh-technology/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  tailscale-series-b:
+    url: https://tailscale.com/blog/series-b/
+    title: Series B
+    publisher: Tailscale
+    kind: company
+    published: 2022-05-04
+    retrieved: 2026-12-02
+  techcrunch-2020-11:
+    url: https://techcrunch.com/2020/11/10/tailscale-raises-12-million-for-its-wireguard-based-corporate-vpn/
+    title: Tailscale raises $12 million for its WireGuard-based corporate VPN
+    publisher: TechCrunch
+    kind: press
+    published: 2020-11-10
+    retrieved: 2026-12-02
+  betakit-series-a:
+    url: https://betakit.com/vpn-startup-tailscale-raises-14-5-million-cad-series-a/
+    title: VPN startup Tailscale raises $14.5 million CAD Series A
+    publisher: BetaKit
+    kind: press
+    retrieved: 2026-12-02
+  techcrunch-2022-05:
+    url: https://techcrunch.com/2022/05/04/tailscale-lands-100-million-to-transform-enterprise-vpns-with-mesh-technology/
+    title: Tailscale lands $100 million to 'transform' enterprise VPNs with mesh technology
+    publisher: TechCrunch
+    kind: press
+    published: 2022-05-04
+    retrieved: 2026-12-02
   tailscale-com:
     url: https://tailscale.com/
     title: Tailscale — one-liner source

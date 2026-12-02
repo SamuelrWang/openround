@@ -39,6 +39,10 @@ review:
   - "note: Leadership listed as 'Joining Soon' on volta.com; no founded year or HQ stated. (https://volta.com/)"
   - "note: volta.com shows Series A co-led by Andreessen Horowitz and Altimeter, no amount, valuation or founded year; nothing new added. (https://volta.com/)"
   - "note: Search snippet: company timeline says 'Q1 2026'; not verified on page. (https://polly-claude-story-2026.pages.dev/company)"
+  - "note: Series A leads and participants taken from the company launch post (company page wins): Azora, Andreessen Horowitz, Altimeter and NVIDIA led; Michael Dell family office and Matter Venture Partners participated. The post says seed + Series A completed, amounts undisclosed; the 300M amount is Tech Funding News only. Valuation basis (pre/post) is not stated by any opened page; existing post basis unconfirmed. (https://volta.com/news/volta-launches-the-utility-of-compute/)"
+  - "alt: Series A leads = Andreessen Horowitz, Altimeter (NVIDIA and Michael Dell as participants) (https://techfundingnews.com/volta-raises-300m-at-2-4b-valuation-with-nvidia-and-dell-backing/)"
+  - "note: Lead conflict: volta.com homepage says Series A co-led by a16z and Altimeter; launch post and PYMNTS say co-led by Azora, a16z, Altimeter, Nvidia. (https://www.pymnts.com/?p=4037863)"
+  - "note: no public source found for: hq (offices Palo Alto, London, New York; no HQ named), x (volta.com footer links only LinkedIn) (2026-12-02 max-enrich)"
 field_sources:
   valuation_usd_m: tech-funding-news-2026-08
   total_raised_usd_m: tech-funding-news-2026-08
@@ -84,14 +88,41 @@ rounds:
     valuation_usd_m: 2400
     valuation_basis: post
     leads:
+      - azora
       - andreessen-horowitz
       - altimeter-capital
-    investors:
       - nvidia
+    investors:
       - michael-dell
+      - matter-venture-partners
     source: tech-funding-news-2026-08
     confidence: medium
+headcount:
+  - date: 2026-08-04
+    count: 100
+    source: volta-launch-post
+    confidence: high
+press:
+  - date: 2026-08-05
+    headline: Cloud startup Volta claims $10B AI lab deal for Norway bit barn
+    outlet: The Register
+    url: https://www.theregister.com/off-prem/2026/08/05/cloud-startup-volta-claims-10b-ai-lab-deal-for-norway-bit-barn/5283352
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-08-04
+    headline: "Volta Launches: The Utility of Compute"
+    outlet: Volta
+    url: https://volta.com/news/volta-launches-the-utility-of-compute/
+    type: press
+    retrieved: 2026-12-02
 sources:
+  volta-launch-post:
+    url: https://volta.com/news/volta-launches-the-utility-of-compute/
+    title: "Volta Launches: The Utility of Compute"
+    publisher: Volta
+    kind: company
+    published: 2026-08-04
+    retrieved: 2026-12-02
   volta-com:
     url: https://volta.com/
     title: Volta — one-liner source

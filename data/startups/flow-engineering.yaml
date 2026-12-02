@@ -12,6 +12,7 @@ tags:
   - requirements
   - hardware
 founded: 2023
+hq: San Francisco
 stage: Series A
 logo:
   file: logos/startups/flow-engineering.svg
@@ -43,7 +44,13 @@ review:
   - "note: Dealroom company page snippet instead lists a $50M Series B at $485.3M valuation; pre/post basis not stated. (https://dealroom.co/companies/flow-engineering/)"
   - "note: CB Insights lists $35.8M, PitchBook $39.8M (both likely stale, before the Series B). (https://www.cbinsights.com/company/flow-20/financials)"
   - "note: Valuation basis (pre/post) not stated on the page. (https://dealroom.co/news/158006-flow-engineering-raises-50m-to-speed-up-hardware-design-with-ai-agents)"
+  - "note: Seed (Dec 2022, flowengineering.com blog / Tech.eu) predates recorded founded 2023; check founded. (https://flowengineering.com/blog/flow-engineering-raises-8-5-m)"
+  - "note: Series B valuation $750M: no page states pre/post; existing post basis unconfirmed. Series B round re-sourced from Dealroom (database, not re-opened: https://dealroom.co/news/158006-flow-engineering-raises-50m-to-speed-up-hardware-design-with-ai-agents) to Pulse 2.0. (https://pulse2.com/flow-engineering-raises-50-million-series-b-at-750-million-valuation/)"
+  - "note: Series B investor 'Odyssey' matched to existing odyssey-ventures (same name stem as the Series A investor); not stated on the page that they are the same firm. (https://pulse2.com/flow-engineering-raises-50-million-series-b-at-750-million-valuation/)"
+  - "note: Spelling: seed pages write 'David Hegelson', Series A page 'David Helgason'; recorded as Helgason. (https://tech.eu/2022/12/06/letting-hardware-engineers-talk-to-one-another-flow-engineering-raises-85-million-seed-round/)"
+  - "note: hq San Francisco from the Series B press-release dateline only, no explicit headquarters statement; conflicts with London per Sacra. no public source found for: headcount (2026-12-02 max-enrich) (https://www.flowengineering.com/blog/series-b-press-release)"
 field_sources:
+  hq: flow-series-b-pr
   founded: fortune-2025-10
   description: flowengineering-com
   links.careers: flowengineering-com
@@ -66,8 +73,18 @@ rounds:
     leads:
       - antonio-gracias
       - gavin-baker
-    investors: []
-    source: dealroom
+    investors:
+      - sequoia-capital
+      - human-capital
+      - evantic
+      - sv-angel
+      - odyssey-ventures
+      - eqt
+      - thomas-wolf
+      - jonas-von-malottki
+      - nico-rosberg
+      - roelof-botha
+    source: pulse2-2026-10
     confidence: medium
   - round: Series A
     date: 2025-10-14
@@ -81,7 +98,54 @@ rounds:
       - john-collison
     source: fortune-2025-10
     confidence: high
+  - round: Seed
+    date: 2022-12-06
+    amount_usd_m: 8.5
+    leads:
+      - eqt-ventures
+    investors:
+      - backed-vc
+      - david-helgason
+      - charlie-songhurst
+      - kyle-parrish
+      - matt-clifford
+    source: tech-eu-2022-12
+    confidence: high
+press:
+  - date: 2026-09-30
+    headline: "Press Release: Flow Engineering Raises $50M Series B at $750M Valuation to Make Hardware Iteration as Fast as Software"
+    outlet: Flow Engineering
+    url: https://www.flowengineering.com/blog/series-b-press-release
+    type: press
+    retrieved: 2026-12-02
+  - date: 2026-09-30
+    headline: "Bloomberg: Flow Engineering Raises $50M to Bring AI to Hardware"
+    outlet: Flow Engineering
+    url: https://www.flowengineering.com/blog/bloomberg-tech-series-b
+    type: video
+    retrieved: 2026-12-02
 sources:
+  pulse2-2026-10:
+    url: https://pulse2.com/flow-engineering-raises-50-million-series-b-at-750-million-valuation/
+    title: Flow Engineering Raises $50 Million Series B At $750 Million Valuation
+    publisher: Pulse 2.0
+    kind: press
+    published: 2026-10-02
+    retrieved: 2026-12-02
+  tech-eu-2022-12:
+    url: https://tech.eu/2022/12/06/letting-hardware-engineers-talk-to-one-another-flow-engineering-raises-85-million-seed-round/
+    title: Letting hardware engineers talk to one another, Flow Engineering raises $8.5 million seed round
+    publisher: Tech.eu
+    kind: press
+    published: 2022-12-06
+    retrieved: 2026-12-02
+  flow-series-b-pr:
+    url: https://www.flowengineering.com/blog/series-b-press-release
+    title: "Press Release: Flow Engineering Raises $50M Series B at $750M Valuation"
+    publisher: Flow Engineering
+    kind: company
+    published: 2026-09-30
+    retrieved: 2026-12-02
   flowengineering-com:
     url: https://www.flowengineering.com/
     title: Flow Engineering — one-liner source
