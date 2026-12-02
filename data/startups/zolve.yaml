@@ -43,6 +43,10 @@ review:
   - "note: HQ sources conflict: Sacra says Bangalore, Yespress Houston, Bitscale New York; Inc42 (Feb 2021) says San Francisco, used here. (https://sacra.com/c/zolve)"
   - "alt: founded = 2020 (https://inc42.com/buzz/taxiforsure-cofounders-next-startup-zolve-raises-15-mn)"
   - "note: Valuation ~$800M per Reuters source close to deal, pre/post unstated; Dealroom range $100-250M, TrueUp ~$0.2B. Total conflicts: CB Insights $306M, PremierAlts $307M. (https://inc42.com/company/zolve/funding/)"
+  - "note: re-sourced: Series B and Debt rounds source changed from FinTech Global to TechCrunch (adds Accel, Lightspeed, Sparta Group, DST Global as investors). (https://techcrunch.com/2025/03/11/zolve-a-neobank-for-global-citizens-moving-to-the-us-raises-51m-and-secures-200m-debt)"
+  - "note: Series A 2021-10-27 and Seed 2021-02-17 were missing from the record and added. The Series A page gives valuation INR 1,575 Cr (about $210 Mn), basis not stated, so not recorded on the round. Seed angels Ashish Gupta and Rahul Mehta are new person files (ashish-gupta-3, rahul-mehta-2), not tied to existing same-named files. (https://inc42.com/?p=267385)"
+  - "note: Total $406M unsourced; Inc42 says 'more than $155M so far' (unclear if it includes the $251M). Valuation $800M per Reuters via Inc42/Insurance Journal from a source close to the deal, basis not stated. Insurance Journal (Reuters) mentions Creaegis led a 2024 round; no amount or type found. (https://insurancejournal.com/news/international/2025/03/11/815175.htm)"
+  - "note: no public source found for: x, linkedin (zolve.com page shows none), headcount (2026-12-02 max-enrich)"
 field_sources:
   description: zolve-com
   links.careers: zolve-com
@@ -67,16 +71,75 @@ rounds:
       - sbi-investment
       - gmo-venturepartners
       - dg-daiwa-ventures
-    source: fintech-global-2025-03
+      - accel
+      - lightspeed-venture-partners
+      - sparta-group
+      - dst-global
+    source: techcrunch-2025-03
     confidence: high
   - round: Debt
     date: 2025-03-11
     amount_usd_m: 200
     leads: []
     investors: []
-    source: fintech-global-2025-03
+    source: techcrunch-2025-03
     confidence: high
+  - round: Series A
+    date: 2021-10-27
+    amount_usd_m: 40
+    leads:
+      - dst-global
+    investors:
+      - tiger-global
+      - alkeon-capital
+      - accel
+      - lightspeed-venture-partners
+    source: inc42-2021-10
+    confidence: medium
+  - round: Seed
+    date: 2021-02-17
+    amount_usd_m: 15
+    leads:
+      - accel
+      - lightspeed-venture-partners
+    investors:
+      - blume-ventures
+      - founder-collective
+      - kunal-shah
+      - ashish-gupta-3
+      - rahul-mehta-2
+      - rahul-kishore
+      - greg-kidd
+    source: inc42-2
+    confidence: medium
+press:
+  - date: 2025-03-12
+    headline: Zolve Secures USD 251M in Series B Funding to Expand Cross-Border Financial Services
+    outlet: Entrepreneur India
+    url: https://india.entrepreneur.com/news-and-trends/zolve-secures-usd-251m-in-series-b-funding-to-expand/488387
+    type: news
+    retrieved: 2026-12-02
+  - date: 2021-02-16
+    headline: Zolve raises $15 million for its cross-border neobank aimed at global citizens
+    outlet: TechCrunch
+    url: https://techcrunch.com/2021/02/16/zolve-raises-15-million-for-its-cross-border-neobank-aimed-at-global-citizens
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2025-03:
+    url: https://techcrunch.com/2025/03/11/zolve-a-neobank-for-global-citizens-moving-to-the-us-raises-51m-and-secures-200m-debt
+    title: Zolve raises $51M and secures $200M debt
+    publisher: TechCrunch
+    kind: press
+    published: 2025-03-11
+    retrieved: 2026-12-02
+  inc42-2021-10:
+    url: https://inc42.com/?p=267385
+    title: Zolve raises $40 Mn Series A
+    publisher: Inc42
+    kind: press
+    published: 2021-10-27
+    retrieved: 2026-12-02
   zolve-com:
     url: https://zolve.com/
     title: Zolve — one-liner source
