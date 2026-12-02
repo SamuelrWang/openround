@@ -44,6 +44,9 @@ review:
   - "note: Lead reported differently: some outlets name Accel, others several co-leads (Pantera named lead by https://www.kucoin.com/news/flash/openfx-completes-94m-funding-round-led-by-pantera-and-others). About $500M valuation reported, basis not stated. (https://pulse2.com/openfx-94-million-raised-by-cross-border-payments-platform-to-scale-real-time-fx-infrastructure)"
   - "note: Company did not disclose valuation; a source told Reuters about $500M (not on a page opened this session, not recorded). (https://www.crowdfundinsider.com/2026/04/271046-openfx-raises-94m-series-a/)"
   - "note: HQ not stated on company pages; registered entity OpenFX Netherlands B.V., Amsterdam; Crowdfund Insider/Refresh Miami hint New York/Miami. (https://www.openfx.com/about)"
+  - "alt: Series A date = 2026-04-03 (https://www.crowdfundinsider.com/2026/04/271046-openfx-raises-94m-series-a/); that is the Crowdfund Insider article date, Unchained (2026-03-31) dates the announcement Mar 31, used (https://unchainedcrypto.com/cross-border-fx-startup-openfx-raises-94-million-hits-45-billion-in-annual-volume/)"
+  - "alt: Series A leads = [accel, lightspeed-faction, m13, northzone, pantera] with atomico participating (https://unchainedcrypto.com/cross-border-fx-startup-openfx-raises-94-million-hits-45-billion-in-annual-volume/); CFOtech and Electronic Payments International list all six as leads, used; Crowdfund Insider names no lead"
+  - "note: valuation ~$500M only via Reuters-citing-sources (Unchained); OpenFX did not disclose; total_raised 117 is a sum, no page states a total; HQ not stated on opened pages (2026-12-02 max-enrich)"
 field_sources:
   description: openfx
   links.careers: openfx
@@ -59,18 +62,20 @@ people:
     confidence: high
 rounds:
   - round: Series A
-    date: 2026-04-03
+    date: 2026-03-31
     amount_usd_m: 94
-    leads: []
-    investors:
+    leads:
       - accel
       - atomico
       - lightspeed-faction
       - m13
       - northzone
       - pantera
-    source: crowdfund-insider
-    confidence: high
+    investors:
+      - flybridge
+      - hash3
+    source: cfotech-2026-04
+    confidence: medium
   - round: Other
     date: 2025-05-27
     amount_usd_m: 23
@@ -84,7 +89,46 @@ rounds:
       - hash3
     source: thepaypers-2025-05
     confidence: high
+headcount:
+  - date: 2026-04-01
+    count: 105
+    source: ncfa-2026-04
+    confidence: medium
+press:
+  - date: 2026-04-03
+    headline: OpenFX Raises $94M Series A
+    outlet: Crowdfund Insider
+    url: https://www.crowdfundinsider.com/2026/04/271046-openfx-raises-94m-series-a/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-04-01
+    headline: OpenFX Raises $94M After Reaching $45B Annualized Volume
+    outlet: NCFA Canada
+    url: https://ncfacanada.org/?p=79930
+    type: news
+    retrieved: 2026-12-02
 sources:
+  cfotech-2026-04:
+    url: https://cfotech.com.au/story/openfx-raises-usd-94-million-to-speed-cross-border-payments
+    title: https://cfotech.com.au/story/openfx-raises-usd-94-million-to-speed-cross-border-payments
+    publisher: CFOtech Australia
+    kind: press
+    published: 2026-04-02
+    retrieved: 2026-12-02
+  ncfa-2026-04:
+    url: https://ncfacanada.org/?p=79930
+    title: https://ncfacanada.org/?p=79930
+    publisher: NCFA Canada
+    kind: press
+    published: 2026-04-01
+    retrieved: 2026-12-02
+  unchained-2026-03:
+    url: https://unchainedcrypto.com/cross-border-fx-startup-openfx-raises-94-million-hits-45-billion-in-annual-volume/
+    title: https://unchainedcrypto.com/cross-border-fx-startup-openfx-raises-94-million-hits-45-billion-in-annual-volume/
+    publisher: Unchained
+    kind: press
+    published: 2026-03-31
+    retrieved: 2026-12-02
   openfx-com:
     url: https://www.openfx.com/
     title: OpenFX — one-liner source
