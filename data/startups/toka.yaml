@@ -41,6 +41,9 @@ review:
   - "note: SecurityWeek calls this a Series B; file label is Other (Reuters says early-stage). Label now Series B per SecurityWeek (was Other; old source: https://news.google.com/rss/search?q=Toka+Kfir+Waldman+raises+funding+Eclipse+Entree). Tied to company by Kfir Waldman/Ehud Barak coverage in related search results. (https://www.securityweek.com/government-focused-cyber-defense-company-toka-raises-25-million/)"
   - "note: Total varies: CB Insights $39.5M, StartupHub $38M. $37.5M equals the 2018 seed $12.5M plus 2020 Series B $25M. No stated valuation. (https://www.cbinsights.com/company/toka/financials)"
   - "note: Company homepage footer has LinkedIn only, no X link. (https://tokagroup.com/)"
+  - "note: Seed 2018-07 added from Globes (led by Andreessen Horowitz); VentureBeat (2018-07-15) names the same investors but does not say who led. SecurityWeek mentions only the $12.5M seed (July 2018) and the $25M Series B; yaml total $37.5M is a sum, not a stated total. (https://venturebeat.com/business/toka-raises-12-5-million-to-strengthen-countries-cyber-defenses)"
+  - "note: Headcount 'approximately 100 professionals' (2026-02-26) not entered (approximate). (https://tokagroup.com/news/toka-deepens-engagement-with-u-s-and-allied-government-partners-names-gregg-smith-ceo/)"
+  - "note: no public source found for: x (tokagroup.com footer has LinkedIn and YouTube only) (2026-12-02 max-enrich)"
 field_sources:
   founded: toka
   description: toka
@@ -65,6 +68,11 @@ people:
     founder: false
     source: toka
     confidence: high
+  - person: yuval-amitai
+    role: Chief Product Officer
+    founder: false
+    source: toka-news-2026-04
+    confidence: high
 rounds:
   - round: Series B
     date: 2020-10-27
@@ -77,7 +85,39 @@ rounds:
       - entree-capital
     source: securityweek-2020-10
     confidence: high
+  - round: Seed
+    date: 2018-07-16
+    amount_usd_m: 12.5
+    leads:
+      - andreessen-horowitz
+    investors:
+      - entree-capital
+      - dell-technologies-capital
+      - launch-capital
+      - ray-rothrock
+    source: globes-2018-07
+    confidence: medium
+press:
+  - date: 2026-04-16
+    headline: Toka Advances Integrated, High-Stakes Intelligence Operations
+    outlet: Toka
+    url: https://tokagroup.com/news/toka-advances-integrated-high-stakes-intelligence-operations/
+    type: press
+    retrieved: 2026-12-02
+  - date: 2026-02-26
+    headline: Toka Deepens Engagement with U.S. and Allied Government Partners, Names Gregg Smith CEO
+    outlet: Toka
+    url: https://tokagroup.com/news/toka-deepens-engagement-with-u-s-and-allied-government-partners-names-gregg-smith-ceo/
+    type: press
+    retrieved: 2026-12-02
 sources:
+  globes-2018-07:
+    url: https://en.globes.co.il/en/article-ehud-barak-founded-cybersecurity-co-toka-raises-125m-1001246322
+    title: Ehud Barak-founded cybersecurity co Toka raises $12.5m
+    publisher: Globes
+    kind: press
+    published: 2018-07-16
+    retrieved: 2026-12-02
   tokagroup-com:
     url: https://tokagroup.com/
     title: Toka — one-liner source
@@ -97,6 +137,13 @@ sources:
     kind: press
     published: 2020-10-27
     retrieved: 2026-11-29
+  toka-news-2026-04:
+    url: https://tokagroup.com/news/toka-advances-integrated-high-stakes-intelligence-operations/
+    title: Toka Advances Integrated, High-Stakes Intelligence Operations
+    publisher: Toka
+    kind: company
+    published: 2026-04-16
+    retrieved: 2026-12-02
   craft:
     url: https://craft.co/toka
     title: https://craft.co/toka

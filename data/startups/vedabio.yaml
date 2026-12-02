@@ -23,6 +23,7 @@ total_raised_usd_m: 40
 links:
   website: https://www.vedabio.com/
   linkedin: https://www.linkedin.com/company/vedabioinc
+  careers: https://www.vedabio.com/careers
 last_verified: 2026-11-17
 source: vedabio-com
 confidence: high
@@ -35,7 +36,11 @@ review:
   - "note: YC page: founded 2021, San Diego, founder Anurup Ganguli; no funding stated. No round found. (https://www.ycombinator.com/companies/vedabio)"
   - "note: Total figures conflict: CB Insights $40M, BounceWatch $65M, Startup-Seeker $29.3M. Series A extension up to $25M reported Sept 2025 (GenomeWeb). No valuation found. (https://www.genomeweb.com/node/643541)"
   - "note: Lead investor OMX Ventures plus family offices; amount stated as over $40M. (https://sdbj.com/life-sciences/biotech-life-sciences/vedabio-launches-with-40m/)"
+  - "note: Conflict on extension size: Pulse 2.0 says the Series A extension plus the Siemens Healthineers agreement 'together represent up to $25 million'; European Biotechnology says the extension added US$25m. Recorded $25M at medium confidence, date 2025-09. (https://pulse2.com/vedabio-significant-funding-secured-and-strategic-partnership-signed-advance-molecular-diagnostics)"
+  - "note: Series A 2023-10-17 lead OMX Ventures (European Biotechnology: OMX led both the initial round and the extension); round source remains Business Wire, which returned 403 to the staging agent. Total raised not stated ($40M + up to $25M); total left at $40M. No valuation found. (https://european-biotechnology.com/?p=17528)"
+  - "note: YC page heading reads Former Founders for Anurup Ganguli; 2025 company release names Frederic Sweeney President and CEO; Rashid Bashir named as co-founder in the 2023 launch release. no public source found for: x (vedabio.com shows LinkedIn only) (2026-12-02 max-enrich). (https://www.ycombinator.com/companies/vedabio)"
 field_sources:
+  links.careers: vedabio-com
   founded: y-combinator
   description: y-combinator
   hq: y-combinator
@@ -52,13 +57,27 @@ people:
     founder: false
     source: vedabio-com
     confidence: high
+  - person: rashid-bashir
+    role: Co-founder
+    founder: true
+    source: vedabio-launch-2023-10
+    confidence: medium
 rounds:
+  - round: Series A
+    date: 2025-09
+    amount_usd_m: 25
+    leads:
+      - omx-ventures
+    investors:
+      - siemens-healthineers
+    source: european-biotechnology-2025-09
+    confidence: medium
   - round: Series A
     date: 2023-10-17
     amount_usd_m: 40
-    leads: []
-    investors:
+    leads:
       - omx-ventures
+    investors: []
     source: business-wire
     confidence: medium
 programs:
@@ -72,7 +91,34 @@ headcount:
     count: 30
     source: y-combinator
     confidence: high
+press:
+  - date: 2025-09-23
+    headline: VedaBio Announces Strategic Agreement with Siemens Healthineers and Series A Extension, Totaling Up to $25 Million
+    outlet: VedaBio
+    url: https://www.vedabio.com/post/vedabio-announces-strategic-agreement-with-siemens-healthineers-and-series-a-extension-totaling-up-to-25-million
+    type: press
+    retrieved: 2026-12-02
+  - date: 2023-10-17
+    headline: VedaBio Launches with Over $40 Million to Revolutionize Molecular Detection
+    outlet: VedaBio
+    url: https://www.vedabio.com/post/vedabio-launches-with-over-40-million-to-revolutionize-molecular-detection
+    type: press
+    retrieved: 2026-12-02
 sources:
+  european-biotechnology-2025-09:
+    url: https://european-biotechnology.com/?p=17528
+    title: https://european-biotechnology.com/?p=17528
+    publisher: European Biotechnology
+    kind: press
+    published: 2025-09-24
+    retrieved: 2026-12-02
+  vedabio-launch-2023-10:
+    url: https://www.vedabio.com/post/vedabio-launches-with-over-40-million-to-revolutionize-molecular-detection
+    title: VedaBio Launches with Over $40 Million to Revolutionize Molecular Detection
+    publisher: VedaBio
+    kind: company
+    published: 2023-10-17
+    retrieved: 2026-12-02
   vedabio-com:
     url: https://www.vedabio.com/
     title: VedaBio — one-liner source

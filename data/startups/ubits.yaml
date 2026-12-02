@@ -22,6 +22,7 @@ total_raised_usd_m: 34.58
 links:
   website: https://ubits.com/
   linkedin: https://www.linkedin.com/school/ubitslearning/
+  careers: https://ubits.com/trabaja-con-nosotros
 last_verified: 2026-11-17
 source: ubits-com
 confidence: high
@@ -35,7 +36,12 @@ review:
   - "note: TechCrunch (2022-01-13) also names Owl Ventures, Endeavor Catalyst and Roble Ventures in the $25M round and does not state a series label; Gunder page names only Riverwood Capital. (https://techcrunch.com/2022/01/13/ubits-snags-25m-to-create-the-netflix-for-corporate-training-in-latam)"
   - "note: LatamList headline (2022-01-21) calls the $25M round a Series B for launch into Spain; investors not named in feed. (https://news.google.com/rss/search?q=UBITS+raised+series)"
   - "note: Conflicting totals: ZoomInfo $25M (one round); Owler $7.5M. $25M Series B led by Riverwood Capital. (https://www.gunder.com/en/news-insights/client-news/ubits-raises-25m-series-b-financing)"
+  - "alt: round source for 2022-01-13 Series B = https://www.gunder.com/en/news-insights/client-news/ubits-raises-25m-series-b-financing (names only Riverwood Capital; replaced by TechCrunch, which names the other investors) (https://techcrunch.com/2022/01/13/ubits-snags-25m-to-create-the-netflix-for-corporate-training-in-latam)"
+  - "note: TechCrunch also mentions a seed round after YC (amount/date not stated). No valuation disclosed. (https://techcrunch.com/2022/01/13/ubits-snags-25m-to-create-the-netflix-for-corporate-training-in-latam)"
+  - "note: Headcount 2022-01-13: TechCrunch 'double its team of 280'; Bloomberg Linea says 267 full-time employees the same day. (https://www.bloomberglinea.com/2022/01/13/ubits-colombian-edtech-startup-raises-25-million/)"
+  - "note: no public source found for: x (ubits.com footer has Facebook, Instagram, TikTok, LinkedIn, YouTube) (2026-12-02 max-enrich)"
 field_sources:
+  links.careers: ubits-com
   founded: y-combinator
   description: y-combinator
   hq: y-combinator
@@ -47,14 +53,23 @@ people:
     founder: true
     source: y-combinator
     confidence: medium
+  - person: marta-forero
+    role: Co-founder
+    founder: true
+    source: techcrunch-2022-01
+    confidence: high
 rounds:
   - round: Series B
     date: 2022-01-13
     amount_usd_m: 25
     leads:
       - riverwood-capital
-    investors: []
-    source: gunder-2022-01
+    investors:
+      - owl-ventures
+      - endeavor-catalyst
+      - roble-ventures
+      - stanford-university
+    source: techcrunch-2022-01
     confidence: high
   - round: Series A
     date: 2021-06-02
@@ -78,7 +93,31 @@ headcount:
     count: 300
     source: y-combinator
     confidence: high
+  - date: 2022-01-13
+    count: 280
+    source: techcrunch-2022-01
+    confidence: medium
+press:
+  - date: 2022-01-13
+    headline: UBITS snags $25M to create 'the Netflix for corporate training' in LatAm
+    outlet: TechCrunch
+    url: https://techcrunch.com/2022/01/13/ubits-snags-25m-to-create-the-netflix-for-corporate-training-in-latam
+    type: news
+    retrieved: 2026-12-02
+  - date: 2022-01-13
+    headline: Ubits, a Colombian Edtech Startup, Raises $25 Million
+    outlet: Bloomberg Línea
+    url: https://www.bloomberglinea.com/2022/01/13/ubits-colombian-edtech-startup-raises-25-million/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2022-01:
+    url: https://techcrunch.com/2022/01/13/ubits-snags-25m-to-create-the-netflix-for-corporate-training-in-latam
+    title: UBITS snags $25M to create 'the Netflix for corporate training' in LatAm
+    publisher: TechCrunch
+    kind: press
+    published: 2022-01-13
+    retrieved: 2026-12-02
   ubits-com:
     url: https://ubits.com/
     title: UBITS — one-liner source
