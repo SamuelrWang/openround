@@ -42,6 +42,9 @@ review:
   - "note: Round type not stated (existing record says Series A); recorded as Other. Founded year not stated. HQ South San Francisco; founders Kevin Weil (co-founder and CEO), Sol Reisberg CSO, Mano Paluri CTO, DJ Patil on founding team. (https://www.therobotreport.com/warp-sciences-emerges-stealth-apply-robotics-drug-research/)"
   - "note: Other coverage names Sol Reisberg and DJ Patil as co-founders; The Robot Report gives Patil no Warp title. Founding year not stated. (https://unite.ai/warp-sciences-215m-ai-robotics-chemistry-labs)"
   - "note: Page does not say pre or post; another search snippet calls it post-money. Round series not named in press (database lists Series A). (https://valueaddvc.com/pulse/warp-sciences-215m-865m-valuation-2026)"
+  - "note: Duplicate rounds merged: 'Series A 2026-10-23 $215M' and 'Other 2026-10-22 $215M' were one round (same amount, lead, month); kept the Series A label (Crunchbase News) with the investor list from The Robot Report. Page does not name the round type. (https://www.therobotreport.com/warp-sciences-emerges-stealth-apply-robotics-drug-research/)"
+  - "note: no public source found for: total_raised, valuation. Neither page states a total or valuation. (2026-12-02 max-enrich)"
+  - "note: no public source found for: careers (company homepage fetched empty). SEC filing address reportedly Portola Valley per a snippet, not opened. (2026-12-02 max-enrich)"
 field_sources:
   description: lightspeed-venture-partners
   hq: the-robot-report
@@ -51,10 +54,10 @@ field_sources:
   founded: dealroom
 people:
   - person: kevin-weil
-    role: CEO
-    founder: false
-    source: lightspeed-venture-partners
-    confidence: medium
+    role: Co-founder and CEO
+    founder: true
+    source: the-robot-report
+    confidence: high
   - person: dj-patil
     role: COO
     founder: false
@@ -86,14 +89,8 @@ rounds:
     amount_usd_m: 215
     leads:
       - lightspeed-venture-partners
-    investors: []
-    source: news-crunchbase-com
-    confidence: medium
-  - round: Other
-    date: 2026-10-22
-    amount_usd_m: 215
-    leads:
-      - lightspeed-venture-partners
+    source: the-robot-report
+    confidence: high
     investors:
       - premji-invest
       - mayfield
@@ -113,9 +110,45 @@ rounds:
       - zero-shot-fund
       - signalfire
       - moxxie-ventures
-    source: the-robot-report
-    confidence: high
+      - brian-armstrong
+      - mike-krieger
+      - milan-kovac
+      - ion-stoica
+      - fidji-simo
+      - brendan-foody
+      - mark-chen
+      - sarah-friar
+      - kate-rouch
+      - lulu-meservey
+      - deepak-pathak
+      - dylan-field
+      - lachy-groom
+headcount:
+  - date: "2026-10"
+    count: 20
+    source: drug-dev-2026-10
+    confidence: medium
+press:
+  - date: 2026-10-28
+    headline: Warp Sciences emerges from stealth, to apply robotics to drug research
+    outlet: The Robot Report
+    url: https://www.therobotreport.com/warp-sciences-emerges-stealth-apply-robotics-drug-research/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-10
+    headline: Former OpenAI Exec Launches Warp Sciences With $215M to Automate Drug Discovery
+    outlet: Drug Development & Delivery
+    url: https://drug-dev.com/former-openai-exec-launches-warp-sciences-with-215m-to-automate-drug-discovery/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  drug-dev-2026-10:
+    url: https://drug-dev.com/former-openai-exec-launches-warp-sciences-with-215m-to-automate-drug-discovery/
+    title: Former OpenAI Exec Launches Warp Sciences With $215M to Automate Drug Discovery
+    publisher: Drug Development & Delivery
+    kind: press
+    published: 2026-10
+    retrieved: 2026-12-02
   news-crunchbase-com:
     url: https://news.crunchbase.com/venture/biggest-funding-rounds-ai-defense-biotech-robotics-tenstorrent/
     title: Warp Sciences — one-liner source
