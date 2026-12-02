@@ -20,6 +20,7 @@ logo:
   retrieved: 2026-11-18
 links:
   website: https://www.sanas.ai/
+  careers: https://www.sanas.ai/careers
 last_verified: 2026-11-17
 source: sanas-ai
 confidence: high
@@ -31,7 +32,14 @@ review:
   - "note: Founded year and founders not found this session. Leads not named in feed. (https://news.google.com/rss/search?q=Sanas.ai+raises)"
   - "note: HQ not stated on sanas.ai about page. (https://www.sanas.ai/about-us)"
   - "note: Announced 2021-08-30; IEEE Spectrum says about $6M total investment. (https://spectrum.ieee.org/ai-accent-translator)"
+  - "note: Series B re-sourced to the Sanas press release (was a Google News RSS URL). TechCrunch 2025-02-19 says Quadrille Capital and Teleperformance led, adds Alorica, and says valuation over $500M (basis not stated, not recorded); press release says total raised more than $100M to date. (https://techcrunch.com/2025/02/19/sanas-taps-ai-to-change-call-center-workers-accents-in-real-time/)"
+  - "alt: rounds.Series B.leads = quadrille-capital, teleperformance (https://techcrunch.com/2025/02/19/sanas-taps-ai-to-change-call-center-workers-accents-in-real-time/)"
+  - "note: Series A re-sourced to TechCrunch (was a Google News RSS URL). Valuation $150M post-money is TechCrunch's understanding, not company-stated; Fenwick deal page confirms $32M, Insight lead. (https://www.fenwick.com/insights/experience/fenwick-represents-sanas-in-32-million-series-a-financing)"
+  - "alt: rounds.Seed.date = 2021-09-03 (WSJ headline date, https://news.google.com/rss/articles/CBMiowFBVV95cUxPTWhWa3drUWNESHNPTTJHQklzemJDQTREUkY4ZkxIYTJlWDNOQ2k0NVZQVnpNN2loU20zZ0dzMlMxLVIxdXVZdl9MRm9GczNzU0xodW82RVcyR1l6S2QwTXdDVHBFOTk1QXFtcTZkbHd2ZEsybWhVZWJvTFhwVG9HdjhFdllEWUNHcnd1c3FYM3BFQndwajl4Y1NIVWVQZ2ZBZzh3?oc=5); Accesswire release dated 2021-08-30 (same round, not duplicated, no lead named)."
+  - "note: TechCrunch 2025-02-19 titles Sharath Keshava Narayana co-founder and president; CX Today 2025-06-11 says CEO and co-founder. (https://www.cxtoday.com/contact-center/sanas-launches-the-first-real-time-translation-tool-for-contact-centers/)"
+  - "note: no public source found for: seed lead, exact total_raised ('more than $100 million' only); x, linkedin (sanas.ai shows no social links) (2026-12-02 max-enrich)"
 field_sources:
+  links.careers: sanas-ai
   description: sanas
   founded: sanas
   hq: multilingual
@@ -60,19 +68,34 @@ rounds:
   - round: Series B
     date: 2025-02-19
     amount_usd_m: 65
-    leads: []
-    investors: []
-    source: siliconangle-2025-02
-    confidence: medium
+    leads:
+      - quadrille-capital
+    investors:
+      - insight-partners
+      - quiet-capital
+      - dn-capital
+      - teleperformance
+    source: natlawreview-2025-02
+    confidence: high
   - round: Series A
     date: 2022-06-22
     amount_usd_m: 32
-    leads: []
-    investors: []
-    source: pr-newswire-2022-06
+    valuation_usd_m: 150
+    valuation_basis: post
+    leads:
+      - insight-partners
+    investors:
+      - gv
+      - assurant-ventures
+      - gokul-rajaram
+      - human-capital
+      - general-catalyst
+      - quiet-capital
+      - dn-capital
+    source: techcrunch-2022-06
     confidence: medium
   - round: Seed
-    date: 2021-09-03
+    date: 2021-08-30
     leads: []
     investors:
       - human-capital
@@ -82,7 +105,46 @@ rounds:
     source: accesswire-2021-08
     confidence: medium
     amount_usd_m: 5.5
+headcount:
+  - date: 2025-02-19
+    count: 150
+    source: techcrunch-2025-02
+    confidence: medium
+press:
+  - date: 2025-06-11
+    headline: Sanas Launches the "First" Real-Time Translation Tool for Contact Centers
+    outlet: CX Today
+    url: https://www.cxtoday.com/contact-center/sanas-launches-the-first-real-time-translation-tool-for-contact-centers/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-02-19
+    headline: Sanas taps AI to change call center workers' accents in real time
+    outlet: TechCrunch
+    url: https://techcrunch.com/2025/02/19/sanas-taps-ai-to-change-call-center-workers-accents-in-real-time/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  natlawreview-2025-02:
+    url: https://natlawreview.com/press-releases/sanas-raises-65-million-series-b-accelerating-global-adoption-its-real-time
+    title: Sanas Raises $65 Million Series B, Accelerating Global Adoption of Its Real-Time Voice AI Platform
+    publisher: Sanas (press release via National Law Review)
+    kind: press
+    published: 2025-02-19
+    retrieved: 2026-12-02
+  techcrunch-2022-06:
+    url: https://techcrunch.com/2022/06/22/that-agent-who-sounds-like-theyre-from-paris-texas-try-paris-france
+    title: That agent who sounds like they're from Paris, Texas? Try Paris, France
+    publisher: TechCrunch
+    kind: press
+    published: 2022-06-22
+    retrieved: 2026-12-02
+  techcrunch-2025-02:
+    url: https://techcrunch.com/2025/02/19/sanas-taps-ai-to-change-call-center-workers-accents-in-real-time/
+    title: Sanas taps AI to change call center workers' accents in real time
+    publisher: TechCrunch
+    kind: press
+    published: 2025-02-19
+    retrieved: 2026-12-02
   sanas-ai:
     url: https://www.sanas.ai/
     title: Sanas — one-liner source

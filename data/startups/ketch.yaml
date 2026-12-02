@@ -22,6 +22,10 @@ valuation_usd_m: 115
 total_raised_usd_m: 68
 links:
   website: https://www.ketch.com/
+  x: https://x.com/ketch_digital
+  linkedin: https://www.linkedin.com/company/ketchdigital/
+  youtube: https://www.youtube.com/channel/UCYMaETSDcyTS6pFE5jAQJcw
+  careers: https://www.ketch.com/careers
 last_verified: 2026-11-17
 source: ketch-com
 confidence: high
@@ -37,7 +41,14 @@ review:
   - "note: No Series B 2024 found in any search; results show only Series A (Mar 2021, $23M) and A1 (Sep 2021, $20M, total $43M). Ketch site says $68M raised. (https://news.yahoo.com/ketch-raises-another-20m-demand-130015120.html)"
   - "note: Search snippet shows Valuation $115m next to the $20M Series A; date and basis not shown."
   - "note: Same round as the 2021-03-26 Series A already recorded."
+  - "note: Duplicate undated 'Series A 2021' round merged into the 2021-03-26 Series A (page names no lead investor). (https://fintech.global/2021/03/26/salesforce-and-microsoft-veterans-launch-data-compliance-automation-firm-ketch-with-23m-in-funding/)"
+  - "note: unconfirmed round: Series B 2024 - ketch.com/about timeline says Series B 2024 and $68M total, but no page found with amount, date, lead or investors. (https://www.ketch.com/about)"
+  - "note: no public source found for: headcount (2026-12-02 max-enrich)"
 field_sources:
+  links.x: ketch-com
+  links.linkedin: ketch-com
+  links.youtube: ketch-com
+  links.careers: ketch-com
   founded: ketch
   total_raised_usd_m: ketch
   description: ketch
@@ -59,6 +70,11 @@ people:
     founder: true
     source: ketch-2
     confidence: medium
+  - person: anton-winter
+    role: Co-Founder & Head of Infrastructure
+    founder: true
+    source: ketch-com
+    confidence: high
 rounds:
   - round: Series B
     date: "2024"
@@ -90,18 +106,19 @@ rounds:
       - silicon-valley-bank
     source: fintech-global
     confidence: medium
-  - round: Series A
-    date: "2021"
-    leads: []
-    investors:
-      - crv
-      - super-set
-      - ridge-ventures
-      - acrew-capital
-      - silicon-valley-bank
-    source: fintech-global
-    confidence: medium
-    amount_usd_m: 23
+press:
+  - date: 2021-09-23
+    headline: Ketch raises $20M to expand its sales and go-to-market teams
+    outlet: Help Net Security
+    url: https://helpnetsecurity.com/?p=198645
+    type: news
+    retrieved: 2026-12-02
+  - date: 2021-03-26
+    headline: Salesforce and Microsoft veterans launch data compliance automation firm Ketch with $23m in funding
+    outlet: FinTech Global
+    url: https://fintech.global/2021/03/26/salesforce-and-microsoft-veterans-launch-data-compliance-automation-firm-ketch-with-23m-in-funding/
+    type: news
+    retrieved: 2026-12-02
 sources:
   ketch-com:
     url: https://www.ketch.com/

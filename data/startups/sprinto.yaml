@@ -36,6 +36,9 @@ review:
   - "note: Valuation not disclosed (TechCrunch). (https://techcrunch.com/2024/04/09/sprinto-funding-security-compliance-management/)"
   - "alt: hq = San Francisco (old source: https://news.google.com/rss/search?q=Sprinto+founders+compliance+raised); Built In page shows HQ Bengaluru"
   - "note: Homepage fetch did not show header/footer; no LinkedIn found. (https://sprinto.com)"
+  - "note: Series A re-sourced to Entrackr (2022-02-09): the old source, an Inc42 article, is about the $20M Series B, not the Series A. Recorded date 2022 refined to 2022-02-09. (https://entrackr.com/2022/02/sprinto-raises-10-mn-in-series-a-round)"
+  - "alt: rounds.Seed.date = 2019-12-31 (https://inc42.com/company/sprinto/funding/); Entrackr says $1.5M from Blume Ventures in January 2020 (kept). (https://entrackr.com/2022/02/sprinto-raises-10-mn-in-series-a-round)"
+  - "note: no public source found for: valuation; x, linkedin, careers URLs (sprinto.com blocks automated fetch with 403) (2026-12-02 max-enrich)"
 field_sources:
   total_raised_usd_m: techcrunch-2024-04
   description: sprinto
@@ -64,11 +67,14 @@ rounds:
     source: techcrunch-2024-04
     confidence: medium
   - round: Series A
-    date: "2022"
+    date: 2022-02-09
     amount_usd_m: 10
-    leads: []
-    investors: []
-    source: inc42
+    leads:
+      - elevation-capital
+    investors:
+      - accel
+      - blume-ventures
+    source: entrackr-2022-02
     confidence: medium
   - round: Seed
     date: 2020-01
@@ -78,7 +84,32 @@ rounds:
     investors: []
     source: clay
     confidence: medium
+headcount:
+  - date: 2024-04-09
+    count: 200
+    source: techcrunch-2024-04
+    confidence: medium
+press:
+  - date: 2024-04-10
+    headline: Sprinto Raises $20 Million for Automated Risk and Compliance Platform
+    outlet: SecurityWeek
+    url: https://www.securityweek.com/sprinto-raises-20-million-for-automated-risk-and-compliance-platform/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2024-04-09
+    headline: Sprinto raises $20M to bring automation to security compliance management
+    outlet: TechCrunch
+    url: https://techcrunch.com/2024/04/09/sprinto-funding-security-compliance-management/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  entrackr-2022-02:
+    url: https://entrackr.com/2022/02/sprinto-raises-10-mn-in-series-a-round
+    title: Sprinto raises $10 Mn in Series A round
+    publisher: Entrackr
+    kind: press
+    published: 2022-02-09
+    retrieved: 2026-12-02
   accel-com:
     url: https://accel.com/companies/sprinto
     title: Sprinto — one-liner source
