@@ -23,6 +23,7 @@ links:
   website: https://www.gremlin.com/
   x: https://twitter.com/GremlinInc
   linkedin: https://www.linkedin.com/company/gremlin-inc./
+  careers: https://www.gremlin.com/team
 last_verified: 2026-11-17
 source: gremlin-com
 confidence: high
@@ -35,6 +36,10 @@ review:
   - "note: Article date 2018-10-02; Business Wire release URL carries 20180928 (not opened, 403). (https://businesswire.com/news/home/20180928005007/en/Gremlin-Raises-18-Million-Series-B-and-Announces-Application-Level-Fault-Injection-ALFI-Enabling-Companies-to-Build-Resilient-Serverless-Environments-in-Production)"
   - "note: ZoomInfo cites $26.8M (https://www.zoominfo.com/financial/gremlin-inc/23316600)"
   - "note: CB Insights and PitchBook list Covina, California (https://pitchbook.com/profiles/company/222971-23)"
+  - "alt: rounds Series B date = 2018-10-02 (https://pulse2.com/gremlin-18-million-series-b/)"
+  - "alt: rounds Series A amount_usd_m = 8.75 (Index Ventures post, same date 2017-12-12) (https://www.indexventures.com/perspectives/gremlin-brings-chaos-engineering-to-every-cloud-organization-reducing-system-downtime/)"
+  - "note: Series B VentureBeat dated 2018-09-28 (Business Wire URL also 20180928); VentureBeat quote names Index Ventures and 'Amplify Ventures' as also investing, read as Amplify Partners per the 2017 company blog. (https://venturebeat.com/business/gremlin-raises-18-million-to-expand-failure-as-a-service-testing-platform)"
+  - "note: Roles of Andrus and Fornaciari are as of 2018 (GeekWire). A search snippet (not opened) says Josh Leslie later became CEO and Andrus CTO; unverified, current roles need a check. no public source found for: valuation, headcount (2018 GeekWire says 40th employee starting, no total). (2026-12-02 max-enrich)"
   - "alt: total_raised_usd_m = 25.5 (https://www.cbinsights.com/company/gremlin/financials)"
 field_sources:
   founded: gremlin
@@ -42,6 +47,7 @@ field_sources:
   description: gremlin
   links.x: gremlin
   links.linkedin: gremlin
+  links.careers: gremlin-team
   hq: dealroom
 people:
   - person: kolton-andrus
@@ -64,23 +70,72 @@ people:
     founder: false
     source: gremlin
     confidence: high
+  - person: matthew-fornaciari
+    role: Co-founder and CTO (as of 2018)
+    founder: true
+    source: geekwire-gremlin-2018-09
+    confidence: medium
 rounds:
   - round: Series B
-    date: 2018-10-02
+    date: 2018-09-28
     amount_usd_m: 18
     leads:
       - redpoint
-    investors: []
-    source: pulse-2-0-2018-10
-    confidence: high
+    investors:
+      - index-ventures
+      - amplify-partners
+    source: venturebeat-gremlin-2018-09
+    confidence: medium
   - round: Series A
-    date: "2017"
+    date: 2017-12-12
     amount_usd_m: 7.5
-    leads: []
+    leads:
+      - index-ventures
+      - amplify-partners
     investors: []
-    source: gremlin
+    source: gremlin-blog-2017-12
     confidence: high
+press:
+  - date: 2018-09-28
+    headline: "Failing up: Former Amazon engineers land $18M to help companies find weak spots in their apps"
+    outlet: GeekWire
+    url: https://www.geekwire.com/2018/failing-former-amazon-engineers-land-18m-help-companies-find-weak-spots-apps/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2017-12-12
+    headline: Gremlin announces Failure-as-a-Service Tool, Series A Funding, and Major Customers
+    outlet: Index Ventures
+    url: https://www.indexventures.com/perspectives/gremlin-brings-chaos-engineering-to-every-cloud-organization-reducing-system-downtime/
+    type: press
+    retrieved: 2026-12-02
 sources:
+  gremlin-team:
+    url: https://www.gremlin.com/team
+    title: Gremlin team
+    publisher: Gremlin
+    kind: company
+    retrieved: 2026-12-02
+  geekwire-gremlin-2018-09:
+    url: https://www.geekwire.com/2018/failing-former-amazon-engineers-land-18m-help-companies-find-weak-spots-apps/
+    title: "Failing up: Former Amazon engineers land $18M to help companies find weak spots in their apps"
+    publisher: GeekWire
+    kind: press
+    published: 2018-09-28
+    retrieved: 2026-12-02
+  venturebeat-gremlin-2018-09:
+    url: https://venturebeat.com/business/gremlin-raises-18-million-to-expand-failure-as-a-service-testing-platform
+    title: Gremlin raises $18 million to expand failure-as-a-service testing platform
+    publisher: VentureBeat
+    kind: press
+    published: 2018-09-28
+    retrieved: 2026-12-02
+  gremlin-blog-2017-12:
+    url: https://www.gremlin.com/blog/introducing-gremlin-orchestrating-chaos
+    title: "Introducing Gremlin: Orchestrating Chaos"
+    publisher: Gremlin
+    kind: company
+    published: 2017-12-12
+    retrieved: 2026-12-02
   gremlin-com:
     url: https://www.gremlin.com/
     title: Gremlin — one-liner source
