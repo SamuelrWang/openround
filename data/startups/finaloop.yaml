@@ -31,6 +31,9 @@ found_via:
     url: https://www.accel.com/companies
     retrieved: 2026-11-17
 review:
+  - "note: Series A confirmed (TechCrunch, Calcalist 2024-06-17): Lightspeed lead, Accel and Aleph existing; valuation undisclosed; Calcalist total $55M. Existing seed 2021-09 source (startupintros) now returns 'News Not Found'; Dealroom says Oct 2021, so seed re-dated 2021-10 with Accel and Aleph. (https://www.calcalistech.com/ctechnews/article/b1wrci6b0)"
+  - "note: Dealroom seed page shows valuation $61M with no pre/post basis; not recorded. (https://dealroom.co/companies/finaloop/)"
+  - "note: no public source found for: x, linkedin, headcount (finaloop.com raw HTML shows no X/LinkedIn link) (2026-12-02 max-enrich)"
   - category_unsure
   - "note: No later round found. (https://www.finaloop.com/newsroom)"
   - "note: Company about page names only 'Lio', 'CEO and founder of Finaloop', a CPA and ex-PwC partner; full name not on page so no person added. (https://www.finaloop.com/about)"
@@ -69,13 +72,35 @@ rounds:
     source: finaloop
     confidence: high
   - round: Seed
-    date: 2021-09
+    date: 2021-10
     amount_usd_m: 15
     leads: []
-    investors: []
-    source: startupintros
+    investors:
+      - accel
+      - aleph
+    source: dealroom-finaloop
     confidence: medium
+press:
+  - date: 2024-06-17
+    headline: From sperm freezing to accounting tools, Finaloop scores $35M to solve e-commerce retailers' bookkeeping headaches
+    outlet: TechCrunch
+    url: https://techcrunch.com/2024/06/17/from-sperm-freezing-to-accounting-tools-finaloops-founder-scores-35m-to-solve-e-commerce-retailers-bookkeeping-headaches
+    type: news
+    retrieved: 2026-12-02
+  - date: 2024-06-17
+    headline: AI-powered e-commerce accounting startup Finaloop raises $35M
+    outlet: SiliconANGLE
+    url: https://siliconangle.com/2024/06/17/ai-powered-e-commerce-accounting-startup-finaloop-raises-35m/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  dealroom-finaloop:
+    url: https://dealroom.co/companies/finaloop/
+    title: Finaloop
+    publisher: Dealroom
+    kind: database
+    published: 2021-10
+    retrieved: 2026-12-02
   finaloop-com:
     url: https://www.finaloop.com/
     title: Finaloop — one-liner source

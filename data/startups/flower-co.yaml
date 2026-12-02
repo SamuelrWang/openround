@@ -30,6 +30,10 @@ found_via:
     url: https://www.ycombinator.com/companies/flower-co
     retrieved: 2026-11-17
 review:
+  - "note: MarketWatch 2021-12-22 article (linked from YC page) could not be fetched; Series A leads/investors rest on Caplight (database). Employbl snippet (JAM Fund, Ben Curren, Robert Stavis) returned 429, not used. Totals conflict: CB Insights $19.45M vs Wellfound $2.8M; stored total unchanged. (https://www.ycombinator.com/companies/flower-co)"
+  - "note: No page states a valuation."
+  - "note: Seed investor Adam Draper matched to existing people/adam-draper (Boost VC) by name only; TechCrunch gives no affiliation. (https://techcrunch.com/?p=1858626)"
+  - "note: no public source found for: linkedin, careers (only YC jobs page https://www.ycombinator.com/companies/flower-co/jobs, 0 listings), press (no openable article found; ebar.com returned 403). Chad Powell named CEO only in unopened search summaries - not staged. (2026-12-02 max-enrich)"
   - category_unsure
   - needs description
   - "note: YC page cites MarketWatch 2021-12-22 'Flower Co. wins private capital to grow direct-to-consumer pot business in California'; no amount or investors given. Founders: Scott Davies, Ted Lichtenberger. HQ Los Angeles per YC page. (https://www.ycombinator.com/companies/flower-co)"
@@ -55,10 +59,25 @@ rounds:
   - round: Series A
     date: 2021-12-21
     amount_usd_m: 16
-    leads: []
-    investors: []
-    source: cb-insights
+    leads:
+      - jam-fund
+    investors:
+      - y-combinator
+    source: caplight
     confidence: medium
+  - round: Seed
+    date: 2019-07-22
+    amount_usd_m: 2.8
+    leads: []
+    investors:
+      - slome-capital
+      - prehype
+      - rob-stavis
+      - adam-draper
+      - josh-abramson
+      - camille-hyde
+    source: techcrunch-2019-07
+    confidence: high
 programs:
   - program: y-combinator
     batch: W19
@@ -70,7 +89,25 @@ headcount:
     count: 30
     source: y-combinator
     confidence: high
+  - date: 2026-12-02
+    count: 30
+    source: y-combinator
+    confidence: medium
 sources:
+  caplight:
+    url: https://www.caplight.com/company/flowercompany
+    title: FLOWER CO. - Caplight
+    publisher: Caplight
+    kind: database
+    published: 2021-12-21
+    retrieved: 2026-12-02
+  techcrunch-2019-07:
+    url: https://techcrunch.com/?p=1858626
+    title: The 'Costco of cannabis' raises $2.8 million for a membership weed delivery service
+    publisher: TechCrunch
+    kind: press
+    published: 2019-07-22
+    retrieved: 2026-12-02
   flowercompany-com:
     url: https://flowercompany.com/
     title: FLOWER CO. — one-liner source
