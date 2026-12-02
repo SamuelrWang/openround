@@ -32,6 +32,8 @@ review:
   - needs description
   - "note: No round found beyond YC program. (https://news.google.com/rss/search?q=Apurata)"
   - "note: YC batch S19 implies 2019; YC page states 2017, used. (https://www.ycombinator.com/companies/apurata)"
+  - "note: Caplight totals $252,500 across 3 rounds (2017 accelerator $60K, 2019 YC+Start-Up Peru $150K, 2019 grant $42.5K); recorded total 0.22 is CB Insights, kept. Seed 2022-11 (500 Somos Lucha) amount not found. (https://www.caplight.com/company/apurata)"
+  - "note: no public source found for: x, linkedin, careers (apurata.com shows only Facebook, Instagram, TikTok) (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -56,6 +58,23 @@ rounds:
       - 500-somos-lucha
     source: cb-insights
     confidence: medium
+  - round: Grant
+    date: 2019-07
+    amount_usd_m: 0.0425
+    leads: []
+    investors:
+      - start-up-peru
+    source: caplight
+    confidence: medium
+  - round: Other
+    date: 2017-11
+    amount_usd_m: 0.06
+    leads:
+      - 500-global
+    investors:
+      - escala-vc
+    source: caplight
+    confidence: medium
 programs:
   - program: y-combinator
     batch: S19
@@ -67,7 +86,20 @@ headcount:
     count: 12
     source: y-combinator
     confidence: high
+press:
+  - date: 2022-04-19
+    headline: "Patrick Wakeham, de Apurata: «Buscamos brindarle al cliente una inyección de liquidez instantánea»"
+    outlet: Infomercado
+    url: https://infomercado.pe/patrick-wakeham-de-apurata-buscamos-brindarle-al-cliente-una-inyeccion-de-liquidez-instantanea/
+    type: feature
+    retrieved: 2026-12-02
 sources:
+  caplight:
+    url: https://www.caplight.com/company/apurata
+    title: Apurata on Caplight
+    publisher: Caplight
+    kind: database
+    retrieved: 2026-12-02
   apurata-com:
     url: https://apurata.com/
     title: Apurata — one-liner source

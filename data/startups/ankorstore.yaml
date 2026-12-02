@@ -22,6 +22,8 @@ valuation_usd_m: 2000
 total_raised_usd_m: 421.48
 links:
   website: https://www.ankorstore.com/
+  x: https://twitter.com/Ankorstore
+  linkedin: https://www.linkedin.com/company/ankorstore/
 ats:
   type: ashby
   board: ankorstore
@@ -42,7 +44,12 @@ review:
   - "note: Founding year not stated on the Alven page; search snippets say 2019 (one says November 2019). Not recorded. ankorstore.com returned HTTP 403."
   - "note: Series C was EUR 250M (valuation EUR 1.75B per tech.eu); no USD amount stated on a page seen, so amount left off. (https://tech.eu/2022/01/10/frances-b2b-marketplace-ankorstore-raises-e250-million-with-valuation-pushing-e2-billion/)"
   - "note: Total funding conflicts: ~EUR 365M per one outlet; EUR 363M over 4 rounds elsewhere. (https://www.cbinsights.com/company/ankorstore/financials)"
+  - "note: Series C re-sourced to TechCrunch ($283M = EUR 250M conversion, $2B post-money). Index Ventures post (EUR 250M, led by BOND and Tiger Global, 2022-01-10) gives no USD figure. (https://indexventures.com/perspectives/ankorstore-the-fastest-growing-european-b2b-marketplace-reaches-unicorn-status-in-only-two-years-with-250-m-funding)"
+  - "note: No round after Series C (2022-01) confirmed on opened pages; a 2026 snippet repeating the same EUR 250M figures looks like a misdated item. (2026-12-02 max-enrich)"
+  - "note: no public source found for: careers. Tech.eu says '4000 employees' (apparent typo) vs TechCrunch 400; used TechCrunch. Footer also links YouTube https://www.youtube.com/c/Ankorstore (2026-12-02 max-enrich)"
 field_sources:
+  links.x: ankorstore-com
+  links.linkedin: ankorstore-com
   founded: fashionunited
   description: alven
   valuation_usd_m: techcrunch
@@ -72,6 +79,9 @@ people:
 rounds:
   - round: Series C
     date: 2022-01
+    amount_usd_m: 283
+    valuation_usd_m: 2000
+    valuation_basis: post
     leads:
       - bond
       - tiger-global
@@ -83,7 +93,7 @@ rounds:
       - gfc
       - alven-2
       - aglae
-    source: fashionunited
+    source: techcrunch
     confidence: medium
   - round: Series B
     date: 2021-05-17
@@ -109,6 +119,24 @@ rounds:
     source: techcrunch-2020-11
     confidence: medium
     amount_usd_m: 29.9
+headcount:
+  - date: 2022-01
+    count: 400
+    source: techcrunch
+    confidence: medium
+press:
+  - date: 2022-01-09
+    headline: "Ankorstore reaches $2 billion valuation two years after launching its wholesale marketplace"
+    outlet: TechCrunch
+    url: https://techcrunch.com/2022/01/09/ankorstore-reaches-2-billion-valuation-two-years-after-launching-its-wholesale-marketplace
+    type: news
+    retrieved: 2026-12-02
+  - date: 2022-01-10
+    headline: "France's B2B marketplace Ankorstore raises €250 million with valuation pushing €2 billion"
+    outlet: Tech.eu
+    url: https://tech.eu/2022/01/10/frances-b2b-marketplace-ankorstore-raises-e250-million-with-valuation-pushing-e2-billion/
+    type: news
+    retrieved: 2026-12-02
 sources:
   ankorstore-com:
     url: https://www.ankorstore.com/

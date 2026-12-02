@@ -36,6 +36,8 @@ review:
   - "note: Nasdaq Private Market lists founded 2016; Renaissance Capital and others say 2021. (https://www.nasdaqprivatemarket.com/company/arrivent-biopharma/)"
   - "note: IPO, not a venture round: priced $18/share, Nasdaq Global Market, ticker AVBP, trading from 2024-01-26. Investors listed are underwriters. (https://www.biospace.com/arrivent-s-175m-upsized-ipo-builds-momentum-on-heels-of-cg-oncology-offering)"
   - "note: Search summary: HQ 18 Campus Boulevard, Newtown Square PA per 10-Q for quarter ended 2025-03-31; founded 2021 (Yao and Lutzker, April 14 2021) per profiles. Publicly listed since IPO 2024-01-26 (Nasdaq AVBP), so fails the private criterion. (https://stockanalysis.com/stocks/avbp/company)"
+  - "note: Series A is up to $150M with $90M upfront, rest milestone-based (BioSpace). Pulse 2.0 quotes CEO: raised 'more than $300 million to date' (pre-IPO), no exact total; not recorded. (https://pulse2.com/arrivent-biopharma-raises-155-million/)"
+  - "note: Lutzker titled CMO in BioSpace 2021 but President, R&D on the executive team page (kept). Robin LaChapelle kept as co-founder from the earlier source; executive team page lists COO without founder wording. no public source found for: x, linkedin, headcount (site returns bot wall to scripts; citybiz Series B article returned 403) (2026-12-02 max-enrich)"
 field_sources:
   description: arrivent-com
   links.careers: arrivent-com
@@ -57,6 +59,11 @@ people:
     founder: true
     source: arrivent-biopharma
     confidence: high
+  - person: winston-kung
+    role: Chief Financial Officer and Treasurer
+    founder: false
+    source: arrivent-biopharma
+    confidence: high
 rounds:
   - round: Other
     date: 2024-01-25
@@ -74,10 +81,50 @@ rounds:
     leads:
       - sofinnova-investments
       - general-catalyst
-    investors: []
+    investors:
+      - catalio-capital-management
+      - hbm-healthcare-investments
+      - shanghai-healthcare-capital
+      - hsg
+      - aihc-capital
+      - terra-magnum-capital-partners
+      - unicorn-capital-partners-limited
+      - infinitum-asset-management
+      - lilly-asia-ventures
+      - orbimed
+      - octagon-capital-advisors
+      - sirona-capital
+      - boyu-zoo-capital
     source: pulse-2-0-2023-03
     confidence: medium
+  - round: Series A
+    date: 2021-06-30
+    amount_usd_m: 150
+    leads:
+      - hillhouse-capital
+    investors:
+      - boyu-zoo-capital
+      - orbimed
+      - octagon-capital-advisors
+      - lyra-capital
+      - lilly-asia-ventures
+    source: biospace-2021-06
+    confidence: medium
+press:
+  - date: 2021-06-30
+    headline: "ArriVent Biopharma Launches with $150 Million Series A Financing"
+    outlet: BioSpace
+    url: https://www.biospace.com/article/arrivent-biopharma-launches-with-150-million-series-a-financing/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  biospace-2021-06:
+    url: https://www.biospace.com/article/arrivent-biopharma-launches-with-150-million-series-a-financing/
+    title: ArriVent Biopharma Launches with $150 Million Series A Financing
+    publisher: BioSpace
+    kind: press
+    published: 2021-06-30
+    retrieved: 2026-12-02
   arrivent-com:
     url: https://arrivent.com/
     title: ArriVent — one-liner source
