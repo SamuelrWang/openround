@@ -18,9 +18,10 @@ logo:
   file: logos/startups/1910.png
   source_url: https://cdn.prod.website-files.com/6855378d5f67fc7b49b1d42e/6858703bb704014814044a99_favicon_256x256.png
   retrieved: 2026-11-18
-total_raised_usd_m: 36.65
+total_raised_usd_m: 40
 links:
   website: https://www.1910.ai/
+  careers: https://www.1910.ai/careers
   x: https://x.com/1910_ai
   linkedin: https://www.linkedin.com/posts/1910ai
 last_verified: 2026-11-17
@@ -35,18 +36,54 @@ review:
   - "note: No funding round found via news feed search this pass. (https://news.google.com/rss/search?q=1910)"
   - "note: YC page founded 2018 differs from batch-derived 2019 (W19); using the YC page's stated year. (https://www.ycombinator.com/companies/1910)"
   - "note: Company press release states $26.1M combined seed and Series A at launch; other databases: Caplight $44.65M, ZoomInfo $47.7M, Seedtable $51.7M. (https://www.biospace.com/1910-genetics-debuts-with-26m-to-accelerate-the-design-of-small-molecule-and-protein-therapeutics-through-ai-computation-and-biological-automation)"
+  - "alt: total_raised_usd_m = 36.65 (https://www.cbinsights.com/company/1910-genetics/financials)"
+  - "note: Identity: 1910genetics.com 301-redirects to 1910.ai, so 1910 Genetics = this company. (https://www.1910.ai/investors)"
+  - "note: Series A-2 amount not found; Accenture release: terms not disclosed. Accenture Ventures investment (2024-10-31) recorded as an Other round without amount; 1910.ai/investors lists a 'Series A-2' but the Accenture page gives no round label. (https://newsroom.accenture.com/news/2024/accenture-collaborates-with-1910-genetics-to-help-biopharma-companies-transform-drug-discovery-with-ai)"
+  - "note: Seed $4.1M was previously unannounced; the 2021-03-23 release is the first public statement. Seed investors 'Emles Advisors' and 'Tuck Lye Koh' as named in the release; Emles Advisors may be the same firm as emles-venture-advisors (not confirmed). (https://www.biospace.com/1910-genetics-debuts-with-26m-to-accelerate-the-design-of-small-molecule-and-protein-therapeutics-through-ai-computation-and-biological-automation)"
+  - "note: Headcount 20 (YC, 2026-12-02) repeats the existing record. YC page lists founder/CEO Jen Asher (already recorded). Businesswire releases returned 403. (https://www.ycombinator.com/companies/1910-genetics)"
 field_sources:
   founded: y-combinator
   description: y-combinator
   hq: y-combinator
   links.x: y-combinator
   links.linkedin: y-combinator
-  total_raised_usd_m: cb-insights
+  links.careers: 1910-ai
+  total_raised_usd_m: 1910-investors
 people:
   - person: jen-asher
     role: CEO
     founder: true
     source: y-combinator
+    confidence: medium
+rounds:
+  - round: Other
+    date: 2024-10-31
+    leads: []
+    investors:
+      - accenture-ventures
+    source: accenture-2024-10
+    confidence: high
+  - round: Series A
+    date: 2021-03-23
+    amount_usd_m: 22
+    leads:
+      - m12
+      - playground-global
+    investors: []
+    source: biospace-2021-03
+    confidence: medium
+  - round: Seed
+    date: 2021-03-23
+    amount_usd_m: 4.1
+    leads:
+      - sam-altman
+    investors:
+      - foundersx-ventures
+      - y-combinator
+      - scientia-ventures
+      - emles-venture-advisors
+      - tuck-lye-koh
+    source: biospace-2021-03
     confidence: medium
 programs:
   - program: y-combinator
@@ -59,7 +96,34 @@ headcount:
     count: 20
     source: y-combinator
     confidence: high
+press:
+  - date: 2021-03-27
+    headline: 1910 Genetics Start-Up Raises $22M to Use AI to Accelerate Drug Discovery
+    outlet: Unite.AI
+    url: https://www.unite.ai/?p=359324
+    type: news
+    retrieved: 2026-12-02
 sources:
+  biospace-2021-03:
+    url: https://www.biospace.com/1910-genetics-debuts-with-26m-to-accelerate-the-design-of-small-molecule-and-protein-therapeutics-through-ai-computation-and-biological-automation
+    title: 1910 Genetics Debuts with $26M to Accelerate the Design of Small Molecule and Protein Therapeutics Through AI, Computation and Biological Automation
+    publisher: BioSpace (press release)
+    kind: press
+    published: 2021-03-23
+    retrieved: 2026-12-02
+  accenture-2024-10:
+    url: https://newsroom.accenture.com/news/2024/accenture-collaborates-with-1910-genetics-to-help-biopharma-companies-transform-drug-discovery-with-ai
+    title: Accenture Collaborates with 1910 Genetics to Help Biopharma Companies Transform Drug Discovery with AI
+    publisher: Accenture
+    kind: company
+    published: 2024-10-31
+    retrieved: 2026-12-02
+  1910-investors:
+    url: https://www.1910.ai/investors
+    title: Investors | 1910
+    publisher: "1910"
+    kind: company
+    retrieved: 2026-12-02
   1910-ai:
     url: https://www.1910.ai/
     title: 1910 — one-liner source

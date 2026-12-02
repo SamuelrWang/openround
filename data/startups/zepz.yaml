@@ -38,6 +38,9 @@ review:
   - "note: Valuation $5B stated, pre/post not stated, so not set on the round. Company page names no lead; a search summary says Farallon Capital led. (https://www.fintechfutures.com/venture-capital-funding/worldremit-group-rebrands-as-zepz-raises-292m-series-e-funding)"
   - "note: Wikipedia names Mark Lenhard as WorldRemit CEO (appointed Group CEO Aug 2022); existing record lists Barrie Morris as Interim CEO from company site. Zepz HQ not stated on Wikipedia; WorldRemit HQ London. (https://en.wikipedia.org/wiki/WorldRemit)"
   - "note: Total conflicts: Caplight $1.13B (https://www.caplight.com/company/zepz-1), Multiples.vc $878M (https://multiples.vc/private-comps/zepz). Series F ~$267M Oct 2024 and ~$165M debt Apr 2025 reported by aggregators only (https://startupintros.com/news/zepz-series-f-2024-10). (https://www.cbinsights.com/company/worldremit/financials)"
+  - "note: Valuations not recorded: TechCrunch 2019 says WorldRemit valuation 'north of $900 million' from a well-placed source (unofficial); 2017 TechCrunch ~ $668M also unofficial. (https://techcrunch.com/2019/06/03/worldremit-raises-175m-to-help-users-send-money-to-contacts-in-emerging-markets)"
+  - "note: Series D/C/B re-dated from year-only to pages opened; Series A (2014, $40M, Accel) added. (https://techcrunch.com/2014/03/11/money-transfer-startup-worldremit-collects-its-first-investment-40m-from-accel/)"
+  - "note: no public source found for: x, linkedin (zepz.io homepage links only Careers, Press Releases, News and Insights, Email). CNBC May 2023 gave total head count of around 1,600 (approximate, not recorded). (2026-12-02 max-enrich)"
 field_sources:
   founded: zepz-io
   hq: wikipedia
@@ -89,32 +92,89 @@ rounds:
     source: worldremit-2021-08
     confidence: high
   - round: Series D
-    date: "2019"
+    date: 2019-06-03
     amount_usd_m: 175
     leads:
       - technology-crossover-ventures
       - accel
       - leapfrog-investments
     investors: []
-    source: wikipedia
-    confidence: medium
+    source: worldremit-2019-06
+    confidence: high
   - round: Series C
-    date: "2017"
+    date: 2017-12-06
     amount_usd_m: 40
     leads:
       - leapfrog-investments
-    investors: []
-    source: wikipedia
-    confidence: medium
+    investors:
+      - accel
+      - technology-crossover-ventures
+    source: techcrunch-2017-12
+    confidence: high
   - round: Series B
-    date: 2015-02
+    date: 2015-02-18
     amount_usd_m: 100
     leads:
       - technology-crossover-ventures
-    investors: []
-    source: wikipedia
+    investors:
+      - accel
+    source: uktn-2015-02
     confidence: medium
+  - round: Series A
+    date: 2014-03-11
+    amount_usd_m: 40
+    leads: []
+    investors:
+      - accel
+    source: techcrunch-2014-03
+    confidence: high
+headcount:
+  - date: 2026-12-02
+    count: 700
+    source: zepz-io
+    confidence: medium
+press:
+  - date: 2023-11-30
+    headline: Zepz, a $5 billion fintech unicorn, is laying off more staff
+    outlet: CNBC
+    url: https://www.cnbc.com/2023/11/30/zepz-a-5-billion-fintech-unicorn-is-laying-off-more-staff.html
+    type: news
+    retrieved: 2026-12-02
+  - date: 2023-05-16
+    headline: Western Union rival Zepz lays off 26% of employees as fintech cuts continue
+    outlet: CNBC
+    url: https://www.cnbc.com/2023/05/16/fintech-unicorn-zepz-owner-of-worldremit-lays-off-26percent-of-staff.html
+    type: news
+    retrieved: 2026-12-02
 sources:
+  worldremit-2019-06:
+    url: https://www.worldremit.com/en/news/worldremit-raises-175m-in-series-d-funding
+    title: WorldRemit raises $175m in Series D funding
+    publisher: WorldRemit
+    kind: company
+    published: 2019-06-03
+    retrieved: 2026-12-02
+  techcrunch-2017-12:
+    url: https://techcrunch.com/2017/12/06/worldremit-nabs-40m-at-a-670m-valuation-to-boost-its-money-transfer-business
+    title: WorldRemit nabs $40M at a $670M valuation to boost its money transfer business
+    publisher: TechCrunch
+    kind: press
+    published: 2017-12-06
+    retrieved: 2026-12-02
+  uktn-2015-02:
+    url: https://www.uktech.news/2015/02/18/worldremit-raises-100m-to-drive-global-expansion/
+    title: WorldRemit raises $100m to drive global expansion
+    publisher: UKTN
+    kind: press
+    published: 2015-02-18
+    retrieved: 2026-12-02
+  techcrunch-2014-03:
+    url: https://techcrunch.com/2014/03/11/money-transfer-startup-worldremit-collects-its-first-investment-40m-from-accel/
+    title: Money Transfer Startup WorldRemit Collects Its First Investment, $40M From Accel
+    publisher: TechCrunch
+    kind: press
+    published: 2014-03-11
+    retrieved: 2026-12-02
   zepz-io:
     url: https://zepz.io/
     title: Zepz — one-liner source

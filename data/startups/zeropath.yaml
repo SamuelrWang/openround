@@ -23,6 +23,7 @@ links:
   x: https://x.com/zeropathAI
   linkedin: https://www.linkedin.com/company/zeropathai
   github: https://github.com/zeropathai
+  careers: https://zeropath.com/careers
 last_verified: 2026-11-17
 source: zeropath-com
 confidence: high
@@ -34,7 +35,10 @@ review:
   - needs description
   - "note: Amount and investors not stated in headline. YC S24 program already recorded."
   - "note: Company release (2025-01-22) states seed led by SurgePoint Capital, no amount. Aggregators conflict: CB Insights $2M, others $5M/$7M/$20M; Form D listing $7.0M. No amount or total recorded. (https://fintech.global/2025/01/22/zeropath-launches-ai-driven-code-security-platform-after-securing-seed-funding/)"
+  - "note: Seed amount not stated by company or fintech.global (2025-01-22). Aggregators conflict ($2M, $5M, $7M, $12.5M, $20M); none primary. total_raised and valuation: no public source found. (2026-12-02 max-enrich) (https://fintech.global/2025/01/22/zeropath-launches-ai-driven-code-security-platform-after-securing-seed-funding/)"
+  - "note: Form D (filed 2026-03-23) lists $7,028,000 sold in a SAFE offering, first sale 2024-06-17, 27 investors. Recorded as Other round; may overlap the 2025 seed (relation not stated). (https://www.sec.gov/Archives/edgar/data/2123552/000212355226000001/primary_doc.xml)"
 field_sources:
+  links.careers: zeropath-com
   founded: y-combinator
   description: y-combinator
   hq: y-combinator
@@ -67,6 +71,13 @@ rounds:
       - paul-graham
     source: fintech-global
     confidence: high
+  - round: Other
+    date: 2024-06-17
+    amount_usd_m: 7.028
+    leads: []
+    investors: []
+    source: sec-form-d-2026-03
+    confidence: high
 programs:
   - program: y-combinator
     batch: S24
@@ -78,7 +89,21 @@ headcount:
     count: 10
     source: y-combinator
     confidence: high
+press:
+  - date: 2025-01-22
+    headline: ZeroPath launches AI-driven code security platform after securing seed funding
+    outlet: FinTech Global
+    url: https://fintech.global/2025/01/22/zeropath-launches-ai-driven-code-security-platform-after-securing-seed-funding/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  sec-form-d-2026-03:
+    url: https://www.sec.gov/Archives/edgar/data/2123552/000212355226000001/primary_doc.xml
+    title: Form D - ZeroPath Corp.
+    publisher: SEC EDGAR
+    kind: registry
+    published: 2026-03-23
+    retrieved: 2026-12-02
   zeropath-com:
     url: https://zeropath.com/
     title: ZeroPath — one-liner source

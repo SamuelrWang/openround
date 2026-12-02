@@ -46,6 +46,11 @@ review:
   - "note: StartupIntros lists $69.8M across 4 rounds (https://startupintros.com/orgs/zubale)"
   - "note: ZoomInfo lists $65M (https://www.zoominfo.com/financial/zubale/459401074)"
   - "note: Valuation only as ranges/estimates (CB Insights $250-290M Apr 2022; Dealroom range $100-500M); not recorded (https://dealroom.co/companies/zubale/)"
+  - "note: Existing 'Other 2023-12-22 $25M' (Contxto, led by QED) is the same round Yahoo/Reuters reported on 2023-11-30; merged into one round dated 2023-11-30. Round label not stated in either. (https://www.contxto.com/en/deals/zubale-raises-25m-in-funding-led-by-qed-investors-for-ecommerce-boost/)"
+  - "alt: Other round date = 2023-12-22 (https://www.contxto.com/en/deals/zubale-raises-25m-in-funding-led-by-qed-investors-for-ecommerce-boost/)"
+  - "note: Existing 'Other 2022-04-25 $40M' is the Series A announced 2022-04 (QED led, per NextBillion/Business Wire release 2022-04-22); relabelled Series A and re-sourced from the Reuters (Google News link) record. No valuation found. (https://nextbillion.net/news/press-release-zubale-receives-40-million-series-a-to-help-retailers-win-e-commerce-battle-in-latin-america)"
+  - "alt: Series A date = 2022-04-25 (https://news.google.com/rss/articles/CBMiugFBVV95cUxPdXJwcWxSd3FyU1kyTWVLcFpVWVdpUzlpZzlDdXdSSEJUTWVSVFZQTVJJejhvcHVleDFBb1VzV2pOV0Z2X3F1bUVSZ0lEUEhMdVVlclBDa0ZCWWF2WHJ2dGY1a0NvVllHNzY5NjR0dWZCOXFxMEtuQkpTVWpjcDdiN1dyUm1ZLTVGMElOQ1FJYjdMVGRtTDBvUjRMS2pyUkdFbFR0a1FvTldsZS1vZDBMRmxOeWZsR2c?oc=5)"
+  - "note: no public source found for: x, headcount (zubale.com links Instagram, Facebook, LinkedIn, YouTube; client counts only). (2026-12-02 max-enrich)"
 field_sources:
   description: zubale-com
   links.careers: zubale-com
@@ -67,21 +72,57 @@ people:
     confidence: high
 rounds:
   - round: Other
-    date: 2023-12-22
+    date: 2023-11-30
     amount_usd_m: 25
     leads:
       - qed-investors
-    investors: []
-    source: contxto-2023-12
+    investors:
+      - nfx
+    source: yahoo-finance-2023-11
     confidence: medium
-  - round: Other
-    date: 2022-04-25
+  - round: Series A
+    date: 2022-04-22
     amount_usd_m: 40
-    leads: []
-    investors: []
-    source: reuters-2022-04
+    leads:
+      - qed-investors
+    investors:
+      - gfc
+      - felicis
+      - hans-tung
+      - nfx
+      - kevin-efrusy
+      - wollef
+      - maya-capital
+    source: nextbillion-2022-04
     confidence: medium
+press:
+  - date: 2023-12-22
+    headline: Zubale Raises $25M in Funding Led by QED Investors for Ecommerce Boost
+    outlet: Contxto
+    url: https://www.contxto.com/en/deals/zubale-raises-25m-in-funding-led-by-qed-investors-for-ecommerce-boost/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2022-04-23
+    headline: Mexico's e-commerce gig app Zubale eyes Brazil, Chile in $40mln expansion
+    outlet: Euronews
+    url: https://www.euronews.com/next/2022/04/23/us-mexico-zubale
+    type: news
+    retrieved: 2026-12-02
 sources:
+  yahoo-finance-2023-11:
+    url: https://ca.finance.yahoo.com/news/e-commerce-startup-zubale-targets-130910111.html
+    title: E-commerce startup Zubale targets Brazil, Mexico expansion with $25 million boost
+    publisher: Yahoo Finance
+    kind: press
+    published: 2023-11-30
+    retrieved: 2026-12-02
+  nextbillion-2022-04:
+    url: https://nextbillion.net/news/press-release-zubale-receives-40-million-series-a-to-help-retailers-win-e-commerce-battle-in-latin-america
+    title: Zubale Receives $40 Million Series A to Help Retailers Win E-commerce Battle in Latin America
+    publisher: NextBillion (Business Wire release)
+    kind: press
+    published: 2022-04-22
+    retrieved: 2026-12-02
   zubale-com:
     url: https://www.zubale.com/
     title: Zubale — one-liner source
