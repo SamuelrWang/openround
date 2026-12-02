@@ -16,12 +16,38 @@ stage: "Series C"
 status: active
 links:
   website: "https://clerk.com"
+  x: "https://x.com/clerk"
+  linkedin: "https://www.linkedin.com/company/clerkinc"
+  github: "https://github.com/clerk"
+  youtube: "https://www.youtube.com/@clerkdev"
+  careers: "https://clerk.com/careers"
 ats:
   type: ashby
   board: clerk
 last_verified: 2026-11-17
 source: "rd"
 confidence: "medium"
+review:
+- "note: no public source found for: hq (2026-12-02 max-enrich)"
+- "note: Careers page says global fully-remote team; one open role 'Remote or In-Office in San Francisco' (not an HQ statement). Clerk's own Series C post (clerk.com/blog/series-c) shows no publish date, so not staged as press."
+- "note: no page states total raised after Series C or valuation (Menlo post, Clerk blog, startuphub: not disclosed). TechCrunch 2024-01-23 says total raised was $55.5M after Series B; later totals only on databases (CB Insights $101.3M, 403). (https://techcrunch.com/2024/01/23/clerk-the-authentication-startup-lands-30m-and-inks-a-strategic-deal-with-stripe)"
+field_sources:
+  links.x: "clerk-about"
+  links.linkedin: "clerk-about"
+  links.github: "clerk-about"
+  links.youtube: "clerk-about"
+  links.careers: "clerk-about"
+people:
+- person: "colin-sidoti"
+  role: "Co-Founder & CEO"
+  founder: true
+  source: "menlo-clerk-series-c"
+  confidence: "high"
+- person: "braden-sidoti"
+  role: "Co-founder"
+  founder: true
+  source: "georgian-clerk"
+  confidence: "medium"
 rounds:
 - round: "Series C"
   date: 2025-10-15
@@ -33,6 +59,35 @@ rounds:
   - "georgian"
   source: "rd"
   confidence: "high"
+- round: "Series B"
+  date: 2024-01-23
+  amount_usd_m: 30
+  leads:
+  - "crv"
+  investors:
+  - "stripe"
+  - "andreessen-horowitz"
+  - "madrona"
+  source: "techcrunch-2024-01"
+  confidence: "high"
+headcount:
+- date: 2026-12-02
+  count: 100
+  source: "clerk-careers"
+  confidence: "medium"
+press:
+- date: 2025-10-16
+  headline: "Why Georgian Invested in Clerk"
+  outlet: "Georgian"
+  url: "https://georgian.io/posts/why-georgian-invested-in-clerk"
+  type: "news"
+  retrieved: 2026-12-02
+- date: 2025-10-15
+  headline: "For the Love of the Developer: Announcing Clerk's Series C"
+  outlet: "Menlo Ventures"
+  url: "https://menlovc.com/perspective/for-the-love-of-the-developer-clerks-series-c/"
+  type: "news"
+  retrieved: 2026-12-02
 sources:
   rd:
     url: "https://clerk.com/blog/series-c"
@@ -41,3 +96,36 @@ sources:
     kind: "company"
     published: 2025-10-15
     retrieved: 2026-11-17
+  clerk-about:
+    url: "https://clerk.com/about"
+    title: "https://clerk.com/about"
+    publisher: "Clerk"
+    kind: "company"
+    retrieved: 2026-12-02
+  menlo-clerk-series-c:
+    url: "https://menlovc.com/perspective/for-the-love-of-the-developer-clerks-series-c/"
+    title: "For the Love of the Developer: Announcing Clerk's Series C"
+    publisher: "Menlo Ventures"
+    kind: "press"
+    published: 2025-10-15
+    retrieved: 2026-12-02
+  georgian-clerk:
+    url: "https://georgian.io/posts/why-georgian-invested-in-clerk"
+    title: "Why Georgian Invested in Clerk"
+    publisher: "Georgian"
+    kind: "press"
+    published: 2025-10-16
+    retrieved: 2026-12-02
+  clerk-careers:
+    url: "https://clerk.com/careers"
+    title: "https://clerk.com/careers"
+    publisher: "Clerk"
+    kind: "company"
+    retrieved: 2026-12-02
+  techcrunch-2024-01:
+    url: "https://techcrunch.com/2024/01/23/clerk-the-authentication-startup-lands-30m-and-inks-a-strategic-deal-with-stripe"
+    title: "Clerk, the authentication startup, lands $30M and inks a strategic deal with Stripe"
+    publisher: "TechCrunch"
+    kind: "press"
+    published: 2024-01-23
+    retrieved: 2026-12-02
