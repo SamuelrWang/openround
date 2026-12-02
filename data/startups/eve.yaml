@@ -24,6 +24,7 @@ links:
   website: https://www.eve.legal/
   x: https://x.com/evelegalai
   linkedin: https://www.linkedin.com/company/eve-legal/
+  careers: https://www.eve.legal/careers
 last_verified: 2026-11-17
 source: eve-legal
 confidence: high
@@ -41,12 +42,16 @@ review:
   - "note: Series B $103M (Spark Capital, a16z, Lightspeed, Menlo) in page structured data; no date or lead stated so round not added. (https://www.eve.legal/tort-report)"
   - "note: One aggregator lists the Series B as Jan 2026; press says 2025-09-30. (https://www.artificiallawyer.com/2025/09/30/eve-bags-103m-hits-1bn-valuation/)"
   - "note: Valuation stated as $1B+ (no pre/post), so left off the round. (https://legaltechnology.com/2025/09/30/plaintiff-legal-ai-startup-eve-raises-103m-series-b-at-a-1bn-valuation)"
+  - "alt: Series A date = 2025-01, source multiples (database); round re-sourced to PR Newswire release dated 2025-01-16 with a16z lead, Lightspeed and Menlo (https://prnewswire.com/news-releases/eve-secures-47-million-to-fuel-era-of-ai-native-law-firms-302353165.html)"
+  - "note: Seed 2023 $14M recorded from database only; no opened page states seed date or investors (2026-12-02 max-enrich)"
+  - "note: no public source found for: headcount (press page lists a plan to double headcount to about 500 by spring 2027, current count not stated; structured data range 100-250 is a range) (https://www.eve.legal/press)"
 field_sources:
   founded: eve
   description: eve-legal
   hq: eve-legal
   links.x: eve-legal
   links.linkedin: eve-legal
+  links.careers: eve-legal
   valuation_usd_m: lawnext
   total_raised_usd_m: multiples
 people:
@@ -78,12 +83,15 @@ rounds:
     source: lawnext
     confidence: medium
   - round: Series A
-    date: 2025-01
+    date: 2025-01-16
     amount_usd_m: 47
-    leads: []
-    investors: []
-    source: multiples
-    confidence: medium
+    leads:
+      - andreessen-horowitz
+    investors:
+      - lightspeed-venture-partners
+      - menlo-ventures
+    source: prnewswire-eve-2025-01
+    confidence: high
   - round: Seed
     date: "2023"
     amount_usd_m: 14
@@ -91,7 +99,33 @@ rounds:
     investors: []
     source: multiples
     confidence: medium
+press:
+  - date: 2026-11-17
+    headline: AI legal startup Eve looks to double San Francisco workforce as it opens new downtown office
+    outlet: San Francisco Business Times
+    url: https://www.bizjournals.com/sanfrancisco/news/2026/11/17/eve-legal-san-francisco-201-mission-st-ai-lawyer.html
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-11-12
+    headline: Eve Now Coordinates Work Across the Systems Your Firm Runs On, Cuts Admin Costs by 20%
+    outlet: Business Wire
+    url: https://www.businesswire.com/news/home/20261112556613/en/Eve-Now-Coordinates-Work-Across-the-Systems-Your-Firm-Runs-On-Cuts-Admin-Costs-by-20
+    type: press
+    retrieved: 2026-12-02
+  - date: 2026-01-13
+    headline: Eve Introduces Trio of New AI Features to Automate and Review Plaintiffs Firms' Work
+    outlet: Law.com
+    url: https://www.law.com/legaltechnews/2026/01/13/eve-introduces-trio-of-new-ai-features-to-automate-and-review-plaintiffs-firms-work-/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  prnewswire-eve-2025-01:
+    url: https://prnewswire.com/news-releases/eve-secures-47-million-to-fuel-era-of-ai-native-law-firms-302353165.html
+    title: Eve Secures $47 Million to Fuel Era of AI-Native Law Firms
+    publisher: PR Newswire
+    kind: company
+    published: 2025-01-16
+    retrieved: 2026-12-02
   eve-legal:
     url: https://www.eve.legal/
     title: Eve — one-liner source
