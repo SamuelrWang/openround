@@ -22,6 +22,7 @@ valuation_usd_m: 1250
 links:
   website: https://www.vantaca.com/
   linkedin: http://www.linkedin.com/company/vantaca
+  careers: https://www.vantaca.com/careers
 last_verified: 2026-11-17
 source: vantaca-com
 confidence: high
@@ -33,7 +34,11 @@ review:
   - "note: Valuation basis (pre/post) not stated; investors not named in snippet. William Blair headline mentions Cove Hill Partners transaction, role unclear. (https://news.google.com/rss/articles/CMigwFBVV95cUxNX240Yy1wSGV0b0dhUFVvYW5SMnZDazdPNjNsbEJuZ05PYU83SjJUcWRVcTBjcTJndGhFSWhzenh3alM0WHBUVkdNYzhwS1REenFhd1lGUjBDb2J4NlBVSjFqOVVHN21mVDlPWWhwc0dGUkJVUWpURVc3MFdnaXdKOFZxcw?oc=5)"
   - "note: vantaca.com about page 404; no founder, founded or HQ found this session. (https://www.vantaca.com/about)"
   - "note: Valuation $1.25B, pre/post not stated. Founded ~2018 per a CEO interview mentioned in search snippet, unconfirmed on a page (https://founderpath.com/resources/ben-currin-vantaca-hoa-software-500-customers). Cove Hill Partners described as Boston private equity firm. (https://www.hypepotamus.com/vantaca-north-carolina-unicorn-2025/)"
+  - "note: Company release states '$300M+' minority growth investment (exact amount not stated); recorded 300 is a floor. $1.25B valuation basis not stated. (https://www.vantaca.com/blog/vantaca-secures-300m-growth-investment-to-accelerate-ai-driven-innovation)"
+  - "note: no total_raised stated on opened pages. Hypepotamus reports JMI invested $5M in 2022 (snippet only, page not opened). (https://www.hypepotamus.com/vantaca-north-carolina-unicorn-2025/)"
+  - "note: no public source found for: x (homepage footer links LinkedIn and YouTube only) (2026-12-02 max-enrich)"
 field_sources:
+  links.careers: vantaca-2
   valuation_usd_m: pr-newswire
   description: cb-insights
   founded: cb-insights
@@ -54,13 +59,45 @@ rounds:
   - round: Growth
     date: 2025-10-15
     amount_usd_m: 300
-    leads: []
-    investors:
+    leads:
       - cove-hill-partners
+    investors:
       - jmi-equity
-    source: pr-newswire
+    source: vantaca-growth-2025-10
+    confidence: high
+headcount:
+  - date: 2025-10-21
+    count: 270
+    source: hypepotamus-2025-10
     confidence: medium
+press:
+  - date: 2025-10-21
+    headline: Vantaca, North Carolina's Newest Software Unicorn, Secures $300M to Transform How Community Management Gets Done
+    outlet: Hypepotamus
+    url: https://www.hypepotamus.com/vantaca-north-carolina-unicorn-2025/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-10-15
+    headline: Vantaca raises $300M+ to automate community management with agentic AI
+    outlet: SiliconANGLE
+    url: https://siliconangle.com/2025/10/15/vantaca-raises-300m-plus-automate-community-management-agentic-ai/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  vantaca-growth-2025-10:
+    url: https://www.vantaca.com/blog/vantaca-secures-300m-growth-investment-to-accelerate-ai-driven-innovation
+    title: Vantaca Secures $300M+ Growth Investment to Accelerate AI-Driven Innovation
+    publisher: Vantaca
+    kind: company
+    published: 2025-10-15
+    retrieved: 2026-12-02
+  hypepotamus-2025-10:
+    url: https://www.hypepotamus.com/vantaca-north-carolina-unicorn-2025/
+    title: Vantaca, North Carolina's Newest Software Unicorn, Secures $300M to Transform How Community Management Gets Done
+    publisher: Hypepotamus
+    kind: press
+    published: 2025-10-21
+    retrieved: 2026-12-02
   vantaca-com:
     url: https://www.vantaca.com/
     title: Vantaca — one-liner source
