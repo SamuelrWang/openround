@@ -38,6 +38,10 @@ review:
   - "note: The Block 2022-02-02 headline says Series B values Dune at $1 billion; pre/post not stated so left off the round. (https://news.google.com/rss/articles/CBMipgFBVV95cUxPRFJxM05ramFQM1lXc3hGNk5iRC1qNHB1S0UxSGJXZmNHbDR5ZC1oLXNfaDF2eXRGcWE5VjZ5eUpKaUxId0Q4d2xPcFl0OE1MWmx2VzFuRy14WkF1NDNsTEJFblMwUUkxYlR0VG85YWFRdWFPazBDUnRBTWRpM1dSRXE4aEt5QmMxSEdBWkx2TmtTTmdReC03SXJydUktWmxta2F5WjZR?oc=5)"
   - "note: About page names founders only as Fredrik and Mats (first names), so no person records created; HQ not stated beyond 'founded in Oslo'. Careers page says remote-first across Europe and US East Coast. (https://dune.com/careers)"
   - "note: Alt total $79.42M (Stockanalysis), $79M+ (SiliconANGLE). Valuation is Series B Feb 2022. (https://siliconangle.com/2022/02/02/dune-analytics-raises-69m-empower-web3-data-analysts)"
+  - "note: re-sourced: Series B and Series A rounds moved from news.google.com redirect sources to SiliconANGLE and The Block pages (investors added). (https://siliconangle.com/2022/02/02/dune-analytics-raises-69m-empower-web3-data-analysts)"
+  - "note: Series A lead is Union Square Ventures per The Block; aggregators (ZoomInfo, Seedtable) list Multicoin as lead; ZoomInfo claim not adopted. (https://www.theblock.co/post/114343/dune-analytics-crypto-data-series-a-funding)"
+  - "note: Seed (Sept 2020, $2M) seen only in a search summary, not opened: not added. (2026-12-02 max-enrich)"
+  - "note: headcount: The Block 2022-02-02 says 'current team of around 20 people' (approximate, not added). (https://www.theblock.co/post/132759/dune-analytics-crypto-series-b-valuation-1-billion)"
 field_sources:
   description: dune
   founded: dune
@@ -65,17 +69,55 @@ rounds:
     amount_usd_m: 69.42
     leads:
       - coatue
-    investors: []
-    source: pr-newswire-2022-02
+    investors:
+      - multicoin-capital
+      - dragonfly-capital
+    source: siliconangle-2022-02
     confidence: medium
   - round: Series A
     date: 2021-08-12
     amount_usd_m: 8
-    leads: []
-    investors: []
-    source: the-block-2021-08
+    leads:
+      - union-square-ventures
+    investors:
+      - redpoint
+      - dragonfly-capital
+      - multicoin-capital
+    source: the-block-114343
     confidence: medium
+headcount:
+  - date: 2026-12-02
+    count: 50
+    source: dune
+    confidence: medium
+press:
+  - date: 2022-02-02
+    headline: Dune Analytics raises $69.42 million in Series B, now valued at $1 billion
+    outlet: The Block
+    url: https://www.theblock.co/post/132759/dune-analytics-crypto-series-b-valuation-1-billion
+    type: news
+    retrieved: 2026-12-02
+  - date: 2022-02-02
+    headline: Ethereum Data Firm Dune Analytics Hits Unicorn Status With $69,420,000 Series B
+    outlet: Decrypt
+    url: https://decrypt.co/91875/ethereum-data-dune-analytics-unicorn-series-b
+    type: news
+    retrieved: 2026-12-02
 sources:
+  siliconangle-2022-02:
+    url: https://siliconangle.com/2022/02/02/dune-analytics-raises-69m-empower-web3-data-analysts
+    title: Dune Analytics raises $69M to empower web3 data analysts
+    publisher: SiliconANGLE
+    kind: press
+    published: 2022-02-02
+    retrieved: 2026-12-02
+  the-block-114343:
+    url: https://www.theblock.co/post/114343/dune-analytics-crypto-data-series-a-funding
+    title: Crypto data analytics platform Dune raises $8 million in Series A funding
+    publisher: The Block
+    kind: press
+    published: 2021-08-12
+    retrieved: 2026-12-02
   multicoin-capital:
     url: https://multicoin.capital/portfolio/
     title: Dune Analytics — one-liner source

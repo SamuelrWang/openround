@@ -38,6 +38,9 @@ review:
   - "note: Dealroom lists Series A $20M at $80M valuation; third-party estimate, basis not stated; Clay/VC News Daily say undisclosed (https://www.clay.com/dossier/dover-funding)"
   - "note: Valuation basis: post (as stated/implied by source) (https://dealroom.co/companies/dover/)"
   - "note: Seedtable $22.8M (https://seedtable.com/startups/Dover-4NXYRPW); Caplight $20.15M (https://www.caplight.com/company/dover) (https://www.caplight.com/company/dover)"
+  - "note: re-sourced: existing round typed Other is the Series A (Tiger Global lead, Founders Fund, Abstract Ventures, Y Combinator). Company post https://www.dover.com/blog/announcing-dover-series-a (2021-07-19) confirms lead and investors. (https://techcrunch.com/2021/07/19/dover-raises-20m-to-bring-the-concept-of-orchestration-to-recruitment)"
+  - "note: Dover blog does not state a total raised; no public source found for total beyond existing. (2026-12-02 max-enrich)"
+  - "note: staged careers https://jobs.dover.com/dover skipped: jobs.dover.com may list client jobs rather than Dover's own roles. (https://www.dover.com/)"
 field_sources:
   founded: y-combinator
   total_raised_usd_m: y-combinator
@@ -53,12 +56,16 @@ people:
     source: y-combinator
     confidence: high
 rounds:
-  - round: Other
-    date: 2021-07
+  - round: Series A
+    date: 2021-07-19
     amount_usd_m: 20
-    leads: []
-    investors: []
-    source: y-combinator
+    leads:
+      - tiger-global
+    investors:
+      - founders-fund
+      - abstract-ventures
+      - y-combinator
+    source: techcrunch-2021-07
     confidence: medium
 programs:
   - program: y-combinator
@@ -71,7 +78,21 @@ headcount:
     count: 12
     source: y-combinator
     confidence: high
+press:
+  - date: 2021-07-19
+    headline: Dover raises $20M to bring the concept of 'orchestration' to recruitment
+    outlet: TechCrunch
+    url: https://techcrunch.com/2021/07/19/dover-raises-20m-to-bring-the-concept-of-orchestration-to-recruitment
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2021-07:
+    url: https://techcrunch.com/2021/07/19/dover-raises-20m-to-bring-the-concept-of-orchestration-to-recruitment
+    title: Dover raises $20M to bring the concept of 'orchestration' to recruitment
+    publisher: TechCrunch
+    kind: press
+    published: 2021-07-19
+    retrieved: 2026-12-02
   dover-com:
     url: https://www.dover.com/
     title: Dover — one-liner source
