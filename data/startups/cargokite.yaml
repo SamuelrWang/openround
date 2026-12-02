@@ -31,6 +31,9 @@ review:
   - "note: Unverified: search snippets (Deep Tech Week, Signalbase) mention a $15M seed; Munich Startup RSS headline dated 2026-07-29 for a pre-seed; no page opened confirming amount or date. (https://www.deep-tech-week.com/organizations/cargokite)"
   - "note: Amount not disclosed. Page says 'FTTF'; fund name expansion is not on the page. (https://www.munich-startup.de/en/85187/cargokite-pre-seed/)"
   - "note: Signalbase/Deep-Tech Week report a $15M seed, undated; pre-seed size not disclosed (Munich Startup). (https://www.trysignalbase.com/news/funding/cargokite-raises-15m-seed-round)"
+  - "note: Seed $15M rests on one aggregator page (Signalbase, no original release cited). CB Insights snippet (403, not opened) says Seed $6M Nov 2023, total $6.5M. Pre-seed 2022-08-23 amount undisclosed (SOSV, FTTF). Existing total_raised 6.5 (CB Insights) not updated. (https://www.munich-startup.de/en/85187/cargokite-pre-seed/)"
+  - "note: Headcount 16 (TNW 2024-07-18) vs 19 team members on site per existing description. (https://thenextweb.com/news/autonomous-kite-boats-cargokite-shipping)"
+  - "note: no public source found for: x, careers. cargokite.com HTML links only LinkedIn. (2026-12-02 max-enrich)"
 field_sources:
   founded: cargokite-com
   description: cargokite-com
@@ -54,6 +57,16 @@ people:
     source: cargokite
     confidence: high
 rounds:
+  - round: Seed
+    date: 2026-04
+    amount_usd_m: 15
+    leads: []
+    investors:
+      - norrsken
+      - eqt-ventures
+      - atlantic-labs
+    source: signalbase-2026-04
+    confidence: medium
   - round: Pre-seed
     date: 2022-08-23
     leads: []
@@ -62,7 +75,39 @@ rounds:
       - fraunhofer-technology-transfer-fund
     source: munich-startup-2022-08
     confidence: medium
+headcount:
+  - date: 2024-07-18
+    count: 16
+    source: tnw-2024-07
+    confidence: medium
+press:
+  - date: 2024-07-18
+    headline: Autonomous kite-powered boats promise faster, cheaper, greener shipping
+    outlet: The Next Web
+    url: https://thenextweb.com/news/autonomous-kite-boats-cargokite-shipping
+    type: news
+    retrieved: 2026-12-02
+  - date: 2022-08-23
+    headline: Cargokite closes successful pre-seed round
+    outlet: Munich Startup
+    url: https://www.munich-startup.de/en/85187/cargokite-pre-seed/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  signalbase-2026-04:
+    url: https://www.trysignalbase.com/news/funding/cargokite-raises-15m-seed-round
+    title: https://www.trysignalbase.com/news/funding/cargokite-raises-15m-seed-round
+    publisher: Signalbase
+    kind: database
+    published: 2026-04-25
+    retrieved: 2026-12-02
+  tnw-2024-07:
+    url: https://thenextweb.com/news/autonomous-kite-boats-cargokite-shipping
+    title: Autonomous kite-powered boats promise faster, cheaper, greener shipping
+    publisher: The Next Web
+    kind: press
+    published: 2024-07-18
+    retrieved: 2026-12-02
   cargokite-com:
     url: https://cargokite.com/
     title: CargoKite — one-liner source
