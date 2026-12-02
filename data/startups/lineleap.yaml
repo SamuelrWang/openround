@@ -21,6 +21,7 @@ logo:
 valuation_usd_m: 200
 total_raised_usd_m: 30
 links:
+  careers: https://www.lineleap.com/about
   website: https://www.lineleap.com/
   x: https://twitter.com/_lineleap
   linkedin: https://www.linkedin.com/company/lineleap/
@@ -40,7 +41,11 @@ review:
   - "note: Founded 2017 per YC page; existing record derives 2019 from the batch year. (https://www.ycombinator.com/companies/lineleap)"
   - "alt: hq = New York, New York (https://www.ycombinator.com/companies/lineleap)"
   - "note: Company says 'over $30 million' total. Trackers: CB Insights $29.09M, PitchBook $31.5M, Caplight $32.66M, Seedtable $35M. (https://www.cbinsights.com/company/lineleap/financials)"
+  - "note: Nov 2025 round: amount, round name, leads and valuation basis not stated by any page opened; Business Wire release returned 403 (dated 2025-11-18 by its URL). $200M valuation kept off the round (basis unstated). Investors Y Combinator and Alex Pall added from the Retail Technology Innovation Hub page. (https://retailtechinnovationhub.com/home/2025/11/18/mobile-app-and-venue-platform-lineleap-nabs-200-million-valuation-following-funding-round)"
+  - "note: TechCrunch Sept 2024 states a $10M round led by YC at a $100M valuation, total $25M (record has total 30 from the company's 'over $30 million'); valuation basis not stated, left off. (https://techcrunch.com/2024/09/11/lineleap-lets-users-pay-to-skip-the-line-at-bars/)"
+  - "note: no public source found for: headcount beyond YC count and TechCrunch 2024 (2026-12-02 max-enrich)"
 field_sources:
+  links.careers: lineleap-com
   founded: y-combinator
   hq: y-combinator
   valuation_usd_m: retailtech-2025-11
@@ -69,9 +74,20 @@ rounds:
   - round: Other
     date: 2025-11-18
     leads: []
-    investors: []
+    investors:
+      - y-combinator
+      - alex-pall
     source: retailtech-2025-11
     confidence: medium
+  - round: Other
+    date: 2024-08
+    amount_usd_m: 10
+    leads:
+      - y-combinator
+    investors:
+      - alex-pall
+    source: techcrunch-2024-09
+    confidence: high
 programs:
   - program: y-combinator
     batch: S19
@@ -83,7 +99,37 @@ headcount:
     count: 50
     source: y-combinator
     confidence: high
+  - date: 2024-09-11
+    count: 40
+    source: techcrunch-2024-09
+    confidence: medium
+press:
+  - date: 2025-11-19
+    headline: Mobile app and venue platform LineLeap nabs $200 million valuation following funding round
+    outlet: Retail Technology Innovation Hub
+    url: https://retailtechinnovationhub.com/home/2025/11/18/mobile-app-and-venue-platform-lineleap-nabs-200-million-valuation-following-funding-round
+    type: news
+    retrieved: 2026-12-02
+  - date: 2024-09-26
+    headline: LineLeap is wildly popular at Penn State bars, especially during football season
+    outlet: The Philadelphia Inquirer
+    url: https://www.inquirer.com/business/state-college-bars-lineleap-20240926.html
+    type: feature
+    retrieved: 2026-12-02
+  - date: 2024-09-11
+    headline: LineLeap lets users pay to skip the line at bars
+    outlet: TechCrunch
+    url: https://techcrunch.com/2024/09/11/lineleap-lets-users-pay-to-skip-the-line-at-bars/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2024-09:
+    url: https://techcrunch.com/2024/09/11/lineleap-lets-users-pay-to-skip-the-line-at-bars/
+    title: LineLeap lets users pay to skip the line at bars
+    publisher: TechCrunch
+    kind: press
+    published: 2024-09-11
+    retrieved: 2026-12-02
   lineleap-com:
     url: https://www.lineleap.com/
     title: LineLeap — one-liner source

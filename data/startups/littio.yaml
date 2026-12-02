@@ -34,6 +34,9 @@ review:
   - needs description
   - "note: Existing founded 2023 was the YC batch year; YC profile states 2021. (https://www.ycombinator.com/companies/littio)"
   - "note: Total $4.2M per CB Insights and Dealroom (https://app.dealroom.co/companies/littio_1); search summary also mentions a US$3.7M pre-seed at launch (backers 166 2nd, Jam Fund) from a source not opened. No valuation found. (https://www.cbinsights.com/company/littio/)"
+  - "note: Pre-seed lead conflict: LatamFintech (2022-03-10) names 166 2nd (staged as 1662nd) as the only lead; Bloomberg Linea (2022-05-04) says the pre-seed was led by 1662nd and JAM Fund (co-lead). Lead kept as 166-2nd, JAM Fund listed as investor. (https://www.bloomberglinea.com/2022/05/04/fundadores-de-wework-y-tinder-invierten-en-startup-colombiana-de-dolares-digitales/)"
+  - "note: Total $4.2M rests on CB Insights only; no public source found for: valuation (2026-12-02 max-enrich)"
+  - "note: no careers or jobs link found on homepage or footer (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -52,6 +55,17 @@ people:
     founder: true
     source: y-combinator
     confidence: medium
+rounds:
+  - round: Pre-seed
+    date: 2022-03-10
+    amount_usd_m: 3.7
+    leads:
+      - 166-2nd
+    investors:
+      - global-founders-capital
+      - jam-fund
+    source: latamfintech-2022-03
+    confidence: medium
 programs:
   - program: y-combinator
     batch: W23
@@ -63,7 +77,38 @@ headcount:
     count: 37
     source: y-combinator
     confidence: high
+  - date: 2026-09-05
+    count: 80
+    source: enter-co-2026-09
+    confidence: medium
+press:
+  - date: 2026-09-05
+    headline: Littio nació en Colombia y ahora busca convertirse en una fintech global desde Dubái
+    outlet: ENTER.CO
+    url: https://www.enter.co/fintech/littio-nacio-en-colombia-y-ahora-busca-convertirse-en-una-fintech-global-desde-dubai/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-03-06
+    headline: Littio, fintech colombiana de criptodólares y criptoeuros, es admitida en la red Endeavor
+    outlet: Forbes Colombia
+    url: https://forbes.co/2026/03/06/emprendedores/littio-fintech-colombiana-de-criptodolares-y-criptoeuros-es-admitida-en-la-red-endeavor/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  latamfintech-2022-03:
+    url: https://www.latamfintech.co/articles/fintech-colombiana-de-defi-littio-inicia-sus-operaciones-con-ronda-pre-semilla-de-us-3-7-millones
+    title: Fintech colombiana de DeFi Littio inicia sus operaciones con ronda pre-semilla de US$3.7 millones
+    publisher: LatamFintech
+    kind: press
+    published: 2022-03-10
+    retrieved: 2026-12-02
+  enter-co-2026-09:
+    url: https://www.enter.co/fintech/littio-nacio-en-colombia-y-ahora-busca-convertirse-en-una-fintech-global-desde-dubai/
+    title: Littio nació en Colombia y ahora busca convertirse en una fintech global desde Dubái
+    publisher: ENTER.CO
+    kind: press
+    published: 2026-09-05
+    retrieved: 2026-12-02
   littio-co:
     url: https://littio.co/
     title: Littio — one-liner source
