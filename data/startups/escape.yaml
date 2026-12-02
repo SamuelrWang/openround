@@ -36,6 +36,11 @@ found_via:
     url: https://www.ycombinator.com/companies/escape
     retrieved: 2026-11-17
 review:
+  - "note: Total raised not updated: SecurityWeek says 'over $23 million' (not exact); CB Insights $22.35M. No valuation public. (https://www.securityweek.com/escape-raises-18-million-to-automate-pentesting/)"
+  - "note: Pre-seed (~$1M, Frst) seen only in a search snippet, not opened; not added."
+  - "note: Series A re-sourced from SecurityWeek-era/YC source to company post; SecurityWeek (trade press) kept in total_raised source. (https://escape.tech/blog/escape-raises-18m-series-a/)"
+  - "note: YC page lists Team Size 29; TNW says 32-person team (2026-03-10); both kept in headcount history. (https://www.ycombinator.com/companies/escape)"
+  - "note: staged investor 'IRIS' matched to iris-capital (iris.vc, Paris); the Barcelona firm data/investors/iris is a different firm. Staged 'Tiny Supercomputers' matched to tiny-supercomputer-investment-company. Roxanne Varza, Philippe Langlois, Mehdi Medjaoui person files created (no existing file)."
   - needs description
   - "note: Existing record uses YC batch year 2023 (W23); YC page sidebar states 2020 directly, which overrides batch year. (https://www.ycombinator.com/companies/escape)"
   - "note: Only a headline on the YC page; leads and investors not stated. (https://www.ycombinator.com/companies/escape)"
@@ -65,10 +70,30 @@ rounds:
   - round: Series A
     date: 2026-03-09
     amount_usd_m: 18
-    leads: []
-    investors: []
-    source: y-combinator
-    confidence: medium
+    leads:
+      - balderton-capital
+    investors:
+      - uncorrelated-ventures
+      - iris-capital
+      - y-combinator
+    source: escape-series-a
+    confidence: high
+  - round: Seed
+    date: 2023-06-06
+    amount_usd_m: 3.9
+    leads:
+      - iris-capital
+    investors:
+      - frst
+      - y-combinator
+      - irregular-expressions
+      - tiny-supercomputer-investment-company
+      - kima-ventures
+      - philippe-langlois
+      - mehdi-medjaoui
+      - roxanne-varza
+    source: escape-seed
+    confidence: high
 programs:
   - program: y-combinator
     batch: W23
@@ -80,6 +105,23 @@ headcount:
     count: 29
     source: y-combinator
     confidence: high
+  - date: 2026-03-10
+    count: 32
+    source: thenextweb
+    confidence: medium
+press:
+  - date: 2026-03-10
+    headline: Escape Raises $18 Million to Automate Pentesting
+    outlet: SecurityWeek
+    url: https://www.securityweek.com/escape-raises-18-million-to-automate-pentesting/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-03-10
+    headline: Escape raises $18M to replace pen-testers with AI agents
+    outlet: TNW
+    url: https://thenextweb.com/news/escape-18m-series-a-ai-security-vibe-coding
+    type: news
+    retrieved: 2026-12-02
 sources:
   escape-tech:
     url: https://escape.tech/
@@ -105,3 +147,24 @@ sources:
     publisher: SecurityWeek
     kind: press
     retrieved: 2026-11-23
+  escape-series-a:
+    url: https://escape.tech/blog/escape-raises-18m-series-a/
+    title: Escape raises $18M Series A to replace legacy scanners with AI agent-driven discovery, pentesting, and remediation
+    publisher: Escape
+    kind: company
+    published: 2026-03-09
+    retrieved: 2026-12-02
+  escape-seed:
+    url: https://escape.tech/blog/seed-fundraising-api-security/
+    title: Escape raises $3.9 million in seed to secure APIs at every development stage
+    publisher: Escape
+    kind: company
+    published: 2023-06-06
+    retrieved: 2026-12-02
+  thenextweb:
+    url: https://thenextweb.com/news/escape-18m-series-a-ai-security-vibe-coding
+    title: Escape raises $18M to replace pen-testers with AI agents
+    publisher: TNW
+    kind: press
+    published: 2026-03-10
+    retrieved: 2026-12-02
