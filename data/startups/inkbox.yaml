@@ -36,6 +36,9 @@ review:
   - "note: Seed seen only in CryptoBriefing; no company or Peak XV announcement found. A search result also showed a ~$130K YC-batch figure on yespress.io (not opened). (https://cryptobriefing.com/inkbox-raises-5-million-cloud-ai-agents/)"
   - "note: YC page says founded 2025; recorded founded 2026 is the YC batch year."
   - "note: Company site banner confirms a $5.3M seed but names no investors; lead (Peak XV) and participants rest on a single press outlet (Crypto Briefing). No company or Peak XV page found. (https://inkbox.ai/)"
+  - "note: re-sourced: Seed now sourced to the company post (round dated 2026-11-09, Peak XV lead, Pioneer Fund, Y Combinator and angels named); CryptoBriefing (2026-11-10) lists same angels. Company post states no total beyond this seed. (https://inkbox.ai/blog/seed-round-and-hosted-agents)"
+  - "alt: round date = 2026-11-10 (https://cryptobriefing.com/inkbox-raises-5-million-cloud-ai-agents/)"
+  - "note: no public source found for: total_raised (company post states only the $5.3M seed), valuation, careers (no careers link on inkbox.ai) (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   description: inkbox-ai
@@ -61,25 +64,46 @@ people:
     confidence: medium
 rounds:
   - round: Seed
-    date: 2026-11-10
+    date: 2026-11-09
     amount_usd_m: 5.3
     leads:
       - peak-xv-partners
     investors:
+      - pioneer-fund
+      - y-combinator
       - guillermo-rauch
       - henri-stern
       - jonathan-frankle
       - cristina-cordova
       - dan-levine
-    source: cryptobriefing-2026-11
-    confidence: medium
+    source: inkbox-blog-seed
+    confidence: high
 programs:
   - program: y-combinator
     batch: S26
     year: 2026
     source: y-combinator
     confidence: high
+headcount:
+  - date: 2026-12-02
+    count: 3
+    source: y-combinator
+    confidence: medium
+press:
+  - date: 2026-11-09
+    headline: Inkbox raises a $5.3M seed and launches hosted agents
+    outlet: Inkbox
+    url: https://inkbox.ai/blog/seed-round-and-hosted-agents
+    type: press
+    retrieved: 2026-12-02
 sources:
+  inkbox-blog-seed:
+    url: https://inkbox.ai/blog/seed-round-and-hosted-agents
+    title: Inkbox raises a $5.3M seed and launches hosted agents
+    publisher: Inkbox
+    kind: company
+    published: 2026-11-09
+    retrieved: 2026-12-02
   inkbox-ai:
     url: https://inkbox.ai/
     title: Inkbox — one-liner source
