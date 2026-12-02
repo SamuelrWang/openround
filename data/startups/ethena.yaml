@@ -36,7 +36,9 @@ review:
   - one_liner_from_directory
   - "alt: 2025-02-24 round investors = franklin-templeton, dragonfly-capital (old source: https://news.google.com/rss/search?q=Ethena+Labs+raised); The Block page names Franklin Templeton, Polychain, Pantera, Dragonfly, F-Prime for the token sale."
   - "alt: 2024-02-16 round label = Other, investors = [] (old source: https://news.google.com/rss/search?q=Ethena+Labs+raised); The Block calls it a strategic round later a seed extension round, recorded as Seed."
-  - "note: 2023-07 CoinDesk also names Deribit, Bybit, OKX, Gemini and Huobi as participants; not recorded (no unambiguous investor files)."
+  - "note: 2023-07 CoinDesk participants Deribit, Bybit, OKX, Gemini and Huobi recorded as the exchanges named on the page (2026-12-02 max-enrich). (https://www.coindesk.com/business/2023/07/17/dragonfly-arthur-hayes-back-6m-round-for-new-stablecoin-ethena)"
+  - "note: The Block 2025-02-24 says the $100M ENA token private sale was completed in December 2024; record date is the announcement date. No lead stated, valuation not disclosed. (https://www.theblock.co/news/deals/2025-02-24-ethena-100-million-usd-private-ena-token-sale-new-chain-institutional-product-342955)"
+  - "note: 2024 seed described as a seed extension via SAFE with token warrants; $300M valuation basis not stated (2026-12-02 max-enrich). (https://www.theblock.co/news/deals/2024-02-16-ethena-usde-stablecoin-funding-valuation-paypal-brevan-howard-others-277565)"
   - "note: Token sale, not equity. Crypto News Australia headline names Franklin Templeton and Dragonfly Capital as institutional investors. (https://news.google.com/rss/search?q=Ethena+Labs+raised)"
   - "note: Earlier round reported 2024-02-16 at $300M valuation (basis and amount not stated): 'USDe developer Ethena raises new funding round at $300 million valuation'. (https://news.google.com/rss/search?q=Ethena+Labs+raised)"
   - "note: Separate Ethena treasury company raised $360M (The Defiant 2025-07-21); a different entity, not recorded. (https://news.google.com/rss/search?q=Ethena+Labs+raised)"
@@ -96,9 +98,39 @@ rounds:
     investors:
       - maelstrom
       - arthur-hayes
+      - deribit
+      - bybit
+      - okx
+      - gemini
+      - huobi
     source: coindesk-2023-07
     confidence: high
+headcount:
+  - date: 2024-02-16
+    count: 12
+    source: the-block-2024-02-post
+    confidence: medium
+press:
+  - date: 2025-02-24
+    headline: Ethena raises $100 million in private ENA token sale to build out new chain and institutional product
+    outlet: The Block
+    url: https://www.theblock.co/news/deals/2025-02-24-ethena-100-million-usd-private-ena-token-sale-new-chain-institutional-product-342955
+    type: news
+    retrieved: 2026-12-02
+  - date: 2024-02-16
+    headline: USDe developer Ethena raises new funding round at $300 million valuation
+    outlet: The Block
+    url: https://www.theblock.co/post/277565/ethena-usde-stablecoin-funding-valuation-paypal-brevan-howard-others
+    type: news
+    retrieved: 2026-12-02
 sources:
+  the-block-2024-02-post:
+    url: https://www.theblock.co/post/277565/ethena-usde-stablecoin-funding-valuation-paypal-brevan-howard-others
+    title: USDe developer Ethena raises new funding round at $300 million valuation
+    publisher: The Block
+    kind: press
+    published: 2024-02-16
+    retrieved: 2026-12-02
   multicoin-capital:
     url: https://multicoin.capital/portfolio/
     title: Ethena — one-liner source

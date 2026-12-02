@@ -47,6 +47,9 @@ review:
   - "note: $1B total valuation, pre/post unstated. Multiples.vc lists a $125M Series C July 2026, unverified. (https://multiples.vc/private-comps/gauntlet)"
   - "note: HQ conflict: Brooklyn (MarketScreener), Chicago (multiples.vc); New York address used. (https://multiples.vc/private-comps/gauntlet)"
   - "note: Pitchbook states $170M raised. (https://pitchbook.com/profiles/company/235781-38)"
+  - "alt: Series A date = 2021-06 (Built In says raised in June; company post says May, used) (https://builtin.com/articles/gauntlet-raises-23m-series-b-1b-valuation-hiring)"
+  - "note: The Block 2020-10-08 does not state the round name (recorded as Seed; label unconfirmed). Series A lead not named by pages opened. (https://www.theblock.co/linked/80216/)"
+  - "note: Series C 2026-07-09: The Block says SBI Holdings is the sole investor; valuation not disclosed. (https://theblock.co/news/deals/2026-07-09-tarun-chitra-gauntlet-125-million-series-c-funding-sbi-holdings-407723)"
 field_sources:
   description: gauntlet-xyz
   links.careers: gauntlet-xyz
@@ -90,7 +93,65 @@ rounds:
     investors: []
     source: gauntlet-2022-03
     confidence: medium
+  - round: Series A
+    date: 2021-05
+    amount_usd_m: 13.6
+    leads: []
+    investors: []
+    source: builtin-2022-03
+    confidence: medium
+  - round: Seed
+    date: 2020-10-08
+    amount_usd_m: 4.3
+    leads:
+      - paradigm
+    investors:
+      - first-round-capital
+      - ia-capital
+      - polychain-capital
+      - standard-crypto
+    source: the-block-2020-10
+    confidence: medium
+headcount:
+  - date: 2026-07-09
+    count: 40
+    source: fortune-2026-07
+    confidence: medium
+press:
+  - date: 2026-07-09
+    headline: DeFi veteran Gauntlet raises $125 million from Japanese financial giant SBI Holdings
+    outlet: Fortune
+    url: https://fortune.com/2026/07/09/gauntlet-defi-vault-risk-curation-tarun-chitra-sbi-holdings-fundraise/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2022-03-14
+    headline: Crypto startup Gauntlet raises $23.8 million at $1 billion valuation
+    outlet: The Block
+    url: https://www.theblock.co/linked/137710/crypto-startup-gauntlet-raises-23-8-million-at-1-billion-valuation
+    type: news
+    retrieved: 2026-12-02
 sources:
+  fortune-2026-07:
+    url: https://fortune.com/2026/07/09/gauntlet-defi-vault-risk-curation-tarun-chitra-sbi-holdings-fundraise/
+    title: DeFi veteran Gauntlet raises $125 million from Japanese financial giant SBI Holdings
+    publisher: Fortune
+    kind: press
+    published: 2026-07-09
+    retrieved: 2026-12-02
+  the-block-2020-10:
+    url: https://www.theblock.co/linked/80216/
+    title: Gauntlet Network raises $4.3 million in new funding
+    publisher: The Block
+    kind: press
+    published: 2020-10-08
+    retrieved: 2026-12-02
+  builtin-2022-03:
+    url: https://builtin.com/articles/gauntlet-raises-23m-series-b-1b-valuation-hiring
+    title: Crypto Risk Management Startup Pulls in $23.8M, Reaches $1B Valuation
+    publisher: Built In NYC
+    kind: press
+    published: 2022-03-17
+    retrieved: 2026-12-02
   gauntlet-xyz:
     url: https://www.gauntlet.xyz/
     title: Gauntlet — one-liner source
