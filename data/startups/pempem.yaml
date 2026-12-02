@@ -40,6 +40,9 @@ review:
   - "not promoted: no inclusion signal"
   - "note: Premier Alts lists $4.3M total. (https://www.premieralts.com/companies/pempem/valuation)"
   - "note: Date conflict: FundedIQ lists an undisclosed $3.0M round dated Jun 23, 2025, no investors; SignalBase says announced June 30, 2026 as Series A. Same amount; year unresolved. (https://fundediq.co/pempem-pempem-io-funding/)"
+  - "alt: round date = 2026-06-30 and label Series A (Signal Base, same $3.0M round) (https://www.trysignalbase.com/news/funding/pempem-raises-30m-series)"
+  - "note: Same round: SaaSed roundup (2025-06-25) lists PemPem, Montreal, $3M venture round led by Pear VC; date and lead taken from it, label Other. Signal Base page lists HQ Canada and 30 employees; does not match this company, not used. CB Insights snippet $4.5M total not opened. (https://saased.substack.com/p/weekly-canadian-funding-roundup-june)"
+  - "note: no public source found for: valuation, careers, headcount, press (2026-12-02 max-enrich)"
 field_sources:
   founded: signalbase
   description: cb-insights
@@ -69,14 +72,22 @@ people:
     source: marketscreener-3
     confidence: low
 rounds:
-  - round: Series A
-    date: 2026-06-30
+  - round: Other
+    date: 2025-06
     amount_usd_m: 3
-    leads: []
+    leads:
+      - pear-vc
     investors: []
-    source: signalbase
+    source: saased-2025-06
     confidence: medium
 sources:
+  saased-2025-06:
+    url: https://saased.substack.com/p/weekly-canadian-funding-roundup-june
+    title: "Weekly Canadian funding roundup: June"
+    publisher: SaaSed
+    kind: press
+    published: 2025-06-25
+    retrieved: 2026-12-02
   pempem-io:
     url: https://www.pempem.io/
     title: PemPem — one-liner source

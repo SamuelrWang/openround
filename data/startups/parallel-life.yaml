@@ -42,6 +42,10 @@ review:
   - "note: Round format and valuation undisclosed. Earlier $50M from Paradigm in 2021 per Decrypt. (https://decrypt.co/224010/whats-next-ethereum-nft-game-parallel-solana-colony-35-million-raise)"
   - "note: Real names of Kalos and MrGone not confirmed; an April 2024 press release lists Sascha M as CEO and co-founder. (https://decrypt.co/235137/parallel-tcg-releases-on-epic-games-store)"
   - "note: Valuation is from the 2021 Paradigm round; no updated valuation for the 2024 $35M round. (https://decrypt.co/224010/whats-next-ethereum-nft-game-parallel-solana-colony-35-million-raise)"
+  - "alt: 2021 round date = 2021 (year only; Decrypt source) (https://decrypt.co/224010/whats-next-ethereum-nft-game-parallel-solana-colony-35-million-raise)"
+  - "note: 2021 round re-sourced to TechCrunch (2021-10-21): TechCrunch gives the $500M valuation but no pre/post basis, so existing post basis from Decrypt kept; TechCrunch does not say Paradigm led, Paradigm kept as lead per earlier data. (https://techcrunch.com/2021/10/21/nft-sci-fi-card-game-parallel-raises-at-500m-valuation-from-paradigm/)"
+  - "note: 2024 round participants VanEck, Solana Ventures, Base Ecosystem Fund, Collab + Currency, The Spartan Group and angels Anatoly Yakovenko, Raj Gokal, Luca Netz, Gabby Dizon added from Decrypt; 2024-03-27 is the announcement date per Decrypt. (https://decrypt.co/224010/whats-next-ethereum-nft-game-parallel-solana-colony-35-million-raise)"
+  - "note: no public source found for: total_raised stated (sums are computed only), linkedin, careers, headcount, press (2026-12-02 max-enrich)"
   - "note: Caplight lists $53.5M, VCBacked about $35M, ZoomInfo $85M; CB Insights profile matching is uncertain. (https://www.caplight.com/company/parallel-entertainment-software)"
 field_sources:
   description: parallel-life
@@ -75,19 +79,35 @@ rounds:
     investors:
       - coinbase-ventures
       - solana-foundation
+      - vaneck
+      - solana-ventures
+      - base-ecosystem-fund
+      - collab-currency
+      - spartan-group
+      - anatoly-yakovenko
+      - raj-gokal
+      - luca-netz
+      - gabby-dizon
     source: fasken-2024-03
     confidence: medium
   - round: Other
-    date: "2021"
+    date: 2021-10-21
     amount_usd_m: 50
     valuation_usd_m: 500
     valuation_basis: post
     leads:
       - paradigm
     investors: []
-    source: decrypt
-    confidence: medium
+    source: techcrunch-2021-10
+    confidence: high
 sources:
+  techcrunch-2021-10:
+    url: https://techcrunch.com/2021/10/21/nft-sci-fi-card-game-parallel-raises-at-500m-valuation-from-paradigm/
+    title: NFT sci-fi card game Parallel raises at $500M valuation from Paradigm
+    publisher: TechCrunch
+    kind: press
+    published: 2021-10-21
+    retrieved: 2026-12-02
   parallel-life:
     url: https://parallel.life/
     title: Parallel — one-liner source
