@@ -22,6 +22,7 @@ total_raised_usd_m: 0.13
 links:
   website: https://www.unschool.in/
   linkedin: https://www.linkedin.com/company/unschool-it/
+  youtube: https://www.youtube.com/@unschool509
 last_verified: 2026-11-17
 source: unschool-in
 confidence: high
@@ -34,17 +35,38 @@ review:
   - "note: No funding round found in Google News feed or YC page. Current record derives founded 2021 from YC batch; YC page states Founded 2019 (direct year wins). (https://www.ycombinator.com/companies/unschool)"
   - "note: YC page states founded 2019; YC batch is Winter 2021. Direct year used. (https://www.ycombinator.com/companies/unschool)"
   - "note: Wefunder profile describes company as bootstrapped; YC investor amount not stated. (https://wefunder.com/unschool)"
+  - "note: Inc42 gives total '$145.00K+' (not exact) and record has 0.13 from CB Insights; total not changed. Only a database page found for rounds. (https://inc42.com/company/unschool/funding/)"
+  - "note: Inc42 table dates the Village Capital grant 21 July 2021, its FAQ says 22 July 2021. (https://inc42.com/company/unschool/funding/)"
+  - "note: no public source found for: x, careers, press (site footer links only LinkedIn/YouTube) (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   description: y-combinator
   hq: y-combinator
   links.linkedin: y-combinator
+  links.youtube: unschool-in
   total_raised_usd_m: cb-insights
 people:
   - person: rahul-varma
     role: Co-Founder and CEO
     founder: true
     source: y-combinator
+    confidence: medium
+rounds:
+  - round: Grant
+    date: "2021-07"
+    amount_usd_m: 0.02
+    leads: []
+    investors:
+      - village-capital
+    source: inc42-unschool-funding
+    confidence: medium
+  - round: Pre-seed
+    date: 2020-10-31
+    amount_usd_m: 0.125
+    leads: []
+    investors:
+      - y-combinator
+    source: inc42-unschool-funding
     confidence: medium
 programs:
   - program: y-combinator
@@ -57,6 +79,10 @@ headcount:
     count: 35
     source: y-combinator
     confidence: high
+  - date: 2026-12-02
+    count: 35
+    source: y-combinator
+    confidence: medium
 sources:
   unschool-in:
     url: https://www.unschool.in/
@@ -70,6 +96,12 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
+  inc42-unschool-funding:
+    url: https://inc42.com/company/unschool/funding/
+    title: Unschool Funding
+    publisher: Inc42
+    kind: database
+    retrieved: 2026-12-02
   cb-insights:
     url: https://www.cbinsights.com/company/unschool/financials
     title: https://www.cbinsights.com/company/unschool/financials
