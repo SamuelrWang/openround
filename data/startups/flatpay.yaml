@@ -35,6 +35,10 @@ review:
   - "note: Founding team per company page: Peter Lüth, Sander Janca-Jensen, Rasmus Busk. Search snippets also name Rasmus Hellmund Carlsen as co-founder (Tech.eu) and Janca-Jensen as CEO; not recorded. Some listings give 2021. (https://tech.eu/2026/01/23/profile-the-serbian-maths-whizz-aiming-to-crack-voice-ai/)"
   - "note: Footer address Hørkær 16, 2730 Herlev; search results describe Flatpay as Copenhagen-based. HQ not recorded. (https://www.flatpay.com/about)"
   - "note: Company release states EUR 145 million and valuation EUR 1.5 billion with no USD figure (some sources call it Series D); USD $170M / $1.7B taken from BeBeez. Valuation basis not stated. Total raised not stated. (https://www.flatpay.com/press/danish-fintech-flatpay-raises-eu145-million-to-continue-its-hyper-growth-and-officially-reaches-unicorn-status)"
+  - "note: Company release gives EUR 145 million and valuation EUR 1.5 billion (no USD, no pre/post, no named participants, round series not stated); USD figures and post basis on the round are BeBeez's. (https://www.flatpay.com/press/danish-fintech-flatpay-raises-eu145-million-to-continue-its-hyper-growth-and-officially-reaches-unicorn-status)"
+  - "note: no public source found for: total_raised (no page states a total; TechCrunch says just under $21M raised before the Series B) (2026-12-02 max-enrich)"
+  - "note: Headcount conflict: Flatpay's own releases give 1,400 employees (Nov 2025 body) and 'over 2,000' (boilerplate) at the same time; recorded 1,400. Homepage has no social links; careers only as relative /career-v2 and jobs.flatpay.com. (https://www.flatpay.com/press/danish-fintech-flatpay-raises-eu145-million-to-continue-its-hyper-growth-and-officially-reaches-unicorn-status)"
+  - "note: AVP lead kept as avp-growth (existing record, company release); BeBeez names the lead 'AVP'. (https://bebeez.eu/2025/11/21/flatpay-hits-1-7b-valuation-with-170m-round-becoming-denmarks-fastest-new-unicorn/)"
 field_sources:
   founded: flatpay-2025-11
   description: flatpay
@@ -47,15 +51,20 @@ people:
     source: flatpay
     confidence: high
   - person: sander-janca-jensen
-    role: Co-founder
+    role: CEO and co-founder
     founder: true
-    source: flatpay
+    source: flatpay-2025-11
     confidence: high
   - person: rasmus-busk
     role: Co-founder
     founder: true
     source: flatpay
     confidence: high
+  - person: rasmus-hellmund-carlsen
+    role: Co-founder
+    founder: true
+    source: techcrunch-2024-04
+    confidence: medium
 rounds:
   - round: Other
     date: 2025-11-17
@@ -76,10 +85,50 @@ rounds:
     amount_usd_m: 47
     leads:
       - dawn-capital
-    investors: []
+    investors:
+      - seed-capital
+    source: techcrunch-2024-04
+    confidence: high
+headcount:
+  - date: 2025-11-17
+    count: 1400
+    source: flatpay-2025-11
+    confidence: high
+  - date: 2025-08-08
+    count: 1000
+    source: flatpay-press-2025-08
+    confidence: medium
+  - date: 2024-04-16
+    count: 200
     source: techcrunch-2024-04
     confidence: medium
+press:
+  - date: 2025-11-17
+    headline: Danish fintech Flatpay raises €145 million to continue its hyper-growth and officially reaches unicorn status
+    outlet: Flatpay
+    url: https://www.flatpay.com/press/danish-fintech-flatpay-raises-eu145-million-to-continue-its-hyper-growth-and-officially-reaches-unicorn-status
+    type: press
+    retrieved: 2026-12-02
+  - date: 2025-08-08
+    headline: "Danish Flatpay sees historic employee growth: from 0 to 1,000 employees in three years"
+    outlet: Flatpay
+    url: https://www.flatpay.com/fi/press/danish-flatpay-sees-historic-employee-growth-from-0-to-1-000-employees-in-three-years
+    type: press
+    retrieved: 2026-12-02
+  - date: 2024-04-16
+    headline: Flatpay rings up $47M to target smaller merchants with simple payment solutions
+    outlet: TechCrunch
+    url: https://techcrunch.com/2024/04/16/flatpay-rings-up-47m-to-target-smaller-merchants-with-simple-payment-solutions
+    type: news
+    retrieved: 2026-12-02
 sources:
+  flatpay-press-2025-08:
+    url: https://www.flatpay.com/fi/press/danish-flatpay-sees-historic-employee-growth-from-0-to-1-000-employees-in-three-years
+    title: "Danish Flatpay sees historic employee growth: from 0 to 1,000 employees in three years"
+    publisher: Flatpay
+    kind: company
+    published: 2025-08-08
+    retrieved: 2026-12-02
   flatpay-com:
     url: https://www.flatpay.com/
     title: Flatpay — one-liner source

@@ -33,6 +33,8 @@ review:
   - "note: CB Insights reports the company ceased operations in August 2025. (https://www.cbinsights.com/investor/frubana)"
   - "alt: founded = 2018 (https://www.cbinsights.com/investor/frubana)"
   - "note: Totals conflict: PitchBook $331M, Multiples.vc $271M, Seedtable $167M/$267M. PitchBook lists Out of Business 2025-08-20. (https://pitchbook.com/profiles/company/265793-77)"
+  - "note: re-verified: both existing round sources (LatamList Series A and Series B) open and state the rounds. Recorded total_raised 289.54 is not stated by either page (the rounds opened sum to $90M); valuation not disclosed. No public source found for later rounds/total (2026-12-02 max-enrich). (https://latamlist.com/frubana-raises-65m-series-b-funding-round)"
+  - "note: frubana.com rendered empty to fetch; no socials/careers/headcount found. Search results (CB Insights, Briter) suggest the company is inactive; unconfirmed, newest opened source is 2021. (https://www.frubana.com/)"
 field_sources:
   founded: briter
   description: lightspeed
@@ -40,10 +42,10 @@ field_sources:
   total_raised_usd_m: cb-insights-2
 people:
   - person: fabian-gomez
-    role: CEO and founder
+    role: Founder and CEO
     founder: true
-    source: lightspeed
-    confidence: medium
+    source: forbes-co-2021-06
+    confidence: high
 rounds:
   - round: Series B
     date: 2021-07-02
@@ -55,8 +57,9 @@ rounds:
       - softbank
       - monashees
       - lightspeed-venture-partners
+      - hans-tung
     source: latamlist-2021-07
-    confidence: medium
+    confidence: high
   - round: Series A
     date: 2020-04-25
     amount_usd_m: 25
@@ -67,8 +70,28 @@ rounds:
       - softbank
       - tiger-global
     source: latamlist-2020-04
-    confidence: medium
+    confidence: high
+press:
+  - date: 2021-06-07
+    headline: Frubana raises $56M after tripling sales
+    outlet: LatamList
+    url: https://latamlist.com/frubana-raises-56m-after-tripling-sales/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2021-06-01
+    headline: Frubana levanta US$65 millones tras triplicar sus ventas abasteciendo restaurantes
+    outlet: Forbes Colombia
+    url: https://forbes.co/2021/06/01/emprendedores/frubana-levanta-us65-millones-tras-triplicar-sus-ventas-abasteciendo-restaurantes/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  forbes-co-2021-06:
+    url: https://forbes.co/2021/06/01/emprendedores/frubana-levanta-us65-millones-tras-triplicar-sus-ventas-abasteciendo-restaurantes/
+    title: Frubana levanta US$65 millones tras triplicar sus ventas abasteciendo restaurantes
+    publisher: Forbes Colombia
+    kind: press
+    published: 2021-06-01
+    retrieved: 2026-12-02
   abstract-com:
     url: https://www.abstract.com/companies-list/
     title: Frubana — one-liner source
