@@ -23,6 +23,8 @@ total_raised_usd_m: 270.23
 links:
   website: https://www.hellotend.com/
   linkedin: https://www.linkedin.com/company/tenddental
+  x: https://twitter.com/tenddental
+  careers: https://www.hellotend.com/site/careers
 last_verified: 2026-11-17
 source: hellotend-com
 confidence: high
@@ -42,7 +44,13 @@ review:
   - "alt: Other round date = 2019-10-18 (old source: https://news.google.com/rss/search?q=Tend+dental+raised+Series)"
   - "note: MedCity (Oct 2019) does not state the round label or lead for the $36M raise, so it stays Other with no leads; named backers are individuals/companies not mapped. (https://medcitynews.com/2019/10/new-york-startup-tend-funded-by-flatiron-health-reimagines-the-dental-experience/)"
   - "note: Conflicts: Forge total funding $475.01M; ZoomInfo/Seedtable ~$198M (pre-2024). Forge valuation $276.08M looks low vs totals; Dealroom range $500M-1B (2021). (https://www.zoominfo.com/financial/tend/476954073)"
+  - "alt: Other round (Oct 2019) co-lead = juxtapose (AlleyWatch says led by Redpoint Ventures and Juxtapose; TechCrunch names only Redpoint, so only Redpoint is lead). $36M is seed + Series A combined; separate amounts not stated. (https://alleywatch.com/2019/10/tend-dental-studio-doug-hudson/)"
+  - "alt: Other round date = 2019-10-09 (TechCrunch article date; existing 2019-10-21 kept) (https://techcrunch.com/2019/10/09/smileclubdirects-former-ceo-is-back-with-a-new-dental-startup-called-tend/)"
+  - "note: angel Tom Lee in the 2019 round stored as tom-lee-2: existing tom-lee file (Centaur Labs / Allara angel) has no tie to Tend. (https://techcrunch.com/2019/10/09/smileclubdirects-former-ceo-is-back-with-a-new-dental-startup-called-tend/)"
+  - "note: no public source found for: headcount (AlleyWatch states 150 employees but page shows no publication date) (2026-12-02 max-enrich)"
 field_sources:
+  links.x: tend
+  links.careers: tend
   description: tend
   founded: medcity-news
   hq: medcity-news
@@ -97,11 +105,31 @@ rounds:
   - round: Other
     date: 2019-10-21
     amount_usd_m: 36
-    leads: []
-    investors: []
-    source: medcity-news
-    confidence: medium
+    leads:
+      - redpoint
+    investors:
+      - tom-lee-2
+      - neil-blumenthal
+      - dave-gilboa
+      - zach-weinberg
+      - bradley-tusk
+    source: techcrunch-2019-10
+    confidence: high
+press:
+  - date: 2020-10-01
+    headline: "Tend Raises $37M to Make Going to the Dentist Cool, Plans to Grow Team"
+    outlet: Built In NYC
+    url: https://builtin.com/articles/tend-raises-37m-hiring
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2019-10:
+    url: https://techcrunch.com/2019/10/09/smileclubdirects-former-ceo-is-back-with-a-new-dental-startup-called-tend/
+    title: SmileDirectClub's former CEO is back with a new dental startup called Tend
+    publisher: TechCrunch
+    kind: press
+    published: 2019-10-09
+    retrieved: 2026-12-02
   hellotend-com:
     url: https://www.hellotend.com/site/home
     title: Tend — one-liner source

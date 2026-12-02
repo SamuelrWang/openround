@@ -34,6 +34,8 @@ review:
   - needs description
   - "note: No funding round found in Google News RSS; YC program is the only sourced funding signal. (https://news.google.com/rss/search?q=tank+raises)"
   - "note: Seed date only year (Seedtable says Jan 2022, another source Aug 2022). Source snippet says seed led by Y Combinator, Greylock and others; investor list partial. No valuation found. (https://seedtable.com/companies/tank-payments)"
+  - "note: date conflict, seed: only YC page 'seed $3.3M'; Clera shows 'last round Jan 22' but an earlier Clera snippet said Aug 2022; conflicting, database only; round date left as year 2022. Clera text: 'It recently raised a $3.3M seed round led by Y Combinator, Greylock, and other investors.' (2026-12-02 max-enrich) (https://www.getclera.com/companies/tank-payments)"
+  - "note: no public source found for: total_raised, valuation, careers (homepage has no careers link) (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -51,6 +53,11 @@ people:
     founder: true
     source: y-combinator
     confidence: high
+  - person: matthew-rybak
+    role: Co-founder
+    founder: true
+    source: y-combinator
+    confidence: medium
 rounds:
   - round: Seed
     date: "2022"
@@ -72,6 +79,13 @@ headcount:
     count: 10
     source: y-combinator
     confidence: high
+press:
+  - date: 2023-10-19
+    headline: "Trucking fintech company Tank Payments nets economic empowerment prize"
+    outlet: FreightWaves
+    url: https://www.freightwaves.com/news/trucking-fintech-company-tank-payments-nets-economic-empowerment-prize
+    type: news
+    retrieved: 2026-12-02
 sources:
   tankpayments-com:
     url: https://www.tankpayments.com/

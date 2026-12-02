@@ -22,6 +22,7 @@ total_raised_usd_m: 44.13
 links:
   website: https://www.toplinepro.com/
   linkedin: https://www.linkedin.com/company/prophoneapp
+  careers: https://www.toplinepro.com/careers
 ats:
   type: ashby
   board: topline-pro
@@ -37,7 +38,10 @@ review:
   - "note: Series label for 2022 $5M and 2025 $27M not stated in feed; investors not named. (https://news.google.com/rss/search?q=topline+pro+raises+local+services)"
   - "note: YC page states founded 2020; existing record used batch year 2021. (https://www.ycombinator.com/companies/topline-pro)"
   - "note: ZoomInfo says about $44M; Seedtable says $27M over 3 rounds (incomplete). Dealroom gives a $100-250M valuation range (paywalled, not used). (https://www.zoominfo.com/financial/topline-pro/566132346)"
+  - "note: re-sourced: existing 'Other 2025-08-14 $27M' relabelled Series B (PR Newswire); 2025 and 2022 rounds previously cited Google News RSS URLs, now PR Newswire and TechCrunch pages. Series A $12M 2023-07-31 was missing and is added. Total 44.13 unchanged: no opened page states a total ($17M after Series A is not stated on opened pages). No valuation stated. (2026-12-02 max-enrich) (https://www.prnewswire.com/news-releases/topline-pro-announces-27m-to-transform-local-home-services-into-scalable-ai-driven-businesses-302530370.html)"
+  - "note: no public source found for: x (homepage links only Instagram) (2026-12-02 max-enrich)"
 field_sources:
+  links.careers: toplinepro-com
   founded: y-combinator
   description: y-combinator
   hq: y-combinator
@@ -55,20 +59,43 @@ people:
     source: y-combinator
     confidence: medium
 rounds:
-  - round: Other
+  - round: Series B
     date: 2025-08-14
     amount_usd_m: 27
-    leads: []
-    investors: []
+    leads:
+      - northzone
+    investors:
+      - tactile-ventures
+      - industry-ventures
+      - forerunner-ventures
+      - bonfire-ventures
+      - tmv
+      - flybridge
+      - bbg-ventures
     source: pr-newswire
-    confidence: medium
+    confidence: high
+  - round: Series A
+    date: 2023-07-31
+    amount_usd_m: 12
+    leads:
+      - forerunner-ventures
+    investors:
+      - bonfire-ventures
+      - tmv
+      - bbg-ventures
+    source: topline-pro-blog-2023-07
+    confidence: high
   - round: Seed
     date: 2022-10-31
     amount_usd_m: 5
-    leads: []
-    investors: []
+    leads:
+      - bonfire-ventures
+    investors:
+      - tmv
+      - bbg-ventures
+      - songe-laron
     source: techcrunch
-    confidence: medium
+    confidence: high
 programs:
   - program: y-combinator
     batch: W21
@@ -80,6 +107,29 @@ headcount:
     count: 28
     source: y-combinator
     confidence: high
+  - date: 2022-10-31
+    count: 12
+    source: techcrunch
+    confidence: medium
+press:
+  - date: 2025-08-14
+    headline: "TOPLINE PRO ANNOUNCES $27M TO TRANSFORM LOCAL HOME SERVICES INTO SCALABLE, AI-DRIVEN BUSINESSES"
+    outlet: PR Newswire
+    url: https://www.prnewswire.com/news-releases/topline-pro-announces-27m-to-transform-local-home-services-into-scalable-ai-driven-businesses-302530370.html
+    type: press
+    retrieved: 2026-12-02
+  - date: 2023-07-31
+    headline: "Topline Pro Announces $12M in Series A Funding to Reshape Economic Opportunity in Home Services"
+    outlet: PR Newswire
+    url: https://prnewswire.com/news-releases/topline-pro-announces-12m-in-series-a-funding-to-reshape-economic-opportunity-in-home-services-301889226.html
+    type: press
+    retrieved: 2026-12-02
+  - date: 2022-10-31
+    headline: "Topline Pro grabs $5M to help home service businesses scale online"
+    outlet: TechCrunch
+    url: https://techcrunch.com/2022/10/31/topline-pro-5m-home-service-business/
+    type: news
+    retrieved: 2026-12-02
 sources:
   toplinepro-com:
     url: https://www.toplinepro.com/
@@ -94,17 +144,26 @@ sources:
     kind: database
     retrieved: 2026-11-18
   techcrunch:
-    url: https://news.google.com/rss/articles/CBMie0FVX3lxTE5yUUluQjRZQ1l4OUNjdy1XQmZ3enR5YnJiTEd5cDJSTENhT0N1UHhDTnZSaTB2NnFQM1JRT2NzbWxNcXFIYmZCUFdQaFRNeWVtV293Wi1PUjQyUTZxSlFQOGM4UFFGX1pobGVLUkdla2MyUlVXRGxhd1NKVQ?oc=5
+    url: https://techcrunch.com/2022/10/31/topline-pro-5m-home-service-business/
     title: Topline Pro grabs $5M to help home service businesses scale online
     publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-18
+    published: 2022-10-31
+    retrieved: 2026-12-02
   pr-newswire:
-    url: https://news.google.com/rss/articles/CBMi4wFBVV95cUxObXZhYzhOWmFJb1ZwZUVPc2xLOWJVNGRkTGx1dm9OVV9GWDY4YmJVQW1NampRbG5TdVk0LTFMNTAzU3VrN3lyNi1QbEMxWTVyb3pBa2ctSDdTSHpCendsdHJBN1k2TW9DZFo1TkNwcFNlSmRIX21ZR1JrTVpCd19pOW5pSFdUOEd2QVZwS3hNRXAwNTQ1Ulh0N2lQQzhyYmY0dDFKOGhXSlA1dkdRM0p6dmRqQ0JmS05remg0TXIweWFBUm5NV1pnWm1QSG9UOEJDMFdZS09wSUhacVlvNEM1MUNJVQ?oc=5
+    url: https://www.prnewswire.com/news-releases/topline-pro-announces-27m-to-transform-local-home-services-into-scalable-ai-driven-businesses-302530370.html
     title: TOPLINE PRO ANNOUNCES $27M TO TRANSFORM LOCAL HOME SERVICES INTO SCALABLE, AI-DRIVEN BUSINESSES
     publisher: PR Newswire
-    kind: press
-    retrieved: 2026-11-18
+    kind: company
+    published: 2025-08-14
+    retrieved: 2026-12-02
+  topline-pro-blog-2023-07:
+    url: https://toplinepro.com/blog/announcing-series-a-funding-to-continue-reshaping-economic-opportunity-for-home-service-businesses
+    title: Announcing Series A funding to continue reshaping economic opportunity for home service businesses
+    publisher: Topline Pro
+    kind: company
+    published: 2023-07-31
+    retrieved: 2026-12-02
   cb-insights:
     url: https://www.cbinsights.com/company/prophone-1/financials
     title: https://www.cbinsights.com/company/prophone-1/financials

@@ -39,6 +39,9 @@ review:
   - "note: Formerly Zilly, Inc. per search snippet. (https://en.wikipedia.org/wiki/Tellus_(app))"
   - "alt: hq = Cupertino (https://en.wikipedia.org/wiki/Tellus_(app))"
   - "note: No valuation stated; Dealroom shows only an enterprise value range $110-166M (not used). (https://app.dealroom.co/companies/tellus_1_4/team)"
+  - "alt: Seed round source = business-wire-2022-11 (company release, 403 to fetch, not opened); re-sourced to TechCrunch which names the investors. (https://www.businesswire.com/news/home/20221110005027/en/Fintech-Tellus-Raises-26M-to-Empower-Consumers-with-Better-Financial-Opportunities)"
+  - "note: seed investors All-Stars Investments and Vectr Ventures (TechCrunch spelling) mapped to existing all-stars-investment and vectr-fintech-partners by name variant; not verified as the same firms. (https://techcrunch.com/2022/11/10/a16z-backed-tellus-wants-to-help-people-use-their-savings-to-become-real-estate-investors)"
+  - "note: no public source found for: valuation (TechCrunch states none). Business Wire release (403 to fetch) not opened. $10M SAFE date not stated on opened page; existing 'Other 2022 $10M' left as is. (2026-12-02 max-enrich) (https://techcrunch.com/2022/11/10/a16z-backed-tellus-wants-to-help-people-use-their-savings-to-become-real-estate-investors)"
 field_sources:
   description: tellusapp-com
   links.careers: tellusapp-com
@@ -64,9 +67,15 @@ rounds:
     amount_usd_m: 16
     leads:
       - andreessen-horowitz
-    investors: []
-    source: business-wire-2022-11
-    confidence: medium
+    investors:
+      - all-stars-investment
+      - alumni-ventures
+      - decent-capital
+      - vectr-fintech-partners
+      - west-arrow
+      - westwood-ventures
+    source: techcrunch-2022-11
+    confidence: high
   - round: Other
     date: "2022"
     amount_usd_m: 10
@@ -74,6 +83,18 @@ rounds:
     investors: []
     source: business-wire-2022-11
     confidence: medium
+headcount:
+  - date: 2022-11-10
+    count: 50
+    source: techcrunch-2022-11
+    confidence: medium
+press:
+  - date: 2022-11-10
+    headline: "a16z-backed Tellus wants to offer consumers a much better savings rate. Here's how."
+    outlet: TechCrunch
+    url: https://techcrunch.com/2022/11/10/a16z-backed-tellus-wants-to-help-people-use-their-savings-to-become-real-estate-investors
+    type: news
+    retrieved: 2026-12-02
 sources:
   tellusapp-com:
     url: https://www.tellusapp.com/
