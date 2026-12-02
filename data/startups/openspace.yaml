@@ -22,6 +22,7 @@ valuation_usd_m: 902
 total_raised_usd_m: 200
 links:
   website: https://www.openspace.ai/
+  careers: https://www.openspace.ai/careers/
   x: https://twitter.com/openspaceai
   linkedin: https://www.linkedin.com/company/openspace.ai/
 ats:
@@ -42,7 +43,11 @@ review:
   - "note: No founder, founded year or HQ confirmed; search budget exhausted. (https://news.google.com/rss/search?q=OpenSpace+construction+founders+Kalanithi)"
   - "note: Valuation $902M, pre/post not stated, so left off the round. Series D extension of $9M reported Aug 2022 (Built In). (https://builtin.com/articles/openspace-raises-9m-extension-series-d)"
   - "note: Pre/post not stated; Built In/other sources cite $912.78M post-money after an Aug 2022 $9M extension. (https://builtin.com/articles/openspace-raises-102m-series-d-proptech-platform-near-unicorn-valuation)"
+  - "note: re-sourced Series C and Series A from news.google.com redirects to the company release and VentureBeat; VentureBeat names no series for the 2019 round (record keeps Series A). Series B 2020-07 ($15.9M, Menlo lead; total $33M per Crunchbase News) was missing, added. (https://news.crunchbase.com/startups/openspace-lands-16m-series-b-for-construction-tech/)"
+  - "note: Total raised: company states $88M after Series C; Pulse 2.0 says $157M raised 'over the past year' incl. Series D (ambiguous); recorded 200 not re-confirmed. (https://www.openspace.ai/?p=4910)"
+  - "note: no public source found for: headcount (Construction Dive 295-employee figure refers to Novo, not OpenSpace) (2026-12-02 max-enrich)"
 field_sources:
+  links.careers: openspace-ai
   founded: openspace
   total_raised_usd_m: openspace
   description: openspace-ai
@@ -86,24 +91,88 @@ rounds:
       - navitas-capital
       - nine-four-ventures
       - taronga-ventures
+      - fischer-homes
     source: pulse-2-0-2022-03
     confidence: medium
   - round: Series C
     date: 2021-04-28
     amount_usd_m: 55
-    leads: []
-    investors: []
-    source: press-release
+    leads:
+      - alkeon-capital
+    investors:
+      - psp-partners
+      - greenpoint-partners
+      - new-world-development
+      - lux-capital
+      - menlo-ventures
+      - jll-spark
+      - navitas-capital
+      - zigg-capital
+    source: openspace-series-c
+    confidence: high
+  - round: Series B
+    date: 2020-07-27
+    amount_usd_m: 15.9
+    leads:
+      - menlo-ventures
+    investors:
+      - nine-four-ventures
+      - taronga-ventures
+      - lux-capital
+      - jll-spark
+      - navitas-capital
+      - zigg-capital
+    source: crunchbase-news-2020-07
     confidence: medium
   - round: Series A
     date: 2019-08-13
     amount_usd_m: 14
-    leads: []
+    leads:
+      - lux-capital
     investors:
       - wework
-    source: press
+      - jll-spark
+      - navitas-capital
+      - suffolk-construction
+      - tishman-speyer
+      - zigg-capital
+    source: venturebeat-2019-08
     confidence: medium
+press:
+  - date: 2019-10-09
+    headline: OpenSpace, the 'Google Street View of construction,' called a game changer
+    outlet: Construction Dive
+    url: https://www.constructiondive.com/news/openspace-the-google-street-view-of-construction-called-a-game-changer/564673/
+    type: feature
+    retrieved: 2026-12-02
+  - date: 2019-08-13
+    headline: OpenSpace raises $14 million for AI platform that visually tracks construction projects
+    outlet: VentureBeat
+    url: https://venturebeat.com/business/openspace-raises-14-million-for-ai-platform-that-visually-tracks-construction-projects
+    type: news
+    retrieved: 2026-12-02
 sources:
+  openspace-series-c:
+    url: https://www.openspace.ai/?p=4910
+    title: OpenSpace Announces Series C Funding
+    publisher: OpenSpace
+    kind: company
+    published: 2021-04-28
+    retrieved: 2026-12-02
+  crunchbase-news-2020-07:
+    url: https://news.crunchbase.com/startups/openspace-lands-16m-series-b-for-construction-tech/
+    title: OpenSpace lands $16M Series B for construction tech
+    publisher: Crunchbase News
+    kind: press
+    published: 2020-07-27
+    retrieved: 2026-12-02
+  venturebeat-2019-08:
+    url: https://venturebeat.com/business/openspace-raises-14-million-for-ai-platform-that-visually-tracks-construction-projects
+    title: OpenSpace raises $14 million for AI platform that visually tracks construction projects
+    publisher: VentureBeat
+    kind: press
+    published: 2019-08-13
+    retrieved: 2026-12-02
   openspace-ai:
     url: https://www.openspace.ai/
     title: OpenSpace — one-liner source
