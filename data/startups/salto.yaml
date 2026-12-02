@@ -23,6 +23,7 @@ links:
   website: https://www.salto.io/
   x: https://twitter.com/salto_io
   linkedin: https://www.linkedin.com/company/salto-io/
+  careers: https://www.salto.io/careers
 last_verified: 2026-11-17
 source: salto-io
 confidence: high
@@ -39,6 +40,8 @@ review:
   - "note: Founded 2019 per search summary (jewishbusinessnews/Globes), not confirmed on a fetched page. Calcalist says $70M total. (https://en.globes.co.il/en/article-israeli-business-operations-co-salto-raises-42m-1001371459)"
   - "note: Business Wire snippet says Accel led, Salesforce Ventures participated. (https://www.businesswire.com/news/home/20210519005507/en/Salto-Secures-42-Million-Series-B-to-Unlock-Value-across-SaaS-Applications-and-Bring-Agility-to-Business-Operations)"
   - "note: No valuation disclosed; Dealroom shows a $100-500M range only. (https://dealroom.co/companies/salto-1-1/)"
+  - "alt: Series B leads = [accel, salesforce-ventures] (old source: https://news.crunchbase.com/enterprise/salto-seasons-growth-with-42m-series-b-seven-months-after-series-a). Globes names Accel as lead and Salesforce Ventures as an existing investor; Business Wire (403, not opened) reportedly lists Salesforce Ventures as co-lead. Globes states total $69 million. (https://en.globes.co.il/en/article-israeli-business-operations-co-salto-raises-42m-1001371459)"
+  - "note: Series A (2020-10-27) relabelled from Other to Series A, three co-leads per TechCrunch. (https://techcrunch.com/2020/10/27/salto-raises-27m-to-let-you-configure-saas-platform-with-code/)"
 field_sources:
   description: salto
   total_raised_usd_m: crunchbase-news
@@ -46,6 +49,7 @@ field_sources:
   hq: startup-im
   links.x: salto-io
   links.linkedin: salto-io
+  links.careers: salto-io
 people:
   - person: benny-schnaider
     role: Co-Founder, Chairman
@@ -68,20 +72,63 @@ rounds:
     amount_usd_m: 42
     leads:
       - accel
-      - salesforce-ventures
     investors:
+      - salesforce-ventures
       - bessemer-venture-partners
       - lightspeed-venture-partners
-    source: crunchbase-news
-    confidence: medium
-  - round: Other
+    source: globes-2021-05
+    confidence: high
+  - round: Series A
     date: 2020-10-27
     amount_usd_m: 27
-    leads: []
+    leads:
+      - bessemer-venture-partners
+      - lightspeed-venture-partners
+      - salesforce-ventures
     investors: []
-    source: techcrunch-2020-10
+    source: techcrunch-2020-10-direct
+    confidence: high
+headcount:
+  - date: 2021-05-19
+    count: 35
+    source: venturebeat-2021-05
     confidence: medium
+press:
+  - date: 2021-05-19
+    headline: Salto spices up its SaaS app tracking for enterprises with $42M raise
+    outlet: VentureBeat
+    url: https://venturebeat.com/business/salto-spices-up-its-saas-app-tracking-for-enterprises-with-42m-raise
+    type: news
+    retrieved: 2026-12-02
+  - date: 2021-05-19
+    headline: Salto raises $42 million just six months after previous round
+    outlet: CTech
+    url: https://www.calcalistech.com/ctech/articles/0,7340,L-3908033,00.html
+    type: news
+    retrieved: 2026-12-02
 sources:
+  globes-2021-05:
+    url: https://en.globes.co.il/en/article-israeli-business-operations-co-salto-raises-42m-1001371459
+    title: Israeli business operations co Salto raises $42m
+    publisher: Globes
+    kind: press
+    published: 2021-05-19
+    retrieved: 2026-12-02
+  techcrunch-2020-10-direct:
+    url: https://techcrunch.com/2020/10/27/salto-raises-27m-to-let-you-configure-saas-platform-with-code/
+    title: Salto raises $27M to let you configure your SaaS platforms with code
+    publisher: TechCrunch
+    kind: press
+    published: 2020-10-27
+    retrieved: 2026-12-02
+  venturebeat-2021-05:
+    url: https://venturebeat.com/business/salto-spices-up-its-saas-app-tracking-for-enterprises-with-42m-raise
+    title: Salto spices up its SaaS app tracking for enterprises with $42M raise
+    publisher: VentureBeat
+    kind: press
+    published: 2021-05-19
+    retrieved: 2026-12-02
+
   salto-io:
     url: https://www.salto.io/
     title: Salto — one-liner source

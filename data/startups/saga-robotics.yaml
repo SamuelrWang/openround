@@ -31,6 +31,11 @@ review:
   - "note: Two tranches closed 2025-06-23 ($7.8M) and 2025-07-08 ($3.4M); one round dated at final close. (https://www.sagarobotics.com/post/saga-robotics-secures-usd-11-2-million-as-thorvald-enters-commercial-breakout-phase)"
   - "note: HQ not stated on company pages; Oslo from Silicon Canals ('Oslo-based'). Careers URL and GitHub not on homepage. (https://siliconcanals.com/saga-robotics-nets-e9-5m/)"
   - "note: Silicon Canals calls Pål Johan From 'co-founder and General Manager US'; company about page lists him as Founder & CGO. (https://siliconcanals.com/saga-robotics-nets-e9-5m/)"
+  - "note: Series A 2020-08-31 release gives GBP 8.5M only (no USD), so amount left out. Global Venturing 2020-09-09 states EUR 9.5m ($11.2m), co-led by Nysno and ADM Capital Europe, subheadline says Rabobank fund. (https://globalventuring.com/blog/2020/09/09/saga-robotics-reaps-funding/)"
+  - "note: Series A investor 'Jacob Hatteland Holding' (release) mapped to the existing hatteland file; check whether it is the same entity. (https://www.mynewsdesk.com/nysnoinvest/pressreleases/farm-robot-thorvald-raises-over-8-pounds-5-pence-million-in-capital-for-global-growth-3030258)"
+  - "note: 2024-01-30 round: Nysno, Aker, Rabo Ventures, Hatteland, Melesio Capital, Sanden, Songa Investments, MP Pension named as investors, no lead stated. (https://www.freshplaza.com/asia/article/9596509/saga-robotics-secures-11-5-million-in-growth-capital-for-us-and-uk-expansion/)"
+  - "note: No page states total raised or a valuation. 2025 round source (sagarobotics.com post, 2025-08-14) names no lead and no total. (https://sagarobotics.com/)"
+  - "note: no public source found for: careers (no careers link on site; /careers 404), headcount (2026-12-02 max-enrich)"
 field_sources:
   tags: siliconcanals-com
   founded: saga-about
@@ -80,6 +85,45 @@ rounds:
       - mp-pensjon
     source: saga-post-2025
     confidence: high
+  - round: Other
+    date: 2024-01-30
+    amount_usd_m: 11.5
+    leads: []
+    investors:
+      - nysno-climate-investments
+      - aker
+      - rabo-ventures
+      - hatteland
+      - melesio
+      - sanden
+      - songa-investments
+      - mp-pensjon
+    source: freshplaza-2024-01
+    confidence: high
+  - round: Series A
+    date: 2020-08-31
+    leads:
+      - nysno-climate-investments
+      - adm-capital
+      - rabo-frontier-ventures
+    investors:
+      - propagator-vc
+      - hatteland
+    source: nysno-2020-08
+    confidence: high
+press:
+  - date: 2026-10-16
+    headline: Saga Robotics' Thorvald Platform named on Time's Best Inventions list
+    outlet: Fruitnet
+    url: https://www.fruitnet.com/fresh-produce-journal/saga-robotics-thorvald-platform-named-on-times-best-inventions-list/273019.article
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-08-08
+    headline: Saga Robotics raises $11.2m to expand fleet of 'bots blasting powdery mildew with UV-C light
+    outlet: AgFunderNews
+    url: https://agfundernews.com/saga-robotics-raises-11-2m-to-expand-fleet-of-bots-blasting-powdery-mildew-with-uv-c-light
+    type: news
+    retrieved: 2026-12-02
 sources:
   sagarobotics-com:
     url: https://sagarobotics.com/
@@ -104,3 +148,17 @@ sources:
     kind: company
     published: 2025-08-11
     retrieved: 2026-11-28
+  freshplaza-2024-01:
+    url: https://www.freshplaza.com/asia/article/9596509/saga-robotics-secures-11-5-million-in-growth-capital-for-us-and-uk-expansion/
+    title: Saga Robotics secures $11.5 million in growth capital for US and UK expansion
+    publisher: FreshPlaza
+    kind: press
+    published: 2024-01-30
+    retrieved: 2026-12-02
+  nysno-2020-08:
+    url: https://www.mynewsdesk.com/nysnoinvest/pressreleases/farm-robot-thorvald-raises-over-8-pounds-5-pence-million-in-capital-for-global-growth-3030258
+    title: Farm robot Thorvald raises over £8.5 million in capital for global growth
+    publisher: Nysnø Climate Investments
+    kind: company
+    published: 2020-08-31
+    retrieved: 2026-12-02
