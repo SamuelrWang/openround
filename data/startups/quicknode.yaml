@@ -22,6 +22,7 @@ valuation_usd_m: 800
 total_raised_usd_m: 105
 links:
   website: https://www.quicknode.com/
+  careers: https://www.quicknode.com/careers
   x: https://twitter.com/quicknode
   linkedin: http://linkedin.com/company/quicknode
 ats:
@@ -40,7 +41,11 @@ review:
   - "note: Entry founded 2021 (batch) vs YC page founded 2017; direct year used. (https://www.ycombinator.com/companies/quicknode)"
   - "note: Direct sourced founded 2017 (YC page) differs from batch-derived 2021 in the file; prefer 2017. (https://www.ycombinator.com/companies/quicknode)"
   - "note: Series A Oct 2021 $35M reportedly at $250M valuation per CEO. (https://techcrunch.com/2023/01/24/quicknode-raises-60m-at-800m-valuation-to-become-the-aws-or-azure-of-blockchain)"
+  - "note: re-sourced: rounds were 'Other' 2023-01 and 2021-10 on the YC page; relabelled Series B and Series A and re-sourced to TechCrunch and the PR Newswire release (2026-12-02 max-enrich). $800M valuation has no pre/post basis (not recorded on the round); total 'more than $105 million' not exact. (https://techcrunch.com/2023/01/24/quicknode-raises-60m-at-800m-valuation-to-become-the-aws-or-azure-of-blockchain)"
+  - "note: Release says total just over $45M including a $5.3M seed in March 2021 (not exact). (https://prnewswire.com/news-releases/leading-blockchain-infra-provider-quicknode-raises-35m-series-a-led-by-tiger-global-301409773.html)"
+  - "note: Series A investor 'Crossbeam' not added: staged name matches both crossbeam-venture-partners and crossbeam-ventures, firm not proven. (https://prnewswire.com/news-releases/leading-blockchain-infra-provider-quicknode-raises-35m-series-a-led-by-tiger-global-301409773.html)"
 field_sources:
+  links.careers: quicknode-com
   founded: y-combinator
   description: y-combinator
   hq: y-combinator
@@ -65,21 +70,29 @@ people:
     source: y-combinator
     confidence: high
 rounds:
-  - round: Other
-    date: 2023-01
+  - round: Series B
+    date: 2023-01-24
     amount_usd_m: 60
-    leads: []
-    investors: []
-    source: y-combinator
-    confidence: medium
-  - round: Other
-    date: 2021-10
+    leads:
+      - 10t-holdings
+    investors:
+      - tiger-global
+      - seven-seven-six
+      - qed-investors
+    source: techcrunch
+    confidence: high
+  - round: Series A
+    date: 2021-10-27
     amount_usd_m: 35
     leads:
       - tiger-global
-    investors: []
-    source: y-combinator
-    confidence: medium
+    investors:
+      - seven-seven-six
+      - soma-capital
+      - arrington-capital
+      - anthony-pompliano
+    source: prnewswire-quicknode-2021-10
+    confidence: high
 programs:
   - program: y-combinator
     batch: W21
@@ -91,7 +104,31 @@ headcount:
     count: 115
     source: y-combinator
     confidence: high
+  - date: 2023-01-24
+    count: 120
+    source: techcrunch
+    confidence: medium
+press:
+  - date: 2023-01-24
+    headline: QuickNode raises $60M at $800M valuation to become the 'AWS or Azure of blockchain'
+    outlet: TechCrunch
+    url: https://techcrunch.com/2023/01/24/quicknode-raises-60m-at-800m-valuation-to-become-the-aws-or-azure-of-blockchain
+    type: news
+    retrieved: 2026-12-02
+  - date: 2021-10-27
+    headline: Blockchain Development Platform QuickNode Raises $35M
+    outlet: CoinDesk
+    url: https://www.coindesk.com/business/2021/10/27/blockchain-development-platform-quicknode-raises-35m/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  prnewswire-quicknode-2021-10:
+    url: https://prnewswire.com/news-releases/leading-blockchain-infra-provider-quicknode-raises-35m-series-a-led-by-tiger-global-301409773.html
+    title: Leading Blockchain Infra Provider, Quicknode Raises $35M Series A Led By Tiger Global
+    publisher: PR Newswire
+    kind: company
+    published: 2021-10-27
+    retrieved: 2026-12-02
   quicknode-com:
     url: https://www.quicknode.com/
     title: Quicknode — one-liner source
