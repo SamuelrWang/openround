@@ -23,6 +23,7 @@ total_raised_usd_m: 41.3
 links:
   website: https://www.privy.io/
   github: https://github.com/privy-io
+  careers: https://www.privy.io/careers
 last_verified: 2026-11-17
 source: privy-io
 confidence: high
@@ -44,8 +45,13 @@ review:
   - "note: Valuation $230M (Mar 2025) is a PitchBook figure cited by DL News; basis not stated. Stripe announced acquisition of Privy 2025-06-11, price undisclosed. (https://dlnews.com/articles/deals/stripe-privy-acquisition-is-huge-for-stablecoin-payments/)"
   - "note: CB Insights lists total $41.3M over 5 rounds. (https://www.cbinsights.com/company/privy-1/financials)"
   - "note: No LinkedIn or X on homepage; footer says Horkos, Inc. (https://www.privy.io/)"
+  - "alt: total_raised_usd_m = 40 (Fortune 'total funding over $40 million', not an exact figure) (https://fortune.com/crypto/2025/03/19/crypto-wallet-privy-funding-round-ribbit-capital/)"
+  - "note: re-sourced: 2025-03 $15M round now sourced to Fortune (date 2025-03-19); old source SiliconANGLE 2025-06-11 (Stripe acquisition) does not state this round. (https://fortune.com/crypto/2025/03/19/crypto-wallet-privy-funding-round-ribbit-capital/)"
+  - "note: STATUS: SiliconANGLE 2025-06-11 says Stripe agreed to acquire Privy (undisclosed sum); staged page does not state a completed acquisition, so status not changed to exited. Check exited status; inclusion rule is private + independent. (https://siliconangle.com/2025/06/11/stripe-acquires-crypto-wallet-infrastructure-provider-privy/)"
+  - "note: no public source found for: x, linkedin (privy.io links only GitHub) (2026-12-02 max-enrich)"
 field_sources:
   description: privy-io
+  links.careers: privy-io
   links.github: privy-io
   founded: siliconangle-2025-06
   hq: siliconangle-2025-06
@@ -64,7 +70,7 @@ people:
     confidence: medium
 rounds:
   - round: Other
-    date: 2025-03
+    date: 2025-03-19
     amount_usd_m: 15
     leads:
       - ribbit-capital
@@ -72,9 +78,50 @@ rounds:
       - sequoia-capital
       - paradigm
       - coinbase-ventures
-    source: siliconangle-2025-06
-    confidence: medium
+    source: fortune-2025-03
+    confidence: high
+  - round: Series A
+    date: 2023-11-21
+    amount_usd_m: 18
+    leads:
+      - paradigm
+    investors:
+      - sequoia-capital
+    source: fortune-2023-11
+    confidence: high
+headcount:
+  - date: 2025-03-19
+    count: 25
+    source: fortune-2025-03
+    confidence: high
+press:
+  - date: 2025-06-11
+    headline: "Stripe acquires crypto wallet infrastructure provider Privy"
+    outlet: SiliconANGLE
+    url: https://siliconangle.com/2025/06/11/stripe-acquires-crypto-wallet-infrastructure-provider-privy/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-03-19
+    headline: "Exclusive: Crypto wallet infrastructure company Privy raises $15 million in round led by Ribbit Capital"
+    outlet: Fortune
+    url: https://fortune.com/crypto/2025/03/19/crypto-wallet-privy-funding-round-ribbit-capital/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  fortune-2025-03:
+    url: https://fortune.com/crypto/2025/03/19/crypto-wallet-privy-funding-round-ribbit-capital/
+    title: Crypto wallet Privy raises $15 million round led by Ribbit Capital
+    publisher: Fortune
+    kind: press
+    published: 2025-03-19
+    retrieved: 2026-12-02
+  fortune-2023-11:
+    url: https://fortune.com/crypto/2023/11/21/exclusive-privy-the-crypto-startup-powering-buzzy-consumer-tools-raises-18-million/
+    title: Privy raises $18 million
+    publisher: Fortune
+    kind: press
+    published: 2023-11-21
+    retrieved: 2026-12-02
   privy-io:
     url: https://www.privy.io/
     title: Privy — one-liner source
