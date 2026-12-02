@@ -20,6 +20,9 @@ logo:
 total_raised_usd_m: 534
 links:
   website: https://near.org/
+  x: https://x.com/nearprotocol
+  github: https://github.com/near
+  youtube: https://www.youtube.com/@NEARProtocol
 ats:
   type: greenhouse
   board: nearfoundation
@@ -41,7 +44,13 @@ review:
   - "note: HQ conflict: Dealroom San Francisco, TheCompanyCheck Zug; not set. (https://dealroom.co/companies/near-protocol-project/)"
   - "note: Jan 2022 $150M page says the raising entity is the NEAR Foundation and does not say equity or token; kept as Other. Leads/participants per that page; Alameda and Jump mapped to existing files named exactly 'Alameda' and 'Jump'. (https://siliconangle.com/2022/01/13/near-foundation-raises-150m-accelerate-web3-mass-adoption/)"
   - "note: Apr 2022 $350M page names only Tiger Global (lead) plus Republic Capital, Hashed, FTX Ventures, Dragonfly Capital 'and others'; no valuation. (https://theblock.co/news/ecosystems/2022-04-06-near-protocol-raises-350-million-in-new-funding-round-led-by-tiger-global-140751)"
+  - "note: $10bn valuation is a CoinGecko-derived market figure seen by Bloomberg (Global Venturing 2022-04-07, quote: '$10bn valuation, per CoinGecko data seen by Bloomberg'); NEAR did not disclose one, basis unstated, so not set as valuation_usd_m or on a round. The Block's Apr 2022 article states no valuation. (2026-12-02 max-enrich) (https://globalventuring.com/corporate/near-protocol-nets-350m/?format=md)"
+  - "note: 2019 Series A and 2020 round added from The Block; 2020 round was a token sale by the NEAR Foundation. No page states a total. (2026-12-02 max-enrich) (https://www.theblock.co/news/ecosystems/2020-05-04-andreessen-horowitz-leads-21-6m-token-sale-for-nears-proof-of-stake-blockchain-63907)"
+  - "note: no public source found for: hq, linkedin, careers, headcount (near.org/about 404; homepage lists none) (2026-12-02 max-enrich) (https://near.org/)"
 field_sources:
+  links.x: near-org-links
+  links.github: near-org-links
+  links.youtube: near-org-links
   description: wikipedia
   founded: wikipedia
   total_raised_usd_m: multiples
@@ -88,7 +97,62 @@ rounds:
       - metaweb-vc
     source: siliconangle-2022-01
     confidence: high
+  - round: Other
+    date: 2020-05-04
+    amount_usd_m: 21.6
+    leads:
+      - andreessen-horowitz
+    investors:
+      - pantera-capital
+      - libertus-capital
+      - blockchange-ventures
+    source: theblock-2020-05
+    confidence: high
+  - round: Series A
+    date: 2019-07-10
+    amount_usd_m: 12.1
+    leads:
+      - metastable
+      - accomplice
+    investors:
+      - pantera-capital
+      - multicoin-capital
+      - a-capital-ventures
+      - coinbase-ventures
+      - xpring
+      - naval-ravikant
+      - andrew-keys
+      - balaji-srinivasan
+    source: theblock-2019-07
+    confidence: high
+press:
+  - date: 2025-09-30
+    headline: The Decentralized Future of Private AI with Illia Polosukhin
+    outlet: TWIML AI Podcast
+    url: https://twimlai.com/podcast/twimlai/the-decentralized-future-of-private-ai
+    type: podcast
+    retrieved: 2026-12-02
 sources:
+  near-org-links:
+    url: https://near.org/
+    title: NEAR
+    publisher: NEAR
+    kind: company
+    retrieved: 2026-12-02
+  theblock-2020-05:
+    url: https://www.theblock.co/news/ecosystems/2020-05-04-andreessen-horowitz-leads-21-6m-token-sale-for-nears-proof-of-stake-blockchain-63907
+    title: Andreessen Horowitz leads $21.6M token sale for NEAR's proof-of-stake blockchain
+    publisher: The Block
+    kind: press
+    published: 2020-05-04
+    retrieved: 2026-12-02
+  theblock-2019-07:
+    url: https://www.theblock.co/news/ecosystems/2019-07-10-pantera-coinbase-multicoin-back-firm-claiming-to-have-built-highly-scalable-blockchain-with-tried-and-tested-sharding-solution-30247
+    title: Pantera, Coinbase, Multicoin back firm claiming to have built highly scalable blockchain
+    publisher: The Block
+    kind: press
+    published: 2019-07-10
+    retrieved: 2026-12-02
   near-org:
     url: https://near.org/
     title: NEAR — one-liner source

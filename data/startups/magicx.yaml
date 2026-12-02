@@ -46,6 +46,10 @@ review:
   - "note: Snippet: seed brings total funding to $7M (https://www.vcbacked.co/company/hero-assistant)"
   - "note: StartupIntros also lists a $3M round led by Forerunner on 2025-11-12 (https://startupintros.com/news/2025-11-12-hero-other-equity)"
   - "note: Page is for Hero (tryhero.app), founder Brad Kowalk; Hero = MagicX link rests on product name (https://magicx.ai/)"
+  - "note: Duplicates removed 2026-12-02 (max-enrich): 'Other 2025 $3M' (pulse-2025-11, Forerunner) was the same round as Seed 2025-11-12 (TechCrunch: '$3 million in additional funding led by Forerunner Ventures', no other investors named; pulse.bot page unreachable); staged Seed 2025-09-01 $4M (StartupIntros) merged into existing Seed 2024 $4M, investors Abstract Ventures and NEO added. (https://techcrunch.com/2025/11/12/productivity-app-hero-announces-an-sdk-that-will-complete-your-ai-prompts-for-you)"
+  - "alt: round Seed date = 2025-09-01 (https://startupintros.com/news/2025-09-01-hero-assistant-seed); TechCrunch 2025-11-12 says the $4M seed was raised 'last year' (2024). VCBacked lists Alumni Ventures, Abstract, Neo, Forerunner, MANTIS for $3.5M seed Sep 2025 (https://www.vcbacked.co/company/hero-assistant)"
+  - "note: StartupIntros seed page lists 26 investors incl. unrelated large funds; looks like database noise, only Abstract and NEO (also in VCBacked) used; investors from database sources (https://startupintros.com/news/2025-09-01-hero-assistant-seed)"
+  - "note: no public source found for: hq (footer says 'Made in San Francisco' only), linkedin, careers, headcount. TechCrunch 2025-11-12 article on Hero (Brad Kowalk, Seung W. Lee) does not mention MagicX; existing description links them - verify same company. (2026-12-02 max-enrich) (https://techcrunch.com/2025/11/12/productivity-app-hero-announces-an-sdk-that-will-complete-your-ai-prompts-for-you)"
 field_sources:
   description: magicx-ai
   links.x: magicx-ai
@@ -72,21 +76,22 @@ rounds:
     investors: []
     source: techcrunch
     confidence: high
-  - round: Other
-    date: "2025"
-    leads: []
-    investors:
-      - forerunner-ventures
-    source: pulse-2025-11
-    confidence: medium
-    amount_usd_m: 3
   - round: Seed
     date: "2024"
     amount_usd_m: 4
     leads: []
-    investors: []
+    investors:
+      - abstract-ventures
+      - neo
     source: techcrunch
     confidence: high
+press:
+  - date: 2026-07-22
+    headline: MagicX Releases AI Autocomplete SDK, Giving Every Text Box a Brain
+    outlet: AiThority (EIN Presswire)
+    url: https://aithority.com/machine-learning/magicx-releases-ai-autocomplete-sdk-giving-every-text-box-a-brain/
+    type: news
+    retrieved: 2026-12-02
 sources:
   magicx-ai:
     url: https://magicx.ai/

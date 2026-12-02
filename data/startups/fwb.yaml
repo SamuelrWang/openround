@@ -20,6 +20,7 @@ logo:
 valuation_usd_m: 100
 links:
   website: https://fwb.help/
+  x: https://x.com/fwbtweets
 last_verified: 2026-11-17
 source: fwb-help
 confidence: high
@@ -38,7 +39,10 @@ review:
   - "note: From search snippet only; page not opened. (https://sacra.com/research/raihan-anwar-colby-holliday-friends-with-benefits-qa/)"
   - "note: Valuation basis not stated; CoinDesk video page also says a16z $10M funding valued the DAO at $100M. No page states a total raised. (https://www.coindesk.com/video/friends-with-benefits-dao-mayor-on-100m-valuation-and-bridging-culture-and-crypto/)"
   - "note: fwb.help shows no social links in fetched text; HQ not stated. (https://fwb.help/)"
+  - "note: no public source found for: total_raised. Yahoo Finance (2021-12-16) states only 'raised $10 million' from a16z; Dealroom shows a $10-50M range, no figure. (2026-12-02 max-enrich) (https://au.finance.yahoo.com/news/next-friends-benefits-204036081.html)"
+  - "note: no public source found for: hq, linkedin, careers (fwb.help lists no LinkedIn, careers or HQ; headcount is a Dec 2021 figure) (2026-12-02 max-enrich) (https://fwb.help/about)"
 field_sources:
+  links.x: fwb-help-about
   description: a16z
   founded: a16z
   valuation_usd_m: techcrunch
@@ -61,7 +65,38 @@ rounds:
       - li-jin
     source: cypherhunter-2021-10
     confidence: medium
+headcount:
+  - date: 2021-12
+    count: 8
+    source: yahoo-finance-2021-12
+    confidence: medium
+press:
+  - date: 2021-12-16
+    headline: "What's Next for Friends With Benefits?"
+    outlet: CoinDesk (via Yahoo Finance)
+    url: https://au.finance.yahoo.com/news/next-friends-benefits-204036081.html
+    type: feature
+    retrieved: 2026-12-02
+  - date: 2021-10-27
+    headline: Investing in Friends With Benefits (a DAO)
+    outlet: a16z
+    url: https://a16z.com/announcement/investing-in-friends-with-benefits-a-dao/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  fwb-help-about:
+    url: https://fwb.help/about
+    title: https://fwb.help/about
+    publisher: FWB
+    kind: company
+    retrieved: 2026-12-02
+  yahoo-finance-2021-12:
+    url: https://au.finance.yahoo.com/news/next-friends-benefits-204036081.html
+    title: What's Next for Friends With Benefits?
+    publisher: CoinDesk via Yahoo Finance
+    kind: press
+    published: 2021-12-16
+    retrieved: 2026-12-02
   fwb-help:
     url: https://fwb.help/
     title: FWB — one-liner source
