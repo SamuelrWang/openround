@@ -34,6 +34,9 @@ review:
   - needs description
   - "note: YC F25 batch company; no round, no press found in news feed (https://news.google.com/rss/search?q=Semble+AI+construction+takeoffs+raises)"
   - "note: VCBacked, Employbl list $500K pre-seed (YC F25); StartupHub $30M looks wrong (https://www.vcbacked.co/company/semble-ai)"
+  - "alt: total_raised_usd_m = 0.5 (https://www.caplight.com/company/sembleai) conflicts with recorded 1 from the same site; Caplight now states total $500,000. StartupHub $30M seen only as search snippet, not opened."
+  - "note: Caplight labels the 2025-09-24 round Accelerator; no company or press page found. Round name Other because series not stated. (https://www.caplight.com/company/sembleai)"
+  - "note: not found: site is JS-only (5 KB raw HTML); no x, careers, press page opened (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -50,6 +53,18 @@ people:
     role: Founder/CTO
     founder: true
     source: y-combinator
+    confidence: medium
+rounds:
+  - round: Other
+    date: 2025-09-24
+    amount_usd_m: 0.5
+    leads: []
+    investors:
+      - y-combinator
+      - j2o-ventures
+      - rock-yard-ventures
+      - mana-ventures
+    source: caplight
     confidence: medium
 programs:
   - program: y-combinator

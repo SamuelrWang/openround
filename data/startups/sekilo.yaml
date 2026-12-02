@@ -35,6 +35,10 @@ review:
   - "note: YC page gives founded 2019; record currently uses batch year 2022 (accelerator_batch). Direct sourced year should override. (https://www.ycombinator.com/companies/sekilo)"
   - "alt: links.website = https://sekilo.com/en/ (https://www.ycombinator.com/companies/sekilo)"
   - "note: Round raised under former name Dropezy (YC W22). CB Insights lists only a $0.15M Seed VC round in Jan 2025 and total $150K, which conflicts (https://www.cbinsights.com/company/sekilo/financials)"
+  - "note: Existing Seed 2022-02-20 $3.38M rests on Seedtable only (page 403 to fetch); no press page found that states it. Unconfirmed: Seed 2022-02 no press page found. (https://seedtable.com/companies/sekilo/funding-rounds/seed-2022-02)"
+  - "note: KrASIA does not state the round name for the 2021-09-23 $2.5M round; e27 URL calls it pre-Series A (page returned 403). Participants also included angels incl. founders of Kopi Kenangan and BukuKas (not named as persons). (https://kr-asia.com/grocery-delivery-startup-dropezy-raises-usd-2-5-million-for-dark-stores-in-jakarta)"
+  - "note: no public source found for: total_raised, valuation (2026-12-02 max-enrich)"
+  - "note: no public source found for: x, careers (site footer has none) (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -63,6 +67,26 @@ rounds:
       - rebel-fund
     source: seedtable
     confidence: medium
+  - round: Other
+    date: 2021-09-23
+    amount_usd_m: 2.5
+    leads:
+      - forge-ventures
+    investors:
+      - tekton-ventures
+      - next-billion-ventures
+      - nordstar
+    source: krasia-2021-09
+    confidence: high
+  - round: Pre-seed
+    date: 2021-03-02
+    leads: []
+    investors:
+      - taurus-ventures
+      - kopi-kenangan-fund
+      - ankiti-bose
+    source: insiderstories-2021-03
+    confidence: medium
 programs:
   - program: y-combinator
     batch: W22
@@ -74,6 +98,13 @@ headcount:
     count: 15
     source: y-combinator
     confidence: high
+press:
+  - date: 2023-12-27
+    headline: Indonesian quick commerce startup Dropezy expands into poultry downstream industry, rebrands to Sekilo
+    outlet: TechNode Global
+    url: https://technode.global/2023/12/27/indonesian-quick-commerce-startup-dropezy-expands-into-poultry-downstream-industry/
+    type: news
+    retrieved: 2026-12-02
 sources:
   sekilo-com:
     url: https://sekilo.com/en/
@@ -93,3 +124,17 @@ sources:
     publisher: Seedtable
     kind: database
     retrieved: 2026-11-26
+  krasia-2021-09:
+    url: https://kr-asia.com/grocery-delivery-startup-dropezy-raises-usd-2-5-million-for-dark-stores-in-jakarta
+    title: Grocery delivery startup Dropezy raises USD 2.5 million for dark stores in Jakarta
+    publisher: KrASIA
+    kind: press
+    published: 2021-09-23
+    retrieved: 2026-12-02
+  insiderstories-2021-03:
+    url: https://theinsiderstories.com/advotics-raises-us2-75m-of-funding-dropezy-get-pre-seed-funds
+    title: Advotics Raises US$2.75M of Funding, Dropezy Get Pre-seed Funds
+    publisher: The Insider Stories
+    kind: press
+    published: 2021-03-02
+    retrieved: 2026-12-02
