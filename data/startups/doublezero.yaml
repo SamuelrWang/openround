@@ -22,6 +22,10 @@ total_raised_usd_m: 28
 links:
   website: https://doublezero.xyz/
   careers: https://doublezero.xyz/careers
+  x: https://x.com/doublezero
+  linkedin: https://www.linkedin.com/company/doublezerofoundation
+  github: https://github.com/doublezerofoundation
+  youtube: https://www.youtube.com/@DoubleZeroFoundation
 ats:
   type: ashby
   board: doublezero
@@ -42,9 +46,17 @@ review:
   - "note: Round raised by DoubleZero Foundation; described as seed led by Multicoin Capital and Dragonfly Capital (search summary). Reported $400M valuation, pre/post not stated, left off the round. (https://www.theblock.co/post/344846/doublezero-foundation-raises-28-million-to-expand-a-global-fiber-network)"
   - "note: Austin Federa, Andrew McConnell and Mateo Ward named co-founders in search summary; founded year not found. (https://fortune.com/crypto/2025/03/15/doublezero-malbec-labs-jump-crypto-solana-hft-trading-private-internet/)"
   - "note: $400M valuation per three people familiar (CoinDesk); foundation declined to confirm. Seeking strategic round at $600M, not closed. (https://hotfix.coindesk.com/business/2025/03/05/doublezero-internet-400-million)"
+  - "note: Duplicate round merged: 'Other' 2025-03-06 $28M and 'Seed' 2025-03-05 $28M were the same raise (both The Block); kept the Seed, re-sourced to The Block (old source was a news.google.com RSS url that does not state the round), investors merged (added DBA, Frictionless), Seed date set to 2025-03-06 per The Block page. The Block calls it a token round; Fortune calls it a seed round with token warrants. (https://www.theblock.co/post/344846/doublezero-foundation-raises-28-million-to-expand-a-global-fiber-network)"
+  - "alt: round date = 2025-03-05 (https://www.theblock.co/post/344846/doublezero-foundation-raises-28-million-to-expand-a-global-fiber-network)"
+  - "note: Valuation $400M is a reported, second-hand figure (CoinDesk, via Fortune: 'investors valued DoubleZero at $400 million'); company declined to confirm; pre/post basis not stated. CoinDesk page not readable (redirect to SSO). Kept as company-level valuation only, not on the round. (https://fortune.com/crypto/2025/03/15/doublezero-malbec-labs-jump-crypto-solana-hft-trading-private-internet/)"
+  - "note: no public source found for: hq city, headcount (The Block and Fortune articles state neither) (2026-12-02 max-enrich)"
 field_sources:
   description: doublezero-xyz
   links.careers: doublezero-xyz
+  links.x: doublezero-journal
+  links.linkedin: doublezero-journal
+  links.github: doublezero-journal
+  links.youtube: doublezero-journal
   founded: coingape
   valuation_usd_m: coindesk
   total_raised_usd_m: the-block
@@ -65,28 +77,34 @@ people:
     source: fortune
     confidence: medium
 rounds:
-  - round: Other
-    date: 2025-03-06
-    amount_usd_m: 28
-    leads: []
-    investors:
-      - multicoin-capital
-      - dragonfly-capital
-      - foundation-capital
-      - reciprocal-ventures
-      - borderless-capital
-      - superscrypt
-    source: the-block-2025-03
-    confidence: medium
   - round: Seed
-    date: 2025-03-05
+    date: 2025-03-06
     amount_usd_m: 28
     leads:
       - multicoin-capital
       - dragonfly-capital
-    investors: []
+    investors:
+      - foundation-capital
+      - reciprocal-ventures
+      - dba
+      - borderless-capital
+      - superscrypt
+      - frictionless
     source: the-block-2025-03-2
-    confidence: medium
+    confidence: high
+press:
+  - date: 2025-03-15
+    headline: How Jump and Solana vets are building a hyper fast internet for blockchains
+    outlet: Fortune
+    url: https://fortune.com/crypto/2025/03/15/doublezero-malbec-labs-jump-crypto-solana-hft-trading-private-internet/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-03-06
+    headline: DoubleZero Foundation raises $28 million to expand a 'global fiber network' for blockchains
+    outlet: The Block
+    url: https://www.theblock.co/post/344846/doublezero-foundation-raises-28-million-to-expand-a-global-fiber-network-for-blockchains
+    type: news
+    retrieved: 2026-12-02
 sources:
   doublezero-xyz:
     url: https://doublezero.xyz/
@@ -94,13 +112,12 @@ sources:
     publisher: doublezero.xyz
     kind: company
     retrieved: 2026-11-18
-  the-block-2025-03:
-    url: https://news.google.com/rss/articles/CBMi2AFBVV95cUxQSHBqdzBweG5EUXpDejU1SFRfTl9hT2wxRk1Jak00R0lhOXVoNlhHdzRkSEN2NlZ6RmZpb3R6WHdVZDJnc2lzUmRPSG5PYVJjRXBiR3BHM2tQTlNIWWlCQmNKRWVTZEJ4TDg4NGlDbHBZOFJUOUVDSUY4dHQ0WDd0M0N6LWFHbW5TZHFMZnoxNlo4R2dnSVVhNXZxZ3I5dGNxS0xneHlwZno3MUVKeDVjZUpDR1FtOUVPNVBEMW9jbU5remRIWlRpdzVVY1V0djFfbDJBQWdadjE?oc=5
-    title: DoubleZero Foundation raises $28 million to expand a 'global fiber network' for blockchains
-    publisher: The Block
-    kind: press
-    published: 2025-03-06
-    retrieved: 2026-11-18
+  doublezero-journal:
+    url: https://doublezero.xyz/journal
+    title: DoubleZero journal
+    publisher: DoubleZero
+    kind: company
+    retrieved: 2026-12-02
   cointelegraph:
     url: https://cointelegraph.com/news/austin-federa-leaving-solana-foundation-founder-double-zero
     title: https://cointelegraph.com/news/austin-federa-leaving-solana-foundation-founder-double-zero
@@ -124,8 +141,8 @@ sources:
     title: DoubleZero Foundation raises $28 million to expand a 'global fiber network' for blockchains
     publisher: The Block
     kind: press
-    published: 2025-03-05
-    retrieved: 2026-11-18
+    published: 2025-03-06
+    retrieved: 2026-12-02
   coindesk:
     url: https://hotfix.coindesk.com/business/2025/03/05/doublezero-internet-400-million
     title: https://hotfix.coindesk.com/business/2025/03/05/doublezero-internet-400-million
