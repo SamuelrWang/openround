@@ -44,6 +44,9 @@ review:
   - "note: Series B ($50M, 2021) reported only in search snippets with conflicting dates (Feb vs May 2021); not recorded. Search snippet gives total ~$418M elsewhere; recorded $217.5M as of Series C plus Series D $200M not summed. (https://multiples.vc/private-comps/persona)"
   - "note: Valuation basis not stated on page; recorded as post. Other outlets dated the announcement 2025-04-30 (fintech.global/2025/04/30/...). Pulse 2.0 date is article date. (https://fintech.global/2025/04/30/identity-verification-firm-persona-hits-2bn-valuation-following-200m-funding-round/)"
   - "note: Valuation basis not stated on page, recorded as post. A search snippet attributes Insight Partners as a Series C participant from Persona's blog (withpersona.com/blog/series-c); not opened, not recorded. (https://withpersona.com/blog/series-c)"
+  - "note: Series D re-dated 2025-05-04 to 2025-04-30 (SiliconANGLE announcement; Pulse 2.0 date was the article date); round source now SiliconANGLE. 'Valued at $2 billion' does not say pre/post on any opened page, so the round's valuation (2000, post) was removed per rule 31; the company-level valuation_usd_m: 2000 is kept (2026-12-02 max-enrich) (https://siliconangle.com/?p=694627)"
+  - "note: Series B re-dated 2021 to 2021-05-04 with lead Index Ventures and Coatue per TechCrunch; company blog withpersona.com/blog/series-d returned 403. (2026-12-02 max-enrich) (https://techcrunch.com/2021/05/04/persona-lands-50m-for-identity-verification-after-seeing-10x-yoy-revenue-growth)"
+  - "note: no public source found for: x, linkedin, careers, headcount (withpersona.com returned 403) (2026-12-02 max-enrich)"
   - "note: Company site withpersona.com/company returned 403; facts from Wikipedia and TechCrunch only."
   - "alt: rounds Series D date = 2025-04-30 (https://finance.yahoo.com/news/id-verification-startup-persona-raises-170526529.html); Yahoo Finance (Verdict) and fintech.global date the announcement 2025-04-30, Pulse 2.0 dates it 2025-05-04 and is kept (higher confidence). Yahoo gives valuation $2bn, basis not stated"
   - "note: Series B ($50M, 2021) is now stated on the Series C release ('less than six months after its $50 million Series B'); exact month, leads and investors are not on that page. Total $217.5M is as of Sept 2021, before the $200M Series D; a search snippet (CB Insights, not opened) puts the total at $417.5M. Persona's own blog pages (withpersona.com/blog/series-d, series-c) returned 403. (https://prnewswire.com/news-releases/persona-closes-150-million-round-led-by-founders-fund-to-scale-the-worlds-first-trusted-identity-infrastructure-301377506.html)"
@@ -67,10 +70,8 @@ people:
     confidence: medium
 rounds:
   - round: Series D
-    date: 2025-05-04
+    date: 2025-04-30
     amount_usd_m: 200
-    valuation_usd_m: 2000
-    valuation_basis: post
     leads:
       - founders-fund
       - ribbit-capital
@@ -80,7 +81,7 @@ rounds:
       - first-round-capital
       - index-ventures
       - chemistry
-    source: pulse-2-0-2025-05
+    source: siliconangle-2025-04
     confidence: high
   - round: Series C
     date: 2021-09-15
@@ -97,13 +98,36 @@ rounds:
     source: persona-2021-09
     confidence: high
   - round: Series B
-    date: "2021"
+    date: 2021-05-04
     amount_usd_m: 50
-    leads: []
-    investors: []
-    source: persona-2021-09
+    leads:
+      - index-ventures
+    investors:
+      - coatue
+    source: techcrunch-2021-05
     confidence: high
+press:
+  - date: 2025-04-30
+    headline: Persona reaches $2 billion valuation with new investment round
+    outlet: Biometric Update
+    url: https://www.biometricupdate.com/202504/persona-reaches-2-billion-valuation-with-new-investment-round
+    type: news
+    retrieved: 2026-12-02
 sources:
+  siliconangle-2025-04:
+    url: https://siliconangle.com/?p=694627
+    title: https://siliconangle.com/?p=694627
+    publisher: SiliconANGLE
+    kind: press
+    published: 2025-04-30
+    retrieved: 2026-12-02
+  techcrunch-2021-05:
+    url: https://techcrunch.com/2021/05/04/persona-lands-50m-for-identity-verification-after-seeing-10x-yoy-revenue-growth
+    title: https://techcrunch.com/2021/05/04/persona-lands-50m-for-identity-verification-after-seeing-10x-yoy-revenue-growth
+    publisher: TechCrunch
+    kind: press
+    published: 2021-05-04
+    retrieved: 2026-12-02
   indexventures-com:
     url: https://www.indexventures.com/companies/persona/
     title: Persona — one-liner source

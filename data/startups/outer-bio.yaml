@@ -44,6 +44,8 @@ review:
   - "note: CB Insights still lists $4M over 4 rounds (outdated). (https://www.cbinsights.com/company/outer-biosciences/financials)"
   - "note: Dealroom lists Malden, MA; AI Market Watch lists Mill Valley, CA; CB Insights a Palo Alto address. (https://dealroom.co/companies/outer-biosciences/)"
   - "alt: investors lightspeed-venture-partners, third-kind-venture-capital, liquid2, sv-angel and date 2026-08-28 on the $23M round (old source: https://news.google.com/rss/search?q=Outer+Bio+skin+raises+seed); BioPharma Dive 2026-08-27 names only Wing, Initialized, Sozo, Hawktail; the other four appear only on raising.fi (https://raising.fi/news/outer-bio-undisclosed-august-2026), a tracker. Wing's own post (https://www.wing.vc/content/reengineering-skin-health-with-yuna-our-lead-investment-in-outer-bio) says Wing led; BioPharma Dive names no lead, so leads left empty."
+  - "note: Round added without amount: Wing post (2026-12-02 max-enrich) announces its lead investment but gives no amount, round name or other investors; Initialized, Sozo and Hawktail come from BioPharma Dive as the syndicate, not tied to one round. $23M is total funding (kept as total_raised_usd_m). (https://www.biopharmadive.com/news/outer-bio-skin-biotech-michael-polansky-cosmetics-pharma/828910/)"
+  - "note: no public source found for: x, careers (2026-12-02 max-enrich)"
   - "not promoted: no sourced round"
 field_sources:
   description: outerbio-com
@@ -54,8 +56,8 @@ field_sources:
 people:
   - person: michael-polansky
     role: Chief Executive Officer
-    founder: false
-    source: outer-bio
+    founder: true
+    source: biopharma-dive
     confidence: high
   - person: chris-hinojosa
     role: Chief Technology Officer
@@ -67,7 +69,49 @@ people:
     founder: false
     source: biopharma-dive
     confidence: high
+rounds:
+  - round: Other
+    date: 2026-08
+    leads:
+      - wing-venture-capital
+    investors:
+      - initialized-capital
+      - sozo-ventures
+      - hawktail
+    source: wing-outer-bio
+    confidence: medium
+headcount:
+  - date: 2026-08-22
+    count: 19
+    source: tnw-2026-08
+    confidence: high
+press:
+  - date: 2026-08-27
+    headline: Michael Polansky has a new, skin-focused biotech. Don't call it a drug company.
+    outlet: BioPharma Dive
+    url: https://www.biopharmadive.com/news/outer-bio-skin-biotech-michael-polansky-cosmetics-pharma/828910/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-08-22
+    headline: This startup is training an AI model on skin that stays alive for a month
+    outlet: The Next Web
+    url: https://thenextweb.com/news/outer-biosciences-living-human-skin-ai-model
+    type: news
+    retrieved: 2026-12-02
 sources:
+  wing-outer-bio:
+    url: https://www.wing.vc/content/reengineering-skin-health-with-yuna-our-lead-investment-in-outer-bio
+    title: https://www.wing.vc/content/reengineering-skin-health-with-yuna-our-lead-investment-in-outer-bio
+    publisher: Wing Venture Capital
+    kind: company
+    retrieved: 2026-12-02
+  tnw-2026-08:
+    url: https://thenextweb.com/news/outer-biosciences-living-human-skin-ai-model
+    title: This startup is training an AI model on skin that stays alive for a month
+    publisher: The Next Web
+    kind: press
+    published: 2026-08-22
+    retrieved: 2026-12-02
   outerbio-com:
     url: https://www.outerbio.com/
     title: Outer Bio — one-liner source
