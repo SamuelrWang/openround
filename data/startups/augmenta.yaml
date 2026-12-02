@@ -41,6 +41,11 @@ review:
   - "note: About page says Augmenta 'was founded by industry veterans' but names no founders; leaders recorded as non-founders. HQ not stated on site. (https://www.augmenta.ai/about-us)"
   - "note: BetaKit: additional US$10M (CAD 14.4M) seed, total nearly CAD 37M; no lead named. Prelude lists coverage dated 2025-03-12. (https://betakit.com/augmenta-closes-14-4-million-cad-to-advance-quest-towards-ai-driven-building-design/)"
   - "note: BetaKit gives total as nearly CAD 37M (CAD only); USD $25.6M from the company release used. (https://betakit.com/?p=384224)"
+  - "note: re-sourced 2023-06-21 seed extension from a news.google.com URL to Pulse 2.0 (dated 2023-07-10 on the page; the 2023-06-21 announcement date comes from a search listing, Business Wire page not opened). (https://pulse2.com/augmenta-11-75-million-funding/)"
+  - "note: 2022 seed US$4.1M (2022-06-21): Business Wire page returned 403 and was not re-sourced; its source is still a news.google.com URL. (https://www.businesswire.com/news/home/20220621005024/en/Augmenta-Emerges-from-Stealth-Mode-and-Raises-US4.1-Million-in-Seed-Funding-to-Automate-Building-Design-for-the-Construction-Industry)"
+  - "alt: person francesco-iorio role = CEO, founder false (https://www.augmenta.ai/about-us); BetaKit calls him co-founder and CEO"
+  - "note: no public source found for: valuation (2026-12-02 max-enrich)"
+  - "note: Other Augmenta founders (ex-Autodesk generative design team) are not named on any opened page. (https://www.constructiondive.com/press-release/20250312-augmenta-secures-10-million-usd-in-funding-to-pioneer-ai-driven-building-1)"
   - "note: Earlier seed extension US$11.75M, 2023-06-21 (Business Wire). (https://www.businesswire.com/news/home/20230621955156/en)"
   - "note: Founded year conflict in snippets: CB Insights 2018, SiliconANGLE 2019; record has 2018. (https://siliconangle.com/?p=707041)"
 field_sources:
@@ -54,10 +59,10 @@ field_sources:
   total_raised_usd_m: augmenta-press-release-via-national-law-review-2025-03
 people:
   - person: francesco-iorio
-    role: CEO
-    founder: false
-    source: augmenta
-    confidence: high
+    role: Co-founder and CEO
+    founder: true
+    source: betakit-2025-03
+    confidence: medium
   - person: aaron-szymanski
     role: CPO
     founder: false
@@ -75,7 +80,7 @@ people:
     confidence: high
 rounds:
   - round: Seed
-    date: 2025-03
+    date: 2025-03-12
     amount_usd_m: 10
     leads:
       - prelude-ventures
@@ -86,9 +91,13 @@ rounds:
   - round: Seed
     date: 2023-06-21
     amount_usd_m: 11.75
-    leads: []
-    investors: []
-    source: business-wire-2023-06
+    leads:
+      - eclipse-ventures
+    investors:
+      - hazelview-ventures
+      - bdc-capital-deep-tech-venture-fund
+      - suffolk-technologies
+    source: pulse-2-0-2023-07
     confidence: medium
   - round: Seed
     date: 2022-06-21
@@ -97,7 +106,32 @@ rounds:
     investors: []
     source: business-wire-2022-06
     confidence: medium
+headcount:
+  - date: 2025-03-12
+    count: 40
+    source: betakit-2025-03
+    confidence: medium
+press:
+  - date: 2025-03-12
+    headline: Augmenta Secures $10 Million USD in Funding to Pioneer AI-Driven Building Design
+    outlet: Construction Dive
+    url: https://www.constructiondive.com/press-release/20250312-augmenta-secures-10-million-usd-in-funding-to-pioneer-ai-driven-building-1
+    type: press
+    retrieved: 2026-12-02
+  - date: 2025-03-12
+    headline: Augmenta closes $14.4 million CAD to advance quest towards AI-driven building design
+    outlet: BetaKit
+    url: https://betakit.com/augmenta-closes-14-4-million-cad-to-advance-quest-towards-ai-driven-building-design/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  pulse-2-0-2023-07:
+    url: https://pulse2.com/augmenta-11-75-million-funding/
+    title: "Augmenta: $11.75 Million Raised To Automate Building Design"
+    publisher: Pulse 2.0
+    kind: press
+    published: 2023-07-10
+    retrieved: 2026-12-02
   augmenta-ai:
     url: https://www.augmenta.ai/
     title: Augmenta — one-liner source
@@ -123,13 +157,6 @@ sources:
     publisher: Business Wire
     kind: press
     published: 2022-06-21
-    retrieved: 2026-11-18
-  business-wire-2023-06:
-    url: https://news.google.com/rss/articles/CBMijAJBVV95cUxNQWFRT1ozTGRaUDdUQVpHOEU2WDI2LWVDREs5cG85R3NmOHotbWU1WmFwRG9oejA2Rk1Pa3VkZ1pGN2MtOTlVVXRub3lsQ1g0RG82eWttY0dFU0xOV2ROSnpPeGhvaTI5REc3RVZSd0g1dGJVb2NqMVBZSUZaNUd4LVFid3N5TkUwU3hiLUVPTjFnaGRrTkE0S21ydG81RTFCSFVWNDhvVzQtaGVLYlpUNm4ybzlYbnB5YUZIZ2QyOUxZakpFZEF0OTI5bzBCR01zbFJtQW01QklXYkdyWFBEVnZzMXRHVzc5OFBVd2xjb1ZvMFJsbFF5eWV6WkhzWkgxU1hxTjV0ZEMxVlpZ?oc=5
-    title: Augmenta Raises US$11.75 Million in Seed Extension to Disrupt the Construction Industry Through Automated Building Design
-    publisher: Business Wire
-    kind: press
-    published: 2023-06-21
     retrieved: 2026-11-18
   business-wire:
     url: https://www.businesswire.com/news/home/20220621005024/en/Augmenta-Emerges-from-Stealth-Mode-and-Raises-US4.1-Million-in-Seed-Funding-to-Automate-Building-Design-for-the-Construction-Industry
