@@ -31,6 +31,10 @@ source: tc
 confidence: medium
 review:
   - "note: Headcount: no opened page states a count (Built In snippets say 100 / 280, not opened). HQ: LA Times caption says Venice, Built In says Santa Monica (snippets); TechCrunch 'Los Angeles-based' used. (2026-12-02 max-enrich)"
+  - "note: round_date: the $80M is dated 2025-06-11 (TechCrunch); TechCrunch says it is a combined total of undisclosed events 2021-2025, round name not stated; kept as Other. (https://techcrunch.com/2025/06/11/sam-altman-backed-coco-robotics-raises-80m/)"
+  - "note: total_raised conflict, pages not opened: Sacra/Dataconomy snippets say over $120M, Bloomberg snippet over $110M. TechCrunch 2021 said about $43M incl. Series A (stale). Not staged. (https://techcrunch.com/2021/08/25/last-mile-robotic-delivery-firm-coco-raises-36m/)"
+  - "note: Series A 2021-08 re-dated and re-sourced to TechCrunch (high) from Sacra (database, date 2021); amount unchanged at 36 (https://techcrunch.com/2021/08/25/last-mile-robotic-delivery-firm-coco-raises-36m/)"
+  - "note: 2025-06-11 Other round: investors taken from The Robot Report (returning: Sam and Max Altman, Pelion, Outlander, SNR; new: Offline, DeepWater, Ryan Graves); round source switched from TechCrunch, which names only some 'among others' (https://www.therobotreport.com/coco-robotics-raises-80m-to-scale-sidewalk-delivery-robots/)"
 field_sources:
   hq: tc
   links.x: cocodelivery-2026-12
@@ -69,16 +73,29 @@ rounds:
     amount_usd_m: 80
     leads: []
     investors:
+      - sam-altman
+      - max-altman
+      - pelion-venture-partners
+      - outlander
+      - snr
       - offline-ventures
-    source: tc
+      - deepwater
+      - ryan-graves
+    source: therobotreport-2025-06
     confidence: medium
   - round: Series A
-    date: "2021"
+    date: 2021-08
     amount_usd_m: 36
-    leads: []
-    investors: []
-    source: sa
-    confidence: medium
+    leads:
+      - sam-altman
+      - silicon-valley-bank
+      - founders-fund
+    investors:
+      - sam-nazarian
+      - ellen-chen
+      - mario-del-pero
+    source: tc-2021-08
+    confidence: high
 press:
   - date: 2025-06-11
     headline: Sam Altman-backed Coco Robotics raises $80M
@@ -111,4 +128,18 @@ sources:
     title: https://cocodelivery.com/about
     publisher: Coco Robotics
     kind: company
+    retrieved: 2026-12-02
+  therobotreport-2025-06:
+    url: https://www.therobotreport.com/coco-robotics-raises-80m-to-scale-sidewalk-delivery-robots/
+    title: "Coco Robotics raises $80M to scale sidewalk delivery robots"
+    publisher: "The Robot Report"
+    kind: press
+    published: 2025-06-13
+    retrieved: 2026-12-02
+  tc-2021-08:
+    url: https://techcrunch.com/2021/08/25/last-mile-robotic-delivery-firm-coco-raises-36m/
+    title: "Last-mile robotic delivery firm Coco raises $36M"
+    publisher: "TechCrunch"
+    kind: press
+    published: 2021-08-25
     retrieved: 2026-12-02
