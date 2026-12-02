@@ -46,6 +46,10 @@ review:
   - "note: Crunchbase News describes round at $425M pre-money, consistent with $500M post. (https://news.crunchbase.com/venture/biggest-funding-rounds-defense-aerospace-ai-fintech/)"
   - "note: Total raised not stated by a reliable page; StartupHub lists $90M, other outliers exist (Pitchbook $44.2M round). (https://www.startuphub.ai/startups/standard-intelligence.md)"
   - "note: si.inc homepage has no LinkedIn or X links. (https://si.inc)"
+  - "note: Duplicate Other + Series A rows on 2026-04-30 merged into one Series A round; Druckenmiller and Milan Kovac added as investors. (https://news.crunchbase.com/venture/biggest-funding-rounds-defense-aerospace-ai-fintech/)"
+  - "note: Series A valuation $425M pre-money comes from Crunchbase News (quote: The raise comes at a $425 million pre-money valuation); the post-money $500M top-level valuation is from Startup Fortune. (https://news.crunchbase.com/venture/biggest-funding-rounds-defense-aerospace-ai-fintech/)"
+  - "note: Total raised not stated by any opened page; Series A $75M is the only confirmed round. (https://siliconangle.com/2026/04/30/standard-intelligence-raises-75m-develop-efficient-computer-use-models/)"
+  - "note: si.inc post FDM-1 lists research team Neel Redkar, Yudhister Kumar, Devansh Pandey, Galen Mead without titles or founder labels; no x/linkedin/careers on si.inc. (https://si.inc/posts/fdm1/)"
 field_sources:
   description: si-inc
   hq: standard-intelligence
@@ -63,27 +67,53 @@ people:
     source: sequoia-capital-2026-04
     confidence: high
 rounds:
-  - round: Other
-    date: 2026-04-30
-    amount_usd_m: 75
-    leads:
-      - sequoia-capital
-      - spark-capital
-    investors:
-      - andrej-karpathy
-    source: siliconangle-2026-04
-    confidence: medium
   - round: Series A
     date: 2026-04-30
     amount_usd_m: 75
+    valuation_usd_m: 425
+    valuation_basis: pre
     leads:
       - sequoia-capital
       - spark-capital
     investors:
       - andrej-karpathy
+      - stanley-druckenmiller
+      - milan-kovac
     source: sequoia-capital-2026-04
     confidence: high
+headcount:
+  - date: 2026-04-30
+    count: 6
+    source: siliconangle-2026-04-30
+    confidence: medium
+press:
+  - date: 2026-04-30
+    headline: Standard Intelligence raises $75M to develop efficient computer use models
+    outlet: SiliconANGLE
+    url: https://siliconangle.com/2026/04/30/standard-intelligence-raises-75m/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-02-23
+    headline: The First Fully General Computer Action Model
+    outlet: Standard Intelligence
+    url: https://si.inc/posts/fdm1/
+    type: press
+    retrieved: 2026-12-02
 sources:
+  siliconangle-2026-04-30:
+    url: https://siliconangle.com/2026/04/30/standard-intelligence-raises-75m/
+    title: Standard Intelligence raises $75M to develop efficient computer use models
+    publisher: SiliconANGLE
+    kind: press
+    published: 2026-04-30
+    retrieved: 2026-12-02
+  crunchbase-news-2026-05:
+    url: https://news.crunchbase.com/venture/biggest-funding-rounds-defense-aerospace-ai-fintech/
+    title: Biggest funding rounds of the week
+    publisher: Crunchbase News
+    kind: press
+    published: 2026-05-01
+    retrieved: 2026-12-02
   si-inc:
     url: https://si.inc/
     title: Standard Intelligence — one-liner source
