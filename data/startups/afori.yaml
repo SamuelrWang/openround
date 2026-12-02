@@ -38,6 +38,10 @@ review:
   - "not promoted: no inclusion signal"
   - "note: Round is EUR 4M; Coverager states $4.6M, Seedtable $4.7M. (https://seedtable.com/companies/afori/funding-rounds/pre-seed-2025-10)"
   - "note: Tech.eu says led by General Catalyst with participation from Yellow and Booom (Booom a participant, not co-lead). General Catalyst itself calls it a 'seed round'; press says pre-seed. Amount is EUR 4M; USD 4.6M kept from existing record. (https://www.generalcatalyst.com/stories/seeding-the-future-with-afori)"
+  - "note: re-sourced pre-seed round to Tech.eu: the old Coverager page (coverager.com/?p=229399) returned 403 on re-check. Tech.eu states EUR 4M with no USD figure, so amount_usd_m removed. (https://tech.eu/2025/10/14/ex-unicorn-team-unveils-afori-from-stealth-with-eur4m-to-power-ai-for-insurance-brokers/)"
+  - "alt: amount_usd_m = 4.6 (https://coverager.com/?p=229399)"
+  - "note: General Catalyst's own post calls it a EUR 4M seed round it is leading; others say pre-seed. (https://www.generalcatalyst.com/stories/seeding-the-future-with-afori)"
+  - "note: no public source found for: total_raised (no USD total stated), valuation, x, headcount (2026-12-02 max-enrich)"
 field_sources:
   founded: tech-eu
   description: afori-com
@@ -60,18 +64,24 @@ rounds:
     date: 2025-10-14
     leads:
       - general-catalyst
-      - booom
     investors:
       - yellow-2
+      - booom
       - christopher-lohmann
       - chris-leifeld
       - garrett-koehn
       - mustafa-suleyman
       - alex-rinke
       - mehdi-ghissassi
-    source: coverager-2025-10
+    source: tech-eu
     confidence: medium
-    amount_usd_m: 4.6
+press:
+  - date: 2025-10-14
+    headline: Ex-unicorn team unveils Afori from stealth with €4M to power AI for insurance brokers
+    outlet: Tech.eu
+    url: https://tech.eu/2025/10/14/ex-unicorn-team-unveils-afori-from-stealth-with-eur4m-to-power-ai-for-insurance-brokers/
+    type: news
+    retrieved: 2026-12-02
 sources:
   afori-com:
     url: https://www.afori.com/

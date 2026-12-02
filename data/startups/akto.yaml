@@ -39,6 +39,10 @@ review:
   - "alt: hq = San Francisco (https://www.akto.io/about)"
   - "not promoted: no inclusion signal"
   - "note: Search snippet only (page returned 403); no company or press announcement found. Total raised $11.5M per same listing. Treat with care. (https://www.cbinsights.com/company/akto-1/financials)"
+  - "note: Series A re-sourced to a database tracker (Series A, $7M, September 2025, Accel); the old CB Insights page returned 403 and no company or press page was found. The old day-level date 2025-09-04 is not confirmed, so the date is now month-level. (https://newmarketpitch.com/blogs/news/application-security-list-deals)"
+  - "note: Possible duplicate: round 'Seed 2025 $4.5M, lead accel, Alumni Ventures' (sourced to akto.io/about) - that page shows a $4.5M seed led by Accel Partners with no date and does not name Alumni Ventures, so it looks like the 2022 seed duplicated; staging does not confirm, so both rounds kept for review. (https://www.akto.io/about)"
+  - "note: Existing total_raised 4.5 conflicts with seed + Series A (4.5 + 7 = 11.5); no page states a total. (https://www.akto.io/about)"
+  - "note: no public source found for: careers, headcount (2026-12-02 max-enrich)"
 field_sources:
   description: akto
   hq: akto-2
@@ -60,12 +64,12 @@ people:
     confidence: high
 rounds:
   - round: Series A
-    date: 2025-09-04
+    date: 2025-09
     amount_usd_m: 7
-    leads: []
-    investors:
+    leads:
       - accel
-    source: cb-insights-2025-09
+    investors: []
+    source: new-market-pitch-2025-09
     confidence: medium
   - round: Seed
     date: "2025"
@@ -87,7 +91,27 @@ rounds:
       - milin-desai
     source: tfir
     confidence: medium
+press:
+  - date: 2022-11-04
+    headline: Akto Raises $4.5M In Seed Funding As It Builds Plug-n-Play API Security Platform
+    outlet: TFiR
+    url: https://tfir.io/akto-raises-4-5m-in-seed-funding-as-it-builds-plug-n-play-api-security-platform/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2022-11-03
+    headline: Palo Alto-based startup Akto nets $4.5M to protect APIs from attacks and data breaches
+    outlet: Tech Funding News
+    url: https://techfundingnews.com/palo-alto-based-startup-akto-nets-4-5m-to-protect-apis-from-attacks-and-data-breaches/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  new-market-pitch-2025-09:
+    url: https://newmarketpitch.com/blogs/news/application-security-list-deals
+    title: Application Security Funding Tracker
+    publisher: New Market Pitch
+    kind: database
+    published: 2025-09
+    retrieved: 2026-12-02
   akto-io:
     url: https://www.akto.io/
     title: Akto — one-liner source

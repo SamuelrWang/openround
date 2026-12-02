@@ -45,6 +45,10 @@ review:
   - "note: Round label for the $105M Eclipse investment not stated by ImpactAlpha (one outlet calls it Series B, unconfirmed). Barron's via iTiger reported a minimum valuation of about $211M; basis not stated, left off the round. (https://itiger.com/news/2522385730)"
   - "note: Founded year still not stated on any page opened; announced as spun out of Rivian 2025-03-26 (incubated at Rivian). (https://impactalpha.com/?p=117088)"
   - "note: No founder or founded year on any page; Rivian spun the micromobility business out in March 2025 (search snippets, Business Wire). (https://www.businesswire.com/news/home/20250326599387/en/Rivian-Spins-out-Micromobility-Business-into-New-Startup%E2%80%94Also-Inc.)"
+  - "note: Duplicate round removed: undated 'Series C 2026' (sourced to the Series D TechCrunch article) duplicated 'Series C 2026-03-31'. (https://techcrunch.com/2026/08/19/rivian-spinout-also-raises-another-150-million)"
+  - "note: Round type and lead of the 2025-03-26 $105M Eclipse investment not stated by ImpactAlpha. TechCrunch 2026-08-19 body says '$150 million in funding' at spinout while its URL slug says $105M; $105M + $200M + $150M = $455M matches the stated total. (https://impactalpha.com/?p=117088)"
+  - "note: electrive (2025-10-27) calls Chris Yu both 'Also President' and 'the startup's CEO'; TechCrunch says president. No page opened calls anyone a founder; Also was spun out of Rivian (Mar 2025). (https://www.electrive.com/2025/10/27/rivian-spin-off-also-presents-e-bike-and-e-quads-for-us-and-europe)"
+  - "note: no public source found for: founders, x, headcount (2026-12-02 max-enrich)"
 field_sources:
   links.website: ridealso-com
   hq: pulse-2-0-2026-08
@@ -65,6 +69,11 @@ people:
     role: President
     founder: false
     source: manufacturing-business-technology
+    confidence: medium
+  - person: jonathan-hall
+    role: CTO
+    founder: false
+    source: techcrunch-also-2025-10
     confidence: medium
 rounds:
   - round: Series D
@@ -88,16 +97,6 @@ rounds:
       - doordash
     source: the-next-web-2026-03
     confidence: high
-  - round: Series C
-    date: "2026"
-    amount_usd_m: 200
-    leads:
-      - greenoaks
-    investors:
-      - prysm-capital
-      - doordash
-    source: techcrunch-2026-08
-    confidence: medium
   - round: Other
     date: 2025-03-26
     amount_usd_m: 105
@@ -106,7 +105,27 @@ rounds:
       - eclipse-ventures
     source: impactalpha-2025-03
     confidence: high
+press:
+  - date: 2025-10-27
+    headline: Rivian spin-off Also presents e-bike and e-quads for US and Europe
+    outlet: electrive
+    url: https://www.electrive.com/2025/10/27/rivian-spin-off-also-presents-e-bike-and-e-quads-for-us-and-europe
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-10-22
+    headline: Rivian spinoff Also reveals a high-end modular e-bike for $4,500
+    outlet: TechCrunch
+    url: https://techcrunch.com/2025/10/22/rivian-spinoff-also-reveals-a-high-end-modular-e-bike-for-4500/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-also-2025-10:
+    url: https://techcrunch.com/2025/10/22/rivian-spinoff-also-reveals-a-high-end-modular-e-bike-for-4500/
+    title: Rivian spinoff Also reveals a high-end modular e-bike for $4,500
+    publisher: TechCrunch
+    kind: press
+    published: 2025-10-22
+    retrieved: 2026-12-02
   ridealso-com:
     url: https://ridealso.com/
     title: Also — one-liner source
