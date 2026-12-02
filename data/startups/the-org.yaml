@@ -36,6 +36,9 @@ review:
   - "note: CB Insights lists $13.09M over 5 rounds (https://www.cbinsights.com/company/the-org/financials)"
   - "note: Seedtable lists $68M (https://seedtable.com/startups/theorg)"
   - "note: Dealroom lists valuation range $100-250M (2021) (https://dealroom.co/companies/the-org/)"
+  - "note: TechCrunch 2021-09-16 puts valuation at about $100M per its sources, pre/post not stated; not recorded. (https://techcrunch.com/2021/09/16/the-org-nabs-20m-led-by-tiger-global-to-expand-its-platform-based-on-public-organizational-charts)"
+  - "note: re-sourced Series B 2021-09 from Balderton blog to TechCrunch, which names the lead and participants (2026-12-02 max-enrich) (https://techcrunch.com/2021/09/16/the-org-nabs-20m-led-by-tiger-global-to-expand-its-platform-based-on-public-organizational-charts)"
+  - "note: no public source found for: x, linkedin, careers, headcount. theorg.com returned 403 to automated fetch; articles state no employee count (2026-12-02 max-enrich) (https://theorg.com/)"
 field_sources:
   founded: the-org
   description: the-org
@@ -56,10 +59,18 @@ rounds:
   - round: Series B
     date: 2021-09
     amount_usd_m: 20
-    leads: []
-    investors: []
-    source: balderton-capital
-    confidence: medium
+    leads:
+      - tiger-global
+    investors:
+      - sequoia-capital
+      - founders-fund
+      - balderton-capital
+      - thursday-ventures
+      - lars-fjeldsoe-nielsen
+      - neeraj-arora-2
+      - gavin-baker
+    source: techcrunch-2021-09
+    confidence: high
   - round: Series A
     date: 2020-02-19
     amount_usd_m: 8.5
@@ -70,7 +81,27 @@ rounds:
       - balderton-capital
     source: techcrunch
     confidence: medium
+press:
+  - date: 2021-09-16
+    headline: "The Org nabs $20M led by Tiger Global to expand its platform based on public organizational charts"
+    outlet: TechCrunch
+    url: https://techcrunch.com/2021/09/16/the-org-nabs-20m-led-by-tiger-global-to-expand-its-platform-based-on-public-organizational-charts
+    type: news
+    retrieved: 2026-12-02
+  - date: 2020-02-19
+    headline: "The Org nabs $8.5M led by Founders Fund to build a global database of company org charts"
+    outlet: TechCrunch
+    url: https://techcrunch.com/2020/02/19/the-org-nabs-8-5m-led-by-founders-fund-to-build-a-global-database-of-company-org-charts
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2021-09:
+    url: https://techcrunch.com/2021/09/16/the-org-nabs-20m-led-by-tiger-global-to-expand-its-platform-based-on-public-organizational-charts
+    title: The Org nabs $20M led by Tiger Global
+    publisher: TechCrunch
+    kind: press
+    published: 2021-09-16
+    retrieved: 2026-12-02
   theorg-com:
     url: https://theorg.com/
     title: The Org — one-liner source
