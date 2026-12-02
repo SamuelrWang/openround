@@ -35,6 +35,9 @@ review:
   - needs description
   - "note: YC page states no funding or investors; no round found. Founded 2017 per YC W17 batch already recorded. (https://www.ycombinator.com/companies/request-network)"
   - "note: Techleap lists ~$5.6M total incl. a $5.5M seed, Seedtable only $120k; the $5.5M seed (Animoca, Balderton, XAnge, 2022) belongs to Request Finance (Singapore), a different company. Nothing taken; no valuation found. (https://finder.techleap.nl/companies/request_network)"
+  - "note: 2017-10 round is the REQ token sale (ICO ended 2017-10-15), not equity; ICO Drops lists $33.6M across two rounds (seed Q1 2017 + ICO), so the amount may include the seed. The page also lists seed investors Plasma Capital and Y Combinator (Q1 2017, no amount). (https://icodrops.com/request-network/)"
+  - "note: Seedtable seed $120K page returned 403, not opened. (https://icodrops.com/request-network/)"
+  - "note: no public source found for: valuation, equity total_raised, careers (request.network/careers redirects to homepage). Only one press item opened; request.network blog URLs from search returned 404. (2026-12-02 max-enrich)"
 field_sources:
   founded: ycombinator-com
   description: ycombinator-com
@@ -53,6 +56,14 @@ people:
     founder: true
     source: ycombinator-com
     confidence: high
+rounds:
+  - round: Other
+    date: 2017-10
+    amount_usd_m: 33.6
+    leads: []
+    investors: []
+    source: icodrops-com
+    confidence: medium
 programs:
   - program: y-combinator
     batch: W17
@@ -64,7 +75,21 @@ headcount:
     count: 12
     source: ycombinator-com
     confidence: high
+press:
+  - date: 2026-06-25
+    headline: Request Network Introduces One-Click Cross-Chain Mass Payouts and Expands Wallet Screening With Merkle Science
+    outlet: Decrypt
+    url: https://decrypt.co/372064/request-network-introduces-one-click-cross-chain-mass-payouts-and-expands-wallet-screening-with-merkle-science
+    type: news
+    retrieved: 2026-12-02
 sources:
+  icodrops-com:
+    url: https://icodrops.com/request-network/
+    title: Request Network (REQ) token sale
+    publisher: ICO Drops
+    kind: database
+    published: 2017-10
+    retrieved: 2026-12-02
   ycombinator-com:
     url: https://www.ycombinator.com/companies/request-network
     title: Request Network — one-liner source
