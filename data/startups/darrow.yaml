@@ -22,6 +22,7 @@ total_raised_usd_m: 60
 links:
   website: https://www.darrow.ai/
   linkedin: https://www.linkedin.com/company/darrow-ai/
+  careers: https://www.darrow.ai/company/careers
 last_verified: 2026-11-17
 source: darrow-ai
 confidence: high
@@ -36,7 +37,12 @@ review:
   - "note: No valuation disclosed: TechCrunch/Law.com say Darrow is not disclosing valuation; StartupHub estimate $249M and Getlatka $94.2M are third-party estimates, not used (https://techcrunch.com/2023/09/19/darrow-legal-tech)"
   - "note: CB Insights lists total $82.48M incl. Series C $5.28M (2025-10-17), unconfirmed (https://www.cbinsights.com/company/darrow/financials)"
   - "note: No X/Twitter link on darrow.ai header/footer (https://www.darrow.ai/)"
+  - "note: re-sourced: Series B 2023-09-19 now cites the company announcement (was TechCrunch); Y Combinator listed among investors on that page (https://www.darrow.ai/darrows-new-season-announcing-our-35m-series-b-round/)"
+  - "note: $20M round 2021-11-07 and $4M seed 2021 per Calcalist; seed month not found; round name of $20M not stated (https://www.calcalistech.com/ctech/articles/0,7340,L-3921887,00.html)"
+  - "note: LawSites 2026-05-27 says Darrow employs roughly 170 people; approximate, not recorded (https://www.lawnext.com/2026/05/darrow-the-ai-lab-for-legal-risk-launches-a-platform-to-let-plaintiffs-firms-manage-litigation-like-an-investment-portfolio.html)"
+  - "note: no public source found for: x (darrow.ai footer has LinkedIn only); no public valuation found (2026-12-02 max-enrich)"
 field_sources:
+  links.careers: darrow-ai
   founded: y-combinator
   total_raised_usd_m: techcrunch
   description: y-combinator
@@ -58,6 +64,11 @@ people:
     founder: true
     source: y-combinator
     confidence: high
+  - person: mathew-keshav-lewis
+    role: COO
+    founder: false
+    source: lawsites-2026-05
+    confidence: medium
 rounds:
   - round: Series B
     date: 2023-09-19
@@ -69,7 +80,8 @@ rounds:
       - entree-capital
       - nfx
       - r-squared-ventures
-    source: techcrunch
+      - y-combinator
+    source: darrow-series-b
     confidence: high
   - round: Other
     date: 2021-11-07
@@ -100,7 +112,34 @@ headcount:
     count: 95
     source: y-combinator
     confidence: high
+press:
+  - date: 2026-05-27
+    headline: Darrow, the 'AI Lab for Legal Risk,' Launches a Platform to Let Plaintiffs' Firms Manage Litigation Like an Investment Portfolio
+    outlet: LawSites
+    url: https://www.lawnext.com/2026/05/darrow-the-ai-lab-for-legal-risk-launches-a-platform-to-let-plaintiffs-firms-manage-litigation-like-an-investment-portfolio.html
+    type: news
+    retrieved: 2026-12-02
+  - date: 2023-09-19
+    headline: Darrow raises $35M for an AI that parses public documents for class action lawsuit potential
+    outlet: TechCrunch
+    url: https://techcrunch.com/2023/09/19/darrow-legal-tech
+    type: news
+    retrieved: 2026-12-02
 sources:
+  darrow-series-b:
+    url: https://www.darrow.ai/darrows-new-season-announcing-our-35m-series-b-round/
+    title: "Darrow's new season: announcing our $35M Series B round"
+    publisher: Darrow
+    kind: company
+    published: 2023-09-19
+    retrieved: 2026-12-02
+  lawsites-2026-05:
+    url: https://www.lawnext.com/2026/05/darrow-the-ai-lab-for-legal-risk-launches-a-platform-to-let-plaintiffs-firms-manage-litigation-like-an-investment-portfolio.html
+    title: Darrow, the 'AI Lab for Legal Risk,' Launches a Platform to Let Plaintiffs' Firms Manage Litigation Like an Investment Portfolio
+    publisher: LawSites
+    kind: press
+    published: 2026-05-27
+    retrieved: 2026-12-02
   darrow-ai:
     url: https://www.darrow.ai/
     title: Darrow — one-liner source

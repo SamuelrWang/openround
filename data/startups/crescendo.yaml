@@ -21,6 +21,7 @@ logo:
 total_raised_usd_m: 50
 links:
   website: https://www.crescendo.ai/
+  careers: https://www.crescendo.ai/careers
 last_verified: 2026-11-17
 source: crescendo-ai
 confidence: high
@@ -38,7 +39,11 @@ review:
   - "note: Total funding conflict: VCBacked $50.0M vs CB Insights $54.5M over 4 rounds. Founded year not found. (https://www.cbinsights.com/company/crescendo-3/financials)"
   - "note: Wikidata pre-2016 flag is a different firm. Andy Lee became CEO 14 Jul 2026 succeeding Matt Price. Anand Chandrasekaran also named as a founder in one profile. (https://itbrief.co.uk/story/crescendo-appoints-andy-lee-as-chief-executive-officer)"
   - "note: CB Insights shows $54.5M over 4 rounds (https://www.cbinsights.com/company/crescendo-3/financials)"
+  - "note: duplicate rounds merged (Series C 2024-09-11 and 2024-10-02, both $50M, same round): company page header dated Sep 11, release Oct 2; kept one round dated 2024-10-02 with the company page as source; $500M post-money stated on that page (https://www.crescendo.ai/news/crescendo-closes-50-million-in-total-financing-with-latest-round-led-by-general-catalyst)"
+  - "note: Tod Famous listed CPO on /company, co-founder in the 2026 release; Anand Chandrasekaran (Founder, President per /company) is a separate file from the Celesta-affiliated person of the same name since no page ties them (https://www.crescendo.ai/company)"
+  - "note: no public source found for: x, linkedin, headcount (2026-12-02 max-enrich)"
 field_sources:
+  links.careers: crescendo-ai
   description: crescendo-ai
   hq: crescendo-ai
   founded: general-catalyst
@@ -59,19 +64,19 @@ people:
     founder: true
     source: general-catalyst
     confidence: medium
+  - person: anand-chandrasekaran-2
+    role: Founder, President
+    founder: true
+    source: crescendo-company
+    confidence: high
+  - person: tod-famous
+    role: Co-founder and Chief Product Officer
+    founder: true
+    source: crescendo-launch-2026-08
+    confidence: high
 rounds:
   - round: Series C
     date: 2024-10-02
-    amount_usd_m: 50
-    leads:
-      - general-catalyst
-    investors:
-      - celesta-capital
-      - alorica
-    source: siliconangle-2024-10
-    confidence: high
-  - round: Series C
-    date: 2024-09-11
     amount_usd_m: 50
     valuation_usd_m: 500
     valuation_basis: post
@@ -82,7 +87,33 @@ rounds:
       - alorica
     source: crescendo-2024-09
     confidence: high
+press:
+  - date: 2026-08-25
+    headline: "Crescendo Launches the AI-Native Customer Experience Platform: One System That Runs and Continuously Improves the Entire CX Operation"
+    outlet: Crescendo
+    url: https://www.crescendo.ai/news/crescendo-launches-the-ai-native-customer-experience-platform-one-system-that-runs-and-continuously-improves-the-entire-cx-operation
+    type: press
+    retrieved: 2026-12-02
+  - date: 2024-10-02
+    headline: Crescendo raises $50M for its AI-powered customer service platform
+    outlet: SiliconANGLE
+    url: https://siliconangle.com/2024/10/02/crescendo-raises-50m-ai-powered-customer-service-platform/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  crescendo-company:
+    url: https://www.crescendo.ai/company
+    title: Crescendo company page
+    publisher: Crescendo
+    kind: company
+    retrieved: 2026-12-02
+  crescendo-launch-2026-08:
+    url: https://www.crescendo.ai/news/crescendo-launches-the-ai-native-customer-experience-platform-one-system-that-runs-and-continuously-improves-the-entire-cx-operation
+    title: Crescendo Launches the AI-Native Customer Experience Platform
+    publisher: Crescendo
+    kind: company
+    published: 2026-08-25
+    retrieved: 2026-12-02
   crescendo-ai:
     url: https://www.crescendo.ai/
     title: Crescendo — one-liner source

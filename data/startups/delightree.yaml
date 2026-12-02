@@ -43,6 +43,10 @@ review:
   - "note: Founding year conflict: YourStory/TheOrg say 2019; Indian Startup Times, Prospeo, Silicon Review say 2020. Chose 2019 (YourStory, Accel says ~6 months old in March 2020). HQ per most sources San Francisco; site says Denver. (https://yourstory.com/2020/08/funding-alert-workflow-automation-app-delightree-accel-emergent-ventures-axilor)"
   - "note: Timber Grove says it backed Delightree at seed in summer 2024 (possible extra round). (https://timbergrovevc.substack.com/p/delightree-raises-25m-agentic-os-franchises)"
   - "note: Founded year conflict: 2020 per other listings (CB Insights). (https://www.cbinsights.com/company/delightree)"
+  - "alt: round Series B 2026-08-04 lead = Innovius per TAMradar/Signalbase (https://www.tamradar.com/funding-rounds/delightree-series-b-25m); kept Accel per Ventureburn (company-quoted press); other outlets list Innovius first"
+  - "note: duplicate rounds merged: existing Other 2026-08-14 and Series B 2026-08-06 were the same $25M round, announced 2026-08-04; Series label from Dealroom (https://dealroom.co/news/143038-delightree-raises-25m-series-b-for-franchise-operations-software/)"
+  - "note: re-dated: Seed 2020-08 (YourStory, 403) now TechCrunch 2020-07-31, which adds Brainstorm Ventures and Alchemist (https://techcrunch.com/2020/07/31/delightree-raises-3m-to-help-franchise-business-owners-simplify-their-operations/)"
+  - "note: no total_raised or valuation stated on opened pages; no public source found for: x, linkedin, headcount (2026-12-02 max-enrich)"
 field_sources:
   description: delightree
   hq: delightree
@@ -60,40 +64,51 @@ people:
     source: accel
     confidence: medium
 rounds:
-  - round: Other
-    date: 2026-08-14
-    amount_usd_m: 25
-    leads: []
-    investors:
-      - innovius-capital
-      - accel
-      - timber-grove-ventures
-      - emergent-2
-    source: pulse-2-0-2026-08
-    confidence: medium
   - round: Series B
-    date: 2026-08-06
+    date: 2026-08-04
     amount_usd_m: 25
     leads:
-      - innovius-capital
-    investors:
       - accel
+    investors:
+      - innovius-capital
       - timber-grove-ventures
-      - emergent-2
       - emergent-ventures
-    source: tamradar
-    confidence: medium
+    source: ventureburn-2026-08
+    confidence: high
   - round: Seed
-    date: 2020-08
+    date: 2020-07-31
     amount_usd_m: 3
     leads: []
     investors:
       - accel
       - emergent-ventures
+      - brainstorm-ventures
       - axilor-ventures
-    source: yourstory
-    confidence: medium
+      - alchemist-accelerator
+    source: techcrunch-2020-07
+    confidence: high
+press:
+  - date: 2026-08-14
+    headline: Delightree Raises $25 Million To Build Agentic AI Operating System For Franchise And Multi-Unit Brands
+    outlet: Pulse 2.0
+    url: https://pulse2.com/delightree-raises-25-million-to-build-agentic-ai-operating-system-for-franchise-and-multi-unit-brands/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  ventureburn-2026-08:
+    url: https://ventureburn.com/delightree-raises-25m-funding/
+    title: Delightree raises $25M
+    publisher: Ventureburn
+    kind: press
+    published: 2026-08-04
+    retrieved: 2026-12-02
+  techcrunch-2020-07:
+    url: https://techcrunch.com/2020/07/31/delightree-raises-3m-to-help-franchise-business-owners-simplify-their-operations/
+    title: Delightree raises $3M
+    publisher: TechCrunch
+    kind: press
+    published: 2020-07-31
+    retrieved: 2026-12-02
   delightree-com:
     url: https://www.delightree.com/
     title: Delightree — one-liner source
