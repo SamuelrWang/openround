@@ -28,6 +28,12 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "note: re-sourced: the 2026-01 and 2024-01 rounds were sourced to Bloomberg via Google News redirect URLs (Bloomberg pages returned 403); now Road to VR and CNBC. Road to VR gives no close date; Bloomberg Television link dated 2026-01-08 kept as the round date. (https://roadtovr.com/google-android-xr-xreal-raises-100m-2026/) (2026-12-02 max-enrich)"
+  - "note: Total raised conflicts: existing 493.5 (CB Insights); Road to VR/GamesBeat cite $433M (Crunchbase); TechNode 2024-01-31 says $300M after the 2024 round; CNBC 2024 about $300M. No company-stated total. (https://roadtovr.com/google-android-xr-xreal-raises-100m-2026/) (2026-12-02 max-enrich)"
+  - "note: Valuation about $1B (Road to VR 'about', CNBC 'more than $1 billion') has no pre/post basis; 2026 round investors undisclosed (CEO cited 'supply chain partners'); 2024 round investors not disclosed per CNBC and TechNode. (https://www.cnbc.com/2024/01/30/alibaba-backed-xreal-claims-its-an-ar-glasses-unicorn-.html) (2026-12-02 max-enrich)"
+  - "note: 2022-03-29 Series C is an extension of the 2021-09 Series C (TechCrunch). Gasgoo says 2021-09 raise was 'over $100 million'; CNBC says $100 million at $700 million valuation per an unnamed source (no basis); amount not recorded as not exact. 'Sequoia China' and 'Sequoia Capital China' recorded as hsg (HSG, formerly Sequoia Capital China); 'Nio' recorded as nio-capital. (https://www.cnbc.com/2021/09/23/chinese-ar-glasses-firm-nreal-raises-100-million-in-new-funding.html) (2026-12-02 max-enrich)"
+  - "note: May 2025 round of 200 million RMB (about $28.6M) led by Pudong Venture Capital per Road to VR; GamesBeat gives $28.6M. (https://gamesbeat.com/xreal-raises-100m-to-accelerate-ar-glasses-rollout/) (2026-12-02 max-enrich)"
+  - "note: no public source found for: linkedin (only X and YouTube in sameAs), careers, headcount (2026-12-02 max-enrich)"
   - "note: xreal.com/about mentions a 2026 HKEX IPO filing; not verified whether listed. Formerly Nreal. (https://www.xreal.com/about/)"
   - "note: Shacknews reports a $1 billion valuation with this round; pre/post not stated. (https://news.google.com/rss/articles/CBMic0FVX3lxTE5vdkxWS1ZMZjlMZUh4MlpfOHExc2RuNVVyNXNxTVNueTRLZGVud0FIVVowWUJGOFpTeVJPN2EtQ2hBeElMQVpJY0daMGtUNEZEdTg0eE1kdXJnckVmd19EbUgzeEYzcW9GaWxUR1VIdkRISjDSAYABQVVfeXFMUERzVTFNU05FYTNSUjI0dmdtaTc3LWF6WHFfOWNEZHl2di1NbjFQX1Q3UnhsektvejR2TnExWG5PQXM5VWhsZUVKTDV4ZHByZUNZMDctMWVhd3VXMFhScDQ3MXAwTVNycDVPX3JGLWxsN0xhZWhrMi1felpMSy15RnI?oc=5)"
   - "note: HQ not stated on company page; not set. (https://www.xreal.com/about)"
@@ -53,15 +59,66 @@ rounds:
     amount_usd_m: 100
     leads: []
     investors: []
-    source: bloomberg-2
+    source: roadtovr-2026-01
+    confidence: high
+  - round: Other
+    date: 2025-05
+    amount_usd_m: 28.6
+    leads:
+      - pudong-venture-capital
+    investors: []
+    source: gamesbeat-2026-01
     confidence: medium
   - round: Other
     date: 2024-01-29
     amount_usd_m: 60
     leads: []
     investors: []
-    source: bloomberg
-    confidence: medium
+    source: cnbc
+    confidence: high
+  - round: Series C
+    date: 2022-03-29
+    amount_usd_m: 60
+    leads:
+      - alibaba
+    investors:
+      - nio-capital
+      - kuaishou
+      - iqiyi
+      - hsg
+      - yunfeng-capital
+      - shunwei-capital
+      - hillhouse-capital
+      - cpe
+      - cicc-capital
+    source: techcrunch-2022-03
+    confidence: high
+  - round: Series C
+    date: 2021-09-23
+    leads:
+      - nio-capital
+      - yunfeng-capital
+      - hongtai-aplus
+    investors:
+      - cpe
+      - gp-capital
+      - gl-ventures
+      - hsg
+    source: gasgoo-2021-09
+    confidence: high
+press:
+  - date: 2026-01-12
+    headline: "Google's Leading AR Glasses Partner XREAL Raises $100M"
+    outlet: Road to VR
+    url: https://roadtovr.com/google-android-xr-xreal-raises-100m-2026/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2024-01-29
+    headline: AR glasses maker Xreal raises $60M to expand production
+    outlet: SiliconANGLE
+    url: https://siliconangle.com/2024/01/29/ar-glasses-maker-xreal-raises-60m-expand-production/
+    type: news
+    retrieved: 2026-12-02
 sources:
   xreal-com:
     url: https://www.xreal.com/
@@ -81,18 +138,34 @@ sources:
     publisher: XREAL
     kind: company
     retrieved: 2026-11-18
-  bloomberg:
-    url: https://news.google.com/rss/articles/CBMitgFBVV95cUxQeDNpZmxMZU1pNGlrUW5uTTJGUlZURmhUbnlBWW9uTzM2ZVhmaDVoUGpnbG9EV2U2eVdfSUE4emVBRXVta2JHaGFMMFJSck1Ra0pQbjdwVlgwLWlhYzB6R3FXcFRxUGI3RHN1ZE0zbnZTMVdKZ2dIM2pmZUhEVWluOGxWRUU2Nks4Q1Y5cFVaOUtRcHhzZm9fQ2FtNW40ckRPSnF3b0tFcEpFUVhDVVhTSWp0OFhDQQ?oc=5
-    title: Chinese AR Glasses Maker Raises $60 Million to Compete With Apple
-    publisher: Bloomberg
+  roadtovr-2026-01:
+    url: https://roadtovr.com/google-android-xr-xreal-raises-100m-2026/
+    title: Google's Leading AR Glasses Partner XREAL Raises $100M
+    publisher: Road to VR
     kind: press
-    retrieved: 2026-11-18
-  bloomberg-2:
-    url: https://news.google.com/rss/articles/CBMisgFBVV95cUxPUXZLZHFpaDR1U1dWZmxwc0JlU0pWTC0wU2FnSVhKT2xsa012b2E5LUpCTWwyUTFqUVZxc2JOa0dmTmwxbFZ3d0RKZHNsc2ZHal9wbzhJTmU1a29mMkxGSTFaUFBuUWFUWndzcGc4clBxQUduVTh0NXFaZkx0cENtbXo1RUNiZWIyTjhWNVlNTEtTeW9YNU15d0IwVG1laEcwSHBuTDBydUYtdkpWRDlHNHF3?oc=5
-    title: Smart Glasses Pioneer Xreal Raises $100 Million in New Funding
-    publisher: Bloomberg
+    published: 2026-01-12
+    retrieved: 2026-12-02
+  gamesbeat-2026-01:
+    url: https://gamesbeat.com/xreal-raises-100m-to-accelerate-ar-glasses-rollout/
+    title: Xreal raises $100M to accelerate AR glasses rollout
+    publisher: GamesBeat
     kind: press
-    retrieved: 2026-11-18
+    published: 2026-01-15
+    retrieved: 2026-12-02
+  techcrunch-2022-03:
+    url: https://techcrunch.com/?p=2289870
+    title: AR glasses maker Nreal nabs $200M funding in 12 months
+    publisher: TechCrunch
+    kind: press
+    published: 2022-03-29
+    retrieved: 2026-12-02
+  gasgoo-2021-09:
+    url: https://autonews.gasgoo.com/articles/market-industry/nio-capital-leads-series-c-funding-of-chinese-ar-tech-firm-nreal-70018786
+    title: NIO Capital leads Series C funding of Chinese AR tech firm Nreal
+    publisher: Gasgoo
+    kind: press
+    published: 2021-09-23
+    retrieved: 2026-12-02
   cnbc:
     url: https://www.cnbc.com/2024/01/30/alibaba-backed-xreal-claims-its-an-ar-glasses-unicorn-.html
     title: https://www.cnbc.com/2024/01/30/alibaba-backed-xreal-claims-its-an-ar-glasses-unicorn-.html

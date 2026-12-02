@@ -23,6 +23,8 @@ total_raised_usd_m: 216
 links:
   website: https://www.wheel.com/
   linkedin: https://www.linkedin.com/company/wheel-health/
+  careers: https://www.wheel.com/careers
+  x: https://twitter.com/Wheel_Health
 ats:
   type: ashby
   board: wheel
@@ -40,6 +42,10 @@ found_via:
     url: https://www.coatue.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "note: Series B 2021-05-19 leads and investors (Lightspeed; CRV, Silverton, Tusk, J.P. Morgan) and exact date from the company post key wheel-2021-05; round source stays TechCrunch (press); amount $50M kept from TechCrunch, company post calls Wheel a '$66 million venture-backed marketplace' at that point. (https://www.wheel.com/companies-blog/announcing-wheels-series-b-to-power-the-next-generation-of-virtual-care) (2026-12-02 max-enrich)"
+  - "note: Total $216M is as of Jan 2022 per TechCrunch; later rounds not found. (https://techcrunch.com/2022/01/19/to-reinvent-itself-in-telehealth-wheel-lands-150-million-series-c) (2026-12-02 max-enrich)"
+  - "note: X link comes from the homepage twitter:site meta tag (not a visible footer link), confidence medium. (https://www.wheel.com/) (2026-12-02 max-enrich)"
+  - "note: no public source found for: headcount (2026-12-02 max-enrich)"
   - "note: Forbes 2021-05-19 headline about a telehealth startup raising $50M not confirmed to be Wheel. No founded year found. (https://news.google.com/rss/search?q=Wheel.com+virtual+care+raised+Series)"
   - "note: HQ not stated on about page. (https://www.wheel.com/about)"
   - "note: TechCrunch labels the 2022-01 round Series C, co-led by Lightspeed Venture Partners and Tiger Global; names Salesforce (not Salesforce Ventures). It also states a $50M Series B in May 2021 (investors not named) and total $216M. (https://techcrunch.com/2022/01/19/to-reinvent-itself-in-telehealth-wheel-lands-150-million-series-c)"
@@ -51,6 +57,8 @@ field_sources:
   description: wheel
   founded: wheel
   links.linkedin: wheel
+  links.careers: wheel-com
+  links.x: wheel-com
   valuation_usd_m: latka
   total_raised_usd_m: techcrunch
   hq: yahoo-news
@@ -76,12 +84,17 @@ rounds:
     source: techcrunch
     confidence: high
   - round: Series B
-    date: "2021-05"
+    date: 2021-05-19
     amount_usd_m: 50
-    leads: []
-    investors: []
+    leads:
+      - lightspeed-venture-partners
+    investors:
+      - crv
+      - silverton-partners
+      - tusk-venture-partners
+      - jp-morgan
     source: techcrunch
-    confidence: medium
+    confidence: high
   - round: Series A
     date: 2020-01-28
     amount_usd_m: 13.9
@@ -92,7 +105,21 @@ rounds:
       - silverton-partners
     source: crunchbase-news-2020-01
     confidence: high
+press:
+  - date: 2022-01-19
+    headline: To reinvent itself in telehealth, Wheel lands $150 million Series C
+    outlet: TechCrunch
+    url: https://techcrunch.com/2022/01/19/to-reinvent-itself-in-telehealth-wheel-lands-150-million-series-c
+    type: news
+    retrieved: 2026-12-02
 sources:
+  wheel-2021-05:
+    url: https://www.wheel.com/companies-blog/announcing-wheels-series-b-to-power-the-next-generation-of-virtual-care
+    title: Announcing Wheel's Series B to Power the Next Generation of Virtual Care
+    publisher: Wheel
+    kind: company
+    published: 2021-05-19
+    retrieved: 2026-12-02
   wheel-com:
     url: https://www.wheel.com/
     title: Wheel — one-liner source
