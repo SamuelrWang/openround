@@ -22,15 +22,27 @@ valuation_usd_m: 2340
 total_raised_usd_m: 850
 links:
   website: https://rebellions.ai
+  x: https://x.com/RebellionsAI
+  linkedin: https://www.linkedin.com/company/rebellions-ai/
+  careers: https://rebellions.ai/careers/
+  youtube: https://www.youtube.com/@Rebellions_inc
 last_verified: 2026-11-17
 source: r
 confidence: medium
 review:
   - "note: $400M pre-IPO round brought total to $850M; CB Insights shows lower $541.6M predating it. (https://www.cbinsights.com/company/rebellions/financials)"
   - "note: Some databases list Seoul. (https://www.cbinsights.com/company/rebellions)"
+  - "alt: Series C date = 2025-09 (https://dealroom.co/news/127104-rebellions-raises-400m-pre-ipo-round-at-2-34b-valuation-launches-two-ai/)"
+  - "note: Series B 2024-01 TechCrunch states about $658M post-money valuation; valuations not merged (Samuel: skip). (https://techcrunch.com/2024/01/29/rebellions-lands-124m-for-ai-chip-rebel-in-collab-with-samsung/)"
+  - "note: Series C Wamda page names no lead; Arm described as strategic partner and investor, KDB and Korelya as returning investors. (https://www.wamda.com/index.php/en/2025/09/rebellions-closes-250-million-series-c-power-ai-chip-deployment-ksa)"
+  - "note: no public source found for: headcount (2026-12-02 max-enrich)"
 field_sources:
   total_raised_usd_m: the-next-web
   hq: wikipedia
+  links.x: rebellions-site
+  links.linkedin: rebellions-site
+  links.careers: rebellions-site
+  links.youtube: rebellions-site
 people:
   - person: sunghyun-park
     role: Co-founder and CEO
@@ -48,13 +60,64 @@ rounds:
     source: r
     confidence: medium
   - round: Series C
-    date: 2025-09
+    date: 2025-09-30
     amount_usd_m: 250
     leads: []
-    investors: []
-    source: c
+    investors:
+      - arm
+      - samsung-ventures
+      - pegatron
+      - korea-development-bank
+      - korelya
+      - lion-x-ventures
+    source: wamda-2025-09
     confidence: medium
+  - round: Series B
+    date: 2024-01-29
+    amount_usd_m: 124
+    leads:
+      - kt-corporation
+    investors:
+      - pavilion-capital
+      - korea-development-bank
+      - korelya
+      - dg-daiwa-ventures
+    source: techcrunch-2024-01
+    confidence: medium
+press:
+  - date: 2026-03-30
+    headline: AI chip startup Rebellions raises $400 million at $2.3B valuation in pre-IPO round
+    outlet: TechCrunch
+    url: https://techcrunch.com/2026/03/30/ai-chip-startup-rebellions-raises-400-million-at-2-3b-valuation-in-pre-ipo-round/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-03-30
+    headline: Rebellions closes $400M pre-IPO round at a $2.34B valuation
+    outlet: The Next Web
+    url: https://thenextweb.com/news/rebellions-closes-400m-pre-ipo-round-at-a-2-34b-valuation
+    type: news
+    retrieved: 2026-12-02
 sources:
+  wamda-2025-09:
+    url: https://www.wamda.com/index.php/en/2025/09/rebellions-closes-250-million-series-c-power-ai-chip-deployment-ksa
+    title: Rebellions closes $250 million Series C to power AI chip deployment in KSA
+    publisher: Wamda
+    kind: press
+    published: 2025-09-30
+    retrieved: 2026-12-02
+  techcrunch-2024-01:
+    url: https://techcrunch.com/2024/01/29/rebellions-lands-124m-for-ai-chip-rebel-in-collab-with-samsung/
+    title: Rebellions lands $124M for AI chip Rebel in collab with Samsung
+    publisher: TechCrunch
+    kind: press
+    published: 2024-01-29
+    retrieved: 2026-12-02
+  rebellions-site:
+    url: https://rebellions.ai
+    title: https://rebellions.ai
+    publisher: Rebellions
+    kind: company
+    retrieved: 2026-12-02
   r:
     url: https://siliconangle.com/2026/03/30/rebellions-inc-lands-400m-funding-lead-south-korean-revolt-nvidia-chips/
     title: Rebellions Inc. lands $400M funding lead to revolt against Nvidia chips
