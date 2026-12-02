@@ -239,6 +239,14 @@ export async function Tracker() {
             </Card>
           </Specimen>
         )}
+        {accel && (
+          <Specimen name="EntityList · flush card: rows inset to the head">
+            <Card flush>
+              <CardHead pad title="Co-investors" sub="Flush card, padded head" />
+              <EntityList items={accel.coinvestors.slice(0, 5).map((c) => ({ name: c.investor.name, href: c.investor.href, hue: c.investor.hue, logo: c.investor.logo, sub: c.investor.type === "person" ? "Angel" : "Fund", face: c.investor.type === "person", end: <Pill tone="outline">{`${c.count}×`}</Pill> }))} />
+            </Card>
+          </Specimen>
+        )}
       </Grid>
       <Grid min="lg">
         <Specimen name="RoleTracker · search, function, location · company: save per row">

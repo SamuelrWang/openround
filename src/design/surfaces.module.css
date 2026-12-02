@@ -94,7 +94,13 @@ a.listRow:hover { background: var(--well); }
 .rowLink:focus-visible { outline: none; }
 .listRowLinked:has(.rowLink:focus-visible) { box-shadow: var(--focus); }
 .rowControl { position: relative; z-index: 1; display: inline-flex; }
-.listRowTight { padding: var(--s2) 0; }
+/* Tight rows sit in padded cards: a small inset pulled back by the same amount, so content lines up with the
+   card's text and the hover is a rounded tile. In a flush card the tile steps in to the CardHead inset. */
+.listRowTight { position: relative; padding: var(--s2); margin-inline: calc(-1 * var(--s2)); border-radius: var(--r-well); }
+.listRowTight + .listRowTight { box-shadow: none; }
+.listRowTight + .listRowTight::before { content: ""; position: absolute; top: 0; left: var(--s2); right: var(--s2); height: var(--hair); background: var(--line-soft); }
+.cardFlush .listRowTight { margin-inline: calc(var(--s6) - var(--s2)); }
+.cardFlush .list:last-child { padding-bottom: var(--s2); }
 .rank { width: calc(22 * var(--u)); text-align: right; color: var(--muted); font-size: var(--t-small); flex-shrink: 0; }
 .rankTop { color: var(--accent-strong); font-weight: var(--w-semibold); }
 .end { margin-left: auto; display: flex; align-items: center; gap: var(--s3); flex-shrink: 0; }
