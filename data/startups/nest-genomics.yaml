@@ -39,6 +39,8 @@ review:
   - "note: Company about page lists backers (no amounts/rounds): Y Combinator, B Capital Group, Casdin Capital, DCVC, Maven Ventures, Mount Sinai Innovation Partners, Alumni Ventures, A-Squared Ventures. (https://www.nestgenomics.com/about/)"
   - "note: Headline link on YC page only; investors not seen. (https://www.ycombinator.com/companies/nest-genomics)"
   - "note: Total conflict: Welcome to the Jungle states $11.3M; Kscope/Craft about $8.5M. No valuation found. (https://app.welcometothejungle.com/companies/Nest-Genomics)"
+  - "note: No valuation found. BusinessWire release returned 403; only MedCity News opened. Total not stated on opened pages. (https://medcitynews.com/2023/01/nest-genomics-raises-8-5m-to-increase-access-to-patients-genetic-information/)"
+  - "note: no public source found for: careers, headcount (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   description: nestgenomics-com
@@ -61,17 +63,36 @@ rounds:
   - round: Seed
     date: 2023-01-10
     amount_usd_m: 8.5
-    leads: []
-    investors: []
-    source: y-combinator
-    confidence: medium
+    leads:
+      - b-capital
+    investors:
+      - y-combinator
+      - samsung-next
+      - maven-ventures
+      - anne-wojcicki
+    source: medcitynews-2023-01
+    confidence: high
 programs:
   - program: y-combinator
     batch: W22
     year: 2022
     source: y-combinator
     confidence: high
+press:
+  - date: 2023-01-10
+    headline: "Nest Genomics Raises $8.5M to Increase Access to Patients' Genetic Information"
+    outlet: MedCity News
+    url: https://medcitynews.com/2023/01/nest-genomics-raises-8-5m-to-increase-access-to-patients-genetic-information/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  medcitynews-2023-01:
+    url: https://medcitynews.com/2023/01/nest-genomics-raises-8-5m-to-increase-access-to-patients-genetic-information/
+    title: Nest Genomics Raises $8.5M to Increase Access to Patients' Genetic Information
+    publisher: MedCity News
+    kind: press
+    published: 2023-01-10
+    retrieved: 2026-12-02
   nestgenomics-com:
     url: https://www.nestgenomics.com/
     title: Nest Genomics — one-liner source
