@@ -34,6 +34,9 @@ review:
   - "note: Alephee site states no founders, founding year, HQ or careers URL; founders and founded rest on the YC page (database). No funding round found on the YC page or in searches. (https://www.alephee.com/)"
   - "note: No funding news found beyond YC S21 program. (https://news.google.com/rss/search?q=Alephee+raises+funding)"
   - "note: Existing founded 2021 is the YC batch year; YC page states founded 2018 (direct year preferred). (https://www.ycombinator.com/companies/aleph-solutions-alephee)"
+  - "note: Seed 2020-02-20 led by MercadoLibre from Caplight (database only); page shows $572K 'per market signals' and total $697,000 (incl. $125K YC accelerator round Aug 31, 2021) but gates detail. Amount left out. (https://www.caplight.com/company/alephee)"
+  - "note: Bloomberg Linea (undated) says Alephee took money from Tiger Global, Global Founders, FJ Labs and Soma Capital in 2021 and has raised 'about' US$5M; no round dates/amounts, so not added. Conflicts with Caplight $697K total. Its press item skipped (staged date 2026-06-30 vs page undated). (https://www.bloomberglinea.com.br/startups/como-esta-startup-apoiada-pelo-mercado-livre-quer-digitalizar-o-mercado-de-autopecas/)"
+  - "note: no public source found for: careers (not linked from homepage) (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -56,6 +59,14 @@ people:
     founder: true
     source: y-combinator
     confidence: medium
+rounds:
+  - round: Seed
+    date: 2020-02-20
+    leads:
+      - mercadolibre
+    investors: []
+    source: caplight-alephee
+    confidence: medium
 programs:
   - program: y-combinator
     batch: S21
@@ -67,7 +78,20 @@ headcount:
     count: 60
     source: y-combinator
     confidence: high
+press:
+  - date: 2025-07-22
+    headline: "Alephee and Mercado Libre: together in the digitalization of auto parts catalogs in Latin America"
+    outlet: Alephee
+    url: https://afterdrive.alephee.com/en/blog/mercado-libre-alephee-partnership-automotive-ecommerce
+    type: press
+    retrieved: 2026-12-02
 sources:
+  caplight-alephee:
+    url: https://www.caplight.com/company/alephee
+    title: Alephee funding rounds - Caplight
+    publisher: Caplight
+    kind: database
+    retrieved: 2026-12-02
   alephee-com:
     url: https://www.alephee.com/
     title: Aleph Solutions (Alephee) — one-liner source
