@@ -21,6 +21,7 @@ logo:
 total_raised_usd_m: 12.87
 links:
   website: https://www.probablygenetic.com/
+  careers: https://careersatprobablygenetic.netlify.app/
   x: https://twitter.com/ProbGenetic
   linkedin: https://www.linkedin.com/company/probablygenetic
 ats:
@@ -39,10 +40,15 @@ review:
   - "note: Founded year conflict: company site says 2018 (kept); YC page says 2019. (https://www.ycombinator.com/companies/probably-genetic)"
   - "note: Series A amount conflict: Seedtable lists $10.72M on 2023-11-01 (total $11M). (https://www.seedtable.com/funding-rounds/probablygenetic-series-a-2023)"
   - "note: CB Insights lists seed rounds 2019 and 2020 with undisclosed amounts; no valuation found. (https://www.cbinsights.com/company/probably-genetic)"
+  - "alt: Series A = $12M dated 2026-10-14, Threshold Ventures lead, Y Combinator participating (Dealroom, PostRound); conflicts with existing 2023-11 date (Fierce Healthcare, page returned 403 on reopen); existing date kept, unresolved. (https://dealroom.co/news/162636-probably-genetic-lands-12m-series-a-to-turn-rare-disease-data-into-drug-/)"
+  - "note: Dealroom article text gives total raised $14M (its knowledge graph lists $23M); existing 12.87 (CB Insights) kept; unresolved. (https://dealroom.co/news/162636-probably-genetic-lands-12m-series-a-to-turn-rare-disease-data-into-drug-/)"
+  - "note: PostRound weekly roundup also lists the $12M Series A in October 2026; valuation not stated by any opened page. (https://postround.substack.com/p/series-a-activity-week-of-october-ce7)"
+  - "note: Roles of Lukas Lange (CEO) and Harley Katz (CTO) are from the 2019 TechCrunch article and may be outdated. (https://techcrunch.com/2019/06/18/probably-genetic/)"
 field_sources:
   founded: probablygenetic-com
   description: y-combinator
   hq: y-combinator
+  links.careers: probablygenetic-com
   links.x: probablygenetic-com
   links.linkedin: probablygenetic-com
   total_raised_usd_m: cb-insights
@@ -52,6 +58,11 @@ people:
     founder: true
     source: y-combinator
     confidence: medium
+  - person: harley-katz
+    role: CTO
+    founder: true
+    source: techcrunch-2019-06
+    confidence: medium
 rounds:
   - round: Series A
     date: 2023-11
@@ -59,6 +70,15 @@ rounds:
     leads: []
     investors: []
     source: fierce-healthcare
+    confidence: medium
+  - round: Other
+    date: 2019-06-18
+    leads: []
+    investors:
+      - khosla-ventures
+      - tenoneten-ventures
+      - oxford-angel-fund
+    source: techcrunch-2019-06
     confidence: medium
 programs:
   - program: y-combinator
@@ -71,7 +91,21 @@ headcount:
     count: 17
     source: y-combinator
     confidence: high
+press:
+  - date: 2019-06-18
+    headline: Probably Genetic helps families identify genetic conditions early with AI and DNA tests
+    outlet: TechCrunch
+    url: https://techcrunch.com/2019/06/18/probably-genetic/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2019-06:
+    url: https://techcrunch.com/2019/06/18/probably-genetic/
+    title: Probably Genetic helps families identify genetic conditions early with AI and DNA tests
+    publisher: TechCrunch
+    kind: press
+    published: 2019-06-18
+    retrieved: 2026-12-02
   probablygenetic-com:
     url: https://www.probablygenetic.com/
     title: Probably Genetic — one-liner source

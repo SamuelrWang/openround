@@ -47,6 +47,9 @@ review:
   - "note: Rounds from YC page headlines (also duplicated on another Pylon YC page; attribution is a judgment call). $17M label Series A inferred. Investors a16z, Bain per The Information headline 2025-08-19. Site: $50M+ raised; founders Chelikani, Kausas, Eng. (https://www.usepylon.com/about)"
   - "note: Different company from id 'pylon' (Cairo utilities software); take nothing across. (https://www.ycombinator.com/companies/pylon)"
   - "note: CB Insights says $50.7M over 5 rounds (https://www.cbinsights.com/company/pylon/financials)"
+  - "alt: Series B date = 2025-08-22 (YC company page https://www.ycombinator.com/companies/pylon-2); re-sourced to Pylon's own post dated 2025-08-19; a16z and Bain Capital Ventures co-led, General Catalyst and Y Combinator also in the round (https://www.usepylon.com/blog/announcing-our-31m-series-b)"
+  - "alt: Seed date = 2023-11-23 (company post 'Announcing Pylon's Seed Round', same $3.2M led by General Catalyst); TechCrunch date 2023-07-11 used"
+  - "note: Total raised 'more than $20 million' after the Series A (TechCrunch) and $51M after the Series B (company post); valuation not stated on any opened page. (https://www.usepylon.com/blog/announcing-our-31m-series-b)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -73,28 +76,88 @@ people:
     confidence: high
 rounds:
   - round: Series B
-    date: 2025-08-22
+    date: 2025-08-19
     amount_usd_m: 31
-    leads: []
-    investors:
+    leads:
       - andreessen-horowitz
       - bain-capital-ventures
-    source: y-combinator
-    confidence: medium
+    investors:
+      - general-catalyst
+      - y-combinator
+    source: pylon-series-b
+    confidence: high
   - round: Series A
     date: 2024-08-28
     amount_usd_m: 17
-    leads: []
-    investors: []
-    source: y-combinator
-    confidence: medium
+    leads:
+      - andreessen-horowitz
+    investors:
+      - general-catalyst
+      - y-combinator
+    source: techcrunch-2024-08
+    confidence: high
+  - round: Seed
+    date: 2023-07-11
+    amount_usd_m: 3.2
+    leads:
+      - general-catalyst
+    investors:
+      - y-combinator
+      - horizon-vc
+      - airangels
+      - comma-capital
+    source: techcrunch-2023-07
+    confidence: high
 programs:
   - program: y-combinator
     batch: W23
     year: 2023
     source: y-combinator
     confidence: high
+headcount:
+  - date: 2025-08-19
+    count: 51
+    source: pylon-series-b
+    confidence: medium
+  - date: 2024-08-28
+    count: 14
+    source: techcrunch-2024-08
+    confidence: medium
+press:
+  - date: 2025-08-19
+    headline: Announcing our $31M Series B
+    outlet: Pylon
+    url: https://www.usepylon.com/blog/announcing-our-31m-series-b
+    type: press
+    retrieved: 2026-12-02
+  - date: 2024-08-28
+    headline: Pylon lands $17M investment to build a full service B2B customer service platform
+    outlet: TechCrunch
+    url: https://techcrunch.com/2024/08/28/pylon-lands-17m-investment-to-build-a-full-service-b2b-customer-service-platform
+    type: news
+    retrieved: 2026-12-02
 sources:
+  pylon-series-b:
+    url: https://www.usepylon.com/blog/announcing-our-31m-series-b
+    title: Announcing our $31M Series B
+    publisher: Pylon
+    kind: company
+    published: 2025-08-19
+    retrieved: 2026-12-02
+  techcrunch-2024-08:
+    url: https://techcrunch.com/2024/08/28/pylon-lands-17m-investment-to-build-a-full-service-b2b-customer-service-platform
+    title: Pylon lands $17M investment to build a full service B2B customer service platform
+    publisher: TechCrunch
+    kind: press
+    published: 2024-08-28
+    retrieved: 2026-12-02
+  techcrunch-2023-07:
+    url: https://techcrunch.com/2023/07/11/pylon-wants-to-make-it-easier-to-manage-b2b-conversations-in-slack
+    title: Pylon wants to make it easier to manage B2B conversations in Slack
+    publisher: TechCrunch
+    kind: press
+    published: 2023-07-11
+    retrieved: 2026-12-02
   usepylon-com:
     url: https://www.usepylon.com/?utm_source=bookface&utm_medium=referral&utm_campaign=pylon-profile
     title: Pylon — one-liner source

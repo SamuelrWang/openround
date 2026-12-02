@@ -41,6 +41,8 @@ review:
   - "alt: Series A amount = 12.5 (https://questdb.com/blog/2022/01/03/two-year-journey-raising-15m-venture-capital/)"
   - "note: The 2020-03 seed ($2M overall) names no investors beyond Paul and Seedcamp and other European funds in Episode 1 of the blog; none recorded. The Series A lead is named only implicitly (board member Florian Leibert). (https://questdb.com/blog/2022/01/03/two-year-journey-raising-15m-venture-capital/)"
   - "note: YC page says Founded 2019 (batch Summer 2020); existing record has 2020 from batch. (https://www.ycombinator.com/companies/questdb)"
+  - "note: Series A investors (Uncorrelated Ventures, Alexis Ohanian, Tom Preston-Werner, Sebastien Pahl, Mirko Novakovic, Andrey Alekseev, Tobi Knaup) from SiliconANGLE; 468 Capital named as lead there. TechCrunch (2021-11-03) names 468 Capital and Uncorrelated Ventures but no lead, and says total $14.3M and a $2.3M seed announced July 2020, conflicting with the company blog ($2M seed March 2020, $12.5M Series A, over $15M total); existing values kept. (https://siliconangle.com/2021/11/03/questdb-gets-12m-series-funding-amid-growing-interest-time-series-databases)"
+  - "note: Seed 2020-03 investors Episode 1 and Seedcamp from the company blog (which also mentions several unnamed European funds); no lead named. Valuation not stated (blog: 10x seed valuation, no figure). (https://questdb.com/blog/2022/01/03/two-year-journey-raising-15m-venture-capital/)"
 field_sources:
   founded: questdb
   total_raised_usd_m: questdb-2022-01
@@ -76,13 +78,20 @@ rounds:
     investors:
       - uncorrelated-ventures
       - alexis-ohanian
+      - tom-preston-werner
+      - sebastien-pahl
+      - mirko-novakovic
+      - andrey-alekseev
+      - tobi-knaup
     source: questdb-2021-11
     confidence: high
   - round: Seed
     date: 2020-03
     amount_usd_m: 2
     leads: []
-    investors: []
+    investors:
+      - episode-1
+      - seedcamp
     source: questdb-2022-01
     confidence: high
 programs:
@@ -91,7 +100,39 @@ programs:
     year: 2020
     source: y-combinator
     confidence: high
+headcount:
+  - date: 2021-11-03
+    count: 15
+    source: techcrunch-2021-11
+    confidence: medium
+press:
+  - date: 2021-11-03
+    headline: QuestDB snares $12M Series A with hosted version coming soon
+    outlet: TechCrunch
+    url: https://techcrunch.com/2021/11/03/questdb-snares-12m-series-a-with-hosted-version-on-the-horizon/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2021-11-03
+    headline: QuestDB launches 'database-as-a-service' with $12M investment
+    outlet: VentureBeat
+    url: https://venturebeat.com/business/questdb-launches-database-as-a-service-with-12m-investment
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2021-11:
+    url: https://techcrunch.com/2021/11/03/questdb-snares-12m-series-a-with-hosted-version-on-the-horizon/
+    title: QuestDB snares $12M Series A with hosted version coming soon
+    publisher: TechCrunch
+    kind: press
+    published: 2021-11-03
+    retrieved: 2026-12-02
+  siliconangle-2021-11:
+    url: https://siliconangle.com/2021/11/03/questdb-gets-12m-series-funding-amid-growing-interest-time-series-databases
+    title: QuestDB gets $12M Series A funding amid growing interest in time-series databases
+    publisher: SiliconANGLE
+    kind: press
+    published: 2021-11-03
+    retrieved: 2026-12-02
   questdb-com:
     url: https://questdb.com/
     title: QuestDB — one-liner source
