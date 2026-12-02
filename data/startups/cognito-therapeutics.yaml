@@ -34,6 +34,8 @@ source: k1
 confidence: medium
 review:
   - "note: Totals conflict: CB Insights $223.25M https://www.cbinsights.com/company/cognito-therapeutics/financials ; PitchBook $269M. Recorded $233M (Series C coverage, Mar 2026)."
+  - "note: Series B conflict: BioSpace states a $73M Series B on 2023-03-22 that brought total raised to $93M. The $35M Series B (2024-01) from Dealroom is unconfirmed by any opened page and is kept for review (possible removal); recorded total $233M (Dealroom) is also unconfirmed by an opened page. Description text still cites the $35M Series B. (https://www.biospace.com/cognito-therapeutics-raises-73m-series-b-to-advance-neurotechnology-platform-for-alzheimer-s-disease)"
+  - "note: no public source found for: headcount (careers page states none; only aggregator estimates) (2026-12-02 max-enrich)"
 field_sources:
   total_raised_usd_m: dealroom-news
 people:
@@ -49,16 +51,18 @@ people:
     confidence: high
 rounds:
   - round: Series C
-    date: 2026-03
+    date: 2026-03-06
     amount_usd_m: 105
-    leads: []
-    investors:
+    leads:
+      - morningside-ventures
+      - iag-capital-partners
       - starbloom-capital
+    investors:
       - apollo-health-ventures
       - benvolio-group
       - new-vintage-partners
-    source: k2
-    confidence: medium
+    source: medtechdive-2026-03
+    confidence: high
   - round: Series B
     date: 2024-01
     amount_usd_m: 35
@@ -66,7 +70,40 @@ rounds:
     investors: []
     source: k2
     confidence: medium
+  - round: Series B
+    date: 2023-03-22
+    amount_usd_m: 73
+    leads:
+      - foundersx-ventures
+    investors:
+      - alzheimer-s-drug-discovery-foundation
+      - starbloom-capital
+      - iag-capital-partners
+      - ws-investment-company
+    source: biospace-2023-03
+    confidence: high
+press:
+  - date: 2026-03-06
+    headline: Cognito raises $105M to bring Alzheimer's treatment device to market
+    outlet: MedTech Dive
+    url: https://www.medtechdive.com/news/cognito-raises-105m-to-bring-alzheimers-treatment-device-to-market/814017/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  medtechdive-2026-03:
+    url: https://www.medtechdive.com/news/cognito-raises-105m-to-bring-alzheimers-treatment-device-to-market/814017/
+    title: Cognito raises $105M to bring Alzheimer's treatment device to market
+    publisher: MedTech Dive
+    kind: press
+    published: 2026-03-06
+    retrieved: 2026-12-02
+  biospace-2023-03:
+    url: https://www.biospace.com/cognito-therapeutics-raises-73m-series-b-to-advance-neurotechnology-platform-for-alzheimer-s-disease
+    title: Cognito Therapeutics Raises $73M Series B to Advance Neurotechnology Platform for Alzheimer's Disease
+    publisher: BioSpace
+    kind: press
+    published: 2023-03-22
+    retrieved: 2026-12-02
   k1:
     url: https://www.cognitotx.com
     title: Cognito Therapeutics homepage
