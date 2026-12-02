@@ -35,6 +35,9 @@ review:
   - "note: YC page says Series A roughly $17M; company's own release says $15M; company used. Existing YAML founded 2023 (batch year) vs YC page founded 2022; YC value used. (https://www.ycombinator.com/companies/pirros)"
   - "note: Existing record has founded 2023 from batch year; YC page states 2022, used here. (https://www.ycombinator.com/companies/pirros)"
   - "note: VCBacked lists $15.0M (Series A only); PremierAlts gives an implied valuation of $101.5M, a third-party estimate not used. (https://www.premieralts.com/companies/pirros/valuation)"
+  - "note: Recorded total 17.5 conflicts with Series A 15 + seed 2 = 17; no page states a total. Valuation not disclosed (Series A release). (https://www.pirros.com/news/pirros-a-release)"
+  - "note: Seed page names no lead. (https://www.pirros.com/news/pirros-seed-release)"
+  - "note: no public source found for: careers (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -70,9 +73,21 @@ rounds:
     date: 2023-08
     amount_usd_m: 2
     leads: []
-    investors: []
-    source: y-combinator
-    confidence: medium
+    investors:
+      - fundersclub
+      - y-combinator
+      - twenty-two-ventures
+      - pioneer-fund
+      - tracy-young
+      - ralph-gootee
+      - ryan-sutton-gee
+      - carl-bass
+      - tim-olshansky
+      - vlad-rikhter
+      - joseph-walla
+      - adam-hansmann
+    source: pirros-seed-2023-08
+    confidence: high
 programs:
   - program: y-combinator
     batch: W23
@@ -84,7 +99,27 @@ headcount:
     count: 44
     source: y-combinator
     confidence: high
+press:
+  - date: 2025-12-15
+    headline: Pirros closes $15 million series-A round to serve architecture and engineering firms
+    outlet: Pirros
+    url: https://www.pirros.com/news/pirros-a-release
+    type: press
+    retrieved: 2026-12-02
+  - date: 2023-08-31
+    headline: Pirros, a startup that applies AI to streamline drawing sets for buildings and infrastructure, lands $2 million seed round
+    outlet: VentureBeat
+    url: https://venturebeat.com/ai/pirros-a-startup-that-applies-ai-to-streamline-drawing-sets-for-buildings-and-infrastructure-lands-2-million-seed-round
+    type: news
+    retrieved: 2026-12-02
 sources:
+  pirros-seed-2023-08:
+    url: https://www.pirros.com/news/pirros-seed-release
+    title: Pirros raises $2 million to modernize architectural detail management
+    publisher: Pirros
+    kind: company
+    published: 2023-08-31
+    retrieved: 2026-12-02
   pirros-com:
     url: https://www.pirros.com/
     title: Pirros — one-liner source
