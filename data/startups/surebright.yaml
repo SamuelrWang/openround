@@ -32,6 +32,8 @@ found_via:
 review:
   - needs description
   - "note: YC page states founded 2022; existing record has 2024 derived from YC batch S24. Direct year used. (https://www.ycombinator.com/companies/surebright)"
+  - "note: BetaKit (opened) states USD 2.5M = CAD 3.2M for the pre-seed led by Motivate Ventures (matched to motivate-vc, same firm assumed); recorded total_raised 3.2 appears to be the CAD figure (CB Insights), total in USD not stated on any opened page, left unchanged. Seedtable lists US$500K seed 2024-07 with YC (snippet only, not opened). No valuation public. Manish Chauhan is CEO per BetaKit (YC page says Founder/CEO), existing founder flag kept. (https://betakit.com/surebright-raises-3-2-million-cad-to-reinvent-retail-insurance/)"
+  - "note: no public source found for: x, careers (surebright.com has no X or careers link in raw HTML) (2026-12-02 max-enrich)"
   - "note: Amount and investors not in the headline. (https://news.google.com/rss/search?q=SureBright+raised)"
   - "note: Record currently has founded 2024 (batch-derived); YC page states 2022, which is the direct sourced year and used here. (https://www.ycombinator.com/companies/surebright)"
   - "note: Pre-seed $3.2M CAD (about $2.5M USD per search summary); Beinsure headline says $2mn. CB Insights total $3.2M may mix CAD/USD. (https://beinsure.com/news/insurtech-surebright-secures-2mn-pre-seed-round/)"
@@ -52,13 +54,23 @@ people:
     founder: true
     source: y-combinator
     confidence: medium
+  - person: kai-jia
+    role: Co-founder and COO
+    founder: true
+    source: betakit
+    confidence: medium
 rounds:
   - round: Pre-seed
     date: 2022-08-31
-    leads: []
-    investors: []
+    leads:
+      - motivate-vc
+    investors:
+      - panache-ventures
+      - plug-and-play
+      - simplex-ventures
+      - insurtech-fund-nyc
     source: betakit
-    confidence: medium
+    confidence: high
     amount_usd_m: 2.5
 programs:
   - program: y-combinator
@@ -71,6 +83,17 @@ headcount:
     count: 35
     source: y-combinator
     confidence: high
+  - date: 2022-08-29
+    count: 16
+    source: betakit
+    confidence: medium
+press:
+  - date: 2022-08-29
+    headline: SureBright raises $3.2 million CAD to reinvent retail insurance
+    outlet: BetaKit
+    url: https://betakit.com/surebright-raises-3-2-million-cad-to-reinvent-retail-insurance/
+    type: news
+    retrieved: 2026-12-02
 sources:
   surebright-com:
     url: https://www.surebright.com/
