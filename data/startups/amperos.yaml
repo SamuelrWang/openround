@@ -17,6 +17,7 @@ stage: Series A
 total_raised_usd_m: 21
 links:
   website: https://www.amperos.com/
+  careers: https://www.amperos.com/about#careers
   x: https://x.com/amperoshealth
   linkedin: https://www.linkedin.com/company/amperos-health
 last_verified: 2026-11-17
@@ -31,8 +32,11 @@ review:
   - "note: Founded year and HQ not found on opened pages. (https://news.google.com/rss/search?q=Amperos+Health+founder)"
   - "note: Seed $4.2M 2025-06 (Uncork, Neo, Nebular); Series A $16M 2026-04 led by Bessemer. (https://pulse2.com/amperos-health-16-million-series-a-funds-ai-driven-denial-management-platform-launch/)"
   - "note: Founding year, HQ and co-founders from search-result profiles; a different source dates Series A to June 2025, treated as an error. (https://yespress.io/amperos.md)"
+  - "note: No valuation stated; total raised not stated on the Series A page. Seed page names no lead; strategic angels (OpenAI, Twilio, Stripe staff) unnamed. (https://pulse2.com/amperos-health-4-2-million-seed-funding-raised-for-ai-biller-platform) (2026-12-02 max-enrich)"
+  - "note: no public source found for: a job board (amperos.com/about has a #careers anchor only), headcount (2026-12-02 max-enrich)"
 field_sources:
   description: amperos-com
+  links.careers: amperos-com
   links.x: amperos-com
   links.linkedin: amperos-com
   founded: yespress-io-search-snippet
@@ -65,7 +69,43 @@ rounds:
       - neo
     source: pulse-2-0-2026-04
     confidence: medium
+  - round: Seed
+    date: 2025-06-11
+    amount_usd_m: 4.2
+    leads: []
+    investors:
+      - uncork-capital
+      - neo
+      - nebular
+    source: pulse2-2025-06
+    confidence: medium
+press:
+  - date: 2026-04-22
+    headline: "Amperos Health: $16 Million Series A Funds AI-Driven Denial Management Platform Launch"
+    outlet: Pulse 2.0
+    url: https://pulse2.com/amperos-health-16-million-series-a-funds-ai-driven-denial-management-platform-launch/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-04
+    headline: Amperos Health Raises $16M to Automate Insurance Denial Management for Healthcare Providers
+    outlet: AlleyWatch
+    url: https://alleywatch.com/2026/04/amperos-health-healthcare-billing-denial-revenue-cycle-insurance-claims-recovery-rcm-automation-michal-miernowski/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-07-03
+    headline: Amperos Health Launches Amanda, the World's First AI Biller for Healthcare Denials and Collections
+    outlet: Healthcare IT Today
+    url: https://www.healthcareittoday.com/2025/07/03/amperos-health-launches-amanda-the-worlds-first-ai-biller-for-healthcare-denials-and-collections/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  pulse2-2025-06:
+    url: https://pulse2.com/amperos-health-4-2-million-seed-funding-raised-for-ai-biller-platform
+    title: "Amperos Health: $4.2 Million Seed Funding Raised"
+    publisher: Pulse 2.0
+    kind: press
+    published: 2025-06-11
+    retrieved: 2026-12-02
   amperos-com:
     url: https://www.amperos.com/
     title: Amperos — one-liner source

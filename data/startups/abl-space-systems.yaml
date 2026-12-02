@@ -37,6 +37,10 @@ review:
   - "note: Wikipedia says the company was renamed from ABL Space Systems to Long Wall in February 2025 and refocused on missile defense and hypersonic test vehicles; company site still uses the ABL name. Check status/name. (https://en.wikipedia.org/wiki/ABL_Space_Systems)"
   - "note: Wikipedia gives HQ as Long Beach, California; ablspacesystems.com footer says El Segundo. (https://en.wikipedia.org/wiki/ABL_Space_Systems)"
   - "note: Valuation $2.4B stated for Oct 2021 Series B extension; latest priced round found, pre/post not stated. (https://www.satellitetoday.com/finance/2021/10/27/abl-space-systems-nearly-doubles-valuation-after-closing-additional-series-b-funding/)"
+  - "note: 2020-08-03 round: release does not name the round and says it closed March 31; $49M financing within the $90M headline (rest = DoD contracts), round type left Other (https://prnewswire.com/news-releases/abl-space-systems-begins-rs1-stage-testing-and-reaches-90mm-in-funding-301104539.html) (2026-12-02 max-enrich)"
+  - "note: Aviation Week (2025-02-20) says ABL rebranded as Long Wall (missile defense); Built In headcount 52 is listed under the Long Wall name, HQ Long Beach; company site still uses the ABL name. Name/status needs a check. (https://aviationweek.com/defense/missile-defense-weapons/abl-space-systems-rebrands-long-wall-shift-missile-defense) (2026-12-02 max-enrich)"
+  - "note: 2021-10 Series B expansion page names T. Rowe Price and Fidelity funds as participating existing investors, no lead (2026-12-02 max-enrich)"
+  - "note: no public source found for: linkedin (ablspacesystems.com has no LinkedIn link) (2026-12-02 max-enrich)"
 field_sources:
   total_raised_usd_m: via-satellite-2021-10
   description: ablspacesystems-com
@@ -61,7 +65,9 @@ rounds:
     date: 2021-10-27
     amount_usd_m: 200
     leads: []
-    investors: []
+    investors:
+      - t-rowe-price-associates
+      - fidelity-management-research
     source: via-satellite-2021-10
     confidence: medium
   - round: Series B
@@ -73,7 +79,49 @@ rounds:
       - fidelity-management-research
     source: via-satellite-2021-03
     confidence: medium
+  - round: Other
+    date: 2020-08-03
+    amount_usd_m: 49
+    leads:
+      - venrock
+    investors:
+      - new-science-ventures
+      - lynett-capital
+      - lockheed-martin-ventures
+    source: prnewswire-2020-08
+    confidence: high
+headcount:
+  - date: 2026-12-02
+    count: 52
+    source: builtin-long-wall
+    confidence: medium
+press:
+  - date: 2025-02-20
+    headline: ABL Space Systems Rebrands As Long Wall In Shift To Missile Defense
+    outlet: Aviation Week
+    url: https://aviationweek.com/defense/missile-defense-weapons/abl-space-systems-rebrands-long-wall-shift-missile-defense
+    type: news
+    retrieved: 2026-12-02
+  - date: 2023-09-18
+    headline: ABL selected for tactically responsive launch demonstration
+    outlet: ABL Space Systems
+    url: https://ablspacesystems.com/news/abl-selected-tactically-responsive-launch-demo/
+    type: press
+    retrieved: 2026-12-02
 sources:
+  prnewswire-2020-08:
+    url: https://prnewswire.com/news-releases/abl-space-systems-begins-rs1-stage-testing-and-reaches-90mm-in-funding-301104539.html
+    title: ABL Space Systems begins RS1 stage testing and reaches $90mm in funding
+    publisher: PR Newswire
+    kind: company
+    published: 2020-08-03
+    retrieved: 2026-12-02
+  builtin-long-wall:
+    url: https://builtin.com/company/long-wall
+    title: Long Wall - Built In
+    publisher: Built In
+    kind: database
+    retrieved: 2026-12-02
   ablspacesystems-com:
     url: https://ablspacesystems.com/
     title: ABL Space Systems — one-liner source
