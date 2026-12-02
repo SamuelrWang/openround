@@ -24,6 +24,7 @@ links:
   x: https://x.com/arva_ai
   linkedin: https://www.linkedin.com/company/arva-ai/
   github: https://github.com/Arva-AI
+  careers: https://arva.ai/careers
 last_verified: 2026-11-17
 source: arva-ai
 confidence: high
@@ -33,6 +34,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "note: duplicate round removed: 'Other' $20M 2026-11-17 (cited the YC page) was the same raise as the Series A $20M of the same date; Series A kept (Axios Pro source, FF News confirms). Valuation/total not stated. (https://ffnews.com/news/arva-ai-raises-20m-series-a-to-build-the-ai-models-and-infrastructure-banks-trus-b5c96418)"
+  - "alt: seed lead = google (YC page); FStech names Gradient Ventures (Google's early-stage AI fund) as lead, used (https://fstech.co.uk/fst/Google_ai_fund_leads_3m_funding_round_in_arva_ai.php)"
   - "note: Seed/Google-led and $20M details come from a snippet on the YC page; round type of $20M unstated. (https://www.ycombinator.com/companies/arva-ai)"
   - "note: TipRanks total of $20M counts only the Series A; a $3M seed (Jan 2025) also exists, so total may be $23M. Gemini's $1.8M secondary valuation estimate dropped. (https://tipranks.com/private-companies/arva-ai)"
   - "note: Valuation and total raised not stated in the article. (https://ffnews.com/news/arva-ai-raises-20m-series-a-to-build-the-ai-models-and-infrastructure-banks-trus-b5c96418)"
@@ -43,6 +46,7 @@ field_sources:
   links.x: y-combinator
   links.linkedin: y-combinator
   links.github: y-combinator
+  links.careers: arva-ai
   total_raised_usd_m: tipranks
 people:
   - person: rhim-shah
@@ -56,13 +60,6 @@ people:
     source: y-combinator
     confidence: medium
 rounds:
-  - round: Other
-    date: 2026-11-17
-    amount_usd_m: 20
-    leads: []
-    investors: []
-    source: y-combinator
-    confidence: medium
   - round: Series A
     date: 2026-11-17
     amount_usd_m: 20
@@ -74,12 +71,15 @@ rounds:
     source: axios-pro-2026-11
     confidence: medium
   - round: Seed
-    date: 2025-01
+    date: 2025-01-16
     amount_usd_m: 3
     leads:
-      - google
-    investors: []
-    source: y-combinator
+      - gradient-ventures
+    investors:
+      - y-combinator
+      - amino-capital
+      - olive-tree-capital
+    source: fstech-2025-01
     confidence: medium
 programs:
   - program: y-combinator
@@ -92,7 +92,27 @@ headcount:
     count: 20
     source: y-combinator
     confidence: high
+press:
+  - date: 2026-11-18
+    headline: "Arva AI Raises $20 Million To Automate Critical Banking Operations"
+    outlet: Pulse 2.0
+    url: https://pulse2.com/arva-ai-raises-20-million-to-automate-critical-banking-operations/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-11-17
+    headline: "Arva AI Secures $20M Series A to Automate Critical Banking Decisions with Proprietary AI Models"
+    outlet: FF News
+    url: https://ffnews.com/news/arva-ai-raises-20m-series-a-to-build-the-ai-models-and-infrastructure-banks-trus-b5c96418
+    type: news
+    retrieved: 2026-12-02
 sources:
+  fstech-2025-01:
+    url: https://fstech.co.uk/fst/Google_ai_fund_leads_3m_funding_round_in_arva_ai.php
+    title: Google AI fund leads $3m funding round in Arva AI
+    publisher: FStech
+    kind: press
+    published: 2025-01-16
+    retrieved: 2026-12-02
   arva-ai:
     url: https://arva.ai/
     title: Arva AI — one-liner source

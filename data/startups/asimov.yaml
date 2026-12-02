@@ -42,6 +42,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - one_liner_truncated
+  - "note: Series A date is not on any opened page (Asimov page undated); search snippets (unopened) give 2021-08 (CB Insights) vs Dec 2019 (Dealroom); left as year 2021. Series B date 2023-01-05 confirmed on the company page, which also says Seed led by a16z and Series A $25M led by Horizons Ventures. (https://www.asimov.com/news/asimov-raises-200-million-to-advance-therapeutics-design-and-manufacturing-with-synthetic-biology)"
+  - "note: Series B investors Fidelity Management & Research Company, KDT, Casdin Capital, Pillar, a16z, Horizons Ventures added from the company page; staged 'KDT' and 'Pillar' mapped via aliases to kdt-ventures and pillar-vc. (https://www.asimov.com/news/asimov-raises-200-million-to-advance-therapeutics-design-and-manufacturing-with-synthetic-biology)"
   - "note: Series A year and Series B date from snippet; Nanalyze says Series A led by a16z, conflicts with Asimov page (Horizons). Used company page. (https://www.nanalyze.com/?p=67943)"
   - "note: CB Insights reports $204.7M total (https://www.cbinsights.com/company/asimov/financials)"
   - "note: Company announced $200M raise Jan 2023; Multiples.vc lists it as $175M Series B (https://www.asimov.com/news/asimov-raises-200-million-to-advance-therapeutics-design-and-manufacturing-with-synthetic-biology)"
@@ -81,14 +83,19 @@ people:
     confidence: high
 rounds:
   - round: Series B
-    date: 2023-01
+    date: 2023-01-05
     amount_usd_m: 175
     leads:
       - cpp-investments
     investors:
       - andreessen-horowitz
+      - fidelity-management-research-company
+      - kdt-ventures
+      - casdin-capital
+      - pillar-vc
+      - horizons-ventures
     source: asimov-2021
-    confidence: medium
+    confidence: high
   - round: Series A
     date: "2021"
     amount_usd_m: 25
@@ -105,6 +112,24 @@ rounds:
     investors: []
     source: techcrunch-2017-12
     confidence: medium
+headcount:
+  - date: 2023-01-05
+    count: 70
+    source: asimov-2021
+    confidence: high
+press:
+  - date: 2024-07-30
+    headline: "Asimov introduces its AI-driven 4th generation CHO Edge System with increased titer guarantee"
+    outlet: Asimov
+    url: https://www.asimov.com/news/asimov-introduces-its-ai-driven-4th-generation-cho-edge-system-with-increased-titer-guarantee
+    type: press
+    retrieved: 2026-12-02
+  - date: 2023-01-05
+    headline: "Asimov Raises $200 Million to Advance Therapeutics Design and Manufacturing with Synthetic Biology"
+    outlet: Asimov
+    url: https://asimov.com/news/asimov-raises-200-million-to-advance-therapeutics-design-and-manufacturing-with-synthetic-biology
+    type: press
+    retrieved: 2026-12-02
 sources:
   asimov-com:
     url: https://www.asimov.com/
@@ -130,7 +155,7 @@ sources:
     title: Asimov Raises $200 Million to Advance Therapeutics Design and Manufacturing
     publisher: Asimov
     kind: company
-    published: "2021"
+    published: 2023-01-05
     retrieved: 2026-11-18
   multiples-vc:
     url: https://multiples.vc/private-comps/asimov

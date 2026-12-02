@@ -37,7 +37,9 @@ found_via:
     url: https://www.bvp.com/portfolio
     retrieved: 2026-11-17
 review:
-  - "note: Series B $20M (Oct 30 2025, WebWire/Crunchbase News headlines; TCV lead per search summary) not opened; not recorded. (https://www.webwire.com/ViewPressRel.asp?aId=360331)"
+  - "note: Series B $20M (2025-10-30) now recorded from opened Crunchbase News page; 25 practicing dentists invested as angels (unnamed). (https://news.crunchbase.com/venture/dental-saas-provider-archy-raises-seriesb)"
+  - "note: A $10M 2022 round appears only as an Axios Pro headline (paywalled, not opened), not recorded. (https://www.axios.com/pro/fintech-deals/2022/11/07/archy-10m)"
+  - "note: no public source found for: x (2026-12-02 max-enrich)"
   - "note: Valuation not disclosed (Pulse 2.0). (https://pulse2.com/archy-raises-50-million-series-c-to-expand-ai-platform-for-dental-practices/)"
   - "note: Founded year not on opened company pages. Search snippet (unopened) says 2021, San Jose; CB Insights has a Founded Year page. (https://www.cbinsights.com/company/archy-1)"
   - "note: Other source names Kolin as CTO and only Rat and Kolin as founders. (https://www.drbicuspid.com/dental-business/industry-updates/article/15771010/archy-raises-20m-in-funding)"
@@ -78,6 +80,17 @@ rounds:
       - alven-2
     source: webwire-2026-09
     confidence: medium
+  - round: Series B
+    date: 2025-10-30
+    amount_usd_m: 20
+    leads:
+      - tcv
+    investors:
+      - bessemer-venture-partners
+      - crv
+      - entree-capital
+    source: crunchbase-news-2025-10
+    confidence: high
   - round: Series A
     date: 2024-11-05
     amount_usd_m: 15
@@ -90,7 +103,38 @@ rounds:
       - 20vc-growth
     source: pulse-2-0-2024-11
     confidence: medium
+headcount:
+  - date: 2025-10-30
+    count: 57
+    source: crunchbase-news-2025-10
+    confidence: high
+press:
+  - date: 2025-10-30
+    headline: "Exclusive: Founded By Uber Alumni, Archy Raises $20M To Put Dental Practices 'On Autopilot'"
+    outlet: Crunchbase News
+    url: https://news.crunchbase.com/venture/dental-saas-provider-archy-raises-seriesb
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-10-30
+    headline: "Archy funding hits $20M to kill the dental server closet"
+    outlet: StartupHub.ai
+    url: https://www.startuphub.ai/news/archy-funding-hits-20m-to-kill-the-dental-server-closet
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-10
+    headline: "Archy Raises $20 Million in Series B"
+    outlet: The SaaS News
+    url: https://www.thesaasnews.com/news/archy-raises-20-million-in-series-b/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  crunchbase-news-2025-10:
+    url: https://news.crunchbase.com/venture/dental-saas-provider-archy-raises-seriesb
+    title: Dental SaaS provider Archy raises Series B
+    publisher: Crunchbase News
+    kind: press
+    published: 2025-10-30
+    retrieved: 2026-12-02
   archy-com:
     url: https://www.archy.com/
     title: Archy — one-liner source
