@@ -23,6 +23,7 @@ links:
   website: https://www.sully.ai/
   x: https://x.com/sullyai
   linkedin: https://www.linkedin.com/company/97853441/
+  careers: https://www.sully.ai/join-us
 last_verified: 2026-11-17
 source: sully-ai
 confidence: high
@@ -32,6 +33,10 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "alt: round label = Seed (existing record, dealroom; company page sully.ai/funding-round calls it a seed round but had no body text when opened; Phaze Ventures, an investor, labels it Series A) (https://dealroom.co/companies/sully-ai/)"
+  - "note: Round relabelled Series A and dated 2025-01-22 per the Phaze Ventures post: $22M led by Amity Ventures; participants Phaze, YC, SemperVirens, LifeX. Existing source was Dealroom (database, not recognised press). (https://phazeventures.com/sully-ai-closes-series-a)"
+  - "note: no page opened states total raised or valuation (2026-12-02 max-enrich). (https://www.sully.ai/funding-round)"
+  - "note: no public source found for: press (no dated third-party article opened) (2026-12-02 max-enrich)"
   - "note: No funding round found in Google News RSS (results unrelated). (https://news.google.com/rss/search?q=Sully.ai+raises)"
   - "note: Existing record used YC batch S21 year 2021; YC page states founded 2023. (https://www.ycombinator.com/companies/sully)"
   - "note: Company page calls it a seed round led by Amity; databases label it Series A (CB Insights $21.83M on 2025-01-24, total $34.88M). Valuation conflicts: Dealroom $87M, PremierAlts $75M, Dealroom range $100-250M. (https://www.sully.ai/funding-round)"
@@ -41,6 +46,7 @@ field_sources:
   hq: y-combinator
   links.x: y-combinator
   links.linkedin: y-combinator
+  links.careers: sully-join-us
   valuation_usd_m: dealroom
 people:
   - person: ahmed-omar
@@ -49,8 +55,8 @@ people:
     source: y-combinator
     confidence: medium
 rounds:
-  - round: Seed
-    date: 2025-01
+  - round: Series A
+    date: 2025-01-22
     amount_usd_m: 22
     leads:
       - amity-ventures
@@ -58,8 +64,11 @@ rounds:
       - beyond-capital
       - lifex-ventures
       - inertia-ventures
-    source: dealroom
-    confidence: medium
+      - phaze-ventures
+      - y-combinator
+      - sempervirens
+    source: phaze-ventures-sully
+    confidence: high
 programs:
   - program: y-combinator
     batch: S21
@@ -72,6 +81,19 @@ headcount:
     source: y-combinator
     confidence: high
 sources:
+  phaze-ventures-sully:
+    url: https://phazeventures.com/sully-ai-closes-series-a
+    title: Sully.ai Closes Series A to Scale AI Medical Employees
+    publisher: Phaze Ventures
+    kind: company
+    published: 2025-01-22
+    retrieved: 2026-12-02
+  sully-join-us:
+    url: https://www.sully.ai/join-us
+    title: https://www.sully.ai/join-us
+    publisher: Sully
+    kind: company
+    retrieved: 2026-12-02
   sully-ai:
     url: https://www.sully.ai/
     title: Sully — one-liner source

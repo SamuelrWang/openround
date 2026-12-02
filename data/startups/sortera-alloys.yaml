@@ -39,6 +39,11 @@ review:
   - "note: A $30.5M round exists (PR Newswire) but its date was not seen. (https://prnewswire.com/news-releases/sortera-technologies-closes-30-5-million-in-new-funding-to-fully-commercialize-its-state-of-the-art-upcycling-facility-301913220.html)"
   - "note: Forge lists Series C-3 post-money valuation, Apr 2026; secondary-market estimate, no second source (https://forgeglobal.com/sortera-alloys_stock)"
   - "note: Company renamed Sortera Technologies per CB Insights (https://www.cbinsights.com/company/sortera-technologies/financials)"
+  - "note: Series C date set to 2023-08-30 per the PR Newswire release (existing was 2023-08-31, citybiz). (https://prnewswire.com/news-releases/sortera-technologies-closes-30-5-million-in-new-funding-to-fully-commercialize-its-state-of-the-art-upcycling-facility-301913220.html)"
+  - "note: Nov 2025 round re-sourced to ESG Today (names leads and participants); Trinity Capital supplied equipment financing, not equity, per the article. Equity/debt split not stated there. (https://www.esgtoday.com/sortera-raises-45-million-to-scale-ai-powered-metal-recycling-capacity/)"
+  - "note: Series C participant 'Mineral Resources Group, part of Mitsubishi Corporation's Business Incubation Unit' mapped to mitsubishi-corporation. (https://prnewswire.com/news-releases/sortera-technologies-closes-30-5-million-in-new-funding-to-fully-commercialize-its-state-of-the-art-upcycling-facility-301913220.html)"
+  - "note: total_raised/valuation not re-stated by any page opened in the 2026-12-02 enrich; existing total and Forge valuation left as is. (https://www.esgtoday.com/sortera-raises-45-million-to-scale-ai-powered-metal-recycling-capacity/)"
+  - "note: no public source found for: headcount (2026-12-02 max-enrich)"
 field_sources:
   description: sorteratechnologies-com
   links.careers: sorteratechnologies-com
@@ -68,23 +73,56 @@ rounds:
   - round: Other
     date: 2025-11-20
     amount_usd_m: 45
-    leads: []
-    investors:
+    leads:
       - t-rowe-price-associates
       - vxi-capital
+    investors:
       - yamaha-motor-ventures
       - overlay-capital
       - trinity-capital
-    source: canary-media-2025-11
+    source: esg-today-2025-11
     confidence: medium
   - round: Series C
-    date: 2023-08-31
+    date: 2023-08-30
     amount_usd_m: 30.5
-    leads: []
-    investors: []
-    source: citybiz-2023-08
-    confidence: medium
+    leads:
+      - ra-capital-management-planetary-health
+    investors:
+      - t-rowe-price-associates
+      - mitsubishi-corporation
+      - macquarie-gig-energy-transition-solutions
+      - assembly-ventures
+      - breakthrough-energy-ventures
+      - chrysalix
+    source: prnewswire-2023-08
+    confidence: high
+press:
+  - date: 2025-11-25
+    headline: Sortera Raises $45 Million to Scale AI-Powered Metal Recycling Capacity
+    outlet: ESG Today
+    url: https://www.esgtoday.com/sortera-raises-45-million-to-scale-ai-powered-metal-recycling-capacity/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-11-20
+    headline: Sortera raises $45M for recycling tech as US demands low-carbon aluminum
+    outlet: Canary Media
+    url: https://canarymedia.com/articles/clean-aluminum/aluminum-recycler-sortera-funding-ai
+    type: news
+    retrieved: 2026-12-02
+  - date: 2023-08-30
+    headline: Sortera Technologies Closes $30.5 Million in New Funding to Fully Commercialize Its State-of-the-Art Upcycling Facility
+    outlet: PR Newswire
+    url: https://prnewswire.com/news-releases/sortera-technologies-closes-30-5-million-in-new-funding-to-fully-commercialize-its-state-of-the-art-upcycling-facility-301913220.html
+    type: press
+    retrieved: 2026-12-02
 sources:
+  prnewswire-2023-08:
+    url: https://prnewswire.com/news-releases/sortera-technologies-closes-30-5-million-in-new-funding-to-fully-commercialize-its-state-of-the-art-upcycling-facility-301913220.html
+    title: Sortera Technologies Closes $30.5 Million in New Funding to Fully Commercialize Its State-of-the-Art Upcycling Facility
+    publisher: PR Newswire
+    kind: company
+    published: 2023-08-30
+    retrieved: 2026-12-02
   sorteratechnologies-com:
     url: https://www.sorteratechnologies.com/
     title: Sortera Alloys — one-liner source
