@@ -43,6 +43,12 @@ review:
   - "note: Search snippet: GBP 6m led by General Catalyst at a GBP 45m valuation (basis not stated, so omitted); USD amount not given. Date July 2022 inferred from uktech.news URL slug 20220725. (https://www.uktech.news/medtech/lottie-care-home-funding-20220725)"
   - "note: Bridgehead Communications gives founding year 2019; Deloitte Fast 50 says August 2021. (https://www.bridgeheadcommunications.com/caretech-index/lottie)"
   - "note: Valuation $84M is a Dealroom estimate (Lottie declined to share). Jul 2022: GBP 6.125M led by General Catalyst at GBP 45M valuation; Dealroom lists $7.9M. Seed GBP 2.5M (Kindred) has no USD figure. 2023-01 round amount unconfirmed. (https://caring-times.co.uk/?p=33809)"
+  - "note: removed duplicate Series A 2023-01 (accel.com, no amount): same round as the Series A 2023-10 $21M. (https://tech.eu/2023/10/09/accel-leads-21m-funding-round-for-uk-based-eldercare-platform-lottie/)"
+  - "note: Kindred is named as a backer in the Series A article but not stated to have joined that round; removed from the Series A investors. (https://tech.eu/2023/10/09/accel-leads-21m-funding-round-for-uk-based-eldercare-platform-lottie/)"
+  - "note: 2022-07 round relabelled Seed (seed extension, date 2022-07-25): Tech.eu says EUR 7M (GBP 6.125M per BusinessCloud https://businesscloud.co.uk/news/care-comparison-website-lottie-scoops-6m/), no USD figure on the page; USD 7.9 kept from Dealroom as round source. Valuation EUR 52M+ / GBP 45M, basis not stated. (https://tech.eu/2022/07/25/reimaging-elderly-care-search-in-uk-lottie-scores-eur7-million-to-reach-valuation-of-over-eur52-million)"
+  - "note: Seed 2022-02-16 is GBP 2.5M, no USD figure on the page so no amount; page does not label it seed (per BusinessCloud the GBP 2.5M seed closed Jan 2022). Angels added from the page: Tom Blomfield (described as Monzo founder; created as tom-blomfield-2 because the existing tom-blomfield file is a GoCardless co-founder not tied to this page) and Victoria van Lennep. (https://tech.eu/2022/02/16/zoopla-ex-airbnb-angels-and-monzo-founder-back-lottie-with-ps25-million-to-solve-elderly-care-market-crisis/)"
+  - "note: Existing valuation 84 not found on any opened page; opened pages state EUR 52M+/GBP 45M for Jul 2022 only. (https://tech.eu/2022/07/25/reimaging-elderly-care-search-in-uk-lottie-scores-eur7-million-to-reach-valuation-of-over-eur52-million)"
+  - "note: lottie.org returned 429 on first fetch; not retried. no public source found for: x, linkedin, careers, headcount, press (2026-12-02 max-enrich)"
 field_sources:
   description: accel
   founded: tech-eu-2022-02
@@ -68,17 +74,10 @@ rounds:
       - accel
     investors:
       - general-catalyst
-      - kindred-2
     source: tech-eu-2023-10
     confidence: high
-  - round: Series A
-    date: 2023-01
-    leads: []
-    investors: []
-    source: accel-com
-    confidence: medium
-  - round: Other
-    date: 2022-07
+  - round: Seed
+    date: 2022-07-25
     leads:
       - general-catalyst
     investors: []
@@ -92,8 +91,10 @@ rounds:
     investors:
       - david-wascha
       - caroline-hudack
+      - tom-blomfield-2
+      - victoria-van-lennep
     source: tech-eu-2022-02
-    confidence: medium
+    confidence: high
 sources:
   accel-com:
     url: https://accel.com/companies/lottie

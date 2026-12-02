@@ -36,6 +36,10 @@ review:
   - "note: No founded year found on company site or snippets; earliest coverage Nov 2022 (Archinect). (https://news.google.com/rss/search?q=Samara+ADU+founders)"
   - "note: Series B lead per search snippet of The Real Deal article; one profile says $75M+ total. (https://therealdeal.com/la/2025/09/19/airbnb-spinoff-samara-raises-34-million-as-adu-demand-booms)"
   - "note: Company says founded 2016 as an Airbnb research team; secondary profiles give 2022 as independent spin-out. (https://yespress.io/samara)"
+  - "note: re-sourced Series B to the company release (GlobeNewswire, dated 2025-09-17); The Real Deal dated it 2025-09-19. Release lists no participants; boilerplate says backed by Airbnb, Thrive Capital, 8VC. Removed duplicate Other 2025-09-17 $34M (Axios) and Other 2023-10-30 $41M (Fortune) rounds: Google News links only, same raises as the Series B and Series A. (https://rss.globenewswire.com/news-release/2025/09/17/3151768/0/en/Samara-Announces-34-Million-Series-B-to-Accelerate-Housing-Production.html)"
+  - "note: Release: over $100M project value in California in the last 12 months; second facility adds 200,000 sq ft to existing 150,000 sq ft; projects in 45 cities. Total raised not stated on any opened page (75 in data is a CB Insights figure); valuation not stated. (https://rss.globenewswire.com/news-release/2025/09/17/3151768/0/en/Samara-Announces-34-Million-Series-B-to-Accelerate-Housing-Production.html)"
+  - "note: samara.com has no X/LinkedIn/careers links. Search snippets say Joe Gebbia co-founded (already recorded from the company release). (https://www.samara.com/)"
+  - "note: no public source found for: x, linkedin, careers, headcount (2026-12-02 max-enrich)"
 field_sources:
   description: samara-com
   hq: samara-2023-10
@@ -50,31 +54,17 @@ people:
   - person: mike-mcnamara
     role: Co-founder; CEO
     founder: true
-    source: yespress
-    confidence: medium
+    source: globenewswire-2025-09
+    confidence: high
 rounds:
   - round: Series B
-    date: 2025-09-19
+    date: 2025-09-17
     amount_usd_m: 34
     leads:
       - thrive-capital
     investors: []
-    source: the-real-deal-2025-09
-    confidence: medium
-  - round: Other
-    date: 2025-09-17
-    amount_usd_m: 34
-    leads: []
-    investors: []
-    source: axios-2025-09
-    confidence: medium
-  - round: Other
-    date: 2023-10-30
-    amount_usd_m: 41
-    leads: []
-    investors: []
-    source: fortune-2023-10
-    confidence: medium
+    source: globenewswire-2025-09
+    confidence: high
   - round: Series A
     date: 2023-10-30
     amount_usd_m: 41
@@ -91,6 +81,13 @@ rounds:
       - nate-blecharczyk
     source: samara-2023-10
     confidence: high
+press:
+  - date: 2025-09-17
+    headline: "Samara Announces $34 Million Series B to Accelerate Housing Production"
+    outlet: GlobeNewswire
+    url: https://rss.globenewswire.com/news-release/2025/09/17/3151768/0/en/Samara-Announces-34-Million-Series-B-to-Accelerate-Housing-Production.html
+    type: press
+    retrieved: 2026-12-02
 sources:
   samara-com:
     url: https://www.samara.com/
@@ -98,20 +95,13 @@ sources:
     publisher: samara.com
     kind: company
     retrieved: 2026-11-18
-  axios-2025-09:
-    url: https://news.google.com/rss/articles/CBMiaEFVX3lxTFA5WVEtSnQ1ZkJTb21aS1VZU0pTeUFhM3JEd3FLdGxaZ0FFbVI2Wjg0V3YxYS1QTjRqdzRkLVVRXzduaDZFcTBSZTNfcGxXRVdPM19Tb3RsdzNOZHdRQzlVRnJsWDBlOVpN?oc=5
-    title: Tiny homes maker Samara raises $34 million
-    publisher: Axios
-    kind: press
+  globenewswire-2025-09:
+    url: https://rss.globenewswire.com/news-release/2025/09/17/3151768/0/en/Samara-Announces-34-Million-Series-B-to-Accelerate-Housing-Production.html
+    title: Samara Announces $34 Million Series B to Accelerate Housing Production
+    publisher: GlobeNewswire (Samara)
+    kind: company
     published: 2025-09-17
-    retrieved: 2026-11-18
-  fortune-2023-10:
-    url: https://news.google.com/rss/articles/CBMitwFBVV95cUxOSmctbWNSOWs2Q0NDSmVvMlMwYUl0QW92RkRkWWR0UWkwcGlCU3dQZUFMUWFwLXBacTlKeXdOUW1KUHpaUHNLNXBacUs1aUdVTFRkeHVic3pwWWlCeW5FQi1IZW55TmxQVkRpZlZUU0gzQ3dibnV2NkRBZUtjSm5HOHVOMnQ3dzF4OThXMEFsWjhUZXhwUEtLRk1hY1ZXSTBGUm9HcDZ4dW1MeXNiZXBSUUxkS3V1R2M?oc=5
-    title: Airbnb cofounder Joe Gebbia raises $41M for his startup building tiny homes
-    publisher: Fortune
-    kind: press
-    published: 2023-10-30
-    retrieved: 2026-11-18
+    retrieved: 2026-12-02
   samara-2023-10:
     url: https://www.samara.com/news/samara-raises-41-million-to-bring-high-quality-adus-to-every-backyard-in-california-and-beyond
     title: https://www.samara.com/news/samara-raises-41-million-to-bring-high-quality-adus-to-every-backyard-in-california-and-beyond

@@ -22,6 +22,7 @@ valuation_usd_m: 2000
 total_raised_usd_m: 136
 links:
   website: https://www.northwoodspace.io/
+  careers: https://www.northwoodspace.io/careers
 ats:
   type: ashby
   board: northwoodspace
@@ -44,7 +45,13 @@ review:
   - "note: Total raised: CB Insights $136.3M, other tracker $142M; used Crunchbase News figure. (https://www.cbinsights.com/company/northwood-space/financials)"
   - "note: Founded year conflict: search results say 2022, 2023, or stealth exit early 2024; no single page URL per year, not recorded. Payload correction says moved from El Segundo to Torrance. (https://payloadspace.com/?p=21567)"
   - "note: Series C $375M at $2B post-money (Nov 2026), co-led by a16z and DFJ Growth; round not yet in data. (https://fourweekmba.com/ai-northwood-space-raises-375m-at-2b-in-a16z-co-led-round/)"
+  - "note: removed duplicate Series A '2025' (TechCrunch 2026-01, no investors): same round as Series A 2025-04-22 $30M. (https://www.satellitetoday.com/finance/2025/04/22/northwood-space-raises-30m-series-a-to-disrupt-satellite-ground-stations)"
+  - "note: valuation $2B (2000) is not stated on the opened Series B pages (Crunchbase News and TechCrunch say not disclosed); a 'fourweekmba' snippet cites $2B at the later $375M round, not opened. TechCrunch 2026-11-02 headline reads 'Northwood Space raises $375M Series C at a $2B valuation from a16z and DFJ Growth' (https://techcrunch.com/2026/11/02/northwood-space-raises-375m-series-c-at-a-2b-valuation-from-a16z-and-dfj-growth/)"
+  - "note: Seed 2024-02: page does not name seed investors or close date; Feb 2024 = stealth exit. (https://www.satellitetoday.com/finance/2025/04/22/northwood-space-raises-30m-series-a-to-disrupt-satellite-ground-stations)"
+  - "note: Fortune says co-founded in 2022 (file founded 2023); Series C $375M at $2B per TechCrunch 2026-11-02. Company press page also lists Bloomberg 2026-11-02 and Sourcery 2026-08-31 (not opened). No X/LinkedIn on site. no public source found for: x, linkedin, headcount (2026-12-02 max-enrich) (https://fortune.com/2026/08/06/northwood-spaces-bridgit-mendler-on-the-next-chapter-for-space-startups/)"
+  - "note: Series A angels Aabid Razvi, Evan Loomis, Adrian Aoun added as new person files (evan-loomis-2, adrian-aoun-2) because the existing evan-loomis and adrian-aoun files describe founders of other companies not tied to this page. (https://www.satellitetoday.com/finance/2025/04/22/northwood-space-raises-30m-series-a-to-disrupt-satellite-ground-stations)"
 field_sources:
+  links.careers: northwoodspace-io
   description: via-satellite
   founded: crunchbase-news-2026-01
   total_raised_usd_m: crunchbase-news-2026-01
@@ -98,15 +105,11 @@ rounds:
       - balerion-space-ventures
       - banter-capital
       - long-journey-ventures
+      - aabid-razvi
+      - evan-loomis-2
+      - adrian-aoun-2
     source: via-satellite
     confidence: high
-  - round: Series A
-    date: "2025"
-    amount_usd_m: 30
-    leads: []
-    investors: []
-    source: techcrunch-2026-01
-    confidence: medium
   - round: Seed
     date: 2024-02
     amount_usd_m: 6.3
@@ -114,6 +117,19 @@ rounds:
     investors: []
     source: via-satellite
     confidence: high
+press:
+  - date: 2026-11-02
+    headline: Northwood Space raises $375M Series C at a $2B valuation from a16z and DFJ Growth
+    outlet: TechCrunch
+    url: https://techcrunch.com/2026/11/02/northwood-space-raises-375m-series-c-at-a-2b-valuation-from-a16z-and-dfj-growth/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-08-06
+    headline: Northwood Space's Bridgit Mendler on the next chapter for space startups
+    outlet: Fortune
+    url: https://fortune.com/2026/08/06/northwood-spaces-bridgit-mendler-on-the-next-chapter-for-space-startups/
+    type: feature
+    retrieved: 2026-12-02
 sources:
   northwoodspace-io:
     url: https://www.northwoodspace.io/
