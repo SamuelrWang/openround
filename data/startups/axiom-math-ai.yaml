@@ -40,8 +40,11 @@ review:
   - "note: Article does not label the round; Dealroom calls it a seed round. Article says the round 'values it at $300 million' without pre/post, so valuation not recorded. (https://dealroom.co/companies/axiom-math/)"
   - "note: Article is dated December 21, 2025 and says 'Founded in March' without a year; year 2025 inferred from article date."
   - "note: No page found stating a total; sources give $264M (sum of $64M seed + $200M Series A), a tracker $267M, Sacra $164M (outdated). Not entered. (https://crunchbase.com/organization/axiom-math-ai)"
+  - "note: Seed round was labelled Other; company funding page labels it Seed (October 2025, $64M, lead B Capital); SiliconANGLE says the round values the company at $300 million with no pre/post stated, not recorded (https://axiommath.ai/fundraising/)"
+  - "alt: Series A date = 2026-03-12 (https://menlovc.com/perspective/ai-will-write-all-the-code-mathematics-will-prove-it-works/); SiliconANGLE also dates it 2026-03-12; existing 2026-03-13 kept (https://siliconangle.com/2026/03/12/verifiable-ai-startup-axiom-raises-200m-prove-ai-generated-code-safe/)"
+  - "note: no public source found for: total raised (no opened page states a total; $264M only as a sum of the two rounds); employee count (2026-12-02 max-enrich)"
 field_sources:
-  valuation_usd_m: pulse-2-0-2026-03
+  valuation_usd_m: menlo-2026-03
   hq: forbes-argentina
   links.x: axiommath-ai
   links.linkedin: axiommath-ai
@@ -72,9 +75,11 @@ rounds:
       - b-capital
       - toyota-ventures
       - triatomic-capital
-    source: pulse-2-0-2026-03
-    confidence: medium
-  - round: Other
+    valuation_usd_m: 1600
+    valuation_basis: post
+    source: axiom-fundraising
+    confidence: high
+  - round: Seed
     date: 2025-10-02
     amount_usd_m: 64
     leads:
@@ -83,9 +88,36 @@ rounds:
       - greycroft
       - madrona
       - menlo-ventures
-    source: siliconangle-2025-10
-    confidence: medium
+    source: axiom-fundraising
+    confidence: high
+press:
+  - date: 2026-03-12
+    headline: "Verifiable AI startup Axiom raises $200M to prove AI-generated code is safe to use"
+    outlet: SiliconANGLE
+    url: https://siliconangle.com/2026/03/12/verifiable-ai-startup-axiom-raises-200m-prove-ai-generated-code-safe/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-10-02
+    headline: "AI startup Axiom gets $64M to develop new knowledge with advanced mathematics"
+    outlet: SiliconANGLE
+    url: https://siliconangle.com/2025/10/02/ai-startup-axiom-gets-64m-develop-new-knowledge-advanced-mathematics/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  axiom-fundraising:
+    url: https://axiommath.ai/fundraising/
+    title: Funding history
+    publisher: Axiom Math
+    kind: company
+    published: 2026-03
+    retrieved: 2026-12-02
+  menlo-2026-03:
+    url: https://menlovc.com/perspective/ai-will-write-all-the-code-mathematics-will-prove-it-works/
+    title: AI will write all the code. Mathematics will prove it works.
+    publisher: Menlo Ventures
+    kind: company
+    published: 2026-03-12
+    retrieved: 2026-12-02
   axiommath-ai:
     url: https://axiommath.ai/
     title: Axiom Math AI — one-liner source
