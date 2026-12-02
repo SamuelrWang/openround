@@ -22,6 +22,7 @@ valuation_usd_m: 1500
 total_raised_usd_m: 165
 links:
   website: https://www.upside.com/
+  careers: https://www.upside.com/about/careers
   x: https://twitter.com/upside
   linkedin: https://www.linkedin.com/company/upside/
   youtube: https://www.youtube.com/@upsideapp
@@ -55,10 +56,13 @@ review:
   - "note: Valuation $1.5B stated without pre/post; omitted. Snippet: $65M equity plus $100M debt financing from General Catalyst, existing investors Bessemer and Builders VC participating. (https://www.upside.com/newsroom/press-releases/upside-rebrands-as-upside-raises-165m-series-d-to-transform-brick-and-mortar-commerce)"
   - "note: Alt: $35M, Bessemer lead (aggregator profile, unopened); CB Insights dates it 2020-08-28. Amount and lead conflict. (https://www.cbinsights.com/company/getupside/financials)"
   - "note: Caplight shows $185M total; $165M Series D was ~$65M equity + $100M debt. (https://www.caplight.com/company/upside)"
+  - "note: Builtin 2022-04-27 states Series D $65M equity + $100M debt from General Catalyst, valuation $1.5B (basis not stated), no lead named. Series C 2020 investors: no openable source. Namesake Upside Foods not used. (https://builtin.com/articles/getupside-rebrands-upside-1b-valuation-042722)"
+  - "note: headcount 40 is from 2018 (Technical.ly); no current count found on an opened page. (2026-12-02 max-enrich)"
 field_sources:
   founded: upside
   description: upside
   hq: technical-ly
+  links.careers: upside-com
   links.x: upside
   links.linkedin: upside
   links.youtube: upside
@@ -66,10 +70,10 @@ field_sources:
   total_raised_usd_m: cb-insights
 people:
   - person: alex-kinnier
-    role: CEO
-    founder: false
-    source: technical-ly
-    confidence: medium
+    role: CEO and co-founder
+    founder: true
+    source: upside-press-2025-08
+    confidence: high
   - person: wayne-lin
     role: COO
     founder: false
@@ -105,7 +109,39 @@ rounds:
     investors: []
     source: forge-global
     confidence: medium
+headcount:
+  - date: 2018-11-28
+    count: 40
+    source: technical-ly-2018-11
+    confidence: medium
+press:
+  - date: 2025-08-26
+    headline: Upside users earn more than $1 billion in cash back
+    outlet: Upside
+    url: https://www.upside.com/newsroom/press-releases/upside-users-earn-more-than-1-billion-in-cash-back
+    type: press
+    retrieved: 2026-12-02
+  - date: 2018-11-28
+    headline: With growth of gas station rewards program, GetUpside adds grocery stores and restaurants
+    outlet: Technical.ly
+    url: https://technical.ly/dc/2018/11/28/with-growth-of-gas-station-rewards-program-getupside-adds-grocery-stores-and-restaurants
+    type: news
+    retrieved: 2026-12-02
 sources:
+  upside-press-2025-08:
+    url: https://www.upside.com/newsroom/press-releases/upside-users-earn-more-than-1-billion-in-cash-back
+    title: Upside users earn more than $1 billion in cash back
+    publisher: Upside
+    kind: company
+    published: 2025-08-26
+    retrieved: 2026-12-02
+  technical-ly-2018-11:
+    url: https://technical.ly/dc/2018/11/28/with-growth-of-gas-station-rewards-program-getupside-adds-grocery-stores-and-restaurants
+    title: With growth of gas station rewards program, GetUpside adds grocery stores and restaurants
+    publisher: Technical.ly
+    kind: press
+    published: 2018-11-28
+    retrieved: 2026-12-02
   upside-com:
     url: https://www.upside.com/
     title: Upside — one-liner source
