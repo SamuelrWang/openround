@@ -8,7 +8,7 @@
  */
 import { z } from "zod";
 import { LEAD_STYLES, PROGRAM_KINDS } from "./files";
-import { CANDIDATE_DECISIONS, CONFIDENCE, INVESTOR_TYPES, ROUND_TYPES, SOURCE_KINDS, STARTUP_STAGES, STARTUP_STATUS, VALUATION_BASIS } from "./schema";
+import { CANDIDATE_DECISIONS, CONFIDENCE, INVESTOR_TYPES, NEWS_TYPES, ROUND_TYPES, SOURCE_KINDS, STARTUP_STAGES, STARTUP_STATUS, VALUATION_BASIS } from "./schema";
 
 const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "YYYY-MM-DD");
 const date = z.string().regex(/^\d{4}(-\d{2}(-\d{2})?)?$/, "YYYY-MM-DD, YYYY-MM or YYYY");
@@ -94,6 +94,11 @@ export const StagedStartup = z.strictObject({
   rounds: z.array(StagedRound).default([]),
   people: z.array(StagedPerson).default([]),
   programs: z.array(z.strictObject({ program: PartyRef, batch: z.string().optional(), year: z.number().int().optional(), ...Provenance })).default([]),
+  headcount: z.array(z.strictObject({ count: z.number().int().positive(), date, ...Provenance })).default([]).describe("Employee count as a page states it, dated"),
+  press: z
+    .array(z.strictObject({ date, headline: z.string().min(1), outlet: z.string().optional(), url, type: z.enum(NEWS_TYPES), retrieved: day }))
+    .default([])
+    .describe("Company announcements, features, podcasts, videos about this company; each URL opened"),
 });
 
 /** One firm (VC, CVC, accelerator…) in data/investors, enriched by job enrich-firm. `id` must be an existing investor id. */
