@@ -39,6 +39,10 @@ review:
   - "note: Series B label from CB Insights/Seedtable snippet only; PYMNTS names General Catalyst lead only, Elevation per Inc42/Entrackr snippets. Company media page lists same raise as 'Rs 70 crore from General Catalyst and Elevation Capital'. (https://www.cashflo.io/media)"
   - "note: Company media page lists headline dated Jan 2024 but Entrackr URL suggests 2019; date not confirmed so only year 2019 given (unverified). Inc42 headline: from SAIF Partners and angel investors."
   - "note: No valuation found. Trackers differ (one lists $8.8M across 1 round); CB Insights also says $12M. (https://www.cbinsights.com/company/cashflo/financials)"
+  - "note: re-sourced: Series A now cites Inc42 2019-09-04 (names SAIF Partners first, angels Ashish Iyer and Arpan Sheth, no lead stated; Elevation not named there). SAIF Partners maps to elevation-capital (investor-aliases), Entrackr 2022 says Elevation backed the 2019 round, so lead kept. Company media page headline says SAIF Partners leads; date there is Jan 2024, not the round date. (https://www.cashflo.io/media)"
+  - "note: Series B label unconfirmed: Entrackr 2022-09-06 calls it only the startup's second fundraise (Rs 70 crore, ~$9M); no valuation on any opened page. (https://entrackr.com/2022/09/cashflo-raises-rs-70-cr-from-general-catalyst-and-elevation)"
+  - "note: Series B angels Jitendra Gupta and Nitin Gupta saved as new person files (-2): existing same-name files (Jupiter, Uni Cards founders) not tied to this round by any opened page. (https://entrackr.com/2022/09/cashflo-raises-rs-70-cr-from-general-catalyst-and-elevation)"
+  - "note: no public source found for: x, headcount (2019 release only states a target of about 75 employees, not a current count) (2026-12-02 max-enrich)"
 field_sources:
   founded: cashflo
   description: cashflo
@@ -66,17 +70,45 @@ rounds:
       - general-catalyst
     investors:
       - elevation-capital
+      - jitendra-gupta-2
+      - amrish-rau
+      - nitin-gupta-2
+      - rangarajan-k
+      - gokul-rajaram
+      - whiteboard-capital
     source: pymnts-2022-09
     confidence: medium
   - round: Series A
-    date: "2019"
+    date: 2019-09-04
     amount_usd_m: 3.3
     leads:
       - elevation-capital
-    investors: []
-    source: cashflo-2024-01
-    confidence: medium
+    investors:
+      - ashish-iyer
+      - arpan-sheth
+    source: inc42-2019-09
+    confidence: high
+press:
+  - date: 2022-09-06
+    headline: Finance Automation & Payments platform CashFlo raises 70 Crores from General Catalyst and Elevation Capital
+    outlet: CashFlo
+    url: https://www.cashflo.io/media/cashflo-raises-70-crores-from-general-catalyst-and-elevation-capital
+    type: press
+    retrieved: 2026-12-02
+  - date: 2019-09-04
+    headline: India's private working capital exchange, CashFlo raises $3.3M in Series A Funding
+    outlet: CashFlo
+    url: https://www.cashflo.io/media/cashflo-raises-3-3m-in-series-a-funding
+    type: press
+    retrieved: 2026-12-02
 sources:
+  inc42-2019-09:
+    url: https://inc42.com/buzz/cashflo-raises-3dot3-mn-in-series-a-funding-from-saif-partners-others
+    title: CashFlo Raises $3.3 Mn In Series A Funding From SAIF Partners, Angel Investors
+    publisher: Inc42
+    kind: press
+    published: 2019-09-04
+    retrieved: 2026-12-02
   cashflo-io:
     url: https://www.cashflo.io/
     title: CashFlo — one-liner source

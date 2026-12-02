@@ -22,6 +22,7 @@ valuation_usd_m: 225
 total_raised_usd_m: 66
 links:
   website: https://binti.com/
+  careers: https://binti.com/careers
 last_verified: 2026-11-17
 source: binti-com
 confidence: high
@@ -34,12 +35,17 @@ review:
   - one_liner_truncated
   - "note: Round label Series B comes from Dealroom headline for the SJF round; ImpactAlpha does not name a round. Binti site says raised over $60M from Founders Fund, First Round, Kapor Capital. (https://binti.com/about)"
   - "note: June 2026 $6M round led by SJF Ventures at $225M per Dealroom; Series B Aug 2021 listed at $180M; basis not stated (https://dealroom.co/news/130555-sjf-ventures-backs-binti-with-6m-to-upgrade-child-welfare-casework/)"
+  - "alt: round label Series B for the 2026-05-31 round (old source: https://impactalpha.com/sjf-ventures-backs-binti-with-6-million-to-upgrade-child-welfare-casework/); ImpactAlpha does not name a round and says Binti plans a Series C later in 2026, label unconfirmed, now Other. The Series B label sits on the Aug 2021 $45M round (Startup Intros, database). ImpactAlpha: total $66M incl. SJF $6M."
+  - "note: Fortune: Pivotal $3M is a direct investment not attached to any round; last round was $45M in 2021. Startup Intros also lists a $2M seed 2015 and $10M Series A 2019, no investors named; not added. (https://fortune.com/2026/03/23/pivotal-ventures-binti-startup-direct-invesment-strategy-melinda-french-gates-child-welfare/)"
+  - "note: Startup Intros investor list (47 names incl. Greylock, Spark) looks unreliable and conflicts with other profile lists; not added. No primary 2021 announcement found. (https://startupintros.com/news/2021-08-01-binti-series-b)"
+  - "note: no public source found for: x, linkedin, headcount (homepage has no social links) (2026-12-02 max-enrich)"
 field_sources:
   founded: binti-com
   total_raised_usd_m: impactalpha
   description: binti
   hq: prnewswire-2025-10
   valuation_usd_m: dealroom
+  links.careers: binti-com
 people:
   - person: gabe-kopley
     role: CTO and co-founder
@@ -47,7 +53,7 @@ people:
     source: prnewswire-2025-10
     confidence: high
 rounds:
-  - round: Series B
+  - round: Other
     date: 2026-05-31
     amount_usd_m: 6
     leads: []
@@ -63,7 +69,34 @@ rounds:
       - pivotal-ventures
     source: fortune-2026-03
     confidence: medium
+  - round: Series B
+    date: 2021-08
+    amount_usd_m: 45
+    leads: []
+    investors: []
+    source: startupintros-2021-08
+    confidence: medium
+press:
+  - date: 2026-05-31
+    headline: SJF Ventures backs Binti with $6 million to upgrade child welfare casework
+    outlet: ImpactAlpha
+    url: https://impactalpha.com/sjf-ventures-backs-binti-with-6-million-to-upgrade-child-welfare-casework/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-03-23
+    headline: Pivotal Ventures invests $3 million in child welfare software startup
+    outlet: Fortune
+    url: https://fortune.com/2026/03/23/pivotal-ventures-binti-startup-direct-invesment-strategy-melinda-french-gates-child-welfare/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  startupintros-2021-08:
+    url: https://startupintros.com/news/2021-08-01-binti-series-b
+    title: Binti - $45M Series B
+    publisher: Startup Intros
+    kind: database
+    published: 2021-08-01
+    retrieved: 2026-12-02
   binti-com:
     url: https://binti.com/
     title: Binti — one-liner source

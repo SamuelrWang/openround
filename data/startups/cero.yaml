@@ -35,6 +35,9 @@ review:
   - "note: YC page says bootstrapped and profitable; no outside round. YC S21 program already recorded. Founded 2017 (YC page) vs 2021 batch-based value on file; prefer direct 2017. (https://www.ycombinator.com/companies/cero)"
   - "note: YC page says founded 2017; existing record had 2021 from YC S21 batch. Direct YC founded year preferred. (https://www.ycombinator.com/companies/cero)"
   - "note: Diario Financiero lists investors Platanus, Leo Soto, Y Combinator, Crossbeam Ventures, AAF Management; round date not found so no round emitted. Standout shows 125K total (conflict). (https://www.df.cl/df-mas/punto-de-partida/jorge-perez-el-academico-que-despreciaba-a-los-emprendedores-y-termino)"
+  - "note: headcount conflict: Diario Financiero 2026-06-19 says a team of 33 ('con un equipo de 33 personas'); YC page 2026-12-02 says team size 10. Both dated entries kept. (https://www.df.cl/df-mas/punto-de-partida/jorge-perez-el-academico-que-despreciaba-a-los-emprendedores-y-termino)"
+  - "note: no public source found for: rounds. DF (opened) says only 'una sola ronda' after Y Combinator, half spent; names no amount, date, year or investors. YC page says bootstrapped; Platanus/Crossbeam investor names in an earlier note not confirmed by any opened page. (https://www.df.cl/df-mas/punto-de-partida/jorge-perez-el-academico-que-despreciaba-a-los-emprendedores-y-termino)"
+  - "note: no public source found for: x, careers (homepage is a bare SPA) (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -64,11 +67,33 @@ programs:
     source: y-combinator
     confidence: high
 headcount:
+  - date: 2026-12-02
+    count: 10
+    source: y-combinator
+    confidence: medium
   - date: 2026-11-18
     count: 10
     source: y-combinator
     confidence: high
+  - date: 2026-06-19
+    count: 33
+    source: df-2026-06
+    confidence: medium
+press:
+  - date: 2026-06-19
+    headline: Jorge Pérez, el académico que cofundó Cero, la IA que usan el 80% de los hospitales complejos de Chile
+    outlet: Diario Financiero
+    url: https://www.df.cl/df-mas/punto-de-partida/jorge-perez-el-academico-que-despreciaba-a-los-emprendedores-y-termino
+    type: feature
+    retrieved: 2026-12-02
 sources:
+  df-2026-06:
+    url: https://www.df.cl/df-mas/punto-de-partida/jorge-perez-el-academico-que-despreciaba-a-los-emprendedores-y-termino
+    title: Jorge Pérez, el académico que cofundó Cero, la IA que usan el 80% de los hospitales complejos de Chile
+    publisher: Diario Financiero
+    kind: press
+    published: 2026-06-19
+    retrieved: 2026-12-02
   cero-ai:
     url: https://cero.ai/
     title: Cero — one-liner source
