@@ -19,8 +19,10 @@ logo:
   source_url: https://cdn.prod.website-files.com/6706a319ca966248529c44be/6748adfb15c8e733e10095fc_axle-webclip.png
   retrieved: 2026-11-18
 valuation_usd_m: 100
+total_raised_usd_m: 36
 links:
   website: https://www.axle.energy/
+  careers: https://www.axle.energy/careers
 last_verified: 2026-11-17
 source: axle-energy
 confidence: high
@@ -37,22 +39,29 @@ review:
   - "note: No total raised stated; PitchBook shows Series A dated Apr 2026 ($24.9M) vs Jul 2026 elsewhere. (https://pitchbook.com/profiles/company/529163-38)"
   - "note: Not officially disclosed. Caplight estimates $125M; StartupHub estimates $98M. (https://www.caplight.com/company/axle-energy)"
   - "note: Homepage has no LinkedIn or X link. (https://www.axle.energy/)"
+  - "note: Total raised conflicts across databases (snippets, unopened): Seedtable $26.6M, PitchBook $37.2M, Caplight $35.6M, CB Insights $10.6M (stale). TechCrunch Aug 2024: about $10M after seed. total_raised_usd_m = 36 from the Dealroom page profile (database, medium). (https://techcrunch.com/2024/08/01/axle-energys-sprint-to-decarbonize-the-grid-lights-up-with-9m-seed-led-by-accel)"
+  - "note: TechCrunch names Karl Bach as CEO and co-founder and Archy de Berker as co-founder and CTO; roles set from it. (https://techcrunch.com/2024/08/01/axle-energys-sprint-to-decarbonize-the-grid-lights-up-with-9m-seed-led-by-accel)"
+  - "note: Angels Sierra Peterson and Hanno Renner matched to existing people files by name (Voyager climate investor; angel in other European startups); identity not stated on the page. (https://techcrunch.com/2024/08/01/axle-energys-sprint-to-decarbonize-the-grid-lights-up-with-9m-seed-led-by-accel)"
+  - "note: Dealroom page (dated 2026-07-08) states the same lead and participants as Pulse 2.0 (2026-07-12). Series A round source switched to Pulse 2.0 (press). (https://dealroom.co/news/137622-axle-energy-raises-25m-series-a-led-by-energize-capital/)"
+  - "note: no public source found for: x, linkedin, headcount (2026-12-02 max-enrich)"
 field_sources:
   description: axle-energy
   hq: axle-energy
   founded: techcrunch-2
   valuation_usd_m: dealroom-2
+  total_raised_usd_m: dealroom-2
+  links.careers: axle-energy
 people:
   - person: karl-bach
-    role: Team member
-    founder: false
-    source: axle-energy-2
-    confidence: low
+    role: CEO
+    founder: true
+    source: techcrunch-2
+    confidence: medium
   - person: archy-de-berker
-    role: Team member
-    founder: false
-    source: axle-energy-2
-    confidence: low
+    role: CTO
+    founder: true
+    source: techcrunch-2
+    confidence: medium
 rounds:
   - round: Series A
     date: 2026-07-08
@@ -63,16 +72,22 @@ rounds:
       - accel
       - picus-capital
       - eka-ventures
-    source: dealroom
+    source: pulse-2-0-2026-07
     confidence: medium
   - round: Seed
     date: 2024-08-01
     amount_usd_m: 9
     leads:
       - accel
-    investors: []
-    source: techcrunch
-    confidence: medium
+    investors:
+      - eka-ventures
+      - picus-capital
+      - amit-gudka
+      - sierra-peterson
+      - hanno-renner
+      - nico-rosberg
+    source: techcrunch-2
+    confidence: high
   - round: Pre-seed
     date: 2023-06-14
     amount_usd_m: 1.6
@@ -80,7 +95,27 @@ rounds:
     investors: []
     source: tech-eu
     confidence: medium
+press:
+  - date: 2026-07-08
+    headline: "'Virtual power plant' firm Axle Energy raises £20m"
+    outlet: UKTN
+    url: https://uktech.news/energy/virtual-power-plant-firm-axle-energy-raises-20m-20260708
+    type: news
+    retrieved: 2026-12-02
+  - date: 2024-08-01
+    headline: Axle Energy's sprint to decarbonize the grid lights up with $9M seed led by Accel
+    outlet: TechCrunch
+    url: https://techcrunch.com/2024/08/01/axle-energys-sprint-to-decarbonize-the-grid-lights-up-with-9m-seed-led-by-accel
+    type: news
+    retrieved: 2026-12-02
 sources:
+  pulse-2-0-2026-07:
+    url: https://pulse2.com/axle-energy-raises-25-million-series-a-to-expand-distributed-energy-platform/
+    title: Axle Energy Raises $25 Million Series A
+    publisher: Pulse 2.0
+    kind: press
+    published: 2026-07-12
+    retrieved: 2026-12-02
   axle-energy:
     url: https://www.axle.energy/
     title: Axle Energy — one-liner source
