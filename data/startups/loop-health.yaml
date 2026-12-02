@@ -18,9 +18,10 @@ logo:
   file: logos/startups/loop-health.png
   source_url: https://cdn.prod.website-files.com/619b33946e0527b5a12bec15/620b7854e6bf084db5921be3_Favicon%20X%20Loop%2001.png
   retrieved: 2026-11-18
-total_raised_usd_m: 40.65
+total_raised_usd_m: 40
 links:
   website: https://www.loophealth.com/
+  careers: https://www.loophealth.com/careers
   linkedin: https://www.linkedin.com/company/loop-health
   github: https://github.com/loophealth
   x: https://twitter.com/loophealthHQ
@@ -40,14 +41,19 @@ review:
   - "note: Existing founded 2020 is batch-derived; YC profile states 2017, used. Founders Mayank Kale and Ryan Singh, Pune, India. Lead status of 2021 round per YC profile wording 'led by'. (https://www.ycombinator.com/companies/loop-health)"
   - "note: Existing record has founded 2020 from W20 batch; YC page states 2017. Using the direct figure. (https://www.ycombinator.com/companies/loop-health)"
   - "note: Other estimates ~$39.3M. Inc42 shows last known valuation $4.16M (Apr 2022), implausible vs $25M Series B, not used. (https://inc42.com/company/loop-health/funding)"
+  - "alt: total_raised_usd_m = 40.65 (https://www.cbinsights.com/company/loop-health-1/financials)"
+  - "note: re-sourced: Series B and Series A were both labelled Other with source y-combinator, which does not state them; Series B dated 2022-04-21 per company post (old date 2022-04-19, Inc42). Inc42 (2022-04-19, inc42.com/buzz/healthtech-startup-loop-health-secures-25-mn-to-drive-sales-acquire-talent) also lists Sierra Ventures as a lead; company post names only General Catalyst and Elevation as co-leads. (https://www.loophealth.com/post/loop-funding)"
+  - "note: no stageable headcount: TechCrunch 2021-09-30 says 'about 80' (approximate); PR Newswire gives corporate team only (https://techcrunch.com/2021/09/30/elevation-capital-general-catalyst-lead-12m-round-into-health-insurance-startup-loop-health)"
+  - "note: Ramakant Sharma in the Series A angels is not tied to an existing person file (three exist); mapped to ramakant-sharma (Livspace co-founder, active angel). (https://techcrunch.com/2021/09/30/elevation-capital-general-catalyst-lead-12m-round-into-health-insurance-startup-loop-health)"
 field_sources:
   founded: y-combinator
   description: y-combinator
   hq: y-combinator
   links.linkedin: y-combinator
   links.github: y-combinator
-  total_raised_usd_m: cb-insights
+  total_raised_usd_m: loop-funding
   links.x: loophealth-com
+  links.careers: loophealth-com
 people:
   - person: ryan-singh
     role: Co-founder and COO
@@ -60,28 +66,57 @@ people:
     source: y-combinator
     confidence: medium
 rounds:
-  - round: Other
-    date: 2022-04-19
+  - round: Series B
+    date: 2022-04-21
     amount_usd_m: 25
-    leads: []
-    investors: []
-    source: y-combinator
-    confidence: medium
-  - round: Other
+    leads:
+      - general-catalyst
+      - elevation-capital
+    investors:
+      - optum-ventures
+      - khosla-ventures
+      - vinod-khosla
+    source: loop-funding
+    confidence: high
+  - round: Series A
     date: 2021-09-30
     amount_usd_m: 12
     leads:
       - elevation-capital
       - general-catalyst
-    investors: []
-    source: y-combinator
-    confidence: medium
+    investors:
+      - khosla-ventures
+      - vinod-khosla
+      - yc-continuity
+      - tribe-capital
+      - amit-kumar-agarwal
+      - ramakant-sharma
+      - vidit-aatrey
+      - sanjeev-barnwal
+      - eren-bali
+      - zachary-sims
+      - kate-ryder
+    source: techcrunch-2021-09
+    confidence: high
 programs:
   - program: y-combinator
     batch: W20
     year: 2020
     source: y-combinator
     confidence: high
+press:
+  - date: 2022-04-20
+    headline: Loop Raises a $25M Series B, aims to build a new healthcare model
+    outlet: PR Newswire
+    url: https://prnewswire.com/news-releases/loop-raises-a-25m-series-b-aims-to-build-a-new-healthcare-model-301529262.html
+    type: press
+    retrieved: 2026-12-02
+  - date: 2021-09-30
+    headline: Elevation Capital, General Catalyst lead $12M round into health insurance startup Loop Health
+    outlet: TechCrunch
+    url: https://techcrunch.com/2021/09/30/elevation-capital-general-catalyst-lead-12m-round-into-health-insurance-startup-loop-health
+    type: news
+    retrieved: 2026-12-02
 sources:
   loophealth-com:
     url: https://www.loophealth.com/
@@ -101,3 +136,17 @@ sources:
     publisher: CB Insights
     kind: database
     retrieved: 2026-11-26
+  loop-funding:
+    url: https://www.loophealth.com/post/loop-funding
+    title: "Funding Alert: We Just Raised A $25M Series B"
+    publisher: Loop Health
+    kind: company
+    published: 2022-04-21
+    retrieved: 2026-12-02
+  techcrunch-2021-09:
+    url: https://techcrunch.com/2021/09/30/elevation-capital-general-catalyst-lead-12m-round-into-health-insurance-startup-loop-health
+    title: Elevation Capital, General Catalyst lead $12M round into health insurance startup Loop Health
+    publisher: TechCrunch
+    kind: press
+    published: 2021-09-30
+    retrieved: 2026-12-02
