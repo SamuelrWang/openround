@@ -18,7 +18,6 @@ logo:
   file: logos/startups/z1.png
   source_url: https://www.ycombinator.com/companies/z1
   retrieved: 2026-12-02
-total_raised_usd_m: 65
 links:
   website: https://z1.app/
   x: https://twitter.com/z1_app
@@ -39,6 +38,11 @@ review:
   - "alt: round = Other 2025-07-17 $27M, no leads (old source: https://news.google.com/rss/search?q=Z1+NG.CASH+raises); LatamList (https://latamlist.com/?p=17362) says $27M Series B led by L4 Venture Builder, but Foley and FinTech Global say $26.5M Series B led by NEA; used Foley."
   - "alt: total_raised_usd_m = 24.14 (old source: https://www.cbinsights.com/company/z1/financials); conflicted with sourced rounds. Dealroom News 2026-09-23 says total funding is over $65M including the $15M strategic round."
   - "note: 2026-09-23 $15M strategic round led by Blockchain Capital added from the opened Dealroom News page; round label not stated as a series, so Other."
+  - "note: WRONG COMPANY, removed: Series B 2025-07-16 $26.5M NEA (https://www.foley.com/?p=114172), the 2026-09-23 $15M round led by Blockchain Capital (https://dealroom.co/news/155744-ng-cash-lands-15m-to-bring-credit-to-young-brazilians/) and the $65M total ('over $65 million') belong to NG.CASH, a different company; the cited pages do not mention Z1. The earlier alt/note lines above about those rounds and totals refer to NG.CASH data."
+  - "note: Z1 moved its customer base to NG.CASH in Feb 2025 (accounts integrated from 2025-02-13); the article says Z1 'will cease to exist' and is not a stated acquisition of the company, Z1 founders did not join NG.CASH; shut-down not recorded as an exit (pending wording, no completed-shutdown page). (https://startups.com.br/negocios/fintech/exclusivo-ng-cash-absorve-base-de-clientes-da-z1/)"
+  - "alt: founded = 2021 (the same article says Z1 was founded in 2021; YC page says 2019, kept) (https://startups.com.br/negocios/fintech/exclusivo-ng-cash-absorve-base-de-clientes-da-z1/)"
+  - "note: Z1 also did a 2024 extension, amount undisclosed; no valuation or Z1 total stated on any opened page. Series 2021-11-22 TechCrunch article: Kaszek reached out and convinced Z1 to anticipate its Series A; 2021-07-08 article also mentions a $700,000 seed led by Maya Capital in March 2020 and $125,000 from YC W21. 2023 round dated year only (article is from Feb 2025). (https://latamfintech.co/articles/ng-cash-fintech-que-ofrece-cuentas-digitales-a-los-jovenes-en-latam-adquiere-la-base-de-clientes-del-neobanco-z1-para-aumentar-el-numero-de-usuarios-en-brasil)"
+  - "note: no public source found for: careers (z1.app has no careers link) (2026-12-02 max-enrich)"
 field_sources:
   links.website: z1-app
   founded: y-combinator
@@ -46,7 +50,6 @@ field_sources:
   hq: y-combinator
   links.x: y-combinator
   links.linkedin: y-combinator
-  total_raised_usd_m: dealroom-news-ngcash-2026-09
 people:
   - person: joao-pedro-thompson
     role: Co-founder and CEO
@@ -70,26 +73,48 @@ people:
     confidence: high
 rounds:
   - round: Other
-    date: 2026-09-23
-    amount_usd_m: 15
+    date: "2023"
+    amount_usd_m: 9
     leads:
-      - blockchain-capital
-    investors: []
-    source: dealroom-news-ngcash-2026-09
-    confidence: medium
-  - round: Series B
-    date: 2025-07-16
-    amount_usd_m: 26.5
-    leads:
-      - nea
+      - homebrew
+      - parade-ventures
+      - kindred-ventures
     investors:
-      - quantumlight
-      - monashees
-      - andreessen-horowitz
-      - endeavor-catalyst
-      - 17sigma
-      - daphni
-    source: foley-ngcash-series-b-2025-07
+      - y-combinator
+      - maya-capital
+      - clocktower-ventures
+      - gaingels
+      - costanoa-ventures
+      - newtopia
+      - squareone
+      - the-fund
+    source: latamfintech-ngcash-2025-02
+    confidence: medium
+  - round: Series A
+    date: 2021-11-22
+    amount_usd_m: 10
+    leads:
+      - kaszek
+    investors:
+      - maya-capital
+      - homebrew
+      - clocktower-ventures
+      - the-chainsmokers
+    source: techcrunch-2021-11
+    confidence: high
+  - round: Other
+    date: 2021-07-08
+    amount_usd_m: 2.5
+    leads:
+      - homebrew
+    investors:
+      - clocktower-ventures
+      - mantis
+      - goodwater-capital
+      - gaingels
+      - soma-capital
+      - rebel-fund
+    source: techcrunch-2021-07
     confidence: high
 programs:
   - program: y-combinator
@@ -102,6 +127,13 @@ headcount:
     count: 80
     source: y-combinator
     confidence: high
+press:
+  - date: 2025-02-12
+    headline: "Exclusivo: NG.Cash absorve base de clientes da Z1"
+    outlet: Startups (startups.com.br)
+    url: https://startups.com.br/negocios/fintech/exclusivo-ng-cash-absorve-base-de-clientes-da-z1/
+    type: news
+    retrieved: 2026-12-02
 sources:
   z1-app:
     url: https://z1.app/
@@ -115,17 +147,24 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  foley-ngcash-series-b-2025-07:
-    url: https://www.foley.com/?p=114172
-    title: Foley Represents NEA as Lead Investor in Series B Funding for Brazilian Startup NG.CASH
-    publisher: Foley & Lardner
+  techcrunch-2021-11:
+    url: https://techcrunch.com/?p=2237513
+    title: Kaszek leads Z1's latest round as it develops its bank app aimed at LatAm teens
+    publisher: TechCrunch
     kind: press
-    published: 2025-07-16
-    retrieved: 2026-11-29
-  dealroom-news-ngcash-2026-09:
-    url: https://dealroom.co/news/155744-ng-cash-lands-15m-to-bring-credit-to-young-brazilians/
-    title: NG.CASH lands $15M to bring credit to young Brazilians
-    publisher: Dealroom
+    published: 2021-11-22
+    retrieved: 2026-12-02
+  techcrunch-2021-07:
+    url: https://techcrunch.com/2021/07/08/homebrew-leads-z1s-effort-to-bring-digital-banking-to-latin-americas-teens
+    title: Homebrew leads Z1's effort to bring digital banking to Latin America's teens
+    publisher: TechCrunch
     kind: press
-    published: 2026-09-23
-    retrieved: 2026-11-29
+    published: 2021-07-08
+    retrieved: 2026-12-02
+  latamfintech-ngcash-2025-02:
+    url: https://latamfintech.co/articles/ng-cash-fintech-que-ofrece-cuentas-digitales-a-los-jovenes-en-latam-adquiere-la-base-de-clientes-del-neobanco-z1-para-aumentar-el-numero-de-usuarios-en-brasil
+    title: NG.CASH adquiere la base de clientes del neobanco Z1
+    publisher: LatAm Fintech
+    kind: press
+    published: 2025-02
+    retrieved: 2026-12-02

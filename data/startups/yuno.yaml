@@ -40,6 +40,8 @@ review:
   - "note: Valuation basis (pre/post) not stated by TechCrunch; set at company level only. (https://techcrunch.com/?p=2673996)"
   - "alt: date = 2024-03-06 (old source: https://news.google.com/rss/search?q=Yuno+payments+raises+Series); TechCrunch dated 2024-03-05 for the Series A, which names DST Global Partners but no explicit lead."
   - "note: Seed press release also names Opera Ventures (not mapped to existing Opera Tech Ventures, ambiguous), DST Global partner Saurabh Gupta and angels; left off. (https://prnewswire.com/news-releases/yuno-raises-us10m-seed-round-to-solve-online-payments-in-latin-america-301499891.html)"
+  - "note: Series B $45M 2026-08-12 (Global PayTech Ventures lead) confirmed on Yuno newsroom; no valuation or total stated. Series A source is a TechCrunch ?p= link whose title is not shown on the page; Series A valuation 'gives Yuno a valuation of $150 million, Ortega said', pre/post not stated; DST Global Partners 'put together' the $25M Series A, set as lead. Seed investors Opera Ventures (new file, not the existing Opera Tech Ventures) and angels added; Saurabh Gupta is a separate person file from the existing saurabh-gupta (Binocs co-founder). (https://techcrunch.com/?p=2673996)"
+  - "note: no public source found for: x (not linked on y.uno) (2026-12-02 max-enrich)"
 field_sources:
   founded: yuno
   description: y-uno
@@ -81,11 +83,11 @@ rounds:
   - round: Series A
     date: 2024-03-05
     amount_usd_m: 25
-    leads: []
+    leads:
+      - dst-global-partners
     investors:
       - andreessen-horowitz
       - tiger-global
-      - dst-global-partners
       - kaszek
       - monashees
     source: techcrunch-2024-03
@@ -101,9 +103,42 @@ rounds:
       - nazca
       - latitud
       - onevc
+      - opera-ventures
+      - saurabh-gupta-2
+      - simon-borrero
+      - ricardo-weder
+      - sujay-tile
+      - gerry-giacoman-colyer
+      - enrique-villamarin
+      - maria-echeverri
     source: prnewswire-yuno-seed-2022
     confidence: high
+headcount:
+  - date: 2022-03-10
+    count: 40
+    source: techcrunch-2022-03
+    confidence: medium
+press:
+  - date: 2024-03-07
+    headline: "Yuno: Global Payments Orchestration Platform Raises $25 Million"
+    outlet: Pulse 2.0
+    url: https://pulse2.com/yuno-global-payments-orchestration-platform-raises-25-million
+    type: news
+    retrieved: 2026-12-02
+  - date: 2022-03-10
+    headline: With founders hailing from Colombian unicorn Rappi, payments startup Yuno raises $10M from a16z and LatAm VCs
+    outlet: TechCrunch
+    url: https://techcrunch.com/2022/03/10/with-founders-hailing-from-colombian-unicorn-rappi-startup-yuno-raises-10m-from-a16z-and-latam-vcs
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2022-03:
+    url: https://techcrunch.com/2022/03/10/with-founders-hailing-from-colombian-unicorn-rappi-startup-yuno-raises-10m-from-a16z-and-latam-vcs
+    title: With founders hailing from Colombian unicorn Rappi, payments startup Yuno raises $10M from a16z and LatAm VCs
+    publisher: TechCrunch
+    kind: press
+    published: 2022-03-10
+    retrieved: 2026-12-02
   y-uno:
     url: https://y.uno/en
     title: Yuno — one-liner source
