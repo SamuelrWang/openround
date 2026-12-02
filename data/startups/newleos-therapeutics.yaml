@@ -33,6 +33,8 @@ review:
   - "note: No founding year in any page seen; parsers.vc lists 1999 (unreliable, left out). (https://parsers.vc/news/250215-newleos-therapeutics--a-new-dawn-in)"
   - "note: 2025 is the Feb 2025 launch year; no incorporation year found. Timothy Noyes became CEO Oct 2025. (https://www.businesswire.com/news/home/20251021683441/en)"
   - "note: Company site lists no LinkedIn/X; HQ Boston MA already recorded. Only valuation seen is PremierAlts $150M dated before the round (unverified). (https://www.premieralts.com/companies/newleos-therapeutics/funding-history)"
+  - "note: Series A round listed both novo-holdings-a-s and novo-holdings (one investor, 'Novo Holdings A/S' in the release); duplicate removed, novo-holdings kept. Grant round names NIH (PDF filename references NIDA) (https://newleos.com/news/) (2026-12-02 max-enrich)"
+  - "note: no public source found for: total_raised, valuation. Release states neither. no public source found for: x, linkedin (company), careers, headcount. newleos.com/news lists 2026 press-release PDFs (unreadable via fetch), not staged (https://newleos.com/news/) (2026-12-02 max-enrich)"
 field_sources:
   description: newleos-com
   hq: newleos-com
@@ -53,6 +55,11 @@ people:
     founder: false
     source: newleos-therapeutics
     confidence: high
+  - person: john-mccabe
+    role: Chief Financial Officer
+    founder: false
+    source: newleos-therapeutics
+    confidence: high
   - person: william-martin
     role: Co-founder
     founder: true
@@ -68,7 +75,8 @@ rounds:
     date: 2026-11-03
     amount_usd_m: 15.5
     leads: []
-    investors: []
+    investors:
+      - national-institutes-of-health
     source: newleos-therapeutics-2026-11
     confidence: medium
   - round: Series A
@@ -77,11 +85,10 @@ rounds:
     leads:
       - goldman-sachs-alternatives
     investors:
-      - novo-holdings-a-s
+      - novo-holdings
       - longwood-fund
       - dcvc-bio
       - arkin-bio-capital
-      - novo-holdings
     source: newleos-therapeutics-2025-02
     confidence: high
 sources:

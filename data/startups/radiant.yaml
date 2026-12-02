@@ -2,7 +2,10 @@
 id: radiant
 name: Radiant
 one_liner: Portable microreactors for power in remote and critical sites
-description: Radiant Industries builds portable nuclear microreactors. It was founded in 2020 and is based in El Segundo, California. Its Series C ($165 million, June 2025) was led by DCVC and it announced a Series D of over $300 million in December 2025.
+description: |-
+  Radiant is a nuclear energy company in El Segundo, California, founded in 2020, that is developing the Kaleidos portable microreactor. It is led by CEO Doug Bernauer, a former SpaceX engineer.
+
+  In December 2025 it announced a Series D of over $300 million, and in August 2026 shipped the Kaleidos Development Unit to Idaho National Laboratory's DOME facility, according to Wikipedia. The article lists about 100 employees in 2025.
 category: energy-climate
 tags:
   - nuclear
@@ -25,6 +28,9 @@ confidence: medium
 review:
   - "note: Axios reports valuation over $1.8B for Series D (Dec 2025); Axios later reported Series D increased to $350M. (https://www.axios.com/pro/climate-deals/2026/01/07/radiant-series-d-350-million-advanced-nuclear)"
   - "note: Homepage returned HTTP 403; no company LinkedIn/X obtained. (https://www.radiantnuclear.com)"
+  - "note: Series D valuation 'above $1.8 billion' per Draper page; valuation basis (pre/post) not stated, so no valuation added to the round (https://www.draper.vc/newsroom/draper-associates-leads-radiant-series-d). Radiant's own post (radiantnuclear.com/news/series-d-announcement) returned 403 (2026-12-02 max-enrich)"
+  - "note: Series B 2023 $40M a16z not re-checked this session. Conflict: other outlets report Series C as $100M (DCVC post), unopened. Series C re-sourced from Wikipedia to NEI Magazine (2025-06-04); search results show Radiant's own announcement and Bloomberg dated 2025-05-28 (both 403, not opened) (2026-12-02 max-enrich)"
+  - "note: radiantnuclear.com returned 403, so no public source found for: x, linkedin, careers (2026-12-02 max-enrich)"
 field_sources:
   valuation_usd_m: marketscreener
 people:
@@ -40,19 +46,35 @@ people:
     confidence: medium
 rounds:
   - round: Series D
-    date: 2025-12
+    date: 2025-12-17
     amount_usd_m: 300
-    leads: []
-    investors: []
-    source: wiki
-    confidence: medium
+    leads:
+      - draper-associates
+      - boost-vc
+    investors:
+      - founders-fund
+      - chevron-technology-ventures
+      - ark-invest
+      - friends-family-capital
+    source: draper-2025-12
+    confidence: high
   - round: Series C
     date: 2025-06
     amount_usd_m: 165
     leads:
       - dcvc
-    investors: []
-    source: wiki
+    investors:
+      - stepstone
+      - giant-ventures
+      - hanwha-asset-management-venture-fund
+      - sga
+      - crossbeam-venture-partners
+      - align-ventures
+      - ark-invest
+      - gigascale-capital
+      - hartbeat-ventures
+      - pax-ventures
+    source: neimagazine-2025-06
     confidence: medium
   - round: Series B
     date: "2023"
@@ -62,7 +84,39 @@ rounds:
     investors: []
     source: wiki
     confidence: medium
+headcount:
+  - date: "2025"
+    count: 100
+    source: wiki
+    confidence: medium
+press:
+  - date: 2025-12-17
+    headline: Radiant Closes Over $300 Million in Series D Funding
+    outlet: Orrick
+    url: https://www.orrick.com/en/News/2025/12/Radiant-Closes-Over-300-Million-in-Series-D-Funding
+    type: press
+    retrieved: 2026-12-02
+  - date: 2025-12-17
+    headline: All aglow about DCs, investors launch $300M at microreactor startup
+    outlet: The Register
+    url: https://www.theregister.com/2025/12/17/smr_investment/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  draper-2025-12:
+    url: https://www.draper.vc/newsroom/draper-associates-leads-radiant-series-d
+    title: https://www.draper.vc/newsroom/draper-associates-leads-radiant-series-d
+    publisher: Draper Associates
+    kind: company
+    published: 2025-12-17
+    retrieved: 2026-12-02
+  neimagazine-2025-06:
+    url: https://www.neimagazine.com/news/radiant-closes-series-c-microreactor-funding/
+    title: https://www.neimagazine.com/news/radiant-closes-series-c-microreactor-funding/
+    publisher: NEI Magazine
+    kind: press
+    published: 2025-06-04
+    retrieved: 2026-12-02
   wiki:
     url: https://en.wikipedia.org/wiki/Radiant_Industries
     title: Radiant Industries — Wikipedia

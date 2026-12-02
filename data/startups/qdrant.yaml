@@ -21,14 +21,21 @@ logo:
 total_raised_usd_m: 87.8
 links:
   website: https://qdrant.tech
+  github: https://github.com/qdrant/qdrant
+  youtube: https://www.youtube.com/channel/UC6ftm8PwH1RU_LM1jwG0LQA
 last_verified: 2026-11-17
 source: k2
 confidence: high
 review:
   - "note: Series B $50M March 2026 plus $28M Series A; earlier snapshots lower (https://techtarget.com/searchdatamanagement/news/366640132/Qdrant-raises-50M-in-funding-to-fuel-vector-database-growth)"
   - "note: Valuation not disclosed; TechStackIPO estimate $280M (https://www.techstackipo.com/company/qdrant)"
+  - "note: TechTarget expands AVP as Advance Venture Partners; Series B valuation not stated by Qdrant blog (https://qdrant.tech/blog/series-b-announcement/) or TechTarget. Series B kept on Axios press source; blog confirms $50M led by AVP (2026-12-02 max-enrich)"
+  - "note: Business Wire 2024-01-23 release (https://www.businesswire.com/news/home/20240123678114/en) returned 403, not opened. TechTarget says Qdrant is based in Berlin and New York City; Maginative says Berlin-based (2026-12-02 max-enrich)"
+  - "note: staged x, linkedin and careers links on qdrant.tech are redirect short links (qdrant.to/twitter, /linkedin, /jobs), not profile URLs; skipped (https://qdrant.tech) (2026-12-02 max-enrich)"
 field_sources:
-  total_raised_usd_m: cb-insights
+  total_raised_usd_m: techtarget-2026-03
+  links.github: qdrant-tech
+  links.youtube: qdrant-tech
 people:
   - person: andre-zayarni
     role: Co-founder and CEO
@@ -38,6 +45,16 @@ people:
   - person: andrey-vasnetsov
     role: Co-founder and CTO
     founder: true
+    source: k2
+    confidence: high
+  - person: david-stockton
+    role: VP of Engineering
+    founder: false
+    source: k2
+    confidence: high
+  - person: manuel-meyer
+    role: COO
+    founder: false
     source: k2
     confidence: high
 rounds:
@@ -54,13 +71,47 @@ rounds:
     source: k1
     confidence: high
   - round: Series A
-    date: "2024"
+    date: 2024-01-23
     amount_usd_m: 28
-    leads: []
-    investors: []
+    leads:
+      - spark-capital
+    investors:
+      - unusual-ventures
+      - 42cap
     source: k3
     confidence: medium
+headcount:
+  - date: 2026-12-02
+    count: 100
+    source: k2
+    confidence: high
+press:
+  - date: 2024-01-23
+    headline: Qdrant Secures $28M for Open Source Vector Database Tech
+    outlet: Maginative
+    url: https://www.maginative.com/article/qdrant-secures-28m-for-open-source-vector-database-tech/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-03-12
+    headline: Qdrant raises $50M in funding to fuel vector database growth
+    outlet: TechTarget
+    url: https://techtarget.com/searchdatamanagement/news/366640132/Qdrant-raises-50M-in-funding-to-fuel-vector-database-growth
+    type: news
+    retrieved: 2026-12-02
 sources:
+  qdrant-tech:
+    url: https://qdrant.tech
+    title: Qdrant
+    publisher: Qdrant
+    kind: company
+    retrieved: 2026-12-02
+  techtarget-2026-03:
+    url: https://www.techtarget.com/data-technologies/news/366640132/Qdrant-raises-50m-in-funding-to-fuel-vector-database-growth
+    title: Qdrant raises $50M in funding to fuel vector database growth
+    publisher: TechTarget
+    kind: press
+    published: 2026-03-12
+    retrieved: 2026-12-02
   k1:
     url: https://www.axios.com/pro/enterprise-software-deals/2026/03/12/vector-search-qdrant-enterprise-avp
     title: Vector search Qdrant raises $50M Series B led by AVP
