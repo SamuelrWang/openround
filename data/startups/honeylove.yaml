@@ -37,6 +37,8 @@ review:
   - "note: removed Series A 2022-04-14 $13M round (Samuel 2026-11-29): only source was a Google News search, Forbes article returned HTTP 403 and no opened page confirmed it."
   - "note: Investors not stated in headline. (https://news.google.com/rss/search?q=Honeylove+raises+Series)"
   - "note: Total conflicts: Caplight $16.75M, Employbl $16M. No valuation stated. (https://www.caplight.com/company/honeylove)"
+  - "note: TechCrunch 2018-07-23 says $300,000 Kickstarter pre-orders, backed by Y Combinator; Lightspeed portfolio page lists Stage: Seed, Invested: 2018. No opened page states a Series A. (https://techcrunch.com/2018/07/23/honeylove-looks-to-reinvent-shapewear)"
+  - "note: no public source found for: careers; honeylove.com /pages/careers is 404 (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -50,7 +52,14 @@ people:
     founder: true
     source: y-combinator
     confidence: medium
-rounds: []
+rounds:
+  - round: Seed
+    date: "2018"
+    leads: []
+    investors:
+      - lightspeed-venture-partners
+    source: lsvp-honeylove
+    confidence: medium
 programs:
   - program: y-combinator
     batch: S18
@@ -62,7 +71,21 @@ headcount:
     count: 100
     source: y-combinator
     confidence: high
+press:
+  - date: 2018-07-23
+    headline: HoneyLove looks to reinvent shapewear
+    outlet: TechCrunch
+    url: https://techcrunch.com/2018/07/23/honeylove-looks-to-reinvent-shapewear
+    type: news
+    retrieved: 2026-12-02
 sources:
+  lsvp-honeylove:
+    url: https://lsvp.com/company/honeylove/
+    title: Honeylove
+    publisher: Lightspeed Venture Partners
+    kind: company
+    published: "2018"
+    retrieved: 2026-12-02
   honeylove-com:
     url: https://www.honeylove.com/
     title: Honeylove — one-liner source

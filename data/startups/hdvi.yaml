@@ -42,6 +42,9 @@ review:
   - "note: Acquired by Federated Mutual Insurance Company, closed Aug 1, 2026; terms undisclosed; operates as separate subsidiary. Status should be exited. (https://www.insurancejournal.com/news/midwest/2026/08/06/880597.htm)"
   - "note: Coverager: total raised 'over $87 million' incl. $40M round co-led by 8VC, Autotech Ventures, Munich Re Ventures, Weatherford Capital. (https://coverager.com/high-definition-vehicle-insurance-raises-40-million/)"
   - "note: City Chicago from search summary of Federated/Coverager coverage; Insurance Journal title says Illinois-based. (https://coverager.com/federated-insurance-buys-hdvi/)"
+  - "note: Status change: Insurance Journal 2026-08-06 'Federated Acquires Illinois-Based HDVI' reports Federated Mutual Insurance acquired HDVI; price not disclosed; staged as a note, not a dated status fact, so exit not set. (https://www.insurancejournal.com/news/midwest/2026/08/06/880597.htm)"
+  - "note: Round date 2025-02-12 per FreightWaves; Pulse 2.0 (2025-02-27) and Coverager say the round was co-led by 8VC, Autotech Ventures, Munich Re Ventures and Weatherford Capital (existing investors); FreightWaves names them without 'led'. FreightWaves: $87 million raised since founding. No valuation public. (https://pulse2.com/high-definition-vehicle-insurance-40-million-fundraise-completed/amp/)"
+  - "note: no public source found for: headcount (2026-12-02 max-enrich)"
 field_sources:
   founded: coverager
   total_raised_usd_m: coverager
@@ -64,7 +67,7 @@ people:
     confidence: medium
 rounds:
   - round: Growth
-    date: "2025"
+    date: 2025-02-12
     amount_usd_m: 40
     leads:
       - 8vc
@@ -72,9 +75,29 @@ rounds:
       - munich-re-ventures
       - weatherford-capital
     investors: []
-    source: coverager
-    confidence: medium
+    source: freightwaves-2025-02
+    confidence: high
+press:
+  - date: 2025-02-12
+    headline: HDVI secures $40M for data-driven trucking insurance
+    outlet: FreightWaves
+    url: https://www.freightwaves.com/news/hdvi-secures-40m-for-data-driven-trucking-insurance
+    type: news
+    retrieved: 2026-12-02
+  - date: 2021-08-20
+    headline: HDVI raises $32.5M to mitigate risk, lower insurance premiums
+    outlet: FreightWaves
+    url: https://www.freightwaves.com/news/hdvi-raises-32-5m-to-mitigate-risk-lower-insurance-premiums
+    type: news
+    retrieved: 2026-12-02
 sources:
+  freightwaves-2025-02:
+    url: https://www.freightwaves.com/news/hdvi-secures-40m-for-data-driven-trucking-insurance
+    title: HDVI secures $40M for data-driven trucking insurance
+    publisher: FreightWaves
+    kind: press
+    published: 2025-02-12
+    retrieved: 2026-12-02
   hdvi-com:
     url: https://hdvi.com/
     title: HDVI — one-liner source
