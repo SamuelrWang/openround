@@ -34,6 +34,11 @@ review:
   - "note: About page lists offices in Dallas, London and Tel Aviv; HQ not labelled. (https://www.island.io/about)"
   - "note: Latest company-stated total is approx $730M outside investment at Series E (Mar 2025), predating the Series F, so not recorded as current total. Third parties: CB Insights $860M, ZoomInfo $800M. (https://techcrunch.com/2025/03/26/island-lands-250m-in-funding-at-a-4-8b-valuation)"
   - "note: island.io footer shows only LinkedIn (https://www.linkedin.com/company/island-io/), no X link. (https://www.island.io/product)"
+  - "note: Valuations stated without pre/post basis, not recorded on rounds: Series B $1.3B, Series C $1.5B, Series D $3B, Series F $6.4B (post kept as existing). Series C page: total outside funding 'over $325 million'. (https://island.io/press/island-raises-100-million-in-series-c-funding)"
+  - "note: Series D page names no leads or investors; total raised $487 million at that date. (https://techcrunch.com/2024/04/30/island-secure-enterprise-browser-lands-175m-3b-valuation/)"
+  - "note: Series E page names Coatue as lead; moved from investors to leads. Total raised $730M at that date. (https://techcrunch.com/2025/03/26/island-lands-250m-in-funding-at-a-4-8b-valuation)"
+  - "note: earlier 2022 stealth financing 'almost $100 million' (TechCrunch 2022-02-01), round label not stated, not recorded; SecurityWeek says total 'well over $1 billion' (not exact). (https://techcrunch.com/2022/02/01/island-stealth-enterprise-browser/)"
+  - "note: no public source found for: x, headcount (2026-12-02 max-enrich)"
 field_sources:
   links.careers: island
   links.linkedin: island
@@ -81,11 +86,64 @@ rounds:
     amount_usd_m: 250
     valuation_usd_m: 4800
     valuation_basis: post
-    leads: []
-    investors:
+    leads:
       - coatue
+    investors:
+      - insight-partners
+      - sequoia-capital
+      - canapi-ventures
     source: e
     confidence: medium
+  - round: Series D
+    date: 2024-04-30
+    amount_usd_m: 175
+    leads: []
+    investors: []
+    source: techcrunch-2024-04
+    confidence: high
+  - round: Series C
+    date: 2023-10-23
+    amount_usd_m: 100
+    leads:
+      - prysm-capital
+    investors:
+      - canapi-ventures
+      - insight-partners
+      - stripes
+      - sequoia-capital
+      - cyberstarts
+      - georgian
+    source: island-press-series-c
+    confidence: high
+  - round: Series B
+    date: 2022-03-24
+    amount_usd_m: 115
+    leads:
+      - insight-partners
+    investors:
+      - stripes
+      - sequoia-capital
+    source: helpnetsecurity-2022-03
+    confidence: high
+press:
+  - date: 2026-09-24
+    headline: Enterprise browser developer Island raises $400M at $6.4B valuation
+    outlet: SiliconANGLE
+    url: https://siliconangle.com/2026/09/24/enterprise-browser-developer-island-raises-400m-at-6-4b-valuation/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-03-26
+    headline: Island lands $250M in funding at a $4.8B valuation
+    outlet: TechCrunch
+    url: https://techcrunch.com/2025/03/26/island-lands-250m-in-funding-at-a-4-8b-valuation
+    type: news
+    retrieved: 2026-12-02
+  - date: 2024-04-30
+    headline: With $175M in new funding, Island is putting the browser at the center of enterprise security
+    outlet: TechCrunch
+    url: https://techcrunch.com/2024/04/30/island-secure-enterprise-browser-lands-175m-3b-valuation/
+    type: news
+    retrieved: 2026-12-02
 sources:
   rd:
     url: https://www.island.io/press/island-announces-400-million-series-f-bringing-valuation-to-6-4-billion
@@ -119,3 +177,24 @@ sources:
     publisher: TechCrunch
     kind: press
     retrieved: 2026-11-23
+  techcrunch-2024-04:
+    url: https://techcrunch.com/2024/04/30/island-secure-enterprise-browser-lands-175m-3b-valuation/
+    title: With $175M in new funding, Island is putting the browser at the center of enterprise security
+    publisher: TechCrunch
+    kind: press
+    published: 2024-04-30
+    retrieved: 2026-12-02
+  island-press-series-c:
+    url: https://island.io/press/island-raises-100-million-in-series-c-funding
+    title: Island Raises $100 Million In Series C Funding; Increases Valuation to $1.5 Billion
+    publisher: Island
+    kind: company
+    published: 2023-10-23
+    retrieved: 2026-12-02
+  helpnetsecurity-2022-03:
+    url: https://www.helpnetsecurity.com/2022/03/24/island-financing-round/
+    title: Island raises $115 million to enable innovation on Enterprise Browser
+    publisher: Help Net Security
+    kind: press
+    published: 2022-03-24
+    retrieved: 2026-12-02

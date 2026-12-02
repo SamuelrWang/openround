@@ -39,6 +39,11 @@ review:
   - "note: CEO not named on pages opened; site newsroom has headline 'Can Araz named CTO'. (https://isaraerospace.com/)"
   - "note: Round is EUR 270m per company press release; USD 313M is PitchBook's figure. (https://isaraerospace.com/press/isar-aerospace-secures-eur-270m-to-provide-sovereign-space-capabilities-globally)"
   - "note: Law firm release says valuation of more than EUR 2 billion (non-USD, not recorded). (https://www.gtlaw.com/ko/news/2026/06/press-releases/greenberg-traurig-advises-consortium-on-on-investment-in-series-d-financing-of-isar-aerospace-to-strengthen-european-space-capabilities)"
+  - "note: Series C extension 2024-06 is more than EUR 65m, round total more than EUR 220m; no USD figure on page, amount omitted. (https://satnews.com/2024/06/21/isar-aerospace-extends-series-c-to-more-than-220-million-euros/)"
+  - "note: 2025-06 round is a EUR 150m convertible bond with Eldridge Industries; no USD figure on page, amount omitted; TNW spells investor 'Elridge'. (https://thenextweb.com/news/isar-aerospace-raises-e150mn-to-strengthen-europes-launch-capabilities)"
+  - "note: Series D EUR 270m per company page, no lead named, no USD figure; USD 313M kept from PitchBook (database) per rule 24; SeedTable names Island Green Capital as lead, company release does not. (https://isaraerospace.com/press/isar-aerospace-secures-eur-270m-to-provide-sovereign-space-capabilities-globally)"
+  - "note: Series B extension 2021-07: page says total round over $165 million. (https://techcrunch.com/2021/07/28/launch-vehicle-startup-isar-aerospace-lands-an-additional-75m-in-funding)"
+  - "note: no total_raised stated exactly (company: more than 400 million since 2018 per SatNews 2024; TNW 'north of EUR 600mn per Dealroom'); no valuation with basis found (2026-12-02 max-enrich)"
 field_sources:
   founded: isar-aerospace-2026-06
   description: wikipedia
@@ -77,6 +82,96 @@ rounds:
     source: pitchbook
     confidence: medium
     amount_usd_m: 313
+  - round: Other
+    date: 2025-06-25
+    leads: []
+    investors:
+      - eldridge-industries
+    source: thenextweb-2025-06
+    confidence: high
+  - round: Series C
+    date: 2024-06-21
+    leads: []
+    investors:
+      - nato-innovation-fund
+      - g3t
+      - 10x-group
+      - besant-capital
+      - finadvice-med-holdings
+      - lp-e-ag
+      - lakestar
+      - earlybird
+      - airbus-ventures
+      - bayern-kapital
+      - uvc-partners
+    source: satnews-2024-06
+    confidence: high
+  - round: Series C
+    date: 2023-03-28
+    amount_usd_m: 165
+    leads:
+      - 7-industries-holding
+      - bayern-kapital
+      - earlybird
+      - hv-capital
+      - lakestar
+      - lombard-odier-investment-managers
+      - porsche-se
+      - uvc-partners
+      - vsquared-ventures
+    investors: []
+    source: techcrunch-2023-03
+    confidence: high
+  - round: Series B
+    date: 2021-07-28
+    amount_usd_m: 75
+    leads:
+      - hv-capital
+      - porsche-se
+      - lombard-odier-investment-managers
+    investors:
+      - earlybird
+      - lakestar
+      - vsquared-ventures
+      - apeiron-investment-group
+      - uvc-partners
+    source: techcrunch-2021-07
+    confidence: high
+  - round: Series B
+    date: 2020-12-08
+    amount_usd_m: 91
+    leads:
+      - lakestar
+    investors:
+      - earlybird
+      - vsquared-ventures
+      - airbus-ventures
+      - apeiron-investment-group
+      - uvc-partners
+      - hv-capital
+      - bulent-altan
+      - ann-kristin-achleitner
+      - paul-achleitner
+    source: techcrunch-2020-12
+    confidence: high
+headcount:
+  - date: 2026-12-02
+    count: 400
+    source: isaraerospace-com
+    confidence: high
+press:
+  - date: 2026-09-05
+    headline: Isar Aerospace achieves first launch to orbit from continental Europe
+    outlet: ESA
+    url: https://www.esa.int/Enabling_Support/Space_Transportation/Boost/Isar_Aerospace_achieves_first_launch_to_orbit_from_continental_Europe
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-09-05
+    headline: Private German rocket makes history, reaches orbit from European soil
+    outlet: Space.com
+    url: https://www.space.com/space-exploration/launches-spacecraft/isar-aerospace-second-launch-norway-andoya-spaceport-spectrum-rocket/amp/
+    type: news
+    retrieved: 2026-12-02
 sources:
   isaraerospace-com:
     url: https://isaraerospace.com/
@@ -103,3 +198,38 @@ sources:
     publisher: PitchBook
     kind: database
     retrieved: 2026-11-23
+  techcrunch-2020-12:
+    url: https://techcrunch.com/2020/12/08/germanys-isar-aerospace-raises-91m-to-get-its-satellite-launch-vehicle-off-the-ground
+    title: Germany's Isar Aerospace raises $91M to get its satellite launch vehicle off the ground
+    publisher: TechCrunch
+    kind: press
+    published: 2020-12-08
+    retrieved: 2026-12-02
+  techcrunch-2021-07:
+    url: https://techcrunch.com/2021/07/28/launch-vehicle-startup-isar-aerospace-lands-an-additional-75m-in-funding
+    title: Launch vehicle startup Isar Aerospace lands an additional $75M in funding
+    publisher: TechCrunch
+    kind: press
+    published: 2021-07-28
+    retrieved: 2026-12-02
+  techcrunch-2023-03:
+    url: https://techcrunch.com/2023/03/28/isar-aerospace-raises-165-million-to-bring-more-sovereign-launch-to-europe
+    title: Isar Aerospace raises $165 million to bring more sovereign launch to Europe
+    publisher: TechCrunch
+    kind: press
+    published: 2023-03-28
+    retrieved: 2026-12-02
+  satnews-2024-06:
+    url: https://satnews.com/2024/06/21/isar-aerospace-extends-series-c-to-more-than-220-million-euros/
+    title: Isar Aerospace extends Series C to more than 220 million euros
+    publisher: SatNews
+    kind: press
+    published: 2024-06-21
+    retrieved: 2026-12-02
+  thenextweb-2025-06:
+    url: https://thenextweb.com/news/isar-aerospace-raises-e150mn-to-strengthen-europes-launch-capabilities
+    title: Isar Aerospace raises €150mn to strengthen Europe's launch capabilities
+    publisher: The Next Web
+    kind: press
+    published: 2025-06-25
+    retrieved: 2026-12-02

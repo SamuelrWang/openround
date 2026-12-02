@@ -33,6 +33,9 @@ review:
   - needs description
   - "alt: round date = 2023-05-17 (old source: https://news.google.com/rss/search?q=Jenfi+raises); TechCrunch page dated 2023-05-15, calls it pre-Series B (labelled Other)"
   - "note: TechCrunch also names Korea Investment Partners & Golden Equator Capital and Atlas Ventures; not added (ambiguous names). (https://techcrunch.com/?p=2543111)"
+  - "note: Pre-Series B round participants Korea Investment Partners, Golden Equator Capital and Atlas Ventures now added from the TechCrunch page (listed there as 'Korea Investment Partners & Golden Equator Capital', treated as two firms). (https://techcrunch.com/?p=2543111)"
+  - "note: no total_raised stated (TechCrunch says only >$25M deployed); no valuation found; CB Insights snippet of $2.5M mezzanine facility with ICU Ventures (2026-08) not opened, not recorded (2026-12-02 max-enrich)"
+  - "note: no public source found for: careers, press (dated pages not openable) (2026-12-02 max-enrich)"
 field_sources:
   founded: jenfi
   description: jenfi
@@ -60,8 +63,24 @@ rounds:
       - monk-s-hill-ventures
       - icu-ventures
       - granite-oak
+      - korea-investment-partners
+      - golden-equator-capital
+      - atlas-ventures
     source: techcrunch-2023-05
     confidence: medium
+  - round: Series A
+    date: 2021-08-17
+    amount_usd_m: 6.3
+    leads:
+      - monk-s-hill-ventures
+    investors:
+      - korea-investment-partners
+      - golden-equator-capital
+      - 8vc
+      - icu-ventures
+      - taurus-ventures
+    source: monkshill-2021-08
+    confidence: high
 programs:
   - program: y-combinator
     batch: W20
@@ -105,3 +124,10 @@ sources:
     kind: press
     published: 2023-05-15
     retrieved: 2026-11-29
+  monkshill-2021-08:
+    url: https://monkshill.com/content-hub/jenfi-raises-us-6-3m-series-a-to-bring-alternative-revenue-based-financing-to-digital-native-businesses-startups-led-by-mhv
+    title: Jenfi raises US$6.3M Series A to bring alternative revenue-based financing to digital-native businesses & startups led by MHV
+    publisher: Monk's Hill Ventures
+    kind: company
+    published: 2021-08-17
+    retrieved: 2026-12-02

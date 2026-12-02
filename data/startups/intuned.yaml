@@ -37,6 +37,8 @@ review:
   - needs description
   - "note: CB Insights (search summary, page not opened) calls the 2022 round a convertible note of $500K dated Sep 7, 2022; everydev labels Pre-seed ~$500k with no month. (https://www.cbinsights.com/company/intuned/financials)"
   - "note: Page appears dated (last raise shown as 4 yrs ago); may omit later funding (https://www.cbinsights.com/company/intuned/financials)"
+  - "note: re-sourced round date: VCBacked states last funding round dated August 22, 2022, amount Undisclosed; existing amount 0.5 kept from earlier record (CB Insights snippet, page returned 403). (https://www.vcbacked.co/company/intuned)"
+  - "note: no public source found for: valuation; x/careers/headcount not linked or stated on opened company pages (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   description: intunedhq-com
@@ -54,12 +56,12 @@ people:
     confidence: medium
 rounds:
   - round: Pre-seed
-    date: "2022"
+    date: 2022-08-22
     amount_usd_m: 0.5
     leads: []
     investors:
       - y-combinator
-    source: everydev-ai
+    source: vcbacked-intuned
     confidence: medium
 programs:
   - program: y-combinator
@@ -72,7 +74,20 @@ headcount:
     count: 15
     source: y-combinator
     confidence: high
+press:
+  - date: 2026-06-08
+    headline: Intuned bets browser automation still needs code, just less of it
+    outlet: Runtime Wire
+    url: https://www.runtimewire.com/article/intuned-browser-automation-agent-playwright-code
+    type: news
+    retrieved: 2026-12-02
 sources:
+  vcbacked-intuned:
+    url: https://www.vcbacked.co/company/intuned
+    title: Intuned
+    publisher: VCBacked
+    kind: database
+    retrieved: 2026-12-02
   intunedhq-com:
     url: https://intunedhq.com/
     title: Intuned — one-liner source
