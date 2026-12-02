@@ -23,6 +23,7 @@ links:
   website: https://credibook.com/
   x: https://twitter.com/credibookid
   linkedin: https://id.linkedin.com/company/credibook
+  careers: https://credibook.com/career
 last_verified: 2026-11-17
 source: credibook-com
 confidence: high
@@ -37,7 +38,12 @@ review:
   - "note: Amount and round from the headline listed on the YC page; investors not read. (https://www.ycombinator.com/companies/credibook)"
   - "note: Existing record uses 2022 from the YC batch year; YC page states founded 2020, which is used here. (https://www.ycombinator.com/companies/credibook)"
   - "note: ZoomInfo total $9.6M across two rounds; no valuation found in any source. CreditBook (different company) not used. (https://www.zoominfo.com/financial/credibook/538509692)"
+  - "note: re-sourced: Series A 2022-04-05 moved from the YC page (headline only, no investors) to TechNode, which names Monk's Hill Ventures as lead with Insignia Ventures Partners and Wavemaker Partners. (https://technode.global/2022/04/05/indonesias-credibook-raises-8-1m-series-a-funding-led-by-monks-hill-ventures/)"
+  - "note: the 2021-01-26 round is called Pre-Series A by TechCrunch; schema has no such label so recorded as Other. (https://techcrunch.com/2021/01/26/credibook-gets-1-5-million-to-help-indonesian-retail-wholesalers-digitize-their-finances)"
+  - "note: total_raised: no page states a total. Two stated rounds sum to 9.6 (TechNode, TechCrunch); existing 10.1 is from Caplight (database), left as is. (https://technode.global/2022/04/05/indonesias-credibook-raises-8-1m-series-a-funding-led-by-monks-hill-ventures/)"
+  - "note: no public source found for: careers beyond /career link on homepage (2026-12-02 max-enrich)"
 field_sources:
+  links.careers: credibook-com
   links.website: credibook-com
   founded: y-combinator
   description: y-combinator
@@ -65,10 +71,23 @@ rounds:
   - round: Series A
     date: 2022-04-05
     amount_usd_m: 8.1
-    leads: []
-    investors: []
-    source: y-combinator
-    confidence: medium
+    leads:
+      - monk-s-hill-ventures
+    investors:
+      - insignia-ventures-partners
+      - wavemaker-partners
+    source: technode-2022-04
+    confidence: high
+  - round: Other
+    date: 2021-01-26
+    amount_usd_m: 1.5
+    leads:
+      - wavemaker-partners
+    investors:
+      - alpha-jwc-ventures
+      - insignia-ventures-partners
+    source: techcrunch-2021-01
+    confidence: high
 programs:
   - program: y-combinator
     batch: W22
@@ -80,7 +99,40 @@ headcount:
     count: 53
     source: y-combinator
     confidence: high
+press:
+  - date: 2022-04-05
+    headline: Financial management start-up CrediBook raises US$8.1 million
+    outlet: The Jakarta Post
+    url: https://www.thejakartapost.com/business/2022/04/05/financial-management-start-up-credibook-raises-us8-1-million.html
+    type: news
+    retrieved: 2026-12-02
+  - date: 2022-04-05
+    headline: CrediBook Raises $8.1 Million In Series A
+    outlet: Entrepreneur India
+    url: https://india.entrepreneur.com/news-and-trends/credibook-raises-81-million-in-series-a/423890
+    type: news
+    retrieved: 2026-12-02
+  - date: 2021-01-26
+    headline: CrediBook gets $1.5 million to help Indonesian retail wholesalers digitize their finances
+    outlet: TechCrunch
+    url: https://techcrunch.com/2021/01/26/credibook-gets-1-5-million-to-help-indonesian-retail-wholesalers-digitize-their-finances
+    type: news
+    retrieved: 2026-12-02
 sources:
+  technode-2022-04:
+    url: https://technode.global/2022/04/05/indonesias-credibook-raises-8-1m-series-a-funding-led-by-monks-hill-ventures/
+    title: Indonesia's CrediBook raises $8.1M Series A funding led by Monk's Hill Ventures
+    publisher: TechNode Global
+    kind: press
+    published: 2022-04-05
+    retrieved: 2026-12-02
+  techcrunch-2021-01:
+    url: https://techcrunch.com/2021/01/26/credibook-gets-1-5-million-to-help-indonesian-retail-wholesalers-digitize-their-finances
+    title: CrediBook gets $1.5 million to help Indonesian retail wholesalers digitize their finances
+    publisher: TechCrunch
+    kind: press
+    published: 2021-01-26
+    retrieved: 2026-12-02
   credibook-com:
     url: https://credibook.com/
     title: CrediBook — one-liner source
