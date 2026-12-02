@@ -36,6 +36,8 @@ review:
   - "note: 'Onyx Security $40M' headline relates to a different company; nothing taken. (https://www.securityweek.com/bold-security-emerges-from-stealth-with-40-million-in-funding/amp/)"
   - "note: Calcalist: the $40M total includes a $12M seed in 2024; $28M is the Series A. Other outlets (Globes, SecurityWeek, Business Insider) report $40M as one raise. (https://en.globes.co.il/en/article-1001537479)"
   - "note: Startupintros and Preqin list only the $28M Series A as total; Dealroom splits $28M Series A + $12M seed. Calcalist total $40M used. (https://startupintros.com/news/bold-security-series-a-2026)"
+  - "note: duplicate round removed: Other 2026-03-12 $40M (company blog) is the combined seed + Series A total, not a separate round; the Series A $28M 2026-03-12 and the $12M seed (2024, month not found) are the real rounds. Total $40M kept. (https://www.calcalistech.com/ctechnews/article/skcwxqx5bl)"
+  - "note: HQ conflict: SecurityWeek says New York-based; record says Tel Aviv (Calcalist via search, not opened). No public valuation found. No x link on bold.security; no headcount found (2026-12-02 max-enrich). (https://www.securityweek.com/bold-security-emerges-from-stealth-with-40-million-in-funding/)"
 field_sources:
   links.careers: bold-security
   links.linkedin: bold-security
@@ -60,16 +62,6 @@ people:
     source: newswire
     confidence: high
 rounds:
-  - round: Other
-    date: 2026-03-12
-    amount_usd_m: 40
-    leads: []
-    investors:
-      - bessemer-venture-partners
-      - picture-capital
-      - red-dot-capital-partners
-    source: bold-security-2026-03
-    confidence: high
   - round: Series A
     date: 2026-03-12
     amount_usd_m: 28
@@ -79,14 +71,26 @@ rounds:
       - picture-capital
       - red-dot-capital-partners
     source: calcalist
-    confidence: medium
+    confidence: high
   - round: Seed
     date: "2024"
     amount_usd_m: 12
-    leads: []
-    investors: []
+    leads:
+      - bessemer-venture-partners
+      - picture-capital
+    investors:
+      - cerca
+      - assaf-rappaport
+      - roy-reznik
     source: calcalist
-    confidence: medium
+    confidence: high
+press:
+  - date: 2026-03-13
+    headline: Bold Security Emerges From Stealth With $40 Million in Funding
+    outlet: SecurityWeek
+    url: https://www.securityweek.com/bold-security-emerges-from-stealth-with-40-million-in-funding/
+    type: news
+    retrieved: 2026-12-02
 sources:
   bold-security:
     url: https://www.bold.security/
