@@ -21,6 +21,7 @@ logo:
 total_raised_usd_m: 105
 links:
   website: https://www.avalanchefusion.com/
+  careers: https://www.avalanchefusion.com/careers
   x: https://twitter.com/AvalancheFusion
   linkedin: https://www.linkedin.com/company/avalanche-fusion/
   youtube: https://www.youtube.com/@AvalancheEnergy
@@ -43,9 +44,15 @@ review:
   - "note: Dealroom lists founded 2021; GeekWire says launched 2018. (https://app.dealroom.co/companies/avalanche_energy_designs)"
   - "note: No valuation found in any search result. (https://www.cbinsights.com/company/avalanche-energy/financials)"
   - "note: CB Insights lists $84.27M; Caplight $55.41M; Simplify $112.5M. GeekWire figure includes government grants (search snippet). (https://www.cbinsights.com/company/avalanche-energy/financials)"
+  - "note: total_raised_usd_m 105 confirmed by GeekWire 2026-02-03 ('$105 million across investors and government grants'), so it includes grants; TechCrunch reports $80M from investors (page not opened). (https://www.geekwire.com/2026/soviet-secrets-and-star-wars-prototypes-avalanche-raises-29m-for-its-desktop-sized-power-quest/)"
+  - "alt: round Series A date = 2023-04-25, round = Other (old source was a Google News redirect to ImpactAlpha, not a page); re-sourced to GeekWire 2023-04-24. Company release avalanchefusion.com/news-release/avalanche-energy-achieves-record-200kv-electrostatic-fusion-milestone-and-closes-40-million-series-a-funding-round confirms $40M Series A led by Lowercarbon, undated."
+  - "note: re-sourced 2026-02-03 $29M round to the company release (old source a Google News redirect); lead RA Capital Management per the release. Release page metadata shows datePublished 2026-08-05 vs Feb 2026 in search summary (https://www.avalanchefusion.com/news-release/avalanche-energy-raises-29-million-following-plasma-physics-breakthroughs)"
+  - "note: re-sourced Grant 2025-07-23 $10M to the company release (old source a Google News redirect) (https://www.avalanchefusion.com/news-release/avalanche-energy-awarded-10-million-grant-from-washington-state-to-develop-fusionwerx-neutron-factory)"
+  - "note: seed $5M (Azolla, Congruent, Grantham Foundation, Clear Path) per GeekWire 2023 article; seed date not stated, not added. no public source found for: headcount (2026-12-02 max-enrich) (https://www.geekwire.com/2023/desktop-fusion-startup-avalanche-energy-lands-40m-and-logs-new-tech-achievement/)"
 field_sources:
   description: avalanchefusion-com
   links.x: avalanchefusion-com
+  links.careers: avalanchefusion-com
   links.linkedin: avalanchefusion-com
   links.youtube: avalanchefusion-com
   founded: geekwire-2
@@ -66,31 +73,50 @@ rounds:
   - round: Other
     date: 2026-02-03
     amount_usd_m: 29
-    leads: []
-    investors:
+    leads:
       - ra-capital-management
+    investors:
       - 8090-industries
       - overlay-capital
       - congruent-ventures
       - founders-fund
       - lowercarbon-capital
       - toyota-ventures
-    source: pr-newswire
-    confidence: medium
+    source: avalanche-energy
+    confidence: high
   - round: Grant
     date: 2025-07-23
     amount_usd_m: 10
     leads: []
     investors: []
-    source: geekwire
-    confidence: medium
-  - round: Other
-    date: 2023-04-25
+    source: avalanche-grant-2025-07
+    confidence: high
+  - round: Series A
+    date: 2023-04-24
     amount_usd_m: 40
-    leads: []
-    investors: []
-    source: impactalpha
-    confidence: medium
+    leads:
+      - lowercarbon-capital
+    investors:
+      - founders-fund
+      - toyota-ventures
+      - autodesk
+      - mcj-collective
+      - climate-capital
+    source: geekwire-2023-04
+    confidence: high
+press:
+  - date: 2023-04-24
+    headline: "'Desktop fusion' startup Avalanche Energy lands $40M and logs new tech achievement"
+    outlet: GeekWire
+    url: https://www.geekwire.com/2023/desktop-fusion-startup-avalanche-energy-lands-40m-and-logs-new-tech-achievement/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2022-06-13
+    headline: Can a Seattle Start-Up Launch a Fusion Reactor Into Space?
+    outlet: IEEE Spectrum
+    url: https://spectrum.ieee.org/can-a-seattle-start-up-be-the-first-to-launch-a-fusion-reactor-into-space
+    type: feature
+    retrieved: 2026-12-02
 sources:
   avalanchefusion-com:
     url: https://www.avalanchefusion.com/
@@ -134,6 +160,20 @@ sources:
     publisher: Avalanche Energy
     kind: company
     retrieved: 2026-11-18
+  avalanche-grant-2025-07:
+    url: https://www.avalanchefusion.com/news-release/avalanche-energy-awarded-10-million-grant-from-washington-state-to-develop-fusionwerx-neutron-factory
+    title: Avalanche Energy awarded $10 million grant from Washington State
+    publisher: Avalanche Energy
+    kind: company
+    published: 2025-07-23
+    retrieved: 2026-12-02
+  geekwire-2023-04:
+    url: https://www.geekwire.com/2023/desktop-fusion-startup-avalanche-energy-lands-40m-and-logs-new-tech-achievement/
+    title: Desktop fusion startup Avalanche Energy lands $40M and logs new tech achievement
+    publisher: GeekWire
+    kind: press
+    published: 2023-04-24
+    retrieved: 2026-12-02
   geekwire-3:
     url: https://www.geekwire.com/2026/soviet-secrets-and-star-wars-prototypes-avalanche-raises-29m-for-its-desktop-sized-power-quest/
     title: https://www.geekwire.com/2026/soviet-secrets-and-star-wars-prototypes-avalanche-raises-29m-for-its-desktop-sized-power-quest/
