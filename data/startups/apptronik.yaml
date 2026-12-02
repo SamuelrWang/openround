@@ -40,6 +40,9 @@ review:
   - "note: Company page says the initial Series A was $415M, 'oversubscribed' (no date); press says $350M at announcement. (https://www.apptronik.com/news-collection/apptronik-closes-over-935-million-series-a)"
   - "note: Company calls it the Series A-X extension; opened at '3x multiple of the Series A valuation', no absolute figure."
   - "note: Leadership page lists no individual LinkedIn/X profiles. Company LinkedIn link on site has a stray trailing period. (https://www.apptronik.com/company/leadership)"
+  - "alt: rounds.2025-02-13.leads = google (https://sacra.com/c/apptronik); re-sourced: the Sacra page does not state this round, TechCrunch says led by B Capital and Capital Factory with Google participating (https://techcrunch.com/2025/02/13/apptronik-raises-350m-to-build-humanoid-robots-with-help-from-google/)"
+  - "note: 2025-03-18 extension: company page says B Capital and Capital Factory led the earlier round; leads of the extension not stated, left empty. Round total $403M. (https://apptronik.com/news-collection/apptronik-closes-additional-series-a-funding)"
+  - "note: Robot Report 2026-02-11 says 'nearly 300 employees'; not recorded as a count. (https://www.therobotreport.com/apptronik-brings-in-another-520m-to-ramp-up-apollo-production/)"
 people:
   - person: jeff-cardenas
     role: Co-founder & CEO
@@ -92,16 +95,63 @@ rounds:
     source: k1
     confidence: high
   - round: Series A
-    date: 2025-02
+    date: 2025-03-18
+    amount_usd_m: 53
+    leads: []
+    investors:
+      - google
+      - mercedes-benz
+      - japan-post-capital
+      - ark-invest
+      - helium-3
+      - magnetar
+      - ryder-ventures
+      - korea-investment-partners
+    source: apptronik-2025-03
+    confidence: high
+  - round: Series A
+    date: 2025-02-13
     amount_usd_m: 350
     leads:
-      - google
-    investors:
       - b-capital
       - capital-factory
-    source: k2
+    investors:
+      - google
+    source: techcrunch-2025-02
+    confidence: high
+headcount:
+  - date: 2025-02-13
+    count: 170
+    source: techcrunch-2025-02
     confidence: medium
+press:
+  - date: 2026-02-11
+    headline: Apptronik brings in another $520M to ramp up Apollo production
+    outlet: The Robot Report
+    url: https://www.therobotreport.com/apptronik-brings-in-another-520m-to-ramp-up-apollo-production/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-02-13
+    headline: Apptronik, which makes humanoid robots, raises $350M as category heats up
+    outlet: TechCrunch
+    url: https://techcrunch.com/2025/02/13/apptronik-raises-350m-to-build-humanoid-robots-with-help-from-google/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2025-02:
+    url: https://techcrunch.com/2025/02/13/apptronik-raises-350m-to-build-humanoid-robots-with-help-from-google/
+    title: Apptronik raises $350M to build humanoid robots with help from Google
+    publisher: TechCrunch
+    kind: press
+    published: 2025-02-13
+    retrieved: 2026-12-02
+  apptronik-2025-03:
+    url: https://apptronik.com/news-collection/apptronik-closes-additional-series-a-funding
+    title: Apptronik Closes Additional Series A Funding, Bringing Total Round to $403M
+    publisher: Apptronik
+    kind: company
+    published: 2025-03-18
+    retrieved: 2026-12-02
   k1:
     url: https://www.apptronik.com/news-collection/apptronik-closes-over-935-million-series-a
     title: Apptronik closes over $935 million Series A

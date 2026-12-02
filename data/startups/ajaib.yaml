@@ -37,6 +37,8 @@ review:
   - "note: Lead SBI Holdings per Forbes headline 'Raises $270 Million From Japan's SBI Holdings'. (https://news.google.com/rss/search?q=Ajaib+raised+funding)"
   - "note: YC infobox says founded 2019 but description says established 2018 (matches YC batch Summer 2018); used 2018. (https://www.ycombinator.com/companies/ajaib)"
   - "note: Valuation not disclosed by companies; Forbes derived about $1.35B post-money from investment size and 20% stake. Values are lower bounds (more than). (https://theblock.co/news/deals/2026-08-28-sbi-holdings-invests-270-million-in-ajaib-taking-20-stake-amid-asia-digital-asset-push-413023)"
+  - "note: Series C lead left empty: fintech.global says only 'backed by SBI Holdings' (existing record listed SBI as lead from a Forbes headline); names DST Global, Horizons Ventures, Alpha JWC as existing backers. (https://fintech.global/2026/08/31/sbi-invests-270m-in-indonesias-ajaib-in-record-round/)"
+  - "note: no public source found for: careers (ajaib.co.id returned 403; apply.workable.com/ajaib not tied to a company-site page) (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -61,9 +63,9 @@ rounds:
   - round: Series C
     date: 2026-08-28
     amount_usd_m: 270
-    leads:
+    leads: []
+    investors:
       - sbi-holdings
-    investors: []
     source: fintech-global-2026-08
     confidence: high
   - round: Series B
@@ -109,6 +111,13 @@ rounds:
       - y-combinator
     source: techcrunch-2021-01
     confidence: high
+  - round: Seed
+    date: "2019"
+    amount_usd_m: 2
+    leads: []
+    investors: []
+    source: techcrunch-2021-01
+    confidence: medium
 programs:
   - program: y-combinator
     batch: S18
@@ -120,7 +129,31 @@ headcount:
     count: 300
     source: y-combinator
     confidence: high
+  - date: 2026-08-28
+    count: 600
+    source: dealroom-2026-08
+    confidence: medium
+press:
+  - date: 2026-08-28
+    headline: Ajaib lands $270M Series C, Indonesia's biggest tech round since 2022
+    outlet: Dealroom
+    url: https://dealroom.co/news/147470-ajaib-lands-270m-series-c-indonesias-biggest-tech-round-since-2022/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2021-03-28
+    headline: Ajaib raises $65M Series A extension led by Ribbit Capital, increasing the round's total to $90M
+    outlet: TechCrunch
+    url: https://techcrunch.com/2021/03/28/ajaib-raises-65m-series-a-extension-led-by-ribbit-capital-increasing-the-rounds-total-to-90m
+    type: news
+    retrieved: 2026-12-02
 sources:
+  dealroom-2026-08:
+    url: https://dealroom.co/news/147470-ajaib-lands-270m-series-c-indonesias-biggest-tech-round-since-2022/
+    title: Ajaib lands $270M Series C, Indonesia's biggest tech round since 2022
+    publisher: Dealroom
+    kind: press
+    published: 2026-08-28
+    retrieved: 2026-12-02
   ajaib-co-id:
     url: https://ajaib.co.id/
     title: Ajaib — one-liner source

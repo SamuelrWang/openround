@@ -45,6 +45,8 @@ review:
   - "note: $4B valuation reported at Series F, pre/post not stated; Series D $1B valuation also unstated basis. Series F stage label comes from Tech Funding News/Google News; TechCrunch article does not name the series. (https://techcrunch.com/2026/09/29/a16z-backed-eliseai-raises-350m-doubles-valuation-to-4b/)"
   - "note: Founder roles confirmed on Commercial Observer Power Series page (Song co-founder and CEO, Stoyanov co-founder and CTO); TechCrunch 2024 calls the second co-founder 'Tony Stoyanov'. (https://commercialobserver.com/power-series/2025-power-proptech/player/minna-song-stoyan-stoyanov)"
   - "note: CB Insights $421.93M (predates $350M round); Sacra >$400M; Multiples.vc $392M. (https://www.cbinsights.com/company/meetelise/financials)"
+  - "note: re-sourced: Series E (2025-08-20) moved from a Google News search link to the EliseAI release (a16z led, Bessemer new, Sapphire and Navitas existing). SiliconANGLE 2025-08-20 reports a $2.2B valuation via Reuters with no pre/post basis, not recorded. (https://siliconangle.com/2025/08/20/property-management-startup-eliseai-nabs-250m-2-2b-valuation/)"
+  - "note: 2026-09-29 round: TechCrunch calls it the 'latest round' and does not name the series; Series F label kept from existing record. $4B valuation basis not stated. (https://techcrunch.com/2026/09/29/a16z-backed-eliseai-raises-350m-doubles-valuation-to-4b/)"
 field_sources:
   founded: techcrunch
   description: eliseai-com
@@ -76,13 +78,16 @@ rounds:
     source: techcrunch-2026-09
     confidence: high
   - round: Series E
-    date: 2025-08
+    date: 2025-08-20
     amount_usd_m: 250
     leads:
       - andreessen-horowitz
-    investors: []
-    source: reuters-2025-08
-    confidence: medium
+    investors:
+      - bessemer-venture-partners
+      - sapphire-ventures
+      - navitas-capital
+    source: eliseai-2025-08
+    confidence: high
   - round: Series D
     date: 2024-08-14
     amount_usd_m: 75
@@ -95,7 +100,32 @@ rounds:
       - koch-real-estate-investments
     source: techcrunch
     confidence: high
+headcount:
+  - date: 2024-08-14
+    count: 150
+    source: techcrunch
+    confidence: medium
+press:
+  - date: 2025-08-20
+    headline: Andreessen Horowitz Leads $250M Fund-Raise For Proptech Unicorn EliseAI
+    outlet: Bisnow
+    url: https://www.bisnow.com/national/news/multifamily/proptech-firm-eliseai-secures-250m-series-e-doubles-workforce-130636
+    type: news
+    retrieved: 2026-12-02
+  - date: 2024-08-14
+    headline: EliseAI lands $75M for chatbots that help property managers deal with renters
+    outlet: TechCrunch
+    url: https://techcrunch.com/2024/08/14/eliseais-chatbots-for-property-owners-nets-it-75m-in-funding
+    type: news
+    retrieved: 2026-12-02
 sources:
+  eliseai-2025-08:
+    url: https://eliseai.com/blog/eliseai-raises-250m-series-e
+    title: EliseAI raises $250M Series E
+    publisher: EliseAI
+    kind: company
+    published: 2025-08-20
+    retrieved: 2026-12-02
   eliseai-com:
     url: https://eliseai.com/
     title: EliseAI — one-liner source
