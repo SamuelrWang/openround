@@ -22,6 +22,7 @@ logo:
 total_raised_usd_m: 100
 links:
   website: https://www.neo.ai/
+  careers: https://www.neo.ai/careers
   x: https://x.com/neo_ai_security
   linkedin: https://www.linkedin.com/company/111129145/
 last_verified: 2026-11-17
@@ -35,6 +36,9 @@ found_via:
     url: https://www.bvp.com/portfolio
     retrieved: 2026-11-17
 review:
+  - "note: duplicate rounds 'Other 2026-07-20 $100M' and 'Series A 2026-07-20 $100M' described the same announcement; kept one Series A and set it to $75M ($75M Series A + $25M seed completed in 2025 = $100M per Calcalist); added the 2025 seed with angels named (which round each angel joined is not stated). (http://www.calcalistech.com/ctechnews/article/bjey6uinfg)"
+  - "alt: amount_usd_m (Series A 2026-07-20) = 100 (company release: $100M total, round name and lead not labelled) (https://www.neo.ai/press-releases/neo-launches-100m)"
+  - "note: no public source found for: valuation; headcount (2026-12-02 max-enrich)"
   - "note: Release does not use the word 'led'; a16z and Bessemer listed as the funders, recorded as leads by listing order. Round series and founding year not stated. (https://www.neo.ai/press-releases/neo-launches-100m)"
   - "note: Founding year and HQ not stated; careers is /careers on neo.ai (not confirmed full URL). (https://www.neo.ai/about)"
   - "note: Bessemer calls the $100M a Series A; other outlets describe seed plus Series A. Valuation undisclosed. Founders: Nick Warner, Shlomi Salem, Eran Shirazi (ex-SentinelOne). (https://www.securityweek.com/neo-emerges-from-stealth-with-100m-to-control-and-secure-enterprise-ai-software/)"
@@ -44,6 +48,7 @@ field_sources:
   total_raised_usd_m: neo-2026-07
   legal_name: neo-ai
   description: neo
+  links.careers: neo-ai
   links.x: neo-ai
   links.linkedin: neo-ai
   founded: siliconangle
@@ -70,29 +75,45 @@ people:
     source: neo
     confidence: high
 rounds:
-  - round: Other
-    date: 2026-07-20
-    amount_usd_m: 100
-    leads:
-      - andreessen-horowitz
-      - bessemer-venture-partners
-    investors:
-      - craft-ventures
-      - merlin-ventures
-    source: neo-2026-07
-    confidence: high
   - round: Series A
     date: 2026-07-20
-    amount_usd_m: 100
+    amount_usd_m: 75
     leads:
       - andreessen-horowitz
       - bessemer-venture-partners
     investors:
       - craft-ventures
       - merlin-ventures
-    source: bessemer-venture-partners-2026-07
+    source: calcalist-2026-07
     confidence: medium
+  - round: Seed
+    date: "2025"
+    amount_usd_m: 25
+    leads: []
+    investors:
+      - assaf-rappaport
+      - merav-bahat
+      - ofir-ehrlich
+      - omar-adam
+      - ofer-ben-noon
+      - zaza-pachulia
+    source: calcalist-2026-07
+    confidence: medium
+press:
+  - date: 2026-07-20
+    headline: Neo Emerges From Stealth With $100M to Control and Secure Enterprise AI Software
+    outlet: SecurityWeek
+    url: https://www.securityweek.com/neo-emerges-from-stealth-with-100m-to-control-and-secure-enterprise-ai-software/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  calcalist-2026-07:
+    url: http://www.calcalistech.com/ctechnews/article/bjey6uinfg
+    title: Neo emerges from stealth with $100M
+    publisher: Calcalist
+    kind: press
+    published: 2026-07-20
+    retrieved: 2026-12-02
   neo-ai:
     url: https://www.neo.ai/
     title: Neo — one-liner source
