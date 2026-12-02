@@ -23,6 +23,7 @@ links:
   website: https://www.doorstead.com/
   x: https://x.com/doorstead
   linkedin: https://www.linkedin.com/company/doorstead
+  careers: https://jobs.doorstead.com/
 last_verified: 2026-11-17
 source: doorstead-com
 confidence: high
@@ -38,8 +39,11 @@ review:
   - "note: Founded 2019 and founders from search summary of GeekWire/TechCrunch (TechCrunch 2019-10-07 article on Doorstead); direct fetch returned 403 (https://techcrunch.com/2019/10/07/doorstead-property-management)"
   - "note: Inman: $37 million total since 2019 seed; no valuation found in any source (https://inman.com/2023/01/09/doorstead-raises-21m-series-b-round-acquires-knox-financial)"
   - "alt: total_raised_usd_m = 37.5 (https://www.zoominfo.com/financial/doorstead-inc/474432079)"
+  - "note: Seed date refined from 2019 to 2019-10-07 and co-lead Silicon Valley Data Capital plus Venture Reality Fund and SOMA Capital added per TechCrunch; amount unchanged. (https://techcrunch.com/2019/10/07/doorstead-property-management)"
+  - "note: valuation: no public source found (2026-12-02 max-enrich)"
 field_sources:
   description: doorstead
+  links.careers: doorstead-com
   links.x: doorstead
   links.linkedin: doorstead
   founded: geekwire
@@ -77,14 +81,46 @@ rounds:
     source: geekwire
     confidence: high
   - round: Seed
-    date: "2019"
+    date: 2019-10-07
     amount_usd_m: 3.3
     leads:
       - m13
-    investors: []
-    source: doorstead-2
+      - silicon-valley-data-capital
+    investors:
+      - the-venture-reality-fund
+      - soma-capital
+    source: techcrunch-2019-10
+    confidence: high
+headcount:
+  - date: 2023-01-06
+    count: 150
+    source: techcrunch
     confidence: medium
+  - date: 2021-04-15
+    count: 24
+    source: geekwire
+    confidence: medium
+press:
+  - date: 2023-01-06
+    headline: "Doorstead closes on $21.5M to make sure you always have a tenant for your rental property"
+    outlet: TechCrunch
+    url: https://techcrunch.com/2023/01/06/proptech-doorstead-closes-on-21-5m-to/?rand=23331
+    type: news
+    retrieved: 2026-12-02
+  - date: 2021-04-15
+    headline: "Uber vets raise $12.5M for real estate property management startup Doorstead"
+    outlet: GeekWire
+    url: https://geekwire.com/2021/uber-vets-raise-12-5m-real-estate-property-management-startup-doorstead/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2019-10:
+    url: https://techcrunch.com/2019/10/07/doorstead-property-management
+    title: Get guaranteed rent for your home from new startup Doorstead
+    publisher: TechCrunch
+    kind: press
+    published: 2019-10-07
+    retrieved: 2026-12-02
   doorstead-com:
     url: https://www.doorstead.com/
     title: Doorstead — one-liner source

@@ -18,6 +18,7 @@ logo:
   file: logos/startups/easol.png
   source_url: https://easol.com/wp-content/uploads/2025/06/cropped-favicon-192x192.png
   retrieved: 2026-11-18
+total_raised_usd_m: 60
 links:
   website: https://easol.com/
   x: https://twitter.com/easol_
@@ -30,6 +31,11 @@ found_via:
     url: https://www.ycombinator.com/companies/easol
     retrieved: 2026-11-17
 review:
+  - "note: total_raised 60 is 'including the debt facility, according to the company'. (https://www.musicbusinessworldwide.com/event-tech-startup-easol-secures-30m-in-new-funding-launches-ai-agents-for-festival-promoters/)"
+  - "note: 2026-10-28 round = $20M equity from YC, Tiger Global, Foundation Capital, FMZ, Notion, Eight Roads plus $10M Viola Credit debt facility; page calls it a Series A extension; no lead named. Round label left Other. (https://www.musicbusinessworldwide.com/event-tech-startup-easol-secures-30m-in-new-funding-launches-ai-agents-for-festival-promoters/)"
+  - "note: relabelled 2021-12-08 round from Other to Series A (TechCrunch states Series A). (https://techcrunch.com/2021/12/08/easol-raises-25m-for-its-experiences-and-event-marketing-booking-and-payments-platform)"
+  - "note: $4.5M seed (2021) reported by databases; Notion Capital post (2021-03-08) gives no amount or lead; seed not added. (https://www.notioncapital.com/resources/easol-customer-base-doubling-each-quarter-despite-covid-shock-to-the-travel-industry)"
+  - "note: no public source found for: careers (2026-12-02 max-enrich)"
   - category_unsure
   - needs description
   - "note: YC page says founded 2017 (batch S18 implied 2018). Chose 2017. Round types and investors not stated on YC page. (https://www.ycombinator.com/companies/easol)"
@@ -38,6 +44,7 @@ field_sources:
   founded: y-combinator
   description: y-combinator
   hq: y-combinator
+  total_raised_usd_m: music-business-worldwide
   links.x: easol-com
   links.linkedin: easol-com
 people:
@@ -56,16 +63,28 @@ rounds:
     date: 2026-10-28
     amount_usd_m: 30
     leads: []
-    investors: []
-    source: y-combinator
-    confidence: medium
-  - round: Other
+    investors:
+      - y-combinator
+      - tiger-global
+      - foundation-capital
+      - fmz-ventures
+      - notion-capital
+      - eight-roads-ventures
+      - viola-credit
+    source: music-business-worldwide
+    confidence: high
+  - round: Series A
     date: 2021-12-08
     amount_usd_m: 25
-    leads: []
-    investors: []
-    source: y-combinator
-    confidence: medium
+    leads:
+      - tiger-global
+    investors:
+      - notion-capital
+      - foundation-capital
+      - y-combinator
+      - fmz-ventures
+    source: techcrunch-2021-12
+    confidence: high
 programs:
   - program: y-combinator
     batch: S18
@@ -77,6 +96,19 @@ headcount:
     count: 70
     source: y-combinator
     confidence: high
+press:
+  - date: 2026-10-28
+    headline: "Event tech startup Easol secures $30M in new funding, launches AI agents for festival promoters"
+    outlet: Music Business Worldwide
+    url: https://www.musicbusinessworldwide.com/event-tech-startup-easol-secures-30m-in-new-funding-launches-ai-agents-for-festival-promoters/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2021-12-08
+    headline: "Easol raises $25M for its experiences and event marketing, booking and payments platform"
+    outlet: TechCrunch
+    url: https://techcrunch.com/2021/12/08/easol-raises-25m-for-its-experiences-and-event-marketing-booking-and-payments-platform
+    type: news
+    retrieved: 2026-12-02
 sources:
   easol-com:
     url: https://easol.com/
@@ -90,3 +122,17 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
+  music-business-worldwide:
+    url: https://www.musicbusinessworldwide.com/event-tech-startup-easol-secures-30m-in-new-funding-launches-ai-agents-for-festival-promoters/
+    title: Event tech startup Easol secures $30M in new funding, launches AI agents for festival promoters
+    publisher: Music Business Worldwide
+    kind: press
+    published: 2026-10-28
+    retrieved: 2026-12-02
+  techcrunch-2021-12:
+    url: https://techcrunch.com/2021/12/08/easol-raises-25m-for-its-experiences-and-event-marketing-booking-and-payments-platform
+    title: Easol raises $25M for its experiences and event marketing, booking and payments platform
+    publisher: TechCrunch
+    kind: press
+    published: 2021-12-08
+    retrieved: 2026-12-02

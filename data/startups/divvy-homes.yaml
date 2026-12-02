@@ -22,6 +22,7 @@ total_raised_usd_m: 734.64
 links:
   website: https://www.divvyhomes.com/
   x: https://twitter.com/divvyhomes
+  youtube: https://www.youtube.com/c/divvyhomes
 last_verified: 2026-11-17
 source: divvyhomes-com
 confidence: high
@@ -34,6 +35,10 @@ review:
   - "alt: Series A date = 2019-02 (old source: https://news.google.com/rss/search?q=Divvy+Homes+raised); Inman states October 12, 2018. TechCrunch Sept 2019 calls the Series A a $10M round, Inman says $30M; Inman used. (https://www.inman.com/2018/10/12/rent-to-own-startup-divvy-homes-raises-30-million-to-expand-in-ohio-tennessee-and-georgia/)"
   - "alt: Series C lead = tiger-global (old source: https://news.google.com/rss/search?q=Divvy+Homes+raised); Inman states $110M Series C in February 2021 with no lead named. Series D investors a16z, GGV, GIC, Moore Specialty Credit are called existing investors by Inman, not added to the round. (https://www.inman.com/2021/08/13/divvy-homes-valued-at-2b-following-200-million-series-d/)"
   - one_liner_from_directory
+  - "note: Series A conflict: TechCrunch (Sep 2019 Series B article) says Series A was $10 million led by Andreessen Horowitz; Inman records $30M (2018-10), kept. No Series A page with a date opened. (https://techcrunch.com/2019/09/25/fractional-home-ownership-startup-divvy-raises-43m-series-b-to-build-a-path-from-rent-to-purchase)"
+  - "note: OWNERSHIP/STATUS: TechCrunch 2025-01-22 reports Divvy Homes selling to Brookfield's Maymont Homes for about $1B; Bisnow 2025-01-14 reports the pick-up; divvyhomes.com footer now reads BSFR Management. Staged as unverified, so no exit written; verify status. (https://techcrunch.com/2025/01/22/rent-to-own-startup-divvy-homes-selling-to-brookfield-for-about-1-billion)"
+  - "note: Series C and D investor lists from TechCrunch and HousingWire added; Series C lead Tiger Global per TechCrunch. (https://www.housingwire.com/articles/divvy-homes-hits-2-billion-valuation-after-latest-funding-round/)"
+  - "note: no public source found for: linkedin, careers, headcount (2026-12-02 max-enrich)"
   - "note: STATUS: acquired. TechCrunch 2025-01-22: Divvy Homes selling to Brookfield for about $1B, once valued over $2B. (https://techcrunch.com/2025/01/22/rent-to-own-startup-divvy-homes-selling-to-brookfield-for-about-1-billion/)"
   - "note: Series D headline: 'hits $2 billion valuation' (HousingWire 2021-08-13); pre/post not stated, left off round. (https://news.google.com/rss/search?q=Divvy+Homes+raised)"
   - "note: Website divvyhomes.com now shows only a resident portal footer 'BSFR Management' 2026; company may have been acquired/absorbed. Ownership or status may have changed; check needed. (https://www.divvyhomes.com/)"
@@ -48,6 +53,7 @@ field_sources:
   valuation_usd_m: inman
   total_raised_usd_m: forge
   links.x: divvy-homes
+  links.youtube: divvy-homes
 people:
   - person: adena-hefets
     role: Co-founder
@@ -76,16 +82,25 @@ rounds:
     leads:
       - tiger-global
       - caffeinated-capital
-    investors: []
-    source: inman
+    investors:
+      - andreessen-horowitz
+      - gic
+      - ggv-capital
+      - moore-specialty-credit
+    source: housingwire-2021-08
     confidence: high
   - round: Series C
     date: 2021-02
     amount_usd_m: 110
-    leads: []
-    investors: []
-    source: inman
-    confidence: medium
+    leads:
+      - tiger-global
+    investors:
+      - ggv-capital
+      - moore-specialty-credit
+      - jaws-ventures
+      - andreessen-horowitz
+    source: techcrunch-2021-02
+    confidence: high
   - round: Series B
     date: 2019-09
     amount_usd_m: 43
@@ -103,7 +118,34 @@ rounds:
     investors: []
     source: inman-2018-10
     confidence: high
+press:
+  - date: 2025-01-22
+    headline: "Once valued at over $2B, rent-to-own startup Divvy Homes is selling to Brookfield for about $1 billion"
+    outlet: TechCrunch
+    url: https://techcrunch.com/2025/01/22/rent-to-own-startup-divvy-homes-selling-to-brookfield-for-about-1-billion
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-01-14
+    headline: "Brookfield Subsidiary Picks Up Troubled Rent-To-Own Startup In 'Fire Sale'"
+    outlet: Bisnow
+    url: https://www.bisnow.com/national/news/single-family-rentals/divvy-homes-sold-maymont-brookfield-rent-to-own-127539
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2021-02:
+    url: https://techcrunch.com/2021/02/02/divvy-homes-secures-110m-series-c-to-help-renters-become-homeowners/
+    title: Divvy Homes secures $110M Series C to help renters become homeowners
+    publisher: TechCrunch
+    kind: press
+    published: 2021-02-02
+    retrieved: 2026-12-02
+  housingwire-2021-08:
+    url: https://www.housingwire.com/articles/divvy-homes-hits-2-billion-valuation-after-latest-funding-round/
+    title: Divvy Homes hits $2 billion valuation after latest funding round
+    publisher: HousingWire
+    kind: press
+    published: 2021-08-13
+    retrieved: 2026-12-02
   divvyhomes-com:
     url: https://divvyhomes.com/
     title: Divvy Homes — one-liner source
