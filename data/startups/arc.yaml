@@ -35,16 +35,19 @@ review:
   - "note: TechCrunch Mar 2026 names Mitch Lee as founder and Los Angeles as HQ; founding year not stated. (https://techcrunch.com/2026/03/19/arc-expands-into-electric-commercial-and-defense-boats-with-50m-raise/)"
   - "note: Company blog (https://arcboats.com/blog/arc-boats-series-c, seen in search results) is summarised as 'led by Eclipse, a16z, Menlo Ventures, Lowercarbon, Necessary Ventures, Offline Ventures'; TechCrunch names no lead, so no lead recorded. (https://arcboats.com/blog/arc-boats-series-c)"
   - "note: Arc's own about page returned HTTP 429; founders, year, HQ from TechCrunch. HQ was planned to move to Torrance, CA in 2023. (https://techcrunch.com/2023/09/27/ev-boat-startup-arc-wades-into-watersports-with-70m-in-fresh-funding)"
+  - "note: Series A Nov 2021: TechCrunch names Greg Reichow (Eclipse partner) as lead; existing investors a16z, Lowercarbon, Abstract joined. TechCrunch states total raised $37M as of Nov 2021 (outdated, not set as total_raised). (https://techcrunch.com/2021/11/23/arc-30m-investment-electric-boat-demand/amp/)"
+  - "note: Series C Mar 2026: TechCrunch and Tech Funding News state no lead, only participants; file records leads empty (matches). No current total_raised or valuation page found. (https://techcrunch.com/2026/03/19/arc-expands-into-electric-commercial-and-defense-boats-with-50m-raise/)"
+  - "note: no public source found for: x, linkedin, careers (arcboats.com homepage has no footer links in fetched HTML) (2026-12-02 max-enrich)"
 field_sources:
   founded: eclipse-2023-09
   description: techcrunch
   hq: techcrunch
 people:
   - person: mitch-lee
-    role: CEO
+    role: Co-founder and CEO
     founder: true
-    source: eclipse
-    confidence: medium
+    source: cnbc-2024-02
+    confidence: high
   - person: ryan-cook
     role: CTO
     founder: true
@@ -76,7 +79,45 @@ rounds:
       - lowercarbon-capital
     source: eclipse-2023-09
     confidence: high
+  - round: Series A
+    date: 2021-11-23
+    amount_usd_m: 30
+    leads:
+      - eclipse-ventures
+    investors:
+      - andreessen-horowitz
+      - lowercarbon-capital
+      - abstract-ventures
+    source: techcrunch-2021-11
+    confidence: high
+press:
+  - date: 2026-03-19
+    headline: Arc expands into electric commercial and defense boats with $50M raise
+    outlet: TechCrunch
+    url: https://techcrunch.com/2026/03/19/arc-expands-into-electric-commercial-and-defense-boats-with-50m-raise/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2024-02-21
+    headline: EV boat maker Arc debuts a premium wake sport model for $258,000
+    outlet: CNBC
+    url: https://www.cnbc.com/2024/02/21/ev-boat-maker-arc-debuts-a-premium-wake-sport-model-for-258000.html
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2021-11:
+    url: https://techcrunch.com/2021/11/23/arc-30m-investment-electric-boat-demand/amp/
+    title: https://techcrunch.com/2021/11/23/arc-30m-investment-electric-boat-demand/amp/
+    publisher: TechCrunch
+    kind: press
+    published: 2021-11-23
+    retrieved: 2026-12-02
+  cnbc-2024-02:
+    url: https://www.cnbc.com/2024/02/21/ev-boat-maker-arc-debuts-a-premium-wake-sport-model-for-258000.html
+    title: https://www.cnbc.com/2024/02/21/ev-boat-maker-arc-debuts-a-premium-wake-sport-model-for-258000.html
+    publisher: CNBC
+    kind: press
+    published: 2024-02-21
+    retrieved: 2026-12-02
   lowercarbon-com:
     url: https://lowercarbon.com/company/arc/
     title: Arc — one-liner source

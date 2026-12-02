@@ -35,6 +35,8 @@ review:
   - "note: Forerunner Ventures portfolio page opened does not list Acely; acely.com homepage states no funding, investor or founded year. (https://www.ycombinator.com/companies/acely)"
   - "note: Company site lists no team, HQ, X, LinkedIn or careers page. YC page X and Crunchbase links point to parent Juni, not Acely; YC lists team size 30 but its text says a 10-person team. (https://www.ycombinator.com/companies/acely)"
   - "note: YC lists the founder as Vivian Midha Shen; existing person vivian-shen (same company, same YC page) reused. (https://www.ycombinator.com/companies/acely)"
+  - "note: no public source found for: rounds, total_raised, valuation. YC page says backed by Forerunner, no round/amount; Businesswire Feb 2026 release returned 403. (https://www.ycombinator.com/companies/acely)"
+  - "note: no public source found for: x, linkedin, careers, press (citybiz/businesswire pages blocked, not opened). Site footer links Instagram, YouTube, TikTok, Reddit only. (2026-12-02 max-enrich)"
   - "alt: description = Acely is an AI tutor for the digital SAT and ACT, aimed at helping high school students prepare for college admission. It went through Y Combinator in Winter 2018; the YC page lists San Francisco and a team size of 30. (https://www.ycombinator.com/companies/acely)"
 field_sources:
   founded: y-combinator
@@ -47,6 +49,11 @@ people:
     founder: true
     source: y-combinator
     confidence: medium
+  - person: ron-schneidermann
+    role: CEO
+    founder: false
+    source: acely-about
+    confidence: high
 programs:
   - program: y-combinator
     batch: W18
@@ -59,6 +66,12 @@ headcount:
     source: y-combinator
     confidence: high
 sources:
+  acely-about:
+    url: https://acely.com/about
+    title: https://acely.com/about
+    publisher: Acely
+    kind: company
+    retrieved: 2026-12-02
   acely-com:
     url: https://acely.com/
     title: Acely — one-liner source

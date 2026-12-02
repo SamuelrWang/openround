@@ -36,6 +36,11 @@ review:
   - "alt: Series A investors = finality-capital, breyer-capital, iosg (old source: https://news.google.com/rss/search?q=Babylon+Labs+bitcoin+staking+raised); not named on the opened Block article, removed."
   - "note: Series A investor lists come from search-result snippets of The Block, Hack VC and Blockworks. Series label of the $70M May 2024 round not stated in snippets. (https://blog.hack.vc/hack-vcs-investment-thesis-babylon/)"
   - "note: Description's raise sentence rests on a Babylon press release PDF title seen in search results. (https://s206.q4cdn.com/295320002/files/doc_news/Babylon-completes-70M-raise-led-by-Paradigm-to-advance-trustless-Bitcoin-staking-05-30-2024-2024.pdf)"
+  - "note: 2026-01-07 $15M round: Cointelegraph says a16z crypto invested through the purchase of BABY tokens (token sale, not equity); no lead stated. (https://cointelegraph.com/news/babylon-raises-15m-from-a16z-crypto-to-unlock-bitcoin-for-staking-and-onchain-credit)"
+  - "alt: founded = 2021 (https://fortune.com/2026/01/07/stanford-professor-raises-15-million-for-babylon/) - Fortune says founded 2021; file keeps 2022 from the company blog."
+  - "note: Existing $70M May 2024 round (label Other): The Block states no round label; file participants confirmed against page. (https://www.theblock.co/news/deals/2024-05-30-paradigm-leads-70-million-raise-for-bitcoin-staking-protocol-babylon-297639)"
+  - "note: no public source found for: total_raised, valuation. The Block (Dec 2023) says an $8M seed was disclosed in March, equity plus token warrant; year and leads not stated, not recorded. (https://www.theblock.co/news/deals/2023-12-07-bitcoin-staking-babylon-series-a-266518)"
+  - "note: no public source found for: x, linkedin, careers (babylonlabs.io homepage has no footer links in fetched HTML) (2026-12-02 max-enrich)"
 field_sources:
   description: babylon-labs
   founded: babylon-labs
@@ -52,6 +57,14 @@ people:
     source: babylon-labs
     confidence: high
 rounds:
+  - round: Other
+    date: 2026-01-07
+    amount_usd_m: 15
+    leads: []
+    investors:
+      - a16z-crypto
+    source: cointelegraph-2026-01
+    confidence: medium
   - round: Other
     date: 2024-05-30
     amount_usd_m: 70
@@ -83,7 +96,33 @@ rounds:
       - symbolic-capital
     source: the-block-2023-12
     confidence: high
+headcount:
+  - date: 2026-01-07
+    count: 40
+    source: fortune-2026-01
+    confidence: medium
+press:
+  - date: 2026-01-07
+    headline: Stanford professor raises $15 million for Babylon, a decentralized protocol to turn Bitcoin into collateral
+    outlet: Fortune
+    url: https://fortune.com/2026/01/07/stanford-professor-raises-15-million-for-babylon/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  cointelegraph-2026-01:
+    url: https://cointelegraph.com/news/babylon-raises-15m-from-a16z-crypto-to-unlock-bitcoin-for-staking-and-onchain-credit
+    title: https://cointelegraph.com/news/babylon-raises-15m-from-a16z-crypto-to-unlock-bitcoin-for-staking-and-onchain-credit
+    publisher: Cointelegraph
+    kind: press
+    published: 2026-01-07
+    retrieved: 2026-12-02
+  fortune-2026-01:
+    url: https://fortune.com/2026/01/07/stanford-professor-raises-15-million-for-babylon/
+    title: https://fortune.com/2026/01/07/stanford-professor-raises-15-million-for-babylon/
+    publisher: Fortune
+    kind: press
+    published: 2026-01-07
+    retrieved: 2026-12-02
   paradigm-xyz:
     url: https://www.paradigm.xyz/portfolio
     title: Babylon — one-liner source
