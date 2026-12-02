@@ -36,6 +36,9 @@ review:
   - "note: Pulse 2.0 article dated 2026-08-05 reports the same round; SecurityWeek says no valuation disclosed; Dealroom estimate $76M not used. (https://pulse2.com/balance-theory-raises-19-million-series-a-led-by-syn-ventures/)"
   - "note: One profile gives 2021; Dealroom lists Scaggsville address; co-founders Lisa Mathias and Nathan Necaise reported but page unconfirmed. (https://dealroom.co/companies/balance-theory/)"
   - "note: PitchBook lists total $24.3M; Dealroom lists range $10-50M and valuation range $100-250M (estimate, not used). Company did not disclose valuation. (https://pitchbook.com/profiles/company/512876-44)"
+  - "note: Dealroom shows a $12M valuation on the seed row with no basis stated; not used (2026-12-02 max-enrich) (https://dealroom.co/companies/balance-theory/)"
+  - "note: Seed round re-sourced to Dealroom (opened page: $3M seed December 2022, TEDCO and DataTribe); earlier SecurityWeek source was a snippet (2026-12-02 max-enrich) (https://dealroom.co/companies/balance-theory/)"
+  - "note: no public source found for: x, linkedin, careers, headcount; balancetheory.com resets connections to automated fetchers (2026-12-02 max-enrich)"
 field_sources:
   description: pulse2-com
   hq: pulse-2-0
@@ -45,6 +48,11 @@ people:
   - person: greg-baker
     role: Co-Founder and CEO
     founder: true
+    source: pulse2-com
+    confidence: medium
+  - person: dan-burns
+    role: Executive chairman
+    founder: false
     source: pulse2-com
     confidence: medium
 rounds:
@@ -59,13 +67,34 @@ rounds:
     source: pulse2-com
     confidence: medium
   - round: Seed
-    date: "2022"
+    date: 2022-12
     amount_usd_m: 3
     leads: []
-    investors: []
-    source: securityweek
+    investors:
+      - tedco
+      - datatribe
+    source: dealroom
     confidence: medium
+press:
+  - date: 2026-08-01
+    headline: Balance Theory Raises $19 Million to Help Enterprises Manage Cybersecurity Investments
+    outlet: SecurityWeek
+    url: https://www.securityweek.com/balance-theory-raises-19-million-to-help-enterprises-manage-cybersecurity-investments/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-07-31
+    headline: Balance Theory Raises $19 Million To Reinvent How Enterprises Manage Cybersecurity Investments
+    outlet: Pulse 2.0
+    url: https://pulse2.com/balance-theory-raises-19-million-to-reinvent-how-enterprises-manage-cybersecurity-investments/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  dealroom:
+    url: https://dealroom.co/companies/balance-theory/
+    title: Balance Theory - Dealroom
+    publisher: Dealroom
+    kind: database
+    retrieved: 2026-12-02
   pulse2-com:
     url: https://pulse2.com/balance-theory-raises-19-million-to-reinvent-how-enterprises-manage-cybersecurity-investments/
     title: Balance Theory — one-liner source
