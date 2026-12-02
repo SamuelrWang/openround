@@ -37,6 +37,13 @@ review:
   - "note: Company calls it an extension to its Series C; valuation not stated on page. Dec 2022 Series C ($50M) is a separate record. (https://runway.com/news/runway-raises-141-million-to-continue-building-the-future-of-creativity)"
   - "note: Only the page title was readable (HTTP 403); lead/participants from search summary (Amplify Partners led; Lux Capital, Compound) not confirmed by opened page. (https://www.businesswire.com/news/home/20201216005335/en/Runway-Raises-8.5M-Series-A-to-Build-the-Next-Generation-of-Creative-Tools)"
   - "note: Recorded website runwayml.com redirects (308) to runway.com, whose page describes an AI video and world-model company (Runway AI, Inc.). The YC page runway/companies is a different company (finance planning); not used. (https://runway.com/)"
+  - "note: re-sourced: Series A 2020-12-16 source replaced by the company post (Business Wire returned 403); post names partners at Amplify, Lux and Compound (https://runway.com/news/runway-raises-8-5m-series-a)"
+  - "note: Series E valuation $5.3B is 'from a source familiar with the matter' with no pre/post basis stated on the page; the recorded valuation_basis post is not supported by the page (https://techcrunch.com/?p=3091124)"
+  - "note: Series C extension 2023-06-29 names no lead; valuation not stated; Series D valuation not disclosed in the TechCrunch article (https://techcrunch.com/2025/04/03/runway-best-Known-for-its-video-generating-models-raises-308m/)"
+  - "note: Seed 2018-12 $2M is a 'previously undisclosed seed tranche in December 2018'; investors not named on the page (https://venturebeat.com/ai/runwayml-raises-8-5-million-for-its-ai-powered-media-creation-tools)"
+  - "note: Series E investors: page names Fidelity Management & Research; recorded as the existing fidelity entry, not duplicated (https://techcrunch.com/?p=3091124)"
+  - "note: website runwayml.com now redirects to runway.com; website link left unchanged (https://runway.com/)"
+  - "note: no public source found for: linkedin, headcount (homepage footer lists X and YouTube only) (2026-12-02 max-enrich)"
 field_sources:
   total_raised_usd_m: crunchbase-news-2026-02
   links.careers: runway
@@ -73,6 +80,9 @@ rounds:
       - fidelity
       - felicis
       - premji-invest
+      - alliancebernstein
+      - mirae-asset-2
+      - emphatic-capital
     source: k2
     confidence: high
   - round: Series D
@@ -102,9 +112,14 @@ rounds:
     amount_usd_m: 50
     leads:
       - felicis
-    investors: []
+    investors:
+      - amplify-partners
+      - coatue
+      - compound-2
+      - lux-capital
+      - madrona
     source: built-in-nyc-2022-12
-    confidence: medium
+    confidence: high
   - round: Series B
     date: 2021-12-15
     amount_usd_m: 35
@@ -119,11 +134,48 @@ rounds:
   - round: Series A
     date: 2020-12-16
     amount_usd_m: 8.5
+    leads:
+      - amplify-partners
+    investors:
+      - lux-capital
+      - compound-2
+    source: runway-2020-12
+    confidence: high
+  - round: Seed
+    date: 2018-12
+    amount_usd_m: 2
     leads: []
     investors: []
-    source: business-wire-2020-12
+    source: venturebeat-2020-12
     confidence: medium
+press:
+  - date: 2026-02-10
+    headline: "World model startup Runway closes $315M funding round"
+    outlet: SiliconANGLE
+    url: https://siliconangle.com/?p=730553
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-04-03
+    headline: "Runway, best known for its video-generating AI models, raises $308M"
+    outlet: TechCrunch
+    url: https://techcrunch.com/2025/04/03/runway-best-known-for-its-video-generating-models-raises-308m
+    type: news
+    retrieved: 2026-12-02
 sources:
+  runway-2020-12:
+    url: https://runway.com/news/runway-raises-8-5m-series-a
+    title: Runway raises $8.5M Series A
+    publisher: Runway
+    kind: company
+    published: 2020-12-16
+    retrieved: 2026-12-02
+  venturebeat-2020-12:
+    url: https://venturebeat.com/ai/runwayml-raises-8-5-million-for-its-ai-powered-media-creation-tools
+    title: RunwayML raises $8.5 million for its AI-powered media creation tools
+    publisher: VentureBeat
+    kind: press
+    published: 2020-12-16
+    retrieved: 2026-12-02
   k1:
     url: https://en.wikipedia.org/wiki/Crist%C3%B3bal_Valenzuela
     title: Cristobal Valenzuela (Runway co-founder)

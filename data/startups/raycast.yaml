@@ -44,6 +44,9 @@ review:
   - "note: Seedtable lists $62.7M over 5 rounds (https://seedtable.com/startups/raycast)"
   - "note: ZoomInfo lists $45M (https://www.zoominfo.com/financial/raycast-technologies-ltd/355642864)"
   - "note: No numeric valuation found; Dealroom only gives a range (https://dealroom.co/companies/raycast/)"
+  - "note: re-sourced: 'Other' rounds of 2021-11-30 and 2020-10-29 (YC directory source) are the Series A (company blog) and Seed (TechCrunch); relabelled and sources replaced (https://raycast.com/blog/series-a)"
+  - "note: TechCrunch says Series B 'valuation not disclosed' and $17.7M raised in two earlier rounds (https://techcrunch.com/2024/09/25/raycast-raises-30m-to-bring-its-mac-productivity-app-to-windows-and-ios)"
+  - "note: no public source found for: linkedin (2026-12-02 max-enrich)"
 field_sources:
   founded: techcrunch-2024-09
   description: raycast
@@ -81,30 +84,70 @@ rounds:
       - guillermo-rauch
     source: techcrunch-2024-09
     confidence: high
-  - round: Other
+  - round: Series A
     date: 2021-11-30
     amount_usd_m: 15
-    leads: []
-    investors:
+    leads:
       - accel
       - coatue
-    source: y-combinator
-    confidence: medium
-  - round: Other
+    investors:
+      - koen-bok
+      - karri-saarinen
+      - david-cramer
+    source: raycast-series-a
+    confidence: high
+  - round: Seed
     date: 2020-10-29
     amount_usd_m: 2.7
-    leads: []
-    investors:
+    leads:
       - accel
-    source: y-combinator
-    confidence: medium
+    investors:
+      - y-combinator
+      - chapter-one
+      - charlie-cheever
+      - calvin-french-owen
+      - manik-gupta
+    source: techcrunch-2020-10
+    confidence: high
 programs:
   - program: y-combinator
     batch: W20
     year: 2020
     source: y-combinator
     confidence: high
+headcount:
+  - date: 2024-09-25
+    count: 30
+    source: techcrunch-2024-09
+    confidence: medium
+press:
+  - date: 2024-09-25
+    headline: "Raycast raises $30M to bring its Mac productivity app to Windows and iOS"
+    outlet: TechCrunch
+    url: https://techcrunch.com/2024/09/25/raycast-raises-30m-to-bring-its-mac-productivity-app-to-windows-and-ios
+    type: news
+    retrieved: 2026-12-02
+  - date: 2024-09-25
+    headline: "$30M Series B to bring Raycast to new platforms"
+    outlet: Raycast
+    url: https://raycast.com/blog/series-b
+    type: press
+    retrieved: 2026-12-02
 sources:
+  raycast-series-a:
+    url: https://raycast.com/blog/series-a
+    title: $15M Series A to make work frictionless
+    publisher: Raycast
+    kind: company
+    published: 2021-11-30
+    retrieved: 2026-12-02
+  techcrunch-2020-10:
+    url: https://techcrunch.com/2020/10/29/developer-productivity-tools-startup-raycast-raises-2-7m-from-accel/
+    title: Developer productivity tools startup Raycast raises $2.7M from Accel
+    publisher: TechCrunch
+    kind: press
+    published: 2020-10-29
+    retrieved: 2026-12-02
   raycast-com:
     url: https://www.raycast.com/
     title: Raycast — one-liner source

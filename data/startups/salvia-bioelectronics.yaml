@@ -31,6 +31,10 @@ source: k1
 confidence: high
 review:
   - "note: PitchBook says $89M; StartupIntros $121.5M (inconsistent). (https://pitchbook.com/profiles/company/230997-43)"
+  - "note: re-sourced: Series B source replaced by the Innovation Industries post (old source was the company homepage root); page states $60M (EUR 53M), valuation not stated (https://www.innovationindustries.com/news/salvia-bioelectronics-secures-60m-in-oversubscribed-series-b-to-bring-its-pioneering-migraine-therapy-to-market)"
+  - "note: Recorded total_raised_usd_m 93.93 (CB Insights) is not stated on any page opened; Series B $60M + Series A $30M = $90M (https://www.innovationindustries.com/news/salvia-bioelectronics-secures-60m-in-oversubscribed-series-b-to-bring-its-pioneering-migraine-therapy-to-market)"
+  - "note: Series A 2020-09-22 is EUR 26M ($30M per page) and includes EUR 5M deferred Innovation Credit from RVO (government); SHS cites $31M elsewhere (https://pharmaphorum.com/news/salvia-raises-26-million-euros-to-finance-migraine-neurostimulation-therapy)"
+  - "note: no public source found for: x (footer lists LinkedIn, YouTube, Instagram, Facebook only); FierceBiotech article blocked (403) (2026-12-02 max-enrich)"
 field_sources:
   total_raised_usd_m: cb-insights
 people:
@@ -41,7 +45,7 @@ people:
     confidence: high
 rounds:
   - round: Series B
-    date: 2025-05
+    date: 2025-05-27
     amount_usd_m: 60
     leads:
       - innovation-industries
@@ -50,9 +54,52 @@ rounds:
       - dolby-family-ventures
       - panakes-partners
       - shs-capital
+      - invest-nl
+      - eic-fund
+      - inkef-capital
+      - thuja-capital
+    source: innovation-industries-2025-05
+    confidence: high
+  - round: Series A
+    date: 2020-09-22
+    amount_usd_m: 30
+    leads:
+      - panakes-partners
+      - inkef-capital
+      - shs-capital
+    investors:
+      - bom
+      - thuja-capital
+      - dolby-family-ventures
+    source: pharmaphorum-2020-09
+    confidence: high
+headcount:
+  - date: 2026-12-02
+    count: 75
     source: k1
-    confidence: medium
+    confidence: high
+press:
+  - date: 2025-05-27
+    headline: "Salvia BioElectronics raises $60M to accelerate its migraine therapy launch"
+    outlet: Tech.eu
+    url: https://tech.eu/2025/05/27/salvia-bioelectronics-raises-60m-to-accelerate-its-migraine-therapy-launch/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  innovation-industries-2025-05:
+    url: https://www.innovationindustries.com/news/salvia-bioelectronics-secures-60m-in-oversubscribed-series-b-to-bring-its-pioneering-migraine-therapy-to-market
+    title: Salvia BioElectronics secures $60M in oversubscribed Series B
+    publisher: Innovation Industries
+    kind: company
+    published: 2025-05-27
+    retrieved: 2026-12-02
+  pharmaphorum-2020-09:
+    url: https://pharmaphorum.com/news/salvia-raises-26-million-euros-to-finance-migraine-neurostimulation-therapy
+    title: Salvia raises 26 million euros to finance migraine neurostimulation therapy
+    publisher: pharmaphorum
+    kind: press
+    published: 2020-09-22
+    retrieved: 2026-12-02
   k1:
     url: https://www.salviabioelectronics.com/
     title: Salvia BioElectronics homepage ($60M Series B, investors)
