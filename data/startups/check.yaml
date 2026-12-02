@@ -22,6 +22,7 @@ valuation_usd_m: 725
 total_raised_usd_m: 119
 links:
   website: https://www.checkhq.com/
+  careers: https://www.checkhq.com/company/careers
 last_verified: 2026-11-17
 source: checkhq-com
 confidence: high
@@ -36,12 +37,14 @@ review:
   - "note: Company says it is spread between New York City and San Fransisco; Built In SF lists SF. (https://builtinsf.com/company/check)"
   - "note: Forbes article hosted on checkhq.com reportedly states $725M after Series C Feb 2022; CB Insights shows blank. (https://www.checkhq.com/post/forbes-stripe-leads-investment-round-into-check)"
   - "note: Forbes (hosted on checkhq.com) reports $119M total and $725M valuation after Series C; Seedtable lists $110M, Simplify $120M. (https://www.checkhq.com/post/forbes-stripe-leads-investment-round-into-check)"
+  - "note: Headcount from Check's Series C post (page undated; release dated 2022-02-16 per PR Newswire), team of more than 100; headcount date set to retrieval date. no public source found for: x, linkedin (not in homepage HTML) (2026-12-02 max-enrich)"
 field_sources:
   description: check
   founded: cb-insights
   hq: built-in
   valuation_usd_m: multiples
   total_raised_usd_m: zoominfo
+  links.careers: checkhq-com
 people:
   - person: andrew-brown
     role: Founder and CEO
@@ -79,7 +82,31 @@ rounds:
       - thrive-capital
     source: pr-newswire
     confidence: medium
+headcount:
+  - date: 2026-12-02
+    count: 100
+    source: check-series-c-post
+    confidence: medium
+press:
+  - date: 2022-02-16
+    headline: Payroll Infrastructure Startup Check Announces $75 Million Series C Led by Stripe
+    outlet: PR Newswire
+    url: https://prnewswire.com/news-releases/payroll-infrastructure-startup-check-announces-75-million-series-c-led-by-stripe-301483533.html
+    type: press
+    retrieved: 2026-12-02
+  - date: 2021-01-27
+    headline: Payroll infrastructure startup Check announces its public launch with $35 million Series B investment from Stripe and Thrive
+    outlet: PR Newswire
+    url: https://prnewswire.com/news-releases/payroll-infrastructure-startup-check-announces-its-public-launch-with-35-million-series-b-investment-from-stripe-and-thrive-301215921.html
+    type: press
+    retrieved: 2026-12-02
 sources:
+  check-series-c-post:
+    url: https://www.checkhq.com/post/series-c-announcement
+    title: Check Series C announcement
+    publisher: Check
+    kind: company
+    retrieved: 2026-12-02
   checkhq-com:
     url: https://www.checkhq.com/
     title: Check — one-liner source

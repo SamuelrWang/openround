@@ -25,6 +25,7 @@ links:
   x: https://x.com/chia_project
   linkedin: https://www.linkedin.com/company/chia-network
   github: https://github.com/Chia-Network
+  careers: https://www.chia.net/careers/
 last_verified: 2026-11-17
 source: chia-net
 confidence: high
@@ -42,6 +43,11 @@ review:
   - wikidata_ambiguous
   - "note: Wikipedia: private; IPO plans announced 2021, draft registration statement submitted Apr 2023, no completed IPO reported. (https://en.wikipedia.org/wiki/Chia_Network)"
   - "note: Article says company valued at $500 million in this round; pre/post not stated so left off the round. (https://en.wikipedia.org/wiki/Chia_Network)"
+  - "alt: round Other 2021-05 date = 2021-05, a16z listed under investors, source Wikipedia (https://en.wikipedia.org/wiki/Chia_Network); re-sourced to Global Venturing (co-led by a16z and Richmond Global Ventures)"
+  - "alt: round Seed 2018 date = 2018, amount = $3.4M, source Wikipedia (https://en.wikipedia.org/wiki/Chia_Network); re-sourced to TechCrunch ($3.395M seed led by Naval Ravikant)"
+  - "note: 2020-08-11 $5M equity round led by Slow Ventures added (series not named); the page also names investor 'Collab Crypto', not added because it is not confirmed to be Collab+Currency. About $16M raised in total since 2017 per CEO (approximate, not used). (https://au.finance.yahoo.com/news/chia-network-raises-5m-rival-130000292.html)"
+  - "note: Bloomberg-sourced valuation of approximately $500M has no pre/post basis; not added to a round. 2021 round series not named on the opened page. (https://globalventuring.com/blog/2021/05/25/chia-network-coins-61m-round/?format=md)"
+  - "note: no public source found for: headcount (2026-12-02 max-enrich)"
   - "note: Alt total: PitchBook $73.2M; DefiLlama $168.12M (doubtful). (https://pitchbook.com/profiles/company/222110-11)"
 field_sources:
   founded: wikipedia
@@ -50,6 +56,7 @@ field_sources:
   links.x: chia-net
   links.linkedin: chia-net
   links.github: chia-net
+  links.careers: chia-net
   valuation_usd_m: bloomberg
   total_raised_usd_m: cb-insights
 people:
@@ -80,23 +87,80 @@ people:
     confidence: high
 rounds:
   - round: Other
-    date: 2021-05
+    date: 2021-05-25
     amount_usd_m: 61
-    leads: []
-    investors:
+    leads:
       - andreessen-horowitz
+      - richmond-global-ventures
+    investors:
       - naval-ravikant
       - breyer-capital
-    source: wikipedia
+      - slow-ventures
+      - true-ventures
+      - cygni-capital
+      - collab-currency
+      - dhvc
+    source: globalventuring-2021-05
+    confidence: medium
+  - round: Other
+    date: 2020-08-11
+    amount_usd_m: 5
+    leads:
+      - slow-ventures
+    investors:
+      - ideo
+      - naval-ravikant
+    source: yahoo-coindesk-2020-08
     confidence: medium
   - round: Seed
-    date: "2018"
-    amount_usd_m: 3.4
-    leads: []
-    investors: []
-    source: wikipedia
+    date: 2018-03-28
+    amount_usd_m: 3.395
+    leads:
+      - naval-ravikant
+    investors:
+      - andreessen-horowitz
+      - greylock
+      - true-ventures
+      - danhua-capital
+      - dcm
+      - metastable
+    source: techcrunch-2018-03
     confidence: medium
+press:
+  - date: 2019-06-17
+    headline: BitTorrent creator Bram Cohen becomes new CEO of Chia Network
+    outlet: The Block
+    url: https://www.theblock.co/news/business/2019-06-17-bittorrent-creator-bram-cohen-becomes-new-ceo-of-chia-network-27571
+    type: news
+    retrieved: 2026-12-02
+  - date: 2017-11-08
+    headline: BitTorrent inventor announces eco-friendly bitcoin competitor Chia
+    outlet: TechCrunch
+    url: https://techcrunch.com/2017/11/08/chia-network-cryptocurrency/amp
+    type: news
+    retrieved: 2026-12-02
 sources:
+  globalventuring-2021-05:
+    url: https://globalventuring.com/blog/2021/05/25/chia-network-coins-61m-round/?format=md
+    title: Chia Network coins $61m round
+    publisher: Global Venturing
+    kind: press
+    published: 2021-05-25
+    retrieved: 2026-12-02
+  yahoo-coindesk-2020-08:
+    url: https://au.finance.yahoo.com/news/chia-network-raises-5m-rival-130000292.html
+    title: Chia Network raises $5M
+    publisher: Yahoo Finance (CoinDesk)
+    kind: press
+    published: 2020-08-11
+    retrieved: 2026-12-02
+  techcrunch-2018-03:
+    url: https://techcrunch.com/2018/03/28/chia-vs-bitcoin/
+    title: Chia vs Bitcoin
+    publisher: TechCrunch
+    kind: press
+    published: 2018-03-28
+    retrieved: 2026-12-02
   chia-net:
     url: https://www.chia.net/
     title: Chia — one-liner source
