@@ -22,6 +22,7 @@ valuation_usd_m: 208
 total_raised_usd_m: 116
 links:
   website: https://attio.com/
+  careers: https://attio.com/careers
   linkedin: https://linkedin.com/company/attio
   x: https://twitter.com/attio
 ats:
@@ -35,12 +36,14 @@ found_via:
     url: https://www.redpoint.com/companies/
     retrieved: 2026-11-17
 review:
+  - "note: Seed 2021-11 $7.7M (Balderton) rests on Sacra only; no primary page found. Valuation 208 on file is Dealroom; no company-stated valuation found. 2024-08 round type not labelled on the company page. Series A company post (attio.com/blog/series-a-round) not opened; TechCrunch states total $31.2M then. (https://techcrunch.com/2023/03/02/attio-raises-23-5m-to-build-a-next-gen-crm-platform/)"
   - "note: Sacra does not state the round type; Seedtable labels an Aug 2024 round Series B (conflicts with Aug 2025 Series B) (https://seedtable.com/companies/attio/funding-rounds/series-b-2024-08)"
   - "note: Dealroom lists 2017, tied to predecessor Fundstack; 2019 used. (https://dealroom.co/companies/attio/)"
   - "alt: founded = 2017 (https://sacra.com/c/attio/)"
   - "alt: hq = London, UK (https://sacra.com/c/attio/)"
   - "note: TipRanks lists $52M post-money, equal to round size, likely error (https://www.tipranks.com/private-companies/attio)"
 field_sources:
+  links.careers: careers-2026-12
   founded: stacksync
   hq: attio
   total_raised_usd_m: attio-2025-08
@@ -75,17 +78,24 @@ rounds:
   - round: Other
     date: 2024-08
     amount_usd_m: 33
-    leads: []
-    investors: []
-    source: sacra
-    confidence: medium
+    leads:
+      - redpoint
+      - balderton-capital
+      - point-nine
+    investors:
+      - 01-advisors
+    source: attio-2024-08
+    confidence: high
   - round: Series A
-    date: 2023-03
+    date: 2023-03-02
     amount_usd_m: 23.5
-    leads: []
-    investors: []
-    source: sacra
-    confidence: medium
+    leads:
+      - redpoint
+    investors:
+      - balderton-capital
+      - point-nine
+    source: techcrunch-2023-03
+    confidence: high
   - round: Seed
     date: 2021-11
     amount_usd_m: 7.7
@@ -94,7 +104,51 @@ rounds:
     investors: []
     source: sacra
     confidence: medium
+headcount:
+  - date: 2026-12-02
+    count: 190
+    source: careers-2026-12
+    confidence: high
+press:
+  - date: 2025-08-26
+    headline: Attio raises $52m Series B
+    outlet: Attio
+    url: https://attio.com/blog/attio-raises-52m-series-b
+    type: press
+    retrieved: 2026-12-02
+  - date: 2025-08-26
+    headline: Attio raises $52M Series B to scale CRM platform
+    outlet: Tech.eu
+    url: https://tech.eu/2025/08/26/attio-raises-52m-series-b-to-scale-crm-platform/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-08-26
+    headline: AI-native CRM startup Attio adds $52M in new funding
+    outlet: SiliconANGLE
+    url: https://siliconangle.com/2025/08/26/ai-native-crm-startup-attio-adds-52m-new-funding/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  careers-2026-12:
+    url: https://attio.com/careers
+    title: Attio careers
+    publisher: Attio
+    kind: company
+    retrieved: 2026-12-02
+  attio-2024-08:
+    url: https://attio.com/blog/attio-raises-33-million-in-funding
+    title: Attio raises $33 million in funding
+    publisher: Attio
+    kind: company
+    published: 2024-08
+    retrieved: 2026-12-02
+  techcrunch-2023-03:
+    url: https://techcrunch.com/2023/03/02/attio-raises-23-5m-to-build-a-next-gen-crm-platform/
+    title: Attio raises $23.5M to build a next-gen CRM platform
+    publisher: TechCrunch
+    kind: press
+    published: 2023-03-02
+    retrieved: 2026-12-02
   attio-com:
     url: https://attio.com/
     title: Attio — one-liner source

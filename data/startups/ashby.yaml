@@ -22,6 +22,7 @@ valuation_usd_m: 200
 total_raised_usd_m: 130.58
 links:
   website: https://www.ashbyhq.com/
+  careers: https://www.ashbyhq.com/careers
   x: https://twitter.com/ashbyhq
   linkedin: https://www.linkedin.com/company/ashbyhq/
 ats:
@@ -35,6 +36,9 @@ found_via:
     url: https://www.ycombinator.com/companies/ashby
     retrieved: 2026-11-17
 review:
+  - "note: Series C date filled from TechCrunch (2024-06-03); company post lists the same investors; TechCrunch states total raised $70M then. Series B (2022-09-13, $21.5M, total $34.5M) was not previously recorded. (https://techcrunch.com/2024/06/03/ashby-injects-recruiting-with-a-dose-of-ai)"
+  - "note: Series D valuation: company says twice the Series C valuation, no absolute figure; existing 200 valuation (Dealroom estimate) not company-stated. No Series A or seed round page found. (https://www.ashbyhq.com/blog/engineering/series-d)"
+  - "note: Series B investor 'Base Case Capital' (TechCrunch) matched to existing basecase file by name only (https://basecase.vc/ is a one-person firm); verify it is the same firm. 'Semper Virens' matched to sempervirens. (https://techcrunch.com/?p=2395010)"
   - needs description
   - "note: Total raised conflicts: ~$120M Multiples, $130.6M CB Insights, $142.5M YesPress; not recorded (https://multiples.vc/private-comps/ashby)"
   - "note: Crunchbase News calls it a 7-year-old company (~2018); YC W19 founded year kept (https://news.crunchbase.com/venture/ai-powered-hr-platform-ashby-raise/)"
@@ -45,6 +49,7 @@ review:
   - "note: Multiples.vc lists $120M (https://multiples.vc/private-comps/ashby)"
   - "note: Caplight lists $114.65M (https://www.caplight.com/company/ashby)"
 field_sources:
+  links.careers: careers-2026-12
   founded: y-combinator
   description: y-combinator
   hq: y-combinator
@@ -77,12 +82,29 @@ rounds:
     source: crunchbase-news-2025-07
     confidence: high
   - round: Series C
-    date: "2024"
+    date: 2024-06-03
     amount_usd_m: 30
-    leads: []
-    investors: []
-    source: crunchbase-news-2025-07
-    confidence: medium
+    leads:
+      - lachy-groom
+    investors:
+      - elad-gil
+      - f-prime-capital
+      - y-combinator
+    source: techcrunch-2024-06
+    confidence: high
+  - round: Series B
+    date: 2022-09-13
+    amount_usd_m: 21.5
+    leads:
+      - f-prime-capital
+    investors:
+      - elad-gil
+      - lachy-groom
+      - sempervirens
+      - basecase
+      - gaingels
+    source: techcrunch-2022-09
+    confidence: high
 programs:
   - program: y-combinator
     batch: W19
@@ -94,7 +116,34 @@ headcount:
     count: 110
     source: y-combinator
     confidence: high
+press:
+  - date: 2025-07-22
+    headline: Announcing Ashby's $50 Million Series D
+    outlet: Ashby
+    url: https://www.ashbyhq.com/blog/company/series-d
+    type: press
+    retrieved: 2026-12-02
 sources:
+  careers-2026-12:
+    url: https://www.ashbyhq.com/careers
+    title: Ashby careers
+    publisher: Ashby
+    kind: company
+    retrieved: 2026-12-02
+  techcrunch-2024-06:
+    url: https://techcrunch.com/2024/06/03/ashby-injects-recruiting-with-a-dose-of-ai
+    title: Ashby injects recruiting with a dose of AI
+    publisher: TechCrunch
+    kind: press
+    published: 2024-06-03
+    retrieved: 2026-12-02
+  techcrunch-2022-09:
+    url: https://techcrunch.com/?p=2395010
+    title: Ashby lands $21.5M to automate key aspects of recruiting
+    publisher: TechCrunch
+    kind: press
+    published: 2022-09-13
+    retrieved: 2026-12-02
   ashbyhq-com:
     url: https://www.ashbyhq.com/
     title: Ashby — one-liner source
