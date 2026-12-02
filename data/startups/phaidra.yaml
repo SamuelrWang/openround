@@ -33,6 +33,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: No Series A dated 2023-04-21 found. Search shows a $25M Series A dated July 2022 (lead reported inconsistently: Starshort Capital per GeekWire, Helena per DCD). Date in existing record may be wrong. (https://startupintros.com/news/2022-07-01-phaidra-series-a)"
+  - "note: max-enrich 2026-12-02: possible duplicate Series A, NOT merged: GeekWire labels the $25M 2022-07-18 round Series A (led by Starshot Capital, round relabelled Other to Series A); phaidra.ai/news says Helena led a Series A in Apr 2023 with no amount (likely the same event but lead and date conflict). Main session to decide. (https://www.phaidra.ai/news)"
+  - "note: Total raised was $60.5M after the 2024 round per GeekWire; yaml total 120 unverified. Valuation not public. TechCrunch 2024-07 'around 100 employees' not added as headcount (approximate). phaidra.ai footer has LinkedIn and YouTube only; no X. (https://www.geekwire.com/2024/phaidra-raises-12m-for-ai-software-that-helps-data-centers-boost-energy-efficiency/)"
   - "note: CB Insights says $92.5M over 7 rounds; ZoomInfo $91M; July 2024 press release said $60.5M at that time. (https://www.cbinsights.com/company/phaidra/financials)"
   - "note: Amount stated as '$50M+' (over $50M); CB Insights lists $50M. (https://www.cbinsights.com/company/phaidra/financials)"
   - "note: CB Insights lists 92 Lenora Street, Seattle, WA 98121 (https://www.cbinsights.com/investor/phaidra)"
@@ -87,7 +89,13 @@ rounds:
     date: 2024-07-01
     leads:
       - index-ventures
-    investors: []
+    investors:
+      - starshot-capital
+      - helena
+      - flying-fish
+      - ahren-innovation-capital
+      - section-32
+      - character
     source: prweb-2024-07
     confidence: high
     amount_usd_m: 12
@@ -98,14 +106,52 @@ rounds:
     investors: []
     source: phaidra-2025-10
     confidence: high
-  - round: Other
+  - round: Series A
     date: 2022-07-18
     amount_usd_m: 25
-    leads: []
-    investors: []
-    source: phaidra-2025-10
+    leads:
+      - starshot-capital
+    investors:
+      - helena
+      - flying-fish
+      - ahren-innovation-capital
+      - section-32
+      - character
+      - mustafa-suleyman
+    source: geekwire-2022-07
     confidence: high
+headcount:
+  - date: 2025-10
+    count: 90
+    source: geekwire
+    confidence: medium
+press:
+  - date: 2026-03-18
+    headline: Backed by Nvidia, Seattle's Phaidra targets data center overheating with proactive AI
+    outlet: GeekWire
+    url: https://www.geekwire.com/2026/backed-by-nvidia-seattles-phaidra-targets-data-center-overheating-with-proactive-ai
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-10-01
+    headline: Phaidra raises $50M to help AI data centers 'run smarter, not just harder' by boosting energy efficiency
+    outlet: GeekWire
+    url: https://www.geekwire.com/2025/phaidra-raises-50m-to-help-ai-data-centers-run-smarter-not-just-harder-by-boosting-energy-efficiency/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2024-07-02
+    headline: As the AI boom gobbles up power, Phaidra is helping companies manage datacenter power more efficiently
+    outlet: TechCrunch
+    url: https://techcrunch.com/2024/07/02/phaidras-ai-helps-manage-data-center-energy-consumption/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  geekwire-2022-07:
+    url: https://www.geekwire.com/2022/seattle-startup-building-industrial-ai-tools-raises-25m-from-deepmind-co-founder-others/
+    title: Phaidra raises $25M
+    publisher: GeekWire
+    kind: press
+    published: 2022-07-18
+    retrieved: 2026-12-02
   phaidra-ai:
     url: https://www.phaidra.ai/
     title: Phaidra — one-liner source
