@@ -40,6 +40,8 @@ review:
   - "note: YC page states founded 2019; earlier 2020 was the batch year. (https://www.ycombinator.com/companies/powerus)"
   - "note: Dealroom says $40.2M (https://dealroom.co/companies/powerus/)"
   - "note: Announced as EUR 24M (https://www.startbase.com/news/powerus-sichert-sich-24-millionen-euro-in-series-b-finanzierungsrunde/)"
+  - "note: Series B investors (Eurazeo, General Catalyst, Headline, HV Capital) from Foundamental; page states EUR 24M with no USD figure, so the USD amount and round source stay with CB Insights. No opened page names a lead. Search snippets mention a 2021 EUR 1.7M round (startbase, 403) and a CB Insights Series A May 2022 without amount, not recorded. (https://www.foundamental.com/perspectives/powerus-secures-eu24-million-in-series-b-financing-round)"
+  - "note: no public source found for: x, careers (homepage links jobs.ashbyhq.com/powerus, which returned 404 on fetch) (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -62,7 +64,11 @@ rounds:
   - round: Series B
     date: 2023-09-20
     leads: []
-    investors: []
+    investors:
+      - eurazeo
+      - general-catalyst
+      - headline
+      - hv-capital
     source: cb-insights
     confidence: medium
     amount_usd_m: 25.76
@@ -72,7 +78,32 @@ programs:
     year: 2020
     source: y-combinator
     confidence: high
+headcount:
+  - date: 2026-12-02
+    count: 80
+    source: y-combinator
+    confidence: medium
+press:
+  - date: 2023-09-20
+    headline: "PowerUs secures 24M in Series B financing round"
+    outlet: Foundamental
+    url: https://www.foundamental.com/perspectives/powerus-secures-eu24-million-in-series-b-financing-round
+    type: news
+    retrieved: 2026-12-02
+  - date: 2023-09-20
+    headline: "PowerUs: Berliner Handwerk-Karriereplattform sichert sich 24 Mio. Euro"
+    outlet: Trending Topics
+    url: https://www.trendingtopics.eu/powerus-berliner-handwerk-karriereplattform-sichert-sich-24-mio-euro/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  foundamental-2023-09:
+    url: https://www.foundamental.com/perspectives/powerus-secures-eu24-million-in-series-b-financing-round
+    title: PowerUs secures 24M in Series B financing round
+    publisher: Foundamental
+    kind: press
+    published: 2023-09-20
+    retrieved: 2026-12-02
   powerus-de:
     url: https://powerus.de/
     title: PowerUs — one-liner source

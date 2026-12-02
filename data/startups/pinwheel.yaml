@@ -40,6 +40,8 @@ found_via:
 review:
   - "note: Series A year 2021 is inferred from 'six months after' a Jan 2022 round; page gives no date. (https://techcrunch.com/2022/01/18/pinwheel-raises-50m-series-b-at-500m-valuation-for-its-income-verification-apis/)"
   - "note: Site footer also links linkedin.com/company/meriwest; the pinwheelhq link was recorded. (https://www.pinwheelapi.com/)"
+  - "note: Series A date now stated (2021-06-02) with Coatue as lead, replacing the year-only inferred date; Seed 2020-06-10 ($7M) added. Only the Series B ($500M post) valuation is public; no later round found. (https://techcrunch.com/2021/06/02/coatue-direct-deposits-20m-into-pinwheel-a-payroll-api-for-neobanks/)"
+  - "note: no public source found for: headcount (2026-12-02 max-enrich)"
 field_sources:
   founded: pinwheel
   description: pinwheel
@@ -84,13 +86,65 @@ rounds:
     source: techcrunch-2022-01
     confidence: high
   - round: Series A
-    date: "2021"
+    date: 2021-06-02
     amount_usd_m: 20
-    leads: []
-    investors: []
-    source: techcrunch-2022-01
+    leads:
+      - coatue
+    investors:
+      - primary-ventures
+      - sempervirens
+      - first-round-capital
+      - upfront-ventures
+      - gokul-rajaram
+      - adam-nash
+      - jackie-reses
+      - raj-date
+      - tony-xu
+      - shishir-mehrotra
+      - amit-agarwal
+      - shiva-rajaraman
+    source: techcrunch-2021-06
     confidence: high
+  - round: Seed
+    date: 2020-06-10
+    amount_usd_m: 7
+    leads: []
+    investors:
+      - first-round-capital
+      - upfront-ventures
+      - wonder-ventures
+      - adam-nash
+      - mike-vaughan
+    source: techcrunch-2020-06
+    confidence: high
+press:
+  - date: 2022-01-18
+    headline: Pinwheel raises $50M Series B at $500M valuation for its income verification APIs
+    outlet: TechCrunch
+    url: https://techcrunch.com/2022/01/18/pinwheel-raises-50m-series-b-at-500m-valuation-for-its-income-verification-apis/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2021-06-02
+    headline: Coatue direct deposits $20M into Pinwheel, a payroll API for neobanks
+    outlet: TechCrunch
+    url: https://techcrunch.com/2021/06/02/coatue-direct-deposits-20m-into-pinwheel-a-payroll-api-for-neobanks/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2021-06:
+    url: https://techcrunch.com/2021/06/02/coatue-direct-deposits-20m-into-pinwheel-a-payroll-api-for-neobanks/
+    title: Coatue direct deposits $20M into Pinwheel, a payroll API for neobanks
+    publisher: TechCrunch
+    kind: press
+    published: 2021-06-02
+    retrieved: 2026-12-02
+  techcrunch-2020-06:
+    url: https://techcrunch.com/2020/06/10/pinwheel-is-the-api-platform-for-income-verification-that-every-fintech-and-neobank-needs
+    title: Pinwheel is the API platform for income verification that every fintech and neobank needs
+    publisher: TechCrunch
+    kind: press
+    published: 2020-06-10
+    retrieved: 2026-12-02
   pinwheelapi-com:
     url: https://www.pinwheelapi.com/
     title: Pinwheel — one-liner source

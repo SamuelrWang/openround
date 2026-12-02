@@ -21,6 +21,7 @@ logo:
 total_raised_usd_m: 50.95
 links:
   website: https://pragma.gg/
+  careers: https://pragma.gg/careers
   x: https://x.com/pragmaplatform
   linkedin: https://www.linkedin.com/company/pragma-platform/
 last_verified: 2026-11-17
@@ -42,10 +43,13 @@ review:
   - "note: Some profiles list 2020 as founding year and Los Angeles as HQ. (https://www.vcbacked.co/company/pragma-platform)"
   - "alt: founded = 2020 (https://gamesbeat.com/pragma-raises-12-75m-for-backend-game-engine-for-live-services-games/)"
   - "note: Company's March 2025 announcement says more than $50M raised. (https://gamesbeat.com/pragma-raises-12-75m-for-backend-game-engine-for-live-services-games/)"
+  - "note: re-sourced: 2021-10 round (was Series B 2021-10-29, Google News RSS source) now the Insight Partners page of 2021-10-27: $22M 'round of funding' with no series label, so relabelled Other (the Series B label was not verified from an opened page). 2025-03 round re-sourced to the TriplePoint release. Series A (2021-04-20, $12M, Greylock lead) added. Investor 'Kevin Lin' matched to kevin-lin-2 (gaming angel file; unverified same person). No valuation stated. (https://www.insightpartners.com/ideas/backend-game-engine-pragma-raises-22m-from-insight-partners-other-investors/)"
+  - "note: no public source found for: headcount (2026-12-02 max-enrich)"
 field_sources:
   description: pragma
   links.x: pragma-gg
   links.linkedin: pragma-gg
+  links.careers: pragma-gg
   founded: greylock
   hq: cb-insights
   total_raised_usd_m: cb-insights-2
@@ -70,16 +74,77 @@ rounds:
       - upfront-ventures
       - insight-partners
       - square-enix
-    source: triplepoint-newsroom-2025-03
-    confidence: medium
-  - round: Series B
-    date: 2021-10-29
+    source: triplepoint-2025-03
+    confidence: high
+  - round: Other
+    date: 2021-10-27
     amount_usd_m: 22
-    leads: []
-    investors: []
-    source: gamesindustry-biz-2021-10
-    confidence: medium
+    leads:
+      - insight-partners
+    investors:
+      - greylock
+      - upfront-ventures
+      - advancit-capital
+      - daher-capital
+      - overwolf
+      - kevin-lin-2
+      - ted-gill
+    source: insight-partners-2021-10
+    confidence: high
+  - round: Series A
+    date: 2021-04-20
+    amount_usd_m: 12
+    leads:
+      - greylock
+    investors:
+      - upfront-ventures
+      - advancit-capital
+      - mark-pincus
+      - nate-mitchell
+      - amr-awadallah
+    source: techcrunch-2021-04
+    confidence: high
+press:
+  - date: 2025-03-11
+    headline: Pragma raises $12.75M for backend game engine for live services games
+    outlet: GamesBeat
+    url: https://gamesbeat.com/pragma-raises-12-75m-for-backend-game-engine-for-live-services-games/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2021-04-20
+    headline: Gaming infrastructure startup Pragma raises $12M
+    outlet: TechCrunch
+    url: https://techcrunch.com/2021/04/20/pragma-series-a
+    type: news
+    retrieved: 2026-12-02
+  - date: 2021-04-20
+    headline: Pragma Raises $12 Million for Multiplayer Video Game Engine
+    outlet: Los Angeles Business Journal
+    url: https://labusinessjournal.com/technology/pragma-raises-12m-multiplayer-video-game-engine/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  triplepoint-2025-03:
+    url: https://pressreleases.triplepointpr.com/md/pragma-secures-12-75m-in-strategic-investment-from-greylock-partners-upfront-ventures-insight-partners-and-others.md/
+    title: Pragma Secures $12.75M In Strategic Investment from Greylock Partners, Upfront Ventures, Insight Partners and Others
+    publisher: TriplePoint PR
+    kind: company
+    published: 2025-03-11
+    retrieved: 2026-12-02
+  insight-partners-2021-10:
+    url: https://www.insightpartners.com/ideas/backend-game-engine-pragma-raises-22m-from-insight-partners-other-investors/
+    title: Backend game engine Pragma raises $22M from Insight Partners, other investors
+    publisher: Insight Partners
+    kind: company
+    published: 2021-10-27
+    retrieved: 2026-12-02
+  techcrunch-2021-04:
+    url: https://techcrunch.com/2021/04/20/pragma-series-a
+    title: Gaming infrastructure startup Pragma raises $12M from Greylock, Mark Pincus and others
+    publisher: TechCrunch
+    kind: press
+    published: 2021-04-20
+    retrieved: 2026-12-02
   pragma-gg:
     url: https://pragma.gg/
     title: Pragma — one-liner source

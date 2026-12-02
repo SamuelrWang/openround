@@ -32,6 +32,9 @@ found_via:
     retrieved: 2026-11-17
 review:
   - "note: Sources conflict: CB Insights $52.9M, Preqin/StartupHub $76M, Multiples.vc $181M. Caplight $85.5M. No valuation stated. (https://www.cbinsights.com/company/point-2-technology/financials)"
+  - "note: 2022-05 $22M round relabelled Other to Series B (The Fast Mode states Series B); 2024-02 ($22.6M), 2026-04 ($76M cumulative, amount not recorded) and 2026-08 ($136M cumulative) are Series B extensions per their pages. $136M and $76M are cumulative Series B totals, so recorded total_raised 136 counts only the Series B. (https://pulse2.com/point2-technology-76-million-series-b-raised-to-advance-rf-interconnect-platform-for-ai-data-centers/)"
+  - "note: Lead of the 2022 round (a search summary said GU Equity Partners) not stated on any opened page, not recorded. Business Wire 2022 release returned 403. (https://thefastmode.com/investments-and-expansions/25198-startup-point2-technology-secures-22m-funding-to-deliver-connectivity-for-cloud-5g)"
+  - "note: no public source found for: x, headcount (homepage is a near-empty page) (2026-12-02 max-enrich)"
 field_sources:
   founded: cb-insights-search-snippet
   description: point2tech-com
@@ -88,16 +91,75 @@ rounds:
       - umc-capital
       - molex
       - bosch-ventures
-    source: the-next-web-2026-08
-    confidence: medium
-  - round: Other
+    source: pulse2-2026-08
+    confidence: high
+  - round: Series B
+    date: 2026-04-21
+    leads:
+      - maverick-silicon
+    investors:
+      - nventures
+      - umc-capital
+    source: pulse2-2026-04
+    confidence: high
+  - round: Series B
+    date: 2024-02-15
+    amount_usd_m: 22.6
+    leads: []
+    investors:
+      - bosch-ventures
+      - molex
+    source: prnewswire-2024-02
+    confidence: high
+  - round: Series B
     date: 2022-05
     amount_usd_m: 22
     leads: []
     investors: []
-    source: business-wire-search-snippet-2022-05
-    confidence: medium
+    source: the-fast-mode-2022-05
+    confidence: high
+press:
+  - date: 2026-08-10
+    headline: Point2 raised $136M to solve AI's wiring problem. Its RF cables beat copper on reach and optics on latency.
+    outlet: The Next Web
+    url: https://thenextweb.com/news/point2-136m-series-b-rf-interconnect-ai-data-centre
+    type: news
+    retrieved: 2026-12-02
+  - date: 2024-02-15
+    headline: Point2 Tech Secures $23 Million Series B Boost from Bosch Ventures and Molex to Revolutionize Multi-Terabit Interconnect for AI and Automotive
+    outlet: PR Newswire
+    url: https://www.prnewswire.com/news-releases/point2-tech-secures-23-million-series-b-boost-from-bosch-ventures-and-molex-to-revolutionize-multi-terabit-interconnect-for-ai-and-automotive-302062658.html
+    type: press
+    retrieved: 2026-12-02
 sources:
+  pulse2-2026-08:
+    url: https://pulse2.com/point2-technology-raises-136-million-series-b-with-backing-from-arm-lb-investment-and-maverick-silicon/
+    title: Point2 Technology Raises $136 Million Series B With Backing From Arm, LB Investment And Maverick Silicon
+    publisher: Pulse 2.0
+    kind: press
+    published: 2026-08-10
+    retrieved: 2026-12-02
+  pulse2-2026-04:
+    url: https://pulse2.com/point2-technology-76-million-series-b-raised-to-advance-rf-interconnect-platform-for-ai-data-centers/
+    title: "Point2 Technology: $76 Million Series B Raised To Advance RF Interconnect Platform For AI Data Centers"
+    publisher: Pulse 2.0
+    kind: press
+    published: 2026-04-21
+    retrieved: 2026-12-02
+  prnewswire-2024-02:
+    url: https://prnewswire.com/news-releases/point2-tech-secures-23-million-series-b-boost-from-bosch-ventures-and-molex-to-revolutionize-multi-terabit-interconnect-for-ai-and-automotive-302062658.html
+    title: Point2 Tech Secures $23 Million Series B Boost from Bosch Ventures and Molex to Revolutionize Multi-Terabit Interconnect for AI and Automotive
+    publisher: PR Newswire
+    kind: company
+    published: 2024-02-15
+    retrieved: 2026-12-02
+  the-fast-mode-2022-05:
+    url: https://thefastmode.com/investments-and-expansions/25198-startup-point2-technology-secures-22m-funding-to-deliver-connectivity-for-cloud-5g
+    title: Startup Point2 Technology Secures $22M Funding to Deliver Connectivity for Cloud & 5G
+    publisher: The Fast Mode
+    kind: press
+    published: 2022-05-30
+    retrieved: 2026-12-02
   point2tech-com:
     url: https://point2tech.com/
     title: Point2 Technology — one-liner source
