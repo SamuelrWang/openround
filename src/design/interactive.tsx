@@ -181,7 +181,7 @@ export function DataTable<R extends { id: string }>({ columns, rows, initialSort
   };
 
   return (
-    <div className={cx(d.tableWrap, free && d.tableWrapFree)}>
+    <div className={cx(d.tableWrap, !free && d.tableWrapCapped)}>
       <table className={d.table} aria-label={label}>
         <thead>
           <tr>

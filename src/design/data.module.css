@@ -1,8 +1,11 @@
 /* Data: the dense table and every chart. Charts draw in SVG viewBox units and scale with their box. */
 
 /* Table */
-.tableWrap { overflow: auto; min-width: 0; max-height: calc(520 * var(--u)); overscroll-behavior: contain; }
-.tableWrapFree { max-height: none; }
+/* Sideways scroll only when the table is wider than its box. No vertical scroller and no overscroll-behavior:
+   a scroll container with `contain` swallows the wheel even when it cannot scroll that way, so the page froze
+   under the pointer. The capped variant (no `free`) scrolls inside, then hands the wheel back to the page. */
+.tableWrap { overflow-x: auto; overflow-y: hidden; min-width: 0; }
+.tableWrapCapped { overflow-y: auto; max-height: calc(520 * var(--u)); }
 .table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--t-body); }
 .th {
   position: sticky;
