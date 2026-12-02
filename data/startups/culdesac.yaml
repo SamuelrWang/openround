@@ -22,6 +22,9 @@ logo:
 total_raised_usd_m: 30
 links:
   website: https://culdesac.com/
+  careers: https://culdesac.com/careers/
+  x: https://twitter.com/culdesac
+  linkedin: https://www.linkedin.com/company/liveculdesac/
 last_verified: 2026-11-17
 source: culdesac-com
 confidence: high
@@ -39,7 +42,13 @@ review:
   - "note: Investors not named on YC page. The Real Deal headline 2022-01-21 'Startup that wants to build car-free cities raises $30M Series A' confirms amount. (https://news.google.com/rss/search?q=Culdesac+raised+funding)"
   - "note: Operations are in Tempe, Arizona; YC lists San Francisco as location. (https://culdesac.com/about)"
   - "note: PitchBook lists $53.7M; another aggregator $40.02M over 4 rounds (https://pitchbook.com/profiles/company/265181-14)"
+  - "note: re-sourced: Series A previously cited the y-combinator page; now the company post. 2019 round stage not stated by page. No page states total raised or valuation (Global Venturing: rounds sum to $40M, not stated as total). (https://globalventuring.com/corporate/culdesac-walks-to-30m/)"
+  - "note: no public source found for: headcount (2026-12-02 max-enrich)"
+  - "note: Careers URL taken from homepage href /careers/; PBS page lists Dec 2026 date for a nav item, broadcast date 2025-03-27 per page. (https://www.pbs.org/newshour/show/development-near-phoenix-tests-whether-car-free-living-is-sustainable-in-sprawling-cities)"
 field_sources:
+  links.careers: culdesac-com
+  links.x: culdesac-com
+  links.linkedin: culdesac-com
   founded: y-combinator
   description: culdesac
   hq: y-combinator
@@ -59,9 +68,27 @@ rounds:
   - round: Series A
     date: 2022-01-20
     amount_usd_m: 30
-    leads: []
-    investors: []
-    source: y-combinator
+    leads:
+      - khosla-ventures
+    investors:
+      - founders-fund
+      - lenx
+      - byers-capital
+      - zigg-capital
+      - initialized-capital
+    source: culdesac-blog-2022-01
+    confidence: high
+  - round: Other
+    date: "2019"
+    amount_usd_m: 10
+    leads:
+      - khosla-ventures
+    investors:
+      - initialized-capital
+      - bessemer-venture-partners
+      - zigg-capital
+      - y-combinator
+    source: global-venturing
     confidence: medium
 programs:
   - program: y-combinator
@@ -69,7 +96,27 @@ programs:
     year: 2018
     source: y-combinator
     confidence: high
+press:
+  - date: 2025-03-27
+    headline: Development near Phoenix tests whether car-free living is sustainable in sprawling cities
+    outlet: PBS News
+    url: https://www.pbs.org/newshour/show/development-near-phoenix-tests-whether-car-free-living-is-sustainable-in-sprawling-cities
+    type: video
+    retrieved: 2026-12-02
 sources:
+  culdesac-blog-2022-01:
+    url: https://culdesac.com/blog/post/announcing-our-30m-series-a/
+    title: Announcing our $30M Series A
+    publisher: Culdesac
+    kind: company
+    published: 2022-01-20
+    retrieved: 2026-12-02
+  global-venturing:
+    url: https://globalventuring.com/corporate/culdesac-walks-to-30m/
+    title: Culdesac walks to $30m
+    publisher: Global Venturing
+    kind: press
+    retrieved: 2026-12-02
   culdesac-com:
     url: https://culdesac.com/
     title: Culdesac — one-liner source
