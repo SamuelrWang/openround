@@ -22,6 +22,7 @@ total_raised_usd_m: 17.13
 links:
   website: https://enode.com/
   careers: https://enode.com/careers
+  linkedin: https://www.linkedin.com/company/enode-io
 ats:
   type: ashby
   board: enode
@@ -43,11 +44,17 @@ review:
   - "note: No reliable valuation (Caplight estimate $1.79M implausible; not recorded). (https://www.caplight.com/company/enode)"
   - "note: PitchBook $17.3M, Caplight $17.33M. (https://www.caplight.com/company/enode)"
   - "note: Fetched homepage content showed no social links. (https://enode.com)"
+  - "alt: round Series A date = 2022-11-09 (https://www.ycombinator.com/companies/enode)"
+  - "note: Nordic9 headline says 'raised 22 million'; page body says $2.2M seed (2021-07-09), recorded as $2.2M. (https://nordic9.com/news/enode-raised-22-million-in-a-round-led-by-lowercarbon-capital)"
+  - "note: Total raised not stated by any opened page; existing 17.13 left as is. (2026-12-02 max-enrich)"
+  - "note: no public source found for: x (2026-12-02 max-enrich)"
+  - "note: Seed investor 'Gustaf Ahlstromer' on Nordic9 matched to existing person gustaf-alstromer (spelling variant, check). (https://nordic9.com/news/enode-raised-22-million-in-a-round-led-by-lowercarbon-capital)"
 field_sources:
   founded: y-combinator
   hq: y-combinator
   description: enode-com
   links.careers: enode
+  links.linkedin: enode-com
   total_raised_usd_m: cb-insights
 people:
   - person: henrik-langeland
@@ -62,11 +69,33 @@ people:
     confidence: medium
 rounds:
   - round: Series A
-    date: 2022-11-09
+    date: 2022-11-10
     amount_usd_m: 15
-    leads: []
-    investors: []
-    source: y-combinator
+    leads:
+      - creandum
+    investors:
+      - lowercarbon-capital
+      - boxgroup
+      - my-climate-journey
+      - skyfall-ventures
+      - andreas-lundgren
+      - matt-cohler
+    source: techeu-2022-11
+    confidence: medium
+  - round: Seed
+    date: 2021-07-09
+    amount_usd_m: 2.2
+    leads:
+      - lowercarbon-capital
+    investors:
+      - boxgroup
+      - liquid2
+      - skyfall-ventures
+      - jason-jacobs
+      - scott-belsky
+      - gustaf-alstromer
+      - helge-lund
+    source: nordic9-2021-07
     confidence: medium
 programs:
   - program: y-combinator
@@ -74,7 +103,33 @@ programs:
     year: 2021
     source: y-combinator
     confidence: high
+headcount:
+  - date: 2026-12-02
+    count: 70
+    source: y-combinator
+    confidence: medium
+press:
+  - date: 2022-11-10
+    headline: "2021 Y-Combinator alum Enode plugs into $15 million, eyes U.S. market expansion"
+    outlet: Tech.eu
+    url: https://tech.eu/2022/11/10/2021-y-combinator-alum-enode-plugs-into-15-million-eyes-us-market
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techeu-2022-11:
+    url: https://tech.eu/2022/11/10/2021-y-combinator-alum-enode-plugs-into-15-million-eyes-us-market
+    title: 2021 Y-Combinator alum Enode plugs into $15 million, eyes U.S. market expansion
+    publisher: Tech.eu
+    kind: press
+    published: 2022-11-10
+    retrieved: 2026-12-02
+  nordic9-2021-07:
+    url: https://nordic9.com/news/enode-raised-22-million-in-a-round-led-by-lowercarbon-capital
+    title: Enode raised $2.2 million in a round led by Lowercarbon Capital
+    publisher: Nordic9
+    kind: press
+    published: 2021-07-09
+    retrieved: 2026-12-02
   enode-com:
     url: https://enode.com/
     title: Enode — one-liner source
