@@ -19,7 +19,7 @@ logo:
   source_url: https://zeromatter.com/icon.svg?icon.0jofq2caucznq.svg
   retrieved: 2026-11-18
 valuation_usd_m: 1100
-total_raised_usd_m: 45
+total_raised_usd_m: 160
 links:
   website: https://zeromatter.com/
 ats:
@@ -38,12 +38,16 @@ review:
   - "note: Caplight round amounts paywalled; estimated valuation $1.1B. (https://www.caplight.com/company/zeromatter)"
   - "note: Series A (2024-06) amount not found; Caplight/Silicon Valley Investclub give date and investors only. Search snippets: fourweekmba reports $1.1B valuation, 6.9x raised. (https://fourweekmba.com/ai-ex-tesla-autopilot-trios-zeromatter-hits-1-1b-6-9x-raised/)"
   - "note: Basis (pre/post) not stated. AI Market Watch (2026-11-16) cites CNMO: $40M round at ~$1B post-money, investors unnamed; headline says $160M raised, unexplained. (https://www.ai-market-watch.com/news/zeromatter-exits-stealth-with-160-million-raised-for-physical-ai-simulation-lzrix3)"
+  - "alt: total_raised_usd_m = 45 (Caplight, https://www.caplight.com/company/zeromatter); company post states $160M raised at a $1.1B valuation, kept (https://zeromatter.com/blog/coming-out-of-stealth)"
+  - "alt: valuation_usd_m = 1100 earlier sourced to Dealroom; company post states the same $1.1B (https://zeromatter.com/blog/coming-out-of-stealth)"
+  - "alt: Series B 2025-03 amount_usd_m = 110 (Dealroom only); company post gives no per-round amounts, and AI Market Watch cites CNMO for a $40M round at about $1B post-money, a conflict; amount kept from Dealroom (https://www.ai-market-watch.com/news/zeromatter-exits-stealth-with-160-million-raised-for-physical-ai-simulation-lzrix3)"
+  - "note: Company post (2026-11-12) dates Series A April 2024 (led by Bedrock, with AE Industrial Partners and Pebblebed) and Series B March 2025 (preempted by Spark Capital; Lithos and Generation also joined); Series A date 2024-06 from Caplight replaced, its investor list (Linse, Brighton Park, Generation) kept from Caplight. Series B leads left empty ('preempted' is not a stated lead). (https://zeromatter.com/blog/coming-out-of-stealth)"
 field_sources:
   founded: pebblebed-2024
   description: zeromatter
   hq: zeromatter
-  total_raised_usd_m: caplight
-  valuation_usd_m: dealroom
+  total_raised_usd_m: zeromatter-stealth
+  valuation_usd_m: zeromatter-stealth
 people:
   - person: ian-glow
     role: CEO
@@ -73,16 +77,38 @@ rounds:
     confidence: medium
     amount_usd_m: 110
   - round: Series A
-    date: 2024-06
-    leads: []
+    date: 2024-04
+    leads:
+      - bedrock
     investors:
       - linse-capital
       - brighton-park-capital
       - generation-investment-management
       - ae-industrial-partners
-    source: caplight
-    confidence: medium
+      - pebblebed
+    source: zeromatter-stealth
+    confidence: high
+  - round: Seed
+    date: 2023-04
+    leads: []
+    investors:
+      - category-ventures
+      - hnvr
+      - catapult-ventures
+      - caffeinated-capital
+      - soma-capital
+      - guillermo-rauch
+      - boris-sofman
+    source: zeromatter-stealth
+    confidence: high
 sources:
+  zeromatter-stealth:
+    url: https://zeromatter.com/blog/coming-out-of-stealth
+    title: Coming out of stealth
+    publisher: Zeromatter
+    kind: company
+    published: 2026-11-12
+    retrieved: 2026-12-02
   zeromatter-com:
     url: https://zeromatter.com/
     title: Zeromatter — one-liner source
