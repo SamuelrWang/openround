@@ -23,6 +23,8 @@ total_raised_usd_m: 132
 links:
   website: https://joinfound.com/
   linkedin: https://www.linkedin.com/company/joinfoundhealth
+  x: https://x.com/joinfoundhealth
+  careers: https://joinfound.com/careers
 ats:
   type: greenhouse
   board: found
@@ -48,9 +50,13 @@ review:
   - "note: No founder named on company about page or TechCrunch Dec 2021 (which names Sarah Jones Simmer as CEO then, incubated at Atomic). HQ not stated. (https://techcrunch.com/2021/12/16/weight-care-management-startup-found-lands-100m-at-a-600m-valuation/)"
   - "note: Clay gives total $134.4M. (https://www.clay.com/dossier/found-funding-2)"
   - "note: CB Insights elsewhere describes Found as California-based. (https://www.cbinsights.com/company/found-3/financials)"
+  - "note: re-sourced: Series A date refined to 2021-09-30 and source changed to the TechCrunch 2021-09-30 article (https://techcrunch.com/?p=2210306); the page states an $8M seed with no date."
+  - "note: no public source found for: headcount. joinfound.com HTML links two LinkedIn pages (joinfoundhealth, foundhealth); existing LinkedIn not changed. (2026-12-02 max-enrich)"
 field_sources:
   founded: ivp
   description: found
+  links.x: found-home
+  links.careers: found-home
   links.linkedin: found
   valuation_usd_m: techcrunch-2021-12
   total_raised_usd_m: cb-insights
@@ -100,16 +106,42 @@ rounds:
     source: techcrunch-2021-12
     confidence: high
   - round: Series A
-    date: "2021"
+    date: 2021-09-30
     amount_usd_m: 24
     leads:
       - gv
       - atomic-2
     investors:
       - define-ventures
-    source: techcrunch-2021-12
-    confidence: medium
+    source: techcrunch-2021-09
+    confidence: high
+press:
+  - date: 2021-12-16
+    headline: Weight care management startup Found lands $100M at a $600M valuation
+    outlet: TechCrunch
+    url: https://techcrunch.com/2021/12/16/weight-care-management-startup-found-lands-100m-at-a-600m-valuation/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2021-12-16
+    headline: Weight Loss Startup Found Raises $100M, Hires New Health Officers
+    outlet: Crunchbase News
+    url: https://news.crunchbase.com/news/found-weight-loss-platform-startup-vc/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  found-home:
+    url: https://joinfound.com/
+    title: https://joinfound.com/
+    publisher: Found
+    kind: company
+    retrieved: 2026-12-02
+  techcrunch-2021-09:
+    url: https://techcrunch.com/?p=2210306
+    title: Found comes out of stealth with $32M in funding, former Bumble exec as its new CEO
+    publisher: TechCrunch
+    kind: press
+    published: 2021-09-30
+    retrieved: 2026-12-02
   joinfound-com:
     url: https://joinfound.com/
     title: Found — one-liner source

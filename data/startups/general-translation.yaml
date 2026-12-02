@@ -50,6 +50,9 @@ review:
   - "alt: founded = 2023 (https://app.dealroom.co/companies/general_translation)"
   - "note: Existing rounds retained; no new funding found this pass."
   - "note: Search snippet describes McKenzie as founder and CEO of General Translation, Inc. HQ from a Built In job listing in San Francisco. (https://builtin.com/company/general-translation-1)"
+  - "alt: Archie McKenzie role = Author of funding announcement, founder false (https://a16z.com/announcement/investing-in-general-translation/); ARR Club page states 'Founder Archie McKenzie sketched the first version of the product.'"
+  - "note: Series A led by a16z (Martin Casado, Jennifer Li); the a16z page 'Investing in General Translation' (2026-11-10) also states no amount. Combined $27M only, no per-round amounts. (https://a16z.com/announcement/investing-in-general-translation/)"
+  - "note: no public source found for: headcount (careers page says 'a lean team') (2026-12-02 max-enrich)"
 field_sources:
   total_raised_usd_m: general-translation-2026-11
   description: general-translation
@@ -62,9 +65,9 @@ field_sources:
   hq: built-in
 people:
   - person: archie-mckenzie
-    role: Author of funding announcement
-    founder: false
-    source: andreessen-horowitz
+    role: Founder
+    founder: true
+    source: arr-club
     confidence: medium
 rounds:
   - round: Series A
@@ -87,7 +90,27 @@ rounds:
     investors: []
     source: general-translation-2026-11
     confidence: high
+press:
+  - date: 2026-11-12
+    headline: General Translation Raised $27M to Build AI-Native Localization Infrastructure
+    outlet: ARR Club
+    url: https://www.arr.club/signal/general-translation-raised-27m-to-build-ai-native-localization-infrastructure
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-11-10
+    headline: Investing in General Translation
+    outlet: a16z
+    url: https://a16z.com/announcement/investing-in-general-translation/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  arr-club:
+    url: https://www.arr.club/signal/general-translation-raised-27m-to-build-ai-native-localization-infrastructure
+    title: General Translation Raised $27M to Build AI-Native Localization Infrastructure
+    publisher: ARR Club
+    kind: press
+    published: 2026-11-12
+    retrieved: 2026-12-02
   generaltranslation-com:
     url: https://generaltranslation.com/en-US
     title: General Translation — one-liner source

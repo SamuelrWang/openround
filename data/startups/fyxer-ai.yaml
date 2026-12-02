@@ -22,6 +22,8 @@ valuation_usd_m: 60
 links:
   website: https://www.fyxer.com/
   careers: https://jobs.ashbyhq.com/fyxer
+  x: https://twitter.com/fyxerai
+  linkedin: https://www.linkedin.com/company/fyxer
 ats:
   type: ashby
   board: fyxer
@@ -43,7 +45,11 @@ review:
   - "note: UK outlet startupmag reports GBP 7.7M for the same round; USD figure used (https://www.startupmag.co.uk/funding/fyxer-ai-raised-7700000)"
   - "note: Bloomberg announcement dated 2025-03-24; file date 2025-03-17 kept (https://www.bloomberg.com/news/articles/2025-03-24/uk-ai-startup-fyxer-gets-funds-from-benioff-other-tech-bigwigs)"
   - "note: fyxer.com homepage has no LinkedIn or X links in header/footer (https://www.fyxer.com/)"
+  - "note: re-sourced: Series B source changed from a Google News search link to the company announcement; Madrona recorded as lead, Lakestar as investor. Page states no total raised and no valuation. (https://www.fyxer.com/blog/series-b-statement)"
+  - "note: 2026-12-02 max-enrich added x and linkedin from fyxer.com, which conflicts with the earlier note that the homepage has no LinkedIn or X links. (https://www.fyxer.com/)"
 field_sources:
+  links.x: fyxer-com
+  links.linkedin: fyxer-com
   description: fyxer-com
   founded: fyxer-com
   links.careers: fyxer-com
@@ -69,12 +75,12 @@ rounds:
   - round: Series B
     date: 2025-09-09
     amount_usd_m: 30
-    leads: []
-    investors:
+    leads:
       - madrona
+    investors:
       - lakestar
-    source: tech-funding-news
-    confidence: medium
+    source: fyxer-series-b-2025-09
+    confidence: high
   - round: Series A
     date: 2025-03-17
     leads:
@@ -88,7 +94,39 @@ rounds:
     amount_usd_m: 10
     valuation_usd_m: 60
     valuation_basis: post
+headcount:
+  - date: 2025-09-10
+    count: 30
+    source: madrona-2025-09
+    confidence: medium
+press:
+  - date: 2025-09-10
+    headline: "From $1M to $10M ARR in 6 Months: How Fyxer is Winning AI Productivity"
+    outlet: Madrona
+    url: https://www.madrona.com/fyxer-ai-productivity-tools-for-email-and-meetings/
+    type: feature
+    retrieved: 2026-12-02
+  - date: 2025-09-09
+    headline: Fyxer AI raises £22m as it continues rapid expansion
+    outlet: BusinessCloud
+    url: https://businesscloud.co.uk/news/fyxer-ai-raises-22m-as-it-continues-rapid-expansion/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  fyxer-series-b-2025-09:
+    url: https://www.fyxer.com/blog/series-b-statement
+    title: "Announcing our $30M Series B: Predicting your next email"
+    publisher: Fyxer
+    kind: company
+    published: 2025-09-09
+    retrieved: 2026-12-02
+  madrona-2025-09:
+    url: https://www.madrona.com/fyxer-ai-productivity-tools-for-email-and-meetings/
+    title: "From $1M to $10M ARR in 6 Months: How Fyxer is Winning AI Productivity"
+    publisher: Madrona
+    kind: press
+    published: 2025-09-10
+    retrieved: 2026-12-02
   fyxer-com:
     url: https://www.fyxer.com/
     title: Fyxer AI — one-liner source

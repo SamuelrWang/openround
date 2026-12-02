@@ -37,6 +37,12 @@ review:
   - "note: Basis not stated by Robot Report; Caixin calls it a 'post-money' $3B valuation for Dec 2025. (https://www.caixinglobal.com/2026-03-03/galbot-raises-362-million-in-fresh-funding-eyes-hong-kong-ipo-102418742.html)"
   - "note: Investors described only as from China, Singapore and the Middle East; no lead named."
   - "note: Company site states no founded year or HQ. Founder page linked from homepage (hughw19.github.io) gives title Founder and CTO; Caixin calls Wang He the founder. Existing role 'Founder' kept compatible. (https://hughw19.github.io/)"
+  - "note: Dec 2025 round lead: Caixin says 'led by a China Mobile-backed fund' (fund not named); no opened page names the lead entity, so no lead recorded. (https://www.caixinglobal.com/2026-03-03/galbot-raises-362-million-in-fresh-funding-eyes-hong-kong-ipo-102418742.html)"
+  - "note: Mar 2026 investor list conflict: TechNode names China Integrated Circuit Industry Investment Fund, Caixin names National AI Industry Investment Fund; recorded list kept unchanged. (https://technode.com/2026/03/02/humanoid-robot-maker-galbot-raises-rmb-2-5-billion/)"
+  - "note: Robot Report (2025-07-02) says the $153M round was co-led by CATL and Puquan Capital; TechNode names only CATL as lead, so CATL is recorded as lead and Puquan as investor. Same article also says 'about $335 million over the past two years'; existing total 1162 is a sum, not stated. (https://www.therobotreport.com/galbot-picks-up-153m-commercialize-g1-semi-humanoid/)"
+  - "note: DealStreetAsia (2025-12-19) reports the $300M round at a $3b valuation without stating basis (confidence medium); existing post-money basis comes from Caixin. Round date kept as 2025-12. (https://cdn.dealstreetasia.com/stories/galbot-raises-over-300m-467245)"
+  - "note: re-sourced: $153M round dated 2025-06-25 and sourced to TechNode (was dated 2025, Robot Report); investors beyond TechNode's list come from Robot Report 2025-07-02. (https://technode.com/2025/06/25/galbot/)"
+  - "note: no public source found for: linkedin, headcount (galbot.com links only YouTube and X) (2026-12-02 max-enrich)"
 people:
   - person: wang-he
     role: Founder
@@ -67,13 +73,40 @@ rounds:
     source: k2
     confidence: high
   - round: Other
-    date: "2025"
+    date: 2025-06-25
     amount_usd_m: 153
-    leads: []
-    investors: []
-    source: k2
-    confidence: medium
+    leads:
+      - catl
+    investors:
+      - china-development-bank-growth-investment-arm
+      - beijing-robotics-industry-fund
+      - granite-asia
+      - puquan-capital
+      - china-development-bank-science-and-technology-innovation-fund
+      - qiming-venture-partners
+    source: technode-2025-06
+    confidence: high
+press:
+  - date: 2026-03-02
+    headline: Humanoid robot maker Galbot raises RMB 2.5 billion
+    outlet: TechNode
+    url: https://technode.com/2026/03/02/humanoid-robot-maker-galbot-raises-rmb-2-5-billion/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-07-02
+    headline: Galbot picks up $153M to commercialize G1 semi-humanoid
+    outlet: The Robot Report
+    url: https://www.therobotreport.com/galbot-picks-up-153m-commercialize-g1-semi-humanoid/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  technode-2025-06:
+    url: https://technode.com/2025/06/25/galbot/
+    title: CATL backs humanoid robotics startup Galbot in $153 million funding
+    publisher: TechNode
+    kind: press
+    published: 2025-06-25
+    retrieved: 2026-12-02
   k1:
     url: https://www.caixinglobal.com/2026-03-03/galbot-raises-362-million-in-fresh-funding-eyes-hong-kong-ipo-102418742.html
     title: Galbot raises $362 million in fresh funding, eyes Hong Kong IPO
