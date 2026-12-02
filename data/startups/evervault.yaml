@@ -20,6 +20,7 @@ logo:
 total_raised_usd_m: 46
 links:
   website: https://evervault.com/
+  careers: https://evervault.com/careers
 ats:
   type: ashby
   board: evervault
@@ -40,7 +41,11 @@ review:
   - "note: Founded year and HQ not found; Shane Curran named in headlines as Evervault's founder (The Currency, Irish Times). (https://news.google.com/rss/search?q=Evervault+founders+founded)"
   - "note: No valuation disclosed for Series B; Qubit Capital lists Undisclosed. (https://qubit.capital/blog/europe-series-b-plus-weekly-funding-roundup-week-4-march-2026)"
   - "note: Homepage has no social links or HQ. Press describes it as New York and Dublin based; CB Insights lists Dublin address. (https://www.irishtimes.com/business/2026/03/05/evervault-raises-25m-in-new-funding-round)"
+  - "note: re-sourced: Series B source securityweek.com timed out on fetch (504); company post used instead. Valuation not disclosed per company post. (https://evervault.com/blog/series-b)"
+  - "note: no public source found for: valuation (company Series B post: 'Not disclosed'). Existing seed source (TechCrunch 2019-10-16) confirmed to describe the seed. (https://evervault.com/blog/series-b) (2026-12-02 max-enrich)"
+  - "note: no public source found for: hq (Irish Times/blog do not state; search snippets say Dublin/New York, pages not opened), x/linkedin company (site footer has none), headcount. (https://evervault.com/blog/series-b) (2026-12-02 max-enrich)"
 field_sources:
+  links.careers: evervault-home
   founded: securityweek-2026-03
   total_raised_usd_m: securityweek-2026-03
   description: evervault
@@ -61,7 +66,24 @@ rounds:
       - sequoia-capital
       - kleiner-perkins
       - operator-partners
-    source: securityweek-2026-03
+      - next-play-ventures
+    source: evervault-series-b
+    confidence: high
+  - round: Series A
+    date: 2020-05-21
+    amount_usd_m: 16.4
+    leads:
+      - index-ventures
+    investors:
+      - sequoia-capital
+      - kleiner-perkins
+      - frontline-ventures
+      - jeff-weiner
+      - dylan-field
+      - kevin-hartz
+      - olivier-pomel
+      - alex-stamos
+    source: evervault-series-a
     confidence: high
   - round: Seed
     date: 2019-10-16
@@ -74,7 +96,40 @@ rounds:
       - sv-angel
     source: techcrunch-evervault-2019-10
     confidence: high
+press:
+  - date: 2026-03-05
+    headline: Evervault raises $25m in new funding round
+    outlet: The Irish Times
+    url: https://www.irishtimes.com/business/2026/03/05/evervault-raises-25m-in-new-funding-round
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-03-05
+    headline: We raised $25 million to build the clearinghouse for sensitive data
+    outlet: Evervault
+    url: https://evervault.com/blog/series-b
+    type: press
+    retrieved: 2026-12-02
 sources:
+  evervault-home:
+    url: https://evervault.com/
+    title: https://evervault.com/
+    publisher: Evervault
+    kind: company
+    retrieved: 2026-12-02
+  evervault-series-b:
+    url: https://evervault.com/blog/series-b
+    title: We raised $25 million to build the clearinghouse for sensitive data
+    publisher: Evervault
+    kind: company
+    published: 2026-03-05
+    retrieved: 2026-12-02
+  evervault-series-a:
+    url: https://evervault.com/blog/evervault-announces-series-a
+    title: Evervault announces Series A
+    publisher: Evervault
+    kind: company
+    published: 2020-05-21
+    retrieved: 2026-12-02
   evervault-com:
     url: https://evervault.com/
     title: Evervault — one-liner source

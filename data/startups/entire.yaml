@@ -20,6 +20,10 @@ logo:
 valuation_usd_m: 300
 links:
   website: https://entire.com/
+  x: https://x.com/goentire
+  linkedin: https://www.linkedin.com/company/goentire/
+  youtube: https://www.youtube.com/@goentire
+  github: https://github.com/entireio
 last_verified: 2026-11-17
 source: entire-com
 confidence: high
@@ -39,7 +43,13 @@ review:
   - "note: A search result (everydev.ai) lists him as co-founder; not confirmed on a page I opened."
   - "note: Team page lists 49 people with roles only; no founder labels, profile links, HQ or founding year. Founder status of Dohmke rests on a TechCrunch photo caption and body text. (https://entire.com/company)"
   - "note: Seed announcement does not say whether the $300M valuation is pre- or post-money; basis omitted. (https://entire.com/news/former-github-ceo-thomas-dohmke-raises-60-million-seed-round)"
+  - "note: no page states a cumulative total: company post and TechCrunch (2026-02-10) report the $60M seed at $300M valuation and mention no other funding; total_raised not recorded. (https://entire.com/news/former-github-ceo-thomas-dohmke-raises-60-million-seed-round) (2026-12-02 max-enrich)"
+  - "note: no public source found for: hq (none of TechCrunch, SiliconANGLE, TNW, entire.com states it), careers (none linked on entire.com). (https://entire.com/about) (2026-12-02 max-enrich)"
 field_sources:
+  links.x: entire-home
+  links.linkedin: entire-home
+  links.youtube: entire-home
+  links.github: entire-home
   founded: dealroom
   valuation_usd_m: techcrunch-2026-02
   description: entire
@@ -80,7 +90,55 @@ rounds:
       - garry-tan
     source: entire
     confidence: high
+headcount:
+  - date: 2026-02-10
+    count: 15
+    source: siliconangle-2026-02
+    confidence: medium
+  - date: 2026-07-08
+    count: 40
+    source: tnw-2026-07
+    confidence: medium
+press:
+  - date: 2026-07-08
+    headline: Entire launches a distributed Git network built for AI coding agents
+    outlet: TNW
+    url: https://thenextweb.com/news/entire-distributed-git-network-agents
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-02-10
+    headline: Former GitHub CEO raises record $60M dev tool seed round at $300M valuation
+    outlet: TechCrunch
+    url: https://techcrunch.com/2026/02/10/former-github-ceo-raises-record-60m-dev-tool-seed-round-at-300m-valuation/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-02-10
+    headline: Entire launches with $60M to build an AI-focused code management platform
+    outlet: SiliconANGLE
+    url: https://siliconangle.com/2026/02/10/entire-launches-60m-build-ai-focused-code-management-platform/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  entire-home:
+    url: https://entire.com/
+    title: https://entire.com/
+    publisher: Entire
+    kind: company
+    retrieved: 2026-12-02
+  siliconangle-2026-02:
+    url: https://siliconangle.com/2026/02/10/entire-launches-60m-build-ai-focused-code-management-platform/
+    title: Entire launches with $60M to build an AI-focused code management platform
+    publisher: SiliconANGLE
+    kind: press
+    published: 2026-02-10
+    retrieved: 2026-12-02
+  tnw-2026-07:
+    url: https://thenextweb.com/news/entire-distributed-git-network-agents
+    title: Entire launches a distributed Git network built for AI coding agents
+    publisher: TNW
+    kind: press
+    published: 2026-07-08
+    retrieved: 2026-12-02
   entire-com:
     url: https://entire.com/?redirected_from=entire.io
     title: Entire — one-liner source

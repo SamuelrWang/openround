@@ -24,6 +24,11 @@ review:
   - "note: 2026-03 round: amount and label not stated ('strategic investment'); existing investors unnamed. 2020 amount is 'more than $100 million'; total 'more than $122 million' (122 is a floor). (https://www.flexiv.com/news/Flexiv_Secures_Capital_from_Leading_Evergreen_Investor)"
   - "note: HQ not labelled: founded in Santa Clara; US office San Jose; offices in China. hq left unset. (https://www.flexiv.com/about)"
   - "note: Company LinkedIn link on the site is an admin URL (https://www.linkedin.com/company/18322056/admin/), not a public page; links.linkedin left unset. (https://www.flexiv.com/)"
+  - "note: Series C 2025-06: amount not stated by company page. 36kr Japan (2025-07-27): led by Everchanting Venture Capital and GF Xinde Investment, 'several hundred million USD', with Hongtai Aplus, TH Capital, Gaorong Ventures, eGarden Ventures, MFund; investors not recorded from this secondary page. (https://36kr.jp/357123/)"
+  - "note: 2022-07 round is a Series B+ (not in round-type list), recorded Other. Company history page says closed June 2022 ('nearly $100 million'); exact amount not stated, investors undisclosed. (https://www.flexiv.com/history)"
+  - "note: 2026-03 round: amount not disclosed by company (flexiv.com news 2026-03-18: 'Led by Invus, with participation from several existing investors') nor by Gasgoo; Gasgoo (2026-03-11) names Atma Capital and Alpha Group as participants. Valuation not disclosed. (https://autonews.gasgoo.com/articles/icv/seeds-flexiv-completes-new-funding-round-2031623250881138688)"
+  - "note: no public source found for: total_raised (TechCrunch 2020-12-30 says over $120M incl. Series B; aggregators conflict $221.8M-$322M), valuation (Robot Report 2022: 'makes the company a unicorn', no figure). Series A $22M (2019) per Robot Report 2022, no date/investors stated. (https://www.therobotreport.com/flexiv-brings-in-nearly-100m-investment/) (2026-12-02 max-enrich)"
+  - "note: HQ not stated: about page says founded in Santa Clara, lists San Jose US address and offices in Silicon Valley, Shanghai, Beijing, Foshan, Munich, Singapore; left unset. no public source found for: x, linkedin (site link is admin URL), headcount. BusinessWire 2026 release returned 403. (https://www.flexiv.com/about) (2026-12-02 max-enrich)"
 field_sources:
   tags: therobotreport-com
   founded: therobotreport-com
@@ -40,9 +45,23 @@ rounds:
     date: 2026-03-18
     leads:
       - invus
-    investors: []
+    investors:
+      - atma-capital
+      - alpha-group
     source: flexiv-news-2026
     confidence: high
+  - round: Series C
+    date: 2025-06
+    leads: []
+    investors: []
+    source: flexiv-history
+    confidence: high
+  - round: Other
+    date: 2022-07
+    leads: []
+    investors: []
+    source: therobotreport-2022-07
+    confidence: medium
   - round: Series B
     date: 2020-12-30
     amount_usd_m: 100
@@ -58,7 +77,27 @@ rounds:
       - plug-and-play
     source: therobotreport-com
     confidence: high
+press:
+  - date: 2020-12-30
+    headline: Flexiv raises more than $100M for adaptive robots
+    outlet: The Robot Report
+    url: https://www.therobotreport.com/flexiv-raises-more-than-100m-for-adaptive-robots/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  flexiv-history:
+    url: https://www.flexiv.com/history
+    title: Flexiv journey
+    publisher: Flexiv
+    kind: company
+    retrieved: 2026-12-02
+  therobotreport-2022-07:
+    url: https://www.therobotreport.com/flexiv-brings-in-nearly-100m-investment/
+    title: Flexiv brings in nearly $100M investment
+    publisher: The Robot Report
+    kind: press
+    published: 2022-07-06
+    retrieved: 2026-12-02
   flexiv-com:
     url: https://www.flexiv.com/
     title: https://www.flexiv.com/
