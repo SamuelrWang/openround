@@ -23,6 +23,7 @@ links:
   website: https://ruvo.com/
   x: https://x.com/ruvopay
   linkedin: https://linkedin.com/company/ruvohq
+  careers: https://ruvo.com/careers
 last_verified: 2026-11-17
 source: ruvo-com
 confidence: high
@@ -35,12 +36,17 @@ review:
   - "note: Round label and investors not stated; page says formerly Cacao. (https://www.ycombinator.com/companies/ruvo)"
   - "note: YC launch post also names a co-founder Carlos with no surname given. (https://www.ycombinator.com/companies/ruvo)"
   - "alt: hq = São Paulo (https://www.ycombinator.com/companies/ruvo)"
+  - "note: re-sourced seed round: LatamList names 1confirmation as lead and Coinbase Ventures, Rebel Fund, Blast, Neer Ventures, First Check Ventures, Mission Street Capital as investors; relabelled Other to Seed. (https://latamlist.com/ruvo-raises-4-6m-seed-round/)"
+  - "note: Cryip (2026-02-06) also lists Y Combinator in the investor lineup and unnamed fintech/web3 angels; Caplight lists total funding $5.1M (round detail paywalled). (https://cryip.co/ruvo-raises-4-6m-seed-round-led-by-1confirmation-to-build-global-dollar-accounts-for-brazil/)"
+  - "note: Blast matched to existing investor file blast-2 by name only; identity unconfirmed. (https://latamlist.com/ruvo-raises-4-6m-seed-round/)"
+  - "note: no public source found for: valuation (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   hq: y-combinator
   description: y-combinator
   links.x: y-combinator
   links.linkedin: y-combinator
+  links.careers: ruvo-com
   total_raised_usd_m: caplight
 people:
   - person: alec-howard
@@ -54,13 +60,20 @@ people:
     source: y-combinator
     confidence: medium
 rounds:
-  - round: Other
+  - round: Seed
     date: 2026-02
     amount_usd_m: 4.6
-    leads: []
-    investors: []
-    source: y-combinator
-    confidence: medium
+    leads:
+      - 1confirmation
+    investors:
+      - coinbase-ventures
+      - rebel-fund
+      - blast-2
+      - neer-ventures
+      - first-check-ventures
+      - mission-street-capital
+    source: latamlist-2026-02
+    confidence: high
 programs:
   - program: y-combinator
     batch: S25
@@ -72,7 +85,25 @@ headcount:
     count: 11
     source: y-combinator
     confidence: high
+  - date: 2026-12-02
+    count: 11
+    source: y-combinator
+    confidence: medium
+press:
+  - date: 2026-02-06
+    headline: Ruvo Raises $4.6M Seed Round Led by 1confirmation to Build Global Dollar Accounts for Brazil
+    outlet: Cryip
+    url: https://cryip.co/?p=916
+    type: news
+    retrieved: 2026-12-02
 sources:
+  latamlist-2026-02:
+    url: https://latamlist.com/ruvo-raises-4-6m-seed-round/
+    title: Ruvo raises $4.6M seed round
+    publisher: LatamList
+    kind: press
+    published: 2026-02-09
+    retrieved: 2026-12-02
   ruvo-com:
     url: https://ruvo.com/
     title: Ruvo — one-liner source
