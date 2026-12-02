@@ -2,12 +2,16 @@
 id: newlimit
 name: NewLimit
 one_liner: Epigenetic reprogramming medicines to extend healthy lifespan
-description: NewLimit is a longevity biotech co-founded by Coinbase CEO Brian Armstrong that develops epigenetic reprogramming therapies, starting with liver. It raised a $130 million Series B led by Kleiner Perkins in May 2025.
+description: |-
+  NewLimit is a biotechnology company developing epigenetic reprogramming medicines to extend healthy human lifespan. Its initial programs focus on restoring youthful function in the liver, immune system and vasculature. It uses an AI model to generate and simulate drug candidates, tests the most promising ones in the lab and feeds the results back to retrain the model.
+
+  NewLimit was co-founded by Brian Armstrong, Blake Byers and Jacob Kimmel. It raised a $130 million Series B led by Kleiner Perkins in May 2025 and a $435 million Series C led by Founders Fund in June 2026 at a $3.1 billion valuation. It plans to start a first human trial next year, testing a liver cell-reprogramming therapy in fatty liver disease.
 category: biotech
 tags:
   - longevity
   - reprogramming
 founded: 2021
+hq: South San Francisco
 stage: Series B
 status: active
 logo:
@@ -19,6 +23,7 @@ total_raised_usd_m: 682.5
 links:
   website: https://newlimit.com
   x: https://twitter.com/newlimit
+  careers: https://newlimit.com/careers
 ats:
   type: greenhouse
   board: newlimit
@@ -33,27 +38,48 @@ review:
   - "alt: investors = [eli-lilly] (old source: https://news.google.com/rss/search?q=NewLimit+raises); NewLimit's own Oct 2025 post names Lilly, Duke Management Co, Section 32, Kleiner Perkins, Dimension, Abstract, Human Capital and Boost, no lead, no round label (kept Other). It states a $1.62B cap without pre/post, so no round valuation recorded; 'Boost' left off as the match to boost-vc is unsure. (https://blog.newlimit.com/p/newlimit-has-raised-an-additional)"
   - "note: Series B post also names Valor Equity Partners as a new investor and angels; existing investor list unchanged. (https://blog.newlimit.com/p/newlimit-raises-130-million-series)"
   - "note: Other sources give lower totals ($247.3M PremierAlts, pre-Series C); $682M is the most recent. (https://www.premieralts.com/companies/newlimit/funding-rounds)"
+  - "note: Valuation 3100 re-checked against Yahoo Finance (2026-06-03, 'a $3.1 billion valuation after the $435 million Series C'); the Series C post names no valuation and no page opened states pre/post money explicitly, so no valuation_basis or round valuation recorded. (https://finance.yahoo.com/sectors/healthcare/articles/newlimit-raises-435m-series-c-145642833.html)"
+  - "note: total_raised 682.5 is not stated by any page opened this session (Yahoo Finance and the company Series C post state no total); co-founders Armstrong and Byers committed $110M over the company lifetime per Byers, not fully funded. (https://techcrunch.com/2023/05/16/newlimit-cofounded-by-coinbase-ceo-brian-armstrong-raises-40m-to-extend-life)"
+  - "note: Series A 2023-05-16: TechCrunch does not say who led; search snippets name Eric Schmidt, Elad Gil, Garry Tan, Fred Ehrsam as backers, not confirmed as round participants. No LinkedIn or YouTube link on newlimit.com; no employee count on opened pages. (https://techcrunch.com/2023/05/16/newlimit-cofounded-by-coinbase-ceo-brian-armstrong-raises-40m-to-extend-life)"
 field_sources:
+  description: newlimit
+  hq: yahoo-finance
   founded: newlimit-2026-06
   links.x: newlimit
+  links.careers: newlimit
   valuation_usd_m: yahoo-finance
   total_raised_usd_m: cb-insights
 people:
   - person: brian-armstrong
-    role: Co-founder
+    role: Co-founder, Board of Directors
     founder: true
-    source: f
-    confidence: medium
+    source: newlimit-company
+    confidence: high
   - person: blake-byers
     role: Co-founder
     founder: true
-    source: f
-    confidence: medium
+    source: newlimit-company
+    confidence: high
   - person: jacob-kimmel
-    role: Co-founder
+    role: Co-founder and CEO
     founder: true
-    source: f
-    confidence: medium
+    source: newlimit-company
+    confidence: high
+  - person: melissa-calton
+    role: Head of Translation
+    founder: false
+    source: newlimit-company
+    confidence: high
+  - person: ron-hause
+    role: Head of Computational Sciences
+    founder: false
+    source: newlimit-company
+    confidence: high
+  - person: hank-mansbach
+    role: Head of Clinical Development
+    founder: false
+    source: newlimit-company
+    confidence: high
 rounds:
   - round: Series C
     date: 2026-06-02
@@ -100,7 +126,43 @@ rounds:
       - dimension
     source: r
     confidence: high
+  - round: Series A
+    date: 2023-05-16
+    amount_usd_m: 40
+    leads: []
+    investors:
+      - dimension
+      - kleiner-perkins
+      - founders-fund
+    source: techcrunch-newlimit-2023-05
+    confidence: high
+press:
+  - date: 2026-06-03
+    headline: NewLimit raises $435M Series C, valuation hits $3.1B
+    outlet: Yahoo Finance
+    url: https://finance.yahoo.com/sectors/healthcare/articles/newlimit-raises-435m-series-c-145642833.html
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-05-06
+    headline: NewLimit, founded by Coinbase CEO Brian Armstrong, raises $130M to develop age-reversing treatments
+    outlet: TechCrunch
+    url: https://techcrunch.com/2025/05/06/newlimit-founded-by-coinbase-ceo-brian-armstorng-raises-130m-to-develop-age-reversing-therapies
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-newlimit-2023-05:
+    url: https://techcrunch.com/2023/05/16/newlimit-cofounded-by-coinbase-ceo-brian-armstrong-raises-40m-to-extend-life
+    title: NewLimit, co-founded by Coinbase CEO Brian Armstrong, raises $40M to extend life
+    publisher: TechCrunch
+    kind: press
+    published: 2023-05-16
+    retrieved: 2026-12-02
+  newlimit-company:
+    url: https://newlimit.com/company
+    title: NewLimit company page
+    publisher: NewLimit
+    kind: company
+    retrieved: 2026-12-02
   r:
     url: https://blog.newlimit.com/p/newlimit-raises-130-million-series
     title: NewLimit raises $130 million Series B led by Kleiner Perkins alongside NFDG, Khosla Ventures, Human Capital and others
