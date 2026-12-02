@@ -18,7 +18,7 @@ logo:
   file: logos/startups/landis.png
   source_url: https://www.landis.com/wp-content/uploads/2022/10/cropped-Landis-Favicon-192x192.png
   retrieved: 2026-11-18
-total_raised_usd_m: 182
+total_raised_usd_m: 222
 links:
   website: https://www.landis.com/
   x: https://twitter.com/LandisTeam
@@ -39,10 +39,15 @@ review:
   - "note: Global Venturing also states founded 2018. (https://globalventuring.com/corporate/landis-houses-165m-in-series-a-funding)"
   - "note: No valuation stated in any source; TechCrunch says valuation rose with the Oct 2022 round but gives no figure; Dealroom range $500M-1B is an estimate. Inman says $40M Series B brought total to $222M vs recorded $182M; Multiples.vc says $207M. (https://www.inman.com/2022/10/18/rent-to-own-startup-landis-raises-40m-from-google-jay-z-and-nar/)"
   - "note: Crowdfund Insider labels the Oct 2022 $40M round Series B. (https://www.crowdfundinsider.com/2022/10/197587-landis-rent-to-own-proptech-raises-40-million-series-b/)"
+  - "alt: total_raised_usd_m = 182 (https://globalventuring.com/corporate/landis-houses-165m-in-series-a-funding)"
+  - "note: TechCrunch states $222M in equity and debt raised to date as of 2022-10-18; later raises unknown. (https://techcrunch.com/2022/10/18/landis-grabs-40m-to-turn-renters-into-homeowners) (2026-12-02 max-enrich)"
+  - "note: Existing 'Other 2022-10-18 $40M' (The Real Deal, news.google.com URL) is the Series B led by GV (TechCrunch); converted to Series B, no duplicate. Series A: TechCrunch says $165M is debt plus Series A equity combined, split undisclosed; Sequoia recorded as lead (was in investors). (https://techcrunch.com/2021/07/27/sequoia-jay-z-will-smith-back-landis-165m-debt-equity-round-toward-making-homeownership-accessible-to-everyone) (2026-12-02 max-enrich)"
+  - "note: unconfirmed round: Other 2019-08 $15M (Forbes) - no page found; search surfaced only a $2M seed in 2018 (Fintech Global, now recorded). Left as is. (https://fintech.global/2018/10/10/landis-bags-2m-in-a-seed-round-led-by-signia/) (2026-12-02 max-enrich)"
+  - "note: no public source found for: valuation, careers, headcount (landis.com homepage links no careers page) (2026-12-02 max-enrich)"
 field_sources:
   description: landis-com
   founded: global-venturing
-  total_raised_usd_m: global-venturing
+  total_raised_usd_m: techcrunch-2022-10
   hq: inman
   links.x: landis-com
   links.linkedin: landis-com
@@ -58,25 +63,32 @@ people:
     source: inman
     confidence: medium
 rounds:
-  - round: Other
+  - round: Series B
     date: 2022-10-18
     amount_usd_m: 40
-    leads: []
-    investors: []
-    source: the-real-deal-2022-10
+    leads:
+      - gv
+    investors:
+      - sequoia-capital
+      - arrive
+      - second-century-ventures
+      - operator-partners
+      - signia-venture-partners
+      - team-builder-ventures
+    source: techcrunch-2022-10
     confidence: medium
   - round: Series A
     date: 2021-07-27
     amount_usd_m: 165
-    leads: []
+    leads:
+      - sequoia-capital
     investors:
       - jay-z
       - will-smith
-      - sequoia-capital
       - arrive
       - dreamers-vc
       - signia-venture-partners
-    source: bloomberg-2021-07
+    source: techcrunch-2021-07
     confidence: medium
   - round: Other
     date: 2019-08-24
@@ -85,6 +97,32 @@ rounds:
     investors: []
     source: forbes-2019-08
     confidence: medium
+  - round: Seed
+    date: 2018-10-10
+    amount_usd_m: 2
+    leads:
+      - signia-venture-partners
+    investors:
+      - red-swan-ventures
+      - graph-ventures
+      - radical-ventures
+      - kima-ventures
+      - joel-peterson
+    source: fintech-global-2018-10
+    confidence: medium
+press:
+  - date: 2022-10-18
+    headline: Landis grabs $40M to turn renters into homeowners
+    outlet: TechCrunch
+    url: https://techcrunch.com/2022/10/18/landis-grabs-40m-to-turn-renters-into-homeowners
+    type: news
+    retrieved: 2026-12-02
+  - date: 2021-07-27
+    headline: Sequoia, Jay-Z, Will Smith back Landis' $165M debt, equity round toward making homeownership accessible to everyone
+    outlet: TechCrunch
+    url: https://techcrunch.com/2021/07/27/sequoia-jay-z-will-smith-back-landis-165m-debt-equity-round-toward-making-homeownership-accessible-to-everyone
+    type: news
+    retrieved: 2026-12-02
 sources:
   landis-com:
     url: https://www.landis.com/
@@ -99,20 +137,27 @@ sources:
     kind: press
     published: 2019-08-24
     retrieved: 2026-11-18
-  bloomberg-2021-07:
-    url: https://news.google.com/rss/articles/CBMitAFBVV95cUxQdnlsRVZIWTZXN1A2SXpXRGJWbkRadVk2MU9JQ1NZQThqWHVvVHBlOWRvV2RwdjZKX09rRjRPQ1hkbEtFNWZDcUNzNzVuOUdhQ0F1U2xZa1BMcFBHRXN4eU9udTlUNGdLVklWdnQ5TWtmSEtUTTBPelJvUlNfVWpBTndFRGgyMWVqc0x1dGxsWEE3azdxaklHQkZoa2FzSndxaVlnUUlvOTBXbjVmU05zakwtYkY?oc=5
-    title: Jay-Z and Will Smith Back Rent-to-Own Firm in $165 Million Round
-    publisher: Bloomberg
-    kind: press
-    published: 2021-07-27
-    retrieved: 2026-11-18
-  the-real-deal-2022-10:
-    url: https://news.google.com/rss/articles/CBMipAFBVV95cUxQd0pzSWFva1VZcVAwSHZsaF9MV2RvdGk4aG9IMHpZdHNCVlJVd1M2Z1d1OVlRdmtWblBwb2xRZXZRclhJYkFXZXB4b2UzVUJ6Sjlua05WdHVQUEhTYngwbFRZU1M0WDdZYjZEdTZSZXc0Z1htYm9iRVBMNXJOemUtRURjSjNIWHBtd0U3YWtESTZvdkYxYk9OV3MwZGRGeUxaRk81NA?oc=5
-    title: Jay-Z, Google-backed rent-to-own startup Landis raises $40M
-    publisher: The Real Deal
+  techcrunch-2022-10:
+    url: https://techcrunch.com/2022/10/18/landis-grabs-40m-to-turn-renters-into-homeowners
+    title: Landis grabs $40M to turn renters into homeowners
+    publisher: TechCrunch
     kind: press
     published: 2022-10-18
-    retrieved: 2026-11-18
+    retrieved: 2026-12-02
+  techcrunch-2021-07:
+    url: https://techcrunch.com/2021/07/27/sequoia-jay-z-will-smith-back-landis-165m-debt-equity-round-toward-making-homeownership-accessible-to-everyone
+    title: Sequoia, Jay-Z, Will Smith back Landis' $165M debt, equity round toward making homeownership accessible to everyone
+    publisher: TechCrunch
+    kind: press
+    published: 2021-07-27
+    retrieved: 2026-12-02
+  fintech-global-2018-10:
+    url: https://fintech.global/2018/10/10/landis-bags-2m-in-a-seed-round-led-by-signia/
+    title: Landis bags $2m in a seed round led by Signia
+    publisher: Fintech Global
+    kind: press
+    published: 2018-10-10
+    retrieved: 2026-12-02
   global-venturing:
     url: https://globalventuring.com/corporate/landis-houses-165m-in-series-a-funding
     title: https://globalventuring.com/corporate/landis-houses-165m-in-series-a-funding

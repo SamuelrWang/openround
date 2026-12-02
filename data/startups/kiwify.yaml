@@ -22,6 +22,7 @@ total_raised_usd_m: 34.41
 links:
   website: https://kiwify.com.br/
   linkedin: https://www.linkedin.com/company/kiwify/
+  youtube: https://www.youtube.com/c/KiwifyBrasil
 last_verified: 2026-11-17
 source: kiwify-com-br
 confidence: high
@@ -33,7 +34,11 @@ review:
   - needs description
   - "note: YC page founded 2020; current record uses 2021 from W21 batch. No funding amounts on YC page; none found in Google News RSS. (https://www.ycombinator.com/companies/kiwify)"
   - "note: CB Insights: 34.41M over 3 rounds, latest Series A-II 25.95M Feb 2025 with Itau. Finsiders headline: R$150M FIDC raise (body not seen). Prospeo modeled valuation 611.4M not used (estimate). (https://finsidersbrasil.com.br/conteudo-de-marca/kiwify-conclui-nova-rodada-de-captacao-de-r-150-milhoes-com-seu-fidc)"
+  - "note: Finsiders Brasil 2025-02-26 (branded content by Kiwify) describes a R$150M FIDC (receivables fund) after a R$50M first FIDC in late 2024, coordinated by Itau BBA; no USD figure and not an equity round, so no round recorded and the page is not used as press. (https://finsidersbrasil.com.br/conteudo-de-marca/kiwify-conclui-nova-rodada-de-captacao-de-r-150-milhoes-com-seu-fidc) (2026-12-02 max-enrich)"
+  - "note: no public source found for: equity rounds, valuation. CB Insights shows Series A-II / $34.41M total, not opened. (2026-12-02 max-enrich)"
+  - "note: no public source found for: x, careers (kiwify.com.br homepage links neither) (2026-12-02 max-enrich)"
 field_sources:
+  links.youtube: kiwify-com-br
   founded: y-combinator
   hq: y-combinator
   description: y-combinator
@@ -50,6 +55,15 @@ people:
     founder: true
     source: y-combinator
     confidence: medium
+rounds:
+  - round: Other
+    date: 2021-02-25
+    amount_usd_m: 0.125
+    leads: []
+    investors:
+      - y-combinator
+    source: suno-2021-02
+    confidence: medium
 programs:
   - program: y-combinator
     batch: W21
@@ -61,7 +75,25 @@ headcount:
     count: 200
     source: y-combinator
     confidence: high
+  - date: 2025-02-26
+    count: 225
+    source: finsiders-2025-02
+    confidence: medium
 sources:
+  suno-2021-02:
+    url: https://www.suno.com.br/noticias/kiwifi-recebe-investimento-combinator/amp/
+    title: Startup brasileira Kiwify recebe investimento da aceleradora Y Combinator
+    publisher: Suno Notícias
+    kind: press
+    published: 2021-02-25
+    retrieved: 2026-12-02
+  finsiders-2025-02:
+    url: https://finsidersbrasil.com.br/conteudo-de-marca/kiwify-conclui-nova-rodada-de-captacao-de-r-150-milhoes-com-seu-fidc
+    title: Kiwify conclui nova rodada de captação de R$ 150 milhões com seu FIDC
+    publisher: Finsiders Brasil (sponsored by Kiwify)
+    kind: press
+    published: 2025-02-26
+    retrieved: 2026-12-02
   kiwify-com-br:
     url: https://kiwify.com.br/
     title: Kiwify — one-liner source

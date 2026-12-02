@@ -23,6 +23,7 @@ links:
   website: https://keebo.ai/
   linkedin: https://www.linkedin.com/company/keebo-inc/
   x: https://twitter.com/keeboinc
+  careers: https://keebo.ai/careers/
 last_verified: 2026-11-17
 source: keebo-ai
 confidence: high
@@ -38,10 +39,15 @@ review:
   - "note: keebo.ai/about names only Barzan Mozafari as co-founder; no HQ or founded year. (https://keebo.ai/about/)"
   - "note: $15M is cumulative total after $10.5M Series A led by True Ventures with Neotribe, Pear, 406 Ventures, Uncorrelated Ventures. (https://www.406ventures.com/?p=403)"
   - "note: Dealroom/CB Insights founded year not clear; others list Palo Alto. (https://dealroom.co/companies/keebo/)"
+  - "note: Removed existing 'Other 2022-10-20 $15M' round: the 406 Ventures page states about $15M total raised since inception including the Series A, so it was a cumulative total, not a separate round (merged into the Series A, participants from that page). (https://www.406ventures.com/?p=403) (2026-12-02 max-enrich)"
+  - "note: Series A participants (Neotribe, Pear, 406 Ventures, Uncorrelated Ventures) from the 406 Ventures page; round amount and date from VentureBeat. (https://www.406ventures.com/?p=403)"
+  - "note: no public source found for: valuation (2026-12-02 max-enrich)"
+  - "note: no public source found for: headcount (aggregators give ~36/~50 but no opened page states a count) (2026-12-02 max-enrich)"
 field_sources:
   description: keebo
   links.linkedin: keebo
-  total_raised_usd_m: venturebeat-2022-10
+  links.careers: keebo-ai
+  total_raised_usd_m: 406ventures-2022-10
   hq: purpose-jobs
   links.x: keebo-ai
   founded: dealroom
@@ -57,21 +63,25 @@ people:
     source: pr-newswire
     confidence: medium
 rounds:
-  - round: Other
-    date: 2022-10-20
-    amount_usd_m: 15
-    leads: []
-    investors: []
-    source: pr-newswire-2022-10
-    confidence: medium
   - round: Series A
     date: 2022-10-18
     amount_usd_m: 10.5
     leads:
       - true-ventures
-    investors: []
+    investors:
+      - neotribe
+      - pear-vc
+      - 406-ventures
+      - uncorrelated-ventures
     source: venturebeat-2022-10
     confidence: medium
+press:
+  - date: 2022-10-18
+    headline: Keebo optimizes data warehouses with automated 'learning' platform, raises $10.5M
+    outlet: VentureBeat
+    url: https://venturebeat.com/data-infrastructure/keebo-ai-optimizes-data-warehouses-with-automated-learning-platform-raises-10-5m
+    type: news
+    retrieved: 2026-12-02
 sources:
   keebo-ai:
     url: https://keebo.ai/
@@ -85,13 +95,13 @@ sources:
     publisher: Keebo
     kind: company
     retrieved: 2026-11-18
-  pr-newswire-2022-10:
-    url: https://news.google.com/rss/articles/CMi8gFBVV95cUxQUHFwTUdlS2oteUdVdWJMZWtOWnBtRVhPVTUxTUhlSnowOHdVUnhUYy0zTG95cE9YcnJtOG9YeEhyOGVoMkFURG1hZGwxRy15djdMRnhkWFRSdjAzRk15aE9LLXByNEpxVTlBMXp4NkZyMTRtZTdHT3hPa0wyQjUzQXlPQWgwb2k2YlhEVk5nOUJnQUJmUENvLW1qSEpmeFZMZFFnZFBiTjNpcHdTZ1U4VEJmVlNZWXUwZ1Rmd2JiWUVQbnBuLUdxdXc2OVZ5N0M5UmRjT1RZQWVjNFczbjhfYjdYMjh1OGNWV291Mi11SVpKQQ?oc=5
+  406ventures-2022-10:
+    url: https://www.406ventures.com/?p=403
     title: Keebo Raises $15 Million; Launches Automated Warehouse Optimization to Reduce Cloud Data Warehousing Costs
-    publisher: PR Newswire
+    publisher: 406 Ventures
     kind: press
     published: 2022-10-20
-    retrieved: 2026-11-18
+    retrieved: 2026-12-02
   venturebeat-2022-10:
     url: https://venturebeat.com/data-infrastructure/keebo-ai-optimizes-data-warehouses-with-automated-learning-platform-raises-10-5m
     title: https://venturebeat.com/data-infrastructure/keebo-ai-optimizes-data-warehouses-with-automated-learning-platform-raises-10-5m
