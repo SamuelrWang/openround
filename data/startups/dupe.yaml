@@ -23,6 +23,7 @@ total_raised_usd_m: 5.5
 links:
   website: https://dupe.com/
   x: https://x.com/dupedotcom
+  github: https://github.com/dupe-com
 last_verified: 2026-11-17
 source: dupe-com
 confidence: high
@@ -40,10 +41,15 @@ review:
   - "note: Second seed round, date May 1 2024 per search summary; amount not stated (https://www.cbinsights.com/company/carrot-2/financials)"
   - "note: Founded year via search snippet 2021; CB Insights says 2020 and Scotch Plains NJ (as Carrot). (https://www.cbinsights.com/company/carrot-2/people)"
   - "note: Amounts for the Seed 2024-05 and Seed 2021-11-15 rounds not stated in any source found (CB Insights, Caplight, M13 pages give none). Total $5.5M confirmed by CB Insights and Caplight. (https://www.caplight.com/company/dupecom)"
+  - "note: Duplicate round: existing 'Seed 2021-11-15 M13' (Caplight) is the same seed as TechCrunch 2021-09-28 ($5.5M, Carrot, now Dupe); replaced by one round dated 2021-09-28 with the TechCrunch investor list; TechCrunch names no lead. CB Insights also lists seed 2021-09-28. (https://techcrunch.com/?p=2209027)"
+  - "note: Dupe was formerly Carrot (founders Bobby Ghoshal, Ramin Bozorgzadeh match). (https://techcrunch.com/?p=2209027)"
+  - "note: Existing Seed 2024-05 (Detroit Venture Partners) rests on CB Insights only (page 403 on retry); no amount on any page opened. Total $5.5M matches the 2021 seed amount, so the 2024 round may carry no new money; unverified. (https://www.cbinsights.com/company/carrot-2/financials)"
+  - "note: no public source found for: 2024-05 round amount; lead of 2021 seed; linkedin, careers, headcount (fastcompany.com article returned 403) (2026-12-02 max-enrich)"
 field_sources:
   description: dupe
   hq: dupe
   links.x: dupe
+  links.github: dupe-com
   founded: cb-insights
   total_raised_usd_m: cb-insights-2
   valuation_usd_m: premier-alternatives
@@ -67,13 +73,36 @@ rounds:
     source: cb-insights-2
     confidence: medium
   - round: Seed
-    date: 2021-11-15
+    date: 2021-09-28
+    amount_usd_m: 5.5
     leads: []
     investors:
+      - kindred-ventures
       - m13
-    source: caplight
-    confidence: medium
+      - abstract-ventures
+      - designer-fund
+      - combine
+      - paris-hilton
+      - scott-belsky
+      - riverpark-ventures
+      - nextview-ventures
+    source: techcrunch-2021-09
+    confidence: high
+press:
+  - date: 2024-04-03
+    headline: What a new dupe-hunting site says about the industry's relationship with knockoffs
+    outlet: Business of Home
+    url: https://businessofhome.com/articles/furniture-dupes-kim-kardashian-donald-judd-knockoffs
+    type: feature
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2021-09:
+    url: https://techcrunch.com/?p=2209027
+    title: Carrot, a plug-in that automatically categorizes what you've added to your cart, raises $5.5 million
+    publisher: TechCrunch
+    kind: press
+    published: 2021-09-28
+    retrieved: 2026-12-02
   dupe-com:
     url: https://dupe.com/
     title: Dupe — one-liner source

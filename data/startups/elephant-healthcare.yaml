@@ -38,6 +38,9 @@ review:
   - "note: Headline says GBP 10M; page lists round value USD 13.64m (aggregator conversion). Page does not mention London or ElephantOS; matched to this company by date (2021-01-14) and overlap with recorded investors (General Catalyst, Speedinvest, LocalGlobe). Seedcamp not named on this page. (https://nordic9.com/news/elephant-healthcare-in-a-10-million-series-a-round/)"
   - "note: Total funding conflicts: Seedtable $13.64M, Briter $14.0M, Nordic9 $14.02M. CB Insights used. No valuation stated anywhere (Dealroom range only). (https://nordic9.com/companies/elephant-healthcare)"
   - "note: No X link on company homepage; only LinkedIn (already recorded). (https://elephant.healthcare/)"
+  - "note: Series A re-checked: Nordic9 headline GBP 10M, page lists USD 13.64m (aggregator conversion); names no lead; Seedcamp (investor in yaml) not named on this page. Bouncewatch/CB Insights alternatives (Series A led by LocalGlobe, $10.1M Dec 2020) seen only as search snippets, not opened. (https://nordic9.com/news/elephant-healthcare-in-a-10-million-series-a-round/)"
+  - "note: Bahbak Miremadi described as co-founder and CEO of Elephant (Oxford podcast). (https://podcasts.ox.ac.uk/bahbak-miremadi-and-elephant-health)"
+  - "note: no public source found for: valuation, x, careers, headcount (elephant.healthcare homepage links only LinkedIn; Insights pages undated) (2026-12-02 max-enrich)"
 field_sources:
   description: elephant-healthcare
   links.linkedin: elephant-healthcare
@@ -46,9 +49,9 @@ field_sources:
   total_raised_usd_m: cb-insights-2
 people:
   - person: bahbak-miremadi
-    role: Founder
+    role: Co-founder and CEO
     founder: true
-    source: marketscreener
+    source: oxford-podcasts
     confidence: medium
 rounds:
   - round: Series A
@@ -67,7 +70,26 @@ rounds:
     source: nordic9-2021-01
     confidence: medium
     amount_usd_m: 13.64
+press:
+  - date: "2024"
+    headline: Bahbak Miremadi and Elephant Health
+    outlet: University of Oxford Podcasts
+    url: https://podcasts.ox.ac.uk/bahbak-miremadi-and-elephant-health
+    type: podcast
+    retrieved: 2026-12-02
+  - date: 2021-01-14
+    headline: Elephant Healthcare in a £10 million series A round.
+    outlet: Nordic 9
+    url: https://nordic9.com/news/elephant-healthcare-in-a-10-million-series-a-round/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  oxford-podcasts:
+    url: https://podcasts.ox.ac.uk/bahbak-miremadi-and-elephant-health
+    title: Bahbak Miremadi and Elephant Health
+    publisher: University of Oxford Podcasts
+    kind: press
+    retrieved: 2026-12-02
   elephant-healthcare:
     url: https://elephant.healthcare/
     title: Elephant Healthcare — one-liner source

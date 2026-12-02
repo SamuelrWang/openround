@@ -23,6 +23,7 @@ links:
   website: https://www.enter.de/
   careers: https://www.enter.de/karriere
   linkedin: https://www.linkedin.com/company/enternow
+  youtube: https://www.youtube.com/@enter-now/featured
 ats:
   type: personio
   board: baupal-gmbh.jobs.personio.de
@@ -47,11 +48,17 @@ review:
   - "note: Company says over EUR 40M raised since 2020 (EUR). (https://www.startbase.de/news/enter-erhaelt-20-millionen-euro-in-series-b/)"
   - "note: Press states EUR 20M. (https://tech.eu/2025/06/24/enter-lands-eur20m-to-green-european-homes/)"
   - "note: Footer socials: Instagram, LinkedIn, Facebook, YouTube; no X link. (https://www.enter.de)"
+  - "alt: Series B 2025-06-24 leads = coatue, target-global, noa, partech, foundamental (CB Insights, https://www.cbinsights.com/company/baupal/financials); Tech.eu says lead not specified, so they are recorded as investors (returning investors Coatue, Target Global, noa, Partech, Foundamental; new investor SE Ventures)."
+  - "note: Series B amount: Tech.eu states EUR 20M and no USD figure; amount_usd_m 23.22 kept from CB Insights (rule: keep USD from a database when the primary has none). Tech.eu: EUR 40M total since 2020; no valuation found; total raised in USD not stated. (https://tech.eu/2025/06/24/enter-lands-eur20m-to-green-european-homes/)"
+  - "note: Series A 2023-04-21 EUR 19.4M led by Target Global per TechCrunch; page gives no USD figure, amount omitted. (https://techcrunch.com/2023/04/21/home-energy-assessment-startup-enter-raises-e19-4m-series-a-to-expand-in-germany-and-beyond)"
+  - "note: TechCrunch names Justus Menten and Max Schroeren as co-founders and managing directors. (https://techcrunch.com/2023/04/21/home-energy-assessment-startup-enter-raises-e19-4m-series-a-to-expand-in-germany-and-beyond)"
+  - "note: no public source found for: valuation, x, headcount; enter.de/presse items (Handelsblatt, Tagesspiegel, FAZ etc.) could not be opened (403/blocked) (2026-12-02 max-enrich)"
 field_sources:
   description: enter-de
   hq: enter-de
   links.careers: enter-de
   links.linkedin: enter-de
+  links.youtube: enter-de
   founded: techcrunch
   total_raised_usd_m: cb-insights
 people:
@@ -73,16 +80,16 @@ people:
 rounds:
   - round: Series B
     date: 2025-06-24
-    leads:
+    leads: []
+    investors:
       - coatue
       - target-global
       - noa
       - partech
       - foundamental
-    investors:
       - se-ventures
-    source: cb-insights
-    confidence: medium
+    source: tech-eu-2025-06
+    confidence: high
     amount_usd_m: 23.22
   - round: Series A
     date: 2023-04-21
@@ -94,8 +101,22 @@ rounds:
       - a-o-proptech
       - partech
     source: techcrunch
-    confidence: medium
+    confidence: high
+press:
+  - date: 2023-04-21
+    headline: Home energy assessment startup Enter raises €19.4M Series A to expand in Germany and beyond
+    outlet: TechCrunch
+    url: https://techcrunch.com/2023/04/21/home-energy-assessment-startup-enter-raises-e19-4m-series-a-to-expand-in-germany-and-beyond
+    type: news
+    retrieved: 2026-12-02
 sources:
+  tech-eu-2025-06:
+    url: https://tech.eu/2025/06/24/enter-lands-eur20m-to-green-european-homes/
+    title: Enter lands €20M to green European homes
+    publisher: Tech.eu
+    kind: press
+    published: 2025-06-24
+    retrieved: 2026-12-02
   enter-de:
     url: https://www.enter.de/
     title: Enter — one-liner source

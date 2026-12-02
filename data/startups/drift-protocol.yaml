@@ -38,6 +38,12 @@ review:
   - "note: Some sources also name Chris Heaney as co-founder. Cindy Leow stepped down Sept 2026; exchange now Velocity after an exploit. (https://solanacompass.com/learn/Unlayered/building-binance-on-chain-cindy-leow-chris-heaney-drift-protocol)"
   - "note: No point valuation. Dealroom range $100-250M (2024); StartupHub model estimate $721.4M (29% confidence); neither recorded. (https://dealroom.co/companies/drift1/)"
   - "note: HQ conflict: CB Insights Singapore, Caplight Sydney, Dealroom South Korea. (https://www.cbinsights.com/company/drift-protocol)"
+  - "note: Duplicate rounds merged: 'Other 2024-09-19 $25M' (Fortune google-news url, unusable) removed; it is the same round as Series B 2024-09-19 $25M (Fortune kept as source; Drift post https://drift.trade/updates/drift-raises-25m-in-series-b-funding-led-by-multicoin confirms $25M led by Multicoin, total $52.5M). (https://drift.trade/updates/drift-raises-25m-in-series-b-funding-led-by-multicoin)"
+  - "note: Seed round re-sourced: old source https://cypherhunter.com/en/e/drift-protocol-raised-funding-2024-09-19 is a 2024-09-19 page, not the 2021 seed; now Decrypt 2021-10-26. (https://decrypt.co/84439/solana-based-perpetual-swaps-exchange-drift-raises-3-8m)"
+  - "note: Maelstrom is named for Series B by SiliconANGLE, not by the Drift post or Fortune. (https://siliconangle.com/?p=671212)"
+  - "note: 'Jump Capital' in the Decrypt seed article matched by exact name to investor jump-capital (Chicago VC); may be a different crypto-trading Jump entity, unverified. (https://decrypt.co/84439/solana-based-perpetual-swaps-exchange-drift-raises-3-8m)"
+  - "note: Exchange rebranded to Velocity DEX after April 2026 exploit per The Defiant (undated page, not staged as press). (https://thedefiant.io/news/defi/drift-protocol-rebrands-to-velocity-dex-ahead-of-relaunch)"
+  - "note: no public source found for: valuation, careers, headcount (2026-12-02 max-enrich)"
 field_sources:
   links.website: app-drift-trade
   total_raised_usd_m: crowdfund-insider
@@ -58,13 +64,6 @@ people:
     source: solana-compass-2
     confidence: medium
 rounds:
-  - round: Other
-    date: 2024-09-19
-    amount_usd_m: 25
-    leads: []
-    investors: []
-    source: fortune-2024-09
-    confidence: medium
   - round: Series B
     date: 2024-09-19
     amount_usd_m: 25
@@ -77,27 +76,64 @@ rounds:
       - primitive-ventures
     source: fortune
     confidence: medium
+  - round: Series A
+    date: 2023-05-22
+    amount_usd_m: 23.5
+    leads:
+      - polychain-capital
+    investors:
+      - anatoly-yakovenko
+      - raj-gokal
+      - ethereal-ventures
+      - folius-ventures
+    source: drift-series-a
+    confidence: high
   - round: Seed
     date: 2021-10-26
     amount_usd_m: 3.8
     leads:
       - multicoin-capital
-    investors: []
-    source: cypher-hunter-2021-10
+    investors:
+      - alameda-research
+      - qcp
+      - robot-ventures
+      - jump-capital
+      - not3lau
+    source: decrypt-2021-10
     confidence: medium
+press:
+  - date: 2025-12-04
+    headline: Solana's Drift Launches v3, With 10x Faster Trades
+    outlet: CoinDesk (via Yahoo Finance)
+    url: https://finance.yahoo.com/news/solana-drift-launches-v3-10x-120000031.html
+    type: news
+    retrieved: 2026-12-02
+  - date: 2024-01-23
+    headline: Solana protocol Drift announces points reward program ahead of token launch
+    outlet: The Block
+    url: https://www.theblock.co/post/274007/solana-protocol-drift-points-token
+    type: news
+    retrieved: 2026-12-02
 sources:
+  drift-series-a:
+    url: https://drift.trade/updates/drifts-series-a-announcement
+    title: Drift's Series A announcement
+    publisher: Drift
+    kind: company
+    published: 2023-05-22
+    retrieved: 2026-12-02
+  decrypt-2021-10:
+    url: https://decrypt.co/84439/solana-based-perpetual-swaps-exchange-drift-raises-3-8m
+    title: Solana-based Perpetual Swaps Exchange Drift Raises $3.8M
+    publisher: Decrypt
+    kind: press
+    published: 2021-10-26
+    retrieved: 2026-12-02
   app-drift-trade:
     url: https://app.drift.trade/
     title: Drift Protocol — one-liner source
     publisher: app.drift.trade
     kind: company
-    retrieved: 2026-11-18
-  fortune-2024-09:
-    url: https://news.google.com/rss/articles/CBMijgFBVV95cUxOVHdNMU11UFVGNEdBQlBXY1pYbUtnZ0lUdk1iU0FtSnN5Z2lVQVpqVFJPbFRoWHhSOUQ1Q0gtRjNFdGV0R3BYeEtpbDJEV0taYmxERWRxYy00S09lSF9uam1NWE1yN2VYQVBwbDQ1NWdiZFdmd0Z2d0dDSnpPcnRZUUxZR202ZG1yOUFB?oc=5
-    title: "Exclusive: Female-led Drift raises $25 million to expand Solana exchange and become 'Robinhood of crypto'"
-    publisher: Fortune
-    kind: press
-    published: 2024-09-19
     retrieved: 2026-11-18
   crowdfund-insider:
     url: https://www.crowdfundinsider.com/2024/09/230282-defi-platform-drift-secures-25m-to-expand-services-on-solana/
@@ -116,13 +152,6 @@ sources:
     title: https://solanacompass.com/projects/Drift
     publisher: Solana Compass
     kind: database
-    retrieved: 2026-11-18
-  cypher-hunter-2021-10:
-    url: https://cypherhunter.com/en/e/drift-protocol-raised-funding-2024-09-19
-    title: Drift Protocol funding
-    publisher: Cypher Hunter
-    kind: database
-    published: 2021-10
     retrieved: 2026-11-18
   solana-compass-2:
     url: https://solanacompass.com/news/drift-co-founder-cindy-leow-steps-down-hands-rebuilt-velocity-exchange-to-new-team

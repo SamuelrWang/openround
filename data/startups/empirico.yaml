@@ -22,6 +22,7 @@ total_raised_usd_m: 74.77
 links:
   website: https://www.empiri.co/
   linkedin: https://www.linkedin.com/company/empiricoinc/
+  careers: https://www.empiri.co/careers/
 last_verified: 2026-11-17
 source: empiri-co
 confidence: high
@@ -39,33 +40,44 @@ review:
   - "note: Founded 2017 per search snippet summary; also San Diego HQ. (https://www.bioworld.com/articles/432276-empirico-scores-660m-deal-with-ionis-and-lands-a-series-a-2-fundraiser)"
   - "note: BioWorld (c.2019) quotes Gottesman as CEO; current role unconfirmed. Same article: founded late 2017, started in earnest early 2018. (https://www.bioworld.com/articles/432276-empirico-scores-660m-deal-with-ionis-and-lands-a-series-a-2-fundraiser)"
   - "note: Total conflict: sp-edge $91.7M, Seedtable $29.5M; no valuation found (Dealroom range only). (https://sp-edge.com/companies/701064)"
+  - "note: Series A-2 (2020-01-10): Global Venturing says Ionis invested $10m to lead a $17m series A-2 round; existing round re-sourced from the Xconomy 2018-11 url (which did not state it) and given Ionis as lead, date 2020-01 to 2020-01-10. Xconomy (cert error, not opened) and BioWorld headline ($12.5M, 403) conflict on amount. (https://globalventuring.com/blog/2020/01/10/empirico-executes-17m-series-a-2-round)"
+  - "note: 2018-11 Series A $12.5M co-led by DCVC Bio and Neotribe is mentioned as a prior round in the 2020 Global Venturing article; no 2018 announcement page opened; round re-sourced to that article. Caplight (search snippet only) lists $13M with ARCH. (https://globalventuring.com/blog/2020/01/10/empirico-executes-17m-series-a-2-round)"
+  - "note: CB Insights/Dealroom/VC Backed (search snippets, not opened) list a Series B of ~$45.2M dated 2023-03-20 (DCVC); no page opened states it, not recorded. (https://www.cbinsights.com/company/empirico)"
+  - "note: Founders Shannon Bruse, Brian Cajes and Omri Gottesman per company our-company page; Gottesman role updated to CEO and President (founder). (https://www.empiri.co/our-company/)"
+  - "note: no public source found for: valuation, x, headcount (careers URL returns Cloudflare 403 to scripted fetches but is linked from the homepage) (2026-12-02 max-enrich)"
 field_sources:
   description: empiri-co
   hq: empirico
   links.linkedin: empiri-co
+  links.careers: empiri-co
   founded: cb-insights
   total_raised_usd_m: cb-insights-2
 people:
   - person: brian-cajes
-    role: Co-founder and Head of Data Platforms and Engineering
+    role: SVP, Head of Data Platforms and Engineering
     founder: true
-    source: the-org
-    confidence: medium
+    source: empirico
+    confidence: high
   - person: omri-gottesman
-    role: CEO
-    founder: false
-    source: bioworld
-    confidence: medium
+    role: Chief Executive Officer and President
+    founder: true
+    source: empirico
+    confidence: high
+  - person: shannon-bruse
+    role: SVP, Head of Target Discovery and Biology
+    founder: true
+    source: empirico
+    confidence: high
 rounds:
   - round: Series A
-    date: 2020-01
+    date: 2020-01-10
     amount_usd_m: 17
-    leads: []
-    investors:
+    leads:
       - ionis-pharmaceuticals
+    investors:
       - dcvc-bio
       - neotribe-ventures
-    source: xconomy-2018-11
+    source: global-venturing-empirico-2020-01
     confidence: medium
   - round: Series A
     date: 2018-11
@@ -74,9 +86,23 @@ rounds:
       - dcvc-bio
       - neotribe-ventures
     investors: []
-    source: xconomy-2018-11
+    source: global-venturing-empirico-2020-01
     confidence: medium
+press:
+  - date: 2025-10-28
+    headline: GSK and Empirico enter license agreement for clinical-stage, first-in-class oligonucleotide candidate to treat respiratory diseases
+    outlet: Empirico
+    url: https://www.empiri.co/press-releases/gsk-and-empirico-enter-license-agreement-for-clinical-stage-first-in-class-oligonucleotide-candidate-to-treat-respiratory-diseases/
+    type: press
+    retrieved: 2026-12-02
 sources:
+  global-venturing-empirico-2020-01:
+    url: https://globalventuring.com/blog/2020/01/10/empirico-executes-17m-series-a-2-round
+    title: Empirico executes $17m series A-2 round
+    publisher: Global Venturing
+    kind: press
+    published: 2020-01-10
+    retrieved: 2026-12-02
   empiri-co:
     url: https://www.empiri.co/
     title: Empirico — one-liner source
@@ -94,13 +120,6 @@ sources:
     title: https://www.cbinsights.com/company/empirico
     publisher: CB Insights
     kind: database
-    retrieved: 2026-11-18
-  xconomy-2018-11:
-    url: https://legacy.xconomy.com/?p=401964
-    title: Empirico Raises $17M, Inks 3-Year Antisense Collaboration with Ionis
-    publisher: Xconomy
-    kind: press
-    published: 2018-11
     retrieved: 2026-11-18
   the-org:
     url: https://theorg.com/org/empirico-1/org-chart/brian-cajes

@@ -4,7 +4,9 @@ id: drip-capital
 name: Drip Capital
 one_liner: Collateral-free post-shipment trade finance for exporters and importers
 description: |-
-  Drip Capital is a fintech company that provides trade finance and working capital to small and medium exporters, including collateral-free post-shipment financing against trade receivables.
+  Drip Capital is a fintech that provides short-term working capital to small and medium businesses, mainly importers and exporters. It advances up to $2.5 million by buying customers' accounts receivable invoices, and offers accounts payable financing of up to $5 million to help importers extend payment terms with suppliers.
+
+  In September 2024 it raised $113 million, made up of $23 million in equity and $90 million in debt. TechCrunch reported that it serves between 9,000 and 10,000 businesses, about 60% in India and the rest mostly in the U.S., with a small share in Mexico, and that it is profitable.
 category: fintech
 tags:
   - trade-finance
@@ -21,6 +23,7 @@ links:
   website: https://www.dripcapital.com/
   x: https://twitter.com/dripcapital_inc
   linkedin: https://www.linkedin.com/company/dripcapital
+  careers: https://www.dripcapital.com/careers/
 last_verified: 2026-11-17
 source: dripcapital-com
 confidence: high
@@ -50,8 +53,15 @@ review:
   - "alt: Other 2024-09-06 amount = 23 (https://pulse2.com/drip-capital-trade-finance-platform-raises-113-million)"
   - "note: Total mostly debt. Fintech Futures reported ~$525M equity+debt as of Oct 2021; Inc42 $458M+ over 8 rounds; Clay $528.1M. (https://fintechfutures.com/?p=15239974)"
   - "note: No valuation found; Clay says not publicly disclosed. (https://www.clay.com/dossier/drip-capital-funding)"
+  - "note: Duplicate round: Entrepreneur India (2018-06-25) labels the June 2018 raise Series A $15M ('USD 15 Million in equity', Accel, Sequoia India, Wing VC, Y Combinator); same event as existing Other 2018-06-20 $20M (TechCrunch, no label). Kept TechCrunch round, added Y Combinator as investor. (https://india.entrepreneur.com/entrepreneurs/drip-capital-raises-series-a-to-cater-to-smes-in-developing/315669)"
+  - "note: Series B 2019-07-26: $45M+ equity and $55M debt, total funding $100M per Drip Capital release; recorded the $25M Series B only. (https://www.dripcapital.com/en-in/press-releases/us-based-trade-finance-company-drip-capital-raises-$25m-series-b/)"
+  - "note: Existing rounds 2018-06, 2021-10, 2024-09-05 and 2025-10-30 re-verified against opened sources; TechCrunch 2024-09-05 says the CEO declined to disclose a valuation. (https://techcrunch.com/2024/09/05/drip-capital-a-fintech-that-provides-working-capital-to-smbs-picks-up-113m/)"
+  - "note: YC page lists Drip Capital batch Summer 2015, founded 2016, location India, founder/CEO Pushkar Mukewar; leadership page lists Mukewar as CEO and Founder. (https://www.ycombinator.com/companies/drip-capital)"
+  - "note: Headcount 280 = YC page Team Size (company-reported database). (https://www.ycombinator.com/companies/drip-capital)"
+  - "note: no public source found for: more than one press item; outlookindia layoffs article could not be opened (connection refused) (2026-12-02 max-enrich)"
 field_sources:
-  description: dripcapital-post-shipment
+  description: techcrunch-2024-09
+  links.careers: dripcapital-leadership
   founded: y-combinator
   hq: wikipedia
   total_raised_usd_m: cb-insights
@@ -107,6 +117,19 @@ rounds:
       - gc1-holdings
     source: prnewswire-2021-10
     confidence: high
+  - round: Series B
+    date: 2019-07-26
+    amount_usd_m: 25
+    leads:
+      - accel
+    investors:
+      - peak-xv-partners
+      - wing-venture-capital
+      - y-combinator
+      - trusted-insights
+      - gc1-ventures
+    source: drip-capital-series-b
+    confidence: high
   - round: Other
     date: 2018-06-20
     amount_usd_m: 20
@@ -115,9 +138,35 @@ rounds:
       - accel
       - peak-xv-partners
       - wing-venture-capital
+      - y-combinator
     source: techcrunch-2018-06
     confidence: high
+headcount:
+  - date: 2026-12-02
+    count: 280
+    source: y-combinator
+    confidence: medium
+press:
+  - date: 2024-09-05
+    headline: Drip Capital, a fintech that provides working capital to SMBs, picks up $113M
+    outlet: TechCrunch
+    url: https://techcrunch.com/2024/09/05/drip-capital-a-fintech-that-provides-working-capital-to-smbs-picks-up-113m/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  drip-capital-series-b:
+    url: https://www.dripcapital.com/en-in/press-releases/us-based-trade-finance-company-drip-capital-raises-$25m-series-b/
+    title: US-based trade finance company Drip Capital raises $25M Series B
+    publisher: Drip Capital
+    kind: company
+    published: 2019-07-26
+    retrieved: 2026-12-02
+  dripcapital-leadership:
+    url: https://www.dripcapital.com/en-in/leadership/
+    title: Drip Capital leadership
+    publisher: Drip Capital
+    kind: company
+    retrieved: 2026-12-02
   dripcapital-com:
     url: https://www.dripcapital.com/
     title: Drip Capital — one-liner source

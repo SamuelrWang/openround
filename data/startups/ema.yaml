@@ -22,6 +22,8 @@ total_raised_usd_m: 140
 links:
   website: https://www.ema.ai/
   careers: https://www.ema.ai/careers
+  x: https://x.com/Ema_Unlimited
+  linkedin: https://www.linkedin.com/company/ema-unlimited/
 last_verified: 2026-11-17
 source: ema-ai
 confidence: high
@@ -36,18 +38,29 @@ review:
   - "note: Series A conflict: the record has $50M on 2024-08-01 (cumulative Series A per HR Tech snippet); Analytics India Magazine says $36M Series A on 2024-07-31, total capital over $61M, which fits $25M + $36M. Both press at medium confidence, so the existing amount is kept. (https://analyticsindiamag.com/ai-news-updates/ai-startup-ema-raises-36m-launches-persona-builder-for-custom-ai-agents/)"
   - "note: March 2024 $25M launch round (Accel, Section 32, Prosus Ventures co-leads; Wipro Ventures, Venture Highway, AME Cloud, Frontier, Maum, Firebolt) seen in search snippets of Prosus and TechCrunch; the Prosus page did not load and the TechCrunch article was not opened. The existing record keeps it. (https://techcrunch.com/2024/03/05/ema-a-universal-ai-employee-emerges-from-stealth-with-25m)"
   - "note: Search snippet says co-founders Souvik Sen and Swati Trehan; not on the pages opened (about page lists Trehan as COO). HQ not stated on the about page (founded in California; offices Bangalore, London, Canada). (https://www.ema.ai/about)"
+  - "note: Duplicate rounds merged: existing 'Series A 2024-08-01 $50M' (HRTech Series, google-news url) is the Prosus-reported July 2024 extension: Prosus says added US$36M, total raised to date US$61M, so the new money is $36M dated 2024-07-31; round replaced and re-sourced to Prosus. Prosus also gives total Series A US$50M (two tranches). (https://www.prosus.com/news-insights/2024/ema-increases-series-a)"
+  - "note: Series A 2024-03-05 re-sourced to the TechCrunch article (old source was a news.google.com url); page calls it 'this early round' with no series stated (later releases call it Series A); Accel, Section 32 and Prosus Ventures co-led, $25M raised to date. (https://techcrunch.com/2024/03/05/ema-a-universal-ai-employee-emerges-from-stealth-with-25m)"
+  - "note: Series B 2026-09-23: round more than quadruples valuation from the last funding round in 2024; Ema declined to disclose valuation. Total raised $140M confirmed by TechCrunch 2026-09-23. (https://techcrunch.com/2026/09/23/ema-raises-77m-as-ai-starts-eating-into-enterprise-software-and-services/)"
+  - "note: no public source found for: valuation (undisclosed) (2026-12-02 max-enrich)"
 field_sources:
   founded: ema
   total_raised_usd_m: techcrunch
   description: ema
   hq: ema
   links.careers: ema
+  links.x: ema-ai
+  links.linkedin: ema-ai
 people:
   - person: surojit-chatterjee
     role: Founder and CEO
     founder: true
     source: ema
     confidence: high
+  - person: souvik-sen
+    role: Co-founder
+    founder: true
+    source: techcrunch
+    confidence: medium
   - person: swati-trehan
     role: COO
     founder: false
@@ -71,8 +84,8 @@ rounds:
     source: techcrunch
     confidence: high
   - round: Series A
-    date: 2024-08-01
-    amount_usd_m: 50
+    date: 2024-07-31
+    amount_usd_m: 36
     leads:
       - accel
       - s32
@@ -82,21 +95,46 @@ rounds:
       - sozo-ventures
       - wipro-ventures
       - scb-10x
-      - frontier-capital
+      - frontier-ventures
       - colle-capital
-    source: hrtech-series-2024-08
-    confidence: medium
+    source: prosus-ema-2024-07
+    confidence: high
   - round: Series A
     date: 2024-03-05
     amount_usd_m: 25
     leads:
       - accel
-    investors:
+      - s32
       - prosus-ventures
+    investors:
       - wipro-ventures
+      - venture-highway
+      - ame-cloud-ventures
+      - frontier-ventures
+      - maum-group
+      - firebolt-ventures
+      - sheryl-sandberg
+      - dustin-moskovitz
+      - jerry-yang
+      - divesh-makan
+      - david-baszucki
     source: techcrunch-2024-03
     confidence: high
+press:
+  - date: 2026-09-23
+    headline: Ema raises $77M as AI starts eating into enterprise software and services
+    outlet: TechCrunch
+    url: https://techcrunch.com/2026/09/23/ema-raises-77m-as-ai-starts-eating-into-enterprise-software-and-services/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  prosus-ema-2024-07:
+    url: https://www.prosus.com/news-insights/2024/ema-increases-series-a
+    title: Ema increases Series A
+    publisher: Prosus
+    kind: company
+    published: 2024-07-31
+    retrieved: 2026-12-02
   ema-ai:
     url: https://www.ema.ai/
     title: Ema — one-liner source
@@ -116,16 +154,9 @@ sources:
     kind: press
     retrieved: 2026-11-18
   techcrunch-2024-03:
-    url: https://news.google.com/rss/articles/CBMilwFBVV95cUxPX2ZzdHlRS2ttSWsyU09NMF81QjJWb0dRdmlObUJPQks1c3lsczNFOE4zYnlqazZPUEZjMmVKLWdWNmRlSUdvLWtlRk1XV1JUdWcxbzA1UDJ2NDNPUzloUjdpdHVBUUs4UlhJMjJybnNad3Naa2RwUWN5SHdNeVVqd3MzYmxJQ1NRbjMxM0gyMXNFZGlMbkJr?oc=5
-    title: Ema emerges from stealth with $25M
+    url: https://techcrunch.com/2024/03/05/ema-a-universal-ai-employee-emerges-from-stealth-with-25m
+    title: "Ema, a 'Universal AI employee,' emerges from stealth with $25M"
     publisher: TechCrunch
     kind: press
     published: 2024-03-05
-    retrieved: 2026-11-18
-  hrtech-series-2024-08:
-    url: https://news.google.com/rss/articles/CBMixgFBVV95cUxQbXRYR1N0WDVPb1RiRU1PNVhzajNIYWxjUHo4a0ttaHVNdHJBZUREaENCTkQ2QjVpOVpfQWNnakZLNWVUenlMV2tmdG1BQi1FVlFNZzhRUHdhWEg2UjJfV0x4Um90QWJQNnlCWjlPaFhxV2UtUW92M2w4d3M3enNILUt4YXpQZFdla05vUWtqckZWTHF4R1BFNzBScnZWNW8xcmh0ZVZ4WV8xMG8yOWdGRVFFTE11QUtPbi10Z1RkZ0xkOUhobkE?oc=5
-    title: Ema increases its Series A to $50M, led by Accel and Section 32
-    publisher: HRTech Series
-    kind: press
-    published: 2024-08-01
     retrieved: 2026-11-18

@@ -40,6 +40,14 @@ review:
   - "note: Founded year read from a short text snippet on the company page ('2016'). (https://electric.ai/company)"
   - "note: $200M 2026 round rests on a single aggregator page, investors not named; round type unstated (Growth used as placeholder label). (https://www.saasrise.com/deals/electric-raises-200m-from-investors-61f4a8f6-b15a-438c-8056-b06bce0add2d)"
   - "note: Stated as over $200M in March 2022; CB Insights $208.8M. (https://www.cbinsights.com/company/electric-ai/financials)"
+  - "note: Duplicate round: existing 'Other 2020-05-18 $7M' is the Series B extension per TechCrunch; relabelled Series B (not a separate raise). (https://techcrunch.com/2020/05/18/electric-gets-another-7-million-in-funding-from-01-advisors-and-the-slack-fund/)"
+  - "note: Series A 2018-03-29 re-sourced: old source was a news.google.com article url that does not state the round; now Crunchbase News. (https://news.crunchbase.com/news/electric-ai-raises-9-25m-series-grow-chat-driven-support)"
+  - "note: Series B bridge $14.5M (2020-03-10, SiliconANGLE) not previously recorded; TechCrunch 2021-02-23 also states $14.5M March 2020 extension of Series B. (https://siliconangle.com/?p=507360)"
+  - "note: Series D 2022-03-29 kept on TechCrunch source (post valuation $1B); Electric blog calls it Series D-1 with valuation over $1B; lead not stated. (https://electric.ai/blog/electric-secures-20m-in-d-1-funding-round-bringing-valuation-over-1b)"
+  - "note: 2026-08-26 $200M growth round rests on SaasRise aggregator (investors undisclosed, round type 'growth-stage venture round'); no company or press page opened. (https://www.saasrise.com/deals/electric-raises-200m-from-investors-61f4a8f6-b15a-438c-8056-b06bce0add2d)"
+  - "note: Electric blog 2022-03-29 states total funding over $200M. (https://electric.ai/blog/electric-secures-20m-in-d-1-funding-round-bringing-valuation-over-1b)"
+  - "note: Ryan Denehy marked founder per TechCrunch ('Founder Ryan Denehy launched Electric in 2016'); company page lists him only as CEO. Headcount 500 = 'over 500 full-time employees (July 2022)'. (https://techcrunch.com/?p=1772975)"
+  - "alt: links.careers = https://electric.ai/about-electric/careers (https://www.electric.ai/company)"
 field_sources:
   founded: electric
   description: electric-ai
@@ -51,9 +59,19 @@ field_sources:
 people:
   - person: ryan-denehy
     role: CEO
+    founder: true
+    source: techcrunch-2019-01-p
+    confidence: medium
+  - person: yotam-hadass
+    role: Chief Technology Officer
     founder: false
     source: electric
-    confidence: medium
+    confidence: high
+  - person: jamie-coakley
+    role: Chief Operating Officer
+    founder: false
+    source: electric
+    confidence: high
 rounds:
   - round: Growth
     date: 2026-08-26
@@ -90,7 +108,21 @@ rounds:
       - slack-fund
     source: techcrunch-2021-10
     confidence: high
-  - round: Other
+  - round: Series C
+    date: 2021-02-23
+    amount_usd_m: 40
+    leads:
+      - greenspring-associates
+    investors:
+      - bessemer-venture-partners
+      - ggv-capital
+      - 01-advisors
+      - primary-venture-partners
+      - atreides-management
+      - vintage-investment-partners
+    source: techcrunch-2021-02
+    confidence: high
+  - round: Series B
     date: 2020-05-18
     amount_usd_m: 7
     leads: []
@@ -98,6 +130,14 @@ rounds:
       - 01-advisors
       - slack-fund
     source: techcrunch-2020-05
+    confidence: high
+  - round: Series B
+    date: 2020-03-10
+    amount_usd_m: 14.5
+    leads: []
+    investors:
+      - 01-advisors
+    source: siliconangle-2020-03
     confidence: medium
   - round: Series B
     date: 2019-01-23
@@ -110,11 +150,47 @@ rounds:
   - round: Series A
     date: 2018-03-29
     amount_usd_m: 9.25
-    leads: []
-    investors: []
+    leads:
+      - bessemer-venture-partners
+    investors:
+      - bowery-capital
+      - primary-venture-partners
     source: crunchbase-news-2018-03
+    confidence: high
+headcount:
+  - date: 2022-07
+    count: 500
+    source: electric
     confidence: medium
+press:
+  - date: 2019-01-23
+    headline: Electric, the startup that automates IT, raises $25 million from GGV
+    outlet: TechCrunch
+    url: https://techcrunch.com/?p=1772975
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2019-01-p:
+    url: https://techcrunch.com/?p=1772975
+    title: Electric, the startup that automates IT, raises $25 million from GGV
+    publisher: TechCrunch
+    kind: press
+    published: 2019-01-23
+    retrieved: 2026-12-02
+  techcrunch-2021-02:
+    url: https://techcrunch.com/2021/02/23/electric-raises-40m-series-c-to-put-small-business-it-in-the-cloud
+    title: Electric raises $40M Series C to put small business IT in the cloud
+    publisher: TechCrunch
+    kind: press
+    published: 2021-02-23
+    retrieved: 2026-12-02
+  siliconangle-2020-03:
+    url: https://siliconangle.com/?p=507360
+    title: Electric raises $14.5M (Series B bridge)
+    publisher: SiliconANGLE
+    kind: press
+    published: 2020-03-10
+    retrieved: 2026-12-02
   electric-ai:
     url: https://electric.ai/
     title: Electric — one-liner source
@@ -128,8 +204,8 @@ sources:
     kind: company
     retrieved: 2026-11-18
   crunchbase-news-2018-03:
-    url: https://news.google.com/rss/articles/CBMilwFBVV95cUxQSzdPbDkwUmt3bFZhUzVuWDByNk9jV3FuemU0YnhnT2FmTTBkcnNwWURsa1VDd2tvUkpuVVJ2cHVMVG40cEJIanhWTEhYaE9FZGlDYVVTcE40ZEp2VG1VRHpqbEIyOE5yampLZ2pla2U3ZzJDVF9tR0hZcTNuVThKQVhrNFQwTU5VbldSQ0dNVjlDNGFjQ1dB?oc=5
-    title: Electric AI $9.25M Series A
+    url: https://news.crunchbase.com/news/electric-ai-raises-9-25m-series-grow-chat-driven-support
+    title: Electric.ai raises $9.25M Series A
     publisher: Crunchbase News
     kind: press
     published: 2018-03-29
