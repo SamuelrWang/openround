@@ -24,6 +24,7 @@ links:
   website: https://www.gather.town/
   x: https://twitter.com/gather_town
   linkedin: https://www.linkedin.com/company/gathertown/
+  careers: https://job-boards.greenhouse.io/gather
 ats:
   type: greenhouse
   board: gather
@@ -48,7 +49,10 @@ review:
   - "note: CB Insights lists $76M over 4 rounds (https://www.cbinsights.com/company/gather-presence/financials)"
   - "note: YC page lists co-founder Phillip Wang alongside Kumail Jaffer (https://www.ycombinator.com/companies/gather-2)"
   - "note: gather.town header/footer has no social links in fetched content (https://www.gather.town/)"
+  - "note: re-sourced: Series B old source was a news.google.com URL that does not state the round; the Index Ventures post (2021-11-03) confirms co-lead Series B $50M; date set 2021-11-03 per PEI (was 2021-11-04). Series B participants not stated on opened pages. (https://www.indexventures.com/perspectives/building-a-better-metaverse-with-gather/) (2026-12-02 max-enrich)"
+  - "note: no public source found for: total_raised exact (no opened page states a cumulative total); headcount; press (TechCrunch 2021 page blocked, no other dated article opened). (2026-12-02 max-enrich)"
 field_sources:
+  links.careers: gather-town
   founded: y-combinator
   description: y-combinator
   hq: y-combinator
@@ -69,12 +73,27 @@ people:
     confidence: medium
 rounds:
   - round: Series B
-    date: 2021-11-04
+    date: 2021-11-03
     amount_usd_m: 50
-    leads: []
+    leads:
+      - sequoia-capital
+      - index-ventures
     investors: []
-    source: live-design-online
+    source: pei-2021-11
     confidence: medium
+  - round: Series A
+    date: 2021-03-11
+    amount_usd_m: 26
+    leads:
+      - sequoia-capital
+    investors:
+      - index-ventures
+      - yc-continuity
+      - dylan-field
+      - jeff-weiner
+      - kevin-hartz
+    source: techcrunch-2021-03
+    confidence: high
 programs:
   - program: y-combinator
     batch: S19
@@ -82,6 +101,20 @@ programs:
     source: y-combinator
     confidence: high
 sources:
+  pei-2021-11:
+    url: https://www.privateequityinternational.com/sequoia-and-index-ventures-leads-series-b-round-for-gather
+    title: Sequoia and Index Ventures leads Series B round for Gather
+    publisher: Private Equity International
+    kind: press
+    published: 2021-11-03
+    retrieved: 2026-12-02
+  techcrunch-2021-03:
+    url: https://techcrunch.com/?p=2124250
+    title: Sequoia Capital puts millions of dollars into Gather, a virtual HQ platform
+    publisher: TechCrunch
+    kind: press
+    published: 2021-03-11
+    retrieved: 2026-12-02
   gather-town:
     url: https://www.gather.town/
     title: Gather — one-liner source

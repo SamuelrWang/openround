@@ -23,6 +23,7 @@ links:
   website: https://gaiia.com/
   x: https://twitter.com/gaiia_software
   linkedin: https://www.linkedin.com/company/gaiiasoftware/
+  careers: https://ats.rippling.com/en-CA/gaiias-open-positions/jobs
 last_verified: 2026-11-17
 source: gaiia-com
 confidence: high
@@ -36,7 +37,10 @@ review:
   - "note: YC page says founded 2023 although batch is W21; existing record says 2021 from batch. Using YC stated value. (https://www.ycombinator.com/companies/gaiia)"
   - "note: No valuation disclosed in Series B coverage (https://bbcmag.com/gaiia-raises-40-million-series-b-led-by-jmi/)"
   - "note: Series B release says gaiia is headquartered in Montreal (record says Remote per YC) (https://bbcmag.com/gaiia-raises-40-million-series-b-led-by-jmi/)"
+  - "note: re-sourced Series B and Series A from Fiber Broadband Association pages (old sources were news.google.com URLs); Series A date set 2024-06-26 per that page (was 2024-06-27); Seed 2023-10 round added from the gaiia newsroom. (https://fiberbroadband.org/2024/06/26/gaiia-raises-series-a-led-by-inovia-capital-to-revolutionize-customer-experience-for-internet-service-providers/) (2026-12-02 max-enrich)"
+  - "note: total funding 26.2M US$ to date in Jun 2024 (13M seed + 13.2M A); BetaKit May 2026 says nearly 90M CAD; Series B valuation not stated on any page. (https://betakit.com/telecom-software-startup-gaiia-secures-40-million-usd-series-b-round/) (2026-12-02 max-enrich)"
 field_sources:
+  links.careers: gaiia-com
   founded: y-combinator
   description: y-combinator
   hq: y-combinator
@@ -60,16 +64,32 @@ rounds:
     amount_usd_m: 40
     leads:
       - jmi-equity
-    investors: []
-    source: business-wire
-    confidence: high
-  - round: Series A
-    date: 2024-06-27
-    amount_usd_m: 13.2
-    leads: []
-    investors: []
-    source: broadband-breakfast
+    investors:
+      - inovia-capital
+    source: fiberbroadband-2026-05
     confidence: medium
+  - round: Series A
+    date: 2024-06-26
+    amount_usd_m: 13.2
+    leads:
+      - inovia-capital
+    investors:
+      - gtmfund
+      - general-advance
+      - simon-de-baene
+      - manon-brouillette
+      - y-combinator
+    source: fiberbroadband-2024-06
+    confidence: medium
+  - round: Seed
+    date: 2023-10-03
+    amount_usd_m: 13
+    leads: []
+    investors:
+      - y-combinator
+      - kima-ventures
+    source: gaiia-seed-2023-10
+    confidence: high
 programs:
   - program: y-combinator
     batch: W21
@@ -81,7 +101,41 @@ headcount:
     count: 100
     source: y-combinator
     confidence: high
+press:
+  - date: 2026-05-13
+    headline: Gaiia Raises $40 Million Series B To Modernize Telecom Operating Infrastructure
+    outlet: Pulse 2.0
+    url: https://pulse2.com/gaiia-raises-40-million-series-b-to-modernize-telecom-operating-infrastructure/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-05-14
+    headline: gaiia Raises $40M Series B to Expand AI-Native Telecom Platform
+    outlet: Light Reading
+    url: https://www.lightreading.com/finance/gaiia-raises-40-million-series-b-led-by-jmi-equity-to-modernize-the-operating-system-for-communications-service-providers
+    type: news
+    retrieved: 2026-12-02
 sources:
+  fiberbroadband-2026-05:
+    url: https://fiberbroadband.org/2026/05/12/gaiia-raises-40-million-series-b-led-by-jmi-equity-to-modernize-the-operating-system-for-communications-service-providers/
+    title: gaiia Raises $40 Million Series B Led by JMI Equity to Modernize the Operating System for Communications Service Providers
+    publisher: Fiber Broadband Association
+    kind: press
+    published: 2026-05-12
+    retrieved: 2026-12-02
+  fiberbroadband-2024-06:
+    url: https://fiberbroadband.org/2024/06/26/gaiia-raises-series-a-led-by-inovia-capital-to-revolutionize-customer-experience-for-internet-service-providers/
+    title: gaiia Raises Series A Led by Inovia Capital to Revolutionize Customer Experience for Internet Service Providers
+    publisher: Fiber Broadband Association
+    kind: press
+    published: 2024-06-26
+    retrieved: 2026-12-02
+  gaiia-seed-2023-10:
+    url: https://gaiia.com/newsroom/gaiia-secures-13m-seed-round-from-y-combinator-kima-ventures-and-oxio-alumni-to-revolutionize-the-connectivity-industry
+    title: "USD 13M Seed Round: Y Combinator and Kima Ventures"
+    publisher: gaiia
+    kind: company
+    published: 2023-10-03
+    retrieved: 2026-12-02
   gaiia-com:
     url: https://gaiia.com/
     title: gaiia — one-liner source
