@@ -22,6 +22,7 @@ total_raised_usd_m: 42.8
 links:
   website: https://www.appliedcarbon.com/
   linkedin: https://www.linkedin.com/company/applied-carbon/
+  careers: https://apply.workable.com/appliedcarbon
 ats:
   type: workable
   board: appliedcarbon
@@ -41,8 +42,13 @@ review:
   - "note: Founded year not found; rebranded from Climate Robotics in June 2024. (https://www.vcaonline.com/news/2024073101/applied-carbon-raises-21-5-million-to-deploy-groundbreaking-biochar-technology-that-increases-soil-health-and-sequesters-carbon/)"
   - "note: Premier Alts $26.1M; Caplight $26.6M; TheCompanyCheck $41.65M. No valuation disclosed. (https://www.premieralts.com/companies/applied-carbon/valuation)"
   - "note: Footer X link is a '#' placeholder; no X URL. (https://www.appliedcarbon.com/)"
+  - "note: Duplicate Series A: file had Series A 2024-08-05 (Pulse 2.0) and 2024-07-31 (Axios), same $21.5M raise; merged into one round dated 2024-07-31, re-sourced to TechCrunch (lead TO VC). (https://techcrunch.com/2024/07/31/applied-carbons-farm-robot-turns-plant-waste-into-biochar-to-capture-co2)"
+  - "note: Debt round re-sourced to the Citi release (old source was a Google News search URL that does not state it); date 2026-10-20 per release. Citi structured the outcome bond; release names only Nuveen as participating buyer. Investors give up coupons; returns tied to carbon credits, so debt label is approximate. (https://www.citigroup.com/global/news/press-release/2026/citi-closes-72-million-carbon-removal-linked-note-support-applied-carbon-biochar-project)"
+  - "note: no public source found for: valuation. Total raised 42.8 not confirmed by any page opened. (2026-12-02 max-enrich)"
+  - "note: no public source found for: x (footer X link is a '#' placeholder), headcount (2026-12-02 max-enrich)"
 field_sources:
   description: appliedcarbon-com
+  links.careers: appliedcarbon-com
   links.linkedin: appliedcarbon-com
   founded: startup-intros
   hq: innovationmap
@@ -60,14 +66,16 @@ people:
     confidence: medium
 rounds:
   - round: Debt
-    date: 2026-10-21
+    date: 2026-10-20
+    amount_usd_m: 72
     leads: []
     investors:
       - citi
-    source: esg-news
-    confidence: medium
+      - nuveen
+    source: citigroup-2026-10
+    confidence: high
   - round: Series A
-    date: 2024-08-05
+    date: 2024-07-31
     amount_usd_m: 21.5
     leads:
       - tovc
@@ -84,16 +92,29 @@ rounds:
       - us-endowment-for-forestry-and-communities
       - telus-pollinator-fund-for-good
       - elemental-excelerator
-    source: pulse-2-0-2024-08
-    confidence: medium
-  - round: Series A
-    date: 2024-07-31
-    amount_usd_m: 21.5
-    leads: []
-    investors: []
-    source: axios
-    confidence: medium
+    source: techcrunch
+    confidence: high
+press:
+  - date: 2024-07-31
+    headline: Applied Carbon's farm robot turns plant waste into biochar to capture CO2
+    outlet: TechCrunch
+    url: https://techcrunch.com/2024/07/31/applied-carbons-farm-robot-turns-plant-waste-into-biochar-to-capture-co2/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2024-07-31
+    headline: "Breaking: Applied Carbon rakes in $21.5m Series A to sequester carbon at scale via biochar"
+    outlet: AgFunderNews
+    url: https://agfundernews.com/applied-carbon-rakes-in-21-5m-series-a-to-sequester-carbon-at-scale-via-biochar
+    type: news
+    retrieved: 2026-12-02
 sources:
+  citigroup-2026-10:
+    url: https://www.citigroup.com/global/news/press-release/2026/citi-closes-72-million-carbon-removal-linked-note-support-applied-carbon-biochar-project
+    title: https://www.citigroup.com/global/news/press-release/2026/citi-closes-72-million-carbon-removal-linked-note-support-applied-carbon-biochar-project
+    publisher: Citigroup
+    kind: company
+    published: 2026-10-20
+    retrieved: 2026-12-02
   appliedcarbon-com:
     url: https://www.appliedcarbon.com/
     title: Applied Carbon — one-liner source

@@ -38,6 +38,11 @@ review:
   - "note: alt.xyz page text unavailable; no founders, founded year or HQ confirmed this session. Google News RSS shows only headlines (e.g. $40M round, Front Office Sports 2022-08-15). (https://news.google.com/rss/search?q=Alt+sports+cards+marketplace)"
   - "note: $31M is combined seed and Series A; split not given, so amount left off. Seed was reportedly led by First Round (search summary). (https://news.crunchbase.com/news/alt-raises-31m-to-buy-and-sell-sports-cards)"
   - "note: Total funding conflicts: Multiples.vc $106M across 2 rounds; CB Insights $306M over 6 rounds (incl. debt); Clay at least $346M. Series A amount not split from $31M combined seed+Series A. (https://multiples.vc/private-comps/alt)"
+  - "note: Total raised 306 and valuation 325 on file not confirmed by a page: no page opened states a total. Valuation page text says 'over $325 million' without basis (valuation kept on file, not set on a round). (https://techcrunch.com/?p=2232818)"
+  - "note: A Front Office Sports item says Alt was in the midst of a $40M round per an SEC filing; not opened this session. (https://frontofficesports.com/collectible-trading-platform-alt-in-midst-of-40m-funding-round/)"
+  - "note: Duplicates removed: 'Other 2021-03-11 $31M' (combined seed + Series A; split not stated, so no amount on the Series A) and 'Other 2021-11-11 $75M' (same raise as the Series B). (https://news.crunchbase.com/news/alt-raises-31m-to-buy-and-sell-sports-cards)"
+  - "note: Debt facility is an up-to size; drawn amount not stated. (https://www.abfjournal.com/trinity-capital-provides-alt-platform-with-up-to-40mm-asset-based-credit-facility/)"
+  - "note: no public source found for: x, linkedin, careers, headcount (alt.xyz and www.alt.xyz fetch returned 'Page Not Found'; Axios 403) (2026-12-02 max-enrich)"
 field_sources:
   description: crunchbase-news
   founded: theorg
@@ -51,13 +56,14 @@ people:
     source: theorg
     confidence: medium
 rounds:
-  - round: Other
-    date: 2021-11-11
-    amount_usd_m: 75
+  - round: Debt
+    date: 2025-07-20
+    amount_usd_m: 40
     leads: []
-    investors: []
-    source: techcrunch-2021-03
-    confidence: medium
+    investors:
+      - trinity-capital
+    source: abf-journal-2025-07
+    confidence: high
   - round: Series B
     date: 2021-11-11
     amount_usd_m: 75
@@ -65,15 +71,19 @@ rounds:
       - spearhead
     investors:
       - seven-seven-six
-    source: built-in-2021-11
-    confidence: medium
-  - round: Other
-    date: 2021-03-11
-    amount_usd_m: 31
-    leads: []
-    investors: []
-    source: techcrunch-2021-03
-    confidence: medium
+      - vibe-capital
+      - breyer-capital
+      - shrug-capital
+      - apollo-projects
+      - hyperguap
+      - a
+      - tom-brady
+      - giannis-antetokounmpo
+      - alex-morgan
+      - candace-parker
+      - marlon-humphrey
+    source: techcrunch-2021-11
+    confidence: high
   - round: Series A
     date: 2021-03-11
     leads:
@@ -88,9 +98,38 @@ rounds:
       - nat-friedman
       - john-collison
       - patrick-collison
+      - darren-rovell
+      - sue-wagner
+      - fred-ehrsam
+      - eric-wu
+      - jd-ross
+      - laura-behrens-wu
+      - larry-fitzgerald
+      - tobias-harris
     source: crunchbase-news
     confidence: high
+press:
+  - date: 2021-03-11
+    headline: Alt Raises $31M To Buy And Sell Sports Cards
+    outlet: Crunchbase News
+    url: https://news.crunchbase.com/news/alt-raises-31m-to-buy-and-sell-sports-cards
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2021-11:
+    url: https://techcrunch.com/?p=2232818
+    title: https://techcrunch.com/?p=2232818
+    publisher: TechCrunch
+    kind: press
+    published: 2021-11-11
+    retrieved: 2026-12-02
+  abf-journal-2025-07:
+    url: https://www.abfjournal.com/trinity-capital-provides-alt-platform-with-up-to-40mm-asset-based-credit-facility/
+    title: https://www.abfjournal.com/trinity-capital-provides-alt-platform-with-up-to-40mm-asset-based-credit-facility/
+    publisher: ABF Journal
+    kind: press
+    published: 2025-07-20
+    retrieved: 2026-12-02
   alt-xyz:
     url: https://alt.xyz/
     title: Alt — one-liner source

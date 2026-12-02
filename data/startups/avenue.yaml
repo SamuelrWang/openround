@@ -35,6 +35,9 @@ review:
   - "note: Date from URL path (2021/09) only; page text gives no date. (https://www.alleywatch.com/2021/09/avenue-operations-observability-platform-justin-bleuel/)"
   - "note: ZoomInfo lists $4.5M (https://www.zoominfo.com/financial/avenue/371788197)"
   - "not promoted: no inclusion signal"
+  - "note: Duplicate: two staged Seed 2021-09-24 rounds (TechCrunch $4M led by Accel with Flexport; Accel post with Y Combinator, Elad Gil, Lachy Groom, AirAngels) are the same raise; merged into one, dated 2021-09-24, investors combined. (https://accel.com/news/bringing-observability-and-incident-response-to-ops-teams-our-seed-investment-in-avenue)"
+  - "note: no public source found for: valuation. (2026-12-02 max-enrich)"
+  - "note: no public source found for: x, linkedin, careers, headcount, press (avenue.app text shows no social links; /about 404) (2026-12-02 max-enrich)"
 field_sources:
   status: y-combinator
   description: y-combinator
@@ -54,16 +57,33 @@ people:
     confidence: medium
 rounds:
   - round: Seed
-    date: "2021"
+    date: 2021-09-24
     amount_usd_m: 4
     leads:
       - accel
     investors:
       - lachy-groom
       - elad-gil
-    source: alleywatch-2021
-    confidence: medium
+      - flexport
+      - y-combinator
+      - airangels
+    source: techcrunch-2021-09
+    confidence: high
 sources:
+  techcrunch-2021-09:
+    url: https://techcrunch.com/?p=2207678
+    title: https://techcrunch.com/?p=2207678
+    publisher: TechCrunch
+    kind: press
+    published: 2021-09-24
+    retrieved: 2026-12-02
+  accel-avenue-seed:
+    url: https://accel.com/news/bringing-observability-and-incident-response-to-ops-teams-our-seed-investment-in-avenue
+    title: https://accel.com/news/bringing-observability-and-incident-response-to-ops-teams-our-seed-investment-in-avenue
+    publisher: Accel
+    kind: company
+    published: 2021-09-24
+    retrieved: 2026-12-02
   avenue-app:
     url: https://avenue.app/
     title: Avenue — one-liner source

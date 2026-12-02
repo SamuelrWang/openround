@@ -21,6 +21,7 @@ total_raised_usd_m: 36.85
 links:
   website: https://www.avelios.com/
   linkedin: https://www.linkedin.com/company/avelios-medical/
+  careers: https://www.avelios.com/careers
 last_verified: 2026-11-17
 source: avelios-com
 confidence: high
@@ -39,8 +40,13 @@ review:
   - "note: 2021 seed was EUR 2M led by Revent with HTGF and angels; page gives no USD figure so amount left out. (https://www.htgf.de/en/htgf-investment-avelios-medical)"
   - "note: No amount found for the 2026 SAP / Fresenius strategic round. (https://www.avelios.com/about)"
   - "note: Homepage links LinkedIn only; no X account. (https://www.avelios.com/)"
+  - "note: Undated 'Other 2026' SAP/Fresenius round (avelios.com/about says only 'early 2026') replaced by two dated rounds: SAP 2026-02-25 and Fresenius 2026-05-06, amounts not disclosed. (https://www.htgf.de/en/sap-invests-in-avelios-medical/)"
+  - "note: Seed 2021 business angels are 'founders of Amboss and Oviva' (a group, not named people); not added as investors. Also EUR 2.5M EIC Accelerator award 2024 (avelios.com/about), non-equity. (https://www.htgf.de/en/htgf-investment-avelios-medical)"
+  - "note: no public source found for: SAP/Fresenius amounts or valuation. (2026-12-02 max-enrich)"
+  - "note: no public source found for: x (site footer has LinkedIn and Kununu only) (2026-12-02 max-enrich)"
 field_sources:
   links.website: avelios-com
+  links.careers: avelios-com
   founded: avelios-medical
   hq: avelios-medical
   description: avelios-com
@@ -64,12 +70,18 @@ people:
     confidence: medium
 rounds:
   - round: Other
-    date: "2026"
+    date: 2026-05-06
+    leads: []
+    investors:
+      - fresenius
+    source: htgf-fresenius-2026-05
+    confidence: high
+  - round: Other
+    date: 2026-02-25
     leads: []
     investors:
       - sap
-      - fresenius
-    source: avelios-medical
+    source: htgf-sap-2026-02
     confidence: high
   - round: Series A
     date: 2025-02-06
@@ -89,7 +101,39 @@ rounds:
       - high-tech-grunderfonds
     source: htgf
     confidence: high
+headcount:
+  - date: 2026-12-02
+    count: 280
+    source: avelios-medical
+    confidence: high
+press:
+  - date: 2026-10-19
+    headline: Avelios skaliert Europas KI-natives Betriebssystem für intelligente Patientenversorgung mit geplantem Investment von NVIDIA
+    outlet: Avelios Medical
+    url: https://www.avelios.com/blog/avelios-scales-ai-native-healthcare-with-nvidia
+    type: press
+    retrieved: 2026-12-02
+  - date: 2025-02-06
+    headline: Avelios Medical sichert sich 30 Mio. Euro von Sequoia Capital für sein KIS der nächsten Generation
+    outlet: Avelios Medical
+    url: https://www.avelios.com/blog/avelios-secures-30-million-from-sequoia-capital
+    type: press
+    retrieved: 2026-12-02
 sources:
+  htgf-sap-2026-02:
+    url: https://www.htgf.de/en/sap-invests-in-avelios-medical/
+    title: https://www.htgf.de/en/sap-invests-in-avelios-medical/
+    publisher: HTGF
+    kind: press
+    published: 2026-02-25
+    retrieved: 2026-12-02
+  htgf-fresenius-2026-05:
+    url: https://www.htgf.de/en/avelios-wins-fresenius/
+    title: https://www.htgf.de/en/avelios-wins-fresenius/
+    publisher: HTGF
+    kind: press
+    published: 2026-05-06
+    retrieved: 2026-12-02
   avelios-com:
     url: https://www.avelios.com/
     title: Avelios — one-liner source

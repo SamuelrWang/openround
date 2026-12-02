@@ -44,6 +44,12 @@ review:
   - "note: Series A per Global Venturing was an $18M 2016 round plus a ~$2M Citi top-up in 2017; the 2017 record above carries the $20M total of the press release, so summed amounts may double count the 2016 $18M. (https://globalventuring.com/blog/2021/02/02/axoni-accumulates-67m/?format=md)"
   - "alt: founded = 2013 (https://en.wikipedia.org/wiki/Axoni)"
   - "alt: Series A 2017 amount = 2 (https://globalventuring.com/blog/2021/02/02/axoni-accumulates-67m/?format=md)"
+  - "note: Removed 'Series A 2017-05-11 $20M' (PR Newswire 'Citi Joins Axoni's Financing Round, Bringing Total Raise to Over $20 Million'): it is the cumulative raise, not a separate round, and double counts the 2016 $18M; replaced by Series A 2017 $2M Citi top-up per Global Venturing. (https://globalventuring.com/blog/2021/02/02/axoni-accumulates-67m/?format=md)"
+  - "note: Series A 2016 re-dated 2016-12-22 and re-sourced to American Banker (lead Wells Fargo and Euclid Opportunities; Euclid Opportunities is the NEX/ICAP fintech arm, called NEX Opportunities by Global Venturing, same lead as on file). (https://www.americanbanker.com/news/wells-fargo-leads-funding-round-for-blockchain-startup)"
+  - "note: Series B extension: HSBC $4M on 2018-11-16 (Global Venturing) replaces the year-only '2018 $4M' record; Axoni's own post (https://axoni.com/?p=1228, 2018-11-13) says HSBC joined, amount not disclosed. Series B 2018-08-14 investors extended from the PR Newswire release (Coatue stored as coatue, Franklin Templeton Investments as franklin-templeton). (https://globalventuring.com/blog/2018/11/16/axoni-racks-up-36m-in-series-b/?format=md)"
+  - "note: Founder status for Greg and Jeff Schvey from FIA MarketVoice ('co-founded in 2013 by brothers Greg and Jeff Schvey'); axoni.com/company lists them as CEO/CTO without calling them founders. Founded 2013 (FIA) vs 2017 (company page) conflict stays as recorded. (https://www.fia.org/marketvoice/articles/startup-raises-32-million-fund-blockchain-derivatives)"
+  - "note: Total raised: file 110 from PR Newswire 2023 ('more than $110 million', a floor). No valuation found. (https://www.prnewswire.com/news-releases/axoni-announces-20-million-equity-financing-led-by-ejf-ventures-with-participation-from-laurion-capital-communitas-capital-and-existing-investors-301808202.html)"
+  - "note: no public source found for: x, linkedin, headcount. Forbes and WSJ press links on axoni.com not opened (403/not fetched). (2026-12-02 max-enrich)"
 field_sources:
   founded: axoni
   total_raised_usd_m: pr-newswire-2023-04
@@ -53,14 +59,14 @@ field_sources:
 people:
   - person: greg-schvey
     role: CEO
-    founder: false
-    source: axoni
-    confidence: high
+    founder: true
+    source: fia-marketvoice-2018-09
+    confidence: medium
   - person: jeff-schvey
     role: CTO
-    founder: false
-    source: axoni
-    confidence: high
+    founder: true
+    source: fia-marketvoice-2018-09
+    confidence: medium
   - person: ishan-singh
     role: Senior Vice President, Solutions
     founder: false
@@ -114,26 +120,32 @@ rounds:
       - nex-group
       - citi
       - wells-fargo
+      - andreessen-horowitz
+      - coatue
+      - digital-currency-group
+      - f-prime-capital
+      - franklin-templeton
+      - y-combinator
     source: pr-newswire-2018-08
-    confidence: medium
+    confidence: high
   - round: Series B
-    date: "2018"
+    date: 2018-11-16
     amount_usd_m: 4
     leads: []
     investors:
       - hsbc
-    source: globalventuring-2021-02
-    confidence: medium
+    source: globalventuring-2018-11
+    confidence: high
   - round: Series A
-    date: 2017-05-11
-    amount_usd_m: 20
+    date: "2017"
+    amount_usd_m: 2
     leads: []
     investors:
       - citi
-    source: pr-newswire-2017-05
+    source: globalventuring-2021-02
     confidence: medium
   - round: Series A
-    date: "2016"
+    date: 2016-12-22
     amount_usd_m: 18
     leads:
       - nex-opportunities
@@ -146,9 +158,42 @@ rounds:
       - andreessen-horowitz
       - digital-currency-group
       - fintech-collective
-    source: globalventuring-2021-02
-    confidence: medium
+    source: american-banker-2016-12
+    confidence: high
+press:
+  - date: 2018-09-01
+    headline: Startup raises $32 million to fund blockchain for derivatives
+    outlet: FIA MarketVoice
+    url: https://www.fia.org/marketvoice/articles/startup-raises-32-million-fund-blockchain-derivatives
+    type: news
+    retrieved: 2026-12-02
+  - date: 2017-05-12
+    headline: Citi joins roster of banks investing in Axoni blockchain start-up
+    outlet: CNBC
+    url: https://www.cnbc.com/2017/05/12/citi-joins-roster-of-banks-investing-in-axoni-blockchain-start-up.html
+    type: news
+    retrieved: 2026-12-02
 sources:
+  american-banker-2016-12:
+    url: https://www.americanbanker.com/news/wells-fargo-leads-funding-round-for-blockchain-startup
+    title: https://www.americanbanker.com/news/wells-fargo-leads-funding-round-for-blockchain-startup
+    publisher: American Banker
+    kind: press
+    published: 2016-12-22
+    retrieved: 2026-12-02
+  globalventuring-2018-11:
+    url: https://globalventuring.com/blog/2018/11/16/axoni-racks-up-36m-in-series-b/?format=md
+    title: https://globalventuring.com/blog/2018/11/16/axoni-racks-up-36m-in-series-b/?format=md
+    publisher: Global Venturing
+    kind: press
+    published: 2018-11-16
+    retrieved: 2026-12-02
+  fia-marketvoice-2018-09:
+    url: https://www.fia.org/marketvoice/articles/startup-raises-32-million-fund-blockchain-derivatives
+    title: https://www.fia.org/marketvoice/articles/startup-raises-32-million-fund-blockchain-derivatives
+    publisher: FIA MarketVoice
+    kind: press
+    retrieved: 2026-12-02
   axoni-com:
     url: https://axoni.com/
     title: Axoni — one-liner source

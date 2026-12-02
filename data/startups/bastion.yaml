@@ -40,6 +40,11 @@ review:
   - "note: The Block says Bastion was founded by two former a16z crypto executives; second co-founder not named on opened pages. (https://www.theblock.co/news/deals/2025-09-24-coinbase-leads-14-6-million-round-in-bastion-as-firm-leans-into-stablecoin-infrastructure-372188)"
   - "note: Founded year: TechCrunch says fundraising began Nov 2022 and the company launched Sept 2023; CB Insights 2022 entry appears to be a different (French cybersecurity) Bastion. (https://techcrunch.com/2023/09/21/former-a16z-execs-launch-bastion-crypto)"
   - "note: Founded year conflicts: 2022 vs 2023-05; not recorded. (https://thegrid.id/profiles/bastion)"
+  - "note: Seed 2023 re-dated 2023-09-21 and re-sourced to TechCrunch; investors added from the article. The Block published first on 2023-09-18 with the same $25M and lead. (https://techcrunch.com/2023/09/21/former-a16z-execs-launch-bastion-crypto/)"
+  - "note: Seed investors created as new investor files: Autograph, Laser Digital Ventures (a Laser Digital file also exists; not confirmed same entity), Aptos Ventures (Aptos Labs file exists; not confirmed same entity). (https://techcrunch.com/2023/09/21/former-a16z-execs-launch-bastion-crypto/)"
+  - "note: 2025 round (Coinbase Ventures lead, $14.6M) already on file; The Block states total 'over $40 million'. No valuation found. (https://www.theblock.co/news/deals/2025-09-24-coinbase-leads-14-6-million-round-in-bastion-as-firm-leans-into-stablecoin-infrastructure-372188)"
+  - "note: Company page lists Nassim Eddequiouaq as CEO without calling him a founder; founder=true kept from The Block. (https://bastion.com/article/bastion-receives-conditional-occ-approval)"
+  - "note: no public source found for: x, linkedin, careers page URL, headcount (bastion.com social heading has no links; header links ./careers relative only) (2026-12-02 max-enrich)"
 field_sources:
   total_raised_usd_m: the-block-2025-09
   description: bastion-com
@@ -50,6 +55,11 @@ people:
     role: Co-founder and CEO
     founder: true
     source: the-block-2025-09
+    confidence: high
+  - person: caroline-friedman
+    role: President and COO
+    founder: false
+    source: bastion-occ-2026-09
     confidence: high
 rounds:
   - round: Other
@@ -65,14 +75,41 @@ rounds:
     source: the-block-2025-09
     confidence: high
   - round: Seed
-    date: "2023"
+    date: 2023-09-21
     amount_usd_m: 25
     leads:
       - a16z-crypto
-    investors: []
-    source: the-block-2025-09
-    confidence: medium
+    investors:
+      - autograph
+      - laser-digital-ventures
+      - not-boring-capital
+      - robot-ventures
+      - alchemy-ventures
+      - aptos-ventures
+    source: techcrunch-2023-09
+    confidence: high
+press:
+  - date: 2026-09-18
+    headline: Bastion Receives Conditional OCC Approval for a National Trust Bank Charter
+    outlet: Bastion
+    url: https://bastion.com/article/bastion-receives-conditional-occ-approval
+    type: press
+    retrieved: 2026-12-02
 sources:
+  bastion-occ-2026-09:
+    url: https://bastion.com/article/bastion-receives-conditional-occ-approval
+    title: Bastion Receives Conditional OCC Approval for a National Trust Bank Charter
+    publisher: Bastion
+    kind: company
+    published: 2026-09-18
+    retrieved: 2026-12-02
+  techcrunch-2023-09:
+    url: https://techcrunch.com/2023/09/21/former-a16z-execs-launch-bastion-crypto/
+    title: https://techcrunch.com/2023/09/21/former-a16z-execs-launch-bastion-crypto/
+    publisher: TechCrunch
+    kind: press
+    published: 2023-09-21
+    retrieved: 2026-12-02
   bastion-com:
     url: https://bastion.com/
     title: Bastion — one-liner source
