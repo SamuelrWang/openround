@@ -37,6 +37,10 @@ review:
   - "note: Existing record has founded 2022 from batch year; YC page states 2021. (https://www.ycombinator.com/companies/shinkei-systems)"
   - "note: No official valuation; Dealroom shows only a $100-250M range. Total conflict: CB Insights $28.77M, Caplight $29.3M. (https://dealroom.co/companies/shinkei-systems/)"
   - "note: shinkei.systems has no X link in the page content. (https://shinkei.systems/)"
+  - "note: no public source found for: x (2026-12-02 max-enrich)"
+  - "note: Seed participants in the PR Newswire release end with 'and others', so the investor list may be incomplete; 'Susa/Humba Ventures' is written as one name and was not mapped to a firm file. (https://prnewswire.com/news-releases/shinkei-announces-6-million-in-seed-funding-for-sustainable-robotic-fish-harvesting-302129539.html)"
+  - "note: Series A source changed from SeafoodSource to AgNavigator (co-led by Founders Fund and Interlagos); seafoodsource.com returned 403 on re-open. AgFunderNews 2025-06-19 states total funding of $30 million. (https://www.agnavigator.com/Article/2025/06/13/seafood-automation-start-up-raises-22-million-in-series-a-funding/)"
+  - "note: No page opened states a valuation. (https://www.agnavigator.com/Article/2025/06/13/seafood-automation-start-up-raises-22-million-in-series-a-funding/)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -63,13 +67,20 @@ rounds:
       - civ
       - jaws
       - mantis
-    source: seafoodsource
+    source: agnavigator-2025-06
     confidence: medium
   - round: Seed
     date: 2024-04-29
     amount_usd_m: 6
-    leads: []
-    investors: []
+    leads:
+      - cantos-ventures
+    investors:
+      - 8vc
+      - impatient-ventures
+      - carya-venture-partners
+      - ravelin-capital
+      - red-and-blue-ventures
+      - undeterred-capital
     source: pr-newswire
     confidence: high
 programs:
@@ -83,6 +94,25 @@ headcount:
     count: 80
     source: y-combinator
     confidence: high
+press:
+  - date: 2025-06-30
+    headline: Shinkei Sticks It To Fish - Literally
+    outlet: Los Angeles Business Journal
+    url: https://labusinessjournal.com/featured/shinkei-sticks-it-to-fish-literally/
+    type: feature
+    retrieved: 2026-12-02
+  - date: 2025-06-19
+    headline: Shinkei Systems will expand its robotic fishing operation thanks to a fresh catch of funding
+    outlet: AgFunderNews
+    url: https://agfundernews.com/shinkei-systems-will-expand-its-robotic-fishing-operation-thanks-to-a-fresh-catch-of-funding
+    type: news
+    retrieved: 2026-12-02
+  - date: 2022-08-31
+    headline: Neural Nets Catch Fresher Fish Robot Deck Hand Automatically Processes Fish
+    outlet: The Batch (DeepLearning.AI)
+    url: https://www.deeplearning.ai/the-batch/shinkei-systems
+    type: feature
+    retrieved: 2026-12-02
 sources:
   shinkei-systems:
     url: https://shinkei.systems/
@@ -119,3 +149,10 @@ sources:
     title: "Shinkei Careers | Open Jobs"
     kind: company
     retrieved: 2026-11-28
+  agnavigator-2025-06:
+    url: https://www.agnavigator.com/Article/2025/06/13/seafood-automation-start-up-raises-22-million-in-series-a-funding/
+    title: Seafood automation start-up Shinkei Systems hooks $22m in Series A funding
+    publisher: AgNavigator
+    kind: press
+    published: 2025-06-13
+    retrieved: 2026-12-02

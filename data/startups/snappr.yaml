@@ -22,8 +22,9 @@ logo:
 total_raised_usd_m: 41.4
 links:
   website: https://www.snappr.com/
-  x: https://twitter.com/snappr_co
+  x: https://x.com/snappr_com
   linkedin: https://www.linkedin.com/company/snappr.co/
+  careers: https://www.snappr.com/careers
 last_verified: 2026-11-17
 source: snappr-com
 confidence: high
@@ -42,12 +43,16 @@ review:
   - "note: Axios 2025-10-08 'Exclusive: Photography service Snappr launches in Europe after raising $28M'. Investors not seen. (https://news.google.com/rss/search?q=Snappr+raises+funding)"
   - "alt: hq = San Francisco (https://www.ycombinator.com/companies/snappr)"
   - "note: Total conflicts: Caplight $41.12M, Sacra $42M. No current valuation found; CB Insights lists $14M valuation Sept 2017 (seed). (https://www.cbinsights.com/company/snappr/financials)"
+  - "alt: links.x = https://twitter.com/snappr_co (https://www.ycombinator.com/companies/snappr)"
+  - "note: Series B lead (Foundry) and participants (Basis Set Ventures, Shrug, Yes VC, Y Combinator) come only from Sacra, a database page (medium); the Axios repost names no investors. 'Foundry' mapped to the existing foundry-group file. (https://sacra.com/c/snappr/)"
+  - "note: Sacra states cumulative funding $42 million; Axios page lists $28M B + $10M A + $3M earlier but states no total. No page states a valuation. (https://thedeadpixelssociety.com/axios-photography-service-snappr-launches-in-europe-after-raising-28-million/)"
 field_sources:
   founded: y-combinator
   hq: snappr
   description: y-combinator
-  links.x: y-combinator
+  links.x: snappr-com
   links.linkedin: y-combinator
+  links.careers: snappr-com
   total_raised_usd_m: cb-insights
 people:
   - person: matt-schiller
@@ -59,8 +64,13 @@ rounds:
   - round: Series B
     date: 2025-10-09
     amount_usd_m: 28
-    leads: []
-    investors: []
+    leads:
+      - foundry-group
+    investors:
+      - basis-set-ventures
+      - shrug
+      - yesvc
+      - y-combinator
     source: deadpixels-2025-10
     confidence: medium
   - round: Series A
@@ -93,6 +103,23 @@ headcount:
     count: 250
     source: y-combinator
     confidence: high
+  - date: 2020-09-28
+    count: 60
+    source: crunchbase-news-2020-09
+    confidence: medium
+press:
+  - date: 2020-10-05
+    headline: Photography Network Company Snappr Raises $10 Million
+    outlet: Pulse 2.0
+    url: https://pulse2.com/snappr-raises-10-million-funding/?noamp=mobile
+    type: news
+    retrieved: 2026-12-02
+  - date: 2020-09-28
+    headline: Snappr Captures $10M Series A To Build Out Visual Content Marketplace
+    outlet: Crunchbase News
+    url: https://news.crunchbase.com/startups/snappr-captures-10m-series-a-to-build-out-visual-content-marketplace/
+    type: news
+    retrieved: 2026-12-02
 sources:
   snappr-com:
     url: https://www.snappr.com/
@@ -139,3 +166,10 @@ sources:
     publisher: CB Insights
     kind: database
     retrieved: 2026-11-26
+  sacra-snappr:
+    url: https://sacra.com/c/snappr/
+    title: Snappr
+    publisher: Sacra
+    kind: database
+    published: 2025-10
+    retrieved: 2026-12-02
