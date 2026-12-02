@@ -22,6 +22,7 @@ valuation_usd_m: 500
 links:
   website: https://www.trysalient.com/
   linkedin: https://linkedin.com/company/trysalient
+  careers: https://jobs.ashbyhq.com/salient
 ats:
   type: ashby
   board: salient
@@ -39,12 +40,16 @@ review:
   - needs description
   - "note: GlobeNewswire headline 2025-07-28 gives $60M, round not named; YC page news list calls it Series A and also lists a $500M valuation (pre/post not stated). (https://news.google.com/rss/search?q=Salient+trysalient+raises+Series)"
   - "note: Series A valuation ~$350M reported after July 2025 round; $500M per Fortune insiders after extra $10M. Total: VCBacked $60M, Crunchbase reportedly $70M, company site reportedly $75M; unconfirmed. (https://www.vcbacked.co/company/salient)"
+  - "note: Lead a16z per its own announcement; FinTech Global (round source) lists a16z only among participants alongside Matrix Partners, Y Combinator and Michael Ovitz. (https://a16z.com/announcement/investing-in-salient/)"
+  - "note: Valuation $500M (Fortune via YC page headline Dec 2025) - Fortune article not opened by max-enrich, basis not stated; not re-staged. Total raised not stated by any opened page. (https://www.ycombinator.com/companies/salient)"
+  - "note: no public source found for: x, headcount (homepage links only LinkedIn; no headcount stated) (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   description: y-combinator
   hq: y-combinator
   valuation_usd_m: aol-fortune
   links.linkedin: salient
+  links.careers: trysalient-com
 people:
   - person: ari-malik
     role: Founder
@@ -60,9 +65,13 @@ rounds:
   - round: Series A
     date: 2025-07-28
     amount_usd_m: 60
-    leads: []
-    investors: []
-    source: y-combinator
+    leads:
+      - andreessen-horowitz
+    investors:
+      - matrix-partners
+      - y-combinator
+      - michael-ovitz
+    source: fintech-global-2025-07
     confidence: medium
 programs:
   - program: y-combinator
@@ -70,7 +79,27 @@ programs:
     year: 2023
     source: y-combinator
     confidence: high
+press:
+  - date: 2025-11-10
+    headline: Salient Wins Hall of Innovation Award at JPMorganChase Technology Innovation Symposium
+    outlet: PR Newswire
+    url: https://www.prnewswire.com/news-releases/salient-wins-hall-of-innovation-award-at-jpmorganchase-technology-innovation-symposium-302609952.html
+    type: press
+    retrieved: 2026-12-02
+  - date: 2025-07-29
+    headline: Salient Raises $60M to Advance Its Consumer Finance Tech
+    outlet: Built In
+    url: https://builtin.com/articles/salient-raises-60m-20250729
+    type: news
+    retrieved: 2026-12-02
 sources:
+  fintech-global-2025-07:
+    url: https://fintech.global/?p=209320
+    title: https://fintech.global/?p=209320
+    publisher: FinTech Global
+    kind: press
+    published: 2025-07-29
+    retrieved: 2026-12-02
   trysalient-com:
     url: https://www.trysalient.com/
     title: Salient — one-liner source

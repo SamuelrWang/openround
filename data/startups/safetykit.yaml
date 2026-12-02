@@ -22,6 +22,7 @@ logo:
 total_raised_usd_m: 29.9
 links:
   website: https://www.safetykit.com/
+  careers: https://www.safetykit.com/jobs
 ats:
   type: ashby
   board: safetykit
@@ -35,12 +36,16 @@ found_via:
 review:
   - needs description
   - "note: Series name and investors not seen; headline linked from YC page."
+  - "note: Company post states $27M from Ribbit, First Round Capital, Y Combinator and angels; no round name or lead stated, so round kept as Other. Round date 2025-06-02 from YC page news item. CB Insights total $29.9M not opened, so total not staged. (https://www.safetykit.com/blog/safetykit-raises-27m-to-make-ai-do-techs-dirty-work)"
+  - "note: VCBacked dates the $27M Series A to April 2025 and names Liquid 2 Ventures too; conflicts with June 2025 YC news date. (https://www.vcbacked.co/company/safetykit)"
+  - "note: no public source found for: x, linkedin (YC page and homepage list no company X/LinkedIn) (2026-12-02 max-enrich)"
   - "note: Other aggregators differ: $27.5M and $32.1M total; Premier Alternatives $100M valuation is a derived estimate, not used. (https://www.premieralts.com/companies/safetykit/valuation)"
 field_sources:
   founded: y-combinator
   description: y-combinator
   hq: y-combinator
   total_raised_usd_m: cb-insights
+  links.careers: safetykit-com
 people:
   - person: david-graunke
     role: Founder
@@ -57,9 +62,15 @@ rounds:
     date: 2025-06-02
     amount_usd_m: 27
     leads: []
-    investors: []
-    source: y-combinator
-    confidence: medium
+    investors:
+      - ribbit-capital
+      - first-round-capital
+      - y-combinator
+      - claire-hughes-johnson
+      - james-dyett
+      - jon-zieger
+    source: safetykit-blog-2025-06
+    confidence: high
 programs:
   - program: y-combinator
     batch: S23
@@ -71,7 +82,21 @@ headcount:
     count: 10
     source: y-combinator
     confidence: high
+press:
+  - date: 2025-09-09
+    headline: SafetyKit scales risk agents with OpenAI's most capable models
+    outlet: OpenAI
+    url: https://openai.com/index/safetykit/
+    type: feature
+    retrieved: 2026-12-02
 sources:
+  safetykit-blog-2025-06:
+    url: https://www.safetykit.com/blog/safetykit-raises-27m-to-make-ai-do-techs-dirty-work
+    title: https://www.safetykit.com/blog/safetykit-raises-27m-to-make-ai-do-techs-dirty-work
+    publisher: SafetyKit
+    kind: company
+    published: 2025-06-02
+    retrieved: 2026-12-02
   safetykit-com:
     url: https://www.safetykit.com/
     title: SafetyKit — one-liner source

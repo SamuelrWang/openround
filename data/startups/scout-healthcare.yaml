@@ -33,6 +33,9 @@ review:
   - "note: YC page states founded 2018 (overrides batch-year 2022) and $16M non-dilutive funding, no round detail. Founders Alex Jiao, Cameron Ball. (https://www.ycombinator.com/companies/scout-2)"
   - "note: Existing record has founded 2022 from YC batch; YC page states 2018. (https://www.ycombinator.com/companies/scout-2)"
   - "note: No clean total: Seedtable ~ $6.5M dilutive seed plus ~$15M NIH RADx and up to $6M CARB-X non-dilutive; YC page says $16M non-dilutive; CB Insights $500K; Caplight $20M. Not recorded. (https://seedtable.com/companies/scout-2)"
+  - "note: YC page states $16M non-dilutive funding; GeekWire (2022-02-17) states $15M from NIH (RADx), $50K Johns Hopkins grant, CARB-X award up to $1M announced 2024-04-18. Seedtable $6.5M seed not opened (403), not recorded. No total stated exactly. (https://carb-x.org/carb-x-news/carb-x-funds-scout/)"
+  - "alt: links.linkedin = https://www.linkedin.com/company/tryoutscout/ (https://www.scouthealth.com/) - company site footer now links this; recorded uh-oh-labs is the former name, both kept for review"
+  - "note: no x, careers or press found (GenomeWeb article returned 403) (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   hq: y-combinator
@@ -48,6 +51,29 @@ people:
     role: Founder
     founder: true
     source: y-combinator
+    confidence: medium
+rounds:
+  - round: Grant
+    date: 2024-04-18
+    leads:
+      - carb-x
+    investors: []
+    source: carb-x-2024-04
+    confidence: high
+  - round: Other
+    date: "2022"
+    amount_usd_m: 0.5
+    leads: []
+    investors:
+      - y-combinator
+    source: geekwire-2022-02
+    confidence: medium
+  - round: Seed
+    date: "2021"
+    amount_usd_m: 3
+    leads: []
+    investors: []
+    source: geekwire-2022-02
     confidence: medium
 programs:
   - program: y-combinator
@@ -73,3 +99,17 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
+  geekwire-2022-02:
+    url: https://www.geekwire.com/2022/democratized-diagnostics-uh-oh-labs-develops-tech-for-accurate-covid-home-tests-and-beyond/
+    title: https://www.geekwire.com/2022/democratized-diagnostics-uh-oh-labs-develops-tech-for-accurate-covid-home-tests-and-beyond/
+    publisher: GeekWire
+    kind: press
+    published: 2022-02-17
+    retrieved: 2026-12-02
+  carb-x-2024-04:
+    url: https://carb-x.org/carb-x-news/carb-x-funds-scout/
+    title: https://carb-x.org/carb-x-news/carb-x-funds-scout/
+    publisher: CARB-X
+    kind: company
+    published: 2024-04-18
+    retrieved: 2026-12-02
