@@ -32,6 +32,9 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "alt: round Seed date = 2023-03-30 (https://numind.ai/blog/seed-round-completed)"
+  - "note: Company seed post is dated 2023-03-30 and states $3M but no cumulative total; valuation not found. (https://numind.ai/blog/seed-round-completed)"
+  - "note: no public source found for: careers (homepage links none) (2026-12-02 max-enrich)"
   - "note: CB Insights lists $4.5M over 3 rounds, Bounce Watch $3.5M; company-announced seed is $3M. No valuation found. (https://www.cbinsights.com/company/numind/financials)"
 field_sources:
   founded: y-combinator
@@ -55,10 +58,16 @@ rounds:
   - round: Seed
     date: 2023-03-31
     amount_usd_m: 3
-    leads: []
-    investors: []
-    source: y-combinator
-    confidence: medium
+    leads:
+      - flybridge
+    investors:
+      - big-bets
+      - carya-venture-partners
+      - pioneer
+      - velocity
+      - sharpstone
+    source: numind-seed-post
+    confidence: high
 programs:
   - program: y-combinator
     batch: S22
@@ -70,7 +79,31 @@ headcount:
     count: 12
     source: y-combinator
     confidence: high
+  - date: 2026-12-02
+    count: 12
+    source: y-combinator
+    confidence: medium
+press:
+  - date: 2023-03-30
+    headline: NuMind Seed Round Completed
+    outlet: NuMind
+    url: https://numind.ai/blog/seed-round-completed
+    type: press
+    retrieved: 2026-12-02
+  - date: 2023-03-30
+    headline: NuMind unveils NLP tool for expediting ML model creation with $3M seed funding
+    outlet: KMWorld
+    url: https://www.kmworld.com/Articles/News/News/NuMind-unveils-NLP-tool-for-expediting-ML-model-creation-with-%243M-seed-funding--157905.aspx
+    type: news
+    retrieved: 2026-12-02
 sources:
+  numind-seed-post:
+    url: https://numind.ai/blog/seed-round-completed
+    title: Seed Round Completed
+    publisher: NuMind
+    kind: company
+    published: 2023-03-30
+    retrieved: 2026-12-02
   numind-ai:
     url: https://numind.ai/
     title: NuMind — one-liner source

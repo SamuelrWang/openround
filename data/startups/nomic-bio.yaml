@@ -24,6 +24,7 @@ links:
   x: https://twitter.com/nomicbio
   linkedin: https://www.linkedin.com/company/nomicbio
   github: https://github.com/nplexbio
+  careers: https://jobs.ashbyhq.com/nomic
 ats:
   type: ashby
   board: nomic
@@ -36,6 +37,7 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "note: Existing 2021-12-08 round was labelled Other; BetaKit states Series A (relabelled). Series B lead undisclosed per BetaKit (led by an undisclosed US-based life-sciences-focused investor). BetaKit states total 'more than $60 million' (not exact). Valuation not found. (https://betakit.com/nomic-bio-secures-42-million-series-b-to-expand-startups-protein-mapping-platform/)"
   - "note: Conflict on founding: YC page says Founded 2017 (Montreal; founders Milad Dagher, Jeff Munzar); existing record has 2020 from the W20 batch year. Picked the direct YC value 2017. Fierce page returned 403; amount from headline listed on YC page; round type and investors not seen. (https://www.ycombinator.com/companies/nomic-bio)"
   - "note: Existing record has founded 2020 from YC batch year; YC page states 2017 (used). (https://www.ycombinator.com/companies/nomic-bio)"
 field_sources:
@@ -45,6 +47,7 @@ field_sources:
   links.x: y-combinator
   links.linkedin: y-combinator
   links.github: y-combinator
+  links.careers: nomic-bio
   total_raised_usd_m: business-wire
 people:
   - person: milad-dagher
@@ -62,16 +65,24 @@ rounds:
     date: 2024-09-17
     amount_usd_m: 42
     leads: []
-    investors: []
-    source: business-wire
-    confidence: medium
-  - round: Other
+    investors:
+      - amplitude-ventures
+      - avant-bio
+      - lux-capital
+      - real-ventures
+      - sr-one
+    source: betakit-2024-09
+    confidence: high
+  - round: Series A
     date: 2021-12-08
     amount_usd_m: 17
-    leads: []
-    investors: []
-    source: fierce-biotech-2021-12
-    confidence: medium
+    leads:
+      - lux-capital
+    investors:
+      - sr-one
+      - casdin-capital
+    source: betakit-2021-12
+    confidence: high
 programs:
   - program: y-combinator
     batch: W20
@@ -83,7 +94,34 @@ headcount:
     count: 100
     source: y-combinator
     confidence: high
+press:
+  - date: 2024-09-18
+    headline: Nomic Bio secures $42 million Series B to expand startup's protein mapping platform
+    outlet: BetaKit
+    url: https://betakit.com/nomic-bio-secures-42-million-series-b-to-expand-startups-protein-mapping-platform/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2024-09-18
+    headline: "Nomic Bio: Protein Profiling Company Raises $42 Million (Series B)"
+    outlet: Pulse 2.0
+    url: https://pulse2.com/nomic-bio-protein-profiling-company-raises-42-million-series-b
+    type: news
+    retrieved: 2026-12-02
 sources:
+  betakit-2024-09:
+    url: https://betakit.com/nomic-bio-secures-42-million-series-b-to-expand-startups-protein-mapping-platform/
+    title: Nomic Bio secures $42 million Series B to expand startup's protein mapping platform
+    publisher: BetaKit
+    kind: press
+    published: 2024-09-18
+    retrieved: 2026-12-02
+  betakit-2021-12:
+    url: https://betakit.com/rebranded-nomic-bio-raises-17-million-to-fuel-development-of-protein-measuring-platform/
+    title: Rebranded Nomic Bio raises $17 million to fuel development of protein-measuring platform
+    publisher: BetaKit
+    kind: press
+    published: 2021-12-08
+    retrieved: 2026-12-02
   nomic-bio:
     url: https://www.nomic.bio/
     title: Nomic Bio — one-liner source
