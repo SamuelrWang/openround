@@ -38,6 +38,9 @@ review:
   - "note: No founders, founding year or HQ found on site; PR Newswire release (via Google News RSS, Sep 10 2026) reports $22M raise but article body not readable. (https://news.google.com/rss/search?q=Luminary+withluminary+founder+raised)"
   - "note: Not re-searched this run; existing rounds kept."
   - "note: Stated as 'nearly $32 million'; no valuation disclosed in any source seen. (https://www.thinkadvisor.com/2026/09/11/wealth-transfer-platform-luminary-raises-22m/)"
+  - "note: seed month not stated on any opened page; left as 2023. Seed company page is undated ('announcing today'); PR Newswire release says seed was 2023; 8VC post 'Fintech's Next Frontier: Introducing Luminary' dated 2023-02-14 states no round details; CB Insights snippet (unopened) says 2023-02-14. A 2024 convertible note appears only in an unopened CB Insights snippet, not recorded. Valuation not disclosed. (https://www.8vc.com/resources/fintechs-next-frontier-introducing-luminary)"
+  - "note: seed investors: seed page names Rockefeller Asset Management Technology Ventures Group (recorded as its own investor file) alongside Fin Capital and Focus Financial Partners. (https://withluminary.com/resources/introducing-luminary-technology-transforming-wealth-transfer)"
+  - "note: no public source found for: x (withluminary.com links only LinkedIn), headcount (2026-12-02 max-enrich)"
 field_sources:
   founded: luminary
   description: withluminary-com
@@ -75,10 +78,32 @@ rounds:
     amount_usd_m: 9.5
     leads:
       - 8vc
-    investors: []
-    source: pr-newswire-2026-09
-    confidence: medium
+    investors:
+      - fin-capital
+      - focus-financial-partners
+      - rockefeller-asset-management-technology-ventures-group
+    source: luminary-intro
+    confidence: high
+press:
+  - date: 2026-11-12
+    headline: Estate planning provider Luminary raises $22M
+    outlet: InvestmentNews
+    url: https://www.investmentnews.com/advisor-tech/estate-planning-provider-luminary-raises-22m/268937
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-09-10
+    headline: Luminary Raises $22 Million to Power the Data Infrastructure Behind Wealth Transfer
+    outlet: Luminary
+    url: https://withluminary.com/resources/luminary-raises-series-a
+    type: press
+    retrieved: 2026-12-02
 sources:
+  luminary-intro:
+    url: https://withluminary.com/resources/introducing-luminary-technology-transforming-wealth-transfer
+    title: "Introducing Luminary: technology transforming wealth transfer"
+    publisher: Luminary
+    kind: company
+    retrieved: 2026-12-02
   withluminary-com:
     url: https://www.withluminary.com/
     title: Luminary — one-liner source

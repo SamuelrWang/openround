@@ -44,6 +44,9 @@ review:
   - "note: Namesake trap: web search for Kick founder/HQ returns the Kick streaming platform (Melbourne); nothing taken. Felicis post says Kick was live 12 months as of 2025-11-05, no founding year. (https://www.felicis.com/blog/kick-announcement)"
   - "note: Series A amount not stated separately; Kick's own post says $20M raised in total. Nothing taken for the round. (https://www.kick.co/resources/building-accounting-firm-of-the-future)"
   - "note: General Catalyst jobs page lists 2011, which looks wrong for Kick. (https://jobs.generalcatalyst.com/companies/kick)"
+  - "note: duplicate round removed: 'Other' 2024-10-17 $9M (Axios, news.google.com URL, page not opened) was the same raise as the Seed 2024-10-17 $9M; Axios Pro page returned 403. (https://www.axios.com/pro/fintech-deals/2024/10/17/bookkeeping-startup-kick-9-million-ai)"
+  - "note: re-checked: Felicis page does not name the Series A or give an amount; Kick banner says $20M raised from OpenAI, GV & GC, not stated as this round alone; total 20 kept, no valuation public. (https://www.kick.co/resources/introducing-kick)"
+  - "note: no public source found for: headcount (kick.co home states none); only 1 press item opened (2026-12-02 max-enrich)"
 field_sources:
   total_raised_usd_m: kick
   description: kick-co
@@ -69,13 +72,6 @@ rounds:
       - openai-startup-fund
     source: felicis-2025-11
     confidence: high
-  - round: Other
-    date: 2024-10-17
-    amount_usd_m: 9
-    leads: []
-    investors: []
-    source: axios-2024-10
-    confidence: medium
   - round: Seed
     date: 2024-10-17
     amount_usd_m: 9
@@ -87,6 +83,13 @@ rounds:
       - scott-belsky
     source: kick-2024-10
     confidence: high
+press:
+  - date: 2025-11-05
+    headline: Bringing the Self-Driving Experience to Bookkeeping
+    outlet: Felicis
+    url: https://www.felicis.com/insight/kick-announcement
+    type: news
+    retrieved: 2026-12-02
 sources:
   kick-co:
     url: https://www.kick.co/
@@ -99,13 +102,6 @@ sources:
     title: https://www.kick.co/about
     publisher: Kick
     kind: company
-    retrieved: 2026-11-18
-  axios-2024-10:
-    url: https://news.google.com/rss/articles/CMikgFBVV95cUxQNkxBNGdhMWc1aFBKWWZPRlRoam45eTdZSVlJempybk1tU1hQN3M2bV8wTEM5ckZYU096TG5OVE5ueG9LT1Z1R2FrRTVRN0FydW9qc2hFUnhzUEM1bHVZYTRYT3dMQkt6Zl9CTllaeVVMMjRzX1ZOU2xlSWpJUXVyYlZ4QlRnUDA4VkhaN2M5WWg3UQ?oc=5
-    title: Kick raises $9 million for AI-driven bookkeeping
-    publisher: Axios
-    kind: press
-    published: 2024-10-17
     retrieved: 2026-11-18
   felicis-2025-11:
     url: https://www.felicis.com/blog/kick-announcement
