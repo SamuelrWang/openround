@@ -47,6 +47,10 @@ review:
   - "note: The Information reported ~$3B valuation but pre/post not stated; headline 150M vs announced 152M. (https://frontofficesports.com/andreessen-horowitz-150m-round-axie-infinity)"
   - "note: GamesBeat gives 2017 as founding year; most sources say 2018. Picked 2018. (https://gamesbeat.com/?p=203761)"
   - "note: Series B (Oct 2021) valuation near $3B; another aggregator lists $1.9B as of April 2022. (https://multiples.vc/private-comps/sky-mavis)"
+  - "note: duplicate rounds merged: 'Seed 2021-05-11 $7.5M' (Wikipedia) and 'Series A 2021-05 $7.5M' (The Block, citing Crunchbase) are the same round; Decrypt calls it Series A led by Libertus Capital and names other unnamed participants. (https://decrypt.co/70554/ethereum-nft-game-axie-infinity-mark-cuban-alexis-ohanian)"
+  - "note: Decrypt 2021-05 also names Kevin Lin as investor; not added because no page ties him to an existing Kevin Lin person file (kevin-lin = Twitch co-founder, kevin-lin-2 = angel on another round). (https://decrypt.co/70554/ethereum-nft-game-axie-infinity-mark-cuban-alexis-ohanian)"
+  - "note: Apr 2022 $150M re-sourced from a news.google.com URL to TechCrunch: Binance named lead on 2022-04-06; The Block 2022-07-15 says Binance would no longer lead and reduced its amount (undisclosed). (https://www.theblock.co/amp/post/157859/binance-scales-back-investment-in-axie-infinity-developers-post-hack-fundraise)"
+  - "note: Series B re-sourced from a news.google.com URL to The Block; no valuation stated on the page (The Information reported ~$3B before announcement, per The Block). (https://theblock.co/post/119521/axie-infinity-maker-sky-mavis-raises-150-million-in-round-led-by-a16z)"
   - "note: Seedtable lists $318.5M. (https://seedtable.com/startups/Sky_Mavis-99XEYK9)"
   - "note: CB Insights and Caplight list Singapore. (https://www.cbinsights.com/company/sky-mavis)"
 field_sources:
@@ -84,10 +88,16 @@ rounds:
   - round: Other
     date: 2022-04-06
     amount_usd_m: 150
-    leads: []
-    investors: []
-    source: techcrunch-2022-04
-    confidence: medium
+    leads:
+      - binance
+    investors:
+      - animoca-brands
+      - andreessen-horowitz
+      - dialectic
+      - paradigm
+      - accel
+    source: techcrunch-2022-04-06
+    confidence: high
   - round: Series B
     date: 2021-10-05
     amount_usd_m: 152
@@ -97,23 +107,35 @@ rounds:
       - accel
       - paradigm
       - samsung-next
-    source: the-block-2021-10
-    confidence: medium
-  - round: Seed
+    source: the-block-2021-10-05
+    confidence: high
+  - round: Series A
     date: 2021-05-11
     amount_usd_m: 7.5
-    leads: []
+    leads:
+      - libertus-capital
     investors:
       - mark-cuban
-    source: wikipedia
+      - seven-seven-six
+      - collab-currency
+      - animoca-brands
+      - blocktower-capital
+      - defi-alliance
+    source: decrypt-2021-05
     confidence: medium
-  - round: Series A
-    date: 2021-05
-    amount_usd_m: 7.5
-    leads: []
-    investors: []
-    source: the-block-2021-10-2
-    confidence: medium
+press:
+  - date: 2024-11-25
+    headline: Axie Infinity game developer Sky Mavis lays off 21% of workforce
+    outlet: The Block
+    url: https://www.theblock.co/post/328005/sky-mavis-slashes-21-of-workforce
+    type: news
+    retrieved: 2026-12-02
+  - date: 2024-11-25
+    headline: "'Axie Infinity' Developer Sky Mavis Lays Off 21% of Staff, Confirms New Game"
+    outlet: Decrypt
+    url: https://decrypt.co/293442/axie-infinity-sky-mavis-laysoffs
+    type: news
+    retrieved: 2026-12-02
 sources:
   skymavis-com:
     url: https://skymavis.com/
@@ -127,32 +149,32 @@ sources:
     publisher: Wikipedia
     kind: database
     retrieved: 2026-11-18
-  the-block-2021-10:
-    url: https://news.google.com/rss/articles/CBMilwFBVV95cUxQWXh1TExEMC0yV2ZSUGYyZGZNdFpKSDBCekFoNjBycmVDaHkzdW1VRTZ6UkpxNUVyODFFQ1VrNElQdW00ODBVM1QzVUlZWXNZNFRVMHZIcFk0UFNta3FtMWktbXNwdnF0QmltYUNabEMyY29HakdRaUJIalZMLXd0VFNoUDVrYnhFSmlUZjZwUi0wU0pMMjlF?oc=5
-    title: Axie Infinity creator nets $152 million in Series B funding led by a16z
+  the-block-2021-10-05:
+    url: https://theblock.co/post/119521/axie-infinity-maker-sky-mavis-raises-150-million-in-round-led-by-a16z
+    title: https://theblock.co/post/119521/axie-infinity-maker-sky-mavis-raises-150-million-in-round-led-by-a16z
     publisher: The Block
     kind: press
     published: 2021-10-05
-    retrieved: 2026-11-18
-  techcrunch-2022-04:
-    url: https://news.google.com/rss/articles/CBMitgFBVV95cUxNX3I2SVFURWJLWGEyYVlFcHpGWUZza2E5VHBZdWYxVTBYWG9mTnQxSUxnNkxhQTBwMHBoMTZKZE1tZUVQbXlLVGhFc3ozU3BVQ3JTLVh4XzNhTnNLcTRGZ1l6TmtQeG00cHB2bTVYNlN2RTQ4Y3VmT3Y3OXNHUnIyRGE0Z3lUWXdZS29XZmdZQ0MwQ1E5bkFyZ3FoamNEY2o5S1pORkU1U093WlZscll2VVFJLVFsUQ?oc=5
-    title: Axie Infinity creator raises $150M round to compensate victims of ~$625M Ronin hack
+    retrieved: 2026-12-02
+  techcrunch-2022-04-06:
+    url: https://techcrunch.com/2022/04/06/axie-infinity-creator-raises-150m-round-to-compensate-victims-of-625m-ronin-hack
+    title: https://techcrunch.com/2022/04/06/axie-infinity-creator-raises-150m-round-to-compensate-victims-of-625m-ronin-hack
     publisher: TechCrunch
     kind: press
     published: 2022-04-06
-    retrieved: 2026-11-18
+    retrieved: 2026-12-02
+  decrypt-2021-05:
+    url: https://decrypt.co/70554/ethereum-nft-game-axie-infinity-mark-cuban-alexis-ohanian
+    title: https://decrypt.co/70554/ethereum-nft-game-axie-infinity-mark-cuban-alexis-ohanian
+    publisher: Decrypt
+    kind: press
+    published: 2021-05-11
+    retrieved: 2026-12-02
   binance-square:
     url: https://www.binance.com/bg/square/post/476698
     title: https://www.binance.com/bg/square/post/476698
     publisher: Binance Square
     kind: press
-    retrieved: 2026-11-18
-  the-block-2021-10-2:
-    url: https://www.theblock.co/post/119521/axie-infinity-maker-sky-mavis-raises-150-million-in-round-led-by-a16z
-    title: Series B article citing Crunchbase for $7.5M Series A (search snippet)
-    publisher: The Block
-    kind: press
-    published: 2021-10-05
     retrieved: 2026-11-18
   e27:
     url: https://e27.co/a16z-leads-axie-infinity-parent-sky-maviss-us152m-series-b-round-20211005/

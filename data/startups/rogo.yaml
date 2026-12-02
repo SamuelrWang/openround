@@ -49,6 +49,9 @@ review:
   - "note: No founders, founded year or HQ named on rogo.com/company; web search budget exhausted. (https://rogo.com/company)"
   - "note: Founding year: most sources say 2022; some late 2021. Record keeps 2021. (https://research.contrary.com/company/rogo)"
   - "note: Aggregators lower/older: ZoomInfo $235M, Sacra $165M, CB Insights $150.5M. (https://sacra.com/c/rogo)"
+  - "note: duplicate Series D (2026-05, The Financial Technology Report) merged into the 2026-04-29 Pulse 2.0 round; FinTech Report says 'estimated $2B' valuation, pre/post unstated, so valuation left out. (https://thefinancialtechnologyreport.com/rogo-raises-160-million-series-d-to-scale-agentic-ai-platforms-for-finance/)"
+  - "note: Series B ($50M, 2025-04-30, Thrive) added from company page; page states no valuation, total funding $75M after this round. (https://rogo.com/news/rogo-announces-50m-series-b)"
+  - "note: no public source found for: headcount (Fortune and FinTech Global pages state no employee count) (2026-12-02 max-enrich)"
 field_sources:
   description: rogo
   links.x: rogo-2
@@ -74,18 +77,6 @@ people:
     source: contrary-research
     confidence: medium
 rounds:
-  - round: Series D
-    date: 2026-05
-    amount_usd_m: 160
-    valuation_usd_m: 2000
-    valuation_basis: post
-    leads:
-      - kleiner-perkins
-    investors:
-      - sequoia-capital
-      - j-p-morgan-growth-equity-partners
-    source: the-financial-technology-report-2026-05
-    confidence: medium
   - round: Series D
     date: 2026-04-29
     amount_usd_m: 160
@@ -117,6 +108,20 @@ rounds:
       - jp-morgan
     source: pulse-2-0-2026-01
     confidence: medium
+  - round: Series B
+    date: 2025-04-30
+    amount_usd_m: 50
+    leads:
+      - thrive-capital
+    investors:
+      - j-p-morgan-growth-equity-partners
+      - tiger-global
+      - positive-sum
+      - khosla-ventures
+      - boxgroup
+      - alleycorp
+    source: rogo-series-b
+    confidence: high
   - round: Series A
     date: 2024-10-04
     amount_usd_m: 18.5
@@ -128,6 +133,19 @@ rounds:
       - eric-schmidt
     source: pulse-2-0-2024-10
     confidence: medium
+press:
+  - date: 2026-04-29
+    headline: Rogo raises $160m Series D to scale finance AI platform
+    outlet: FinTech Global
+    url: https://fintech.global/2026/04/29/rogo-raises-160m-series-d-to-scale-finance-ai-platform/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2024-10-01
+    headline: "Exclusive: Rogo, an AI startup focused on finance, raised its $18.5 million Series A"
+    outlet: Fortune
+    url: https://fortune.com/2024/10/01/rogo-ai-startup-finance-raised-18-5-million-series-a/
+    type: news
+    retrieved: 2026-12-02
 sources:
   rogo-com:
     url: https://rogo.com/
@@ -193,3 +211,10 @@ sources:
     publisher: FF News
     kind: press
     retrieved: 2026-11-26
+  rogo-series-b:
+    url: https://rogo.com/news/rogo-announces-50m-series-b
+    title: https://rogo.com/news/rogo-announces-50m-series-b
+    publisher: Rogo
+    kind: company
+    published: 2025-04-30
+    retrieved: 2026-12-02
