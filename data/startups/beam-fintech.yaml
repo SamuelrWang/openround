@@ -32,6 +32,7 @@ found_via:
     retrieved: 2026-11-17
 review:
   - wikidata_name_match
+  - "note: no public source found for: total_raised, valuation (Beam Series A page states neither) (https://www.trybeam.com/resources/beam-series-a)"
   - "note: Beam says 'Beam is now a part of CompanyCam' (page updated 2026-03-02): likely acquired/merged; status should be reviewed. No funding round found. (https://www.trybeam.com/resources/beam-companycam)"
   - "note: CompanyCam acquired Beam Finance Inc. in March 2026; status should be exited. (https://siliconprairienews.com/2026/03/companycam-acquires-california-construction-fintech-startup-beam/)"
 field_sources:
@@ -55,8 +56,11 @@ rounds:
       - zigg-capital
     investors:
       - accel
-    source: axios-pro-2025-02
-    confidence: medium
+      - teamworthy-ventures
+      - rxr
+      - 20sales
+    source: beam-series-a-2025-02
+    confidence: high
   - round: Seed
     date: 2023-03-23
     amount_usd_m: 4
@@ -67,6 +71,24 @@ rounds:
       - wischoff-ventures
     source: techcrunch-2023-03
     confidence: high
+headcount:
+  - date: 2023-03-23
+    count: 5
+    source: techcrunch-2023-03
+    confidence: medium
+press:
+  - date: 2025-02-12
+    headline: "Beam Raises $11M Series A to Transform Construction Sales & Financial Management"
+    outlet: Beam
+    url: https://www.trybeam.com/resources/beam-series-a
+    type: press
+    retrieved: 2026-12-02
+  - date: 2023-03-23
+    headline: "Former Stripe engineer raises $4M for Beam, a fintech startup out to help contractors get paid faster"
+    outlet: TechCrunch
+    url: https://techcrunch.com/2023/03/23/former-stripe-engineer-raises-4m-for-beam-a-fintech-startup-out-to-help-contractors-get-paid-faster
+    type: news
+    retrieved: 2026-12-02
 sources:
   trybeam-com:
     url: https://www.trybeam.com/
@@ -87,6 +109,13 @@ sources:
     kind: press
     published: 2023-03-23
     retrieved: 2026-11-18
+  beam-series-a-2025-02:
+    url: https://www.trybeam.com/resources/beam-series-a
+    title: Beam Raises $11M Series A
+    publisher: Beam
+    kind: company
+    published: 2025-02-12
+    retrieved: 2026-12-02
   axios-pro-2025-02:
     url: https://www.axios.com/pro/fintech-deals/2025/02/12/construction-startup-fintech-beam-11-million
     title: Construction startup fintech Beam $11 million
