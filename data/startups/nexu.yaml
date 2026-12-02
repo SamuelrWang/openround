@@ -43,6 +43,10 @@ review:
   - "note: YC page states no founded year; existing 2020 is batch year. (https://www.ycombinator.com/companies/nexu)"
   - "note: $53M total is as of Oct 2023, excluding the $20M Series B; later debt facilities (HSBC MX$2.5B credit line, https://latamlist.com/nexu-secures-143m-credit-line-from-hsbc/) not included. No valuation found. (https://www.techloy.com/nexu-mexico-series-b-funding.md)"
   - "note: No X/Twitter link on company site footer (Facebook, Instagram, LinkedIn only). (https://landing.nexu.mx)"
+  - "note: BBVA Spark debt amount_usd_m = 55 is LatamFintech's approximate conversion of MXN 1,013M (BBVA's own page, 2026-11-09, states only MXN 1,013M and no USD). (https://www.latamfintech.co/articles/fintech-nexu-obtiene-una-linea-de-credito-de-us-55m-de-bbva-spark-para-facilitar-el-acceso-a-vehiculos-en-mexico)"
+  - "note: Techloy: $53M raised in previous rounds before the Series B (total through Oct 2023 about $73M, not stated on page). No valuation public. (https://www.techloy.com/nexu-mexico-series-b-funding.md)"
+  - "note: headcount 200 = nexu.mx homepage '+ 200 Colaboradores' (2026-12-02); YC directory showed 63 on 2026-11-18, Bloomberg Línea 120 in Jan 2022. (https://www.nexu.mx/)"
+  - "note: no public source found for: x, careers (nexu.mx home links neither) (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -63,11 +67,12 @@ people:
 rounds:
   - round: Debt
     date: 2026-11-09
+    amount_usd_m: 55
     leads: []
     investors:
       - bbva-spark
-    source: bbva-2026-11
-    confidence: high
+    source: latamfintech-2026-11
+    confidence: medium
   - round: Debt
     date: 2026-07-08
     amount_usd_m: 143
@@ -117,11 +122,39 @@ programs:
     source: y-combinator
     confidence: high
 headcount:
+  - date: 2026-12-02
+    count: 200
+    source: nexu-mx
+    confidence: high
   - date: 2026-11-18
     count: 63
     source: y-combinator
     confidence: high
+  - date: 2022-01-25
+    count: 120
+    source: bloomberg-li-nea-2022-01
+    confidence: high
+press:
+  - date: 2023-10-24
+    headline: Nexu achieves USD$20 million Series B investment round
+    outlet: Contxto
+    url: https://www.contxto.com/en/deals/nexu-achieves-usd20-million-series-b-investment-round/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2022-01-25
+    headline: Nexu, a Mexican Fintech in the Auto Loans Space, Raises $50M in Debt and Equity
+    outlet: Bloomberg Línea
+    url: https://www.bloomberglinea.com/english/nexu-a-mexican-fintech-in-the-auto-loans-space-raises-50m-in-debt-and-equity/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  latamfintech-2026-11:
+    url: https://www.latamfintech.co/articles/fintech-nexu-obtiene-una-linea-de-credito-de-us-55m-de-bbva-spark-para-facilitar-el-acceso-a-vehiculos-en-mexico
+    title: Fintech Nexu obtiene una linea de credito de US$55M de BBVA Spark para facilitar el acceso a vehiculos en Mexico
+    publisher: LatamFintech
+    kind: press
+    published: 2026-11-13
+    retrieved: 2026-12-02
   nexu-mx:
     url: https://www.nexu.mx/
     title: Nexu — one-liner source

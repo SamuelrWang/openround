@@ -38,6 +38,11 @@ review:
   - "note: Founded year: search snippet says late 2024; Seedtable also says 2024 but names only Sabaliauskas as founder. (https://seedtable.com/companies/nexosai/funding-rounds/seed-2025-01)"
   - "note: nexos.ai about page returned 403 to fetch; website and people not directly confirmed there. (https://nexos.ai/about-us/)"
   - "note: EUR 30M round (Index, Evantic co-led); USD 34.8-34.9M per Seedtable/ZoomInfo. The two Series A dates look like one round (release 29 Sep, coverage 21 Oct). Valuation about EUR 300M, pre/post not stated. (https://www.indexventures.com/perspectives/nexosai-raises-30m-to-expedite-enterprise-ai-adoption/)"
+  - "note: duplicate round: two Series A entries (2025-09-29 and 2025-10-21, both seedtable) were one round; merged into one dated 2025-10-20 (TechCrunch), Index page also dated 2025-10-21. No page states total raised. (https://www.indexventures.com/perspectives/nexosai-raises-30m-series-a-to-expedite-enterprise-ai-adoption/)"
+  - "alt: Series A lead = Dig Ventures (https://seedtable.com/companies/nexosai/funding-rounds/series-a-2025-09); Index Ventures/Tech.eu/TechCrunch state Index Ventures and Evantic Capital co-led, kept"
+  - "alt: Series A amount_usd_m = 34.9 (https://seedtable.com/companies/nexosai/funding-rounds/series-a-2025-09); TechCrunch states EUR 30 million (about $35 million)"
+  - "note: Series A valuation 'EUR 300 million (approximately $350 million)' per a company spokesperson, pre/post not stated, not entered. tech.eu (2025-10-21) also states EUR 30M, co-leads Evantic and Index. (https://techcrunch.com/?p=3059683)"
+  - "note: no public source found for: careers, headcount (nexos.ai site returned 403) (2026-12-02 max-enrich)"
 field_sources:
   description: techcrunch
   founded: tech-eu
@@ -57,36 +62,45 @@ people:
     confidence: medium
 rounds:
   - round: Series A
-    date: 2025-10-21
-    leads:
-      - index-ventures
-      - evantic
-    investors: []
-    source: seedtable
-    confidence: medium
-    amount_usd_m: 34.9
-  - round: Series A
-    date: 2025-09-29
+    date: 2025-10-20
+    amount_usd_m: 35
     leads:
       - index-ventures
       - evantic
     investors:
       - creandum
       - dig-ventures
-    source: seedtable
-    confidence: medium
-    amount_usd_m: 34.9
+    source: techcrunch-2025-10
+    confidence: high
   - round: Seed
-    date: 2025-01
+    date: 2025-01-17
     amount_usd_m: 8
     leads:
       - index-ventures
     investors:
       - creandum
       - dig-ventures
+      - olivier-pomel
+      - sebastian-siemiatkowski
+      - ilkka-paananen
+      - avishai-abrahami
     source: index-ventures-2025-10
     confidence: high
+press:
+  - date: 2025-10-21
+    headline: nexos.ai secures €30M to tackle the enterprise AI adoption challenge
+    outlet: Tech.eu
+    url: https://tech.eu/2025/10/21/nexosai-secures-eur30m-to-tackle-the-enterprise-ai-adoption-challenge/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2025-10:
+    url: https://techcrunch.com/?p=3059683
+    title: nexos.ai Series A (EUR 30 million, about $35 million)
+    publisher: TechCrunch
+    kind: press
+    published: 2025-10-20
+    retrieved: 2026-12-02
   indexventures-com:
     url: https://www.indexventures.com/companies/nexosai/
     title: nexos.ai — one-liner source
