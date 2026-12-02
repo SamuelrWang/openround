@@ -23,6 +23,8 @@ total_raised_usd_m: 69.5
 links:
   website: https://stairwell.com/
   linkedin: https://www.linkedin.com/company/stairwell-security/
+  careers: https://stairwell.com/about/careers/
+  youtube: https://www.youtube.com/@StairwellSecurity
 last_verified: 2026-11-17
 source: stairwell-com
 confidence: high
@@ -41,10 +43,15 @@ review:
   - "note: Forge Global third-party estimate of Series B post-money valuation (Oct 2022), not company-disclosed; Dealroom range $250-500M. (https://dealroom.co/companies/stairwell/)"
   - "note: LeadIQ lists Sunnyvale as HQ; most sources Mountain View. (https://leadiq.com/c/stairwell-inc/5f99893c39598c85f4304317)"
   - "note: No X link on homepage. (https://stairwell.com)"
+  - "note: re-sourced Series B to Help Net Security (Dark Reading returned 403 and could not be opened); total raised $69.5M is as of Oct 2022, later funding not seen. (https://www.helpnetsecurity.com/2022/10/13/stairwell-funding/)"
+  - "alt: person mike-wiacek role = Founder and CEO (https://techcrunch.com/2021/09/21/stairwell-secures-20m-series-a-to-help-organizations-outsmart-attackers); Emmy Linder named CEO July 2025 per existing record, not re-checked."
+  - "note: no public source found for: x (stairwell.com footer has no X link) (2026-12-02 max-enrich)"
 field_sources:
+  links.careers: stairwell-com
+  links.youtube: stairwell-com
   description: stairwell-com
   founded: cb-insights
-  total_raised_usd_m: dark-reading
+  total_raised_usd_m: help-net-security-2022-10
   valuation_usd_m: forge-global
   hq: built-in
   links.linkedin: stairwell-2
@@ -72,8 +79,8 @@ rounds:
       - gradient-ventures
       - eric-schmidt
       - michael-ovitz
-    source: dark-reading
-    confidence: medium
+    source: help-net-security-2022-10
+    confidence: high
   - round: Series A
     date: 2021-09-21
     amount_usd_m: 20
@@ -83,7 +90,50 @@ rounds:
     investors: []
     source: techcrunch-2021-09
     confidence: medium
+  - round: Seed
+    date: 2020-10-28
+    amount_usd_m: 4.5
+    leads:
+      - accel
+    investors:
+      - sequoia-capital
+      - gradient-ventures
+      - allen-company
+    source: techcrunch-2020-10
+    confidence: high
+headcount:
+  - date: 2021-09-21
+    count: 21
+    source: techcrunch-2021-09
+    confidence: medium
+press:
+  - date: 2022-10-13
+    headline: Stairwell raises $45 million to secure organizations against emerging malware threats
+    outlet: Help Net Security
+    url: https://www.helpnetsecurity.com/?p=244132
+    type: news
+    retrieved: 2026-12-02
+  - date: 2021-09-21
+    headline: Stairwell secures $20M Series A to help organizations outsmart attackers
+    outlet: TechCrunch
+    url: https://techcrunch.com/2021/09/21/stairwell-secures-20m-series-a-to-help-organizations-outsmart-attackers
+    type: news
+    retrieved: 2026-12-02
 sources:
+  help-net-security-2022-10:
+    url: https://www.helpnetsecurity.com/2022/10/13/stairwell-funding/
+    title: Stairwell raises $45 million to secure organizations against emerging malware threats
+    publisher: Help Net Security
+    kind: press
+    published: 2022-10-13
+    retrieved: 2026-12-02
+  techcrunch-2020-10:
+    url: https://techcrunch.com/2020/10/28/chronicle-cso-stairwell-cybersecurity-startup
+    title: Chronicle CSO Stairwell cybersecurity startup
+    publisher: TechCrunch
+    kind: press
+    published: 2020-10-28
+    retrieved: 2026-12-02
   stairwell-com:
     url: https://stairwell.com/
     title: Stairwell — one-liner source

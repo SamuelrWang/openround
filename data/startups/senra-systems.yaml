@@ -44,6 +44,11 @@ review:
   - "note: Series B participants per search snippet also include Sequoia Capital (TechCrunch/Pulse 2.0); Startup Fortune omits it. A company profile lists total funding $90M (likely pre-Series B). (https://pulse2.com/senra-systems-announces-65-million-series-b-and-plans-for-third-manufacturing-facility/)"
   - "note: Search snippets name Jordan Black and Benjamin Shanahan as founders; existing record lists Ken Venner as co-founder. HQ listed as Redondo Beach by one listing; Cypress is the factory. (https://theflyingengineer.com/listing/senra-systems/)"
   - "note: Site lists Redondo Beach office and a Cypress, CA factory; AlphaMaven and CityBiz describe it as Cypress-based (https://www.alpha-maven.com/story/venture-capital/senra-systems-receives-65m-series-b-round)"
+  - "note: Series A (2025-06) and 'Other' 2025-06-19 $25M were the same round (duplicate); kept Series A, removed the Other round (old source Aviation Week via a news.google.com URL; Aviation Week dated it 2025-06-19). (https://dot.la/senra-raises-25m-aerospace-automation-2672446003.html)"
+  - "note: No valuation disclosed in the Series B release; total raised 'over $112 million'. (https://www.prnewswire.com/news-releases/senra-systems-announces-65-million-series-b-plans-for-third-manufacturing-facility-302825664.html)"
+  - "note: re-sourced Series B from a news.google.com URL to the company release; TechCrunch also states the round and co-leads. (https://techcrunch.com/2026/07/15/a-spacex-vet-raised-65m-to-pull-wire-harnesses-out-of-the-cold-war-era)"
+  - "note: Jordan Black set founder: false per merge instruction; Wiring Harness News and The Defense Post call him CEO, no page opened calls him founder, while Startup Fortune (earlier source) names him a founder. (https://thedefensepost.com/2026/07/17/senra-wire-harness-funding/)"
+  - "note: Series A investor 'Pax Ventures' resolved to pax-ventures (replaces ambiguous pax-2). (https://dot.la/senra-raises-25m-aerospace-automation-2672446003.html)"
 field_sources:
   description: senrasystems-us
   links.careers: senrasystems-us
@@ -55,7 +60,7 @@ field_sources:
 people:
   - person: jordan-black
     role: CEO
-    founder: true
+    founder: false
     source: startup-fortune-2026-07
     confidence: high
   - person: ken-venner
@@ -72,33 +77,77 @@ rounds:
   - round: Series B
     date: 2026-07-15
     amount_usd_m: 65
-    leads: []
-    investors:
+    leads:
       - lowercarbon-capital
       - interlagos
+    investors:
       - alumni-ventures
       - andreessen-horowitz
       - founders-fund
       - general-catalyst
-    source: finsmes-2026-07
-    confidence: medium
-  - round: Other
-    date: 2025-06-19
-    amount_usd_m: 25
-    leads: []
-    investors: []
-    source: aviation-week-2025-06
-    confidence: medium
+      - sequoia-capital
+      - dylan-field
+      - civ
+      - 8vc
+      - the-friedkin-group
+      - jaws-estates-capital
+      - sozo-ventures
+    source: prnewswire-2026-07
+    confidence: high
   - round: Series A
     date: 2025-06-18
     amount_usd_m: 25
-    leads: []
+    leads:
+      - dylan-field
+      - civ
     investors:
       - 8vc
-      - pax-2
-    source: o-melveny-2025-06
+      - pax-ventures
+      - general-catalyst
+      - sequoia-capital
+      - founders-fund
+      - andreessen-horowitz
+    source: dot-la-2025-06
+    confidence: high
+headcount:
+  - date: 2026-07-21
+    count: 190
+    source: wiring-harness-news
     confidence: medium
+press:
+  - date: 2026-07-21
+    headline: "Company Profile: Senra Systems"
+    outlet: Wiring Harness News
+    url: https://wiringharnessnews.com/company-profile-senra-systems/
+    type: feature
+    retrieved: 2026-12-02
+  - date: 2026-07-17
+    headline: Senra Raises $65M to Expand Aerospace, Defense Wire Harness Production
+    outlet: The Defense Post
+    url: https://thedefensepost.com/2026/07/17/senra-wire-harness-funding/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-06-19
+    headline: Senra Systems Raises $25M For A&D Wire Harnesses
+    outlet: Aviation Week
+    url: https://aviationweek.com/aerospace/manufacturing-supply-chain/senra-systems-raises-25m-ad-wire-harnesses
+    type: news
+    retrieved: 2026-12-02
 sources:
+  prnewswire-2026-07:
+    url: https://www.prnewswire.com/news-releases/senra-systems-announces-65-million-series-b-plans-for-third-manufacturing-facility-302825664.html
+    title: Senra Systems announces $65 million Series B, plans for third manufacturing facility
+    publisher: PR Newswire
+    kind: company
+    published: 2026-07-15
+    retrieved: 2026-12-02
+  dot-la-2025-06:
+    url: https://dot.la/senra-raises-25m-aerospace-automation-2672446003.html
+    title: Senra raises $25M for aerospace automation
+    publisher: dot.LA
+    kind: press
+    published: 2025-06-27
+    retrieved: 2026-12-02
   senrasystems-us:
     url: https://senrasystems.us/
     title: Senra Systems — one-liner source

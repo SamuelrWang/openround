@@ -38,6 +38,10 @@ review:
   - "note: Series D (Feb 2025, $100M, led by Menlo Ventures, total $204M) already recorded; Pulse 2.0 page confirms. Aggregators (Multiples, CB Insights) show $193M total. No 2026 round found. (https://pulse2.com/semgrep-application-security-company-raises-100-million-series-d)"
   - "note: Lead and investors of the Series A not stated on the page. (https://techcrunch.com/2021/07/07/r2c-raises-27m-to-scale-its-security-focused-code-analysis-service/)"
   - "note: semgrep.dev/about names no founders; Wikipedia lists the three founders, Evans as CEO of r2c (Semgrep's former name). (https://en.wikipedia.org/wiki/Semgrep)"
+  - "note: Series A 2020-10 was co-led by Redpoint (Satish Dharmaraj) and Sequoia (Jim Goetz); both also backed an earlier unannounced seed (no amount/date). (https://techcrunch.com/2020/10/29/r2c-series-a)"
+  - "note: Series D page (SiliconANGLE) states total outside funding $204M, no valuation; $799.24M valuation is from Forge/StockAnalysis only. (https://siliconangle.com/2025/02/05/code-security-startup-semgrep-reels-100m-investors/)"
+  - "note: re-sourced Series C to TechCrunch (old source was a Crunchbase News Series D article); TechCrunch states total raised $93M at Series C. (https://techcrunch.com/2023/04/18/semgrep-formerly-r2c-lands-53m-investment-to-grow-code-security-platform/)"
+  - "note: headcount: no opened page (homepage, /about, three articles) states an employee count. (https://semgrep.dev/about)"
   - "note: Forge Global also lists Series D (Feb 2025) valuation $799.24M; not stated in company announcement. (https://forgeglobal.com/r2c_ipo)"
 field_sources:
   hq: wikipedia
@@ -78,13 +82,16 @@ rounds:
     source: rd
     confidence: high
   - round: Series C
-    date: "2023"
+    date: 2023-04-18
     amount_usd_m: 53
     leads:
       - lightspeed-venture-partners
-    investors: []
-    source: c
-    confidence: medium
+    investors:
+      - felicis
+      - redpoint
+      - sequoia-capital
+    source: techcrunch-2023-04
+    confidence: high
   - round: Series B
     date: 2021-07-07
     amount_usd_m: 27
@@ -96,13 +103,48 @@ rounds:
     source: techcrunch-2021-07
     confidence: high
   - round: Series A
-    date: 2020-10
+    date: 2020-10-29
     amount_usd_m: 13
-    leads: []
+    leads:
+      - redpoint
+      - sequoia-capital
     investors: []
-    source: techcrunch-2021-07
+    source: techcrunch-2020-10
     confidence: high
+press:
+  - date: 2025-02-05
+    headline: Semgrep Raises $100M for AI-Powered Code Security Platform
+    outlet: SecurityWeek
+    url: https://www.securityweek.com/semgrep-raises-100m-for-ai-powered-code-security-platform/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-02-05
+    headline: Series D announcement
+    outlet: Semgrep
+    url: https://semgrep.dev/blog/2025/series-d-announcement
+    type: press
+    retrieved: 2026-12-02
+  - date: 2025-02-05
+    headline: Code security startup Semgrep reels in $100M from investors
+    outlet: SiliconANGLE
+    url: https://siliconangle.com/2025/02/05/code-security-startup-semgrep-reels-100m-investors/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2020-10:
+    url: https://techcrunch.com/2020/10/29/r2c-series-a
+    title: r2c Series A
+    publisher: TechCrunch
+    kind: press
+    published: 2020-10-29
+    retrieved: 2026-12-02
+  techcrunch-2023-04:
+    url: https://techcrunch.com/2023/04/18/semgrep-formerly-r2c-lands-53m-investment-to-grow-code-security-platform/
+    title: Semgrep, formerly r2c, lands $53M investment to grow code security platform
+    publisher: TechCrunch
+    kind: press
+    published: 2023-04-18
+    retrieved: 2026-12-02
   rd:
     url: https://siliconangle.com/2025/02/05/code-security-startup-semgrep-reels-100m-investors/
     title: Code security startup Semgrep reels in $100M from investors

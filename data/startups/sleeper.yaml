@@ -52,6 +52,11 @@ review:
   - "note: Clay lists $67.3M. (https://clay.com/dossier/sleeper-funding)"
   - "note: Dealroom lists Las Vegas. (https://dealroom.co/companies/sleeper/)"
   - "note: founded = year of earliest public mention found (2019-08-14), not a stated founding year (Samuel ruling 2026-11-30). (https://techcrunch.com/2019/08/14/fantasy-football-app-sleeper-nabs-vc-funding-to-take-on-espn)"
+  - "note: Duplicate rounds: 'Other' 2021-09-16 $40M and 'Series C' 2021-09-16 $40M were the same round; kept Series C, removed Other. (https://frontofficesports.com/sleeper-more-than-quadruples-valuation-to-400m)"
+  - "note: Series C: $400M valuation per Front Office Sports, pre/post not stated, left off the round. Durant/Davis named on that page as investors in previous rounds, not this one; kept from existing record. (https://frontofficesports.com/sleeper-more-than-quadruples-valuation-to-400m)"
+  - "note: Series A date: TechCrunch (Aug 2019) says it closed in late 2018; Expa/other snippets say Aug 2019. Date set to 2018. (https://techcrunch.com/2019/08/14/fantasy-football-app-sleeper-nabs-vc-funding-to-take-on-espn)"
+  - "note: Series B was staged twice (TechCrunch and company post, same raise); merged into one round sourced to the company post, which lists the fuller investor set. re-sourced from a news.google.com URL. (https://techcrunch.com/2020/05/12/fantasy-sports-startup-sleeper-closes-series-b-led-by-a16z-as-it-expands-to-esports-amid-pandemic)"
+  - "note: no public source found for: linkedin (sleeper.com footer links X, Reddit, Facebook, Instagram only; fetch truncated) (2026-12-02 max-enrich)"
 field_sources:
   legal_name: sleeper
   links.careers: sleeper-com
@@ -64,19 +69,25 @@ field_sources:
 people:
   - person: nan-wang
     role: CEO
-    founder: false
-    source: techcrunch
+    founder: true
+    source: a16z-2020-05
     confidence: high
-rounds:
-  - round: Other
-    date: 2021-09-16
-    amount_usd_m: 40
-    leads: []
-    investors:
-      - andreessen-horowitz
-      - klay-thompson
-    source: pr-newswire-2021-09
+  - person: weixi-yen
+    role: CTO
+    founder: true
+    source: a16z-2020-05
+    confidence: high
+  - person: ken-wang
+    role: Co-founder
+    founder: true
+    source: a16z-2020-05
     confidence: medium
+  - person: henry-leung
+    role: Co-founder
+    founder: true
+    source: a16z-2020-05
+    confidence: medium
+rounds:
   - round: Series C
     date: 2021-09-16
     amount_usd_m: 40
@@ -88,6 +99,9 @@ rounds:
       - baron-davis
       - byron-jones
       - kevin-lin
+      - general-catalyst
+      - birchmere-ventures
+      - shane-battier
     source: grit-daily-2021-09
     confidence: medium
   - round: Series B
@@ -98,9 +112,83 @@ rounds:
     investors:
       - kevin-durant
       - baron-davis
-    source: crunchbase-news-2020-05
+      - juju-smith-schuster
+      - kevin-lin
+      - rich-kleiman
+      - ros-gold-onwude
+      - a16z-cultural-leadership-fund
+      - general-catalyst
+      - birchmere-ventures
+      - rainfall
+    source: sleeper-blog-2020-05
+    confidence: high
+  - round: Series A
+    date: "2018"
+    amount_usd_m: 5.3
+    leads:
+      - general-catalyst
+    investors: []
+    source: techcrunch
+    confidence: high
+  - round: Seed
+    date: "2017"
+    amount_usd_m: 2
+    leads:
+      - birchmere-ventures
+    investors:
+      - expa
+    source: techcrunch
+    confidence: high
+headcount:
+  - date: 2019-08-14
+    count: 10
+    source: techcrunch
     confidence: medium
+  - date: 2020-05-12
+    count: 23
+    source: gamesbeat-2020-05
+    confidence: medium
+press:
+  - date: 2020-05-12
+    headline: Sleeper raises $20 million to expand into fantasy esports
+    outlet: GamesBeat
+    url: https://gamesbeat.com/sleeper-raises-20-million-to-expand-into-fantasy-esports/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2020-05-12
+    headline: Investing in Sleeper
+    outlet: Andreessen Horowitz
+    url: https://a16z.com/2020/05/12/sleeper/
+    type: feature
+    retrieved: 2026-12-02
+  - date: 2019-08-14
+    headline: Fantasy football startup Sleeper nabs VC funding to take on ESPN
+    outlet: TechCrunch
+    url: https://techcrunch.com/2019/08/14/fantasy-football-app-sleeper-nabs-vc-funding-to-take-on-espn
+    type: news
+    retrieved: 2026-12-02
 sources:
+  sleeper-blog-2020-05:
+    url: https://sleeper.com/blog/new-partners-to-help-bring-people-together-around-sports-and-esports/
+    title: New partners to help bring people together around sports and esports
+    publisher: Sleeper
+    kind: company
+    published: 2020-05-12
+    retrieved: 2026-12-02
+  a16z-2020-05:
+    url: https://a16z.com/2020/05/12/sleeper/
+    title: Investing in Sleeper
+    publisher: Andreessen Horowitz
+    kind: press
+    published: 2020-05-12
+    retrieved: 2026-12-02
+  gamesbeat-2020-05:
+    url: https://gamesbeat.com/sleeper-raises-20-million-to-expand-into-fantasy-esports/
+    title: Sleeper raises $20 million to expand into fantasy esports
+    publisher: GamesBeat
+    kind: press
+    published: 2020-05-12
+    retrieved: 2026-12-02
   sleeper-com:
     url: https://sleeper.com/
     title: Sleeper — one-liner source
