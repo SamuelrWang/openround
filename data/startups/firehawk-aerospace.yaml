@@ -22,6 +22,7 @@ valuation_usd_m: 1400
 total_raised_usd_m: 228
 links:
   website: https://www.firehawkdefense.com/
+  careers: https://jobs.appone.com/firehawkaerospace
 last_verified: 2026-11-17
 source: firehawkdefense-com
 confidence: high
@@ -40,10 +41,16 @@ review:
   - "alt: hq = Addison, Texas (https://dmagazine.com/commercial-real-estate/2022/11/hybrid-rocket-engine-manufacturer-firehawk-aerospace-relocates-headquarters-to-dfw/)"
   - "note: Total $228M+ is one tracker snippet incl. Series D. Older totals predate Series D: CB Insights $79.05M, Sacra ~$88M, 3DPrint.com $88.3M. (https://3dprint.com/315568/firehawk-lands-60m-for-3d-printed-rocket-fuel-backed-by-1789-capital-and-donald-trump-jr/)"
   - "note: Company homepage header and footer link no LinkedIn or X. (https://www.firehawkdefense.com/)"
+  - "note: Series D re-sourced to Tectonic (press) from the company homepage root, which cannot state this round; Orrick page (2026-10-30) says 'more than $150 million' at 'more than $1.4 billion'; pre/post not stated on any opened page, so the round-level 'post' basis and valuation were removed (startup-level valuation_usd_m 1400 kept, re-sourced to Tectonic). (https://www.orrick.com/en/News/2026/10/Firehawk-Announces-Oversubscribed-150M-Series-D-at-Over-1-4B-Valuation)"
+  - "note: Series C page states $290M valuation, pre/post not stated; not set. (https://www.tectonicdefense.com/firehawk-secures-60m-funding-round-and-a-new-european-partner/)"
+  - "note: Hanwha Defense USA strategic investment 2025-11-03 added; amount not disclosed in the release. (https://www.prnewswire.com/news-releases/firehawk-aerospace-secures-strategic-investment-from-hanwha-defense-usa-to-accelerate-the-transformation-of-propulsion-302602644.html)"
+  - "note: Total $228M+ not stated by any opened page (Series D pages give no total). (https://www.orrick.com/en/News/2026/10/Firehawk-Announces-Oversubscribed-150M-Series-D-at-Over-1-4B-Valuation)"
+  - "note: Company now trades as Firehawk Defense (firehawkdefense.com); site footer links no social profiles; no public source found for: x, linkedin (2026-12-02 max-enrich). (https://www.firehawkdefense.com/)"
 field_sources:
+  links.careers: firehawkdefense-com
   founded: tectonic-defense-2026-10
   hq: tectonic-defense-2026-10
-  valuation_usd_m: firehawkdefense-com
+  valuation_usd_m: tectonic-defense-2026-10
   description: firehawkdefense-com
   total_raised_usd_m: silicon-valley-investclub
 people:
@@ -52,17 +59,32 @@ people:
     founder: true
     source: yespress
     confidence: medium
+  - person: steve-edwards
+    role: Co-founder
+    founder: true
+    source: dallas-innovates-2026-10
+    confidence: medium
+  - person: ronald-jones
+    role: Co-founder
+    founder: true
+    source: dallas-innovates-2026-10
+    confidence: medium
 rounds:
   - round: Series D
     date: 2026-10-28
     amount_usd_m: 150
-    valuation_usd_m: 1400
-    valuation_basis: post
     leads:
       - advent
       - rochefort-asset-management
     investors: []
-    source: firehawkdefense-com
+    source: tectonic-defense-2026-10
+    confidence: medium
+  - round: Other
+    date: 2025-11-03
+    leads: []
+    investors:
+      - hanwha-defense-usa
+    source: prnewswire-2025-11
     confidence: high
   - round: Series C
     date: 2025-09-25
@@ -76,7 +98,45 @@ rounds:
       - stellar-ventures
     source: tectonic-defense-2025-09
     confidence: high
+headcount:
+  - date: 2026-10-28
+    count: 150
+    source: dallas-innovates-2026-10
+    confidence: medium
+press:
+  - date: 2026-10-28
+    headline: Firehawk Defense Hits Unicorn Status With $150M+ Series D
+    outlet: Dallas Innovates
+    url: https://dallasinnovates.com/firehawk-defense-hits-unicorn-status-with-150m-series-d/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-09-25
+    headline: Firehawk's Oversubscribed $60M Round Adds European Backing for Defense, 3D-Printed Rocket Tech
+    outlet: Dallas Innovates
+    url: https://dallasinnovates.com/firehawks-oversubscribed-60m-round-adds-european-backing-for-defense-3d-printed-rocket-tech/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2022-09-27
+    headline: Firehawk's rocket engines and 3D-printed fuel hit testing milestones ahead of first launch
+    outlet: TechCrunch
+    url: https://techcrunch.com/2022/09/27/firehawks-rocket-engines-and-3d-printed-fuel-hit-testing-milestones-ahead-of-first-launch
+    type: news
+    retrieved: 2026-12-02
 sources:
+  dallas-innovates-2026-10:
+    url: https://dallasinnovates.com/firehawk-defense-hits-unicorn-status-with-150m-series-d/
+    title: Firehawk Defense Hits Unicorn Status With $150M+ Series D
+    publisher: Dallas Innovates
+    kind: press
+    published: 2026-10-28
+    retrieved: 2026-12-02
+  prnewswire-2025-11:
+    url: https://www.prnewswire.com/news-releases/firehawk-aerospace-secures-strategic-investment-from-hanwha-defense-usa-to-accelerate-the-transformation-of-propulsion-302602644.html
+    title: Firehawk Aerospace secures strategic investment from Hanwha Defense USA
+    publisher: PR Newswire
+    kind: company
+    published: 2025-11-03
+    retrieved: 2026-12-02
   firehawkdefense-com:
     url: https://www.firehawkdefense.com/
     title: Firehawk Aerospace — one-liner source

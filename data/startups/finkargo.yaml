@@ -40,6 +40,10 @@ review:
   - "note: Tracxn lists only Santiago Molina and Andres Ferrer as founders. (https://tracxn.com/d/companies/finkargo/__FBrK5QmF26_4sby8aGTnTChhRa0jT254iU4JxSYcBhI)"
   - "note: Sept 2024 $95M Series A extension is $20M equity and $75M debt per LatamList; Tracxn total $27.5M may exclude debt. (https://latamlist.com/finkargo-raises-a-95m-series-a-extension-round/)"
   - "note: $95M = $20M equity + $75M debt per this page. File also records a separate $75M 'Other' on 2022-11-18 and $20M Series A on 2023-11-06, which look like components of the same financing; check for duplicates. (https://latamlist.com/finkargo-raises-a-95m-series-a-extension-round/)"
+  - "alt: round label = Other for the 2022-11-18 $75M row; the LatamList page says 'structured credit' from CIM, relabelled Debt. (https://latamlist.com/finkargo-raises-75-million-to-finance-foreign-trade-operations-in-latam/)"
+  - "note: Possible duplicates, kept as separate rows (staging does not show them as the same raise): Series A $20M 2023-11-07 vs the $20M equity of the 2024-09-17 'Series A extension' ($20M equity + $75M debt); and Debt $75M 2022-11 vs Debt $75M 2024-09, both from CIM; not verified as separate facilities. 2024-09 page gives leads and participants for the $95M as one group, not split between equity and debt. (https://latamlist.com/finkargo-raises-a-95m-series-a-extension-round/)"
+  - "note: no public source found for: round investors on the 2024-09 debt; valuation; careers (finkargo.com nav/footer has no careers link); headcount (2026-12-02 max-enrich)"
+  - "note: GTR (2023-11-08) names founders Santiago Molina, Andres Ferrer and Tomas Shuk. (https://www.gtreview.com/news/americas/finkargo-eyes-financing-boost-for-latam-importers-following-us20mn-round/)"
 field_sources:
   description: finkargo
   founded: finkargo
@@ -81,7 +85,8 @@ rounds:
   - round: Debt
     date: 2024-09-17
     amount_usd_m: 75
-    leads: []
+    leads:
+      - cim
     investors: []
     source: latamlist-2024-09
     confidence: medium
@@ -98,7 +103,7 @@ rounds:
       - maya
     source: latamlist-2023-11
     confidence: medium
-  - round: Other
+  - round: Debt
     date: 2022-11-18
     amount_usd_m: 75
     leads: []
@@ -106,6 +111,19 @@ rounds:
       - cim
     source: latamlist-2022-11
     confidence: medium
+press:
+  - date: 2024-09-17
+    headline: Finkargo raises a $95M Series A extension round
+    outlet: LatamList
+    url: https://latamlist.com/finkargo-raises-a-95m-series-a-extension-round/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2023-11-08
+    headline: Finkargo eyes financing boost for LatAm importers following US$20mn round
+    outlet: GTR
+    url: https://www.gtreview.com/news/americas/finkargo-eyes-financing-boost-for-latam-importers-following-us20mn-round/
+    type: news
+    retrieved: 2026-12-02
 sources:
   finkargo-com:
     url: https://www.finkargo.com/

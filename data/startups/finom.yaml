@@ -43,6 +43,10 @@ review:
   - "note: Series B 2024-02 amount: TechCrunch states $54M (existing record already has 54). Valuation: company declined to disclose; chairman said Series C valuation is twice the undisclosed Series B valuation. (https://techcrunch.com/2025/06/23/smb-focused-finom-closes-e115m-as-european-fintech-heats-up)"
   - "note: Total conflict: Multiples.vc lists $244M https://multiples.vc/private-comps/finom ; Finextra says over EUR 300M https://www.finextra.com/newsarticle/46186/dutch-fintech-finom-secures-115-million-in-series-c-funding. (https://techcrunch.com/2025/06/23/smb-focused-finom-closes-e115m-as-european-fintech-heats-up)"
   - "note: $346M includes the $105M non-equity growth financing from General Catalyst. (https://techcrunch.com/2025/06/23/smb-focused-finom-closes-e115m-as-european-fintech-heats-up)"
+  - "note: Total: TechCrunch 2025-05-06 says nearly EUR 190M (~$214M) since inception before the Series C; TechCrunch 2025-06-23 says about $346M including Series C (existing value kept). (https://techcrunch.com/2025/06/23/smb-focused-finom-closes-e115m-as-european-fintech-heats-up/)"
+  - "note: Growth 2025-05-06: page says non-equity, does not say debt; investor named as General Catalyst's Customer Value Fund (added alongside lead general-catalyst). (https://techcrunch.com/2025/05/06/finom-a-challenger-bank-aimed-at-smbs-lands-104m-in-growth-funding-from-general-catalyst)"
+  - "note: Seed 2021-11 added: EUR 30M (about $33.8M per TechCrunch conversion) from Target Global, Tal Ventures, General Catalyst; amount_usd_m not set because the USD figure is an approximate conversion; valuation 150.7 post per PitchBook as cited by TechCrunch. (https://techcrunch.com/2025/05/06/finom-a-challenger-bank-aimed-at-smbs-lands-104m-in-growth-funding-from-general-catalyst)"
+  - "note: no public source found for: x, careers (finom.co footer links only LinkedIn and YouTube); finom.co Series B page returned 403, Series C valuation not disclosed (2026-12-02 max-enrich)"
 field_sources:
   description: finom
   founded: finom
@@ -88,9 +92,10 @@ rounds:
     amount_usd_m: 105
     leads:
       - general-catalyst
-    investors: []
+    investors:
+      - general-catalyst-customer-value-fund
     source: techcrunch-2025-05
-    confidence: medium
+    confidence: high
   - round: Series B
     date: 2024-02-13
     leads:
@@ -103,8 +108,31 @@ rounds:
       - s16vc
       - target-global
     source: techcrunch-2024-02
-    confidence: medium
+    confidence: high
     amount_usd_m: 54
+  - round: Seed
+    date: 2021-11
+    valuation_usd_m: 150.7
+    valuation_basis: post
+    leads: []
+    investors:
+      - target-global
+      - tal-ventures
+      - general-catalyst
+    source: techcrunch-2025-05
+    confidence: medium
+headcount:
+  - date: 2025-06-23
+    count: 500
+    source: techcrunch-2025-06
+    confidence: medium
+press:
+  - date: 2025-06-23
+    headline: SMB-focused Finom closes €115M as European fintech heats up
+    outlet: TechCrunch
+    url: https://techcrunch.com/2025/06/23/smb-focused-finom-closes-e115m-as-european-fintech-heats-up
+    type: news
+    retrieved: 2026-12-02
 sources:
   finom-co:
     url: https://finom.co/
