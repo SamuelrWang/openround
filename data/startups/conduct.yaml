@@ -36,6 +36,9 @@ review:
   - "note: Headline: London-based Conduct secures EUR 11.2 million to modernise enterprise IT systems with AI (EU-Startups, Sep 18 2025). Founders not named in any page opened. (https://news.google.com/rss/search?q=Conduct.ai+SAP+founder+raised)"
   - "note: Earlier seed EUR 11.2M Sep 2025 (EU-Startups headline). Founders Philipp Hoefer, Henry Thompson, JP Haas per search summary. UKTN headline says $45M round; others $60M/EUR51M. (https://uktech.news/ai/ai-operating-system-startup-conduct-closes-45m-round-20260617)"
   - "note: Dealroom shows ~$240M post-money for the Series A and a $250-500M estimate; third-party estimate, not announced by company. Seedtable/PitchBook list no valuation. (https://seedtable.com/companies/conduct/funding-rounds/series-a-2026-06)"
+  - "note: re-sourced Series A: old source https://conduct.ai/blog does not state this round (blog index only); new page https://conduct.ai/blog/series-a metadata date 2026-11-21 vs byline 2026-06-17, byline matches tech.eu 2026-06-17 (2026-12-02 max-enrich)"
+  - "note: valuation_usd_m 240 on record: no page opened states a valuation (tech.eu says not disclosed); only Dealroom estimate seen in a search snippet, not opened (https://tech.eu/2026/06/17/former-palantir-employees-raise-60m-for-ai-enterprise-startup-conduct/) (2026-12-02 max-enrich)"
+  - "note: careers: no careers link found on conduct.ai homepage fetch; not staged. (2026-12-02 max-enrich)"
 field_sources:
   description: conduct-ai
   hq: tech-eu
@@ -72,9 +75,51 @@ rounds:
       - creandum
       - lucid-capital
       - booom
-    source: conduct-2026-06
+    source: conduct-series-a
     confidence: high
+  - round: Seed
+    date: 2025-09-18
+    amount_usd_m: 12
+    leads:
+      - creandum
+    investors:
+      - lucid-capital
+      - booom
+    source: tech-eu-2025-09
+    confidence: medium
+headcount:
+  - date: 2026-06-17
+    count: 35
+    source: tech-eu
+    confidence: medium
+press:
+  - date: 2026-06-17
+    headline: SAP just funded a startup built to help its own customers escape SAP
+    outlet: The Next Web
+    url: https://thenextweb.com/news/conduct-60-million-series-a-index-iconiq-sap
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-06-17
+    headline: Former Palantir employees raise $60M for AI enterprise startup Conduct
+    outlet: Tech.eu
+    url: https://tech.eu/2026/06/17/former-palantir-employees-raise-60m-for-ai-enterprise-startup-conduct/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  conduct-series-a:
+    url: https://conduct.ai/blog/series-a
+    title: https://conduct.ai/blog/series-a
+    publisher: Conduct
+    kind: company
+    published: 2026-06-17
+    retrieved: 2026-12-02
+  tech-eu-2025-09:
+    url: https://tech.eu/2025/09/18/conduct-emerges-from-stealth-to-transform-legacy-it-with-ai-agents/
+    title: https://tech.eu/2025/09/18/conduct-emerges-from-stealth-to-transform-legacy-it-with-ai-agents/
+    publisher: Tech.eu
+    kind: press
+    published: 2025-09-18
+    retrieved: 2026-12-02
   conduct-ai:
     url: https://conduct.ai/
     title: Conduct — one-liner source

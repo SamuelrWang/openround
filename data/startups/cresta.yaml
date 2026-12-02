@@ -24,6 +24,8 @@ links:
   website: https://cresta.com/
   x: https://x.com/cresta
   linkedin: https://www.linkedin.com/company/cresta-inc
+  careers: https://cresta.com/careers
+  youtube: https://www.youtube.com/@CrestaAI
 ats:
   type: greenhouse
   board: cresta
@@ -52,6 +54,9 @@ review:
   - "note: Taken from address in page structured data, not labelled HQ. (https://cresta.com/about)"
   - "note: Valuation attached to the March 2022 Series C per CB Insights snippet; pre/post not stated. DefiLlama estimates $765.99M at Series D and $1.08B in Oct 2026 (estimates). (https://defillama.com/pre-ipo/cresta)"
   - "note: Sacra reports Salesforce signed a definitive agreement to acquire Cresta on 2026-11-02 at about $2.7B per The Information; single source, unverified - check status. (https://sacra.com/c/cresta)"
+  - "note: Series D date 2024-11-19 matches company release; no 2025/2026 round found in pages opened; release states no valuation (2026-12-02 max-enrich)"
+  - "note: Series A article: $21M total raised incl. Series A; lead named only for the Series A (https://techcrunch.com/2020/02/03/ai-startup-cresta-launches-from-stealth-with-millions-from-greylock-and-a16z/) (2026-12-02 max-enrich)"
+  - "note: valuation_usd_m 1600 now sourced to the company Series C release (post-money, 2022-03-17); previously CB Insights snippet (https://cresta.com/press/cresta-announces-series-c) (2026-12-02 max-enrich)"
 field_sources:
   founded: cresta
   total_raised_usd_m: cresta-2024-11
@@ -59,7 +64,9 @@ field_sources:
   hq: cresta
   links.x: cresta
   links.linkedin: cresta
-  valuation_usd_m: cb-insights
+  links.careers: cresta-careers
+  links.youtube: cresta
+  valuation_usd_m: cresta-series-c
 people:
   - person: sebastian-thrun
     role: Co-founder
@@ -116,7 +123,89 @@ rounds:
       - tiger-global
     source: cresta-2024-11
     confidence: high
+  - round: Series C
+    date: 2022-03-17
+    amount_usd_m: 80
+    valuation_usd_m: 1600
+    valuation_basis: post
+    leads:
+      - tiger-global
+    investors:
+      - genesys
+      - five9
+      - jp-morgan
+      - carmax
+      - zoom
+      - sequoia-capital
+      - greylock
+      - andreessen-horowitz
+      - porsche
+    source: cresta-series-c
+    confidence: high
+  - round: Series B
+    date: 2021-03-31
+    amount_usd_m: 50
+    leads:
+      - sequoia-capital
+    investors:
+      - greylock
+      - andreessen-horowitz
+      - allen-company
+      - porsche-ventures
+    source: cresta-series-b
+    confidence: high
+  - round: Series A
+    date: 2020-02-03
+    amount_usd_m: 15
+    leads:
+      - greylock
+    investors:
+      - andreessen-horowitz
+      - andy-bechtolsheim
+      - mark-leslie
+      - vivi-nevo
+    source: techcrunch-2020-02
+    confidence: high
+headcount:
+  - date: 2026-12-02
+    count: 600
+    source: cresta
+    confidence: high
+press:
+  - date: 2024-11-19
+    headline: Cresta Closes $125M Series D to Accelerate Adoption of Human-Centric AI in the Contact Center
+    outlet: Cresta
+    url: https://cresta.com/press/cresta-closes-125m-series-d-to-accelerate-adoption-of-human-centric-ai-in-the-contact-center
+    type: press
+    retrieved: 2026-12-02
 sources:
+  cresta-careers:
+    url: https://cresta.com/careers
+    title: https://cresta.com/careers
+    publisher: Cresta
+    kind: company
+    retrieved: 2026-12-02
+  cresta-series-c:
+    url: https://cresta.com/press/cresta-announces-series-c
+    title: Cresta announces Series C
+    publisher: Cresta
+    kind: company
+    published: 2022-03-17
+    retrieved: 2026-12-02
+  cresta-series-b:
+    url: https://cresta.com/press/sequoia-greylock-and-a16z-back-crestas
+    title: Sequoia, Greylock and a16z back Cresta's Series B
+    publisher: Cresta
+    kind: company
+    published: 2021-03-31
+    retrieved: 2026-12-02
+  techcrunch-2020-02:
+    url: https://techcrunch.com/2020/02/03/ai-startup-cresta-launches-from-stealth-with-millions-from-greylock-and-a16z/
+    title: AI startup Cresta launches from stealth with millions from Greylock and a16z
+    publisher: TechCrunch
+    kind: press
+    published: 2020-02-03
+    retrieved: 2026-12-02
   cresta-com:
     url: https://cresta.com/
     title: Cresta — one-liner source
