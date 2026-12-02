@@ -38,6 +38,8 @@ review:
   - "note: The same 5.5M seed figure belongs to a different company, Affogata (Tel Aviv); the existing Seed round rests on a CB Insights snippet only (page 403) and is possibly conflated, treat with doubt. No company or press page found states any funding round. (https://www.itpro.com/data-insights/business-intelligence-bi/359383/affogata-raises-55m-for-its-ai-powered-customer)"
   - "note: CB Insights snippet also lists Better Capital, Gemba Capital, Jam Fund, Night Ventures and a Crunchbase snippet shows Soma Capital as investors; none from an opened page, so not added. (https://www.cbinsights.com/company/rendernet)"
   - "note: Homepage footer says Affogato AI, formerly RenderNet, and links x.com/rendernet_ai; footer X account is x.com/ai_affogato. (https://affogato.ai/)"
+  - "note: Series A $10M (RenderNet.ai, rendernet.ai; Affogato homepage says formerly RenderNet) from Signalbase only; investors not named on page. Conflicts with existing Seed 5.5 (CB Insights snippet, possibly conflated with Affogata); Wellfound snippet also says total $5.5M. (https://wellfound.com/company/rendernet)"
+  - "note: no public source found for: total_raised, valuation, investors of the Series A; no company or press page found. careers/x/linkedin not linked from homepage; no dated press page (search results were about namesake Affogata) (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -58,6 +60,13 @@ people:
     source: y-combinator
     confidence: high
 rounds:
+  - round: Series A
+    date: 2025-02
+    amount_usd_m: 10
+    leads: []
+    investors: []
+    source: signalbase-2025-02
+    confidence: medium
   - round: Seed
     date: 2021-11-18
     amount_usd_m: 5.5
@@ -77,7 +86,18 @@ headcount:
     count: 15
     source: y-combinator
     confidence: high
+  - date: 2026-12-02
+    count: 5
+    source: y-combinator
+    confidence: medium
 sources:
+  signalbase-2025-02:
+    url: https://www.trysignalbase.com/news/funding/rendernetai-secures-10m-series-a-to-revolutionize-ai-image-generation-with-facelock-controlnet
+    title: RenderNet.ai Secures $10M Series A to Revolutionize AI Image Generation with Facelock & ControlNet
+    publisher: Signalbase
+    kind: database
+    published: 2025-02-25
+    retrieved: 2026-12-02
   affogato-ai:
     url: https://affogato.ai/
     title: Affogato AI — one-liner source

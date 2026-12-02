@@ -40,6 +40,10 @@ review:
   - "note: Wikipedia says total investment $370M as of July 2025; company 2026 release says over $500M (used). Round names for 2019-2022 and 2025 rounds not stated in sources seen. (https://en.wikipedia.org/wiki/Aidoc)"
   - "note: Founder status of Walach and Braginsky inferred: page says four founders from Talpiot but does not name them; leadership page lists them as CEO and CTO. HQ not stated (https://www.aidoc.com/about/leadership/)"
   - "note: Series E valuation not disclosed; Axios says company declined to disclose it. (https://www.axios.com/2026/04/29/exclusive-clinical-ai-provider-aidoc-raises-150m-series-e)"
+  - "note: re-sourced 2019-04-17 round: existing record typed it Other (source Wikipedia); TechCrunch calls it Series B, relabelled. (https://techcrunch.com/2019/04/17/aidoc-b)"
+  - "note: 2020-09-16 $20M round is an extension of the April 2019 Series B (VentureBeat: round total $47M, company total $60M); no investors named on page. (https://venturebeat.com/2020/09/16/aidoc-raises-20-million-more-for-its-computer-vision-medical-tools/)"
+  - "note: Series C: TechCrunch dated 2021-07-14 (Aidoc release 2021-07-13 per PR Newswire, kept); TechCrunch names only General Catalyst. no public source found for: further investors of Series B/C (2026-12-02 max-enrich) (https://techcrunch.com/2021/07/14/aidoc-raises-over-66m-for-ai-radiology-analysis-technology/)"
+  - "note: Axios 2026-04-29 snippet says $520M raised to date vs 500 recorded; not opened, not changed. (https://www.axios.com/2026/04/29/exclusive-clinical-ai-provider-aidoc-raises-150m-series-e)"
 field_sources:
   founded: aidoc
   hq: wikipedia
@@ -110,23 +114,52 @@ rounds:
     investors: []
     source: siliconangle-2020-09
     confidence: high
-  - round: Other
+  - round: Series B
     date: 2019-04-17
     amount_usd_m: 27
     leads:
       - square-peg
     investors: []
-    source: wikipedia
-    confidence: medium
+    source: techcrunch-2019-04
+    confidence: high
   - round: Other
-    date: 2017-04
+    date: 2017-04-26
     amount_usd_m: 7
     leads:
       - tlv-partners
-    investors: []
-    source: wikipedia
-    confidence: medium
+    investors:
+      - magma-ventures
+      - emerge
+    source: techcrunch-2017-04
+    confidence: high
+press:
+  - date: 2026-04-30
+    headline: Clinical AI company Aidoc snags $150M in new funding
+    outlet: TechTarget
+    url: https://www.techtarget.com/healthtechanalytics/news/366642590/Clinical-AI-company-Aidoc-snags-150M-in-new-funding
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-07-23
+    headline: AI medical decision co Aidoc raises $150m
+    outlet: Globes
+    url: https://en.globes.co.il/en/article-ai-medical-decision-co-aidoc-raises-150m-1001516869
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2019-04:
+    url: https://techcrunch.com/2019/04/17/aidoc-b
+    title: Aidoc, the AI solution for medical imaging analysis, raises $27M Series B
+    publisher: TechCrunch
+    kind: press
+    published: 2019-04-17
+    retrieved: 2026-12-02
+  techcrunch-2017-04:
+    url: https://techcrunch.com/2017/04/26/aidoc-medical/
+    title: AIDoc Medical raises $7M to bring AI to medical imaging analysis
+    publisher: TechCrunch
+    kind: press
+    published: 2017-04-26
+    retrieved: 2026-12-02
   aidoc-com:
     url: https://www.aidoc.com/
     title: Aidoc — one-liner source
