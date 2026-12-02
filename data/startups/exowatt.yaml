@@ -2,7 +2,10 @@
 id: exowatt
 name: Exowatt
 one_liner: Modular solar-thermal power for data centers
-description: Exowatt makes modular systems combining solar collection, thermal storage and a heat engine to supply round-the-clock power to data centers. Founded in 2023 and based in Miami, it raised a $70 million Series A in April 2025 led by Felicis.
+description: |-
+  Exowatt makes the P3, a shipping-container-sized modular unit in which lenses focus sunlight onto a heat-storing brick, and a fan moves the heat to a Stirling engine and generator. Each unit can store heat for up to five days, and the units are aimed at supplying power to AI data centers.
+
+  In November 2025 it raised a $50 million extension, led by MVP Ventures and 8090 Industries, to a $70 million Series A that closed in April 2025. Co-founder and CEO Hannan Happi told TechCrunch the backlog is about 10 million P3 units, or 90 gigawatt-hours.
 category: energy-climate
 tags:
   - solar
@@ -25,6 +28,9 @@ last_verified: 2026-11-17
 source: wiki
 confidence: medium
 review:
+  - "alt: seed 2024-04 leads = andreessen-horowitz (https://en.wikipedia.org/wiki/Exowatt); Pulse 2.0 names no lead (a16z, Atomic and Sam Altman as seed investors), so a16z moved to investors. (https://pulse2.com/exowatt-next-generation-renewable-energy-company-closes-20-million)"
+  - "note: Series A $70M: Refresh Miami says $35M debt and $35M equity (HSBC Innovation Banking and other lenders), led by Felicis, $90M raised to date as of April 2025; total 140 on file is the sum of seed 20 + A 70 + extension 50 and is not stated by any page. No official valuation. (https://refreshmiami.com/news/exowatt-secures-70m-series-a-to-solve-big-ai-problem-power/)"
+  - "note: no public source found for: x, linkedin, careers, headcount (exowatt.com fetch returned title only) (2026-12-02 max-enrich)"
   - "note: Described as an extension of the April 2025 Series A. Existing record lists 8090 Industries and MVP Ventures as plain investors of the April 2025 round; this source says they led the extension. (https://solarquarter.com/2025/11/19/exowatt-raises-additional-50m-led-by-mvp-ventures-and-8090-industries-to-scale-u-s-manufacturing-and-deploy-p3-solar-systems-for-ai-data-centers/)"
   - "note: Startupintros snippet says Felicis led the $50M round; other reports credit Felicis only for the April 2025 round. (https://startupintros.com/news/exowatt-series-a-2-2025-11)"
   - "note: Total raised not stated on page; sum of seed 20 + A 70 + extension 50 = 140 is not recorded."
@@ -33,6 +39,7 @@ review:
   - "note: Forge lists $123.35M, Multiples.vc $105M; company press release said $90M after the $70M Series A (Apr 2025). (https://forgeglobal.com/exowatt_ipo/)"
   - "note: Homepage fetch returned no content or social links. (https://www.exowatt.com)"
 field_sources:
+  description: techcrunch-2025-11
   total_raised_usd_m: cb-insights
 people:
   - person: hannan-happi
@@ -67,24 +74,61 @@ rounds:
     source: solarquarter-2025-11
     confidence: medium
   - round: Series A
-    date: 2025-04
+    date: 2025-04-22
     amount_usd_m: 70
     leads:
       - felicis
     investors:
       - 8090-industries
       - mvp-ventures
-    source: wiki
-    confidence: medium
-  - round: Seed
-    date: 2024-04
-    amount_usd_m: 20
-    leads:
       - andreessen-horowitz
-    investors: []
-    source: wiki
+      - atomic-2
+      - starwood-capital
+      - thrive-capital
+      - mcj-collective
+      - goat-capital
+      - stepstone-group
+    source: refresh-miami-2025-04
+    confidence: high
+  - round: Seed
+    date: 2024-04-23
+    amount_usd_m: 20
+    leads: []
+    investors:
+      - andreessen-horowitz
+      - atomic-2
+      - sam-altman
+    source: pulse2-2024-04
     confidence: medium
+press:
+  - date: 2025-11-13
+    headline: Sam Altman-backed Exowatt wants to power AI data centers with billions of hot rocks
+    outlet: TechCrunch
+    url: https://techcrunch.com/2025/11/13/sam-atlman-backed-exowatt-wants-to-power-ai-data-centers-with-billions-of-hot-rocks
+    type: news
+    retrieved: 2026-12-02
 sources:
+  refresh-miami-2025-04:
+    url: https://refreshmiami.com/news/exowatt-secures-70m-series-a-to-solve-big-ai-problem-power/
+    title: Exowatt secures $70M Series A to solve big AI problem, power
+    publisher: Refresh Miami
+    kind: press
+    published: 2025-04-22
+    retrieved: 2026-12-02
+  pulse2-2024-04:
+    url: https://pulse2.com/exowatt-next-generation-renewable-energy-company-closes-20-million
+    title: Exowatt, next-generation renewable energy company, closes $20 million
+    publisher: Pulse 2.0
+    kind: press
+    published: 2024-04-23
+    retrieved: 2026-12-02
+  techcrunch-2025-11:
+    url: https://techcrunch.com/2025/11/13/sam-atlman-backed-exowatt-wants-to-power-ai-data-centers-with-billions-of-hot-rocks
+    title: Sam Altman-backed Exowatt wants to power AI data centers with billions of hot rocks
+    publisher: TechCrunch
+    kind: press
+    published: 2025-11-13
+    retrieved: 2026-12-02
   wiki:
     url: https://en.wikipedia.org/wiki/Exowatt
     title: Exowatt — Wikipedia
