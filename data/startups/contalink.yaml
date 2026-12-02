@@ -36,6 +36,9 @@ review:
   - "note: Round type and investors not named; YC page cites a Forbes Mexico headline of 2022-03-15. (https://www.ycombinator.com/companies/contalink)"
   - "note: YC page lists founded 2019; repo currently has 2021 from batch year. (https://www.ycombinator.com/companies/contalink)"
   - "note: Caplight lists $2.43M; FundedIQ $2.2M. Caplight valuation $1.79M looks unreliable (below total raised), not used. (https://www.caplight.com/company/contalink)"
+  - "note: Forbes México names the round only as 'ronda de inversión' (no series label), so round = Other. No valuation found on any opened page. Round re-sourced from YC page to Forbes México and dated 2022-03-15. (https://forbes.com.mx/?p=959793)"
+  - "note: Forbes México also lists 'Super Capital VC' next to 'Super Capital One'; likely the same firm, recorded once as super-capital-one (not confirmed to be the existing supercapital India fund). (https://forbes.com.mx/?p=959793)"
+  - "note: no public source found for: careers (homepage has no careers link) (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -56,12 +59,22 @@ people:
     confidence: medium
 rounds:
   - round: Other
-    date: 2022-03
+    date: 2022-03-15
     amount_usd_m: 2.1
     leads: []
-    investors: []
-    source: y-combinator
-    confidence: medium
+    investors:
+      - y-combinator
+      - 500-global
+      - scribble-ventures
+      - kalonia
+      - soma-capital
+      - liquid2
+      - foundersx-ventures
+      - scm-ventures
+      - super-capital-one
+      - chandaria-capital
+    source: forbes-mexico-2022-03
+    confidence: high
 programs:
   - program: y-combinator
     batch: S21
@@ -73,7 +86,27 @@ headcount:
     count: 75
     source: y-combinator
     confidence: high
+press:
+  - date: 2026-08-31
+    headline: Contalink libera el tiempo del contador para hacer crecer su negocio
+    outlet: Expansión
+    url: https://expansion.mx/carrera/2026/08/31/contalink-libera-tiempo-contador-para-crecer-negocio
+    type: feature
+    retrieved: 2026-12-02
+  - date: 2024-07-17
+    headline: Contalink es la nueva opción de contabilidad en México
+    outlet: Players of Life
+    url: https://playersoflife.com/monterrey/contalink-es-la-nueva-opcion-de-contabilidad-en-mexico/
+    type: feature
+    retrieved: 2026-12-02
 sources:
+  forbes-mexico-2022-03:
+    url: https://forbes.com.mx/?p=959793
+    title: Contalink recauda 2.1 mdd para subir a los contadores a la nube
+    publisher: Forbes México
+    kind: press
+    published: 2022-03-15
+    retrieved: 2026-12-02
   contalink-com:
     url: https://www.contalink.com/
     title: Contalink — one-liner source
