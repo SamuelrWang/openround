@@ -37,6 +37,12 @@ review:
   - "note: Impressum (https://www.taxdoo.com/de/impressum/) lists legal entity address in Mülheim-Kärlich and Nadine Jobst as an authorized representative; Hamburg used as HQ per about page. (https://www.taxdoo.com/de/impressum/)"
   - "note: Series B: Hamburg Business reports EUR 57M, 20 Dec 2021; TechCrunch/HTGF report $64M, 16 Dec 2021. Series A EUR 17M, no USD figure seen. (https://hamburg-business.com/en/news/hamburgs-taxdoo-raises-eur-57-million)"
   - "note: Seed amount not found; ZoomInfo lists Angel/Seed 2018 $0.678M (HTGF), not 2017. (https://zoominfo.com/financial/taxdoo/400704641)"
+  - "alt: founded = 2017 (https://accel.com/news/our-series-a-in-taxdoo-bringing-automated-compliance-to-e-commerce); 'launched 2017', kept 2016 from the company timeline"
+  - "alt: people.christian-konigsheim.role = Co-CEO and co-founder (https://www.htgf.de/en/htgf-news-taxdoo/)"
+  - "note: duplicate round removed: Series A recorded twice (dated '2020' and 2020-12-15); kept the dated one (HTGF, $21M led by Accel). (https://www.htgf.de/en/htgf-financing-round-taxdoo)"
+  - "note: Series B 2021-12-16 dated and led by Tiger Global per TechCrunch/HTGF; TechCrunch says valuation 'reportedly above $350 million' per sources, no pre/post stated, so the recorded 350 post valuation is not confirmed by the page. Seed 2017 (HTGF) amount not found. (https://techcrunch.com/?p=2248616)"
+  - "note: headcount 'more than 170 people, up from 45 in under a year' as of the 2021-12-16 release. (https://www.htgf.de/en/htgf-news-taxdoo/)"
+  - "note: no public source found for: careers (not on taxdoo.com homepage) (2026-12-02 max-enrich)"
 field_sources:
   founded: taxdoo
   description: taxdoo
@@ -57,17 +63,23 @@ people:
     founder: true
     source: taxdoo
     confidence: high
+  - person: matthias-allmendinger
+    role: Co-founder
+    founder: true
+    source: htgf-2021-12
+    confidence: medium
 rounds:
   - round: Series B
-    date: "2021"
-    leads: []
-    investors:
+    date: 2021-12-16
+    leads:
       - tiger-global
+    investors:
       - accel
       - visionaries-club
       - 20vc
+      - high-tech-gruenderfonds
     source: techcrunch-2021-12
-    confidence: medium
+    confidence: high
     amount_usd_m: 64
     valuation_usd_m: 350
     valuation_basis: post
@@ -81,17 +93,7 @@ rounds:
       - 20vc
       - high-tech-grunderfonds
     source: htgf
-    confidence: medium
-  - round: Series A
-    date: "2020"
-    leads: []
-    investors:
-      - accel
-      - visionaries-club
-      - 20vc
-      - htgf-high-tech-grunderfonds
-    source: taxdoo
-    confidence: medium
+    confidence: high
   - round: Seed
     date: "2017"
     leads: []
@@ -99,7 +101,32 @@ rounds:
       - high-tech-gruenderfonds
     source: taxdoo
     confidence: medium
+headcount:
+  - date: 2021-12-16
+    count: 170
+    source: htgf-2021-12
+    confidence: medium
+press:
+  - date: 2021-12-16
+    headline: Compliance platform Taxdoo raises $64M Series B round to build the Financial Operating System for e-commerce
+    outlet: High-Tech Gründerfonds
+    url: https://www.htgf.de/en/htgf-news-taxdoo/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2020-12-15
+    headline: "Our Series A in Taxdoo: Bringing automated compliance to e-commerce"
+    outlet: Accel
+    url: https://accel.com/news/our-series-a-in-taxdoo-bringing-automated-compliance-to-e-commerce
+    type: news
+    retrieved: 2026-12-02
 sources:
+  accel-2020-12:
+    url: https://accel.com/news/our-series-a-in-taxdoo-bringing-automated-compliance-to-e-commerce
+    title: "Our Series A in Taxdoo: Bringing automated compliance to e-commerce"
+    publisher: Accel
+    kind: press
+    published: 2020-12-15
+    retrieved: 2026-12-02
   taxdoo-com:
     url: https://www.taxdoo.com/de/
     title: Taxdoo — one-liner source

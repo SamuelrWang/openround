@@ -41,22 +41,31 @@ review:
   - "alt: date = 2022-04-27 (old source: https://news.google.com/rss/search?q=Taxfix+raises+funding)"
   - "alt: Series D investors = ontario-teachers-pension-plan (old source: https://news.google.com/rss/search?q=Taxfix+raises+funding)"
   - "note: removed duplicate Other 2020-04-15 $65M and Other 2019-04-04 rounds (Samuel 2026-11-29): same raises as Series C and Series B; only source was a Google News search."
+  - "note: Series D: TechCrunch dates it 2022-04-27 (recorded 2022-04-28 from the OTPP release); $1B+ valuation only, no pre/post or exact figure. (https://techcrunch.com/2022/04/27/taxfix-the-berlin-based-mobile-tax-filing-app-raises-220m-at-a-1b-valuation)"
+  - "note: Series A 2018-08-09 $13M added; seed 2017 EUR 2M (Creandum, Redalpine) reported in a search result only, not recorded. (https://techcrunch.com/2018/08/09/taxfix/)"
+  - "note: headcount 'over 400 professionals' is press-release boilerplate on a page listing releases to Mar 2024; dated 2024-03-05. (https://taxfix.de/en/press-releases/taxfix-the-automated-tax-accountant-raises-65-million/)"
+  - "note: no public source found for: x, careers (taxfix.de homepage has no social links) (2026-12-02 max-enrich)"
 field_sources:
   total_raised_usd_m: techcrunch-2022-04
   description: taxfix-de
   hq: taxfix-de
-  founded: tech-eu
+  founded: taxfix-press-2024-03
   links.linkedin: taxfix-de
 people:
+  - person: martin-ott
+    role: CEO
+    founder: false
+    source: techcrunch-2022-04
+    confidence: high
   - person: mathis-buchi
     role: Co-founder, Chairman
     founder: true
     source: techcrunch-2022-04
     confidence: high
   - person: lino-teuteberg
-    role: Co-founder
+    role: Chief Product Officer and co-founder
     founder: true
-    source: marketscreener
+    source: techcrunch-2022-04
     confidence: medium
 rounds:
   - round: Series D
@@ -92,7 +101,42 @@ rounds:
       - creandum
     source: redalpine
     confidence: high
+  - round: Series A
+    date: 2018-08-09
+    amount_usd_m: 13
+    leads:
+      - valar-ventures
+    investors:
+      - creandum
+      - redalpine
+    source: techcrunch-2018-08
+    confidence: high
+headcount:
+  - date: 2024-03-05
+    count: 400
+    source: taxfix-press-2024-03
+    confidence: medium
+press:
+  - date: 2022-04-27
+    headline: Taxfix, the Berlin-based mobile tax filing app, raises $220M at a $1B+ valuation
+    outlet: TechCrunch
+    url: https://techcrunch.com/2022/04/27/taxfix-the-berlin-based-mobile-tax-filing-app-raises-220m-at-a-1b-valuation
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2018-08:
+    url: https://techcrunch.com/2018/08/09/taxfix/
+    title: Berlin's Taxfix picks up $13M led by Valar Ventures
+    publisher: TechCrunch
+    kind: press
+    published: 2018-08-09
+    retrieved: 2026-12-02
+  taxfix-press-2024-03:
+    url: https://taxfix.de/en/press-releases/taxfix-the-automated-tax-accountant-raises-65-million/
+    title: Taxfix press releases
+    publisher: Taxfix
+    kind: company
+    retrieved: 2026-12-02
   taxfix-de:
     url: https://taxfix.de/
     title: Taxfix — one-liner source

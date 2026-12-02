@@ -37,6 +37,9 @@ review:
   - "note: Some aggregators list Insight Partners as sole lead; release names both as co-leads. Series A label per Startupintros; release says launch financing. (https://startupintros.com/news/switch-therapeutics-series-a-2023-03)"
   - "note: HQ listings vary (South San Francisco vs San Francisco); used South San Francisco. (https://www.employbl.com/companies/Switch-Therapeutics/office-locations)"
   - "note: CB Insights/Caplight list $71.9M, parsers.vc $75.3M (includes a separate $23.3M Oct 2022 item). No valuation found. (https://parsers.vc/startup/switchthera.com/)"
+  - "note: duplicate round removed: 'Other' 2023-03-14 $52M was the same raise as Series A 2023-03-14 $52M; Series A kept and re-sourced to BioPharma Dive (opened); the Business Wire release returned 403 when opened (https://www.businesswire.com/news/home/20230314005344/en/Switch-Therapeutics-Launches-with-$52-Million-to-Advance-First-of-its-Kind-RNAi-Technology). BioPharma Dive does not label the round Series A; GEN names UCB Ventures as co-lead and adds Wilson Hill (likely error). No valuation disclosed. (https://genengnews.com/news/switch-therapeutics-comes-out-of-stealth-to-advance-first-of-its-kind-rnai-technology)"
+  - "note: BioPharma Dive names Dee Datta as CEO and Si-ping Han as platform inventor without stating founder status; founder roles kept from GEN. (https://www.biopharmadive.com/news/switch-biotech-launch-rna-interference-medicines/644890/)"
+  - "note: no public source found for: x, headcount (2026-12-02 max-enrich)"
 field_sources:
   founded: switch-therapeutics
   description: switchthera-com
@@ -56,13 +59,6 @@ people:
     source: gen
     confidence: medium
 rounds:
-  - round: Other
-    date: 2023-03-14
-    amount_usd_m: 52
-    leads: []
-    investors: []
-    source: switch-therapeutics
-    confidence: medium
   - round: Series A
     date: 2023-03-14
     amount_usd_m: 52
@@ -78,9 +74,23 @@ rounds:
       - dolby-family-ventures
       - freeflow-ventures
       - phifund-ventures
-    source: business-wire-2023-03
+    source: biopharmadive-2023-03
     confidence: medium
+press:
+  - date: 2023-03-14
+    headline: Switch Therapeutics launches with $52M to capitalize on RNA medicine 'era'
+    outlet: BioPharma Dive
+    url: https://www.biopharmadive.com/news/switch-biotech-launch-rna-interference-medicines/644890/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  biopharmadive-2023-03:
+    url: https://www.biopharmadive.com/news/switch-biotech-launch-rna-interference-medicines/644890/
+    title: Switch Therapeutics launches with $52M for RNAi
+    publisher: BioPharma Dive
+    kind: press
+    published: 2023-03-14
+    retrieved: 2026-12-02
   switchthera-com:
     url: https://www.switchthera.com/
     title: Switch Therapeutics — one-liner source

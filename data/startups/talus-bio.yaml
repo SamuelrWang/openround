@@ -37,6 +37,10 @@ review:
   - "note: Existing record has founded 2021 from batch year; YC page states 2020. (https://www.ycombinator.com/companies/talus-bio)"
   - "note: PitchBook says $19.6M; press release states $19.7M venture funding plus six grants over $7.3M (https://pitchbook.com/profiles/company/442635-85)"
   - "note: $9.75M total = $7M venture + $2.75M NIH grants; round type not named in article, recorded as Seed (https://www.geekwire.com/2022/inspired-by-scientist-ceos-seattle-startup-lands-9-75m-to-build-drug-discovery-platform/)"
+  - "note: 2024-08 Seed re-sourced to GeekWire (press, led by Two Bear Capital); Pulse 2.0 (2024-08-26) calls it 'Seed+' and states $19.7M venture funding total plus over $7.3M non-dilutive grants. (https://pulse2.com/talus-bioscience-drug-discovery-company-raises-11-2-million-seed/?noamp=mobile)"
+  - "note: 2022-06 Seed: GeekWire does not say which round the listed participants joined; it also reports a pre-seed 2020 $1.5M led by Fifty Years plus a $255K NSF grant, not recorded as a round. No valuation disclosed. (https://www.geekwire.com/2022/inspired-by-scientist-ceos-seattle-startup-lands-9-75m-to-build-drug-discovery-platform/)"
+  - "note: Grant 2023-08-18 dated from GeekWire ($2.3M Andy Hill CARE Fund + $2M SBIR). (https://www.geekwire.com/2023/talus-bioscience-lands-4-3m-in-grant-funding-for-drug-discovery-platform/)"
+  - "note: no public source found for: careers absolute URL (relative /careers/ only), x (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -47,29 +51,41 @@ field_sources:
   total_raised_usd_m: cb-insights
 people:
   - person: alex-federation
-    role: Co-founder
+    role: CEO and co-founder
     founder: true
-    source: y-combinator
-    confidence: medium
+    source: talus-bio
+    confidence: high
   - person: lindsay-pino
-    role: Co-founder and CTO
+    role: CTO and co-founder
     founder: true
-    source: y-combinator
-    confidence: medium
+    source: talus-bio
+    confidence: high
+  - person: michelle-briscoe
+    role: COO and CFO
+    founder: false
+    source: talus-bio
+    confidence: high
 rounds:
   - round: Seed
     date: 2024-08-20
     amount_usd_m: 11.2
     leads:
       - two-bear-capital
-    investors: []
-    source: business-wire-2024-08
-    confidence: medium
+    investors:
+      - wrf-capital
+      - nfx
+      - yc-continuity-fund
+      - fundersclub
+      - boxone-ventures
+    source: geekwire-2024-08
+    confidence: high
   - round: Grant
-    date: "2023"
+    date: 2023-08-18
     amount_usd_m: 4.3
     leads: []
-    investors: []
+    investors:
+      - andy-hill-cancer-research-endowment-care-fund
+      - sbir
     source: geekwire
     confidence: medium
   - round: Seed
@@ -77,7 +93,12 @@ rounds:
     amount_usd_m: 7
     leads:
       - nfx
-    investors: []
+    investors:
+      - fundersclub
+      - fifty-years
+      - boom-capital
+      - boxone-ventures
+      - y-combinator
     source: geekwire-2022-06
     confidence: high
 programs:
@@ -91,7 +112,25 @@ headcount:
     count: 16
     source: y-combinator
     confidence: high
+  - date: 2024-08-20
+    count: 17
+    source: geekwire-2024-08
+    confidence: medium
+press:
+  - date: 2024-08-20
+    headline: Seattle biotech startup secures $11.2M to make drugs for 'undruggable' disease targets
+    outlet: GeekWire
+    url: https://www.geekwire.com/2024/seattle-biotech-startup-secures-11-2m-to-make-drugs-for-undruggable-disease-targets/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  geekwire-2024-08:
+    url: https://www.geekwire.com/2024/seattle-biotech-startup-secures-11-2m-to-make-drugs-for-undruggable-disease-targets/
+    title: Seattle biotech startup secures $11.2M
+    publisher: GeekWire
+    kind: press
+    published: 2024-08-20
+    retrieved: 2026-12-02
   talus-bio:
     url: https://www.talus.bio/
     title: Talus Bio — one-liner source

@@ -35,6 +35,11 @@ review:
   - "note: Company page says it has 3 co-founders but does not name them; Benady's founder status unconfirmed. (https://www.swan.io/company)"
   - "note: Total alternatives: ZoomInfo $104.2M, Clay $110M / EUR 100M. No valuation disclosed (Clay dossier https://clay.com/dossier/swan-funding). (https://clay.com/dossier/swan-funding)"
   - "note: No X link found on swan.io homepage. (https://www.swan.io/)"
+  - "alt: people.nicolas-benady.role = President, founder false (https://www.swan.io/); newer Swan blog (2025-01-30) states 'founder and CEO'"
+  - "note: Series A 2021-09-28 is EUR 16M with no USD figure on the Tech.eu page, so no amount recorded; page states about EUR 21M raised in total to date. (https://tech.eu/2021/09/28/banking-as-a-service-platform-swan-raises-e16-million-in-accel-led-round/)"
+  - "note: Camille Tyan named as co-founder only in a photo caption on the Swan blog (medium confidence). (https://www.swan.io/blog-posts/swan-secures-eu42m-to-lead-embedded-banking-in-europe)"
+  - "note: Jan 2025 round is the second tranche of the Series B (TechCrunch: EUR 42M/$44M, lead Eight Roads). Valuation not disclosed (CEO: 'not a unicorn yet'); seed (Creandum, Bpifrance) amount not given on opened pages. (https://techcrunch.com/2025/01/29/european-embedded-banking-startup-swan-adds-another-44-million-to-its-series-b)"
+  - "note: no public source found for: x, careers URL (relative /careers only), headcount (page says plans to add 80+ team members, no current count) (2026-12-02 max-enrich)"
 field_sources:
   description: swan
   founded: swan
@@ -43,10 +48,15 @@ field_sources:
   links.linkedin: swan-io
 people:
   - person: nicolas-benady
-    role: President
-    founder: false
-    source: swan-io
+    role: Founder and CEO
+    founder: true
+    source: swan-blog-2025-01
     confidence: high
+  - person: camille-tyan
+    role: Co-founder
+    founder: true
+    source: swan-blog-2025-01
+    confidence: medium
   - person: mathieu-breton
     role: CTO & Co-founder
     founder: true
@@ -79,7 +89,43 @@ rounds:
     investors: []
     source: techcrunch-2023-09
     confidence: high
+  - round: Series A
+    date: 2021-09-28
+    leads:
+      - accel
+    investors:
+      - creandum
+      - bpifrance
+    source: tech-eu-2021-09
+    confidence: high
+press:
+  - date: 2025-01-30
+    headline: Swan secures €42M to lead Embedded Banking in Europe
+    outlet: Swan
+    url: https://www.swan.io/blog-posts/swan-secures-eu42m-to-lead-embedded-banking-in-europe
+    type: press
+    retrieved: 2026-12-02
+  - date: 2023-09-13
+    headline: Swan secures $40 million to bring embedded banking to Europe
+    outlet: TechCrunch
+    url: https://techcrunch.com/2023/09/13/swan-secures-40-million-to-bring-embedded-banking-to-europe
+    type: news
+    retrieved: 2026-12-02
 sources:
+  tech-eu-2021-09:
+    url: https://tech.eu/2021/09/28/banking-as-a-service-platform-swan-raises-e16-million-in-accel-led-round/
+    title: Banking-as-a-Service platform Swan raises EUR 16 million in Accel-led round
+    publisher: Tech.eu
+    kind: press
+    published: 2021-09-28
+    retrieved: 2026-12-02
+  swan-blog-2025-01:
+    url: https://www.swan.io/blog-posts/swan-secures-eu42m-to-lead-embedded-banking-in-europe
+    title: Swan secures €42M to lead Embedded Banking in Europe
+    publisher: Swan
+    kind: company
+    published: 2025-01-30
+    retrieved: 2026-12-02
   swan-io:
     url: https://www.swan.io/
     title: Swan — one-liner source
