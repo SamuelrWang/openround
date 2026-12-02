@@ -2,7 +2,10 @@
 id: polymarket
 name: Polymarket
 one_liner: Prediction market running on cryptocurrency rails
-description: Polymarket runs a prediction market on cryptocurrency rails. Reuters reported in October 2025 that Intercontinental Exchange, owner of the NYSE, would take a stake of up to $2 billion; Founders Fund backed the company in May 2024.
+description: |-
+  Polymarket runs a prediction market on cryptocurrency rails, where users trade on the outcomes of real-world events. Its founder and CEO is Shayne Coplan.
+
+  The Block reported in October 2025 that Intercontinental Exchange planned to invest up to $2 billion in Polymarket at a $9 billion post-money valuation. Bloomberg reported in March 2026 that Coplan said war-related contracts on prediction markets face growing resistance.
 category: crypto
 tags:
   - prediction markets
@@ -19,6 +22,7 @@ links:
   website: https://polymarket.com
   x: https://x.com/Polymarket
   linkedin: https://www.linkedin.com/company/polymarket/
+  careers: https://careers.polymarket.com
 ats:
   type: ashby
   board: polymarket
@@ -29,7 +33,14 @@ review:
   - "note: ICE stated ~$8B pre-investment valuation; 'up to $2B' investment; one report says the final ICE total was $1.6B (https://finance.yahoo.com/markets/crypto/articles/nyse-parent-company-finalizes-polymarket-173811124.html)"
   - "note: Later reports of a ~$1B round led by 1789 Capital at $21B valuation (Aug 2026), not confirmed as closed (https://cryptobriefing.com/polymarket-raises-1b-21b-valuation/)"
   - "note: 1789 Capital 2025-08-26 round amount not stated in pages seen; The Block says earlier 2025 $150M round (Founders Fund, 1789 among investors) at $1.2B valuation (https://www.theblock.co/post/373783/polymarket-discloses-past-funding-rounds-totaling-205-million-before-2-billion-ice-investment)"
+  - "note: Recorded Other 2024-05-14 $70M was the combined Series A $25M + Series B $45M announced together; now two rounds (https://www.theblock.co/post/294367/polymarket-raises-45-million-from-peter-thiels-founders-fund-vitalik-buterin-and-others)"
+  - "note: The Block says 'about $279 million' raised prior to ICE, not exact, so no total recorded (https://www.theblock.co/post/373783/polymarket-discloses-past-funding-rounds-totaling-205-million-before-2-billion-ice-investment)"
+  - "note: 2024 $55M round led by Blockchain Capital at $350M valuation and 2025 $150M round at $1.2B valuation: pre/post not stated, so no valuation recorded; months not stated; the 2025 $150M round may overlap the 2025-08-26 1789 Capital round (https://www.theblock.co/post/373783/polymarket-discloses-past-funding-rounds-totaling-205-million-before-2-billion-ice-investment)"
+  - "note: Employee count not recorded: homepage JSON-LD gives range 51-100, trackers disagree, company declined to give a count (https://polymarket.com)"
+  - "note: Bloomberg 2026-03-07 article returned 403, not opened, not recorded as press (https://polymarket.com)"
 field_sources:
+  description: the-block-poly-token
+  links.careers: polymarket
   valuation_usd_m: yahoo-finance-2025-10
   links.x: polymarket
   links.linkedin: polymarket
@@ -58,14 +69,87 @@ rounds:
     source: reuters-1789
     confidence: medium
   - round: Other
-    date: 2024-05-14
-    amount_usd_m: 70
+    date: "2025"
+    amount_usd_m: 150
     leads:
       - founders-fund
-    investors: []
-    source: bbg
+    investors:
+      - ribbit-capital
+      - valor-equity-partners
+      - point72-ventures
+      - sv-angel
+      - 1789-capital
+      - 1confirmation
+      - coinbase-2
+      - dragonfly-capital
+    source: the-block-205m
     confidence: medium
+  - round: Series B
+    date: 2024-05-14
+    amount_usd_m: 45
+    leads:
+      - founders-fund
+    investors:
+      - 1confirmation
+      - parafi-capital
+      - vitalik-buterin
+      - dragonfly-capital
+      - kevin-hartz
+    source: the-block-2024-05
+    confidence: medium
+  - round: Series A
+    date: 2024-05-14
+    amount_usd_m: 25
+    leads:
+      - general-catalyst
+    investors:
+      - joe-gebbia
+      - polychain-capital
+    source: the-block-2024-05
+    confidence: medium
+  - round: Other
+    date: "2024"
+    amount_usd_m: 55
+    leads:
+      - blockchain-capital
+    investors: []
+    source: the-block-205m
+    confidence: medium
+press:
+  - date: 2025-10-08
+    headline: Polymarket CEO Is Youngest Self-Made Billionaire on ICE Deal (1)
+    outlet: Bloomberg Law
+    url: https://news.bloomberglaw.com/new-york-brief/polymarket-ceo-is-youngest-self-made-billionaire-on-ice-deal-1
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-10-08
+    headline: Polymarket founder Shayne Coplan teases potential POLY token
+    outlet: The Block
+    url: https://www.theblock.co/news/business/2025-10-08-polymarket-founder-shayne-coplan-teases-potential-poly-token-373905
+    type: news
+    retrieved: 2026-12-02
 sources:
+  the-block-2024-05:
+    url: https://www.theblock.co/post/294367/polymarket-raises-45-million-from-peter-thiels-founders-fund-vitalik-buterin-and-others
+    title: Polymarket raises $45 million from Peter Thiel's Founders Fund, Vitalik Buterin and others
+    publisher: The Block
+    kind: press
+    published: 2024-05-14
+    retrieved: 2026-12-02
+  the-block-205m:
+    url: https://www.theblock.co/post/373783/polymarket-discloses-past-funding-rounds-totaling-205-million-before-2-billion-ice-investment
+    title: Polymarket discloses past funding rounds totaling $205 million before $2 billion ICE investment
+    publisher: The Block
+    kind: press
+    published: 2025-10-08
+    retrieved: 2026-12-02
+  the-block-poly-token:
+    url: https://www.theblock.co/news/business/2025-10-08-polymarket-founder-shayne-coplan-teases-potential-poly-token-373905
+    title: Polymarket founder Shayne Coplan teases potential POLY token
+    publisher: The Block
+    kind: press
+    published: 2025-10-08
+    retrieved: 2026-12-02
   wiki:
     url: https://en.wikipedia.org/wiki/Polymarket
     title: Polymarket - Wikipedia
