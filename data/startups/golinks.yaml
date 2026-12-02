@@ -22,6 +22,7 @@ logo:
 total_raised_usd_m: 27.15
 links:
   website: https://www.golinks.io/
+  careers: https://www.golinks.io/careers.php
   x: https://twitter.com/golinks
   linkedin: https://www.linkedin.com/company/golinks
 last_verified: 2026-11-17
@@ -37,7 +38,9 @@ review:
   - "note: YC page states no founding year; 2019 rests on the W19 batch. (https://www.ycombinator.com/companies/golinks)"
   - "note: YC page also shows a job posting giving San Jose, CA as HQ. (https://www.ycombinator.com/companies/golinks)"
   - "note: VCBacked lists $27.0M; VCBeast $22M. (https://www.vcbacked.co/company/golinks)"
+  - "note: Series A re-sourced from YC page (does not state the round) to the company blog on golinks.com (brand domain; yaml website is golinks.io). Recorded date 2022-02-01 matches; CB Insights dates it 2021-10-25. Blog states no total raised; recorded total 27.15 rests on CB Insights only. (https://www.cbinsights.com/company/golinks/financials)"
 field_sources:
+  links.careers: golinks-io
   founded: y-combinator
   description: y-combinator
   hq: y-combinator
@@ -54,10 +57,13 @@ rounds:
   - round: Series A
     date: 2022-02-01
     amount_usd_m: 27
-    leads: []
-    investors: []
-    source: y-combinator
-    confidence: medium
+    leads:
+      - anthos-capital
+    investors:
+      - mayfield
+      - fundersclub
+    source: golinks-blog-2022-02
+    confidence: high
 programs:
   - program: y-combinator
     batch: W19
@@ -69,7 +75,27 @@ headcount:
     count: 70
     source: y-combinator
     confidence: high
+press:
+  - date: 2024-04-03
+    headline: GoLinks' Jorge Zamora on Building a Successful Tech Startup
+    outlet: G2
+    url: https://learn.g2.com/professional-spotlight-jorge-zamora
+    type: feature
+    retrieved: 2026-12-02
+  - date: 2019-02-25
+    headline: Y Combinator welcomes GoLinks!
+    outlet: GoLinks Blog
+    url: https://golinks.io/golinks.com/blog/y-combinator-welcomes-golinks
+    type: press
+    retrieved: 2026-12-02
 sources:
+  golinks-blog-2022-02:
+    url: https://www.golinks.com/blog/golinks-raises-series-a/
+    title: GoLinks raises $27 Million Series A funding
+    publisher: GoLinks
+    kind: company
+    published: 2022-02-01
+    retrieved: 2026-12-02
   golinks-io:
     url: https://www.golinks.io/
     title: GoLinks — one-liner source

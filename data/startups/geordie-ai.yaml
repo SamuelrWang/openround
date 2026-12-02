@@ -23,6 +23,7 @@ total_raised_usd_m: 36.5
 links:
   website: https://www.geordie.ai/
   careers: https://jobs.ashbyhq.com/geordieai
+  linkedin: https://www.linkedin.com/company/geordie-ai
 ats:
   type: ashby
   board: geordieai
@@ -46,7 +47,9 @@ review:
   - "note: About page does not label anyone a founder; founder flags false pending a source. Established 2025 is from the 'by the numbers' section. (https://www.geordie.ai/about/)"
   - "note: Prior $6.5M seed reported led by General Catalyst and Ten Eleven Ventures (snippet only, page not opened). (https://www.unite.ai/geordie-ai-raises-30m-series-a-as-enterprises-race-to-secure-ai-agents/)"
   - "note: Valuation not stated pre/post here: Fortune/AI Weekly cite about $180M post-money, Dealroom $155M post-money. (https://dealroom.co/news/129954-geordie-ai-raises-30m-series-a-led-by-balderton-for-ai-agent-security/)"
+  - "note: no public source found for: x (not linked on geordie.ai homepage HTML). Fortune role/headcount from fetch summary; quote wording '37 employees' per summary. (2026-12-02 max-enrich)"
 field_sources:
+  links.linkedin: geordie-ai
   founded: geordie-ai-2
   valuation_usd_m: fortune-2026-05
   total_raised_usd_m: geordie-ai-2026-05
@@ -56,9 +59,9 @@ field_sources:
 people:
   - person: henry-comfort
     role: Chief Executive Officer
-    founder: false
-    source: geordie-ai-2
-    confidence: high
+    founder: true
+    source: securityweek-2025-09
+    confidence: medium
   - person: hanah-darley
     role: Chief AI Officer
     founder: false
@@ -93,7 +96,32 @@ rounds:
       - ten-eleven-ventures
     source: geordie-ai-2026-05
     confidence: high
+headcount:
+  - date: 2026-05-28
+    count: 37
+    source: fortune-2026-05
+    confidence: high
+press:
+  - date: 2026-05-28
+    headline: "Exclusive: Geordie AI raises $30 million Series A to be 'air traffic control' for your company's AI agents"
+    outlet: Fortune
+    url: https://fortune.com/2026/05/28/geordie-security-governance-ai-agents/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-09-10
+    headline: Geordie Emerges From Stealth With $6.5M for AI Agent Security Platform
+    outlet: SecurityWeek
+    url: https://www.securityweek.com/geordie-emerges-from-stealth-with-6-5m-for-ai-agent-security-platform/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  securityweek-2025-09:
+    url: https://www.securityweek.com/geordie-emerges-from-stealth-with-6-5m-for-ai-agent-security-platform/
+    title: Geordie Emerges From Stealth With $6.5M for AI Agent Security Platform
+    publisher: SecurityWeek
+    kind: press
+    published: 2025-09-10
+    retrieved: 2026-12-02
   geordie-ai:
     url: https://www.geordie.ai/
     title: Geordie AI — one-liner source
