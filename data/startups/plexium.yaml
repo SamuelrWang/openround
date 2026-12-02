@@ -22,6 +22,7 @@ total_raised_usd_m: 225
 links:
   website: https://plexium.com/
   linkedin: https://www.linkedin.com/company/plexium/
+  careers: https://job-boards.greenhouse.io/plexium
 last_verified: 2026-11-17
 source: plexium-com
 confidence: high
@@ -45,7 +46,13 @@ review:
   - "note: Founded year: CB Insights 2018 (used); Dealroom/Employbl list 2017. (https://www.cbinsights.com/company/plexium)"
   - "note: Employbl lists Joe Rokicki and Andrew MacConnell as founders and Mike Grey as CEO; single aggregator, not used. (https://employbl.com/companies/Plexium)"
   - "note: Caplight lists a lower total of $165.1M; CB Insights about $225.1M. No stated valuation (Dealroom range is a third-party estimate). (https://www.caplight.com/company/plexium)"
+  - "note: re-dated Series A extension $35M to 2021-01-21 per PR Newswire (existing source gave January 2020; the 2022 BioSpace page says 'January 2020' while PR Newswire is dated January 21, 2021); old 2020-01 entry replaced, Lux Capital and Pivotal BioVentures lead, Column Group and DCVC Bio participate (https://www.prnewswire.com/news-releases/plexium-announces-35m-financing-to-advance-pipeline-of-novel-protein-degraders-301212177.html)"
+  - "note: $102M round: release states no series label (Seedtable says Series B, page not opened), kept as Other. No total raised stated in opened pages ('almost $200M' is current resources incl. partnership R&D funding); no valuation (https://www.biospace.com/plexium-announces-102m-financing-to-advance-pipeline-of-targeted-protein-degradation-therapies-and-technology-platform)"
+  - "note: Serge Messerlian LinkedIn linked on plexium.com (https://www.linkedin.com/in/serge-messerlian-59538a4/), not staged as a fact; BioSpace 2022 names Percival Barretto-Ko as CEO while plexium.com now lists Messerlian (https://plexium.com/)"
+  - "note: plexium.com leadership bios partly mismatch names (page quirk) (https://plexium.com/)"
+  - "note: no public source found for: x, headcount (homepage has no X link, no employee count; Fierce Biotech articles returned 403) (2026-12-02 max-enrich)"
 field_sources:
+  links.careers: greenhouse-plexium
   hq: plexium-2026
   description: plexium-com
   links.linkedin: plexium-com
@@ -104,20 +111,49 @@ rounds:
     source: plexium-biospace-press-release-2022-02
     confidence: high
   - round: Series A
-    date: 2020-01
+    date: 2021-01
     amount_usd_m: 35
-    leads: []
-    investors: []
-    source: biospace-2022-02
-    confidence: medium
+    leads:
+      - lux-capital
+      - pivotal-bioventure-partners
+    investors:
+      - the-column-group
+      - dcvc-bio
+    source: prnewswire-2021-01
+    confidence: high
   - round: Series A
     date: 2019-10
     amount_usd_m: 28
-    leads: []
-    investors: []
-    source: biospace-2022-02
-    confidence: medium
+    leads:
+      - dcvc-bio
+      - the-column-group
+    investors:
+      - m-ventures
+      - crv
+      - neotribe-ventures
+    source: biospace
+    confidence: high
+press:
+  - date: 2022-02-23
+    headline: Plexium Raises $102 Million to Advance Protein Degradation Pipeline
+    outlet: BioSpace
+    url: https://www.biospace.com/plexium-raises-102-million-to-advance-protein-degradation-pipeline
+    type: news
+    retrieved: 2026-12-02
 sources:
+  prnewswire-2021-01:
+    url: https://www.prnewswire.com/news-releases/plexium-announces-35m-financing-to-advance-pipeline-of-novel-protein-degraders-301212177.html
+    title: Plexium Announces $35M Financing to Advance Pipeline of Novel Protein Degraders
+    publisher: PR Newswire
+    kind: company
+    published: 2021-01-21
+    retrieved: 2026-12-02
+  greenhouse-plexium:
+    url: https://job-boards.greenhouse.io/plexium
+    title: Jobs at Plexium
+    publisher: Plexium (Greenhouse)
+    kind: company
+    retrieved: 2026-12-02
   plexium-com:
     url: https://plexium.com/
     title: Plexium — one-liner source

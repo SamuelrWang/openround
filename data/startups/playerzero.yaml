@@ -44,6 +44,9 @@ review:
   - "note: Search snippet: one profile says founded 2022; CB Insights lists seed dated 2021-03-17. (https://www.cbinsights.com/company/playerzero/financials)"
   - "note: Seed date unverified: CB Insights 2021-03, another source says early 2023. Year not stated; existing 2025 seed entry has the same date as Series A. (https://www.cbinsights.com/company/playerzero/financials)"
   - "note: Founded year conflicts: YesPress says 2022 (used); other databases give 2018 to 2022. HQ: Prospeo gives Atlanta, YesPress says team split Atlanta and SF; not recorded. (https://yespress.io/playerzero)"
+  - "note: merged duplicate Seed entries (2025-07-30 and 2025) into one $5M Green Bay Ventures seed dated 2025; seed month not on any opened page (TechCrunch gives no date) (https://techcrunch.com/2025/07/30/playerzero-raises-15m-to-prevent-ai-agents-from-shipping-buggy-code/)"
+  - "note: conflict: company post says the angels joined the Series A; TechCrunch lists them with the seed; angels kept on both rounds. Fenwick states total raised $20M, no valuation (https://www.fenwick.com/insights/experience/fenwick-represents-playerzero-in-20m-financing)"
+  - "note: no public source found for: x, linkedin, headcount (homepage has no social links; no employee count in opened pages) (2026-12-02 max-enrich)"
 field_sources:
   total_raised_usd_m: playerzero-2025-07
   description: playerzero-ai
@@ -70,21 +73,30 @@ rounds:
     source: techcrunch-2025-07
     confidence: high
   - round: Seed
-    date: 2025-07-30
-    amount_usd_m: 5
-    leads:
-      - green-bay-ventures
-    investors: []
-    source: techcrunch-2025-07
-    confidence: high
-  - round: Seed
     date: "2025"
     amount_usd_m: 5
     leads:
       - green-bay-ventures
-    investors: []
-    source: fenwick
+    investors:
+      - matei-zaharia
+      - drew-houston
+      - dylan-field
+      - guillermo-rauch
+    source: techcrunch-2025-07
     confidence: medium
+press:
+  - date: 2026-11-27
+    headline: Leading PlayerZero's Series A
+    outlet: Foundation Capital
+    url: https://foundationcapital.com/ideas/leading-playerzero-s-series-a
+    type: press
+    retrieved: 2026-12-02
+  - date: 2025-07-30
+    headline: PlayerZero raises $15M to prevent AI agents from shipping buggy code
+    outlet: TechCrunch
+    url: https://techcrunch.com/2025/07/30/playerzero-raises-15m-to-prevent-ai-agents-from-shipping-buggy-code
+    type: news
+    retrieved: 2026-12-02
 sources:
   playerzero-ai:
     url: https://playerzero.ai/

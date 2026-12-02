@@ -35,6 +35,10 @@ review:
   - "note: inforcapital lists Series A as $11M; 10.5 used. (https://inforcapital.com/news/pvx-partners-raises-105-million-in-series-a-round-led-by-t-accelerate-capital/)"
   - "note: Seed extension of $4.7M per search summary; month approximate. (https://fintech.global/2026/04/28/gaming-fintech-pvx-partners-closes-10-5m-series-a/)"
   - "note: No valuation disclosed: CEO declined to share Series A valuation (GamesBeat). Total raised: FundedIQ reports $19.0M across 3 rounds; yespress cites about $24M (inconsistent with round sizes). (https://gamesbeat.com/pvx-partners-announces-series-a-funding-round-new-hires-exclusive/)"
+  - "note: new round: $5M equity from MIT reported 2026-07-01, round label not stated so recorded as Other (https://www.pocketgamer.biz/pvx-partners-secures-5m-investment-from-mit-to-expand-user-acquisition-financing/)"
+  - "note: merged duplicate $4.7M seed-extension entries (2025-12-08 and 2025-10) into one dated 2025-10 (GamesBeat says 'last October'); seed extension investors not named in opened pages; no total raised stated by GamesBeat; CEO declined to share valuation (https://gamesbeat.com/pvx-partners-announces-series-a-funding-round-new-hires-exclusive/)"
+  - "note: round sources that were news.google.com URLs replaced by opened articles; Seed 2025-03 re-dated 2025-03-15 to 2025-03-11 per press release (https://www.silicon.co.uk/press-release/pvx-partners-raises-3-8m-to-help-consumer-apps-achieve-scale)"
+  - "note: no public source found for: x, careers, headcount (pvxpartners.com has only LinkedIn link; no employee count) (2026-12-02 max-enrich)"
 field_sources:
   description: pvxpartners-com
   links.linkedin: pvxpartners-com
@@ -57,43 +61,84 @@ people:
     founder: true
     source: pvx-partners
     confidence: high
+  - person: mahesh-jadhav
+    role: Chief Technology Officer
+    founder: false
+    source: gamesbeat-2026-04
+    confidence: medium
+  - person: rohan-dang
+    role: Head of Legal
+    founder: false
+    source: gamesbeat-2026-04
+    confidence: medium
 rounds:
+  - round: Other
+    date: 2026-07-01
+    amount_usd_m: 5
+    leads: []
+    investors:
+      - mit
+    source: pocketgamer-2026-07
+    confidence: medium
   - round: Series A
     date: 2026-04-23
     amount_usd_m: 10.5
-    leads: []
-    investors:
+    leads:
       - t-accelerate-capital
+    investors:
       - general-catalyst
       - play-ventures
       - z-venture-capital
       - drive-by-draftkings
-    source: the-business-times-2026-04
-    confidence: medium
-  - round: Seed
-    date: 2025-12-08
-    amount_usd_m: 4.7
-    leads: []
-    investors: []
-    source: fintech-singapore-2025-12
+      - square-enix-holdings
+    source: gamesbeat-2026-04
     confidence: medium
   - round: Seed
     date: 2025-10
     amount_usd_m: 4.7
     leads: []
     investors: []
-    source: fintech-global-2025-10
+    source: gamesbeat-2026-04
     confidence: medium
   - round: Seed
-    date: 2025-03-15
+    date: 2025-03-11
     amount_usd_m: 3.8
     leads:
       - play-ventures
       - general-catalyst
-    investors: []
-    source: tnglobal-2025-03
+    investors:
+      - michail-katkoff
+      - matej-lancaric
+    source: silicon-uk-press-release
     confidence: medium
+press:
+  - date: 2026-04-24
+    headline: PvX raises $10.5m as user acquisition financing scales
+    outlet: PocketGamer.biz
+    url: https://www.pocketgamer.biz/pvx-raises-105m-as-user-acquisition-financing-scales/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-04-23
+    headline: PvX Partners announces $10.5 million Series A funding round, new hires | exclusive
+    outlet: GamesBeat
+    url: https://gamesbeat.com/pvx-partners-announces-series-a-funding-round-new-hires-exclusive/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  gamesbeat-2026-04:
+    url: https://gamesbeat.com/pvx-partners-announces-series-a-funding-round-new-hires-exclusive/
+    title: PvX Partners announces $10.5 million Series A funding round
+    publisher: GamesBeat
+    kind: press
+    published: 2026-04-23
+    retrieved: 2026-12-02
+  pocketgamer-2026-07:
+    url: https://www.pocketgamer.biz/pvx-partners-secures-5m-investment-from-mit-to-expand-user-acquisition-financing/
+    title: PvX Partners secures $5m investment from MIT
+    publisher: PocketGamer.biz
+    kind: press
+    published: 2026-07-01
+    retrieved: 2026-12-02
   pvxpartners-com:
     url: https://pvxpartners.com/
     title: PvX Partners — one-liner source

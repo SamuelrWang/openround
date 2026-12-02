@@ -23,6 +23,8 @@ total_raised_usd_m: 120
 links:
   website: https://railway.com
   careers: https://railway.com/careers
+  x: https://twitter.com/railway
+  github: https://github.com/railwayapp
 ats:
   type: ashby
   board: railway
@@ -34,7 +36,11 @@ review:
   - "note: TechCrunch (2022-05-31) says Cooper co-launched Railway in 2020 and gives San Francisco; Contrary Research (search snippet, not opened) gives 2022. (https://techcrunch.com/2022/05/31/railway-snags-20m-to-streamline-the-process-of-deploying-apps-and-services)"
   - "note: railway.com/about describes a remote-first team, names no founders or HQ. (https://railway.com/about)"
   - "note: Valuation not disclosed; Dealroom shows only a $100-500M range. Pre-Series B total about $24M per Sacra summary, implying roughly $124M; total approximate. (https://sacra.com/c/railway)"
+  - "note: Series A re-dated from 2022 to 2022-05-31 (TechCrunch); TechCrunch: total $24M after Series A; VentureBeat: $24M raised before the Series B, no total after it stated; existing total 120 is not stated by any opened page; valuation not disclosed (https://venturebeat.com/infrastructure/railway-secures-usd100-million-to-challenge-aws-with-ai-native-cloud)"
+  - "note: no public source found for: linkedin (not linked on opened pages) (2026-12-02 max-enrich)"
 field_sources:
+  links.x: railway-series-b
+  links.github: railway-series-b
   links.careers: railway
   total_raised_usd_m: zoominfo
 people:
@@ -56,14 +62,41 @@ rounds:
     source: rd
     confidence: medium
   - round: Series A
-    date: "2022"
+    date: 2022-05-31
     amount_usd_m: 20
     leads:
       - redpoint
-    investors: []
+    investors:
+      - guillermo-rauch
+      - tom-preston-werner
+    source: techcrunch
+    confidence: medium
+headcount:
+  - date: 2026-01-22
+    count: 30
     source: a
     confidence: medium
+press:
+  - date: 2026-01-22
+    headline: Railway raises $100M Series B to unburden the builders
+    outlet: Railway
+    url: https://blog.railway.com/p/series-b
+    type: press
+    retrieved: 2026-12-02
+  - date: 2026-01-22
+    headline: Railway secures $100 million to challenge AWS with AI-native cloud infrastructure
+    outlet: VentureBeat
+    url: https://venturebeat.com/infrastructure/railway-secures-usd100-million-to-challenge-aws-with-ai-native-cloud
+    type: news
+    retrieved: 2026-12-02
 sources:
+  railway-series-b:
+    url: https://blog.railway.com/p/series-b
+    title: Railway raises $100M Series B to unburden the builders
+    publisher: Railway
+    kind: company
+    published: 2026-01-22
+    retrieved: 2026-12-02
   rd:
     url: https://siliconangle.com/2026/01/22/intelligent-cloud-infrastructure-startup-railway-gets-100m-simplify-application-deployment/
     title: Intelligent cloud infrastructure startup Railway gets $100M to simplify application deployment
