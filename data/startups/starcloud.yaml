@@ -37,6 +37,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "note: TechCrunch (2026-08-21) URL slug reads 200 million but the page headline reads $250 million; headline used for the press entry. Reuters via BNN Bloomberg confirms $250M at a $2.3B valuation led by Manhattan West and total raised $450M since founding; valuation basis not stated and round not named there. (https://www.bnnbloomberg.ca/business/company-news/2026/08/21/orbital-data-center-startup-starcloud-valued-at-us23-billion-in-latest-funding/)"
+  - "note: GeekWire describes the Dec 2024 $11M and Feb 2025 $10M (SAFE) rounds as a combined $21M seed; new investors in the Feb 2025 round not named; the 2024 pre-seed ($2.4M) has no month stated. (https://www.geekwire.com/2025/lumen-orbit-starcloud-10m-space-data-centers/)"
   - "note: March 2026 Series A: $1.1B valuation stated without pre/post, left off round. Total raised then $200M. Business Wire release (businesswire.com/news/home/20260330024111) returned 403; read via Pulse 2.0. (https://pulse2.com/starcloud-170-million-at-1-1-billion-valuation-raised-for-space-based-data-center-infrastructure/)"
   - "note: YC page lists Adi Oltean as Founder; company site lists him Co-Founder & Chief Engineer. Founded 2024 per YC. (https://www.starcloud.com/)"
   - "alt: hq = Seattle (https://www.ycombinator.com/companies/starcloud)"
@@ -109,14 +111,77 @@ rounds:
       - monolith-power-systems
       - dennis-muilenburg
     source: via-satellite-2026-03
-    confidence: medium
+    confidence: high
+  - round: Seed
+    date: 2025-02-26
+    amount_usd_m: 10
+    leads: []
+    investors: []
+    source: geekwire-2025-02
+    confidence: high
+  - round: Seed
+    date: 2024-12
+    amount_usd_m: 11
+    leads: []
+    investors:
+      - nfx
+      - y-combinator
+      - fuse-ventures
+      - soma-capital
+    source: geekwire-2025-02
+    confidence: high
+  - round: Pre-seed
+    date: "2024"
+    amount_usd_m: 2.4
+    leads: []
+    investors: []
+    source: geekwire-2025-02
+    confidence: high
 programs:
   - program: y-combinator
     batch: S24
     year: 2024
     source: y-combinator
     confidence: high
+headcount:
+  - date: 2026-08
+    count: 25
+    source: techcrunch-2026-08
+    confidence: medium
+press:
+  - date: 2026-08-21
+    headline: "Starcloud raises $250 million for orbital data centers as launch options dry up"
+    outlet: TechCrunch
+    url: https://techcrunch.com/2026/08/21/starcloud-raises-200-million-for-orbital-data-centers-as-launch-options-dry-up/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-08-21
+    headline: "Starcloud raises $250M to build AI data centers in orbit"
+    outlet: SiliconANGLE
+    url: https://siliconangle.com/2026/08/21/starcloud-raises-250m-to-build-ai-data-centers-in-orbit/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-03-30
+    headline: "Starcloud raises $170 million Series A to build data centers in space"
+    outlet: TechCrunch
+    url: https://techcrunch.com/2026/03/30/starcloud-raises-170-million-series-ato-build-data-centers-in-space
+    type: news
+    retrieved: 2026-12-02
 sources:
+  geekwire-2025-02:
+    url: https://www.geekwire.com/2025/lumen-orbit-starcloud-10m-space-data-centers/
+    title: Lumen Orbit (Starcloud) adds $10M for space data centers
+    publisher: GeekWire
+    kind: press
+    published: 2025-02-26
+    retrieved: 2026-12-02
+  techcrunch-2026-08:
+    url: https://techcrunch.com/2026/08/21/starcloud-raises-200-million-for-orbital-data-centers-as-launch-options-dry-up/
+    title: Starcloud raises $250 million for orbital data centers as launch options dry up
+    publisher: TechCrunch
+    kind: press
+    published: 2026-08-21
+    retrieved: 2026-12-02
   starcloud-com:
     url: https://www.starcloud.com/
     title: Starcloud — one-liner source

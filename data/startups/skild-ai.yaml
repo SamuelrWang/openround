@@ -33,6 +33,10 @@ last_verified: 2026-11-17
 source: k1
 confidence: high
 review:
+  - "note: added the May 2025 round ($500M, SoftBank-led); SiliconANGLE (published 2025-12-08) says 'in May', so the 2025 year is inferred from the article date; TechCrunch says PitchBook data show SoftBank led; no company announcement found. The $4.7B valuation on that page has no pre/post basis, not recorded on the round. (https://siliconangle.com/2025/12/08/report-nvidia-softbank-invest-1b-robotic-brains-startup-skild-ai/)"
+  - "note: re-sourced Series A from ts.yourstory.com (redirects to the YourStory homepage) to SiliconANGLE; Lightspeed post says Lightspeed and Sequoia co-led a $14.5M seed less than a year before July 2024 (no date, not recorded). SiliconANGLE and the Robot Report name Bezos Expeditions; the round keeps the existing jeff-bezos entry. (https://lsvp.com/stories/skild-is-bringing-generative-ai-to-the-real-world)"
+  - "note: Series C page does not label the series and gives no valuation basis. (https://www.therobotreport.com/skild-ai-raises-1-4b-building-omni-bodied-robot-skild-brain/)"
+  - "note: no public source found for: headcount (articles opened give none; a search summary said 100+ but the page was not opened) (2026-12-02 max-enrich)"
   - "note: A mid-2025 round (~$4.5B valuation, SoftBank/Nvidia/Samsung) is reported with conflicting size ($500M vs $135M); Skild has not disclosed it. Not added. (https://www.robotics.press/news/skild-ai-series-b-funding-round/)"
   - "note: Pulse 2.0 Jan 2026 lists extra Series C investors (Disruptive, 1789 Capital, Samsung, LG, Schneider, Salesforce Ventures, Lightspeed, Felicis, Coatue, Sequoia); recorded round lacks them. (https://pulse2.com/skild-ai-1-4-billion-funding/amp/)"
   - "note: Total-raised figures conflict across databases and press (about $1.8B eWeek, $2.2B CB Insights, $1.7B ZoomInfo); none from the company. Recorded total stays. (https://www.cbinsights.com/company/skild-ai/financials)"
@@ -83,10 +87,23 @@ rounds:
       - alpha-square-group
       - mirae-asset-2
       - destiny
+      - samsung
+      - kic
     source: k1
     confidence: high
+  - round: Other
+    date: 2025-05
+    amount_usd_m: 500
+    leads:
+      - softbank
+    investors:
+      - nvidia
+      - lg-technology-ventures
+      - samsung
+    source: siliconangle-2025-12
+    confidence: medium
   - round: Series A
-    date: 2024-07
+    date: 2024-07-09
     amount_usd_m: 300
     valuation_usd_m: 1500
     valuation_basis: post
@@ -96,9 +113,56 @@ rounds:
       - softbank
     investors:
       - jeff-bezos
-    source: k2
+      - felicis
+      - sequoia-capital
+      - menlo-ventures
+      - general-catalyst
+      - crv
+      - amazon
+      - sv-angel
+      - carnegie-mellon-university
+    source: siliconangle-2024-07
     confidence: high
+press:
+  - date: 2026-01-15
+    headline: "This $14B Startup Is Building a 'Brain' for All Robots"
+    outlet: eWeek
+    url: https://www.eweek.com/news/skild-ai-14b-valuation-robot-brain/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-01-14
+    headline: "Robotics software maker Skild AI hits $14B valuation"
+    outlet: TechCrunch
+    url: https://www.techcrunch.com/2026/01/14/robotic-software-maker-skild-ai-hits-14b-valuation/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-01-14
+    headline: "Robotics Startup Skild AI Lands $1.4B, Tripling Valuation To $14B In Just 7 Months"
+    outlet: Crunchbase News
+    url: https://news.crunchbase.com/venture/robotics-startup-skild-ai-triples-valuation/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2024-07-09
+    headline: "Skild AI raises $300M to build a general-purpose, AI-powered brain for any robot"
+    outlet: SiliconANGLE
+    url: https://siliconangle.com/2024/07/09/skild-ai-raises-300m-build-general-purpose-ai-powered-brain-robot/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  siliconangle-2025-12:
+    url: https://siliconangle.com/2025/12/08/report-nvidia-softbank-invest-1b-robotic-brains-startup-skild-ai/
+    title: Report Nvidia, SoftBank invest $1B in robotic brains startup Skild AI
+    publisher: SiliconANGLE
+    kind: press
+    published: 2025-12-08
+    retrieved: 2026-12-02
+  siliconangle-2024-07:
+    url: https://siliconangle.com/2024/07/09/skild-ai-raises-300m-build-general-purpose-ai-powered-brain-robot/
+    title: Skild AI raises $300M to build a general-purpose, AI-powered brain for any robot
+    publisher: SiliconANGLE
+    kind: press
+    published: 2024-07-09
+    retrieved: 2026-12-02
   k1:
     url: https://www.therobotreport.com/skild-ai-raises-1-4b-building-omni-bodied-robot-skild-brain/
     title: Skild AI raises $1.4B, building omni-bodied robot Skild Brain
