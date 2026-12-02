@@ -33,7 +33,7 @@ found_via:
   - label: Bessemer portfolio
     url: https://www.bvp.com/portfolio
     retrieved: 2026-11-17
-review: [ "note: ZoomInfo splits 2021 $10M + 2022 $27M (https://zoominfo.com/financial/appwrite/537787454)", "note: Dealroom EUR 98-147M estimate (Apr 2022), non-USD (https://startups.one.gob.es/companies/appwrite)" ]
+review: [ "note: ZoomInfo splits 2021 $10M + 2022 $27M (https://zoominfo.com/financial/appwrite/537787454)", "note: Dealroom EUR 98-147M estimate (Apr 2022), non-USD (https://startups.one.gob.es/companies/appwrite)", "note: Seed re-dated from 2021 to 2021-09-28 and investors added from the company release; Seedcamp's own post confirms Bessemer and Flybridge lead (https://seedcamp.com/views/an-open-source-alternative-to-googles-firebase-our-investment-in-appwrites-10m-seed-round/)", "note: no public source found for: total_raised stated exactly, valuation, headcount (2026-12-02 max-enrich)" ]
 field_sources:
   founded: appwrite
   description: appwrite
@@ -64,13 +64,39 @@ rounds:
     source: venturebeat-2022-04
     confidence: medium
   - round: Seed
-    date: "2021"
+    date: 2021-09-28
     amount_usd_m: 10
-    leads: []
-    investors: []
-    source: venturebeat-2022-04
-    confidence: medium
+    leads:
+      - bessemer-venture-partners
+      - flybridge
+    investors:
+      - ibex-investors
+      - seedcamp
+      - uri-boness
+      - james-lidenbaum
+    source: prnewswire-2021-09
+    confidence: high
+press:
+  - date: 2022-04-05
+    headline: Appwrite, an open source backend-as-a-service provider, raises $27M
+    outlet: VentureBeat
+    url: https://venturebeat.com/business/appwrite-an-open-source-backend-as-a-service-provider-raises-27m
+    type: news
+    retrieved: 2026-12-02
+  - date: 2021-09-28
+    headline: Open-source 'backend-as-a-service' platform Appwrite raises $10M in seed funding
+    outlet: SiliconANGLE
+    url: https://siliconangle.com/2021/09/28/open-source-backend-service-platform-appwrite-raises-10m-seed-funding/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  prnewswire-2021-09:
+    url: https://www.prnewswire.com/il/news-releases/appwrite-raises-10m-to-build-open-source-alternative-to-googles-firebase-301386071.html
+    title: Appwrite raises $10M to build open source alternative to Google's Firebase
+    publisher: PR Newswire
+    kind: company
+    published: 2021-09-28
+    retrieved: 2026-12-02
   appwrite-io:
     url: https://appwrite.io/
     title: Appwrite — one-liner source
