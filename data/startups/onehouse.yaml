@@ -37,6 +37,10 @@ review:
   - "note: Founded 2021 per VentureBeat snippet (early 2021); TechCrunch describes a three-year-old startup in June 2024. MarketScreener lists Menlo Park HQ vs existing Sunnyvale; kept existing. (https://in.marketscreener.com/insider/VINOTH-CHANDAR-A3IP55)"
   - "note: onehouse.ai/about returned 404. (https://www.onehouse.ai/about)"
   - "note: Series B valuation not disclosed by company; Clay says not publicly disclosed. Dealroom figure unconfirmed elsewhere, basis not stated. (https://www.clay.com/dossier/onehouse-funding)"
+  - "note: Seed re-dated 2022-02-02 from TechCrunch, which names Greylock and Addition as investors but not who led; existing co-lead record kept (co-lead stated in a search result only, not opened). (https://techcrunch.com/2022/02/02/with-8m-seed-onehouse-builds-open-source-data-lake-house-eyes-managed-service/)"
+  - "note: re-sourced: Series A now cites the company post (dated 2023-02-02, 'led by Addition and Greylock partners'); previous source was the Series B TechCrunch article. (https://onehouse.ai/blog/announcing-our-series-a)"
+  - "note: no page opened states a total raised or a valuation (TechCrunch Series B article gives round only); existing 68 / 140 left as recorded. (https://techcrunch.com/2024/06/26/data-lakehouse-onehouse-nabs-35m-to-capitalize-on-genai-revolution)"
+  - "note: no public source found for: headcount (2026-12-02 max-enrich)"
 field_sources:
   description: techcrunch
   hq: onehouse-ai
@@ -64,22 +68,51 @@ rounds:
     source: techcrunch
     confidence: medium
   - round: Series A
-    date: 2023-02
+    date: 2023-02-02
     amount_usd_m: 25
-    leads: []
+    leads:
+      - addition
+      - greylock
     investors: []
-    source: techcrunch
-    confidence: medium
+    source: onehouse-2023-02
+    confidence: high
   - round: Seed
-    date: "2022"
+    date: 2022-02-02
     amount_usd_m: 8
     leads:
       - greylock
       - addition
     investors: []
-    source: techcrunch
-    confidence: medium
+    source: techcrunch-2022-02
+    confidence: high
+press:
+  - date: 2024-06-26
+    headline: Data lakehouse Onehouse nabs $35M to capitalize on GenAI revolution
+    outlet: TechCrunch
+    url: https://techcrunch.com/2024/06/26/data-lakehouse-onehouse-nabs-35m-to-capitalize-on-genai-revolution
+    type: news
+    retrieved: 2026-12-02
+  - date: 2024-06-26
+    headline: Open lakehouse provider Onehouse lands $35M funding round
+    outlet: SiliconANGLE
+    url: https://siliconangle.com/2024/06/26/open-lakehouse-provider-onehouse-lands-35m-funding-round/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2022-02:
+    url: https://techcrunch.com/2022/02/02/with-8m-seed-onehouse-builds-open-source-data-lake-house-eyes-managed-service/
+    title: With $8M seed, Onehouse builds open source data lakehouse, eyes managed service
+    publisher: TechCrunch
+    kind: press
+    published: 2022-02-02
+    retrieved: 2026-12-02
+  onehouse-2023-02:
+    url: https://onehouse.ai/blog/announcing-our-series-a
+    title: Announcing Our Series A Funding
+    publisher: Onehouse
+    kind: company
+    published: 2023-02-02
+    retrieved: 2026-12-02
   onehouse-ai:
     url: https://www.onehouse.ai/
     title: Onehouse — one-liner source
