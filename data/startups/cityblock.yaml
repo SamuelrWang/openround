@@ -45,6 +45,9 @@ review:
   - "note: Founder Dr. Toyin Ajayi per company about page; founded year not stated. (https://www.cityblock.com/about)"
   - "note: Founding year not stated on any opened page; none recorded. (https://www.cityblock.com/about)"
   - "note: Series E $116M Aug 2026 led by General Catalyst alongside Homeward Health acquisition; salestools.io page claims $192M Series E Oct 2025, treated as unreliable. (https://medcitynews.com/2026/08/cityblock-to-acquire-homeward-health-secures-116m-series-e/)"
+  - "note: Series D 2021-09-06 $400M led by SoftBank rests on anonymous sources cited by STAT (medium confidence); $5.7B valuation has no pre/post basis on the page, so it stays off the round. (https://medcitynews.com/2021/09/report-cityblock-now-valued-at-5-7b/)"
+  - "note: Series E 2026-08: MedCity names only General Catalyst as lead, no other investors, no valuation; Fierce Healthcare page returned 403. The $192M 2021-03 raise is an extension of the Series C (not a duplicate); press release says total raised about $500M after it. (https://prnewswire.com/news-releases/cityblock-health-raises-192-million-in-series-c-extension-funding-to-expand-health-care-model-to-the-millions-of-underserved-people-on-medicaid-301257528.html)"
+  - "note: no public source found for: x, linkedin, headcount (2026-12-02 max-enrich)"
   - "alt: hq = Brooklyn, NY (https://www.cnbc.com/id/107048055)"
   - "note: Valuation conflict: 5.7B (Sep 2021, reported via STAT sources); PitchBook 6.3B per CNBC; DefiLlama shows 2.38B at a 2026 round (unverified). (https://defillama.com/pre-ipo/cityblock)"
 field_sources:
@@ -94,12 +97,30 @@ rounds:
     investors: []
     source: medcity-news-2026-08
     confidence: high
+  - round: Series D
+    date: 2021-09-06
+    amount_usd_m: 400
+    leads:
+      - softbank
+    investors: []
+    source: medcity-news
+    confidence: medium
   - round: Series C
     date: 2021-03-29
     amount_usd_m: 192
-    leads: []
-    investors: []
-    source: builtin-2021-03
+    leads:
+      - tiger-global
+    investors:
+      - kinnevik
+      - maverick-ventures
+      - general-catalyst
+      - wellington-management
+      - thrive-capital
+      - redpoint
+      - echo-health-ventures
+      - 8vc
+      - goldman-sachs-asset-management
+    source: prnewswire-2021-03
     confidence: high
   - round: Series C
     date: 2020-12-10
@@ -151,7 +172,39 @@ rounds:
       - thrive-capital
     source: global-venturing-2018-01
     confidence: high
+press:
+  - date: 2026-03-02
+    headline: AI Bolsters Cityblock Health's LTSS Expansion
+    outlet: Healthcare Innovation
+    url: https://www.hcinnovationgroup.com/population-health-management/dual-eligibles/article/55361089/ai-bolsters-cityblock-healths-ltss-expansion
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-02-19
+    headline: Cityblock Health Makes The Home 'Even More Central,' Expands Long-Term Services, Supports
+    outlet: Home Health Care News
+    url: https://homehealthcarenews.com/2026/02/cityblock-health-makes-the-home-even-more-central-expands-long-term-services-supports/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2020-12-10
+    headline: Cityblock Raises $160M to Take on Healthcare Inequality, Hits $1B Valuation
+    outlet: Built In
+    url: https://builtin.com/articles/cityblock-raises-160m-hiring
+    type: news
+    retrieved: 2026-12-02
+  - date: 2019-04-11
+    headline: Public health startup Cityblock raises $65M Series B
+    outlet: TechCrunch
+    url: https://techcrunch.com/2019/04/11/public-health-startup-cityblock-raises-65m-series-b
+    type: news
+    retrieved: 2026-12-02
 sources:
+  prnewswire-2021-03:
+    url: https://prnewswire.com/news-releases/cityblock-health-raises-192-million-in-series-c-extension-funding-to-expand-health-care-model-to-the-millions-of-underserved-people-on-medicaid-301257528.html
+    title: Cityblock Health raises $192 million in Series C extension funding
+    publisher: PR Newswire
+    kind: company
+    published: 2021-03-29
+    retrieved: 2026-12-02
   cityblock-com:
     url: https://www.cityblock.com/
     title: Cityblock — one-liner source

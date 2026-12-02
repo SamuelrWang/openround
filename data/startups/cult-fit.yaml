@@ -43,6 +43,8 @@ review:
   - "alt: Series D date = 2019-06 (old source: https://news.google.com/rss/search?q=Cult.fit+raised+funding+Series)"
   - "note: Dec 2021 round: Entrackr gives about $145M total of which Zomato $100M (cash plus Fitso), Temasek $25M, South Park Commons $10M, Accel $5M, Mukesh Bansal $5M; Inc42 says Zomato led. Series D was a mix of debt and equity (News Minute). Entrackr valuations are its own estimates."
   - "alt: hq = Bengaluru (https://en.wikipedia.org/wiki/Cult.fit)"
+  - "note: re-verified 2026-12-02: Inc42 (Mar 2026 Series G, Feb 2024 Series F, Jul 2025 CCPS issue), Entrackr (Dec 2021) and The News Minute (Series D 2019) match recorded rounds. Series F Dec 2021 recorded lead zomato is not stated as lead by Entrackr (no lead named; Zomato $100M largest). Inc42 Mar 2026: total raised more than $660M. Not staged (sources not opened): June 2021 Tata Digital up to $75M; Series A/B rounds. (https://entrackr.com/2021/12/zomato-completes-100-mn-investment-in-curefit-at-1-56-bn-valuation)"
+  - "note: added Series C 2018-07 ($120M) and Series D2 2020-03 ($110M, Inc42 'Series D2'); accel ids follow existing rounds. no public source found for: x, linkedin, careers, headcount (homepage is a bare SPA; Inc42 states layoffs of about 120, not total headcount) (2026-12-02 max-enrich)"
   - "note: Inc42 (Jul 2025) puts total funding at about $660M; Entrepreneur India (Jul 2026) $714M, adopted as newer. (https://inc42.com/buzz/curefit-raises-2-mn-eyes-ebitda-profitability-in-ongoing-fiscal-year)"
 field_sources:
   founded: wikipedia
@@ -103,6 +105,18 @@ rounds:
     source: entrackr-2021-12
     confidence: high
   - round: Series D
+    date: 2020-03-21
+    amount_usd_m: 110
+    leads:
+      - temasek
+    investors:
+      - accel
+      - epiq-capital
+      - unilever-ventures
+      - chiratae-ventures
+    source: inc42-2020-03
+    confidence: high
+  - round: Series D
     date: 2019-06-25
     amount_usd_m: 120
     leads:
@@ -117,7 +131,46 @@ rounds:
       - kotak-mahindra-bank
     source: the-news-minute-2019-06
     confidence: high
+  - round: Series C
+    date: 2018-07-30
+    amount_usd_m: 120
+    leads:
+      - idg-ventures
+      - accel
+      - kalaari-capital
+    investors:
+      - chiratae-ventures
+      - oaktree
+    source: inc42-2018-07
+    confidence: high
+press:
+  - date: 2026-03-23
+    headline: Temasek Ups Stake in Cult.fit to 11.88% with INR 440 Cr Infusion
+    outlet: Entrepreneur India
+    url: https://india.entrepreneur.com/news-and-trends/temasek-ups-stake-in-cultfit-to-1188-with-inr-440-cr/503577
+    type: news
+    retrieved: 2026-12-02
+  - date: 2024-01-23
+    headline: "Exclusive: CureFit Lays Off 120 Employees In A Restructuring Exercise"
+    outlet: Inc42
+    url: https://inc42.com/buzz/exclusive-curefit-lays-off-120-employees-in-a-restructuring-exercise
+    type: news
+    retrieved: 2026-12-02
 sources:
+  inc42-2020-03:
+    url: https://inc42.com/buzz/curefit-bags-110-mn-from-temasek-accel-partners-and-others
+    title: Curefit Bags $110 Mn From Temasek, Accel Partners and Others
+    publisher: Inc42
+    kind: press
+    published: 2020-03-21
+    retrieved: 2026-12-02
+  inc42-2018-07:
+    url: https://inc42.com/buzz/health-and-fitness-startup-cure-fit-raises-120-mn-funding-in-series-c/amp
+    title: Health And Fitness Startup Cure.Fit Raises $120 Mn Funding In Series C
+    publisher: Inc42
+    kind: press
+    published: 2018-07-30
+    retrieved: 2026-12-02
   accel-com:
     url: https://accel.com/companies/cult-fit
     title: Cult.fit — one-liner source

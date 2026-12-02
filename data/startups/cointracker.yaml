@@ -48,6 +48,10 @@ review:
   - "alt: hq = San Francisco, CA (https://www.ycombinator.com/companies/cointracker)"
   - "note: cointracker.com/about and /company return HTTP 403; website and facts rest on the YC page only. YC description links https://www.cointracker.io. (https://www.ycombinator.com/companies/cointracker)"
   - "note: total_raised 101.6 rests on GetLatka; TechCrunch gives $1.5M seed (2018) + $100M Series A = $101.5M but states no total, so GetLatka figure kept. (https://techcrunch.com/2022/01/27/crypto-investors-have-1099-problems-cointracker-helps-make-sure-the-irs-isnt-one)"
+  - "note: conflict: 2018 seed is $1.5M per TechCrunch (recorded) but $2M per The Block; No page names lead or investors of the 2018 seed round; BusinessWire release returned 403, not opened. (https://www.theblock.co/post/131960/crypto-tax-reporting-platform-cointracker-raises-100-million-in-series-a-funding)"
+  - "note: Series A $1.3B valuation also stated by The Block ('led by Accel at a $1.3 billion valuation') with no pre/post basis; stays off the round. Extra Series A investors (Gokul Rajaram, Claire Hughes Johnson, Jeremy Liew, Alex Bouaziz) from The Block. (https://www.theblock.co/post/131960/crypto-tax-reporting-platform-cointracker-raises-100-million-in-series-a-funding)"
+  - "note: website domain unconfirmed: cointracker.com returned 403 to fetch; press cites CoinTracker (San Francisco crypto tax) but the domain is not confirmed by an opened page; YC page links cointracker.io. no public source found for: careers (2026-12-02 max-enrich)"
+  - "note: skipped headcount ~100 (The Block 2023-01): 'roughly 100' is a LinkedIn/DealRoom estimate, not a company-stated count. (https://www.theblock.co/post/206106/crypto-tax-unicorn-cointracker-lays-off-19-employees-citing-industry-gloom-over-hiring)"
   - "note: $1.3B valuation at the Series A; pre/post basis not stated, so left off the round. (https://techcrunch.com/2022/01/27/crypto-investors-have-1099-problems-cointracker-helps-make-sure-the-irs-isnt-one)"
 field_sources:
   founded: y-combinator
@@ -78,6 +82,10 @@ rounds:
       - coinbase-ventures
       - intuit-ventures
       - kraken-ventures
+      - gokul-rajaram
+      - claire-hughes-johnson
+      - jeremy-liew
+      - alex-bouaziz
     source: techcrunch-2022-01
     confidence: high
   - round: Seed
@@ -93,7 +101,39 @@ programs:
     year: 2018
     source: y-combinator
     confidence: high
+headcount:
+  - date: 2022-01
+    count: 40
+    source: coindesk-2022-01
+    confidence: medium
+press:
+  - date: 2023-01-27
+    headline: Crypto tax unicorn CoinTracker cuts 20% of staff citing industry gloom, over-hiring
+    outlet: The Block
+    url: https://www.theblock.co/post/206106/crypto-tax-unicorn-cointracker-lays-off-19-employees-citing-industry-gloom-over-hiring
+    type: news
+    retrieved: 2026-12-02
+  - date: 2022-01-27
+    headline: CoinTracker Raises $100M as Crypto Tax Season Heats Up
+    outlet: CoinDesk
+    url: https://www.coindesk.com/business/2022/01/27/cointracker-raises-100m-as-crypto-tax-season-heats-up/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  coindesk-2022-01:
+    url: https://www.coindesk.com/business/2022/01/27/cointracker-raises-100m-as-crypto-tax-season-heats-up/
+    title: CoinTracker Raises $100M as Crypto Tax Season Heats Up
+    publisher: CoinDesk
+    kind: press
+    published: 2022-01-27
+    retrieved: 2026-12-02
+  the-block-2022-01:
+    url: https://www.theblock.co/post/131960/crypto-tax-reporting-platform-cointracker-raises-100-million-in-series-a-funding
+    title: Crypto tax reporting platform CoinTracker raises $100 million in Series A funding
+    publisher: The Block
+    kind: press
+    published: 2022-01-27
+    retrieved: 2026-12-02
   techcrunch-2022-01:
     url: https://techcrunch.com/2022/01/27/crypto-investors-have-1099-problems-cointracker-helps-make-sure-the-irs-isnt-one
     title: CoinTracker Series A

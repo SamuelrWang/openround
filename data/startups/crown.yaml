@@ -42,6 +42,9 @@ review:
   - "note: Seed month Oct 2025 per search summary only; The Block says 'earlier this year'. (https://www.theblock.co/news/ecosystems/2025-12-08-crypto-vc-paradigm-bets-13-5-million-on-stablecoin-startup-crown-in-first-brazil-investment-381596)"
   - "note: Founders per search snippet of Blockworks/Funds Society; Gorra listed as Head de Ecossistema, not founder. (https://www.fundssociety.com/br/news/crown-lanca-brlv-stablecoin-em-real-com-lastro-integral-em-titulos-publicos-e-aporte-de-us-81-milhoes/)"
   - "note: Valuation tied to the $13.5M Series A (Dec 2025); pre/post not stated. Dealroom range $50-100M. (https://dealroom.co/companies/crown/)"
+  - "note: Series A lead Paradigm and investor list per Bitcoin.com ('Series A round led by Paradigm'); the $90M valuation has no pre/post basis on the page and stays off the round (review only). (https://news.bitcoin.com/paradigm-leads-13-5m-round-backing-crowns-real-pegged-brlv-stablecoin)"
+  - "note: Seed $8.1M (Framework Ventures lead) dated only 'earlier this year' (The Block); Blockworks article returned 403, so no month/day found. (https://www.theblock.co/news/ecosystems/2025-12-08-crypto-vc-paradigm-bets-13-5-million-on-stablecoin-startup-crown-in-first-brazil-investment-381596)"
+  - "note: no public source found for: x, careers, headcount (footer has only LinkedIn); Crown press page links 3 PDFs, not opened (2026-12-02 max-enrich)"
   - "note: Total $21.6M equals seed $8.1M + Series A $13.5M; Caplight states it. (https://www.caplight.com/company/brl)"
 field_sources:
   description: crown-brlv-com
@@ -70,9 +73,15 @@ rounds:
   - round: Series A
     date: 2025-12-08
     amount_usd_m: 13.5
-    leads: []
-    investors:
+    leads:
       - paradigm
+    investors:
+      - framework-ventures
+      - valor-capital-group
+      - norte-ventures
+      - coinbase-ventures
+      - paxos
+      - ed-wible
     source: the-block-2025
     confidence: high
   - round: Seed
@@ -88,7 +97,21 @@ rounds:
       - ed-wible
     source: the-block-2025
     confidence: high
+press:
+  - date: 2025-10-14
+    headline: Brazilian stablecoin opens door to country's double-digit yields
+    outlet: Cointelegraph
+    url: https://cointelegraph.com/news/brazil-brlv-stablecoin-high-yield-bond-access
+    type: news
+    retrieved: 2026-12-02
 sources:
+  bitcoin-com-2025-12:
+    url: https://news.bitcoin.com/paradigm-leads-13-5m-round-backing-crowns-real-pegged-brlv-stablecoin
+    title: Paradigm leads $13.5M round backing Crown's real-pegged BRLV stablecoin
+    publisher: Bitcoin.com News
+    kind: press
+    published: 2025-12-08
+    retrieved: 2026-12-02
   crown-brlv-com:
     url: https://www.crown-brlv.com/
     title: Crown — one-liner source
