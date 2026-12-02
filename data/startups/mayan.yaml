@@ -35,6 +35,9 @@ review:
   - "note: Existing founded 2021 from batch; YC page states 2020 (used). Investors not seen (https://www.ycombinator.com/companies/mayan)"
   - "alt: hq = Las Vegas (https://www.ycombinator.com/companies/mayan)"
   - "note: ZoomInfo and FundedIQ list only the $5M Series A (2023). No valuation disclosed. (https://zoominfo.com/financial/mayan-group-inc/460285810)"
+  - "note: Seed round (about $2M, investors Y Combinator, Global Founders Capital, Alumni Ventures Group, ESAS Ventures, Alarko Ventures) is stated by PR Newswire/Pulse 2.0 but neither page gives a seed date (Pulse 2.0: about a year before the Series A); seed not added without a date (https://pulse2.com/ad-optimization-company-mayan-raises-5-million/)"
+  - "note: Total raised not stated on any opened page (PR Newswire names $5M Series A and $2M seed but gives no sum); no valuation stated (https://prnewswire.com/news-releases/mayan-raises-5m-series-a-to-expand-ads-optimization-platform-for-amazon-sellers-301771014.html)"
+  - "note: no public source found for: careers (careers URL 404 on site) (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   hq: y-combinator
@@ -57,10 +60,11 @@ rounds:
   - round: Series A
     date: 2023-03-14
     amount_usd_m: 5
-    leads: []
+    leads:
+      - bright-pixel-capital
     investors: []
-    source: y-combinator
-    confidence: medium
+    source: pr-newswire-2023-03
+    confidence: high
 programs:
   - program: y-combinator
     batch: W21
@@ -72,6 +76,19 @@ headcount:
     count: 14
     source: y-combinator
     confidence: high
+press:
+  - date: 2023-03-20
+    headline: Ad Optimization Company Mayan Raises $5 Million
+    outlet: Pulse 2.0
+    url: https://pulse2.com/ad-optimization-company-mayan-raises-5-million/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2023-03-14
+    headline: Mayan raises $5M Series A to expand ads optimization platform for Amazon sellers
+    outlet: PR Newswire
+    url: https://prnewswire.com/news-releases/mayan-raises-5m-series-a-to-expand-ads-optimization-platform-for-amazon-sellers-301771014.html
+    type: press
+    retrieved: 2026-12-02
 sources:
   mayan-co:
     url: https://www.mayan.co/
@@ -85,6 +102,13 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
+  pr-newswire-2023-03:
+    url: https://prnewswire.com/news-releases/mayan-raises-5m-series-a-to-expand-ads-optimization-platform-for-amazon-sellers-301771014.html
+    title: Mayan raises $5M Series A to expand ads optimization platform for Amazon sellers
+    publisher: PR Newswire
+    kind: press
+    published: 2023-03-14
+    retrieved: 2026-12-02
   cb-insights:
     url: https://www.cbinsights.com/company/mayan/financials
     title: https://www.cbinsights.com/company/mayan/financials

@@ -21,6 +21,7 @@ logo:
 total_raised_usd_m: 16.1
 links:
   website: https://www.mesh.ai/
+  careers: https://mesh.freshteam.com/jobs
   x: https://twitter.com/meshdotai
   linkedin: https://www.linkedin.com/company/30269169
 last_verified: 2026-11-17
@@ -37,7 +38,10 @@ review:
   - "note: Hackernoon says about $19.5M raised; Mesh.ai acquired by Netchex Aug 2025 (https://hackernoon.com/your-hr-team-just-got-bigger-inside-mesh-netchexs-ai-team-for-the-deskless-workforce)"
   - "note: Series A $11M led by RTP Global; no valuation disclosed (https://www.indianstartuptimes.com/?p=29592)"
   - "note: Netchex acquired Mesh.ai in August 2025; Mesh.ai notice dated 2025-08-11 (https://www.mesh.ai/netchex-notice)"
+  - "note: Existing round 'Other 2022-04 $11M' relabelled Series A per Inc42 and TechRound; the July 2021 $5M round is called seed by TechRound (total $16.1M) and has no word 'seed' on Inc42; Inc42 gives Surge (Peak XV's seed program, kept as the existing id sequoia-capital-india-s-surge) as lead. No valuation stated. (https://inc42.com/buzz/hrtech-startup-mesh-eyes-expansion-after-raising-11-mn-funding-led-by-rtp-global)"
+  - "note: headcount not added: 'almost 50 employees' / 'about 50' are approximations. CB Insights lists a separate Mesh-AI entity; not tied to this company, skipped."
 field_sources:
+  links.careers: mesh-ai
   founded: y-combinator
   description: y-combinator
   hq: y-combinator
@@ -61,12 +65,19 @@ people:
     source: y-combinator
     confidence: medium
 rounds:
-  - round: Other
-    date: 2022-04
+  - round: Series A
+    date: 2022-04-13
     amount_usd_m: 11
-    leads: []
-    investors: []
-    source: y-combinator
+    leads:
+      - rtp-global
+    investors:
+      - yc-continuity
+      - sequoia-capital-india-s-surge
+      - viral-bajaria
+      - ankit-nagori
+      - sumon-sadhu
+      - hemant-bhardwaj
+    source: inc42-2022-04
     confidence: medium
   - round: Seed
     date: 2021-07
@@ -75,7 +86,10 @@ rounds:
       - sequoia-capital-india-s-surge
     investors:
       - y-combinator
-    source: y-combinator
+      - rtp-global
+      - yc-continuity
+      - emles-venture-partners
+    source: inc42-2022-04
     confidence: medium
 programs:
   - program: y-combinator
@@ -88,7 +102,27 @@ headcount:
     count: 50
     source: y-combinator
     confidence: high
+press:
+  - date: 2022-04-15
+    headline: Performance Management SaaS Platform Mesh Secures $11m Funding Round
+    outlet: TechRound
+    url: https://techround.co.uk/news/mesh-secures-11m-funding-round
+    type: news
+    retrieved: 2026-12-02
+  - date: 2022-04-13
+    headline: Performance management startup Mesh raises $11 million in Series A
+    outlet: People Matters
+    url: https://www.peoplematters.in/news/funding-investment/performance-management-startup-mesh-raises-11-million-in-series-a-33582
+    type: news
+    retrieved: 2026-12-02
 sources:
+  inc42-2022-04:
+    url: https://inc42.com/buzz/hrtech-startup-mesh-eyes-expansion-after-raising-11-mn-funding-led-by-rtp-global
+    title: Hrtech Startup Mesh Eyes Expansion After Raising $11 Mn Funding Led By RTP Global
+    publisher: Inc42
+    kind: press
+    published: 2022-04-13
+    retrieved: 2026-12-02
   mesh-ai:
     url: https://www.mesh.ai/
     title: Mesh — one-liner source
