@@ -23,6 +23,9 @@ links:
   website: https://www.oneschema.co/
   x: https://twitter.com/oneschema_co
   linkedin: https://www.linkedin.com/company/oneschema
+  careers: https://www.oneschema.co/careers
+  github: https://github.com/oneschema
+  youtube: https://www.youtube.com/@oneschema
 ats:
   type: ashby
   board: oneschema
@@ -40,6 +43,11 @@ review:
   - needs description
   - "note: YC page names a second co-founder, Christina, last name not listed; not added. (https://www.ycombinator.com/companies/oneschema)"
   - "note: PitchBook lists $6.42M, CB Insights $6.8M over 3 rounds; no valuation disclosed. (https://cbinsights.com/company/oneschema/financials)"
+  - "note: Participants Sequoia, YC, Elad Gil, Contrary also named (plus Box Group, Comma Capital, Xoogler Ventures and angels) by TheSaaSNews, which also says General Catalyst led. Contrary post (2022-11-16) calls it a $6.3M Seed. (https://www.thesaasnews.com/news/oneschema-raises-6-3-million-in-funding/)"
+  - "note: re-sourced Seed from a news.google.com RSS URL to the General Catalyst post; the old source was the Business Insider headline How OneSchema Raised $6.3 Million in Seed Funding Without a Pitch Deck. (https://www.generalcatalyst.com/perspectives/our-investment-in-oneschema-bridging-business-through-their-existing-csv-based-processes)"
+  - "note: company blog post dated July 10, 2026 on the page announces the $6.3M raise, but CB Insights lists the seed on 2022-11-16; press item not added because of the date conflict. (https://www.oneschema.co/blog/oneschema-announces-6m-fundraise)"
+  - "note: no public source found for: headcount (2026-12-02 max-enrich)"
+  - "note: no public source found for: valuation (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -47,6 +55,9 @@ field_sources:
   links.x: y-combinator
   links.linkedin: y-combinator
   total_raised_usd_m: vcbacked
+  links.careers: oneschema-co
+  links.github: oneschema-co
+  links.youtube: oneschema-co
 people:
   - person: andrew-luo
     role: Founder and co-founder
@@ -57,10 +68,15 @@ rounds:
   - round: Seed
     date: 2022-11-16
     amount_usd_m: 6.3
-    leads: []
-    investors: []
-    source: business-insider
-    confidence: medium
+    leads:
+      - general-catalyst
+    investors:
+      - sequoia-capital
+      - y-combinator
+      - elad-gil
+      - contrary-capital
+    source: general-catalyst-2022-11
+    confidence: high
 programs:
   - program: y-combinator
     batch: S21
@@ -80,12 +96,13 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  business-insider:
-    url: https://news.google.com/rss/articles/CBMiswFBVV95cUxOWGl1b1J0VlFwM3l6NGJQbXlva1c3VmU5dWp6a05CQ3dFX2V2RzhZTUZmbGJ4akxNR085M3BoZXg5RHRWMk9Cb0stc2daSGVvOWxyM3dlYW1RU3lXeGJCOThqR2NkY2N6RlZhdDJQQVVMdXAzTk0xbFB4bW9EME1yd2xwRlpybEdralRMYkxDNG45SmVDQWpheHJuLV9QV0t4TW8zQlNYZjNtdXZ1SHphSkJ6WQ?oc=5
-    title: How OneSchema Raised $6.3 Million in Seed Funding Without a Pitch Deck
-    publisher: Business Insider
-    kind: press
-    retrieved: 2026-11-18
+  general-catalyst-2022-11:
+    url: https://www.generalcatalyst.com/perspectives/our-investment-in-oneschema-bridging-business-through-their-existing-csv-based-processes
+    title: Our Investment in OneSchema
+    publisher: General Catalyst
+    kind: company
+    published: 2022-11-16
+    retrieved: 2026-12-02
   vcbacked:
     url: https://www.vcbacked.co/company/oneschema
     title: https://www.vcbacked.co/company/oneschema

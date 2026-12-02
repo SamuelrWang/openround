@@ -33,6 +33,8 @@ review:
   - "alt: date = 2024-02-21 on Series B (old source: https://news.google.com/rss/search?q=Oula+Health+raises+midwives); Femtech Insider dated 2024-02-20."
   - "alt: date = 2023-01-13 and label Other on Series A (old source: https://news.google.com/rss/search?q=Oula+Health+raises+midwives); PR Newswire states Series A on 2023-01-12, led by 8VC."
   - "alt: date = 2020-10-22 and label Other on seed (old source: https://news.google.com/rss/search?q=Oula+Health+raises+midwives); BioSpace dated 2020-10-20 states Seed led by Collaborative Fund."
+  - "note: Fortune (2024-02-20) spells the CEO Adrienne Nickerson and calls her cofounder; company leadership page spells Adrianne; same person, existing record reused. (https://fortune.com/2024/02/20/chelsea-clinton-backed-startup-oula-raises-28-million-expanding-holistic-maternity-care/amp)"
+  - "note: no public source found for: x, careers (oulahealth.com opened shows no footer links; curl Cloudflare-blocked) (2026-12-02 max-enrich)"
 field_sources:
   description: oula
   hq: oula
@@ -41,9 +43,9 @@ field_sources:
   total_raised_usd_m: cb-insights
 people:
   - person: adrianne-nickerson
-    role: Chief Executive Officer
-    founder: false
-    source: oula-2
+    role: Cofounder and CEO
+    founder: true
+    source: fortune-2024-02
     confidence: high
   - person: ila-dayananda
     role: Chief Clinical Officer and Obstetrician
@@ -105,7 +107,26 @@ rounds:
       - great-oaks-venture-capital
     source: biospace-2020-10
     confidence: high
+headcount:
+  - date: 2024-02-20
+    count: 70
+    source: fortune-2024-02
+    confidence: medium
+press:
+  - date: 2024-02-20
+    headline: "Exclusive: Chelsea Clinton-backed Oula raises $28 million to expand holistic maternity care beyond New York"
+    outlet: Fortune
+    url: https://fortune.com/2024/02/20/chelsea-clinton-backed-startup-oula-raises-28-million-expanding-holistic-maternity-care/amp
+    type: news
+    retrieved: 2026-12-02
 sources:
+  fortune-2024-02:
+    url: https://fortune.com/2024/02/20/chelsea-clinton-backed-startup-oula-raises-28-million-expanding-holistic-maternity-care/amp
+    title: "Exclusive: Chelsea Clinton-backed Oula raises $28 million to expand holistic maternity care beyond New York"
+    publisher: Fortune
+    kind: press
+    published: 2024-02-20
+    retrieved: 2026-12-02
   oulahealth-com:
     url: https://oulahealth.com/
     title: Oula — one-liner source
