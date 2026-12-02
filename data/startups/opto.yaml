@@ -41,6 +41,9 @@ review:
   - "note: Bloomberg reports $475M valuation, not officially confirmed; pre/post not stated. (https://www.bnnbloomberg.ca/ex-cppib-boss-s-opto-valued-at-us-475m-in-tiger-led-round-1.1820926)"
   - "note: VCBacked lists an April 2024 $19M undisclosed-type round conflicting with other sources; not used. (https://www.vcbacked.co/company/opto-investments)"
   - "note: Valuation pre/post not stated. VCBacked lists only $19M total; Dealroom range $500M-1B (https://dealroom.co/companies/opto-investments/); not used. (https://www.vcbacked.co/company/opto-investments)"
+  - "note: re-sourced Series A: Business Wire release (2022-09-20) and CityBiz returned HTTP 403, so the IIFL copy (dated 21 Sep 2022) is the round source; round date kept at 2022-09-20. (https://www.indiainfoline.com/news/business/opto-investments-emerges-from-stealth-with-145m-in-series-a-funding-to-unlock-access-to-private-markets-for-investment-advisors-and-their-clients)"
+  - "note: no public source found for: valuation 475 (no opened page states it); no second round found (a VCBacked snippet mentions an undisclosed April 2024 round, not opened) (2026-12-02 max-enrich)"
+  - "note: headcount 60 from Built In company page listing, undated page; recorded with retrieval month. (https://builtin.com/company/opto-investments)"
 field_sources:
   description: optoinvest-about
   links.careers: optoinvest-com
@@ -73,9 +76,34 @@ rounds:
       - clocktower-ventures
       - fin-vc
       - hof-capital
-    source: business-wire-2022-09
+    source: iifl-2022-09
     confidence: medium
+headcount:
+  - date: 2026-12
+    count: 60
+    source: builtin-opto
+    confidence: medium
+press:
+  - date: 2023-09-08
+    headline: "Opto Investments Introduces Custom Funds Capabilities"
+    outlet: WealthManagement.com
+    url: https://www.wealthmanagement.com/alternative-investments/opto-investments-introduces-custom-funds-capabilities
+    type: news
+    retrieved: 2026-12-02
 sources:
+  iifl-2022-09:
+    url: https://www.indiainfoline.com/news/business/opto-investments-emerges-from-stealth-with-145m-in-series-a-funding-to-unlock-access-to-private-markets-for-investment-advisors-and-their-clients
+    title: Opto Investments emerges from stealth with $145M in Series A funding
+    publisher: IIFL
+    kind: press
+    published: 2022-09-21
+    retrieved: 2026-12-02
+  builtin-opto:
+    url: https://builtin.com/company/opto-investments
+    title: Opto Investments company profile
+    publisher: Built In
+    kind: database
+    retrieved: 2026-12-02
   optoinvest-com:
     url: https://www.optoinvest.com/
     title: Opto — one-liner source

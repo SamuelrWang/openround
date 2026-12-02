@@ -45,6 +45,11 @@ review:
   - "note: Series D-2 size conflicts: $135M (incl. $30M debt) vs $110M. (https://auth.startupintros.com/news/2024-12-01-public-series-d-2)"
   - "note: Variety (2020 article) says the startup was founded in 2017 while the app launched Sept 2019; Mergermarket gives 2019, used here. (https://hn.jakechampion.name/reader/https://variety.com/2020/digital/news/public-com-funding-will-smith-jj-watt-sophia-amoruso-1203520261)"
   - "note: Total conflicts: ZoomInfo $478.9M, CB Insights $448.68M (search snippets), Caplight $341M. Valuation: StockAnalysis $983M (2025-03-24), Caplight est. $1.2B; $1.2B is Feb 2021 Series D, basis not stated. (https://www.caplight.com/company/public)"
+  - "note: re-sourced rounds 2020-03, 2020-12, 2021-02 and 2024-12 from news.google.com search URLs to opened pages (Fortune, TechCrunch x2, Pulse 2.0). Series D-2 date moved from 2024-12-02 (Crunchbase News headline) to 2024-12-05 (Pulse 2.0); company labels it Series D-2, recorded as Other; amount $135M includes $105M equity and $30M debt; Accel has led or co-led every round per the page, so recorded as lead. (https://pulse2.com/public-investing-platform-company-raises-135-million-series-d-2/)"
+  - "note: Series D 2021-02 TechCrunch names no lead; a Business Insider link in the article points to a Tiger Global-led report, not confirmed in text. (https://techcrunch.com/2021/02/17/as-expected-stock-trading-service-public-raises-220m-at-unicorn-valuation/)"
+  - "note: unconfirmed round: Other 2025-03-26 $200M Tiger Global recorded from a news.google.com headline link (FinTech Futures) - no page found; the only $200M Tiger-led report found is the Feb 2021 Series D period (TechCrunch lists $220M, Tiger Global among investors). (https://techcrunch.com/2021/02/17/as-expected-stock-trading-service-public-raises-220m-at-unicorn-valuation/)"
+  - "note: Series D-2 2024-12 recorded investors list only Accel; page names no others (2026-12-02 max-enrich)"
+  - "note: no public source found for: headcount (opened articles and public.com/about give no employee count) (2026-12-02 max-enrich)"
 field_sources:
   description: public-com
   hq: public-com
@@ -90,13 +95,13 @@ rounds:
     source: fintech-futures-2025-03
     confidence: medium
   - round: Other
-    date: 2024-12-02
+    date: 2024-12-05
     amount_usd_m: 135
-    leads: []
-    investors:
+    leads:
       - accel
-    source: crunchbase-news-2024-12
-    confidence: medium
+    investors: []
+    source: pulse2-2024-12
+    confidence: high
   - round: Series D
     date: 2021-02-17
     amount_usd_m: 220
@@ -106,27 +111,70 @@ rounds:
       - greycroft
       - lakestar
       - tiger-global
-    source: housingwire-2021-02
-    confidence: medium
+      - inspired-capital
+    source: techcrunch-2021-02
+    confidence: high
   - round: Series C
     date: 2020-12-15
     amount_usd_m: 65
-    leads: []
-    investors:
+    leads:
       - accel
-    source: crunchbase-news-2020-12
-    confidence: medium
+    investors: []
+    source: techcrunch-2020-12
+    confidence: high
   - round: Other
     date: 2020-03-02
     amount_usd_m: 15
-    leads: []
+    leads:
+      - accel
+      - greycroft
     investors:
       - will-smith
       - jj-watt
       - sophia-amoruso
-    source: variety-2020-03
-    confidence: medium
+    source: fortune-2020-03
+    confidence: high
+press:
+  - date: 2021-02-17
+    headline: "As expected, stock trading service Public raises $220M at unicorn valuation"
+    outlet: TechCrunch
+    url: https://techcrunch.com/2021/02/17/as-expected-stock-trading-service-public-raises-220m-at-unicorn-valuation
+    type: news
+    retrieved: 2026-12-02
+  - date: 2021-02-17
+    headline: "Stock Trading Startup Public Now Valued at $1.2B After $220M Raise"
+    outlet: Built In
+    url: https://builtin.com/articles/public-raises-220m-unicorn-hiring
+    type: news
+    retrieved: 2026-12-02
+  - date: 2020-12-15
+    headline: "Public, a would-be Robinhood rival, raises $65 million"
+    outlet: Fortune
+    url: https://fortune.com/2020/12/15/public-robinhood-rival-raises-65-million/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  pulse2-2024-12:
+    url: https://pulse2.com/public-investing-platform-company-raises-135-million-series-d-2/
+    title: Public investing platform company raises $135 million Series D-2
+    publisher: Pulse 2.0
+    kind: press
+    published: 2024-12-05
+    retrieved: 2026-12-02
+  techcrunch-2020-12:
+    url: https://techcrunch.com/2020/12/15/social-stock-trading-services-public-raises-65m-series-c/
+    title: Social stock trading service Public raises $65M Series C
+    publisher: TechCrunch
+    kind: press
+    published: 2020-12-15
+    retrieved: 2026-12-02
+  fortune-2020-03:
+    url: https://fortune.com/2020/03/02/public-fundraising-pinterest-of-stock-buying-apps/
+    title: Public fundraising, the Pinterest of stock-buying apps
+    publisher: Fortune
+    kind: press
+    published: 2020-03-02
+    retrieved: 2026-12-02
   public-com:
     url: https://public.com/
     title: Public — one-liner source
