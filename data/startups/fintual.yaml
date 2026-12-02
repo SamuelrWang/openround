@@ -23,6 +23,7 @@ links:
   website: https://fintual.cl/
   x: http://twitter.com/fintual
   linkedin: https://www.linkedin.com/company/fintual
+  youtube: https://www.youtube.com/c/fintual
 ats:
   type: lever
   board: fintual
@@ -39,6 +40,10 @@ found_via:
 review:
   - "alt: $15M round date = 2021-06 (old source: https://www.ycombinator.com/companies/fintual); LatamList says July 2021 led by Kaszek, label not stated"
   - needs description
+  - "note: total_raised 65.36 rests on CB Insights only; no opened page states a total (TechCrunch 2021: about $15.2M at that time). Valuation: none stated. (2026-12-02 max-enrich)"
+  - "note: Series B 2021-11-02 per Diario Financiero (replaces 2021-11-09 LatamList date); LatamList 2021-11-09 states $39M led by Sequoia, no label (https://latamlist.com/fintual-raises-39m-for-investment-platform/)"
+  - "note: Series A re-dated 2021-06-25 (TechCrunch; was 2021-07 per LatamList). TechCrunch gives no series label and does not say whether YC, ALLVP and angels joined this round or earlier ones; Diario Financiero calls ALLVP and Kaszek the Serie A investors. (https://techcrunch.com/2021/06/25/kaszek-ventures-leads-a-15-million-round-in-chilean-asset-management-startup-fintual)"
+  - "note: no public source found for: careers (fintual.cl home links no careers page). YouTube from fintual.cl schema.org sameAs. (2026-12-02 max-enrich)"
   - "note: Lead per YC page headline listing (https://www.ycombinator.com/companies/fintual)"
   - "note: Existing record website fintual.cl; YC page gives fintual.com. (https://www.ycombinator.com/companies/fintual)"
   - "alt: links.website = https://fintual.com (https://www.ycombinator.com/companies/fintual)"
@@ -49,6 +54,7 @@ field_sources:
   hq: y-combinator
   links.x: y-combinator
   links.linkedin: y-combinator
+  links.youtube: fintual-cl
   total_raised_usd_m: cb-insights
 people:
   - person: pedro-pineda
@@ -72,28 +78,50 @@ people:
     source: y-combinator
     confidence: medium
 rounds:
-  - round: Other
-    date: 2021-11-09
+  - round: Series B
+    date: 2021-11-02
     amount_usd_m: 39
     leads:
       - sequoia-capital
-    investors: []
-    source: latamlist-2021-11
-    confidence: medium
-  - round: Other
-    date: 2021-07
+    investors:
+      - allvp
+      - kaszek
+    source: diario-financiero-2021-11
+    confidence: high
+  - round: Series A
+    date: 2021-06-25
     amount_usd_m: 15
     leads:
       - kaszek
-    investors: []
-    source: latamlist-2021-11
-    confidence: medium
+    investors:
+      - allvp
+      - y-combinator
+    source: techcrunch-2021-06
+    confidence: high
 programs:
   - program: y-combinator
     batch: S18
     year: 2018
     source: y-combinator
     confidence: high
+headcount:
+  - date: 2026-12-02
+    count: 100
+    source: y-combinator
+    confidence: medium
+press:
+  - date: 2021-11-02
+    headline: Fintual recauda US$ 39 millones en ronda liderada por Sequoia Capital
+    outlet: Forbes Chile
+    url: https://forbes.cl/negocios/2021-11-02/fintual-recauda-39-millones-dolares-sequoia-capital/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2021-06-25
+    headline: Kaszek Ventures leads a $15 million round in Chilean asset management startup, Fintual
+    outlet: TechCrunch
+    url: https://techcrunch.com/2021/06/25/kaszek-ventures-leads-a-15-million-round-in-chilean-asset-management-startup-fintual
+    type: news
+    retrieved: 2026-12-02
 sources:
   fintual-cl:
     url: https://fintual.cl/
@@ -114,6 +142,20 @@ sources:
     kind: press
     published: 2021-11-09
     retrieved: 2026-11-29
+  diario-financiero-2021-11:
+    url: https://www.df.cl/empresas/empresas-y-startups/fintual-levanta-us-39-millones-en-ronda-liderada-por-sequoia-capital
+    title: Fintual levanta US$ 39 millones en ronda liderada por Sequoia Capital
+    publisher: Diario Financiero
+    kind: press
+    published: 2021-11-02
+    retrieved: 2026-12-02
+  techcrunch-2021-06:
+    url: https://techcrunch.com/2021/06/25/kaszek-ventures-leads-a-15-million-round-in-chilean-asset-management-startup-fintual
+    title: Kaszek Ventures leads a $15 million round in Chilean asset management startup Fintual
+    publisher: TechCrunch
+    kind: press
+    published: 2021-06-25
+    retrieved: 2026-12-02
   cb-insights:
     url: https://www.cbinsights.com/company/fintual/financials
     title: https://www.cbinsights.com/company/fintual/financials

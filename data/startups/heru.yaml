@@ -23,6 +23,7 @@ links:
   website: https://www.heru.app/
   x: https://twitter.com/somosheru
   linkedin: https://www.linkedin.com/company/somosheru/
+  careers: https://www.heru.app/careers/
 last_verified: 2026-11-17
 source: heru-app
 confidence: high
@@ -32,6 +33,8 @@ found_via:
     retrieved: 2026-11-17
 review:
   - needs description
+  - "note: total_raised 7.7 = 6 + 1.7 arithmetic (caplight); no opened page states a total. Valuation: not disclosed. Seed release does not state total raised or valuation. (https://prnewswire.com/news-releases/gradient-ventures-leads-usd6m-investment-in-heru-latams-taxtechnology-platform-301628184.html)"
+  - "note: 2020-12 round relabelled Pre-seed (was Other) and re-sourced from the YC page to TechCrunch: $1.7M pre-seed led by Mountain Nazca ($500K in February, $1.2M closed weeks earlier). The Seed release also says GFC joined the Seed as an existing investor. (https://techcrunch.com/2020/12/02/yc-backed-heru-raises-1-7m-to-build-software-services-for-latin-american-gig-workers)"
   - "note: Existing record says 2019 from YC batch S19; YC page states founded 2020, which is used (https://www.ycombinator.com/companies/heru)"
   - "note: Source is the company site's press links (Bloomberg Linea, LatamList titles), not article text; YC page also reports $6M from Gradient Ventures Sept 2022 (https://www.ycombinator.com/companies/heru)"
   - "note: Round type and investors not stated; TechCrunch headline 'YC-backed Heru raises $1.7M' per YC page (https://www.ycombinator.com/companies/heru)"
@@ -43,6 +46,7 @@ field_sources:
   hq: y-combinator
   links.x: y-combinator
   links.linkedin: y-combinator
+  links.careers: heru-careers
   total_raised_usd_m: caplight
 people:
   - person: stiven-rodriguez-sanchez
@@ -52,20 +56,31 @@ people:
     confidence: medium
 rounds:
   - round: Seed
-    date: 2022-09
+    date: 2022-09-20
     amount_usd_m: 6
     leads:
       - gradient-ventures
-    investors: []
-    source: heru-app
-    confidence: medium
-  - round: Other
-    date: 2020-12
+    investors:
+      - soma-capital
+      - global-founders-capital
+      - moving-capital
+      - mike-shoemaker
+      - flourish-ventures
+      - magma-partners
+    source: prnewswire-heru-2022-09
+    confidence: high
+  - round: Pre-seed
+    date: 2020-12-02
     amount_usd_m: 1.7
-    leads: []
-    investors: []
-    source: y-combinator
-    confidence: medium
+    leads:
+      - mountain-nazca
+    investors:
+      - magma-partners
+      - xtraordinary-venture-partners
+      - flourish-ventures
+      - y-combinator
+    source: techcrunch-2020-12
+    confidence: high
 programs:
   - program: y-combinator
     batch: S19
@@ -77,7 +92,44 @@ headcount:
     count: 53
     source: y-combinator
     confidence: high
+  - date: 2026-12-02
+    count: 53
+    source: y-combinator
+    confidence: medium
+press:
+  - date: 2020-12-07
+    headline: Tras dejar Uber dos emprendedores lanzan app para ayudar a choferes
+    outlet: Expansión
+    url: https://expansion.mx/tecnologia/2020/12/07/tras-dejar-uber-dos-emprendedores-lanzan-app-para-ayudar-a-choferes
+    type: news
+    retrieved: 2026-12-02
+  - date: 2020-12-02
+    headline: YC-backed Heru raises $1.7M to build software services for Latin American gig workers
+    outlet: TechCrunch
+    url: https://techcrunch.com/2020/12/02/yc-backed-heru-raises-1-7m-to-build-software-services-for-latin-american-gig-workers/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  prnewswire-heru-2022-09:
+    url: https://prnewswire.com/news-releases/gradient-ventures-leads-usd6m-investment-in-heru-latams-taxtechnology-platform-301628184.html
+    title: Gradient Ventures leads USD$6M investment in Heru
+    publisher: PR Newswire
+    kind: company
+    published: 2022-09-20
+    retrieved: 2026-12-02
+  techcrunch-2020-12:
+    url: https://techcrunch.com/2020/12/02/yc-backed-heru-raises-1-7m-to-build-software-services-for-latin-american-gig-workers
+    title: YC-backed Heru raises $1.7M to build software services for Latin American gig workers
+    publisher: TechCrunch
+    kind: press
+    published: 2020-12-02
+    retrieved: 2026-12-02
+  heru-careers:
+    url: https://www.heru.app/careers/
+    title: Trabaja en heru
+    publisher: Heru
+    kind: company
+    retrieved: 2026-12-02
   heru-app:
     url: https://www.heru.app/
     title: Heru — one-liner source
