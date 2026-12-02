@@ -23,6 +23,7 @@ links:
   x: https://twitter.com/tigeraio
   linkedin: https://linkedin.com/company/tigera
   github: https://github.com/tigera
+  careers: https://www.tigera.io/careers/
   youtube: https://youtube.com/channel/UC8uN3yhpeBeerGNwDiQbcgw
 last_verified: 2026-11-17
 source: tigera-io
@@ -39,7 +40,10 @@ review:
   - "note: Series A date/amount from FinSMEs snippet via search; year only. (https://www.finsmes.com/?p=128252)"
   - "note: Record 'Tier 3' maps to Tigera; HQ conflict San Francisco (most providers) vs San Jose (LinkedIn); not set. (https://yespress.io/tigera)"
   - "note: Record maps to Tigera; no valuation or HQ source found (ZoomInfo page for Tier-3/Huntsman is a different company). (https://www.zoominfo.com/financial/tier-3/53117229)"
+  - "note: Series A (June 2016) month only stated on Wing page, no day; search snippets (not opened) date it 2016-06-17 (vcnewsdaily) vs 2016-06-20 (Xconomy). Series B and Series A re-sourced to the Insight Partners and Wing pages. No public valuation. (2026-12-02 max-enrich) (https://www.wing.vc/content/tigera-raises-13m-in-series-a-funding-from-nea-and-wing-vc)"
+  - "note: Record maps to Tigera; the name 'Tier 3' is not on the site (one-liner/entity mismatch). no public source found for: hq (conflict San Francisco vs San Jose already in review), headcount (only LinkedIn range 51-200 via search). (2026-12-02 max-enrich) (https://www.tigera.io/about/)"
 field_sources:
+  links.careers: tigera-io
   links.website: tigera-io
   description: tigera-io
   links.x: tigera-io
@@ -75,9 +79,12 @@ rounds:
     amount_usd_m: 30
     leads:
       - insight-partners
-    investors: []
-    source: techcrunch
-    confidence: medium
+    investors:
+      - madrona
+      - nea
+      - wing-venture-capital
+    source: insight-series-b-2018-12
+    confidence: high
   - round: Other
     date: 2018-01-24
     amount_usd_m: 10
@@ -89,15 +96,54 @@ rounds:
     source: techcrunch-2
     confidence: medium
   - round: Series A
-    date: "2016"
+    date: 2016-06
     amount_usd_m: 13
     leads:
       - nea
     investors:
       - wing-venture-capital
-    source: finsmes
-    confidence: medium
+    source: wing-series-a-2016-06
+    confidence: high
+press:
+  - date: 2026-11-09
+    headline: "Tigera and Canonical Partner to Deliver Resilient Multi-Tenant Kubernetes Across Cloud, On-Premises, and Edge"
+    outlet: Tigera
+    url: https://www.tigera.io/news/tigera-and-canonical-partner-to-deliver-resilient-multi-tenant-kubernetes-across-cloud-on-premises-and-edge/
+    type: press
+    retrieved: 2026-12-02
+  - date: 2026-11-09
+    headline: "Tigera and Canonical Pair Calico With Canonical Kubernetes for Multi-Tenant Clusters"
+    outlet: Cloud Native Now
+    url: https://cloudnativenow.com/kubecon-cloudnativecon-north-america-2026/tigera-and-canonical-pair-calico-with-canonical-kubernetes-for-multi-tenant-clusters/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-10-26
+    headline: "Stopping an AI agent mid-task on Kubernetes"
+    outlet: SDxCentral
+    url: https://www.sdxcentral.com/opinions/stopping-an-ai-agent-mid-task-on-kubernetes/
+    type: feature
+    retrieved: 2026-12-02
+  - date: 2026-08-06
+    headline: "Meet Tigera Lynx: The New Way to Control AI Agents"
+    outlet: CompanyGlance
+    url: https://companyglance.com/news/meet-tigera-lynx-the-new-way-to-control-ai-agents/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  insight-series-b-2018-12:
+    url: https://www.insightpartners.com/ideas/tigera-raises-30m-series-b-led-by-insight-venture-partners/
+    title: Tigera Raises $30M Series B Led by Insight Venture Partners
+    publisher: Insight Partners
+    kind: company
+    published: 2018-12-12
+    retrieved: 2026-12-02
+  wing-series-a-2016-06:
+    url: https://www.wing.vc/content/tigera-raises-13m-in-series-a-funding-from-nea-and-wing-vc
+    title: Tigera Raises $13M In Series A Funding From NEA And Wing Venture Capital
+    publisher: Wing Venture Capital
+    kind: company
+    published: 2016-06
+    retrieved: 2026-12-02
   tigera-io:
     url: https://tigera.io/
     title: Tier 3 — one-liner source

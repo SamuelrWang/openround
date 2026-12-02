@@ -43,6 +43,8 @@ review:
   - "alt: date = 2022-12 (old source: https://www.theblock.co/amp/post/257727/solana-based-multisig-protocol-squads-raises-5-7-million-from-multicoin-placeholder-and-others); The Block says announced October 16, 2023"
   - "note: removed duplicate Other 2024-06-10 $10M round (Samuel 2026-11-29): same raise as the Series A (old source: https://news.google.com/rss/search?q=Squads+multisig+Solana+funding+Series+A)."
   - "note: 2026-04-29 $18M round: The Block says fundraising began in October and closed in December; announced April 29, 2026. Haun Ventures made an additional investment. (https://www.theblock.co/news/deals/2026-04-29-solana-ventures-squads-funding-stablecoin-altitude-399386)"
+  - "note: 2026-04-29 round re-sourced to the company press release (leads and full participant list); amount unchanged. no public source found for: valuation (press release states none). (2026-12-02 max-enrich) (https://www.newswire.ca/news-releases/squads-raises-18m-to-build-business-finance-on-stablecoin-infrastructure-886313370.html)"
+  - "note: no public source found for: hq, x, linkedin. squads.xyz homepage lists no social or HQ; /about returned 404. Headcount from The Block page opened (fetch summary). (2026-12-02 max-enrich) (https://squads.xyz/)"
 field_sources:
   description: squads-xyz
   links.careers: squads-xyz
@@ -65,7 +67,12 @@ rounds:
       - coinbase-ventures
       - haun-ventures
       - l1d
-    source: the-block-2
+      - collab-currency
+      - electric-capital
+      - placeholder-vc
+      - jump-crypto
+      - robot-ventures
+    source: newswire-ca-2026-04
     confidence: high
   - round: Series A
     date: 2024-06-10
@@ -90,7 +97,38 @@ rounds:
       - jump-crypto
     source: the-block
     confidence: high
+headcount:
+  - date: 2026-04-29
+    count: 38
+    source: the-block-2
+    confidence: medium
+press:
+  - date: 2026-04-29
+    headline: "Solana Ventures leads $18 million round in Squads to scale its stablecoin platform Altitude"
+    outlet: The Block
+    url: https://www.theblock.co/news/deals/2026-04-29-solana-ventures-squads-funding-stablecoin-altitude-399386
+    type: news
+    retrieved: 2026-12-02
+  - date: 2024-06-10
+    headline: "Solana-based multisig protocol Squads raises $10 million, launches retail wallet app Fuse"
+    outlet: The Block
+    url: https://www.theblock.co/news/deals/2024-06-10-solana-multisig-protocol-squads-funding-fuse-299287
+    type: news
+    retrieved: 2026-12-02
+  - date: 2023-10-16
+    headline: "Solana-based multisig protocol Squads raises $5.7 million from Multicoin, Placeholder and others"
+    outlet: The Block
+    url: https://www.theblock.co/news/deals/2023-10-16-solana-based-multisig-protocol-squads-raises-5-7-million-from-multicoin-placeholder-and-others-257727
+    type: news
+    retrieved: 2026-12-02
 sources:
+  newswire-ca-2026-04:
+    url: https://www.newswire.ca/news-releases/squads-raises-18m-to-build-business-finance-on-stablecoin-infrastructure-886313370.html
+    title: Squads Raises $18M to Build Business Finance on Stablecoin Infrastructure
+    publisher: Squads (newswire.ca)
+    kind: company
+    published: 2026-04-29
+    retrieved: 2026-12-02
   squads-xyz:
     url: https://squads.xyz/
     title: Squads — one-liner source
