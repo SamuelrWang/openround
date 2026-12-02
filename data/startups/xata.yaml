@@ -22,6 +22,9 @@ valuation_usd_m: 175
 total_raised_usd_m: 35
 links:
   website: https://xata.io/
+  x: https://x.com/xata
+  linkedin: https://www.linkedin.com/company/xataio
+  careers: https://clickhouse.com/company/careers
 last_verified: 2026-11-17
 source: xata-io
 confidence: high
@@ -43,12 +46,19 @@ review:
   - "alt: founded = 2021 (https://startups.fm/startups/xata)"
   - "note: Caplight states $175M post-money for the $30M Series A; Dealroom range $100-500M; another source says $150-200M (https://dealroom.co/companies/xata-io/)"
   - "note: Seedtable says ClickHouse acquired Xata, announced 2026-11-09; single source, unverified (https://seedtable.com/exits/xata)"
+  - "note: Series A amount $30M and co-leads Redpoint and Index stated on Xata blog (undated); Index post gives the date 2022-03-08 and no amount (2026-12-02 max-enrich) (https://xata.io/blog/xata-series-a-announcement)"
+  - "note: no public source found for: Series A participants beyond leads, total_raised stated by a page (2026-12-02 max-enrich)"
+  - "note: status not changed: ClickHouse post dated 2026-11-09 says 'we're acquiring Xata' (pending, not completed); Xata site footer Careers now links to ClickHouse careers. Check exited/acquired when completion is stated (2026-12-02 max-enrich) (https://clickhouse.com/blog/managed-postgres-ga-xata-acquisition)"
+  - "note: seed investors 'X-Factor' and 'Firstminute' (Tech.eu) matched to existing X Factor Ventures and firstminute capital files by name only; Series A date refined to 2022-03-08 per Index post (2026-12-02 max-enrich) (https://www.indexventures.com/perspectives/doubling-down-in-data-our-series-a-investment-in-xata/)"
 field_sources:
   description: xata
   founded: dealroom
   hq: startups-fm
   valuation_usd_m: caplight
   total_raised_usd_m: cb-insights
+  links.x: xata-io
+  links.linkedin: xata-io
+  links.careers: xata-io
 people:
   - person: monica-sarbu
     role: Founder & CEO
@@ -62,7 +72,7 @@ people:
     confidence: high
 rounds:
   - round: Series A
-    date: 2022-03
+    date: 2022-03-08
     amount_usd_m: 30
     leads:
       - redpoint
@@ -75,11 +85,37 @@ rounds:
   - round: Seed
     date: 2021-09-20
     amount_usd_m: 5
-    leads: []
-    investors: []
-    source: seedtable
-    confidence: medium
+    leads:
+      - index-ventures
+    investors:
+      - operator-collective
+      - sv-angel
+      - x-factor-ventures
+      - firstminute-capital
+      - shay-banon
+      - uri-boness
+      - neha-narkhede
+      - guillermo-rauch
+      - elad-gil
+      - christian-bach
+      - mathias-biilmann-christensen
+    source: tech-eu-2021-09
+    confidence: high
+press:
+  - date: 2026-11-09
+    headline: "ClickHouse Managed Postgres goes GA and Xata acquisition brings agentic capabilities to the service"
+    outlet: ClickHouse
+    url: https://clickhouse.com/blog/managed-postgres-ga-xata-acquisition
+    type: press
+    retrieved: 2026-12-02
 sources:
+  tech-eu-2021-09:
+    url: https://tech.eu/2021/09/20/serverless-database-provider-xata-raises-5-million-in-index-led-round/
+    title: Serverless database provider Xata raises $5 million in Index led round
+    publisher: Tech.eu
+    kind: press
+    published: 2021-09-20
+    retrieved: 2026-12-02
   xata-io:
     url: https://xata.io/
     title: Xata — one-liner source

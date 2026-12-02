@@ -34,6 +34,8 @@ review:
   - "note: Forbes, Variety, Bloomberg headlines (Dec 2 2021) report $60M Series C at a $460M valuation; pre/post not stated on pages seen. Forbes page itself returned 403; seen via feed. (https://news.google.com/rss/search?q=100+Thieves+raised+funding)"
   - "note: CB Insights lists total $97.5M; multiples.vc $95M; chose ~$120M (Series A 25 + B 35 + C 60). (https://www.cbinsights.com/company/100-thieves/financials)"
   - "note: Company footer lists TikTok, YouTube, Instagram, Twitter only; no LinkedIn. (https://100thieves.com/)"
+  - "note: Series C re-sourced to Tubefilter (leads and investors added); Tubefilter says $460M valuation, pre/post not stated so valuation not recorded (2026-12-02 max-enrich) (https://tubefilter.com/2021/12/02/100-thieves-raises-60-million-at-460-million-valuation/)"
+  - "note: headcount 100 is a floor ('over 100'), dated 2021; no public LinkedIn link found on homepage (2026-12-02 max-enrich) (https://boardroom.tv/100-thieves-valuation-nears-half-a-billion-after-series-c-fundraising/)"
 field_sources:
   founded: techcrunch-2019-07
   description: wikipedia
@@ -52,9 +54,15 @@ rounds:
   - round: Series C
     date: 2021-12-02
     amount_usd_m: 60
-    leads: []
-    investors: []
-    source: wikipedia
+    leads:
+      - green-bay-ventures
+    investors:
+      - breyer-capital
+      - aglae-ventures
+      - tao-capital
+      - willoughby-capital
+      - artist-capital-management
+    source: tubefilter-2021-12
     confidence: medium
   - round: Series B
     date: 2019-07-16
@@ -80,7 +88,39 @@ rounds:
       - wndrco
     source: wikipedia
     confidence: medium
+headcount:
+  - date: 2021-12-02
+    count: 100
+    source: boardroom-2021-12
+    confidence: medium
+press:
+  - date: 2021-12-02
+    headline: "100 Thieves' Valuation Nears Half a Billion After Series C Fundraising"
+    outlet: Boardroom
+    url: https://boardroom.tv/100-thieves-valuation-nears-half-a-billion-after-series-c-fundraising/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2019-07-16
+    headline: "Esports org 100 Thieves raises $35 million in Series B"
+    outlet: TechCrunch
+    url: https://techcrunch.com/2019/07/16/esports-org-100-thieves-raises-35-million-in-series-b
+    type: news
+    retrieved: 2026-12-02
 sources:
+  tubefilter-2021-12:
+    url: https://tubefilter.com/2021/12/02/100-thieves-raises-60-million-at-460-million-valuation/
+    title: 100 Thieves raises $60 million at $460 million valuation
+    publisher: Tubefilter
+    kind: press
+    published: 2021-12-02
+    retrieved: 2026-12-02
+  boardroom-2021-12:
+    url: https://boardroom.tv/100-thieves-valuation-nears-half-a-billion-after-series-c-fundraising/
+    title: 100 Thieves' Valuation Nears Half a Billion After Series C Fundraising
+    publisher: Boardroom
+    kind: press
+    published: 2021-12-02
+    retrieved: 2026-12-02
   100thieves-com:
     url: https://100thieves.com/
     title: 100 Thieves — one-liner source

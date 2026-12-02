@@ -44,6 +44,10 @@ review:
   - "note: Valuation pre/post not stated in headline. (https://www.insightpartners.com/?p=6826)"
   - "note: One older profile lists San Francisco; company homepage shows no LinkedIn or HQ. (https://playempulse.com/)"
   - "alt: total_raised_usd_m = 126.5 (https://www.cbinsights.com/company/1047-games/financials)"
+  - "note: total conflict: TechCrunch says $116M counting the two earlier rounds; $100M + $20M + $6.5M = $126.5M; existing total kept (2026-12-02 max-enrich) (https://techcrunch.com/2021/09/14/1047-games-raises-100m-on-the-runaway-success-of-its-debut-title-splitgate/)"
+  - "note: round label conflict: Lightspeed calls the $100M round Series A, CB Insights Series B; kept as Other; valuation $1.5B basis not stated on opened pages (2026-12-02 max-enrich) (https://www.insightpartners.com/ideas/1047-games-raises-100m-at-1-5b-valuation-after-13m-splitgate-downloads/)"
+  - "note: Search summaries (not opened) say 1047 is ending active development on EMPULSE and Splitgate: Arena Reloaded; status not changed, verify on a primary page; Game World Observer says layoff count unclear (2026-12-02 max-enrich) (https://gameworldobserver.com/2026/07/14/the-creators-of-splitgate-and-empulse-have-laid-off-some-employees)"
+  - "note: no public source found for: linkedin, careers, headcount (2026-12-02 max-enrich)"
 field_sources:
   founded: techcrunch-2021-09
   total_raised_usd_m: techcrunch-2021-09
@@ -88,13 +92,37 @@ rounds:
     source: insight-partners-2021-09
     confidence: high
   - round: Other
-    date: 2021-05
+    date: 2021-05-24
     amount_usd_m: 6.5
-    leads: []
-    investors: []
-    source: insight-partners-2021-09
+    leads:
+      - galaxy-interactive
+    investors:
+      - vgames
+      - lakestar
+      - 1up-ventures
+    source: gamesbeat-2021-05
     confidence: high
+press:
+  - date: 2026-07-14
+    headline: "The creators of Splitgate and Empulse have laid off some employees"
+    outlet: Game World Observer
+    url: https://gameworldobserver.com/2026/07/14/the-creators-of-splitgate-and-empulse-have-laid-off-some-employees
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-06-02
+    headline: "Empulse Is A 6v6 Titanfall 2-Like FPS From The Splitgate Devs"
+    outlet: Game Informer
+    url: https://gameinformer.com/2026/06/02/empulse-is-a-6v6-titanfall-2-like-fps-from-the-splitgate-devs
+    type: news
+    retrieved: 2026-12-02
 sources:
+  gamesbeat-2021-05:
+    url: https://gamesbeat.com/1047-games-raises-6-5m-to-develop-free-to-play-shooter-slipgate/
+    title: 1047 Games raises $6.5M to develop free-to-play shooter Slipgate
+    publisher: GamesBeat
+    kind: press
+    published: 2021-05-24
+    retrieved: 2026-12-02
   playempulse-com:
     url: https://playempulse.com/
     title: 1047 games — one-liner source
