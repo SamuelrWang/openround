@@ -40,6 +40,9 @@ review:
   - "note: Founders, founded year, HQ not on site; about page says funding from venture firms (names as logos only). (https://www.ellipsislabs.xyz/about)"
   - "note: Founding year not stated in any result seen. (https://www.theblock.co/post/286551/paradigm-leads-20-million-series-a-round-for-dex-developer-ellipsis-labs)"
   - "note: Alt total Caplight $44.3M. No disclosed valuation; Premier Alternatives est. $398M (Oct 2024), Dealroom range $100-250M, not recorded. (https://www.premieralts.com/companies/ellipsis-labs/valuation)"
+  - "note: Round type of the 2024-10-31 round not stated by crypto.news; Dealroom lists it as a second Series A (Nov 2024). (https://dealroom.co/companies/ellipsis-labs/)"
+  - "note: no page opened states total raised or valuation; Dealroom page shows $80M/$84M valuations behind a paywalled listing, basis not stated, not recorded. (https://dealroom.co/companies/ellipsis-labs/)"
+  - "note: no public source found for: headcount (2026-12-02 max-enrich)"
 field_sources:
   description: ellipsislabs-xyz
   links.careers: ellipsislabs-xyz
@@ -64,18 +67,27 @@ rounds:
   - round: Other
     date: 2024-10-31
     amount_usd_m: 21
-    leads: []
-    investors: []
-    source: coindesk-2024-10
+    leads:
+      - haun-ventures
+    investors:
+      - electric-capital
+      - paradigm
+    source: crypto-news-2024-10
     confidence: medium
   - round: Series A
     date: 2024-04-04
     amount_usd_m: 20
     leads:
       - paradigm
-    investors: []
-    source: the-block-2024-04
-    confidence: medium
+    investors:
+      - electric-capital
+      - justin-drake
+      - mike-neuder
+      - sreeram-kannan
+      - anatoly-yakovenko
+      - uri-klarman
+    source: the-block-2024-04-deal
+    confidence: high
   - round: Seed
     date: 2023-08-18
     amount_usd_m: 3.3
@@ -86,7 +98,48 @@ rounds:
       - anagram-2
     source: crowdfund-insider-2023-08
     confidence: medium
+press:
+  - date: 2024-04-04
+    headline: Paradigm leads $20 million Series A round for DEX developer Ellipsis Labs
+    outlet: The Block
+    url: https://www.theblock.co/post/286551/paradigm-leads-20-million-series-a-round-for-dex-developer-ellipsis-labs
+    type: news
+    retrieved: 2026-12-02
+  - date: 2024-04-04
+    headline: DeFi developers behind crypto exchange Phoenix close $20 million Series A round
+    outlet: Fortune
+    url: https://fortune.com/crypto/2024/04/04/defi-developers-crypto-exchange-phoenix-series-a-round/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  crypto-news-2024-10:
+    url: https://crypto.news/ellipsis-labs-raises-21m-round-led-by-haun-ventures
+    title: Ellipsis Labs raises $21m round led by Haun Ventures
+    publisher: crypto.news
+    kind: press
+    published: 2024-10-31
+    retrieved: 2026-12-02
+  the-block-2024-04-deal:
+    url: https://theblock.co/news/deals/2024-04-04-paradigm-leads-20-million-series-a-round-for-dex-developer-ellipsis-labs-286551
+    title: Paradigm leads $20 million Series A round for DEX developer Ellipsis Labs
+    publisher: The Block
+    kind: press
+    published: 2024-04-04
+    retrieved: 2026-12-02
+  the-block-2024-04-post:
+    url: https://www.theblock.co/post/286551/paradigm-leads-20-million-series-a-round-for-dex-developer-ellipsis-labs
+    title: Paradigm leads $20 million Series A round for DEX developer Ellipsis Labs
+    publisher: The Block
+    kind: press
+    published: 2024-04-04
+    retrieved: 2026-12-02
+  fortune-2024-04:
+    url: https://fortune.com/crypto/2024/04/04/defi-developers-crypto-exchange-phoenix-series-a-round/
+    title: DeFi developers behind crypto exchange Phoenix close $20 million Series A round
+    publisher: Fortune
+    kind: press
+    published: 2024-04-04
+    retrieved: 2026-12-02
   ellipsislabs-xyz:
     url: https://www.ellipsislabs.xyz/
     title: Ellipsis Labs — one-liner source

@@ -23,6 +23,7 @@ links:
   website: https://getenter.ai/
   x: https://x.com/getenter_ai
   linkedin: https://linkedin.com/company/getenter
+  youtube: https://www.youtube.com/@getenter
 last_verified: 2026-11-17
 source: getenter-ai
 confidence: high
@@ -41,10 +42,15 @@ review:
   - "note: Series A $35M 2025 led by Founders Fund and Sequoia (Pulse 2.0); Caplight dates it Sept 2025. (https://www.caplight.com/company/getenter-ai)"
   - "note: Pre/post basis not stated. Baguete writes R$1.2 billion, other outlets US$1.2 billion. (https://www.bloomberglinea.com.br/startups/enter-startup-brasileira-de-ia-juridica-atinge-us-12-bilhao-em-aporte/)"
   - "note: Another outlet reports $37.5M at $375M valuation, dated 2025-10-09 (via search snippet, Tech Gist Africa). (https://www.thesaasnews.com/news/enter-raises-35-million-series-a-at-350m-valuation)"
+  - "alt: Series A valuation = 350 post (removed: no opened page states pre/post; $350M valuation stated in GlobeNewswire and TheSaaSNews without basis) (https://www.aap.com.au/aapreleases/globenewswire9534316/)"
+  - "alt: Series A date = 2025-09 (TheSaaSNews); Sacra says April 2025; press release dated 2025-09-24 used."
+  - "note: Series B valuation $1.2B basis 'post' only from Sacra (database, medium); company post and Pulse 2.0 say 'more than $100 million' and $1.2B without pre/post. (https://sacra.com/c/enter/)"
+  - "note: no public source found for: total_raised (Sacra says 'exceeds $140M', not exact; Pulse 2.0 and company post state no total), careers, headcount (2026-12-02 max-enrich) (https://sacra.com/c/enter/)"
 field_sources:
   description: getenter-ai
   links.x: getenter-ai
   links.linkedin: getenter-ai
+  links.youtube: getenter-ai
   founded: sacra
   hq: sacra
   valuation_usd_m: pulse-2-0
@@ -68,6 +74,8 @@ rounds:
   - round: Series B
     date: 2026-05-05
     amount_usd_m: 100
+    valuation_usd_m: 1200
+    valuation_basis: post
     leads:
       - founders-fund
     investors:
@@ -79,16 +87,14 @@ rounds:
     source: enter-2
     confidence: high
   - round: Series A
-    date: 2025-09
+    date: 2025-09-24
     amount_usd_m: 35
-    valuation_usd_m: 350
-    valuation_basis: post
     leads:
       - founders-fund
       - sequoia-capital
     investors: []
-    source: thesaasnews-2
-    confidence: medium
+    source: globenewswire-2025-09
+    confidence: high
   - round: Other
     date: 2025-03-08
     leads: []
@@ -99,7 +105,27 @@ rounds:
     source: thesaasnews
     confidence: medium
     amount_usd_m: 5.5
+press:
+  - date: 2026-05-06
+    headline: "Enter: $100 Million Series B Raised At $1.2 Billion Valuation For AI Legal Platform"
+    outlet: Pulse 2.0
+    url: https://pulse2.com/enter-100-million-series-b-raised-at-1-2-billion-valuation-for-ai-legal-platform/amp/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-09-25
+    headline: Enter raises $37.5M led by Founders Fund
+    outlet: LatamList
+    url: https://latamlist.com/enter-raises-37-5m-led-by-founders-fund/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  globenewswire-2025-09:
+    url: https://www.aap.com.au/aapreleases/globenewswire9534316/
+    title: Founders Fund and Sequoia Back Brazilian AI Startup Enter in $350M Valuation Bet on the World's Toughest Legal Market
+    publisher: GlobeNewswire
+    kind: press
+    published: 2025-09-24
+    retrieved: 2026-12-02
   getenter-ai:
     url: https://getenter.ai/
     title: Enter — one-liner source

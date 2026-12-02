@@ -39,6 +39,8 @@ review:
   - "alt: total_raised_usd_m = 163 (https://techcrunch.com/2025/04/23/endor-labs-which-builds-tools-to-scan-ai-generated-code-for-vulnerabilities-lands-93m/)"
   - "note: No dollar valuation disclosed; TechCrunch quotes CEO saying Series B valuation is 'orders of magnitude higher' than Series A. (https://techcrunch.com/2025/04/23/endor-labs-which-builds-tools-to-scan-ai-generated-code-for-vulnerabilities-lands-93m/)"
   - "note: Total conflicts: SiliconANGLE $163M, ZoomInfo/Sacra ~$188M, CB Insights $208M. (https://siliconangle.com/2025/04/23/endor-labs-raises-93m-secure-ai-generated-code-vulnerabilities/)"
+  - "alt: Series A date = 2023, leads = [lightspeed-venture-partners, coatue], investors = [] (Sacra, https://sacra.com/c/endor-labs/); TechCrunch names Lightspeed as lead with Coatue, Dell Technologies Capital and Section 32 participating."
+  - "note: total conflict: TechCrunch (Aug 2023) says total raised was $95M after the Series A; Series A $70M of which $22M converted from seed, plus 30+ industry executives as participants per company post. Totals elsewhere: $163M, $188M, $208M; 188 kept. (https://www.endorlabs.com/learn/series-a-70m-raise)"
 field_sources:
   hq: endor-labs
   links.careers: endor-labs-2
@@ -87,15 +89,49 @@ rounds:
     source: rd
     confidence: high
   - round: Series A
-    date: "2023"
+    date: 2023-08-03
     amount_usd_m: 70
     leads:
       - lightspeed-venture-partners
+    investors:
       - coatue
-    investors: []
-    source: a
+      - dell-technologies-capital
+      - s32
+    source: techcrunch-2023-08
+    confidence: high
+headcount:
+  - date: 2025-04-23
+    count: 133
+    source: techcrunch-2025-04
     confidence: medium
+press:
+  - date: 2025-04-23
+    headline: Endor Labs, which builds tools to scan AI-generated code for vulnerabilities, lands $93M
+    outlet: TechCrunch
+    url: https://techcrunch.com/2025/04/23/endor-labs-which-builds-tools-to-scan-ai-generated-code-for-vulnerabilities-lands-93m/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-04-23
+    headline: Endor Labs Raises $93 Million for AppSec Platform
+    outlet: SecurityWeek
+    url: https://www.securityweek.com/endor-labs-raises-93-million-for-appsec-platform/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2023-08:
+    url: https://techcrunch.com/2023/08/03/endor-labs-which-helps-companies-secure-their-open-source-packages-raises-70m/
+    title: Endor Labs, which helps companies secure their open source packages, raises $70M
+    publisher: TechCrunch
+    kind: press
+    published: 2023-08-03
+    retrieved: 2026-12-02
+  techcrunch-2025-04:
+    url: https://techcrunch.com/2025/04/23/endor-labs-which-builds-tools-to-scan-ai-generated-code-for-vulnerabilities-lands-93m/
+    title: Endor Labs, which builds tools to scan AI-generated code for vulnerabilities, lands $93M
+    publisher: TechCrunch
+    kind: press
+    published: 2025-04-23
+    retrieved: 2026-12-02
   rd:
     url: https://builtin.com/articles/endor-labs-secures-93m-20250424
     title: Endor Labs Secures $93M to Modernize Application Security

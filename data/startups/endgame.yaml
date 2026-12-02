@@ -36,9 +36,14 @@ review:
   - "note: No founders, year or HQ on site. Google News showed older Endgame Series A/B headlines (2021, 2022) but could not be tied to endgame.io; nothing taken. (https://news.google.com/rss/search?q=Endgame+endgame.io+founder+raised)"
   - "note: No 2025-2026 round found. Search results mix in other companies named Endgame (security firm acquired by Elastic); Feb 2022 $30M Series B reported led by EQT Ventures by one outlet, with Menlo, Upfront, Unusual participating. (https://techcrunch.com/2022/02/08/endgame-grabs-another-cash-infusion-as-product-led-growth-momentum-builds)"
   - "note: CB Insights lists address 418 South Venice Boulevard, Venice (Los Angeles). (https://www.cbinsights.com/company/endgame/people)"
+  - "alt: Series B date = 2022-02-14 (Los Angeles Business Journal, Series B $30M headline)"
+  - "note: re-sourced: Series A 2021-07-14 $12.25M (Built In LA) replaces old entry Business Insider 2021-07-15, $12M, type Other (same round). Unusual Ventures participation per dot.la, not Built In. (https://www.builtinla.com/2021/07/14/endgame-raises-17m-los-angeles-hiring)"
+  - "note: identity confirmed: TechCrunch and dot.la/Unusual pages name endgame.io; the earlier notes doubting the link are resolved. Namesake Endgame Inc (security, acquired by Elastic) excluded. Seed $5M led by Upfront Ventures (2021, date not stated) not recorded for lack of date. (https://dot.la/endgame-customer-relationship-management-software-2653771331.html)"
+  - "note: no public source found for: valuation (TechCrunch: not disclosed) (2026-12-02 max-enrich)"
+  - "note: headcount 15 is from Feb 2022; page says the company grew from several people to 15. (https://techcrunch.com/2022/02/08/endgame-grabs-another-cash-infusion-as-product-led-growth-momentum-builds/)"
 field_sources:
   founded: endgame
-  total_raised_usd_m: endgame
+  total_raised_usd_m: techcrunch-2022-02
   description: endgame-io
   links.careers: endgame-io
   links.x: endgame-io
@@ -52,21 +57,59 @@ people:
     confidence: high
 rounds:
   - round: Series B
-    date: 2022-02-14
+    date: 2022-02-08
     amount_usd_m: 30
-    leads: []
-    investors: []
-    source: los-angeles-business-journal-2022-02
-    confidence: medium
-  - round: Other
-    date: 2021-07-15
-    amount_usd_m: 12
+    leads:
+      - eqt-ventures
+    investors:
+      - lachy-groom
+      - menlo-ventures
+      - upfront-ventures
+      - unusual-ventures
+    source: techcrunch-2022-02
+    confidence: high
+  - round: Series A
+    date: 2021-07-14
+    amount_usd_m: 12.25
     leads:
       - menlo-ventures
-    investors: []
-    source: business-insider-2021-07
+    investors:
+      - unusual-ventures
+    source: built-in-la-2021-07
     confidence: medium
+headcount:
+  - date: 2022-02-08
+    count: 15
+    source: techcrunch-2022-02
+    confidence: medium
+press:
+  - date: 2022-02-08
+    headline: Endgame grabs another cash infusion as product-led growth momentum builds
+    outlet: TechCrunch
+    url: https://techcrunch.com/2022/02/08/endgame-grabs-another-cash-infusion-as-product-led-growth-momentum-builds
+    type: news
+    retrieved: 2026-12-02
+  - date: 2021-07-13
+    headline: Product-led sales startup Endgame raises $12.5M to expand offering
+    outlet: SiliconANGLE
+    url: https://siliconangle.com/2021/07/13/product-led-sales-startup-endgame-raises-12-5m-expand-offering/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2022-02:
+    url: https://techcrunch.com/2022/02/08/endgame-grabs-another-cash-infusion-as-product-led-growth-momentum-builds/
+    title: Endgame grabs another cash infusion as product-led growth momentum builds
+    publisher: TechCrunch
+    kind: press
+    published: 2022-02-08
+    retrieved: 2026-12-02
+  built-in-la-2021-07:
+    url: https://www.builtinla.com/2021/07/14/endgame-raises-17m-los-angeles-hiring
+    title: Endgame Raises $17.25M to Hire, Further Develop Its Product-Led Sales Platform
+    publisher: Built In LA
+    kind: press
+    published: 2021-07-14
+    retrieved: 2026-12-02
   endgame-io:
     url: https://www.endgame.io/
     title: Endgame — one-liner source
