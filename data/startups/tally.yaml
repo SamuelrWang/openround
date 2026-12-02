@@ -28,6 +28,7 @@ found_via:
     retrieved: 2026-11-17
 review:
   - wikidata_name_match
+  - "note: Londergan role/founder updated from CEO/not-founder (parsers-vc database) to CEO and co-founder per Madrona page ('Tim and his co-founders, Liat Belinson and Chris Buntel'); GeekWire names Londergan CEO. Madrona gives no titles for Belinson/Buntel beyond co-founder. Headcount 8 is from 2022-02. no public source found for: x, careers. (https://madrona.com/tangibly)"
   - wikidata_name_match_would_drop_defunct
   - "note: Record's website is tangibly.com, which describes Tangibly (trade secrets, litigation funding); page makes no mention of name Tally. Tally onchain-governance firm ($8M Series A) is a different company; no facts taken. (https://www.tangibly.com/)"
   - "note: Search snippet only (page not opened): $6.5M seed July 2023 with Madrona. raising.fi shows one round 14 Jul 2023 '$1M+', details paywalled. Unresolved. (https://raising.fi/company/tangibly)"
@@ -52,9 +53,19 @@ field_sources:
   total_raised_usd_m: pr-newswire
 people:
   - person: tim-londergan
-    role: CEO
-    founder: false
-    source: parsers-vc
+    role: CEO and co-founder
+    founder: true
+    source: madrona-tangibly
+    confidence: medium
+  - person: liat-belinson
+    role: Co-founder
+    founder: true
+    source: madrona-tangibly
+    confidence: medium
+  - person: chris-buntel
+    role: Co-founder
+    founder: true
+    source: madrona-tangibly
     confidence: medium
 rounds:
   - round: Seed
@@ -81,7 +92,39 @@ rounds:
       - ws-investment-company
     source: business-wire-2022-08
     confidence: medium
+headcount:
+  - date: 2022-02-03
+    count: 8
+    source: geekwire-2022-02
+    confidence: medium
+press:
+  - date: 2023-07-13
+    headline: "Protecting the Future – Our Investment in Tangibly"
+    outlet: Madrona
+    url: https://madrona.com/tangibly
+    type: news
+    retrieved: 2026-12-02
+  - date: 2022-02-03
+    headline: "Former Intellectual Ventures leaders launch new startup Tangibly, which helps manage trade secrets"
+    outlet: GeekWire
+    url: https://www.geekwire.com/2022/former-intellectual-ventures-leaders-launch-new-startup-tangibly-which-helps-manage-trade-secrets/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  madrona-tangibly:
+    url: https://madrona.com/tangibly
+    title: Protecting the Future – Our Investment in Tangibly
+    publisher: Madrona
+    kind: press
+    published: 2023-07-13
+    retrieved: 2026-12-02
+  geekwire-2022-02:
+    url: https://www.geekwire.com/2022/former-intellectual-ventures-leaders-launch-new-startup-tangibly-which-helps-manage-trade-secrets/
+    title: Former Intellectual Ventures leaders launch new startup Tangibly, which helps manage trade secrets
+    publisher: GeekWire
+    kind: press
+    published: 2022-02-03
+    retrieved: 2026-12-02
   tangibly-com:
     url: https://www.tangibly.com/
     title: Tally — one-liner source
