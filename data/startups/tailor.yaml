@@ -24,6 +24,7 @@ links:
   x: https://x.com/TailorERP
   linkedin: https://www.linkedin.com/company/76263236
   github: https://github.com/tailor-platform
+  careers: https://www.ycombinator.com/companies/tailor/jobs
 ats:
   type: ashby
   board: tailor
@@ -41,6 +42,10 @@ review:
   - "note: Crowdfund Insider: Series A close brings total investment to $37M (Series A only). (https://www.crowdfundinsider.com/2025/11/255798-erp-fintech-tailor-completes-series-a-has-raised-37m-to-date/)"
   - "note: CB Insights lists $41.8M over five rounds. (https://www.cbinsights.com/company/tailor/financials)"
   - "note: Round grew in tranches: $14M first close (May 2025), $22M (TechCrunch 2025-06-30), final $37M. (https://techcrunch.com/2025/06/30/tailor-a-headless-erp-startup-raises-22m-series-a)"
+  - "note: Series A merged into one round ($37M total, final close 2025-11-20 per company post, ANRI lead). First close was $14M on 2025-05-20 led by ANRI with Spiral Capital participating; TechCrunch 2025-06-30 reports $22M cumulative naming ANRI, JIC VGI, NEA, Spiral Capital, YC with no lead (JIC VGI not mapped). (https://www.tailor.tech/resources/posts/tailor-raises-14-million-first-close-series-a)"
+  - "note: Seed lead Global Brain per its own post (Sep 8 2022, amount not disclosed there); TheBridge reports about 570M yen. (https://globalbrains.com/en/posts/invested-in-tailor)"
+  - "note: total_raised: Crowdfund Insider says $37M to date (Series A only); ZoomInfo 41.3 = 37 + 4.3 seed. Kept 41.3, not restated. No valuation stated on any page opened. (https://techcrunch.com/2025/06/30/tailor-a-headless-erp-startup-raises-22m-series-a)"
+  - "note: careers = YC job board linked from tailor.tech homepage; TechCrunch 2025-06-30 says approximately 50 employees (approximate, not recorded). (https://www.tailor.tech/)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -48,6 +53,7 @@ field_sources:
   links.x: y-combinator
   links.linkedin: y-combinator
   links.github: y-combinator
+  links.careers: tailor-tech
   total_raised_usd_m: zoominfo
 people:
   - person: yo-shibata
@@ -62,9 +68,10 @@ people:
     confidence: medium
 rounds:
   - round: Series A
-    date: 2025-11
+    date: 2025-11-20
     amount_usd_m: 37
-    leads: []
+    leads:
+      - anri
     investors:
       - nea
       - y-combinator
@@ -75,17 +82,18 @@ rounds:
       - fukoku-cvc-fund
       - japan-post-investment-corporation
       - sumitomo-mitsui-trust-bank
-    source: crowdfund-insider
-    confidence: medium
+      - spiral-capital
+    source: tailor-series-a-2025-11
+    confidence: high
   - round: Seed
-    date: "2022"
+    date: 2022-09-05
     amount_usd_m: 4.3
-    leads: []
+    leads:
+      - global-brain
     investors:
       - y-combinator
-      - global-brain
-    source: bnext
-    confidence: medium
+    source: techcrunch-2022-09
+    confidence: high
 programs:
   - program: y-combinator
     batch: S22
@@ -97,7 +105,34 @@ headcount:
     count: 40
     source: y-combinator
     confidence: high
+press:
+  - date: 2025-11-23
+    headline: ERP Fintech Tailor Completes Series A, Has Raised $37M to Date
+    outlet: Crowdfund Insider
+    url: https://www.crowdfundinsider.com/2025/11/255798-erp-fintech-tailor-completes-series-a-has-raised-37m-to-date/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-06-30
+    headline: Tailor, a 'headless' ERP startup, raises $22M Series A
+    outlet: TechCrunch
+    url: https://techcrunch.com/2025/06/30/tailor-a-headless-erp-startup-raises-22m-series-a
+    type: news
+    retrieved: 2026-12-02
 sources:
+  tailor-series-a-2025-11:
+    url: https://www.tailor.tech/resources/posts/tailor-raises-37-million-series-a
+    title: Tailor Raises $37 Million in Series A to Accelerate the Future of Composable ERP
+    publisher: Tailor
+    kind: company
+    published: 2025-11-20
+    retrieved: 2026-12-02
+  techcrunch-2022-09:
+    url: https://techcrunch.com/?p=2382150
+    title: Y Combinator, Global Brain back Tailor, a Japanese headless ERP startup
+    publisher: TechCrunch
+    kind: press
+    published: 2022-09-05
+    retrieved: 2026-12-02
   tailor-tech:
     url: https://www.tailor.tech/
     title: Tailor — one-liner source
