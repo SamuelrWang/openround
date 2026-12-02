@@ -24,6 +24,7 @@ links:
   website: https://layerzero.network/
   x: https://x.com/layerzero_core
   github: https://github.com/LayerZero-Labs/LayerZero-v2
+  careers: https://layerzero.network/careers
 last_verified: 2026-11-17
 source: multicoin-capital
 confidence: medium
@@ -41,7 +42,11 @@ review:
   - one_liner_from_directory
   - "note: removed duplicate Other 2022-03-30 $135M round (same round as the Series A; CoinDesk calls it a Series A extension, The Block calls it Series A+, label kept Series A) (Samuel 2026-11-29)."
   - "alt: Series B investors = andreessen-horowitz, okx-ventures, opensea-ventures (not named on The Block page; old source: https://news.google.com/rss/search?q=LayerZero+Labs+raised); page states no lead, 33 investors"
-  - "note: Series A page also names Uniswap Labs as investor (not added, no matching investor file); Series B page names Christie's (no investor file)."
+  - "note: Series A page also names Uniswap Labs (added as uniswap-labs-2); Series B page names Christie's (added as christies) (2026-12-02 max-enrich)"
+  - "note: 2022-03-30 $135M round is a Series A extension per CoinDesk (earlier Series A was $6.3M, Sep 2021); schema has no extension label so round stays Series A; CoinDesk headline says $155M, text says $135M (https://www.coindesk.com/business/2022/03/30/a16z-ftx-and-sequoia-lead-155m-round-for-layerzero-at-1b-valuation/amp/)"
+  - "note: Series B 2023-04-04 re-verified on The Block: no lead investor (Pellegrino: 'there was no lead investor'), 33 investors, $3B valuation basis not stated, $263M total incl. this round (https://www.theblock.co/post/224762/layerzero-series-b)"
+  - "note: Seed $2M (2021) from SiliconANGLE 'previously raised $2 million in seed funding, bringing total to $8.3 million'; seed investors and exact date not named (https://siliconangle.com/2021/09/16/layerzero-raises-6m-build-blockchain-interoperability-protocol)"
+  - "note: no public source found for: linkedin (not on site footer), headcount, press (no press section on site) (2026-12-02 max-enrich)"
   - "note: Valuations ($1B 2022, $3B 2023) stated without pre/post basis; left off rounds. $3B in Reuters/Fortune/TechCrunch 4 Apr 2023. (https://news.google.com/rss/search?q=LayerZero+Labs+raised)"
   - "note: Blockworks headline 12 Mar 2026: '$6.3M Series A led by Binance Labs and Multicoin Capital' conflicts with later-stage data; likely a stale aggregator item, not recorded. (https://news.google.com/rss/search?q=LayerZero+Labs+raised)"
   - "note: Founded year and HQ not on site. The Logic (Jun 2023) profiles 'Vancouver's Pellegrino'; HQ not confirmed. (https://news.google.com/rss/search?q=LayerZero+Labs+CEO+Bryan+Pellegrino+co-founder)"
@@ -54,6 +59,7 @@ field_sources:
   description: layerzero
   links.x: layerzero
   links.github: layerzero
+  links.careers: layerzero
   founded: sequoia-capital
   hq: techcouver
   valuation_usd_m: crunchbase-news
@@ -85,6 +91,7 @@ rounds:
       - opensea-2
       - samsung-next
       - sequoia-capital
+      - christies
     source: the-block
     confidence: medium
   - round: Series A
@@ -98,9 +105,41 @@ rounds:
       - coinbase-ventures
       - paypal-ventures
       - tiger-global
+      - uniswap-labs-2
     source: coindesk-2022-03
     confidence: medium
+  - round: Series A
+    date: 2021-09-16
+    amount_usd_m: 6.3
+    leads:
+      - multicoin-capital
+      - binance-labs
+    investors:
+      - sino-global-capital
+      - defiance-capital
+      - delphi-digital
+      - robot-ventures
+      - spartan
+      - hypersphere
+      - protocol-ventures
+      - gen-block-capital
+    source: siliconangle-2021-09
+    confidence: high
+  - round: Seed
+    date: "2021"
+    amount_usd_m: 2
+    leads: []
+    investors: []
+    source: siliconangle-2021-09
+    confidence: medium
 sources:
+  siliconangle-2021-09:
+    url: https://siliconangle.com/2021/09/16/layerzero-raises-6m-build-blockchain-interoperability-protocol
+    title: LayerZero raises $6M to build blockchain interoperability protocol
+    publisher: SiliconANGLE
+    kind: press
+    published: 2021-09-16
+    retrieved: 2026-12-02
   multicoin-capital:
     url: https://multicoin.capital/portfolio/
     title: LayerZero — one-liner source

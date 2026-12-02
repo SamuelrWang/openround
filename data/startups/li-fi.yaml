@@ -3,7 +3,10 @@ tier: tracked
 id: li-fi
 name: Li.Fi
 one_liner: Liquidity aggregation and orchestration across blockchains with bridge and DEX aggregation
-description: LI.FI is a liquidity aggregation platform offering bridge and DEX aggregation through a single integration. It sells a trading widget, SDK, API and enterprise services.
+description: |-
+  LI.FI is a liquidity aggregation platform that connects developers to DEX aggregators, bridges and intent systems through a single integration, covering more than 60 chains.
+
+  The homepage states over $80B in total transfer volume, over 100M total transfers, over 1,000 partners and support for 60+ chains.
 category: crypto
 tags:
   - bridges
@@ -42,7 +45,10 @@ review:
   - "note: Valuation not disclosed; CEO declined to comment. Dealroom estimate band $100-250M only. (https://fortune.com/2025/12/11/exclusive-crypto-startup-li-fi-raises-29-million/)"
   - "note: removed duplicate Series A 2023-05 $17.5M round entry (Samuel 2026-11-29): same round as 2023-04-03, its source page (Pulse 2.0) is the 2025 $29M extension article."
   - "note: the 2025-12-11 $29M round is a Series A extension per Invest in Berlin; labelled Series A. Date differs on Pulse 2.0 (2025-12-14)."
-  - "note: 2023 Series A page lists investor 'Factor' without a firm name; not added. Also lists nearly 20 angels."
+  - "note: 2023 Series A page lists investor 'Factor' without a firm name; added as investor id factor (identity unconfirmed). Also lists nearly 20 angels."
+  - "note: Seed 2022-07 $5.5M led by 1kx per CoinDesk 2023-04-03 ('previous round raised $5.5 million in July 2022, led by 1kx'); other seed participants not named on opened pages. (https://www.coindesk.com/business/2023/04/03/crypto-startup-lifi-raises-175m-in-funding-round)"
+  - "note: Fortune exclusive 2025-12-11 also states $29M led by Multicoin and CoinFund, total about $52M; no other investors named (https://fortune.com/2025/12/11/exclusive-crypto-startup-li-fi-raises-29-million/)"
+  - "note: no public source found for: headcount, press (blog.li.fi returned 403, not opened) (2026-12-02 max-enrich)"
 field_sources:
   description: li-fi
   links.careers: li-fi
@@ -82,9 +88,25 @@ rounds:
       - theta-capital
       - three-point-capital
       - abra
+      - factor
     source: pr-newswire-2023-04
     confidence: high
+  - round: Seed
+    date: 2022-07
+    amount_usd_m: 5.5
+    leads:
+      - 1kx
+    investors: []
+    source: coindesk-2023-04
+    confidence: medium
 sources:
+  coindesk-2023-04:
+    url: https://www.coindesk.com/business/2023/04/03/crypto-startup-lifi-raises-175m-in-funding-round
+    title: https://www.coindesk.com/business/2023/04/03/crypto-startup-lifi-raises-175m-in-funding-round
+    publisher: CoinDesk
+    kind: press
+    published: 2023-04-03
+    retrieved: 2026-12-02
   li-fi:
     url: https://li.fi/
     title: Li.Fi — one-liner source
