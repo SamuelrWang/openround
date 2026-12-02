@@ -55,6 +55,11 @@ review:
   - "note: Trackers disagree: ZoomInfo $971.9M, Multiples.vc ~$1.7B, Dealroom ~$1.5B. CB Insights used. (https://www.zoominfo.com/financial/perplexity-ai-inc/566145610)"
   - "note: Multiples.vc figure (https://multiples.vc/private-comps/perplexity)"
   - "alt: total_raised_usd_m = 1500 (https://sacra.com/c/perplexity)"
+  - "note: May 2025 $500M at $14B (Accel lead per TechCrunch 2025-09-10) is reported by CNBC 2025-05-12 as 'late-stage talks', not finalized; not added as a round (2026-12-02 max-enrich) (https://www.nbclosangeles.com/news/business/money-report/perplexity-wrapping-talks-to-raise-500-million-at-14-billion-valuation/3698962/)"
+  - "note: 2024-04-23 $62.7M round: SiliconANGLE states valuation 'more than $1 billion' without pre/post and does not name the round; total raised to date $165M per page (2026-12-02 max-enrich) (https://siliconangle.com/2024/04/23/perplexity-ai-lands-63m-funding-generative-ai-search-1-billion-valuation/)"
+  - "note: Sep 2025 $200M (The Information via TechCrunch) and Jul 2025 $100M ($18B val, Bloomberg Law): no lead or investors named on any opened page (2026-12-02 max-enrich) (https://techcrunch.com/2025/09/10/perplexity-reportedly-raised-200m-at-20b-valuation/)"
+  - "note: Dec 2024 $500M: Bloomberg-sourced, only IVP lead named, valuation $9B; Verdict calls it 'funding round' (Series C unconfirmed) (2026-12-02 max-enrich) (https://www.verdict.co.uk/perplexity-raises-500m/)"
+  - "note: no public source found for: headcount (TechCrunch and Reuters pages state none) (2026-12-02 max-enrich)"
 field_sources:
   valuation_usd_m: seeking-alpha-2025-09
   description: wikipedia
@@ -109,6 +114,21 @@ rounds:
     investors: []
     source: verdict-2024-12
     confidence: medium
+  - round: Other
+    date: 2024-04-23
+    amount_usd_m: 62.7
+    leads:
+      - daniel-gross
+    investors:
+      - stanley-druckenmiller
+      - garry-tan
+      - dylan-field
+      - nvidia
+      - elad-gil
+      - nat-friedman
+      - jeff-bezos
+    source: siliconangle-2024-04
+    confidence: medium
   - round: Series B
     date: 2024-01-04
     amount_usd_m: 73.6
@@ -131,7 +151,64 @@ rounds:
       - kindred-ventures
     source: perplexity-series-b-2024-01
     confidence: high
+  - round: Series A
+    date: 2023-03-28
+    amount_usd_m: 25.6
+    leads:
+      - nea
+    investors:
+      - elad-gil
+      - nat-friedman
+      - bob-muglia
+      - susan-wojcicki
+      - paul-buchheit
+      - soleio
+      - databricks
+    source: perplexity-series-a-2023-03
+    confidence: high
+  - round: Seed
+    date: 2022-09
+    amount_usd_m: 3.1
+    leads:
+      - elad-gil
+      - nat-friedman
+    investors:
+      - pieter-abbeel
+      - yann-lecun
+      - andrej-karpathy
+      - ashish-vaswani
+      - amjad-masad
+      - clem-delangue
+    source: perplexity-series-a-2023-03
+    confidence: high
+press:
+  - date: 2025-03-21
+    headline: Perplexity AI in talks to raise funds at $18 billion valuation, source says
+    outlet: Reuters (via ThePrint)
+    url: https://www.theprint.in/tech/perplexity-ai-in-talks-to-raise-funds-at-18-billion-valuation-source-says/2558064
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-03-20
+    headline: Perplexity is reportedly in talks to raise up to $1B at an $18B valuation
+    outlet: TechCrunch
+    url: https://techcrunch.com/2025/03/20/perplexity-is-reportedly-in-talks-to-raise-up-to-1b-at-an-18b-valuation
+    type: news
+    retrieved: 2026-12-02
 sources:
+  perplexity-series-a-2023-03:
+    url: https://www.perplexity.ai/hub/blog/announcing-our-series-a-funding-round-and-mobile-app-launch
+    title: Announcing our Series A funding round and mobile app launch
+    publisher: Perplexity
+    kind: company
+    published: 2023-03-28
+    retrieved: 2026-12-02
+  siliconangle-2024-04:
+    url: https://siliconangle.com/2024/04/23/perplexity-ai-lands-63m-funding-generative-ai-search-1-billion-valuation/
+    title: Perplexity AI lands $63M in funding at a valuation above $1 billion
+    publisher: SiliconANGLE
+    kind: press
+    published: 2024-04-23
+    retrieved: 2026-12-02
   perplexity-series-b-2024-01:
     url: https://www.perplexity.ai/hub/blog/perplexity-raises-series-b-funding-round
     title: Perplexity raises Series B funding round
