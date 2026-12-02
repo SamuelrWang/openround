@@ -18,6 +18,7 @@ logo:
   file: logos/startups/perceptive-technologies.svg
   source_url: https://www.perceptive.io/favicons/icon.svg
   retrieved: 2026-11-18
+total_raised_usd_m: 30
 links:
   website: https://www.perceptive.io/
 last_verified: 2026-11-17
@@ -34,7 +35,12 @@ review:
   - "alt: hq = Boston (https://www.ycombinator.com/companies/perceptive-technologies)"
   - "note: Total funding unreliable: ZoomInfo $30M vs Caplight $77.12M; no valuation stated anywhere. Series A $15M Oct 2022 per StartupIntros. (https://startupintros.com/news/perceptive-series-a-2022-10-17)"
   - "note: perceptive.io returned 404 on fetch; socials not confirmed. (https://www.perceptive.io/)"
+  - "note: Existing round 'Series A 2024-07-30 $30M' removed: STAT says the company 'has received $30 million in funding' (no round named) and The Register says 'raised $30 million to date', so $30M is a total (now total_raised_usd_m). Real Series A was $15M, Oct 2022, led by Pacific Dental Services (TechCrunch). (https://www.theregister.com/offbeat/2024/08/02/say-ahhhh-ai-robots-are-now-gunning-for-your-gums/1334019)"
+  - "note: STAT 2024-07-30 names investors across all rounds: Pacific Dental Services, Y Combinator, Ed Zuckerberg (round not stated, so not attached to a round). Company was formerly Cyberdontics (TechCrunch 2022). No valuation on any opened page. (https://www.statnews.com/2024/07/30/dental-ai-robotics-startup-perceptive-ed-zuckerberg/)"
+  - "note: Dental Innovation Alliance Jan 2025: amount and round type not disclosed in the release. (https://prnewswire.com/news-releases/dia-backs-perceptive-to-launch-a-new-era-of-robotic-dentistry-302351207.html)"
+  - "note: no public source found for: x, linkedin, careers (perceptive.io returned 404) (2026-12-02 max-enrich)"
 field_sources:
+  total_raised_usd_m: the-register-2024-08
   founded: y-combinator
   hq: y-combinator
   description: y-combinator
@@ -50,16 +56,21 @@ people:
     source: y-combinator
     confidence: high
 rounds:
-  - round: Series A
-    date: 2024-07-30
-    amount_usd_m: 30
+  - round: Other
+    date: 2025-01-15
     leads: []
     investors:
-      - pacific-dental-services
-      - y-combinator
-      - ed-zuckerberg
-    source: stat-news-2024-07
+      - dental-innovation-alliance
+    source: prnewswire-dia-2025-01
     confidence: medium
+  - round: Series A
+    date: 2022-10-17
+    amount_usd_m: 15
+    leads:
+      - pacific-dental-services
+    investors: []
+    source: techcrunch-2022-10
+    confidence: high
 programs:
   - program: y-combinator
     batch: W20
@@ -71,7 +82,35 @@ headcount:
     count: 25
     source: y-combinator
     confidence: high
+press:
+  - date: 2024-07-30
+    headline: Dental AI startup raises $30 million, including from Mark Zuckerberg's dad
+    outlet: STAT
+    url: https://www.statnews.com/2024/07/30/dental-ai-robotics-startup-perceptive-ed-zuckerberg/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2022-10:
+    url: https://techcrunch.com/2022/10/17/cyberdontics-raises-15m-for-robotic-root-canals/
+    title: Cyberdontics raises $15M for robotic root canals
+    publisher: TechCrunch
+    kind: press
+    published: 2022-10-17
+    retrieved: 2026-12-02
+  prnewswire-dia-2025-01:
+    url: https://prnewswire.com/news-releases/dia-backs-perceptive-to-launch-a-new-era-of-robotic-dentistry-302351207.html
+    title: DIA Backs Perceptive to Launch a New Era of Robotic Dentistry
+    publisher: PR Newswire
+    kind: company
+    published: 2025-01-15
+    retrieved: 2026-12-02
+  the-register-2024-08:
+    url: https://www.theregister.com/offbeat/2024/08/02/say-ahhhh-ai-robots-are-now-gunning-for-your-gums/1334019
+    title: Say ahhhh - AI robots are now gunning for your gums
+    publisher: The Register
+    kind: press
+    published: 2024-08-02
+    retrieved: 2026-12-02
   perceptive-io:
     url: https://www.perceptive.io/
     title: Perceptive Technologies — one-liner source

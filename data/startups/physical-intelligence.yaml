@@ -37,6 +37,9 @@ review:
   - "note: physicalintelligence.company returned HTTP 429 to automated fetch; socials and careers not readable. (https://physicalintelligence.company)"
   - "note: CB Insights lists $1.07B over 4 rounds. (https://www.cbinsights.com/company/physical-intelligence/financials)"
   - "note: Dealroom says a reported ~$1B later raise lifts total above $2B; company has not confirmed. Not recorded. (https://dealroom.co/news/158069-physical-intelligence-raises-1b-one-of-the-largest-late-stage-computer-v/)"
+  - "note: Series A leads (Jeff Bezos, Thrive Capital, Lux Capital) and investors (Khosla, OpenAI, Sequoia) added from The Robot Report; valuation basis for the $2.4B is not stated there ('valuation has risen to $2.4 billion'), so valuation stays sourced to Pulse 2.0. Bond not confirmed on the opened page. (https://www.therobotreport.com/physical-intelligence-raises-400m-for-foundation-models-for-robotics/)"
+  - "note: Seed date 2024-03-12 and investors from Maginative (medium). (https://www.maginative.com/article/physical-intelligence-raises-70m-to-build-ai-powered-robots-for-any-application/)"
+  - "note: no public source found for: x, linkedin, careers, headcount (physicalintelligence.company minimal page, no social links; fetch returned 429) (2026-12-02 max-enrich)"
 field_sources:
   total_raised_usd_m: the-robot-report
 people:
@@ -77,29 +80,54 @@ rounds:
     source: k2
     confidence: high
   - round: Series A
-    date: 2024-11
+    date: 2024-11-04
     amount_usd_m: 400
     valuation_usd_m: 2400
     valuation_basis: post
-    leads: []
-    investors:
+    leads:
       - jeff-bezos
-      - openai
       - thrive-capital
       - lux-capital
+    investors:
+      - openai
       - bond
+      - khosla-ventures
+      - sequoia-capital
     source: pulse-2-0-2024-11
     confidence: medium
   - round: Seed
-    date: "2024"
+    date: 2024-03-12
     amount_usd_m: 70
-    leads: []
+    leads:
+      - thrive-capital
     investors:
+      - khosla-ventures
+      - lux-capital
       - openai
       - sequoia-capital
-    source: implicator
+    source: maginative-2024-03
     confidence: medium
+press:
+  - date: 2025-11-25
+    headline: Physical Intelligence raises $600M to advance robot foundation models
+    outlet: The Robot Report
+    url: https://www.therobotreport.com/physical-intelligence-raises-600m-advance-robot-foundation-models/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2024-11-04
+    headline: AI startup Physical Intelligence raises $400M to create a brain for any robot
+    outlet: SiliconANGLE
+    url: https://siliconangle.com/2024/11/04/ai-startup-physical-intelligence-raises-400m-create-brain-robot/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  maginative-2024-03:
+    url: https://www.maginative.com/article/physical-intelligence-raises-70m-to-build-ai-powered-robots-for-any-application/
+    title: Physical Intelligence Raises $70M to Build AI-Powered Robots for Any Application
+    publisher: Maginative
+    kind: press
+    published: 2024-03-12
+    retrieved: 2026-12-02
   k1:
     url: https://www.redpoint.com/companies/physical-intelligence/
     title: Physical Intelligence (portfolio profile)

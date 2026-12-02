@@ -21,6 +21,8 @@ logo:
 total_raised_usd_m: 4.5
 links:
   website: https://www.paxai.com/
+  x: https://twitter.com/getpaxai
+  linkedin: https://www.linkedin.com/company/getpaxai
 last_verified: 2026-11-17
 source: paxai-com
 confidence: high
@@ -31,12 +33,18 @@ found_via:
 review:
   - category_unsure
   - needs description
+  - "note: Existing 'Other' round 2025-04-07 $4.5M is the same event as the Caplight Seed (Apr 7 2025 $4.5M); relabelled Seed. Axios (403, not opened) reportedly names Initialized Capital lead; Caplight page used. (https://www.caplight.com/company/paxai)"
+  - "note: Caplight shows YC accelerator Sep 2024 $500K and total $5M (database); company/press total not stated, total_raised left at 4.5. (https://www.caplight.com/company/paxai)"
+  - "note: Name collision: Brazilian 'Pax' / pax.ai (security AI, $40M seed, Greenoaks/Benchmark) is a different company, ignored; this id is paxai.com (duty drawback). (https://latamlist.com/pax-raises-40m-seed-round/)"
+  - "note: no public source found for: careers, press (2026-12-02 max-enrich)"
   - "note: Round type and investors not stated. GetLatka headline Jul 2025 says '$5M Raised' (database, differs from $4.5M). (https://news.google.com/rss/search?q=Pax+Raises+$4.5M+Duty+Drawback)"
 field_sources:
   founded: y-combinator
   description: y-combinator
   hq: y-combinator
   total_raised_usd_m: sacra
+  links.x: paxai-com
+  links.linkedin: paxai-com
 people:
   - person: penny-chen
     role: Founder/CEO
@@ -49,12 +57,19 @@ people:
     source: y-combinator
     confidence: medium
 rounds:
-  - round: Other
+  - round: Seed
     date: 2025-04-07
     amount_usd_m: 4.5
-    leads: []
-    investors: []
-    source: y-combinator
+    leads:
+      - initialized-capital
+    investors:
+      - z-venture-capital
+      - sancus-ventures
+      - general-catalyst
+      - transpose-platform
+      - soma-capital
+      - basis-set-ventures
+    source: caplight-pax
     confidence: medium
 programs:
   - program: y-combinator
@@ -68,6 +83,12 @@ headcount:
     source: y-combinator
     confidence: high
 sources:
+  caplight-pax:
+    url: https://www.caplight.com/company/paxai
+    title: Pax funding rounds
+    publisher: Caplight
+    kind: database
+    retrieved: 2026-12-02
   paxai-com:
     url: https://www.paxai.com/
     title: Pax — one-liner source

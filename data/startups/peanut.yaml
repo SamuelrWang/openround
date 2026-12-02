@@ -18,6 +18,7 @@ logo:
   file: logos/startups/peanut.png
   source_url: https://www.peanut-app.io/images/512-512.png?_wwcv=1907
   retrieved: 2026-11-18
+total_raised_usd_m: 32
 links:
   website: https://www.peanut-app.io/
   x: https://x.com/peanut
@@ -42,7 +43,11 @@ review:
   - "note: Dealroom: raised over $17M from Partech, Index, Felix Capital, Greycroft (https://app.dealroom.co/companies/peanut)"
   - "note: Wikipedia gives launch 2017 only, no founded year. (https://en.wikipedia.org/wiki/Peanut_App)"
   - "note: CB Insights gives founded 2017 (app launch year per Wikipedia); 2016 used. (https://www.cbinsights.com/company/peanut)"
+  - "note: Duplicate rounds 'Other' 2017-11-20 and 'Seed' 2017-11-20 were the same round (UKTN: seed, Sweet Capital Investment + Female Founders Fund co-lead); merged into one Seed. Investor ids sweet-capital and sweet-capital-investment look duplicate: round now uses sweet-capital (the fuller file); sweet-capital-investment is no longer referenced here and is a merge candidate. (https://www.uktech.news/news/investment-news/london-based-app-peanut-raises-ashton-kutchers-vc-firm-20171120)"
+  - "note: no public source found for: 2017 seed amount (UKTN says not disclosed), valuation, careers (2026-12-02 max-enrich)"
+  - "note: 2022-08 $10M round: round type and investors not named on the page. (https://techcrunch.com/2024/10/14/peanut-a-social-network-for-women-adds-a-pregnancy-tracking-tool)"
 field_sources:
+  total_raised_usd_m: techcrunch-2024-10
   description: peanut-app-io
   hq: wikipedia
   links.x: peanut-app-io
@@ -60,6 +65,13 @@ people:
     source: startups-co-uk
     confidence: medium
 rounds:
+  - round: Other
+    date: 2022-08
+    amount_usd_m: 10
+    leads: []
+    investors: []
+    source: techcrunch-2024-10
+    confidence: high
   - round: Series A
     date: 2020-05-06
     amount_usd_m: 12
@@ -84,25 +96,49 @@ rounds:
       - partech
     source: techcrunch-2019-11
     confidence: high
-  - round: Other
+  - round: Seed
     date: 2017-11-20
     leads:
-      - sweet-capital-investment
+      - sweet-capital
       - female-founders-fund
     investors:
       - greycroft
       - sound-ventures
     source: uktn-2017-11
+    confidence: high
+headcount:
+  - date: 2020-05
+    count: 16
+    source: techcrunch-2020-05
     confidence: medium
-  - round: Seed
-    date: 2017-11-20
-    leads: []
-    investors:
-      - sweet-capital
-      - female-founders-fund
-    source: uktn-2017-11
-    confidence: medium
+press:
+  - date: 2020-05-05
+    headline: Social network for women, Peanut, raises $12M Series A amid pandemic
+    outlet: TechCrunch
+    url: https://techcrunch.com/2020/05/05/social-network-for-women-peanut-raises-12m-series-a-amid-pandemic/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2019-11-13
+    headline: Social network for motherhood Peanut raises $5M, expands to include women trying to conceive
+    outlet: TechCrunch
+    url: https://techcrunch.com/2019/11/13/social-network-for-motherhood-peanut-raises-5m-expands-to-include-women-trying-to-conceive
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2024-10:
+    url: https://techcrunch.com/2024/10/14/peanut-a-social-network-for-women-adds-a-pregnancy-tracking-tool
+    title: Peanut, a social network for women, adds a pregnancy tracking tool
+    publisher: TechCrunch
+    kind: press
+    published: 2024-10-14
+    retrieved: 2026-12-02
+  techcrunch-2020-05:
+    url: https://techcrunch.com/2020/05/05/social-network-for-women-peanut-raises-12m-series-a-amid-pandemic/
+    title: Social network for women, Peanut, raises $12M Series A amid pandemic
+    publisher: TechCrunch
+    kind: press
+    published: 2020-05-05
+    retrieved: 2026-12-02
   peanut-app-io:
     url: https://www.peanut-app.io/
     title: Peanut — one-liner source
