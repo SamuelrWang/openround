@@ -38,6 +38,7 @@ review:
   - "note: Series A stated only in passing on the Series B page; no investors or exact date given."
   - "note: Valuation field blank on CB Insights; no valuation found (https://www.cbinsights.com/company/nanonets/financials)"
   - "alt: total_raised_usd_m = 40.62 (https://www.cbinsights.com/company/nanonets/financials)"
+  - "note: Series A re-sourced to PR Newswire (dated 2022-02-16, led by Elevation Capital, 11 named individual investors); Series A investors Gautam Kumar and Vetri Vellore created as new person files (-2) since existing same-name files tie to other companies. Valuation not stated; total raised $42M per Nanonets blog. (2026-12-02 max-enrich) (https://www.prnewswire.com/news-releases/nanonets-raises-10m-from-elevation-capital-to-help-global-enterprises-automate-their-document-workflows-using-ai-301483676.html)"
 field_sources:
   founded: y-combinator
   total_raised_usd_m: nanonets-2024-03
@@ -69,12 +70,40 @@ rounds:
     source: nanonets-2024-03
     confidence: high
   - round: Series A
-    date: "2022"
+    date: 2022-02-16
     amount_usd_m: 10
-    leads: []
-    investors: []
-    source: nanonets-2024-03
+    leads:
+      - elevation-capital
+    investors:
+      - amar-goel
+      - gautam-kumar-2
+      - kushal-nahata
+      - krish-subramanian
+      - rajaraman-santhanam
+      - vara-kumar-namburu
+      - khadim-batti
+      - ashish-gupta
+      - nakul-aggarwal
+      - ritesh-arora
+      - vetri-vellore-2
+    source: pr-newswire-2022-02
     confidence: high
+headcount:
+  - date: 2026-12-02
+    count: 102
+    source: y-combinator
+    confidence: medium
+  - date: 2024-03
+    count: 100
+    source: techcrunch-2024-03
+    confidence: medium
+press:
+  - date: 2024-03-12
+    headline: Nanonets gets Accel's backing to improve AI-based workflow automation
+    outlet: TechCrunch
+    url: https://techcrunch.com/2024/03/12/nanonets-funding-accel-india/
+    type: news
+    retrieved: 2026-12-02
 programs:
   - program: y-combinator
     batch: W17
@@ -88,6 +117,20 @@ sources:
     publisher: nanonets.com
     kind: company
     retrieved: 2026-11-18
+  pr-newswire-2022-02:
+    url: https://www.prnewswire.com/news-releases/nanonets-raises-10m-from-elevation-capital-to-help-global-enterprises-automate-their-document-workflows-using-ai-301483676.html
+    title: Nanonets raises $10M from Elevation Capital
+    publisher: PR Newswire
+    kind: press
+    published: 2022-02-16
+    retrieved: 2026-12-02
+  techcrunch-2024-03:
+    url: https://techcrunch.com/2024/03/12/nanonets-funding-accel-india/
+    title: Nanonets gets Accel's backing to improve AI-based workflow automation
+    publisher: TechCrunch
+    kind: press
+    published: 2024-03-12
+    retrieved: 2026-12-02
   y-combinator:
     url: https://www.ycombinator.com/companies/nanonets
     title: Y Combinator company directory (batch Winter 2017)

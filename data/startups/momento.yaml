@@ -23,6 +23,7 @@ total_raised_usd_m: 21.25
 links:
   website: https://www.tumomento.com/
   x: https://twitter.com/momento_seguros
+  linkedin: https://www.linkedin.com/company/momento-seguros
 last_verified: 2026-11-17
 source: tumomento-com
 confidence: high
@@ -34,7 +35,10 @@ review:
   - needs description
   - "note: No news items found in Google News feed; only YC W22 listing. (https://news.google.com/rss/search?q=Momento+tumomento+auto+insurance+Mexico+raises)"
   - "note: Series A date uncertain: El Cronista article says 2025; another report seen in search said January 2026. Investors not named. CB Insights total $21.25M (database) vs seed+Series A = $20.75M. No valuation found. (https://www.cronista.com/mexico/finanzas-economia/insurtech-en-mexico-asi-estan-reinventando-el-seguro-con-datos-apps-y-salud-digital)"
+  - "alt: Series A amount 10.25 and date 2025 / 2025-09-19 (https://www.contxto.com/en/funding/momento-seguros-raises-us10-25-million-in-series-a/); Contxto also lists Foundation Capital, Y Combinator, HSCM Ventures, Clocktower Technology Ventures as participating (not added). Old source El Cronista (year 2025, no investors)."
+  - "note: Series A conflict: Contxto says US$10.25M, Sept 19 2025; Gunderson says $10M, Aug 28 2025 (used; names leads Hedosophia and American Family Ventures). Bloomberg Linea does not label the 2023 round 'Seed' (calls it initial funding); label kept from existing record. (2026-12-02 max-enrich) (https://www.gunder.com/en/news-insights/client-news/mexico-based-auto-insurer-momento-seguros-raises-dollar10m-series-a)"
 field_sources:
+  links.linkedin: y-combinator
   founded: y-combinator
   description: y-combinator
   hq: y-combinator
@@ -58,11 +62,13 @@ people:
     confidence: medium
 rounds:
   - round: Series A
-    date: "2025"
-    amount_usd_m: 10.25
-    leads: []
+    date: 2025-08-28
+    amount_usd_m: 10
+    leads:
+      - hedosophia
+      - american-family-ventures
     investors: []
-    source: el-cronista
+    source: gunderson-dettmer-2025-08
     confidence: medium
   - round: Seed
     date: 2023-08-04
@@ -93,7 +99,26 @@ headcount:
     count: 18
     source: y-combinator
     confidence: high
+press:
+  - date: 2026-11-27
+    headline: "The Momento Moment: Bringing Next-Gen Auto Insurance to Mexico"
+    outlet: Foundation Capital
+    url: https://foundationcapital.com/ideas/the-momento-moment-bringing-next-gen-auto-insurance-to-mexico
+    type: feature
+    retrieved: 2026-12-02
+  - date: 2023-08-04
+    headline: "Rounds of the Week: Momento Seguros Raises $10.5 Million to Begin Operations"
+    outlet: Bloomberg Linea
+    url: https://www.bloomberglinea.com/english/rounds-of-the-week-momento-seguros-raises-105-million-to-begin-operations/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  gunderson-dettmer-2025-08:
+    url: https://www.gunder.com/en/news-insights/client-news/mexico-based-auto-insurer-momento-seguros-raises-dollar10m-series-a
+    title: Momento Seguros raises $10M Series A
+    publisher: Gunderson Dettmer
+    kind: press
+    retrieved: 2026-12-02
   tumomento-com:
     url: https://www.tumomento.com/
     title: Momento — one-liner source

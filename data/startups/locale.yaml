@@ -17,6 +17,7 @@ stage: Undisclosed
 total_raised_usd_m: 16.1
 links:
   website: https://www.shoplocale.com/
+  linkedin: https://www.linkedin.com/company/shoplocale
 last_verified: 2026-11-17
 source: shoplocale-com
 confidence: high
@@ -33,8 +34,10 @@ review:
   - "note: Separate $14M round May 2022 (a16z) already recorded; aggregators give totals $14M-$17M. (https://seedtable.com/companies/locale/funding-rounds/seed-2022-05)"
   - "note: Some third-party sites list only Clark, or Clark and Nemati; YC page lists three. (https://www.ycombinator.com/companies/locale)"
   - "note: Total conflicts: VCBacked/FundedIQ $14.0M. Valuation listed as undisclosed. (https://www.vcbacked.co/company/locale)"
+  - "note: Forbes original (May 17 2022) not opened; 2022 round re-sourced to Forbes Japan. Round label Seed from existing record, article states none. Valuation not public. Totals differ: $16.1M in file vs $17M (San Diego Union-Tribune, 403, not opened). (2026-12-02 max-enrich) (https://forbesjapan.com/articles/detail/47612)"
 field_sources:
   founded: y-combinator
+  links.linkedin: y-combinator
   hq: y-combinator
   description: y-combinator
   total_raised_usd_m: boring-business-nerd
@@ -58,13 +61,16 @@ rounds:
   - round: Seed
     date: 2022-05-17
     amount_usd_m: 14
-    leads: []
-    investors:
+    leads:
       - andreessen-horowitz
+    investors:
       - y-combinator
       - goodwater-capital
       - decent-capital
-    source: y-combinator
+      - wave-capital
+      - devin-wenig
+      - debra-liu
+    source: forbes-japan-2022-05
     confidence: medium
   - round: Seed
     date: 2021-10-19
@@ -82,6 +88,11 @@ programs:
     year: 2021
     source: y-combinator
     confidence: high
+headcount:
+  - date: 2026-12-02
+    count: 11
+    source: y-combinator
+    confidence: medium
 sources:
   shoplocale-com:
     url: https://www.shoplocale.com/
@@ -101,6 +112,13 @@ sources:
     publisher: TechCrunch
     kind: press
     retrieved: 2026-11-18
+  forbes-japan-2022-05:
+    url: https://forbesjapan.com/articles/detail/47612
+    title: Locale raises $14M led by a16z (Forbes Japan)
+    publisher: Forbes Japan
+    kind: press
+    published: 2022-05-23
+    retrieved: 2026-12-02
   boring-business-nerd:
     url: https://www.boringbusinessnerd.com/startups/locale
     title: https://www.boringbusinessnerd.com/startups/locale
