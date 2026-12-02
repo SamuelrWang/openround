@@ -42,6 +42,8 @@ review:
   - "note: Company interview page says company was established May 2022 and mentions founders' experience, but opened text does not name Park as founder; a search summary of the company team page says Park co-founded BOS in May 2022. Marked founder=true at medium confidence. (https://www.bos-semi.com/post/viva-100-ceo-interview-present-and-future-of-korean-fabless-industry)"
   - "alt: Series A 2026-02-23 amount = 60.2 (https://autotechinsight.spglobal.com/news/5286832/bos-semiconductors-raises-602m-in-series-a-funding-for-ai-chip-development)"
   - "note: Total conflicts: Caplight $84.2M. Series A reported as $60.2M (press) vs approx $67M (company post). Valuation figures seen are stale pre-Series A estimates; not recorded. (https://www.bos-semi.com/post/bos-secures-approximately-67-million-in-series-a-funding-to-accelerate-automotive-ai-innovation)"
+  - "note: no public source found for: x (site links LinkedIn and YouTube only). Headcount not recorded: pages state only '220+ engineers' and '73 employees dedicated to R&D' (Sep 2023), not total employees (https://www.bos-semi.com/about-us) (2026-12-02 max-enrich)"
+  - "note: Jaehong Park set founder: true per Design & Reuse ('founded in 2022 by Park', medium); earlier note said no opened page called him founder (https://www.design-reuse.com/news/202530453--we-will-build-a-korean-broadcom-jaehong-park-ceo-of-bos-semiconductors/) (2026-12-02 max-enrich)"
 field_sources:
   description: bos-semi-com
   hq: bos-semi-com
@@ -53,9 +55,9 @@ field_sources:
 people:
   - person: jaehong-park
     role: Chief Executive Officer
-    founder: false
-    source: bos-semiconductors-2
-    confidence: high
+    founder: true
+    source: design-reuse-2026-05
+    confidence: medium
   - person: kyoungmook-lim
     role: Chief Technology Officer
     founder: false
@@ -97,7 +99,27 @@ rounds:
       - shinyoung-securities
     source: bos-semiconductors-2026-02
     confidence: medium
+press:
+  - date: 2026-05-04
+    headline: "\"We Will Build a Korean Broadcom\": Jaehong Park, CEO of BOS Semiconductors"
+    outlet: Design & Reuse
+    url: https://www.design-reuse.com/news/202530453--we-will-build-a-korean-broadcom-jaehong-park-ceo-of-bos-semiconductors/
+    type: feature
+    retrieved: 2026-12-02
+  - date: 2023-09-25
+    headline: "Economist Interview - Meet the Semiconductor IC Guru: Jaehong Park"
+    outlet: BOS Semiconductors
+    url: https://www.bos-semi.com/post/economist-interview-meet-the-semiconductor-ic-guru-jaehong-park
+    type: feature
+    retrieved: 2026-12-02
 sources:
+  design-reuse-2026-05:
+    url: https://www.design-reuse.com/news/202530453--we-will-build-a-korean-broadcom-jaehong-park-ceo-of-bos-semiconductors/
+    title: "\"We Will Build a Korean Broadcom\": Jaehong Park, CEO of BOS Semiconductors"
+    publisher: Design & Reuse
+    kind: press
+    published: 2026-05-04
+    retrieved: 2026-12-02
   bos-semi-com:
     url: https://www.bos-semi.com/
     title: BOS Semiconductors — one-liner source

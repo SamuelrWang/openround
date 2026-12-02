@@ -42,6 +42,10 @@ review:
   - "alt: founded = 2014 (https://pitchbook.com/profiles/company/103763-80)"
   - "note: Inc42 says over $200M total; TrueUp $239M. No Series F valuation found. (https://inc42.com/company/bounce/overview)"
   - "note: Other sources: $5M (Multiples.vc), $4M (StartupIntros). (https://multiples.vc/private-comps/bounce)"
+  - "note: Series F 2026-03-11 existing amount $3.9M rests on pulse.bot, unreachable at re-check; Whalesbook gives Rs 36 crore (part of a larger Rs 46 crore raise), no USD figure, so no USD amount is added. Series F (11 Mar) and the USD 5M round (3 Mar, Entrepreneur India: internal round from existing investors) may be the same financing; unresolved (https://www.whalesbook.com/news/English/industrial-goodsservices/Bounce-Infinity-Raises-indian-rupee36-Cr-for-Gig-Economy-Delivery-Fleets/69b11a0fb79661f43b4bda95) (2026-12-02 max-enrich)"
+  - "note: Series D 2020-01-22 $105M added under the name Bounce (bike rental, co-led by existing investors B Capital and Accel); identity with this company (Bounce Infinity, scooter maker) is flagged, not confirmed on the page. TechCrunch says valuation a little over $500M (inexact, not recorded); Inc42 2023 says total 'over $234.2 Mn' (inexact) (https://techcrunch.com/2020/01/22/indian-bike-rental-startup-bounce-raises-105m) (2026-12-02 max-enrich)"
+  - "note: re-sourced Other 2023-01-30 and Other 2026-03: old sources were news.google.com search/redirect URLs, now Inc42 and Entrepreneur India (2026-12-02 max-enrich)"
+  - "note: no public source found for: careers (bounceinfinity.com has no careers link), headcount (2026-12-02 max-enrich)"
 field_sources:
   legal_name: bounceinfinity-com
   description: bounceinfinity-com
@@ -80,17 +84,64 @@ rounds:
     date: 2026-03-02
     amount_usd_m: 5
     leads: []
-    investors: []
-    source: yourstory-2026-03
+    investors:
+      - accel
+      - b-capital
+      - qualcomm-ventures
+    source: entrepreneur-india-2026-03
     confidence: medium
   - round: Other
     date: 2023-01-30
     amount_usd_m: 20
     leads: []
-    investors: []
-    source: the-economic-times-2023-01
+    investors:
+      - sequoia-capital
+    source: inc42-2023-01
     confidence: medium
+  - round: Series D
+    date: 2020-01-22
+    amount_usd_m: 105
+    leads:
+      - b-capital
+      - accel
+    investors: []
+    source: techcrunch-2020-01
+    confidence: high
+press:
+  - date: 2021-12-02
+    headline: Bounce's first electric scooter features swappable battery, costs less than $500
+    outlet: TechCrunch
+    url: https://techcrunch.com/2021/12/02/bounce-infinity-e1-launch/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2020-01-22
+    headline: Indian bike rental startup Bounce raises $105M
+    outlet: TechCrunch
+    url: https://techcrunch.com/2020/01/22/indian-bike-rental-startup-bounce-raises-105m
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2020-01:
+    url: https://techcrunch.com/2020/01/22/indian-bike-rental-startup-bounce-raises-105m
+    title: Indian bike rental startup Bounce raises $105M
+    publisher: TechCrunch
+    kind: press
+    published: 2020-01-22
+    retrieved: 2026-12-02
+  inc42-2023-01:
+    url: https://inc42.com/buzz/bounce-infinity-raises-20-mn-from-sequoia-others-after-laying-off-3-4-workforce/
+    title: Bounce Infinity Raises $20 Mn From Sequoia, Others
+    publisher: Inc42
+    kind: press
+    published: 2023-01-30
+    retrieved: 2026-12-02
+  entrepreneur-india-2026-03:
+    url: https://india.entrepreneur.com/news-and-trends/electric-mobility-firm-bounce-bags-usd-5-mn-in-funding/503129
+    title: Electric Mobility Firm Bounce Bags USD 5 Mn in Funding
+    publisher: Entrepreneur India
+    kind: press
+    published: 2026-03-03
+    retrieved: 2026-12-02
   bounceinfinity-com:
     url: https://bounceinfinity.com/
     title: Bounce — one-liner source
