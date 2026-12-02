@@ -38,6 +38,10 @@ review:
   - "note: Round amounts are in EUR/DKK only (Series B EUR 37M; pre-C EUR 11M); no USD stated so amount_usd_m not set. (https://prnewswire.com/apac/news-releases/fuel-cell-manufacturer-blue-world-technologies-closes-financing-round-with-maersk-growth-and-eifo-302006174.html)"
   - "note: Does not clearly match EUR figures: Series B EUR 37M (DKK 275M), Dec 2021 EUR 20M, pre-C Dec 2023 EUR 11M. (https://siliconcanals.com/?p=9138)"
   - "note: Homepage has LinkedIn and Facebook only, no X. (https://www.blue.world/)"
+  - "note: Series B amount: ImpactAlpha headline says EUR37M, its body says $37.2M, so the USD amount is kept with ImpactAlpha as round source; company release (2022-08-30) gives EUR37M only and names Breakthrough Energy Ventures, Vaekstfonden and DEUTZ AG without a lead. ImpactAlpha names Breakthrough Energy Ventures Europe as lead investor, not set as lead. (https://impactalpha.com/blue-world-raises-e37-million-for-methanol-fuel-for-decarbonized-shipping/)"
+  - "note: 2023-12-05 debt round: EUR11M pre-C round; the investor page calls it a convertible loan; no USD figure on the page, amount left out. (https://blue.world/fuel-cell-manufacturer-blue-world-technologies-closes-financing-round-with-maersk-growth-and-eifo)"
+  - "note: Round amounts on the investor page are EUR only (seed EUR6M 2019, EUR8M Dec 2020, EUR12M 2021, EUR25M Aug 2022); no USD figure on the page so amounts left out. (https://www.blue.world/investor/)"
+  - "note: no public source found for: x (not listed on homepage) (2026-12-02 max-enrich)"
 field_sources:
   founded: blue-world-technologies
   description: blue-world-technologies-2
@@ -63,21 +67,24 @@ people:
     confidence: high
 rounds:
   - round: Debt
-    date: "2023"
+    date: 2023-12-05
     leads: []
     investors:
       - maersk-growth
-    source: blue-world-technologies
+      - eifo
+      - cycle-group
+    source: blue-world-2023-12
     confidence: high
   - round: Series B
-    date: "2022"
+    date: 2022-08-30
+    amount_usd_m: 37.2
     leads: []
     investors:
       - breakthrough-energy-ventures
       - vaekstfonden
       - deutz-ag
-    source: blue-world-technologies
-    confidence: high
+    source: impactalpha-2022-09
+    confidence: medium
   - round: Other
     date: "2020"
     leads: []
@@ -91,7 +98,57 @@ rounds:
     investors: []
     source: blue-world-technologies
     confidence: high
+headcount:
+  - date: 2022-12-20
+    count: 120
+    source: blue-world-2022-12
+    confidence: high
+  - date: 2019-10-10
+    count: 41
+    source: blue-world-2019-10
+    confidence: high
+press:
+  - date: 2022-12-20
+    headline: Fuel cell manufacturer Blue World Technologies starts series production
+    outlet: Blue World Technologies (press release)
+    url: https://news.cision.com/blue-world-technologies/r/fuel-cell-manufacturer-blue-world-technologies-starts-series-production,c3687276
+    type: press
+    retrieved: 2026-12-02
+  - date: 2019-10-10
+    headline: Blue World Technologies celebrates a successful first year
+    outlet: Blue World Technologies (press release)
+    url: https://www.mynewsdesk.com/blue-world-technologies/pressreleases/blue-world-technologies-celebrates-a-successful-first-year-2930197
+    type: press
+    retrieved: 2026-12-02
 sources:
+  blue-world-2023-12:
+    url: https://blue.world/fuel-cell-manufacturer-blue-world-technologies-closes-financing-round-with-maersk-growth-and-eifo
+    title: Fuel cell manufacturer Blue World Technologies closes financing round with Maersk Growth and EIFO
+    publisher: Blue World Technologies
+    kind: company
+    published: 2023-12-05
+    retrieved: 2026-12-02
+  impactalpha-2022-09:
+    url: https://impactalpha.com/blue-world-raises-e37-million-for-methanol-fuel-for-decarbonized-shipping/
+    title: Blue World raises €37 million for methanol fuel for decarbonized shipping
+    publisher: ImpactAlpha
+    kind: press
+    published: 2022-09-01
+    retrieved: 2026-12-02
+  blue-world-2022-12:
+    url: https://news.cision.com/blue-world-technologies/r/fuel-cell-manufacturer-blue-world-technologies-starts-series-production,c3687276
+    title: Fuel cell manufacturer Blue World Technologies starts series production
+    publisher: Blue World Technologies
+    kind: company
+    published: 2022-12-20
+    retrieved: 2026-12-02
+  blue-world-2019-10:
+    url: https://www.mynewsdesk.com/blue-world-technologies/pressreleases/blue-world-technologies-celebrates-a-successful-first-year-2930197
+    title: Blue World Technologies celebrates a successful first year
+    publisher: Blue World Technologies
+    kind: company
+    published: 2019-10-10
+    retrieved: 2026-12-02
   blue-world:
     url: https://www.blue.world/
     title: Blue World Technologies — one-liner source

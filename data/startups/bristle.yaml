@@ -17,6 +17,8 @@ stage: Undisclosed
 total_raised_usd_m: 3
 links:
   website: https://www.bristlehealth.com/
+  x: https://twitter.com/bristlehealth
+  linkedin: https://www.linkedin.com/company/bristlehealth
 last_verified: 2026-11-17
 source: bristlehealth-com
 confidence: high
@@ -33,7 +35,12 @@ review:
   - "note: Existing record has founded 2021 from batch; YC page states 2020, used here. (https://www.ycombinator.com/companies/bristle)"
   - "note: Latka lists valuation 24.8M and revenue with no outside funding, conflicting with seed reports; not used. (https://getlatka.com/companies/bristlehealth.com)"
   - "note: CB Insights lists only 130K total (incubator rounds). (https://www.cbinsights.com/company/bristle/financials)"
+  - "alt: Seed date = 2022-07-25 (https://www.ycombinator.com/companies/bristle)"
+  - "note: Company page dateline is May 24, 2022 but its byline says Oct 23, 2022; the earlier YC-directory date 2022-07-25 is treated as the same seed. (https://www.bristlehealth.com/blogs/news/bristle-raises-3m-for-first-at-home-oral-microbiome-test)"
+  - "note: no public source found for: careers, press (Axios returned 403) (2026-12-02 max-enrich)"
 field_sources:
+  links.x: bristlehealth-com
+  links.linkedin: bristlehealth-com
   founded: y-combinator
   description: y-combinator
   hq: y-combinator
@@ -56,19 +63,34 @@ people:
     confidence: medium
 rounds:
   - round: Seed
-    date: 2022-07-25
+    date: 2022-05-24
     amount_usd_m: 3
-    leads: []
-    investors: []
-    source: y-combinator
-    confidence: medium
+    leads:
+      - initialized-capital
+    investors:
+      - y-combinator
+      - anne-wojcicki
+    source: bristle-2022-05
+    confidence: high
 programs:
   - program: y-combinator
     batch: W21
     year: 2021
     source: y-combinator
     confidence: high
+headcount:
+  - date: 2026-12-02
+    count: 6
+    source: y-combinator
+    confidence: medium
 sources:
+  bristle-2022-05:
+    url: https://www.bristlehealth.com/blogs/news/bristle-raises-3m-for-first-at-home-oral-microbiome-test
+    title: https://www.bristlehealth.com/blogs/news/bristle-raises-3m-for-first-at-home-oral-microbiome-test
+    publisher: Bristle
+    kind: company
+    published: 2022-05-24
+    retrieved: 2026-12-02
   bristlehealth-com:
     url: https://www.bristlehealth.com/
     title: Bristle — one-liner source

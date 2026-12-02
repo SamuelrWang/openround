@@ -21,6 +21,8 @@ logo:
 total_raised_usd_m: 50
 links:
   website: https://www.camber.health/
+  linkedin: https://www.linkedin.com/company/camberhealth/
+  careers: https://www.camber.health/company/careers
 ats:
   type: ashby
   board: camber
@@ -42,7 +44,11 @@ review:
   - needs description
   - "note: YC page says backed by a16z, Y Combinator, Craft; not tied to a round. Founded 2021 confirmed by YC page. (https://www.ycombinator.com/companies/camber-2)"
   - "note: Valuation not disclosed (VC News Daily); Dealroom range 100-250M is an estimate. (https://vcnewsdaily.com/Camber/venture-funding.php)"
+  - "note: The 2025-02-26 round was typed Other; Pulse 2.0 calls it a $30M Series B led by Andreessen Horowitz, and the a16z post (2025-02-26) says a16z led the Series B and earlier led the Series A. Series A (led by a16z): amount, date and other investors not found on any opened page. (https://a16z.com/announcement/investing-in-camber/)"
+  - "note: no public source found for: x (none on homepage), headcount. Businesswire release returned 403, not opened. (2026-12-02 max-enrich)"
 field_sources:
+  links.linkedin: camber-health
+  links.careers: camber-health
   founded: y-combinator
   description: y-combinator
   hq: y-combinator
@@ -64,12 +70,17 @@ people:
     source: y-combinator
     confidence: medium
 rounds:
-  - round: Other
+  - round: Series B
     date: 2025-02-26
     amount_usd_m: 30
-    leads: []
-    investors: []
-    source: y-combinator
+    leads:
+      - andreessen-horowitz
+    investors:
+      - acme-capital
+      - craft-ventures
+      - k-ventures
+      - y-combinator
+    source: pulse-2-0-2025-03
     confidence: medium
 programs:
   - program: y-combinator
@@ -77,7 +88,21 @@ programs:
     year: 2021
     source: y-combinator
     confidence: high
+press:
+  - date: 2025-02-26
+    headline: Investing in Camber
+    outlet: Andreessen Horowitz
+    url: https://a16z.com/announcement/investing-in-camber/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  pulse-2-0-2025-03:
+    url: https://pulse2.com/camber-30-million-series-b-raised-for-transforming-insurance-reimbursement-in-healthcare
+    title: https://pulse2.com/camber-30-million-series-b-raised-for-transforming-insurance-reimbursement-in-healthcare
+    publisher: Pulse 2.0
+    kind: press
+    published: 2025-03-01
+    retrieved: 2026-12-02
   camber-health:
     url: https://www.camber.health/
     title: Camber — one-liner source

@@ -22,6 +22,7 @@ logo:
 total_raised_usd_m: 11.68
 links:
   website: https://castle.io/
+  careers: https://app.dover.com/jobs/castle
 last_verified: 2026-11-17
 source: castle-io
 confidence: high
@@ -38,7 +39,10 @@ review:
   - "note: Date not stated on page; listed as 'Seed: Y Combinator (W16) and First Round Capital'. Year assumed from YC batch only. (https://www.ycombinator.com/companies/castle-2)"
   - "note: YC page lists no founded year; existing founded 2016 is batch-based. (https://www.ycombinator.com/companies/castle-2)"
   - "note: Totals differ: SeedTable says $13.2m over 4 rounds. (https://seedtable.com/startups/Castle-PBZ53KZ)"
+  - "note: Series A of $9.2M led by Index Ventures: Index page dated 2019-02-12; Castle's own blog dated Jan 14 2019 per its page header adds René Bonvanie as angel (not recorded: not named by the Index page); total funding $11.6M (Castle) vs 'almost $12M' (Index). Seed 2016-11-09 per CityBiz: $2M led by First Round Capital with F-Prime Capital and FundersClub. (https://indexventures.com/perspectives/castle-raises-92-million-in-series-a-funding-led-by-index-ventures)"
+  - "note: no public source found for: x, linkedin (site footer has no social links), headcount beyond existing YC figure (2026-12-02 max-enrich)"
 field_sources:
+  links.careers: castle-blog-2025-02
   founded: y-combinator
   description: y-combinator
   hq: y-combinator
@@ -54,25 +58,83 @@ people:
     founder: true
     source: y-combinator
     confidence: high
+  - person: antoine-vastel
+    role: Head of Research
+    founder: false
+    source: castle-blog-2025-02
+    confidence: high
 rounds:
-  - round: Seed
-    date: "2016"
-    leads: []
+  - round: Series A
+    date: 2019-02
+    amount_usd_m: 9.2
+    leads:
+      - index-ventures
     investors:
       - y-combinator
       - first-round-capital
       - f-prime-capital
-      - fundersclub
-    source: eweek
-    confidence: medium
+      - zack-urlocker
+      - olivier-pomel
+    source: index-ventures-2019-02
+    confidence: high
+  - round: Seed
+    date: 2016-11-09
     amount_usd_m: 2
+    leads:
+      - first-round-capital
+    investors:
+      - y-combinator
+      - f-prime-capital
+      - fundersclub
+    source: citybuzz-2016-11
+    confidence: medium
 programs:
   - program: y-combinator
     batch: W16
     year: 2016
     source: y-combinator
     confidence: high
+press:
+  - date: 2025-02-21
+    headline: Antoine Vastel is joining Castle as Head of Research
+    outlet: Castle blog
+    url: https://castle.io/blog/antoine-vastel-is-joining-castle-as-head-of-research
+    type: press
+    retrieved: 2026-12-02
+  - date: 2019-02-12
+    headline: Castle Raises $9.2 Million in Series A Funding Led by Index Ventures
+    outlet: Index Ventures
+    url: https://indexventures.com/perspectives/castle-raises-92-million-in-series-a-funding-led-by-index-ventures
+    type: news
+    retrieved: 2026-12-02
+  - date: 2019-02-08
+    headline: Castle raises $9.2 million for AI that protects consumer apps from account takeovers
+    outlet: VentureBeat
+    url: https://venturebeat.com/technology/castle-raises-9-2-million-for-ai-that-protects-consumer-apps-from-account-takeovers
+    type: news
+    retrieved: 2026-12-02
 sources:
+  castle-blog-2025-02:
+    url: https://castle.io/blog/antoine-vastel-is-joining-castle-as-head-of-research
+    title: Antoine Vastel is joining Castle as Head of Research
+    publisher: Castle
+    kind: company
+    published: 2025-02-21
+    retrieved: 2026-12-02
+  index-ventures-2019-02:
+    url: https://indexventures.com/perspectives/castle-raises-92-million-in-series-a-funding-led-by-index-ventures
+    title: Castle Raises $9.2 Million in Series A Funding Led by Index Ventures
+    publisher: Index Ventures
+    kind: company
+    published: 2019-02-12
+    retrieved: 2026-12-02
+  citybuzz-2016-11:
+    url: https://archive.citybuzz.co/article/386419/f-prime-capital-joins-2m-seed-funding-for-castle
+    title: https://archive.citybuzz.co/article/386419/f-prime-capital-joins-2m-seed-funding-for-castle
+    publisher: CityBiz
+    kind: press
+    published: 2016-11-09
+    retrieved: 2026-12-02
   castle-io:
     url: https://castle.io/
     title: Castle — one-liner source
