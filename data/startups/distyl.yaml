@@ -36,7 +36,10 @@ review:
   - category_unsure
   - "alt: Seed date = 2023-04-13 (old source: https://news.google.com/rss/search?q=Distyl+AI+raised); opened page dated April 18, 2023"
   - "alt: Series A leads = lightspeed-venture-partners, khosla-ventures (old source: https://news.google.com/rss/search?q=Distyl+AI+raised); Crunchbase News and Lightspeed page state Lightspeed led; Series A date 2024-11-19 per Lightspeed page, Crunchbase says only 'previous November' so month used (https://lsvp.com/stories/investing-in-distyl/)"
-  - "note: Seed round also names Brad Gerstner (Altimeter) and Jim Cash (HBS professor) as participants; not added, no investor/person file. (https://pulse2.com/distyl-ai-raises-7-million/)"
+  - "note: Seed round participants Brad Gerstner and Jim Cash added from Pulse 2.0. (https://pulse2.com/distyl-ai-raises-7-million/)"
+  - "note: re-sourced Series A to company post; old source https://lsvp.com/stories/investing-in-distyl/ does not state this round (404 on 2026-12-02). (https://www.distyl.ai/blog/news/distyl-secures-20m-from-lightspeed)"
+  - "note: $1.8B Series B valuation stated without pre/post basis; not changed. (https://news.crunchbase.com/ai/distyl-raises-valuation-175m-seriesb/)"
+  - "note: no public source found for: x, linkedin (distyl.ai footer lists neither), headcount (only PitchBook snippet, not opened) (2026-12-02 max-enrich)"
   - "note: $1.8B valuation stated in headlines without pre/post basis; left off round. Round labels for 2023 and 2024 rounds not stated in headlines (Seed/Series A are assumptions from sequence, Series B is stated). Backers on distyl.ai: Coatue, OpenAI, Lightspeed, Microsoft, Khosla Ventures. (https://www.distyl.ai/)"
   - "note: Founding year not stated; Lightspeed post (Nov 2024) says launched less than two years earlier, implying ~2023. VentureBeat reported $7M raise Apr 2023. (https://lsvp.com/stories/investing-in-distyl/)"
   - "note: Founded year still not found. (https://sacra.com/c/distyl-ai)"
@@ -77,13 +80,17 @@ rounds:
     source: crunchbase-news
     confidence: high
   - round: Series A
-    date: 2024-11
+    date: 2024-11-19
     amount_usd_m: 20
     leads:
       - lightspeed-venture-partners
-    investors: []
-    source: crunchbase-news
-    confidence: medium
+    investors:
+      - khosla-ventures
+      - coatue
+      - dell-technologies-capital
+      - nat-friedman
+    source: distyl-blog-2024-11
+    confidence: high
   - round: Seed
     date: 2023-04-18
     amount_usd_m: 7
@@ -92,9 +99,25 @@ rounds:
       - dell-technologies-capital
     investors:
       - nat-friedman
+      - brad-gerstner
+      - jim-cash
     source: pulse2-2023-04
     confidence: high
+press:
+  - date: 2025-09-22
+    headline: "Distyl AI Raises $175M Series B At $1.8B Valuation, Up 9x From Last Funding"
+    outlet: Crunchbase News
+    url: https://news.crunchbase.com/ai/distyl-raises-valuation-175m-seriesb/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  distyl-blog-2024-11:
+    url: https://www.distyl.ai/blog/news/distyl-secures-20m-from-lightspeed
+    title: Distyl secures $20M from Lightspeed
+    publisher: Distyl
+    kind: company
+    published: 2024-11-19
+    retrieved: 2026-12-02
   distyl-ai:
     url: https://www.distyl.ai/
     title: Distyl — one-liner source

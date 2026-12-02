@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: tracked
+tier: discovered
 id: fero
 name: Fero
 one_liner: Checkout optimization company using AI to personalize flows based on shopper behavior
@@ -18,7 +18,6 @@ logo:
   file: logos/startups/fero.png
   source_url: https://fero.com/favicon.png
   retrieved: 2026-11-18
-total_raised_usd_m: 30
 links:
   website: https://fero.com/
   x: https://x.com/FERO_sc
@@ -32,6 +31,9 @@ found_via:
     retrieved: 2026-11-17
 review:
   - category_unsure
+  - "note: removed total_raised_usd_m 30: it cited ESG Today, which is about Fero Labs (manufacturing AI), a different company. Only the $3M seed is found for Fero (checkout); no later round found. (https://www.esgtoday.com/ai-tech-startup-fero-labs-raises-15-million-to-drive-manufacturing-decarbonization/)"
+  - "note: moved to discovered: no inclusion signal after re-sourcing (only a $3M seed; no top-accelerator program page or recognised-press source). (https://tech.eu/2023/11/02/dutch-fintech-fero-raises-3m-checkout-abandonment/)"
+  - "note: Seed: no lead named on opened pages. no public source found for: valuation, careers, headcount (fero.com nav/footer has no careers link) (2026-12-02 max-enrich)"
   - "note: EU-Startups Nov 2, 2023: Amsterdam-based FERO raised EUR 2.8M (USD not stated); not confirmed to be fero.com, so not recorded as a round. (https://news.google.com/rss/search?q=Fero+checkout+conversion+raises)"
   - "note: Founded year not found. (https://fero.com/about)"
   - "note: Some outlets report EUR 2.8M instead of USD 3M; USD figure used. (https://startuprise.co.uk/fero-secures-e2-8-million-in-seed-funding/)"
@@ -45,7 +47,6 @@ field_sources:
   links.x: fero-com
   links.linkedin: fero-com
   founded: tech-eu
-  total_raised_usd_m: esg-today
 people:
   - person: craig-savage
     role: Co-Founder & CEO
@@ -78,6 +79,19 @@ rounds:
       - antler
     source: fero-2
     confidence: medium
+press:
+  - date: 2023-11-03
+    headline: "FERO clinches $3m investment to redefine online payment journey"
+    outlet: FinTech Global
+    url: https://fintech.global/2023/11/03/fero-clinches-3m-investment-to-redefine-online-payment-journey/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2023-11-02
+    headline: "Dutch fintech Fero raises $3M to reduce checkout abandonment of online purchases"
+    outlet: Tech.eu
+    url: https://tech.eu/2023/11/02/dutch-fintech-fero-raises-3m-checkout-abandonment/
+    type: news
+    retrieved: 2026-12-02
 sources:
   fero-com:
     url: https://fero.com/
@@ -109,9 +123,3 @@ sources:
     publisher: Fero
     kind: company
     retrieved: 2026-11-18
-  esg-today:
-    url: https://www.esgtoday.com/ai-tech-startup-fero-labs-raises-15-million-to-drive-manufacturing-decarbonization/
-    title: https://www.esgtoday.com/ai-tech-startup-fero-labs-raises-15-million-to-drive-manufacturing-decarbonization/
-    publisher: ESG Today
-    kind: press
-    retrieved: 2026-11-26

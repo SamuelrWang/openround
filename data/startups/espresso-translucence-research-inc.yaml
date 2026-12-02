@@ -42,6 +42,9 @@ found_via:
     url: https://a16zfrontier.com/portfolio/
     retrieved: 2026-11-17
 review:
+  - "note: The Block states total funding over $60M (not exact; recorded 59.9 is CB Insights) and names only a16z crypto for the Series B; Espresso says further strategic investors not yet named. The $400M valuation rests on Dealroom only; no opened page states it. (https://www.theblock.co/post/283558/espresso-raises-28-million-in-series-b-round-for-shared-sequencing-marketplace)"
+  - "note: 2022-03-07 round: PRWeb gives no series label; The Block calls it a $30 million Series A in 2022. Headcount 26 is from the 2022 TechCrunch article. Founder quote on Greylock spells Bunz without umlaut. (https://www.prweb.com/releases/announcing_espresso_systems_bringing_low_fee_flexible_privacy_to_web3_applications/prweb18536010.htm)"
+  - "note: no public source found for: careers (espressosys.com has no careers link) (2026-12-02 max-enrich)"
   - "alt: Series B 2024-03-21 investors = polygon-2, taiko, o1labs, starkware-2, offchain-labs-2 (old source: https://news.google.com/rss/search?q=Espresso+Systems+raised+funding); The Block page names no participants, so removed from round."
   - "alt: 2022-03-07 round leads = [] and investors = [] (old source: https://news.google.com/rss/search?q=Espresso+Systems+raised+funding); PRWeb release names leads and participants but no round label, kept Other."
   - "note: FinanceFeeds headline (2026-10-29) cites $60M+ raised in total; headline only, not recorded as total. (https://news.google.com/rss/search?q=Espresso+Systems+raised+funding)"
@@ -63,23 +66,23 @@ field_sources:
 people:
   - person: ben-fisch
     role: Chief Executive Officer
-    founder: false
-    source: espresso-systems
+    founder: true
+    source: greylock-web3-post
     confidence: high
   - person: benedikt-bunz
     role: Chief Scientist
-    founder: false
-    source: espresso-systems
+    founder: true
+    source: greylock-web3-post
     confidence: high
   - person: jill-gunter
     role: Chief Strategy Officer
-    founder: false
-    source: espresso-systems
+    founder: true
+    source: greylock-web3-post
     confidence: high
   - person: charles-lu
     role: Chief Operating Officer
-    founder: false
-    source: espresso-systems
+    founder: true
+    source: greylock-web3-post
     confidence: high
   - person: jeb-bearer
     role: Chief technology officer
@@ -113,7 +116,45 @@ rounds:
       - terraform-labs
     source: prweb-espresso-2022-03
     confidence: high
+  - round: Seed
+    date: "2020"
+    amount_usd_m: 2
+    leads: []
+    investors: []
+    source: the-block-2024-03
+    confidence: medium
+headcount:
+  - date: 2022-03-07
+    count: 26
+    source: techcrunch-2022-03
+    confidence: medium
+press:
+  - date: 2024-03-21
+    headline: "Espresso raises $28 million in series B round led by a16z crypto"
+    outlet: The Block
+    url: https://www.theblock.co/post/283558/espresso-raises-28-million-in-series-b-round-for-shared-sequencing-marketplace
+    type: news
+    retrieved: 2026-12-02
+  - date: 2022-03-07
+    headline: "Stanford cryptography researchers are building Espresso, a privacy-focused blockchain"
+    outlet: TechCrunch
+    url: https://techcrunch.com/2022/03/07/stanford-crypto-researchers-building-espresso-privacy-scalability-blockchain/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  greylock-web3-post:
+    url: https://greylock.com/blog/privacy-and-scalability-for-web3/
+    title: Privacy and scalability for Web3
+    publisher: Greylock
+    kind: press
+    retrieved: 2026-12-02
+  techcrunch-2022-03:
+    url: https://techcrunch.com/2022/03/07/stanford-crypto-researchers-building-espresso-privacy-scalability-blockchain/
+    title: Stanford cryptography researchers are building Espresso, a privacy-focused blockchain
+    publisher: TechCrunch
+    kind: press
+    published: 2022-03-07
+    retrieved: 2026-12-02
   espressosys-com:
     url: https://www.espressosys.com/
     title: Espresso (Translucence Research Inc) — one-liner source
