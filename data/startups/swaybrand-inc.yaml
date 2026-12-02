@@ -32,6 +32,7 @@ review:
   - "note: Founded year not found; company page opened earlier gave none."
   - "note: Founder name from search results (profile in a Talent x Opportunity cohort page, not opened); CB Insights gives 2018 and Monee, Illinois. No a16z tie found in search results, only the portfolio listing in found_via. (https://www.cbinsights.com/company/swaybrand)"
   - "not promoted: no inclusion signal"
+  - "note: TechCrunch 2024 says SwayBrand 'has raised almost $2 million' per founder (approximate, not recorded); conflicts with total_raised 0.28 (CB Insights). Accenture round 2022-02-08 added, amount not stated; amounts of other rounds on no opened page. swaybrand.com now shows 'SwayBrand 2.0 is coming soon'. no public source found for: x, linkedin, careers, headcount (2026-12-02 max-enrich) (https://techcrunch.com/2024/03/03/plug-in-south-la-diverse-startup-incubator/)"
   - "note: No valuation in any result; Plug and Play accelerator round (2022-09) amount not shown. (https://www.cbinsights.com/company/swaybrand/financials)"
   - "note: Single $200k round dated 2020-12-01 with no round type or investors; assumed same as CB Insights seed. CB Insights total $280K over 5 rounds. (https://www.cbinsights.com/company/swaybrand/financials)"
 field_sources:
@@ -41,10 +42,15 @@ field_sources:
   hq: cb-insights-2
 people:
   - person: horace-flournoy
-    role: Founder
+    role: Co-founder
     founder: true
-    source: cb-insights-2
-    confidence: medium
+    source: thegrio-2020-10
+    confidence: high
+  - person: israel-idonije
+    role: Co-founder
+    founder: true
+    source: thegrio-2020-10
+    confidence: high
 rounds:
   - round: Other
     date: 2022-09
@@ -53,6 +59,13 @@ rounds:
       - plug-and-play
     source: cb-insights
     confidence: medium
+  - round: Other
+    date: 2022-02-08
+    leads: []
+    investors:
+      - accenture-ventures
+    source: accenture-2022-02
+    confidence: high
   - round: Seed
     date: 2020-12
     leads: []
@@ -60,7 +73,28 @@ rounds:
     source: fundediq
     confidence: medium
     amount_usd_m: 0.2
+press:
+  - date: 2020-10-15
+    headline: SwayBrand is building a diverse network to benefit brands and influencers
+    outlet: TheGrio
+    url: https://thegrio.com/2020/10/15/swaybrand-network-benefit-brands-influencers
+    type: news
+    retrieved: 2026-12-02
 sources:
+  accenture-2022-02:
+    url: https://newsroom.accenture.com/news/2022/accenture-invests-in-multicultural-media-technology-platform-swaybrand-through-accenture-ventures-black-founders-development-program
+    title: Accenture invests in SwayBrand through Accenture Ventures Black Founders Development Program
+    publisher: Accenture
+    kind: company
+    published: 2022-02-08
+    retrieved: 2026-12-02
+  thegrio-2020-10:
+    url: https://thegrio.com/2020/10/15/swaybrand-network-benefit-brands-influencers
+    title: SwayBrand is building a diverse network to benefit brands and influencers
+    publisher: TheGrio
+    kind: press
+    published: 2020-10-15
+    retrieved: 2026-12-02
   swaybrand-com:
     url: https://www.swaybrand.com/
     title: SwayBrand, Inc. — one-liner source

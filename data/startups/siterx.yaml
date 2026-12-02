@@ -20,6 +20,7 @@ logo:
 total_raised_usd_m: 10
 links:
   website: https://siterx.com/
+  careers: https://siterx.com/careers/
 ats:
   type: greenhouse
   board: siterx
@@ -36,12 +37,16 @@ review:
   - "note: Conflict: CB Insights lists latest round as Series A $6.07M on 2020-09-15; Caplight lists Series B on 2021-11-03 (amount paywalled). Both kept as separate rounds. (https://www.cbinsights.com/company/siterx/financials)"
   - "note: A CB Insights comparison page lists 2014 and Morrisville, NC; possibly a different entity, not used. (https://www.cbinsights.com/compare/evolution-research-group-vs-siterx)"
   - "alt: founded = 2019 (https://www.boringbusinessnerd.com/startups/siterx)"
+  - "note: Caplight (opened 2026-12-02) lists Series B $5.97M on 2021-11-03, now set as the round amount; it also lists Series A $3.93M in 2020-09 against CB Insights Series A $6.07M 2020-09-15 (kept); CB page not reopened (2026-12-02 max-enrich) (https://www.caplight.com/company/siterx)"
+  - "alt: rounds.series-a amount_usd_m = 3.93 (https://www.caplight.com/company/siterx)"
+  - "note: Series B investors 01 Advisors, First Round, Valor, CoFound confirmed by Caplight (database only); CoFound Partners listed as lead; no press source found. no public source found for: x, linkedin, headcount, press (2026-12-02 max-enrich)"
   - "note: Series B 2021-11-03 amount not stated in any page found (Caplight lists round without amount); Pre-seed 2019-06 amount not found. (https://www.caplight.com/company/siterx)"
 field_sources:
   description: siterx
   founded: caplight
   total_raised_usd_m: caplight
   hq: zoominfo
+  links.careers: siterx-com
 people:
   - person: seth-goodman
     role: CEO and Founder
@@ -51,12 +56,13 @@ people:
 rounds:
   - round: Series B
     date: 2021-11-03
-    leads: []
+    amount_usd_m: 5.97
+    leads:
+      - cofound-partners
     investors:
       - 01-advisors
       - first-round-capital
       - valor-equity-partners
-      - cofound-partners
     source: caplight
     confidence: medium
   - round: Series A
