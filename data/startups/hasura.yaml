@@ -27,6 +27,8 @@ last_verified: 2026-11-17
 source: rd
 confidence: medium
 review:
+  - "note: duplicate round merged: Series C dated '2022' (Yahoo source) was the same round as Series C 2022-02-22; removed, its valuation 1000 (basis 'post', from the old record) kept on the 2022-02-22 round. TechCrunch states the $1B valuation without pre/post wording, so the 'post' basis is unconfirmed on the opened page. (https://techcrunch.com/2022/02/22/graphql-developer-platform-hasura-raises-100m-series-c/)"
+  - "note: rebrand: Hasura now operates under PromptQL branding; promptql.io/about (opened) says PromptQL is 'built by the team at Hasura' and 'raised over $135M'; page shows no X, LinkedIn, GitHub or careers links and no headcount. Tanmai Gopal is listed as co-founder and chief executive of PromptQL (ai.engineer); his 2022 TechCrunch role was CEO of Hasura. TechCrunch 2022-02-22 states total raised $136.5M (agrees with recorded); its Series B coverage says $36.5M total after Series B. (https://promptql.io/about)"
   - "note: Total $136.5M is as of Feb 2022 Series C; TechCrunch says 'its valuation to $1 billion' without pre/post basis. No later round found in Google News RSS (retrieved 2026-11-18). (https://techcrunch.com/2022/02/22/graphql-developer-platform-hasura-raises-100m-series-c/)"
   - "note: hasura.io/about 301-redirects to promptql.io/about, which says PromptQL is built by the team at Hasura, creators of Hasura GraphQL Engine; check whether Hasura is still operating independently. (https://promptql.io/about)"
   - "note: Search snippets (not opened pages) name Rajoshi Ghosh as co-founder; not recorded. Forbes India lists Ghosh and Gopal together as Hasura leaders (headline only). (https://news.google.com/rss/search?q=Hasura+founder+Tanmai+Gopal+CEO)"
@@ -39,9 +41,9 @@ field_sources:
   hq: clay
 people:
   - person: tanmai-gopal
-    role: CEO
-    founder: false
-    source: pulse-2-0
+    role: Co-founder and CEO
+    founder: true
+    source: ai-engineer
     confidence: medium
   - person: rajoshi-ghosh
     role: Co-founder and COO
@@ -52,6 +54,8 @@ rounds:
   - round: Series C
     date: 2022-02-22
     amount_usd_m: 100
+    valuation_usd_m: 1000
+    valuation_basis: post
     leads:
       - greenoaks
     investors:
@@ -60,17 +64,57 @@ rounds:
       - vertex-ventures
     source: techcrunch-2022-02
     confidence: high
-  - round: Series C
-    date: "2022"
-    amount_usd_m: 100
-    valuation_usd_m: 1000
-    valuation_basis: post
+  - round: Series B
+    date: 2020-09-08
+    amount_usd_m: 25
     leads:
-      - greenoaks
-    investors: []
-    source: rd
-    confidence: medium
+      - lightspeed-venture-partners
+    investors:
+      - vertex-ventures-us
+      - nexus-venture-partners
+      - strive
+      - sap-io
+    source: techcrunch-2020-09
+    confidence: high
+  - round: Series A
+    date: 2020-02-26
+    amount_usd_m: 9.9
+    leads:
+      - vertex-ventures-us
+    investors:
+      - sap-io
+      - nexus-venture-partners
+      - strive
+    source: techcrunch-2020-02
+    confidence: high
+press:
+  - date: 2022-02-22
+    headline: GraphQL developer platform Hasura raises $100M Series C
+    outlet: TechCrunch
+    url: https://techcrunch.com/2022/02/22/graphql-developer-platform-hasura-raises-100m-series-c/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2020-09:
+    url: https://techcrunch.com/2020/09/08/hasura-raises-25-million-series-b-and-adds-mysql-support-to-its-graphql-service
+    title: Hasura raises $25 million Series B and adds MySQL support to its GraphQL service
+    publisher: TechCrunch
+    kind: press
+    published: 2020-09-08
+    retrieved: 2026-12-02
+  techcrunch-2020-02:
+    url: https://techcrunch.com/2020/02/26/hasura-raises-9-9m-series-a-to-simplify-graphql-for-developers/amp/
+    title: Hasura raises $9.9M Series A to simplify GraphQL for developers
+    publisher: TechCrunch
+    kind: press
+    published: 2020-02-26
+    retrieved: 2026-12-02
+  ai-engineer:
+    url: https://www.ai.engineer/speakers/tanmai-gopal
+    title: Tanmai Gopal - AI Engineer speakers
+    publisher: AI Engineer
+    kind: database
+    retrieved: 2026-12-02
   rd:
     url: https://www.yahoo.com/tech/graphql-developer-platform-hasura-raises-130012725.html
     title: GraphQL developer platform Hasura raises $100M
