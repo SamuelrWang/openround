@@ -37,11 +37,35 @@ review:
   - "note: Pulse 2.0 calls the company Anomaly Insights (CEO Mike Desjadon); matched to findanomaly.com by name/topic only, not by domain. (https://pulse2.com/anomaly/)"
   - "note: Founders, founded year, HQ not found. Name matches other companies named Anomaly; only healthcare payer coverage used. (https://news.google.com/rss/search?q=Anomaly+healthcare+payer+AI+founder+CEO)"
   - "note: CEO Mike Desjadon (not stated as founder). Founders and HQ not stated on company site or MedCity News; other profiles name Jacob Shiff and Jon Hoffman, unconfirmed. (https://medcitynews.com/2026/05/anomaly-raises-17m-for-ai-powered-payer-intelligence-platform/)"
+  - "note: Round name not stated by press; valuation not disclosed. An earlier Oct 2021 round (TechCrunch headline says $17M; a search snippet said $12M Series A) is not recorded: amount and round conflict, page not read for terms. (https://techcrunch.com/2021/10/26/anomaly-announces-17m-in-funding-to-tackle-a-300b-healthcare-problem/) (2026-12-02 max-enrich)"
+  - "note: Roles: findanomaly.com about page lists Mina Egan as COO; TechCrunch 2021 names Jacob Shiff co-founder, president and COO, which may be outdated. (https://www.findanomaly.com/about-us) (2026-12-02 max-enrich)"
+  - "note: no public source found for: hq (TechCrunch and site do not state), x, linkedin company page (2026-12-02 max-enrich)"
 field_sources:
   founded: pulse-2-0
   total_raised_usd_m: pulse-2-0
   description: findanomaly-com
   links.careers: findanomaly-com
+people:
+  - person: mike-desjadon
+    role: Chief Executive Officer
+    founder: false
+    source: findanomaly-about
+    confidence: high
+  - person: jon-hoffman
+    role: Co-Founder & Chief Technology Officer
+    founder: true
+    source: findanomaly-about
+    confidence: high
+  - person: jacob-shiff
+    role: Co-founder, President and COO
+    founder: true
+    source: techcrunch-2021-10
+    confidence: medium
+  - person: mina-egan
+    role: Chief Operating Officer
+    founder: false
+    source: findanomaly-about
+    confidence: high
 rounds:
   - round: Other
     date: 2026-05-13
@@ -53,9 +77,59 @@ rounds:
       - link-ventures
       - redesign-health
       - rre-ventures
-    source: pulse-2-0
+    source: medcitynews-2026-05
+    confidence: high
+headcount:
+  - date: 2021-10
+    count: 12
+    source: techcrunch-2021-10
     confidence: medium
+press:
+  - date: 2026-06-04
+    headline: "Anomaly Insights Launches AI Solution for Managed Care Executives"
+    outlet: Fierce Healthcare
+    url: https://www.fiercehealthcare.com/ai-and-machine-learning/anomaly-insights-launches-ai-solution-managed-care-executives
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-05-13
+    headline: "Anomaly Secures an Additional $17M"
+    outlet: Business Wire
+    url: https://www.businesswire.com/news/home/20260513966755/en/Anomaly-Secures-an-Additional-%2417M-to-Fundamentally-Change-How-Health-Systems-Engage-With-Payers
+    type: press
+    retrieved: 2026-12-02
+  - date: 2025-05-15
+    headline: "The Future of Medicare Advantage: Anomaly CEO Mike Desjadon on CNBC"
+    outlet: CNBC
+    url: https://www.cnbc.com/video/2025/05/15/anomaly-ceo-unitedhealth-will-likely-grow-again-as-medicare-advantage-is-here-to-stay.html
+    type: video
+    retrieved: 2026-12-02
+  - date: 2021-10-26
+    headline: "Anomaly announces $17M in funding to tackle a $300B healthcare problem"
+    outlet: TechCrunch
+    url: https://techcrunch.com/2021/10/26/anomaly-announces-17m-in-funding-to-tackle-a-300b-healthcare-problem/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  medcitynews-2026-05:
+    url: https://medcitynews.com/2026/05/anomaly-raises-17m-for-ai-powered-payer-intelligence-platform/
+    title: Anomaly raises $17M for AI-powered payer intelligence platform
+    publisher: MedCity News
+    kind: press
+    published: 2026-05-15
+    retrieved: 2026-12-02
+  techcrunch-2021-10:
+    url: https://techcrunch.com/2021/10/26/anomaly-announces-17m-in-funding-to-tackle-a-300b-healthcare-problem/
+    title: Anomaly announces $17M in funding to tackle a $300B healthcare problem
+    publisher: TechCrunch
+    kind: press
+    published: 2021-10-26
+    retrieved: 2026-12-02
+  findanomaly-about:
+    url: https://www.findanomaly.com/about-us
+    title: About us - Anomaly
+    publisher: Anomaly
+    kind: company
+    retrieved: 2026-12-02
   findanomaly-com:
     url: https://www.findanomaly.com/
     title: Anomaly — one-liner source

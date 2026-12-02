@@ -34,6 +34,11 @@ review:
   - "note: Founders (Chris Bruno, Rob Petrozzo, Max Niederste-Ostholt) seen only in search snippets; founding year and HQ not confirmed from a page. (https://altgoesmainstream.transistor.fm/14)"
   - "note: Totals conflict: Raising.fi $26.6M (https://raising.fi/company/rallyrd), ZoomInfo $71.6M (https://www.zoominfo.com/financial/rally-rd/401483561), Dealroom $50-100M and valuation $100-250M (2024, https://dealroom.co/companies/rally-rd-/). Craft used as middle value. (https://craft.co/rally-rd)"
   - "note: People roles are from the Sept 2020 TechCrunch article and may be outdated (Leimer CEO as of Sept 2020, Bruno moving to president); check current leadership. No LinkedIn URL opened; headcount only as search-snippet ranges (not recorded). Site footer has Twitter, Instagram, YouTube only. (https://rallyrd.com/) (2026-12-02 max-enrich)"
+  - "note: re-sourced 2020-09-29 round from news.google.com WSJ feed URL to TechCrunch; round label not stated by TechCrunch; Pulse 2.0 also lists Upfront Ventures and Relay Ventures as investors. (https://pulse2.com/rally-raises-27-million-funding/?noamp=mobile) (2026-12-02 max-enrich)"
+  - "note: re-sourced Series B 2021-05-17 from business-wire-2021-05 (403 on retrieval) to Crunchbase News, which states the round. (https://news.crunchbase.com/news/collectible-platform-rally-speeds-into-new-asset-categories-with-30m-series-b) (2026-12-02 max-enrich)"
+  - "note: duplicate round removed: 'Other' 2021-05-17 $30M (accel, Huddle Up news.google.com source) was the same raise as Series B 2021-05-17 $30M; Series B kept. (https://news.crunchbase.com/news/collectible-platform-rally-speeds-into-new-asset-categories-with-30m-series-b) (2026-12-02 max-enrich)"
+  - "note: total conflict: Crunchbase News 2021-05 says about $50M equity to date; Yahoo 2021-10-13 says more than $65M equity to date; recorded 56.6 (craft). Not changed. (https://finance.yahoo.com/news/rally-secures-15-million-latest-160045886.html) (2026-12-02 max-enrich)"
+  - "note: no public source found for: valuation (TechCrunch 2020: not disclosed) (2026-12-02 max-enrich)"
 field_sources:
   description: rallyrd-com
   hq: techcrunch-2020-09
@@ -60,12 +65,17 @@ people:
     confidence: medium
 rounds:
   - round: Other
-    date: 2021-05-17
-    amount_usd_m: 30
-    leads: []
+    date: 2021-10-13
+    amount_usd_m: 15
+    leads:
+      - wheelhouse
     investors:
-      - accel
-    source: huddle-up-2021-05
+      - wheelhouse-360
+      - thirty-five-ventures
+      - animal-capital
+      - bertelsmann-digital-media-investments
+      - liontree
+    source: yahoo-finance-2021-10
     confidence: medium
   - round: Series B
     date: 2021-05-17
@@ -75,15 +85,19 @@ rounds:
     investors:
       - upfront-ventures
       - social-leverage
-    source: business-wire-2021-05
+    source: crunchbase-news-2021-05
     confidence: high
   - round: Other
     date: 2020-09-29
     amount_usd_m: 17
     leads: []
-    investors: []
-    source: wsj-2020-09
-    confidence: medium
+    investors:
+      - porsche-ventures
+      - raptor-group
+      - global-brain
+      - alexis-ohanian
+    source: techcrunch-2020-09
+    confidence: high
 press:
   - date: 2020-09-29
     headline: Rally raises $17M to expand a platform that lets you invest in (but not buy) collectibles
@@ -132,6 +146,20 @@ sources:
     kind: company
     published: 2021-05-17
     retrieved: 2026-11-18
+  crunchbase-news-2021-05:
+    url: https://news.crunchbase.com/news/collectible-platform-rally-speeds-into-new-asset-categories-with-30m-series-b
+    title: Collectible platform Rally speeds into new asset categories with $30M Series B
+    publisher: Crunchbase News
+    kind: press
+    published: 2021-05-17
+    retrieved: 2026-12-02
+  yahoo-finance-2021-10:
+    url: https://finance.yahoo.com/news/rally-secures-15-million-latest-160045886.html
+    title: Rally Secures $15 Million in Latest Investment Round
+    publisher: Yahoo Finance
+    kind: press
+    published: 2021-10-13
+    retrieved: 2026-12-02
   craft:
     url: https://craft.co/rally-rd
     title: https://craft.co/rally-rd
