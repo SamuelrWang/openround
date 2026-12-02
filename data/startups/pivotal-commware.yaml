@@ -37,6 +37,7 @@ review:
   - wikidata_name_match
   - "note: Forge-listed Series D-1 valuation, Aug 2023; third-party figure. Dealroom estimates a wider EV range. (https://app.dealroom.co/companies/pivotal_commware/team)"
   - "note: Forge and Caplight list Bothell instead. (https://forgeglobal.com/pivotal-commware_ipo/)"
+  - "note: Series C re-sourced to RCR Wireless 2021-02-12 ('led by an affiliate of Tracker Capital Management'); investors mapped from the page: 'DIG Investment' to dig-investment-xv-ab, 'Thermo' to thermo-companies (same firms as the 2023 round, names shortened). GeekWire 2021-02-11 also states Tracker Capital Management led, with Devonshire Investors and existing investors incl. Bill Gates; total 'about $90 million'. (https://www.geekwire.com/2021/backing-bill-gates-pivotal-commware-raises-50m-5g-products/)"
 field_sources:
   founded: pivotal-commware
   total_raised_usd_m: telecomtv-2023-08
@@ -89,9 +90,14 @@ rounds:
     amount_usd_m: 50
     leads:
       - tracker-capital-management
-    investors: []
-    source: geekwire-search-snippet-2021-02
-    confidence: medium
+    investors:
+      - devonshire-investors
+      - bill-gates
+      - dig-investment-xv-ab
+      - thermo-companies
+      - lux-capital
+    source: rcr-wireless-2021-02
+    confidence: high
   - round: Series A
     date: 2017-06
     amount_usd_m: 17
@@ -99,6 +105,18 @@ rounds:
     investors: []
     source: startupintros-search-snippet-2017-06
     confidence: medium
+headcount:
+  - date: 2021-02-11
+    count: 100
+    source: geekwire-2021-02
+    confidence: high
+press:
+  - date: 2021-02-11
+    headline: With backing from Bill Gates, Pivotal Commware raises $50M for 5G products
+    outlet: GeekWire
+    url: https://www.geekwire.com/2021/backing-bill-gates-pivotal-commware-raises-50m-5g-products/
+    type: news
+    retrieved: 2026-12-02
 sources:
   pivotalcommware-com:
     url: https://pivotalcommware.com/
@@ -145,3 +163,17 @@ sources:
     publisher: Built In
     kind: database
     retrieved: 2026-11-23
+  rcr-wireless-2021-02:
+    url: https://www.rcrwireless.com/20210212/network-infrastructure/pivotal-commware-raises-50-million
+    title: Pivotal Commware raises $50 million
+    publisher: RCR Wireless News
+    kind: press
+    published: 2021-02-12
+    retrieved: 2026-12-02
+  geekwire-2021-02:
+    url: https://www.geekwire.com/2021/backing-bill-gates-pivotal-commware-raises-50m-5g-products/
+    title: With backing from Bill Gates, Pivotal Commware raises $50M for 5G products
+    publisher: GeekWire
+    kind: press
+    published: 2021-02-11
+    retrieved: 2026-12-02
