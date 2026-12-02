@@ -32,6 +32,10 @@ review:
   - "not promoted: no sourced round"
   - "note: Search found only a job posting (builtincharlotte) showing a Pear VC logo; no round, founders or founding year found. Do not confuse with FurtherAI. (https://builtincharlotte.com/job/founding-product-manager-freeflow/8998347)"
   - "note: Homepage header/footer has no LinkedIn or X links; no founders/HQ/founded found. (https://freeflow.ai/)"
+  - "note: no public source found for: founded, hq, x, linkedin, careers, headcount, press (2026-12-02 max-enrich)"
+  - "note: Site has no social links; /about-me names Jason Christiansen CEO, David Stasie President, Anders Due Schwartz CTO; page does not say which are founders. (https://freeflow.ai/about-me)"
+  - "note: no public source found for: rounds, total_raised, valuation (2026-12-02 max-enrich)"
+  - "note: Searches returned only FurtherAI/Socratix (different companies)."
 field_sources:
   description: freeflow-ai
 people:
@@ -40,6 +44,16 @@ people:
     founder: true
     source: insurtech-ny
     confidence: medium
+  - person: david-stasie
+    role: President
+    founder: false
+    source: freeflow-about
+    confidence: high
+  - person: anders-due-schwartz
+    role: CTO
+    founder: false
+    source: freeflow-about
+    confidence: high
 sources:
   freeflow-ai:
     url: https://freeflow.ai/
@@ -53,3 +67,9 @@ sources:
     publisher: InsurTech NY
     kind: press
     retrieved: 2026-11-18
+  freeflow-about:
+    url: https://freeflow.ai/about-me
+    title: "Freeflow About"
+    publisher: "Freeflow"
+    kind: company
+    retrieved: 2026-12-02
