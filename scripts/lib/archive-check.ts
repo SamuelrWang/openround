@@ -1,6 +1,6 @@
 import { basename, join } from "node:path";
 import type { z } from "zod";
-import { ArchivedPersonFile, ArchivedStartupFile } from "../../src/data/files";
+import { ArchivedInvestorFile, ArchivedPersonFile, ArchivedStartupFile } from "../../src/data/files";
 import { DATA_DIR, files, read, type Issue } from "../../src/data/store";
 
 
@@ -8,7 +8,7 @@ import { DATA_DIR, files, read, type Issue } from "../../src/data/store";
  * data/archive/ check (data:check runs it too): schema and sources only. Archived files are never loaded by
  * the site, so no cross-reference rules apply; every cited source key must exist in the file's sources.
  */
-export function checkArchive(root = process.cwd()): { errors: Issue[]; counts: { startups: number; people: number } } {
+export function checkArchive(root = process.cwd()): { errors: Issue[]; counts: { startups: number; people: number; investors: number } } {
   const dir = join(root, DATA_DIR, "archive");
   const errors: Issue[] = [];
   const cited = (v: unknown, out: [string, string][], path = "") => {
@@ -32,5 +32,5 @@ export function checkArchive(root = process.cwd()): { errors: Issue[]; counts: {
     }
     return list.length;
   };
-  return { errors, counts: { startups: one("startups", ArchivedStartupFile), people: one("people", ArchivedPersonFile) } };
+  return { errors, counts: { startups: one("startups", ArchivedStartupFile), people: one("people", ArchivedPersonFile), investors: one("investors", ArchivedInvestorFile) } };
 }

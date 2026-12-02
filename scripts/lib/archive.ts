@@ -21,7 +21,7 @@ function move(from: string, to: string) {
   return true;
 }
 
-function setSchema(text: string, depth: "live" | "archive", kind: "startup" | "person") {
+function setSchema(text: string, depth: "live" | "archive", kind: "startup" | "person" | "investor") {
   const live = `# yaml-language-server: $schema=../../schemas/${kind}.schema.json`;
   const arch = `# yaml-language-server: $schema=../../../schemas/archived-${kind}.schema.json`;
   return depth === "archive" ? text.replace(live, arch) : text.replace(arch, live);
@@ -108,4 +108,49 @@ export function dropRedirects(ids: Set<string>) {
   for (const k of drop) root.delete(k);
   if (drop.length) writeFileSync(path, d.toString(opts));
   return drop.length;
+}
+
+const LIVE_INV_LOGO = "logos/investors/";
+const ARCHIVE_INV_LOGO = "logos/archive/"; // flat, like startups: ids are unique across startups, people and investors
+
+/** Moves one investor into data/archive/investors (Samuel 2026-12-02: firms that back no live startup leave the site). */
+export function archiveInvestor(id: string, reason: string, on: string) {
+  const from = dataPath("investors", `${id}.yaml`);
+  if (!existsSync(from)) return false;
+  const d = parseDocument(setSchema(readFileSync(from, "utf8"), "archive", "investor"));
+  const root = d.contents as YAMLMap;
+  const logo = root.get("logo", true);
+  if (isMap(logo)) {
+    const file = String(logo.get("file") ?? "");
+    const target = join("public", ARCHIVE_INV_LOGO, basename(file));
+    // An archived startup may already own the same file name there; keep this logo under a suffixed name.
+    const dest = existsSync(target) ? target.replace(/(\.[a-z]+)$/, "-investor$1") : target;
+    if (file.startsWith(LIVE_INV_LOGO) && move(join("public", file), dest)) logo.set("file", ARCHIVE_INV_LOGO + basename(dest));
+  }
+  root.set("archived_reason", reason);
+  root.set("archived_on", on);
+  const to = dataPath("archive", "investors", `${id}.yaml`);
+  mkdirSync(join(to, ".."), { recursive: true });
+  writeFileSync(to, d.toString(opts));
+  unlinkSync(from);
+  return true;
+}
+
+/** Moves one investor back from data/archive/investors (for example when a merge links it to a live round again). */
+export function unarchiveInvestor(id: string) {
+  const from = dataPath("archive", "investors", `${id}.yaml`);
+  const to = dataPath("investors", `${id}.yaml`);
+  if (!existsSync(from) || existsSync(to)) return false;
+  const d = parseDocument(setSchema(readFileSync(from, "utf8"), "live", "investor"));
+  const root = d.contents as YAMLMap;
+  root.delete("archived_reason");
+  root.delete("archived_on");
+  const logo = root.get("logo", true);
+  if (isMap(logo)) {
+    const file = String(logo.get("file") ?? "");
+    if (file.startsWith(ARCHIVE_INV_LOGO) && move(join("public", file), join("public", LIVE_INV_LOGO, basename(file)))) logo.set("file", LIVE_INV_LOGO + basename(file));
+  }
+  writeFileSync(to, d.toString(opts));
+  unlinkSync(from);
+  return true;
 }

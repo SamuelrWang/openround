@@ -64,6 +64,7 @@ Order: DISCOVER → CLEAN → MERGE → ENRICH → VERIFY. Scripts for structure
 4. ENRICH (Sonnet, batches ~15 companies, split by JOB): funding+investors agent; people+socials+founded+HQ+website agent. Promote discovered → tracked when inclusion rules pass. Briefs: `docs/agents/`.
 5. SCRIPTS (no LLM): roles (Greenhouse/Lever/Ashby/Rippling, auto-detect board, prove right company), news (RSS, on-topic guard), logos, Form D, YC.
 6. VERIFY (Sonnet): `npm run data:audit` worklist → reopen each source, confirm fact. Unconfirmable → remove.
+Investor cut (Samuel 2026-12-02): firm named by no live file (round, program, person, other firm) → `data/archive/investors/` via `npm run data:archive-investors`; merge unarchives one when a round links it again (`npm run data:unarchive <id>`).
 Known cut (Samuel ruling 2026-11-18): YC-connected startup stay on site only if KNOWN — any 1, sourced: non-YC found_via; round ≥$5M; YC team ≥10 or top_company. News count NOT a rule (Samuel). Fail → `data/archive/startups/` (+ news/roles/leads/logo, orphan people), never loaded by site/search, data:check = schema + sources only. `npm run data:notability` = run cut + report archived that now qualify (no auto-restore). `npm run data:unarchive <id>` = bring back. Merge skip archived ids.
 Recall: `data/canaries.yaml` = Samuel's must-find list. `npm run data:recall` after every merge. Miss = hole in SOURCE TYPES → add source, not one-off company. Samuel adds names any time.
 Agent rules for every run:

@@ -208,11 +208,13 @@ export const CandidatesFile = z.strictObject({
   ),
 });
 
-/** data/archive/: startups cut from the site (Samuel ruling 2026-11-18: unknown YC-only companies) and people
- *  whose only startup was cut. Same file plus why and when; never loaded by the site. */
+/** data/archive/: startups cut from the site (Samuel ruling 2026-11-18: unknown YC-only companies), people
+ *  whose only startup was cut, and investors that back no live startup (Samuel 2026-12-02). Same file plus why
+ *  and when; never loaded by the site. */
 const archived = { archived_reason: z.string().min(1), archived_on: day };
 export const ArchivedStartupFile = StartupFile.extend(archived);
 export const ArchivedPersonFile = PersonFile.extend(archived);
+export const ArchivedInvestorFile = InvestorFile.extend(archived);
 
 export type StartupDoc = z.infer<typeof StartupFile>;
 export type CandidatesDoc = z.infer<typeof CandidatesFile>;

@@ -1,0 +1,612 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "vc",
+        "cvc",
+        "accelerator",
+        "incubator",
+        "studio",
+        "family-office",
+        "angel-syndicate",
+        "other"
+      ],
+      "description": "vc · cvc (corporate or corporate venture arm) · accelerator · incubator · studio · family-office · angel-syndicate · other (asset manager, sovereign fund, bank)"
+    },
+    "one_liner": {
+      "description": "What the firm is, in a few plain words, from its own site; sourced in field_sources",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "description": {
+      "description": "One or two short factual paragraphs separated by a blank line; no marketing words; sourced in field_sources",
+      "type": "string",
+      "minLength": 1
+    },
+    "hq": {
+      "type": "string"
+    },
+    "offices": {
+      "default": [],
+      "description": "Other office cities, as the firm lists them",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "founded": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "aum_usd_m": {
+      "description": "Assets under management, US$ millions",
+      "type": "number",
+      "minimum": 0
+    },
+    "logo": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "pattern": "^logos\\/(startups|investors|archive)\\/[a-z0-9-]+\\.(svg|png)$"
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "retrieved": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      },
+      "required": [
+        "file",
+        "source_url",
+        "retrieved"
+      ],
+      "additionalProperties": false
+    },
+    "links": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "website": {
+          "type": "string",
+          "format": "uri"
+        },
+        "x": {
+          "type": "string",
+          "format": "uri"
+        },
+        "linkedin": {
+          "type": "string",
+          "format": "uri"
+        },
+        "github": {
+          "type": "string",
+          "format": "uri"
+        },
+        "youtube": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Key into this file's sources"
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "field_sources": {
+      "description": "Per-field sources written by data:merge",
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$",
+        "description": "Key into this file's sources"
+      }
+    },
+    "review": {
+      "default": [],
+      "description": "Notes for a maintainer (alt: values, doubts). Never shown on the site",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "thesis": {
+      "description": "Stated focus; the site also computes the actual mix from rounds",
+      "type": "object",
+      "properties": {
+        "stages": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Pre-seed",
+              "Seed",
+              "Series A",
+              "Series B",
+              "Series C",
+              "Series D",
+              "Series E",
+              "Series F",
+              "Series G",
+              "Series H",
+              "Series I",
+              "Series J",
+              "Series K",
+              "Growth",
+              "IPO",
+              "Debt",
+              "Grant",
+              "Other"
+            ]
+          }
+        },
+        "check_min_usd_m": {
+          "type": "number"
+        },
+        "check_max_usd_m": {
+          "type": "number"
+        },
+        "sweet_spot": {
+          "description": "Typical check as the firm states it, e.g. \"$1–3M at seed\"",
+          "type": "string"
+        },
+        "lead_style": {
+          "type": "string",
+          "enum": [
+            "leads",
+            "co-leads",
+            "follows",
+            "leads-or-follows"
+          ]
+        },
+        "categories": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          }
+        },
+        "sectors": {
+          "default": [],
+          "description": "Stated focus areas, lower-case, as the firm words them",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9 &+.-]+$"
+          }
+        },
+        "geography": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "Key into this file's sources"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        }
+      },
+      "required": [
+        "source",
+        "confidence"
+      ],
+      "additionalProperties": false
+    },
+    "pitch": {
+      "type": "object",
+      "properties": {
+        "how": {
+          "type": "string",
+          "minLength": 1,
+          "description": "How founders reach the firm, as its site says (form, email intro, warm intro only)"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "Key into this file's sources"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        }
+      },
+      "required": [
+        "how",
+        "source",
+        "confidence"
+      ],
+      "additionalProperties": false
+    },
+    "funds": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "vintage": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "size_usd_m": {
+            "type": "number"
+          },
+          "focus": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$",
+            "description": "Key into this file's sources"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "source",
+          "confidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "program": {
+      "description": "Accelerators and incubators: the standard deal",
+      "type": "object",
+      "properties": {
+        "terms": {
+          "type": "string",
+          "minLength": 1
+        },
+        "application_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "next_deadline": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "Key into this file's sources"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        }
+      },
+      "required": [
+        "terms",
+        "source",
+        "confidence"
+      ],
+      "additionalProperties": false
+    },
+    "programs": {
+      "default": [],
+      "description": "Programs the firm runs: accelerators, fellowships, scout programs, courses",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "accelerator",
+              "fellowship",
+              "scout",
+              "course",
+              "residency",
+              "grant",
+              "studio",
+              "other"
+            ]
+          },
+          "about": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "One plain sentence: who it is for and what it gives"
+          },
+          "terms": {
+            "description": "Money and equity as written, e.g. \"$500K for 7%\"; \"No investment\" when stated",
+            "type": "string"
+          },
+          "length": {
+            "type": "string"
+          },
+          "cohort": {
+            "type": "string"
+          },
+          "deadline": {
+            "description": "Next deadline or cadence as written (\"Rolling\", \"2027-02-10\")",
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$",
+            "description": "Key into this file's sources"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "kind",
+          "about",
+          "source",
+          "confidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "batches": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "start": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+          },
+          "end": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$",
+            "description": "Key into this file's sources"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "source",
+          "confidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "portfolio_url": {
+      "description": "The firm's own portfolio page",
+      "type": "string",
+      "format": "uri"
+    },
+    "reputation_tier": {
+      "description": "npm run data:firm-tiers. 1 = on a curated ranking (data/firm-rankings.yaml); 2 = led ≥3 or in ≥8 tracked rounds, or a sourced fund/AUM ≥ $100M; 3 = the rest",
+      "anyOf": [
+        {
+          "type": "number",
+          "const": 1
+        },
+        {
+          "type": "number",
+          "const": 2
+        },
+        {
+          "type": "number",
+          "const": 3
+        }
+      ]
+    },
+    "tier_reason": {
+      "description": "Why this tier: the ranking, or the computed counts",
+      "type": "string"
+    },
+    "tier_source": {
+      "description": "Tier 1: the ranking page in sources",
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "press": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "outlet": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "press",
+              "feature",
+              "podcast",
+              "video",
+              "talk",
+              "news"
+            ]
+          },
+          "retrieved": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "required": [
+          "date",
+          "title",
+          "url",
+          "type",
+          "retrieved"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "sources": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$",
+        "description": "Key into this file's sources"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "company",
+              "press",
+              "registry",
+              "database",
+              "ats",
+              "feed",
+              "manual"
+            ]
+          },
+          "published": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+          },
+          "retrieved": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "required": [
+          "url",
+          "title",
+          "kind",
+          "retrieved"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "archived_reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "archived_on": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "type",
+    "source",
+    "confidence",
+    "sources",
+    "archived_reason",
+    "archived_on"
+  ],
+  "additionalProperties": false
+}

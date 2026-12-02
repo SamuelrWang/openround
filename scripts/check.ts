@@ -15,6 +15,6 @@ console.log(`${store.startups.length} startups, ${store.investors.length} invest
 const archive = checkArchive();
 archive.errors.forEach((e) => console.error(`error ${formatIssue(e)}`));
 errors.push(...archive.errors);
-console.log(`archive: ${archive.counts.startups} startups, ${archive.counts.people} people (schema + sources only)`);
+console.log(`archive: ${archive.counts.startups} startups, ${archive.counts.people} people, ${archive.counts.investors} investors (schema + sources only)`);
 console.log(`${errors.length} errors, ${warnings.length} warnings`);
 process.exit(errors.length ? 1 : 0);
