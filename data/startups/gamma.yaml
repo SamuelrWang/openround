@@ -53,6 +53,9 @@ review:
   - "note: Titles for Noronha (Head of Product) and Fox (CTO) differ across profiles. (https://app.welcometothejungle.com/companies/Gamma)"
   - "note: PitchBook lists $91.5M; TechCrunch about $90M (https://pitchbook.com/profiles/company/483289-84)"
   - "note: gamma.app returned 403; no company LinkedIn/X URL found via search (https://gamma.app/about)"
+  - "note: Series B page (Pulse 2.0 amp) states $2.1B valuation without saying pre or post; recorded basis 'post' rests on Axios, not on this page; part of the round is secondary for early employees (size unstated) (https://pulse2.com/gamma-68-million-at-2-1-billion-valuation-raised-as-it-surpasses-100-million-in-arr/amp/)"
+  - "note: Series A re-sourced to SaaS News (was a Google News link); date moved from 2024-05-16 to 2024-05-15 per Accel's own post, which confirms Accel as lead (amount not stated there) (https://www.accel.com/news/our-series-a-in-gamma.md)"
+  - "note: no public source found for: x, linkedin, careers (gamma.app returned 403, raw HTML had no links) (2026-12-02 max-enrich)"
 field_sources:
   valuation_usd_m: pulse-2-0-2025-11
   founded: south-park-commons
@@ -89,17 +92,63 @@ rounds:
     source: pulse-2-0-2025-11
     confidence: medium
   - round: Series A
-    date: 2024-05-16
+    date: 2024-05-15
     amount_usd_m: 12
-    leads: []
-    investors: []
-    source: finsmes
+    leads:
+      - accel
+    investors:
+      - script-capital
+      - south-park-commons
+      - lorimer-ventures
+      - fellows-fund
+    source: saas-news-2024-05
     confidence: medium
+  - round: Seed
+    date: 2021-10-28
+    amount_usd_m: 7
+    leads:
+      - accel
+    investors:
+      - localglobe
+      - script-capital
+      - south-park-commons
+      - afore
+      - hustle-fund
+      - eric-yuan
+      - jeff-weiner
+    source: techcrunch
+    confidence: high
 programs:
   - program: south-park-commons
     source: south-park-commons
     confidence: high
+headcount:
+  - date: 2025-11-10
+    count: 50
+    source: siliconangle-2025-11
+    confidence: medium
+press:
+  - date: 2025-11-10
+    headline: AI-powered visual presentation platform Gamma raises $68M at $2.1B valuation
+    outlet: SiliconANGLE
+    url: https://siliconangle.com/?p=720273
+    type: news
+    retrieved: 2026-12-02
 sources:
+  saas-news-2024-05:
+    url: https://www.thesaasnews.com/news/gamma-raises-12-million-in-series-a/
+    title: Gamma raises $12 million in Series A
+    publisher: SaaS News
+    kind: press
+    published: 2024-05-15
+    retrieved: 2026-12-02
+  siliconangle-2025-11:
+    url: https://siliconangle.com/?p=720273
+    title: AI-powered visual presentation platform Gamma raises $68M at $2.1B valuation
+    publisher: SiliconANGLE
+    kind: press
+    published: 2025-11-10
+    retrieved: 2026-12-02
   gamma-app:
     url: https://gamma.app/
     title: Gamma — one-liner source

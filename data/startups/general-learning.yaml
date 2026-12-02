@@ -20,6 +20,7 @@ logo:
 total_raised_usd_m: 3.4
 links:
   website: https://www.generallearning.com/
+  linkedin: https://www.linkedin.com/company/study-dojo/
 last_verified: 2026-11-17
 source: ycombinator-com
 confidence: medium
@@ -33,7 +34,13 @@ review:
   - "note: Company site names RevisionDojo as one of its three brands, so the RevisionDojo raise is taken as General Learning's. Investors not seen. revisiondojo.com/fundraise held prompt-injection text; ignored. (https://www.generallearning.com/)"
   - "note: Round type and investors not stated on YC page; headline only. (https://www.ycombinator.com/companies/general-learning)"
   - "note: Seedtable lists 3.4M seed (2025-03, listed under General Learning); Neuronfeed dates announcement Nov 2024; Dealroom shows a 125k seed entry. No valuation disclosed. (https://seedtable.com/companies/general-learning/funding-rounds/seed-2025-03)"
+  - "note: Seed round relabelled from Other: Caplight lists it under brand RevisionDojo (one of three General Learning brands per YC page; YC headline dated 2025-03-14 'RevisionDojo raises $3.4M'); Caplight shows 13 investors total but only these 6 with the seed; total funding shown $3.9M vs round $3.4M (https://www.caplight.com/company/revisiondojo)"
+  - "note: investor CoreNest mapped to existing corenest-capital (CoreNest Capital)"
+  - "note: linkedin conflict: generallearning.com links company/study-dojo (recorded, company site) while the YC page links company/revision-dojo (https://www.ycombinator.com/companies/general-learning)"
+  - "note: no public source found for: lead, valuation (no opened page names a lead) (2026-12-02 max-enrich)"
+  - "note: no public source found for: x, careers page URL, press (2026-12-02 max-enrich)"
 field_sources:
+  links.linkedin: general-learning-site
   founded: ycombinator-com
   description: ycombinator-com
   hq: ycombinator-com
@@ -55,12 +62,18 @@ people:
     source: ycombinator-com
     confidence: medium
 rounds:
-  - round: Other
+  - round: Seed
     date: 2025-03-14
     amount_usd_m: 3.4
     leads: []
-    investors: []
-    source: ycombinator-com
+    investors:
+      - acacia-venture-capital-partners
+      - goodwater-capital
+      - corenest-capital
+      - orange-collective
+      - team-ignite-ventures
+      - amino-capital
+    source: caplight-revisiondojo
     confidence: medium
 programs:
   - program: y-combinator
@@ -80,6 +93,19 @@ sources:
     publisher: ycombinator.com
     kind: database
     retrieved: 2026-11-18
+  caplight-revisiondojo:
+    url: https://www.caplight.com/company/revisiondojo
+    title: RevisionDojo - Caplight
+    publisher: Caplight
+    kind: database
+    published: 2025-03-14
+    retrieved: 2026-12-02
+  general-learning-site:
+    url: https://www.generallearning.com/
+    title: General Learning
+    publisher: General Learning
+    kind: company
+    retrieved: 2026-12-02
   vcbacked:
     url: https://www.vcbacked.co/company/revision-dojo
     title: https://www.vcbacked.co/company/revision-dojo

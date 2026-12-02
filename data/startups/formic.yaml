@@ -24,6 +24,9 @@ total_raised_usd_m: 59.13
 links:
   website: https://formic.co
   careers: https://formic.co/careers
+  x: https://twitter.com/goformic
+  linkedin: https://www.linkedin.com/company/formic-technologies/
+  youtube: https://www.youtube.com/channel/UCLpUqmM1u58mKuH6K0c_iPw
 ats:
   type: greenhouse
   board: formic
@@ -32,8 +35,16 @@ source: k1
 confidence: high
 review:
   - "note: Totals conflict and likely predate the Oct 2026 $50M round: ZoomInfo $53.9M, CB Insights $159.5M over 7 rounds. Caplight estimates valuation $127.4M (estimate, not used). (https://www.zoominfo.com/financial/formic-technologies-inc/547311942)"
+  - "note: total_raised_usd_m 59.13 kept (Caplight): no opened page states a company total; Robot Report 2024 says $52M combined Series A; TNW 2026 Series B $50M includes S2G debt, split undisclosed (https://www.therobotreport.com/formic-brings-in-27-4m-to-expand-its-global-fleet-increase-support-network/)"
+  - "note: Series A 2022 page also states valuation above $100M without pre/post basis (not recorded) and access to >$100M debt capital separate from the Series A; same round confirmed by Robotics Tomorrow 2022-01-18 (https://roboticstomorrow.com/news/2022/01/18/formic-technologies-raises-265-million-series-a-led-by-lux-capital/18089)"
+  - "note: re-sourced Series A 2022 to Formic company page; old source automation.com did not state the month (https://www.automation.com/article/formic-technologies-raises-26-5-million-series-a)"
+  - "note: second Series A tranche $27.4M (2024-06-25) added; page says combined Series A totals $52M (https://www.therobotreport.com/formic-brings-in-27-4m-to-expand-its-global-fleet-increase-support-network/)"
+  - "note: no public source found for: headcount (2026-12-02 max-enrich)"
 field_sources:
   total_raised_usd_m: caplight
+  links.x: formic-site
+  links.linkedin: formic-site
+  links.youtube: formic-site
 people:
   - person: saman-farid
     role: Co-Founder, CEO
@@ -58,14 +69,61 @@ rounds:
     source: k1
     confidence: high
   - round: Series A
-    date: "2022"
+    date: 2024-06-25
+    amount_usd_m: 27.4
+    leads:
+      - blackhorn-ventures
+    investors:
+      - mitsubishi-hc-capital-america
+      - nec
+      - translink-capital
+      - alumni-ventures
+      - fj-labs
+      - lux-capital
+      - initialized-capital
+      - lorimer-ventures
+    source: robot-report-2024-06
+    confidence: high
+  - round: Series A
+    date: 2022-01-18
     amount_usd_m: 26.5
     leads:
       - lux-capital
-    investors: []
-    source: k3
-    confidence: medium
+    investors:
+      - initialized-capital
+      - correlation-ventures
+      - lorimer-ventures
+      - one-planet-vc
+    source: formic-series-a-2022
+    confidence: high
+press:
+  - date: 2026-10-23
+    headline: Formic raises $50M to bring general-purpose robots to US factories
+    outlet: The Next Web
+    url: https://thenextweb.com/news/formic-50m-series-b-general-purpose-factory-robots
+    type: news
+    retrieved: 2026-12-02
 sources:
+  robot-report-2024-06:
+    url: https://www.therobotreport.com/formic-brings-in-27-4m-to-expand-its-global-fleet-increase-support-network/
+    title: Formic brings in $27.4M to expand its global fleet, increase support network
+    publisher: The Robot Report
+    kind: press
+    published: 2024-06-25
+    retrieved: 2026-12-02
+  formic-series-a-2022:
+    url: https://formic.co/resources/articles/formics-series-a-raise
+    title: Formic's Series A raise
+    publisher: Formic
+    kind: company
+    published: 2022-01-18
+    retrieved: 2026-12-02
+  formic-site:
+    url: https://formic.co
+    title: Formic
+    publisher: Formic
+    kind: company
+    retrieved: 2026-12-02
   k1:
     url: https://thenextweb.com/news/formic-50m-series-b-general-purpose-factory-robots
     title: Formic raises $50M to bring general-purpose robots to US factories ($50M combines Series B equity and S2G debt; split undisclosed)

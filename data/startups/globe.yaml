@@ -21,6 +21,7 @@ logo:
 links:
   website: https://globe.exchange/
   x: https://twitter.com/globedx
+  youtube: https://www.youtube.com/c/GlobeOfficial
 last_verified: 2026-11-17
 source: ycombinator-com
 confidence: medium
@@ -33,11 +34,18 @@ review:
   - needs description
   - "note: YC page states founded 2018 (existing record says 2019 from batch year W19); YC page is direct source so 2018 preferred. Describes globe.exchange as cryptocurrency derivatives exchange, London, founders James West and Shaun Ng. No funding found. (https://www.ycombinator.com/companies/globe)"
   - "note: YC page states founded 2018; existing 2019 was from batch year. Using the direct 2018 value. (https://www.ycombinator.com/companies/globe)"
+  - "note: site mismatch: The Block 2020 seed article links globedx.com while the record website is globe.exchange (page footer 'Globe Derivative Trading'); identity matches on London, Y Combinator, derivatives exchange and X handle globedx; website not changed (https://globe.exchange/)"
+  - "note: Series 2021-04-28 $18M: Daily Hodl press release (sponsored) calls it a seed round led by 'major blockchain investors' (no named lead); Cointelegraph says $18M funds an upcoming Globe Derivatives Token sale and does not state the round type; investors listed as 'like' these so may be incomplete (https://dailyhodl.com/2021/04/28/derivatives-exchange-globedx-raises-18m-in-seed-round-led-by-blockchain-vcs)"
+  - "note: investors Draper Dragon Fund (mapped to existing draperdragon), Republic Crypto (republic-crypto) and Wave Financial (wave-financial) created as new files"
+  - "note: total_raised not stated by any page; Cointelegraph: two disclosed rounds sum to $21M (https://cointelegraph.com/news/tim-draper-backed-crypto-derivatives-exchange-raises-18m)"
+  - "note: no public source found for: valuation (2026-12-02 max-enrich)"
+  - "note: no public source found for: linkedin, careers (2026-12-02 max-enrich); homepage only links a Twitter follow intent for screen_name globedx and YouTube (https://globe.exchange/)"
 field_sources:
   founded: ycombinator-com
   description: ycombinator-com
   hq: ycombinator-com
   links.x: ycombinator-com
+  links.youtube: globe-exchange
 people:
   - person: james-west
     role: CEO
@@ -49,6 +57,32 @@ people:
     founder: true
     source: ycombinator-com
     confidence: medium
+rounds:
+  - round: Other
+    date: 2021-04-28
+    amount_usd_m: 18
+    leads: []
+    investors:
+      - y-combinator
+      - draperdragon
+      - okex
+      - pantera-capital
+      - republic-crypto
+      - cmt-digital
+      - wave-financial
+    source: cointelegraph-2021-04
+    confidence: medium
+  - round: Seed
+    date: 2020-11-20
+    amount_usd_m: 3
+    leads: []
+    investors:
+      - y-combinator
+      - pantera-capital
+      - draperdragon
+      - wavemaker-partners
+    source: the-block-2020-11
+    confidence: high
 programs:
   - program: y-combinator
     batch: W19
@@ -60,7 +94,34 @@ headcount:
     count: 20
     source: ycombinator-com
     confidence: high
+press:
+  - date: 2020-11-20
+    headline: Y Combinator, Pantera join $3 million seed round for new crypto derivatives exchange Globe
+    outlet: The Block
+    url: https://www.theblock.co/news/markets/2020-11-20-globe-crypto-derivatives-exchange-y-combinator-pantera-seed-round-85279
+    type: news
+    retrieved: 2026-12-02
 sources:
+  cointelegraph-2021-04:
+    url: https://cointelegraph.com/news/tim-draper-backed-crypto-derivatives-exchange-raises-18m
+    title: Tim Draper-backed crypto derivatives exchange raises $18M
+    publisher: Cointelegraph
+    kind: press
+    published: 2021-04-28
+    retrieved: 2026-12-02
+  the-block-2020-11:
+    url: https://www.theblock.co/news/markets/2020-11-20-globe-crypto-derivatives-exchange-y-combinator-pantera-seed-round-85279
+    title: Y Combinator, Pantera join $3 million seed round for new crypto derivatives exchange Globe
+    publisher: The Block
+    kind: press
+    published: 2020-11-20
+    retrieved: 2026-12-02
+  globe-exchange:
+    url: https://globe.exchange/
+    title: Globe
+    publisher: Globe
+    kind: company
+    retrieved: 2026-12-02
   ycombinator-com:
     url: https://www.ycombinator.com/companies/globe
     title: Globe — one-liner source
