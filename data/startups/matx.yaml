@@ -24,6 +24,7 @@ links:
   website: https://matx.com
   x: https://x.com/matxcomputing
   linkedin: https://www.linkedin.com/company/matxcomputing/
+  careers: https://matx.com/jobs
 ats:
   type: ashby
   board: matx
@@ -33,12 +34,17 @@ confidence: medium
 review:
   - "note: Implied post-money of Feb 2026 Series B per Sacra; Reuters reported talks at ~$4B. Multiples/Caplight still show ~$300M (Series A, stale). (https://multiples.vc/private-comps/matx)"
   - "note: StartupHub lists $620M, Multiples $625M. (https://multiples.vc/private-comps/matx)"
+  - "note: Series A amount removed: conflict, TechCrunch says approximately $80M per unnamed sources, Homebrew says $100+ Million led by Spark Capital, The AI Insider says $80M. (https://techcrunch.com/2024/11/22/ai-chip-startup-matx-founded-by-google-alums-raises-series-a-at-300m-valuation-sources-say)"
+  - "note: re-sourced Series B to TechCrunch (old source Silicon Valley Invest Club tear sheet is a database); Triatomic Capital and Harpoon Ventures from the old record are not named on the TechCrunch or The AI Insider pages, unconfirmed. (https://techcrunch.com/2026/02/24/nvidia-challenger-ai-chip-startup-matx-raised-500m/)"
+  - "note: Seed date 2023-12 per TechCrunch ('announced the previous December'), was 2023. (https://techcrunch.com/2024/11/22/ai-chip-startup-matx-founded-by-google-alums-raises-series-a-at-300m-valuation-sources-say)"
+  - "note: no public source found for: headcount (2026-12-02 max-enrich)"
   - "note: Homebrew describes it as $100+ million Series A led by Spark Capital; TechCrunch headline says $300M+ valuation. (https://homebrew.co/blog/2025/03/12/matx-raises-usd100-million-series-a-for-high-throughput-llm-chips)"
 field_sources:
   valuation_usd_m: s
   total_raised_usd_m: s
   links.x: matx
   links.linkedin: matx
+  links.careers: matx
 people:
   - person: reiner-pope
     role: Co-founder and CEO
@@ -62,24 +68,42 @@ rounds:
       - nfdg
       - triatomic-capital
       - harpoon-ventures
-    source: t
-    confidence: medium
+      - marvell-technology
+      - patrick-collison
+      - john-collison
+    source: techcrunch-2026-02
+    confidence: high
   - round: Series A
     date: 2024-11-22
-    leads: []
+    leads:
+      - spark-capital
     investors: []
-    source: the-ai-insider-2024-11
+    source: tc
     confidence: medium
-    amount_usd_m: 80
     valuation_usd_m: 300
     valuation_basis: post
   - round: Seed
-    date: "2023"
+    date: 2023-12
     amount_usd_m: 25
-    leads: []
+    leads:
+      - nat-friedman
+      - daniel-gross
     investors: []
-    source: s
+    source: tc
     confidence: medium
+press:
+  - date: 2026-02-24
+    headline: Nvidia challenger AI chip startup MatX raised $500M
+    outlet: TechCrunch
+    url: https://techcrunch.com/2026/02/24/nvidia-challenger-ai-chip-startup-matx-raised-500m/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2024-11-22
+    headline: AI chip startup MatX, founded by Google alums, raises Series A at $300M+ valuation, sources say
+    outlet: TechCrunch
+    url: https://techcrunch.com/2024/11/22/ai-chip-startup-matx-founded-by-google-alums-raises-series-a-at-300m-valuation-sources-say
+    type: news
+    retrieved: 2026-12-02
 sources:
   s:
     url: https://sacra.com/c/matx
@@ -113,3 +137,10 @@ sources:
     kind: press
     published: 2024-11-25
     retrieved: 2026-11-23
+  techcrunch-2026-02:
+    url: https://techcrunch.com/2026/02/24/nvidia-challenger-ai-chip-startup-matx-raised-500m/
+    title: Nvidia challenger AI chip startup MatX raised $500M
+    publisher: TechCrunch
+    kind: press
+    published: 2026-02-24
+    retrieved: 2026-12-02

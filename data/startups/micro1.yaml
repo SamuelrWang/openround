@@ -36,6 +36,10 @@ review:
   - "note: Forbes (via two people familiar) reports more than $100M at a $4B valuation; pre/post not stated so valuation left off the round; investors not named in snippet. Series label 'Series B' per secondary coverage (AI Weekly, Dealroom). (https://aiweekly.co/alerts/micro1-raises-100m-at-4b-valuation-8x-jump-from-500m-mark-in-september-2025)"
   - "note: Existing 2026-09-23 'Other' round in YAML is the same event; merge should dedupe."
   - "note: Round 'Other 2026-09-23' amount not found. Forbes-reported Series B is $100M+ at $4B (led by Dream Ventures per company); a separate ~$25M employee tender offer was reported, not a funding round. (https://digg.com/ai/uh2s45dp)"
+  - "note: Duplicate rounds 'Other 2026-09-23' and 'Series B 2026-09-23' (both Forbes AU) were the same round; kept Series B, removed Other. The company post dated 2026-10-12 says the Series B was priced at a $4B valuation, names Dream Ventures as lead and Microsoft, Javelin, Flybridge, G Squared, Up Partners, LG as investors (investors added from that post; round source stays Forbes); round size and pre/post basis not stated there, so the round-level valuation (4000, post) was removed; top-level valuation kept. (https://www.micro1.ai/blog/q3)"
+  - "note: Same post lists Igor Babuschkin, Guodong Zhang, Andy Fang and Jerry Tworek as investors but the page does not say they invested in this round; not added. TechCrunch 2025-09 page says the Series A 'values the company at $500 million' without pre/post (existing post basis unchanged). (https://www.micro1.ai/blog/q3)"
+  - "note: no public source found for: total_raised, exact Series B amount (all pages say 'more than $100 million'), headcount (2026-12-02 max-enrich)"
+  - "note: Founder flag for Ali Ansari kept true (company forum page lists Founder and CEO); TechCrunch page says CEO only. (https://www.micro1.ai/forum/ali-ansari-micro1-ceo-on-ai-hiring-global-talent-vetting)"
 field_sources:
   valuation_usd_m: forbes-australia-2026-09
   description: micro1-ai
@@ -52,19 +56,18 @@ people:
     source: micro1
     confidence: high
 rounds:
-  - round: Other
-    date: 2026-09-23
-    valuation_usd_m: 4000
-    valuation_basis: post
-    leads: []
-    investors: []
-    source: forbes-australia-2026-09
-    confidence: medium
   - round: Series B
     date: 2026-09-23
     amount_usd_m: 100
-    leads: []
-    investors: []
+    leads:
+      - dream-ventures
+    investors:
+      - microsoft
+      - javelin
+      - flybridge
+      - g-squared
+      - up-partners
+      - lg
     source: forbes-australia-2026-09
     confidence: medium
   - round: Series A
@@ -77,6 +80,19 @@ rounds:
     investors: []
     source: techcrunch-2025-09
     confidence: medium
+press:
+  - date: 2025-09-12
+    headline: Micro1, a competitor to Scale AI, raises funds at $500M valuation
+    outlet: TechCrunch
+    url: https://techcrunch.com/2025/09/12/micro1-a-competitor-to-scale-ai-raises-funds-at-500m-valuation/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-09-12
+    headline: micro1 raises $35M to build the AI platform for human intelligence
+    outlet: micro1
+    url: https://www.micro1.ai/series-a
+    type: press
+    retrieved: 2026-12-02
 sources:
   micro1-ai:
     url: https://www.micro1.ai/

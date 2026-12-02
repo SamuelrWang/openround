@@ -22,6 +22,8 @@ total_raised_usd_m: 90
 links:
   website: https://www.marqvision.com/
   linkedin: https://www.linkedin.com/company/marqvision
+  x: https://twitter.com/MarqVision
+  careers: https://jobs.gem.com/marqvision
 ats:
   type: greenhouse
   board: marqvision
@@ -40,12 +42,16 @@ review:
   - "note: YC page states founded 2020; record has 2021 from the YC batch year. Direct year 2020 is the better value. (https://www.ycombinator.com/companies/marqvision)"
   - "alt: hq = Los Angeles (https://www.ycombinator.com/companies/marqvision)"
   - "note: CB Insights $92.33M, ZoomInfo $89M, Startupintros $94M. Series B lead disputed (Peak XV per Built In vs Salesforce Ventures per ZoomInfo). Valuation only estimated by third parties. (https://www.cbinsights.com/company/marqvision/financials)"
+  - "note: re-sourced: 'Other 2025-09' and 'Other 2022-08' relabelled Series B and Series A (old source YC page did not state the rounds). Series B lead Peak XV per TechCrunch; company post lists Peak XV, HSG, Salesforce Ventures, Coral Capital with no lead label. Series A lead not stated. (https://techcrunch.com/2025/09/15/harvard-law-to-ai-marqvision-lands-48m-to-combat-brand-abuse)"
+  - "note: Seed 2021-09 $5M (SoftBank Ventures Asia) cites YC page, not re-verified. A late-2024 Series A extension seen only in search snippets (Seedtable, Finsmes), pages returned 403, not added. (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   hq: y-combinator
   description: y-combinator
   links.linkedin: y-combinator
-  total_raised_usd_m: built-in-la
+  total_raised_usd_m: marqvision-series-b-blog
+  links.x: marqvision-com
+  links.careers: marqvision-com
 people:
   - person: mark-lee
     role: Founder and CEO
@@ -53,20 +59,33 @@ people:
     source: y-combinator
     confidence: medium
 rounds:
-  - round: Other
-    date: 2025-09
+  - round: Series B
+    date: 2025-09-15
     amount_usd_m: 48
-    leads: []
-    investors: []
-    source: y-combinator
-    confidence: medium
-  - round: Other
-    date: 2022-08
+    leads:
+      - peak-xv-partners
+    investors:
+      - salesforce-ventures
+      - hsg
+      - coral-capital
+      - michael-seibel
+      - y-combinator
+      - altos-ventures
+      - atinum-investment
+    source: techcrunch-2025-09
+    confidence: high
+  - round: Series A
+    date: 2022-08-02
     amount_usd_m: 20
     leads: []
-    investors: []
-    source: y-combinator
-    confidence: medium
+    investors:
+      - dst-global-partners
+      - atinum-investment
+      - softbank-ventures
+      - bass-investment
+      - y-combinator
+    source: the-block-2022-08
+    confidence: high
   - round: Seed
     date: 2021-09
     amount_usd_m: 5
@@ -86,7 +105,41 @@ headcount:
     count: 200
     source: y-combinator
     confidence: high
+press:
+  - date: 2025-09-15
+    headline: "Harvard Law to AI: MarqVision lands $48M to combat brand abuse"
+    outlet: TechCrunch
+    url: https://techcrunch.com/2025/09/15/harvard-law-to-ai-marqvision-lands-48m-to-combat-brand-abuse
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-09-15
+    headline: MarqVision Raises $48M in Series B Funding to Power the New Era of Brand Protection
+    outlet: MarqVision
+    url: https://www.marqvision.com/blog/marqvision-series-b-funding
+    type: press
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2025-09:
+    url: https://techcrunch.com/2025/09/15/harvard-law-to-ai-marqvision-lands-48m-to-combat-brand-abuse
+    title: "Harvard Law to AI: MarqVision lands $48M to combat brand abuse"
+    publisher: TechCrunch
+    kind: press
+    published: 2025-09-15
+    retrieved: 2026-12-02
+  the-block-2022-08:
+    url: https://www.theblock.co/amp/post/160955/nft-counterfeit-detector-marqvision-raises-20-million-in-series-a-funding
+    title: NFT counterfeit detector MarqVision raises $20 million in Series A funding
+    publisher: The Block
+    kind: press
+    published: 2022-08-02
+    retrieved: 2026-12-02
+  marqvision-series-b-blog:
+    url: https://www.marqvision.com/blog/marqvision-series-b-funding
+    title: MarqVision Raises $48M in Series B Funding to Power the New Era of Brand Protection
+    publisher: MarqVision
+    kind: company
+    published: 2025-09-15
+    retrieved: 2026-12-02
   marqvision-com:
     url: https://www.marqvision.com/
     title: MarqVision — one-liner source
