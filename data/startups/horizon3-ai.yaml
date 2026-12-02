@@ -14,6 +14,7 @@ founded: 2019
 hq: San Francisco
 stage: Series D+
 status: active
+valuation_usd_m: 2000
 total_raised_usd_m: 178.5
 links:
   website: https://horizon3.ai
@@ -30,7 +31,11 @@ source: rd
 confidence: medium
 review:
   - "note: no public source found for: headcount (no page states employee count). Leadership page lists CFO Holly Grey as deceased in June 2026; not staged. (2026-12-02 max-enrich)"
+  - "note: Series E valuation pre/post not stated by page, so no round valuation_basis and round valuation omitted (company valuation_usd_m 2000 = 'more than $2 billion'). (https://www.securityweek.com/horizon3-raises-250-million-to-fund-continuing-growth/) (2026-12-02 max-enrich)"
+  - "note: Series D valuation $650M comes from Help Net Security's Series E article, basis not stated, so not recorded on the round; TechCrunch (2025-05-28) reported above $750M, unconfirmed pre/post, page not opened. (https://www.helpnetsecurity.com/2026/08/03/horizon3-ai-250-million-funding/) (2026-12-02 max-enrich)"
+  - "note: total_raised_usd_m 178.5 is the post-Series D figure; no page opened states a total after the Series E. (2026-12-02 max-enrich)"
 field_sources:
+  valuation_usd_m: helpnetsecurity-2026-08
   hq: securityweek-2026-12
   links.x: horizon3-ai-2026-12
   links.linkedin: horizon3-ai-2026-12
@@ -79,6 +84,27 @@ people:
     source: horizon3-ai-2026-12-2
     confidence: high
 rounds:
+  - round: Series E
+    date: 2026-08-03
+    amount_usd_m: 250
+    leads:
+      - nightdragon
+      - nea
+    investors:
+      - acrew-capital
+      - blue-cloud-ventures
+      - edbi
+      - demeter-group
+      - psg-equity
+      - saic
+      - sapphire-ventures
+      - craft-ventures
+      - prosperity7-ventures
+      - qualcomm-ventures
+      - ridge-ventures
+      - signalfire
+    source: helpnetsecurity-2026-08
+    confidence: medium
   - round: Series D
     date: 2025-06-10
     amount_usd_m: 100
@@ -98,6 +124,13 @@ press:
     type: news
     retrieved: 2026-12-02
 sources:
+  helpnetsecurity-2026-08:
+    url: https://www.helpnetsecurity.com/2026/08/03/horizon3-ai-250-million-funding/
+    title: Horizon3.ai hits $2 billion valuation in $250 million funding round
+    publisher: Help Net Security
+    kind: press
+    published: 2026-08-03
+    retrieved: 2026-12-02
   rd:
     url: https://www.businesswire.com/news/home/20250610254822/en
     title: Horizon3.ai Raises $100M to Cement Leadership in Autonomous Security
