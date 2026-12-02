@@ -35,6 +35,10 @@ review:
   - "note: Calcalist and Wikipedia name three co-founders (Dean Leitersdorf, Moshe Shalev, Orian Leitersdorf); Globes names two. The Decart about page names no people. (https://www.calcalistech.com/ctechnews/article/g0mtcg4mi)"
   - "note: Series C: Decart page dates the $300M round 2026-05-18, recorded date 2026-05-19 (Globes). Company page states no valuation or Series label; Globes states $4B. (https://decart.ai/publications/decart-raises-300m-tech-leaders-back-the-company-as-both-customers-and-investors)"
   - "note: HQ sources differ: Wikipedia says Tel Aviv with offices in San Francisco and New York; Times of Israel reportedly says San Francisco; Decart about page says team across Tel Aviv, New York and San Francisco. (https://en.wikipedia.org/wiki/Decart)"
+  - "note: removed Series B valuation 3100 (basis post): Fortune says only 'valuing the company at $3.1 billion', no pre/post stated. (https://fortune.com/2025/08/07/exclusive-decart-raises-100-million-at-a-3-1-billion-valuation-chasing-the-future-of-real-time-creative-ai/) (2026-12-02 max-enrich)"
+  - "note: Series C: Decart page names Nintendo family as individual investors and states 'over $450 million' total. (https://decart.ai/publications/decart-raises-300m-tech-leaders-back-the-company-as-both-customers-and-investors) (2026-12-02 max-enrich)"
+  - "note: Seed re-dated 2024-10-31 and Sequoia Capital set as lead per Calcalist; TechCrunch says seed valued company at just over $100M, no pre/post. Oren Zeev (Zeev Ventures) participated. (https://techcrunch.com/2024/12/19/decart-adds-another-32m-at-a-500m-valuation) (2026-12-02 max-enrich)"
+  - "note: no public source found for: careers (2026-12-02 max-enrich)"
 field_sources:
   links.x: decart
   links.linkedin: decart
@@ -80,8 +84,6 @@ rounds:
   - round: Series B
     date: 2025-08-07
     amount_usd_m: 100
-    valuation_usd_m: 3100
-    valuation_basis: post
     leads: []
     investors:
       - sequoia-capital
@@ -101,15 +103,64 @@ rounds:
     source: techcrunch-2024-12
     confidence: high
   - round: Seed
-    date: "2024"
+    date: 2024-10-31
     amount_usd_m: 21
-    leads: []
-    investors:
+    leads:
       - sequoia-capital
+    investors:
       - zeev-ventures
-    source: techcrunch-2024-12
+    source: calcalist-2024-10
+    confidence: high
+headcount:
+  - date: 2024-12-19
+    count: 35
+    source: calcalist-2024-12
     confidence: medium
+  - date: 2025-08-07
+    count: 60
+    source: globes-2025-08
+    confidence: medium
+press:
+  - date: 2026-05-19
+    headline: "Israeli startup Decart raises $300 million in funding round backed by NVIDIA and Amazon"
+    outlet: Israel National News
+    url: https://www.israelnationalnews.com/flashes/685844
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-08-07
+    headline: "Israeli AI co Decart raises $100m at $3.1b valuation"
+    outlet: Globes
+    url: https://en.globes.co.il/en/article-israeli-ai-co-decart-raises-100m-at-31b-valuation-1001518392
+    type: news
+    retrieved: 2026-12-02
+  - date: 2024-12-19
+    headline: "Decart raises $32M in second funding round in two months, aims to rival OpenAI and Anthropic"
+    outlet: Calcalist
+    url: https://www.calcalistech.com/ctechnews/article/rk9xjngr1x
+    type: news
+    retrieved: 2026-12-02
 sources:
+  calcalist-2024-10:
+    url: https://www.calcalistech.com/ctechnews/article/rj6ocgbb1x
+    title: Sequoia-backed Decart raises $21M in Seed funding to pioneer scalable, cost-efficient GenAI
+    publisher: Calcalist
+    kind: press
+    published: 2024-10-31
+    retrieved: 2026-12-02
+  calcalist-2024-12:
+    url: https://www.calcalistech.com/ctechnews/article/rk9xjngr1x
+    title: Decart raises $32M in second funding round in two months, aims to rival OpenAI and Anthropic
+    publisher: Calcalist
+    kind: press
+    published: 2024-12-19
+    retrieved: 2026-12-02
+  globes-2025-08:
+    url: https://en.globes.co.il/en/article-israeli-ai-co-decart-raises-100m-at-31b-valuation-1001518392
+    title: Israeli AI co Decart raises $100m at $3.1b valuation
+    publisher: Globes
+    kind: press
+    published: 2025-08-07
+    retrieved: 2026-12-02
   wikipedia-decart:
     url: https://en.wikipedia.org/wiki/Decart
     title: Decart
