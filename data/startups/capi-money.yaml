@@ -38,6 +38,9 @@ review:
   - "note: Series A investors per StartupRise: Creandum lead; Janngo.africa, Y Combinator, Firstminute Capital, 4Cities, The Raba Partnership, Kara Investments, Algorithmic Strategies, Rebel Fund, Pioneer Fund, and Maiora (left off, ambiguous with maiora-capital / maiora-rebel-ventures). (https://startuprise.co.uk/capi-money-secures-e17-2-mn-series-a-funding/)"
   - "note: EU-Startups headline gives EUR 17.2M for same date; USD figure used. Africa Private Equity News 2025-02-24 labels it Series A. (https://news.google.com/rss/search?q=Capi+Money+raised+funding)"
   - "note: Company homepage says it raised a $14.5M Series A led by Creandum in April 2025; press gives EUR 17.2M / $17.9M for Feb 2025 (Launch Base Africa). Possible equity vs total mismatch; no valuation or total raised stated anywhere found. (https://capimoney.com/)"
+  - "conflict: Series A amount: Launch Base Africa gives EUR17.2M ($17.9M) on 2025-02-18 (used); company homepage says $14.5M Series A led by Creandum in April 2025. No total raised or valuation stated anywhere opened. (https://launchbaseafrica.com/?p=6149)"
+  - "note: Series A re-dated 2025-02-18 and re-sourced to Launch Base Africa (was 2025-02-19, StartupRise). (https://launchbaseafrica.com/?p=6149)"
+  - "note: no public source found for: x (company); Ashby careers link on the site returned 404 to curl, not recorded (2026-12-02 max-enrich)"
 field_sources:
   founded: capimoney-com
   description: y-combinator
@@ -56,7 +59,8 @@ people:
     confidence: medium
 rounds:
   - round: Series A
-    date: 2025-02-19
+    date: 2025-02-18
+    amount_usd_m: 17.9
     leads:
       - creandum
     investors:
@@ -69,7 +73,7 @@ rounds:
       - algorithmic-strategies
       - rebel-fund
       - pioneer-fund
-    source: startuprise-2025-02
+    source: launchbase-2025-02
     confidence: medium
 programs:
   - program: y-combinator
@@ -78,11 +82,46 @@ programs:
     source: y-combinator
     confidence: high
 headcount:
+  - date: 2025-02-18
+    count: 13
+    source: launchbase-2025-02-article
+    confidence: medium
   - date: 2026-11-18
     count: 40
     source: y-combinator
     confidence: high
+  - date: 2026-12-02
+    count: 40
+    source: y-combinator
+    confidence: medium
+press:
+  - date: 2025-02-18
+    headline: "Capi Money Raises $17.9M to Help African Importers Settle Invoices in 48 Hours"
+    outlet: Launchbase Africa
+    url: https://launchbaseafrica.com/2025/02/18/capi-money-raises-17-9m-to-help-african-importers-settle-invoices-in-48-hours/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2023-08-09
+    headline: "Capi Money - International payments for importers in Africa"
+    outlet: Y Combinator
+    url: https://www.ycombinator.com/launches/JEX-capi-money-international-payments-for-importers-in-africa
+    type: press
+    retrieved: 2026-12-02
 sources:
+  launchbase-2025-02:
+    url: "https://launchbaseafrica.com/?p=6149"
+    title: Capi Money secures EUR17.2 million Series A
+    publisher: Launch Base Africa
+    kind: press
+    published: 2025-02-18
+    retrieved: 2026-12-02
+  launchbase-2025-02-article:
+    url: https://launchbaseafrica.com/2025/02/18/capi-money-raises-17-9m-to-help-african-importers-settle-invoices-in-48-hours/
+    title: Capi Money Raises $17.9M to Help African Importers Settle Invoices in 48 Hours
+    publisher: Launchbase Africa
+    kind: press
+    published: 2025-02-18
+    retrieved: 2026-12-02
   capimoney-com:
     url: https://capimoney.com/
     title: Capi Money — one-liner source

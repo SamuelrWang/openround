@@ -33,6 +33,8 @@ review:
   - "note: Nothing new verified; Google News headlines do not name founders. (https://news.google.com/rss/search?q=Cambridge+Aerospace+Skyhammer+founder)"
   - "note: Steven Barrett is called co-founder and CEO by Tectonic Defense; existing record has founder:false. (https://www.tectonicdefense.com/cambridge-aerospace-emerges-from-the-shadows/)"
   - "note: Search snippet: round takes total to more than $630mn per CEO Steven Barrett; others say $636M. The Robot Report says $1.8B, treated as outlier. (https://www.therobotreport.com/defense-drone-developer-cambridge-aerospace-raises-300m/)"
+  - "note: Series B leads (Elad Gil & Co., Spark Capital) and investors from Nordic9; Series B valuation $1.3B stated without pre/post, so not recorded. TNW (Aug 2026) confirms the $200M April Series B at $1.3B, no leads named. (https://nordic9.com/news/cambridge-aerospace-raised-200m-series-b-at-1/)"
+  - "note: no public source found for: x, linkedin, careers (2026-12-02 max-enrich)"
 field_sources:
   total_raised_usd_m: t
 people:
@@ -69,13 +71,58 @@ rounds:
     source: t
     confidence: medium
   - round: Series B
-    date: 2026-04
+    date: 2026-04-01
     amount_usd_m: 200
-    leads: []
-    investors: []
-    source: t
+    leads:
+      - elad-gil-2
+      - spark-capital
+    investors:
+      - lux-capital
+      - neverlift
+      - accel
+      - lakestar
+      - ora-global
+    source: nordic9-2026-04
     confidence: medium
+headcount:
+  - date: 2026-04-13
+    count: 125
+    source: the-register-2026-04
+    confidence: medium
+press:
+  - date: 2026-08-10
+    headline: "Cambridge Aerospace raised $300M at a $3.4B valuation. The UK drone interceptor maker is less than two years old."
+    outlet: The Next Web
+    url: https://thenextweb.com/news/cambridge-aerospace-300m-series-c-skyhammer-air-defence
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-04-13
+    headline: "UK startup to supply drone interceptors for Britain, allies"
+    outlet: The Register
+    url: https://www.theregister.com/2026/04/13/cambridge_aerospace_skyhammer_interceptor/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-04-10
+    headline: "UK start-up to supply interceptor missiles to UK military and Gulf partners"
+    outlet: GOV.UK
+    url: https://www.gov.uk/government/news/uk-start-up-to-supply-interceptor-missiles-to-uk-military-and-gulf-partners
+    type: news
+    retrieved: 2026-12-02
 sources:
+  nordic9-2026-04:
+    url: https://nordic9.com/news/cambridge-aerospace-raised-200m-series-b-at-1/
+    title: Cambridge Aerospace raised $200m series B at $1.3b, led by Elad Gil & Co. and Spark Capital
+    publisher: Nordic9
+    kind: press
+    published: 2026-04-01
+    retrieved: 2026-12-02
+  the-register-2026-04:
+    url: https://www.theregister.com/2026/04/13/cambridge_aerospace_skyhammer_interceptor/
+    title: UK startup to supply drone interceptors for Britain, allies
+    publisher: The Register
+    kind: press
+    published: 2026-04-13
+    retrieved: 2026-12-02
   t:
     url: https://tech.eu/2026/08/10/cambridge-aerospaces-valuation-leaps-to-34bn-as-raised-300m/
     title: Cambridge Aerospace's valuation leaps to $3.4BN as it raises $300M

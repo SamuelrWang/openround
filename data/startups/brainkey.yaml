@@ -21,6 +21,8 @@ logo:
 total_raised_usd_m: 0.15
 links:
   website: https://www.brainkey.ai/
+  x: https://twitter.com/BrainkeyAI
+  linkedin: https://www.linkedin.com/company/brainkeyai/
 last_verified: 2026-11-17
 source: brainkey-ai
 confidence: high
@@ -34,7 +36,13 @@ review:
   - "note: YC page says founded 2018 (record 2019 from batch). No funding found. (https://www.ycombinator.com/companies/brainkey)"
   - "note: Craft lists 200K, Caplight 350K (last round convertible debt Dec 2021). (https://www.caplight.com/company/brainkey)"
   - "note: Homepage text mentions X and LinkedIn links in footer but exact URLs not retrievable. (https://www.brainkey.ai/)"
+  - "alt: total_raised_usd_m = 0.35 (https://www.caplight.com/company/brainkey)"
+  - "note: Total conflict: Caplight $350K, CB Insights $150K (kept), Craft $200K; Caplight lists rounds (pre-seed 2018-08 $200K, seed 2019-03 $150K, convertible debt 2021-12 undisclosed). Seedtable investors Divergent and Human Longevity are not on Caplight; seedtable page returned 403. (https://www.caplight.com/company/brainkey)"
+  - "note: Seed round re-sourced to Caplight (date 2019-03-19, $0.15M, Y Combinator lead); earlier source Seedtable. (https://www.caplight.com/company/brainkey)"
+  - "note: no press url opened successfully (AuntMinnie 2020 article blocked 403; BBC items listed by YC not confirmed to be about BrainKey) (2026-12-02 max-enrich)"
 field_sources:
+  links.x: y-combinator
+  links.linkedin: y-combinator
   founded: y-combinator
   description: y-combinator
   hq: y-combinator
@@ -46,16 +54,39 @@ people:
     source: y-combinator
     confidence: medium
 rounds:
+  - round: Debt
+    date: 2021-12-01
+    leads:
+      - longevitytech-fund
+    investors: []
+    source: caplight-brainkey
+    confidence: medium
   - round: Seed
-    date: 2019-03
-    leads: []
-    investors:
+    date: 2019-03-19
+    amount_usd_m: 0.15
+    leads:
       - y-combinator
+    investors:
       - divergent-investments
       - human-longevity
       - soma-capital
       - joyance-partners
-    source: seedtable
+      - longevitytech-fund
+      - amino-capital
+      - social-starts
+    source: caplight-brainkey
+    confidence: medium
+  - round: Pre-seed
+    date: 2018-08
+    amount_usd_m: 0.2
+    leads: []
+    investors:
+      - longevitytech-fund
+      - amino-capital
+      - joyance-partners
+      - soma-capital
+      - social-starts
+    source: caplight-brainkey
     confidence: medium
 programs:
   - program: y-combinator
@@ -68,7 +99,17 @@ headcount:
     count: 20
     source: y-combinator
     confidence: high
+  - date: 2026-12-02
+    count: 20
+    source: y-combinator
+    confidence: medium
 sources:
+  caplight-brainkey:
+    url: https://www.caplight.com/company/brainkey
+    title: BrainKey - Caplight
+    publisher: Caplight
+    kind: database
+    retrieved: 2026-12-02
   brainkey-ai:
     url: https://www.brainkey.ai/
     title: BrainKey — one-liner source
