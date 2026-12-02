@@ -43,6 +43,8 @@ review:
   - "note: YC news links describe the company as Barcelona-based (https://www.ycombinator.com/companies/payflow)"
   - "note: Company site states EUR 26M equity and EUR 27M debt raised in total (no USD figure, not recorded). Oct 2025 round: EUR 2M from Wille Finance (EUR only). Sep 2023 BBVA Spark debt and 2024 round dates in existing file not confirmed. (https://www.payflow.es/)"
   - "note: Headline gives about US$11M; Spanish press states EUR 10M (7M primary, 3M secondary) led by Cusp Capital. (https://forbes.es/economia/726870/la-fintech-payflow-cierra-una-ronda-de-10-millones-de-euros-liderada-por-cusp-capital/)"
+  - "note: All four recorded round sources opened and describe the rounds; pages give EUR only, no USD, so no amounts recorded: 2025-10 extension EUR 2M, 2025-06 EUR 10M (Cusp lead; 7M primary, 3M secondary), 2024-07 EUR 6M, 2023-09 debt up to EUR 20M (BBVA Spark). Forbes Espana 2025-10 states total EUR 26M equity plus over EUR 30M debt (2025-06 page said EUR 24M equity + 27M debt). No valuation. (https://forbes.es/economia/812677/payflow-amplia-una-ronda-con-dos-millones-de-euros-para-dar-entrada-a-wille-finance/)"
+  - "note: BBVA page date shown as 'Act. 21 sep 2023' (may be an update date); headcount 70 is 'over 70 employees' at that date. no public source found for: careers (payflow.es shows no careers link) (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -105,7 +107,31 @@ headcount:
     count: 50
     source: y-combinator
     confidence: high
+  - date: 2023-09-21
+    count: 70
+    source: bbva-2023-09
+    confidence: medium
+press:
+  - date: 2025-06-02
+    headline: La fintech Payflow cierra una ronda de 10 millones de euros liderada por Cusp Capital
+    outlet: Forbes España
+    url: https://forbes.es/economia/726870/la-fintech-payflow-cierra-una-ronda-de-10-millones-de-euros-liderada-por-cusp-capital/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2023-09-21
+    headline: BBVA Spark y Payflow cierran un acuerdo de financiación de hasta 20 millones para impulsar su crecimiento internacional
+    outlet: BBVA
+    url: https://www.bbva.com/es/innovacion/bbva-spark-y-payflow-cierran-un-acuerdo-de-financiacion-de-hasta-20-millones-para-impulsar-su-crecimiento-internacional/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  bbva-2023-09:
+    url: https://www.bbva.com/es/innovacion/bbva-spark-y-payflow-cierran-un-acuerdo-de-financiacion-de-hasta-20-millones-para-impulsar-su-crecimiento-internacional/
+    title: BBVA Spark y Payflow cierran un acuerdo de financiación de hasta 20 millones para impulsar su crecimiento internacional
+    publisher: BBVA
+    kind: press
+    published: 2023-09-21
+    retrieved: 2026-12-02
   payflow-es:
     url: https://www.payflow.es/
     title: Payflow — one-liner source

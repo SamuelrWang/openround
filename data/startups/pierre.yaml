@@ -37,6 +37,9 @@ review:
   - "note: Series A rests on database (EveryDev) only; also Sacra page (opened) lists no rounds. Search snippets show $22M vs $23M totals. (https://sacra.com/c/pierre/)"
   - "note: YC page lists a news item dated Nov 4, 2026: 'Exclusive: OpenAI targets Microsoft's GitHub with deal for startup' (Axios). Company site does not state an acquisition; status not recorded, check ownership. (https://www.axios.com/2026/11/04/openai-pierre-computer-github)"
   - "note: Single aggregator; OpenAI announced acquisition 2026-11-04, price undisclosed (https://siliconangle.com/2026-11-04/openai-to-acquire-developer-tooling-startup-pierre-computer/)"
+  - "note: re-sourced Series A: old source everydev.ai is an aggregator; company page names CRV and 01A as Series A investors but does not say 'led', so leads emptied and both moved to investors. (https://code.storage/changelog/funding)"
+  - "note: KuCoin news page dated 2026-11-07 says OpenAI agreed to buy Pierre, citing an X post; not a primary page, only a review item, status unchanged. Pierre site has no funding page. (https://www.kucoin.com/news/insight/OPENAI/6aeed300abae5e0007c54f28)"
+  - "note: no public source found for: linkedin, careers, headcount (pierre.computer and code.storage list no such links) (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   status: startuphub-ai-2026-11
@@ -59,19 +62,33 @@ rounds:
   - round: Series A
     date: 2025-11-12
     amount_usd_m: 22
-    leads:
+    leads: []
+    investors:
       - crv
       - 01-advisors
-    investors: []
-    source: everydev
-    confidence: medium
+    source: pierre-funding-page
+    confidence: high
 programs:
   - program: y-combinator
     batch: W23
     year: 2023
     source: y-combinator
     confidence: high
+press:
+  - date: 2025-10-14
+    headline: Introducing Code.Storage
+    outlet: Pierre Computer Company
+    url: https://code.storage/changelog/introducing-code-storage
+    type: press
+    retrieved: 2026-12-02
 sources:
+  pierre-funding-page:
+    url: https://code.storage/changelog/funding
+    title: Pierre raises $22M
+    publisher: Pierre (Code Storage)
+    kind: company
+    published: 2025-11-12
+    retrieved: 2026-12-02
   pierre-computer:
     url: https://pierre.computer/
     title: Pierre — one-liner source

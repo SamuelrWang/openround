@@ -22,6 +22,8 @@ total_raised_usd_m: 65
 links:
   website: https://oxio.com/
   linkedin: https://www.linkedin.com/company/oxiocorp/
+  careers: https://oxio.com/join-the-team/
+  youtube: https://www.youtube.com/channel/UC4VCCHn-2Ekzz1ISmt6PmQQ
 last_verified: 2026-11-17
 source: oxio-com
 confidence: high
@@ -40,9 +42,13 @@ review:
   - "alt: nicolas-girard founder = false (old source: Google News search); TelecomTV 2022-03-18 and CoinDesk 2020-11-17 call him co-founder and CEO, so founder = true."
   - "note: Dealroom: after the Cogeco deal the original entity shifted to licensing its TaaS platform. (https://app.dealroom.co/companies/oxio_1)"
   - "note: CB Insights $57.96M; ZoomInfo $71.6M. (https://www.cbinsights.com/company/oxio/financials)"
+  - "note: re-sourced Series B: old TelecomTV URL returns 404; CoinDesk 2022-03-16 lists Multicoin, monashees, Atlantico and FinTech Collective among the Series B investors (earlier review moved them out). Series A 2020-11-17 $12M led by monashees and Atlantico verified; no valuation. (https://www.coindesk.com/business/2022/03/16/oxio-raises-40m-to-bring-tokenized-telco-model-to-us-and-brazil/)"
+  - "note: no public source found for: x (not linked on oxio.com), headcount; businesswire release returned 403 (2026-12-02 max-enrich)"
 field_sources:
   description: oxio-com
   links.linkedin: oxio-com
+  links.careers: oxio-com
+  links.youtube: oxio-com
   founded: cb-insights
   hq: cb-insights
   total_raised_usd_m: oxio
@@ -67,8 +73,12 @@ rounds:
       - digital-currency-group
       - ascendvc
       - leyden
-    source: telecomtv-2022-03
-    confidence: medium
+      - multicoin-capital
+      - monashees
+      - atlantico-capital
+      - fintech-collective
+    source: coindesk-2022-03
+    confidence: high
   - round: Series A
     date: 2020-11-17
     amount_usd_m: 12
@@ -80,7 +90,21 @@ rounds:
       - multicoin-capital
     source: coindesk-2020-11
     confidence: medium
+press:
+  - date: 2022-03-16
+    headline: Oxio Raises $40M to Bring Tokenized Telco Model to US and Brazil
+    outlet: CoinDesk
+    url: https://www.coindesk.com/business/2022/03/16/oxio-raises-40m-to-bring-tokenized-telco-model-to-us-and-brazil/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  coindesk-2022-03:
+    url: https://www.coindesk.com/business/2022/03/16/oxio-raises-40m-to-bring-tokenized-telco-model-to-us-and-brazil/
+    title: Oxio Raises $40M to Bring Tokenized Telco Model to US and Brazil
+    publisher: CoinDesk
+    kind: press
+    published: 2022-03-16
+    retrieved: 2026-12-02
   oxio-com:
     url: https://oxio.com/
     title: OXIO — one-liner source

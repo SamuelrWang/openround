@@ -42,6 +42,11 @@ review:
   - "note: Series A reported as $25M in one source; file has 20. (https://pulse2.com/omnea-50-million-raised-for-ai-based-procurement-intake-and-orchestration-platform)"
   - "note: Search snippets state both Bens co-founded Omnea in 2022 after Tessian; New York office also. (https://procurementmag.com/news/omena)"
   - "note: PitchBook $74.6M; Tech.eu EUR 61M; valuation not disclosed (https://tour.pitchbook.com/answers/omnea-company-profile)"
+  - "alt: Series B lead = First Round Capital (Seedtable; Insight Partners page names Insight and Khosla as leads, used) (https://seedtable.com/companies/omnea/funding-rounds/series-b-2025-09)"
+  - "note: re-sourced Series B and Series A: old sources were news.google.com URLs that do not state the rounds; Series A date moved 2024-10-15 to 2024-10-14 per Omnea page. (https://www.omnea.co/resource/series-a-announcement)"
+  - "note: Seed $5M led by First Round Capital and Point Nine, previously unannounced; no date stated on page, round not added. (https://www.omnea.co/resource/series-a-announcement)"
+  - "note: Total: Insight page says 'over $75M'; recorded 75.1. No valuation disclosed. (https://www.insightpartners.com/?p=25551)"
+  - "note: no public source found for: x, linkedin, headcount (omnea.co header/footer links none; Pulse 2.0 says workforce more than tripled, no number) (2026-12-02 max-enrich)"
 field_sources:
   description: omnea-co
   links.careers: omnea-co
@@ -63,25 +68,57 @@ rounds:
   - round: Series B
     date: 2025-09-17
     amount_usd_m: 50
-    leads: []
-    investors:
+    leads:
       - insight-partners
       - khosla-ventures
+    investors:
       - accel
       - point-nine
       - first-round-capital
       - prosus
-    source: business-insider
-    confidence: medium
+    source: insight-omnea-series-b
+    confidence: high
   - round: Series A
-    date: 2024-10-15
+    date: 2024-10-14
     amount_usd_m: 20
-    leads: []
-    investors:
+    leads:
       - accel
-    source: businesscloud-co-uk
-    confidence: medium
+    investors:
+      - first-round-capital
+      - point-nine
+      - david-clarke-2
+      - claire-hughes-johnson
+      - anne-raimondi
+    source: omnea-series-a-2024-10
+    confidence: high
+press:
+  - date: 2025-09-22
+    headline: Omnea raises $50M to power AI-driven supplier relationship management
+    outlet: SiliconANGLE
+    url: https://siliconangle.com/2025/09/22/omnea-raises-50m-power-ai-driven-supplier-relationship-management/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-09-22
+    headline: "Omnea: $50 Million Raised For AI-Based Procurement Intake And Orchestration Platform"
+    outlet: Pulse 2.0
+    url: https://pulse2.com/omnea-50-million-raised-for-ai-based-procurement-intake-and-orchestration-platform
+    type: news
+    retrieved: 2026-12-02
 sources:
+  insight-omnea-series-b:
+    url: https://www.insightpartners.com/?p=25551
+    title: Omnea raises $50m to make procurement every CFO's competitive advantage
+    publisher: Insight Partners
+    kind: company
+    published: 2025-09-17
+    retrieved: 2026-12-02
+  omnea-series-a-2024-10:
+    url: https://www.omnea.co/resource/series-a-announcement
+    title: Omnea raises $20M Series A, led by Accel
+    publisher: Omnea
+    kind: company
+    published: 2024-10-14
+    retrieved: 2026-12-02
   omnea-co:
     url: https://www.omnea.co/
     title: Omnea — one-liner source
