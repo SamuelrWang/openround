@@ -35,6 +35,13 @@ review:
   - "note: Founded year not stated; site mentions both cemvision.tech and cemvision.com domains. (https://www.cemvision.tech/)"
   - "note: Amount EUR 2.5M; page gives no USD figure so amount_usd_m omitted. Month of round not stated ('In 2022'). (https://thenextweb.com/news/swedish-startup-cemvision-funding-waste-into-green-cement)"
   - "note: CB Insights dates it 2024-03-21; EUR 10M per press. (https://www.esgtoday.com/green-cement-startup-cemvision-raises-e10-million/)"
+  - "alt: Seed amount_usd_m = 10.85 (https://www.cbinsights.com/company/cemvision/financials)"
+  - "note: Seed re-sourced to ESG Today (old source cb-insights does not state the round on a fetched page, 403); EUR 10M, no USD figure on page, so amount left off. (https://www.esgtoday.com/green-cement-startup-cemvision-raises-e10-million/) (2026-12-02 max-enrich)"
+  - "alt: Seed leads = Zacua co-led with Polar Structure and Backing Minds (https://thenextweb.com/news/swedish-startup-cemvision-funding-waste-into-green-cement) (2026-12-02 max-enrich)"
+  - "note: Grant 2026-10-19 re-sourced from homepage root to company news page; amount is EUR (up to 27.5M), no USD on page. (https://www.cemvision.tech/news/cemvision-selected-for-up-to-eu27-5-million-eu-innovation-fund-grant-for-low-carbon-cement-plant-in-latvia) (2026-12-02 max-enrich)"
+  - "note: Pre-seed 2022: TNW says EUR 2.5M, led by Breakthrough Energy Ventures, Norrsken and EQT; EUR only, amount omitted. (https://thenextweb.com/news/swedish-startup-cemvision-funding-waste-into-green-cement) (2026-12-02 max-enrich)"
+  - "alt: Claes Kollberg role = CTO, Oscar Hållén CEO (EQT portfolio page, undated; Cemvision site and Global Cement 2026-10-14 say Kollberg is CEO since 2026-10-01) (https://www.globalcement.com/news/people/21356-claes-kollberg-appointed-as-head-of-cemvision) (2026-12-02 max-enrich)"
+  - "note: no public source found for: total_raised, valuation, x, linkedin, headcount. Existing total 13.19 / seed 10.85 USD rest on CB Insights (403). Staged press (mynewsdesk and Global Cement) skipped: URLs taken from listing pages without opening the article. (2026-12-02 max-enrich)"
 field_sources:
   founded: esg-today-2024-03
   description: cemvision-tech
@@ -51,8 +58,9 @@ rounds:
   - round: Grant
     date: 2026-10-19
     leads: []
-    investors: []
-    source: cemvision-tech
+    investors:
+      - eu-innovation-fund
+    source: cemvision-eu-grant-2026-10
     confidence: high
   - round: Seed
     date: 2024-03-25
@@ -61,9 +69,8 @@ rounds:
       - polar-structure
     investors:
       - zacua-ventures
-    source: cb-insights
+    source: esg-today-2024-03
     confidence: medium
-    amount_usd_m: 10.85
   - round: Pre-seed
     date: "2022"
     leads:
@@ -100,3 +107,10 @@ sources:
     publisher: CB Insights
     kind: database
     retrieved: 2026-11-23
+  cemvision-eu-grant-2026-10:
+    url: https://www.cemvision.tech/news/cemvision-selected-for-up-to-eu27-5-million-eu-innovation-fund-grant-for-low-carbon-cement-plant-in-latvia
+    title: Cemvision selected for up to EUR 27.5 million EU Innovation Fund grant for low-carbon cement plant in Latvia
+    publisher: Cemvision
+    kind: company
+    published: 2026-10-19
+    retrieved: 2026-12-02

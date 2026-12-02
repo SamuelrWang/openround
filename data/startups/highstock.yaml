@@ -21,6 +21,7 @@ logo:
 valuation_usd_m: 20
 links:
   website: https://www.highstock.com/
+  careers: https://www.highstock.com/careers
 last_verified: 2026-11-17
 source: highstock-com
 confidence: high
@@ -37,7 +38,12 @@ review:
   - "note: Founded 2024 by Camille van Horne and Sean Cashin per Runtime Wire snippet; Fortune 2025 names Ashish Sinha as cofounder. No valuation disclosed. (https://runtimewire.com/article/camille-van-horne-highstock-30m-series-a)"
   - "note: Founded year not stated; Fortune Feb 2025 describes two Instacart alumni raising $5.5M. a16z post on the Series A. (https://a16z.com/announcement/investing-in-highstock/)"
   - "note: Valuation $20.0M as of 2025-02-27 is a third-party estimate; company did not disclose. Dealroom EV $22-33m. No page states a total raised. (https://app.dealroom.co/companies/highstock)"
+  - "alt: Series A date = 2026-09-11 (https://pulse2.com/highstock-raises-30-million-series-a-led-by-a16z-for-ai-powered-excess-inventory-marketplace/) (2026-12-02 max-enrich)"
+  - "note: Series A re-dated to 2026-09-10 per a16z post; page names no co-investors, Greylock participation rests on BeautyMatter (existing). (https://a16z.com/announcement/investing-in-highstock/) (2026-12-02 max-enrich)"
+  - "note: Duplicate rounds merged: Seed 2025-02-27 (Fortune) and Seed 2025 (BeautyMatter) are the same $5.5M seed; kept the dated Fortune round, merged investors, removed the undated duplicate. (https://beautymatter.com/articles/b2b-surplus-marketplace-highstock-lands-30-million-in-funding) (2026-12-02 max-enrich)"
+  - "note: no public source found for: total_raised, Series A valuation (existing val 20 not found on opened pages), x, linkedin (highstock.com HTML shows no social links) (2026-12-02 max-enrich)"
 field_sources:
+  links.careers: highstock-com
   description: highstock-com
   hq: highstock-com
   founded: runtime-wire
@@ -53,31 +59,62 @@ people:
     founder: true
     source: fortune-2025-02
     confidence: medium
+  - person: sean-cashin
+    role: CTO
+    founder: false
+    source: a16z-2026-09
+    confidence: medium
 rounds:
   - round: Series A
-    date: 2026-09-11
+    date: 2026-09-10
     amount_usd_m: 30
     leads:
       - andreessen-horowitz
     investors:
       - greylock
-    source: beautymatter-2026-09
-    confidence: medium
+    source: a16z-2026-09
+    confidence: high
   - round: Seed
     date: 2025-02-27
     amount_usd_m: 5.5
-    leads: []
-    investors: []
+    leads:
+      - greylock
+    investors:
+      - max-mullen
     source: fortune-2025-02
     confidence: medium
-  - round: Seed
-    date: "2025"
-    amount_usd_m: 5.5
-    leads: []
-    investors: []
-    source: beautymatter-2026-09
+headcount:
+  - date: 2025-02-27
+    count: 6
+    source: fortune-2025-02
     confidence: medium
+press:
+  - date: 2026-09-11
+    headline: "Highstock Raises $30 Million Series A Led By a16z For AI-Powered Excess Inventory Marketplace"
+    outlet: Pulse 2.0
+    url: https://pulse2.com/highstock-raises-30-million-series-a-led-by-a16z-for-ai-powered-excess-inventory-marketplace/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-09-10
+    headline: "Investing in Highstock"
+    outlet: Andreessen Horowitz
+    url: https://a16z.com/announcement/investing-in-highstock/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-02-27
+    headline: "Exclusive: Two Instacart alumni raise $5.5 million to build Highstock, an eBay for big brands with excess inventory"
+    outlet: Fortune
+    url: https://fortune.com/2025/02/27/exclusive-two-instacart-alumni-raise-5-5-million-to-build-highstock-an-ebay-for-big-brands-with-excess-inventory/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  a16z-2026-09:
+    url: https://a16z.com/announcement/investing-in-highstock/
+    title: Investing in Highstock
+    publisher: Andreessen Horowitz
+    kind: company
+    published: 2026-09-10
+    retrieved: 2026-12-02
   highstock-com:
     url: https://www.highstock.com/
     title: Highstock — one-liner source
