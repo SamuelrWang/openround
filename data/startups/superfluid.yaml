@@ -36,6 +36,8 @@ review:
   - "alt: founded = 2019 (https://www.rootdata.com/news/781911)"
   - "note: PitchBook lists $15.2M; VC Backed $5.1M (omits 2021 seed). No valuation stated anywhere (Dealroom range only). (https://pitchbook.com/profiles/company/469553-95)"
   - "note: Superfluid Foundation listed in Zug, Switzerland (separate entity). (https://www.startuphub.ai/startups/superfluid-foundation.md)"
+  - "note: 2021 seed lead not stated on the MMC page (CoinDesk snippet says Multicoin led; page not opened), so no lead recorded; round re-dated 2021-07-13 and re-sourced to the MMC Ventures page. (https://mmc.vc/latest/mmc-backs-streaming-payments-company-superfluid-in-9-million-seed-round)"
+  - "note: no public source found for: x, careers (homepage lists LinkedIn only); headcount 7 is from 2021 (2026-12-02 max-enrich)"
 field_sources:
   description: superfluid-finance
   links.linkedin: superfluid-finance
@@ -71,16 +73,54 @@ rounds:
       - hyperithm
       - the-lao
       - taavet-sten
+      - bernardo-bilotta
+      - alex-van-de-sande
+      - kartik-talwar
     source: superfluid
     confidence: high
   - round: Seed
-    date: "2021"
+    date: 2021-07-13
     amount_usd_m: 9
     leads: []
-    investors: []
-    source: the-block-search-summary
+    investors:
+      - mmc-ventures
+      - multicoin-capital
+      - semantic-ventures
+    source: mmc-ventures-2021-07
     confidence: medium
+headcount:
+  - date: 2021-07-13
+    count: 7
+    source: the-block-2021-07
+    confidence: medium
+press:
+  - date: 2024-02-22
+    headline: Superfluid Secures $5.1M to Launch Distribution Pools and Unlock One-to-Many Streams
+    outlet: The Defiant
+    url: https://thedefiant.io/superfluid-secures-5-1m-to-launch-distribution-pools-and-unlock-one-to-many-streams
+    type: press
+    retrieved: 2026-12-02
+  - date: 2021-07-13
+    headline: Ethereum-based money streaming protocol Superfluid raises $9 million in seed funding
+    outlet: The Block
+    url: https://www.theblock.co/post/111139/ethereum-based-money-streaming-protocol-superfluid-raises-9-million-seed
+    type: news
+    retrieved: 2026-12-02
 sources:
+  mmc-ventures-2021-07:
+    url: https://mmc.vc/latest/mmc-backs-streaming-payments-company-superfluid-in-9-million-seed-round
+    title: MMC backs streaming payments company Superfluid in $9 million seed round
+    publisher: MMC Ventures
+    kind: company
+    published: 2021-07-13
+    retrieved: 2026-12-02
+  the-block-2021-07:
+    url: https://www.theblock.co/post/111139/ethereum-based-money-streaming-protocol-superfluid-raises-9-million-seed
+    title: Ethereum-based money streaming protocol Superfluid raises $9 million in seed funding
+    publisher: The Block
+    kind: press
+    published: 2021-07-13
+    retrieved: 2026-12-02
   superfluid-finance:
     url: https://www.superfluid.finance/
     title: Superfluid — one-liner source

@@ -24,6 +24,9 @@ valuation_usd_m: 8300
 total_raised_usd_m: 1300
 links:
   website: https://www.together.ai
+  x: https://x.com/togethercompute
+  linkedin: https://www.linkedin.com/company/togethercomputer
+  github: https://github.com/togethercomputer
 ats:
   type: greenhouse
   board: togetherai
@@ -32,9 +35,18 @@ source: k1
 confidence: high
 review:
   - "note: Older aggregators list $533.5M (pre-Series C). (https://www.zoominfo.com/financial/together-computer-inc/566148666)"
+  - "alt: round 2026-07 Series C leads = aramco-ventures (https://techcrunch.com/2026/07/01/neocloud-together-ai-raises-800m-leaps-to-8-3b-valuation); Together's own post names no lead, so no lead recorded and Aramco Ventures listed as participant"
+  - "note: Series C TechCrunch list also names 'S Ventures' (not in the company post); not added, existing S Ventures and SE Ventures files differ. (https://techcrunch.com/2026/07/01/neocloud-together-ai-raises-800m-leaps-to-8-3b-valuation)"
+  - "note: staged valuations came with no pre/post basis on the pages (Series C $8.3B per TechCrunch; Series B $3.3B from an image alt text on the company post); the post basis already recorded was kept and not re-sourced. (https://together.ai/blog/together-ai-announcing-305m-series-b)"
+  - "note: Series B was recorded as 2025-02 with no investors; re-dated 2025-02-20 and re-sourced to Together's own post. Series A 2023-11-29 ($102.5M) and Series A2 2024-03-13 ($106M) are separate rounds. (https://www.together.ai/blog/series-a2)"
+  - "note: Existing Tri Dao file (tri-dao) is an angel-investor entry for another company and not tied to Together AI, so a separate file tri-dao-2 was created for the Chief Scientist. (https://together.ai/blog/together-ai-announcing-305m-series-b)"
+  - "note: no public source found for: careers, headcount (2026-12-02 max-enrich). Social URLs from the sameAs data on the homepage. (https://www.together.ai)"
 field_sources:
   total_raised_usd_m: the-next-web
   hq: cb-insights
+  links.x: together-home
+  links.linkedin: together-home
+  links.github: together-home
 people:
   - person: vipul-ved-prakash
     role: Co-founder and CEO
@@ -51,43 +63,145 @@ people:
     founder: true
     source: k1
     confidence: high
+  - person: tri-dao-2
+    role: Chief Scientist
+    founder: false
+    source: together-series-b
+    confidence: high
+  - person: kai-mak
+    role: Chief Revenue Officer
+    founder: false
+    source: together-series-b
+    confidence: high
 rounds:
   - round: Series C
     date: 2026-07-01
     amount_usd_m: 800
     valuation_usd_m: 8300
     valuation_basis: post
-    leads:
-      - aramco-ventures
+    leads: []
     investors:
+      - aramco-ventures
       - nvidia
       - vista-equity-partners
       - general-catalyst
       - emergence-capital
       - salesforce-ventures
       - lux-capital
+      - se-ventures
+      - pegatron
+      - march-capital
+      - dtcp-growth
+      - geodesic-capital
+      - psp-partners
     source: k2
     confidence: high
   - round: Series B
-    date: 2025-02
+    date: 2025-02-20
     amount_usd_m: 305
     valuation_usd_m: 3300
     valuation_basis: post
-    leads: []
-    investors: []
-    source: k1
+    leads:
+      - general-catalyst
+      - prosperity7-ventures
+    investors:
+      - salesforce-ventures
+      - damac-capital
+      - nvidia
+      - kleiner-perkins
+      - march-capital
+      - emergence-capital
+      - lux-capital
+      - se-ventures
+      - greycroft
+      - coatue
+      - definition
+      - cadenza-ventures
+      - long-journey-ventures
+      - brave-capital
+      - sk-telecom
+      - scott-banister
+      - john-chambers
+    source: together-series-b
     confidence: high
   - round: Series A
-    date: "2023"
+    date: 2024-03-13
+    amount_usd_m: 106
+    leads:
+      - salesforce-ventures
+    investors:
+      - coatue
+      - lux-capital
+      - kleiner-perkins
+      - emergence-capital
+      - prosperity7-ventures
+      - nea
+      - greycroft
+      - definition
+      - long-journey-ventures
+      - factory-2
+      - sv-angel
+      - scott-banister
+      - clement-delangue
+      - soumith-chintala
+    source: together-series-a2
+    confidence: high
+  - round: Series A
+    date: 2023-11-29
     amount_usd_m: 102.5
     leads:
       - kleiner-perkins
     investors:
       - nvidia
       - emergence-capital
-    source: k1
+      - nea
+      - prosperity7-ventures
+      - greycroft
+      - 137-ventures
+      - lux-capital
+      - definition
+      - long-journey-ventures
+      - scb-10x
+      - sv-angel
+      - factory-2
+      - scott-banister
+    source: together-series-a
     confidence: high
+press:
+  - date: 2025-02-20
+    headline: Together AI Announces $305M Series B to Scale AI Acceleration Cloud for Open Source and Enterprise AI
+    outlet: Together AI
+    url: https://together.ai/blog/together-ai-announcing-305m-series-b
+    type: press
+    retrieved: 2026-12-02
 sources:
+  together-home:
+    url: https://www.together.ai
+    title: Together AI homepage
+    publisher: Together AI
+    kind: company
+    retrieved: 2026-12-02
+  together-series-b:
+    url: https://together.ai/blog/together-ai-announcing-305m-series-b
+    title: Together AI Announces $305M Series B to Scale AI Acceleration Cloud for Open Source and Enterprise AI
+    publisher: Together AI
+    kind: company
+    published: 2025-02-20
+    retrieved: 2026-12-02
+  together-series-a2:
+    url: https://www.together.ai/blog/series-a2
+    title: Together AI Series A2
+    publisher: Together AI
+    kind: company
+    published: 2024-03-13
+    retrieved: 2026-12-02
+  together-series-a:
+    url: https://www.together.ai/blog/series-a
+    title: Together AI Series A
+    publisher: Together AI
+    kind: company
+    published: 2023-11-29
+    retrieved: 2026-12-02
   k1:
     url: https://techcrunch.com/2026/07/01/neocloud-together-ai-raises-800m-leaps-to-8-3b-valuation
     title: Neocloud Together AI raises $800M, leaps to $8.3B valuation
