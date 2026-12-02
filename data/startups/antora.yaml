@@ -24,6 +24,7 @@ links:
   website: https://www.antora.com/
   x: https://x.com/antoraenergy
   linkedin: https://linkedin.com/company/antora-energy
+  careers: https://www.antora.com/careers
 last_verified: 2026-11-17
 source: antora-com
 confidence: high
@@ -41,9 +42,16 @@ review:
   - "note: multiples.vc and Silicon Valley Investclub ~ $750M; PitchBook $859M; CB Insights $276.43M (older). (https://multiples.vc/private-comps/antora-energy)"
   - "note: PitchBook (https://pitchbook.com/profiles/company/228529-72)"
   - "note: Other tear sheet lists HQ 1244 Reamwood Ave, Sunnyvale, CA; manufacturing at Zanker Rd, San Jose. (https://siliconvalleyinvestclub.com/companies/antora/)"
+  - "note: re-sourced: Series C source was a news.google.com URL; Canary Media (published 2026-07-30) states co-leads; participant list from Pulse 2.0 (2026-08-02). Canary: total corporate and project financing 'around $1 billion' per company (not a stated equity total). (https://pulse2.com/antora-energy-raises-550-million-in-series-c-funding-co-led-by-g2-venture-partners-and-eclipse/amp/)"
+  - "note: re-sourced: Series B source was a news.google.com URL (Latitude Media); round name Series B per Antora's own release page. (https://antora.com/series-b)"
+  - "note: re-sourced: Series A source was a news.google.com URL; round labelled Series A by ImpactAlpha (dated 2022-02-22), previously recorded as Other. Business Wire release dated 20220216 not opened (403). (https://impactalpha.com/antora-energy-raises-50-million-for-zero-carbon-batteries-for-heavy-industry/)"
+  - "note: Existing 'Other' 2024-02-22 and 2022-02 rounds are the Series B and Series A; stage uses those labels (merge matches by month). Valuation not disclosed on any page opened. (2026-12-02 max-enrich)"
+  - "note: BlackRock-Temasek JV (blackrock-temasek-jv) replaced as Series B lead by decarbonization-partners (same BlackRock-Temasek vehicle per existing investor file); blackrock-temasek-jv now unreferenced from this startup. (https://antora.com/series-b)"
+  - "note: no public source found for: headcount (2026-12-02 max-enrich)"
 field_sources:
   description: antora
   founded: antora
+  links.careers: antora-com
   links.x: antora-com
   links.linkedin: antora-com
   valuation_usd_m: multiples-vc
@@ -69,26 +77,84 @@ rounds:
   - round: Series C
     date: 2026-07-30
     amount_usd_m: 550
-    leads: []
-    investors: []
-    source: business-wire
-    confidence: medium
-  - round: Other
+    leads:
+      - g2-venture-partners
+      - eclipse-ventures
+    investors:
+      - ribbit-capital
+      - salesforce-ventures
+      - activate-capital
+      - john-doerr
+      - the-westly-group
+      - stepstone-group
+      - liberty-mutual-strategic-ventures
+      - decarbonization-partners
+      - impact-science-ventures
+      - trust-ventures
+      - breakthrough-energy-ventures
+      - lowercarbon-capital
+    source: pulse2-2026-08
+    confidence: high
+  - round: Series B
     date: 2024-02-22
     amount_usd_m: 150
     leads:
-      - blackrock-temasek-jv
-    investors: []
-    source: latitude-media
-    confidence: medium
-  - round: Other
+      - decarbonization-partners
+    investors:
+      - emerson-collective
+      - gs-futures
+      - the-nature-conservancy
+      - nextera-energy
+      - trust-ventures
+      - lowercarbon-capital
+      - breakthrough-energy-ventures
+      - bhp-ventures
+      - overture-vc
+      - grok-ventures
+    source: antora-series-b
+    confidence: high
+  - round: Series A
     date: 2022-02
     amount_usd_m: 50
-    leads: []
-    investors: []
+    leads:
+      - lowercarbon-capital
+      - breakthrough-energy-ventures
+    investors:
+      - shell-ventures
+      - bhp-ventures
+      - trust-ventures
+      - fifty-years
+      - impact-science-ventures
     source: impactalpha
-    confidence: medium
+    confidence: high
+press:
+  - date: 2026-08-03
+    headline: "Antora raises $550 million for U.S.-made thermal battery storage"
+    outlet: pv magazine USA
+    url: http://pv-magazine-usa.com/2026/08/03/antora-raises-550-million-for-u-s-made-thermal-battery-storage/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2024-02-22
+    headline: "Antora raises $150 million to boost manufacturing"
+    outlet: Latitude Media
+    url: https://www.latitudemedia.com/news/antoras-150-million-cash-infusion-will-boost-manufacturing/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  pulse2-2026-08:
+    url: https://pulse2.com/antora-energy-raises-550-million-in-series-c-funding-co-led-by-g2-venture-partners-and-eclipse/amp/
+    title: Antora Energy Raises $550 Million In Series C Funding Co-Led By G2 Venture Partners And Eclipse
+    publisher: Pulse 2.0
+    kind: press
+    published: 2026-08-02
+    retrieved: 2026-12-02
+  antora-series-b:
+    url: https://antora.com/series-b
+    title: Antora Energy Raises $150 Million to Slash Industrial Emissions and Spur U.S. Manufacturing
+    publisher: Antora
+    kind: company
+    published: 2024-02-22
+    retrieved: 2026-12-02
   antora-com:
     url: https://www.antora.com/
     title: Antora — one-liner source
@@ -102,23 +168,12 @@ sources:
     kind: company
     retrieved: 2026-11-18
   impactalpha:
-    url: https://news.google.com/rss/articles/CBMiowFBVV95cUxPM3UxUnhNa2Fob2RhRW5RUVp0OE5meDRYNHhvSVNRQ2d4VWJ6TzZXNHhnelVuZ3FTT1ZtMEFpbmpxOG5sNkR1X0h1Q1VzRF9uVDhwYWN5UzZVdUFwVmpieUxWQ3JudkhHYXY0Mk1Sek1Iemd0Znh0X0FvV3llOXJxa09TVGRvWHpwXzhiSXZ6ZENVbG9wNFQ4YmJBT3JQeGtvcjJ3?oc=5
+    url: https://impactalpha.com/antora-energy-raises-50-million-for-zero-carbon-batteries-for-heavy-industry/
     title: Antora Energy raises $50 million for zero-carbon batteries for heavy industry
     publisher: ImpactAlpha
     kind: press
-    retrieved: 2026-11-18
-  latitude-media:
-    url: https://news.google.com/rss/articles/CBMimgFBVV95cUxNdWdra2NEWTFQSE1yYUhwOXlPTzgtUmtHVnZ2MUZZVkVwUWtGdUZRYVlMYk5Pb01DdWFjVG9mUGRFYUxUVzVNTDQ0c1R2Q3d2aXVhdmJYeGd1N2lXV1YtQWtWZ2R3enlfdXl5VWpVVEFBNDZhdXg5RFNSUS1rMmZaSDF4N0lHX2s5WkxuQnZ5ZXg0UlozeUZZRzl3?oc=5
-    title: Antora raises $150 million to boost manufacturing
-    publisher: Latitude Media
-    kind: press
-    retrieved: 2026-11-18
-  business-wire:
-    url: https://news.google.com/rss/articles/CBMi9gFBVV95cUxPZlRDbnlTZXA4X3Y0aVBEQjFTOGJaZmRuTlRGekFkbEZaRUhmTWtIcW1oRzNmX2lMdDVveHIxeUpvMVgxWHhuMjJDRTY3dFZMMzJKZmJqWmhsZkJ4bXZXMlVYRXFQcmN1MmJ2QnpyVUZMeVd6cThncHdTY0ZwcFJFNWtmUTFWeDRmYUlkYUE4T3dyWGY4cXdtZDZfSUNHQ3hrQVlvTDRCWFROUWxPWGF6WDl2NTZXcUxveTdRb2Jocm1OOE95T0s4SUxqX2Y5WXhJYXVJNFpvRVRka3FlUk12OVd6WndDYzFkYlNGOGtXSXNRdENHa1E?oc=5
-    title: Antora Closes $550 Million in Series C Funding to Meet Surging Energy Demand and Reindustrialize America
-    publisher: Business Wire
-    kind: press
-    retrieved: 2026-11-18
+    published: 2022-02-22
+    retrieved: 2026-12-02
   multiples-vc:
     url: https://multiples.vc/private-comps/antora-energy
     title: https://multiples.vc/private-comps/antora-energy

@@ -36,6 +36,8 @@ review:
   - "note: Founded: YC page says 2021; existing file used 2022 from batch year. Direct YC-stated year used. (https://www.ycombinator.com/companies/andson-biotech)"
   - "note: Third-party estimate as of 2025-10-22; Preqin lists USD 15.27M undated. (https://www.preqin.com/data/profile/asset/andson-biotech-inc-/631628)"
   - "note: Other databases: $8.3M over 3 rounds, $9.1M over 4 rounds; seed $3.6M Apr 2024 and $5M Series A Oct 2025 per Hypepotamus. (https://hypepotamus.com/startup-news/atlanta-andson-biotech/)"
+  - "note: Oct 2025 $5M round: Hypepotamus names no investor ('a lead investor in the biotech industry'); no page found naming them. Caplight (database) lists seed investors without per-round attribution, so not staged. (https://hypepotamus.com/startup-news/atlanta-andson-biotech/)"
+  - "note: no public source found for: x, careers, press (homepage links no social profiles; Instrument Business Outlook seed article returned 403 so not staged). YC page team size staged. (2026-12-02 max-enrich)"
 field_sources:
   founded: ycombinator-com
   description: ycombinator-com
@@ -60,10 +62,11 @@ rounds:
   - round: Seed
     date: 2024-04-30
     amount_usd_m: 3.6
-    leads: []
+    leads:
+      - glenn-h-epstein
     investors: []
-    source: instrument-business-outlook-2024-04
-    confidence: medium
+    source: andson-seed-2024-04
+    confidence: high
 programs:
   - program: y-combinator
     batch: W22
@@ -76,6 +79,13 @@ headcount:
     source: ycombinator-com
     confidence: high
 sources:
+  andson-seed-2024-04:
+    url: https://www.andsonbiotech.com/press-release-seed-round
+    title: Andson Biotech Raises $3.6M Seed Round
+    publisher: Andson Biotech
+    kind: company
+    published: 2024-04-30
+    retrieved: 2026-12-02
   ycombinator-com:
     url: https://www.ycombinator.com/companies/andson-biotech
     title: Andson Biotech — one-liner source
