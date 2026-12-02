@@ -35,6 +35,9 @@ review:
   - needs description
   - "note: No funding round found beyond the existing YC program; Google News RSS returned nothing relevant. (https://news.google.com/rss/search?q=%22Zaymo%22+raises)"
   - "note: Seedtable labels it seed; TechBuzz News calls it a $700K pre-seed led by Handshake Ventures and Peak Ventures. CB Insights shows a later $0.5M convertible note (Jan 2024). (https://techbuzznews.com/zaymo-raises-700k-pre-seed-round)"
+  - "alt: round Pre-seed 2023-08-15 leads = handshake-ventures, peak-ventures (old source: https://seedtable.com/companies/zaymo/funding-rounds/seed-2023-08); TechBuzz names no lead, calls them institutional investors alongside angels Mike Levinthal and Craig Earnshaw. (https://techbuzznews.com/zaymo-raises-700k-pre-seed-round)"
+  - "note: no company total raised stated on any opened page; no dated press article opened. (https://techbuzznews.com/zaymo-raises-700k-pre-seed-round)"
+  - "note: no public source found for: careers, press (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -62,11 +65,13 @@ rounds:
   - round: Pre-seed
     date: 2023-08-15
     amount_usd_m: 0.7
-    leads:
+    leads: []
+    investors:
       - handshake-ventures
       - peak-ventures
-    investors: []
-    source: seedtable-2023-08
+      - mike-levinthal
+      - craig-earnshaw
+    source: techbuzz-2023-08
     confidence: medium
 programs:
   - program: y-combinator
@@ -80,6 +85,13 @@ headcount:
     source: y-combinator
     confidence: high
 sources:
+  techbuzz-2023-08:
+    url: https://techbuzznews.com/zaymo-raises-700k-pre-seed-round
+    title: Zaymo Raises $700K Pre-Seed Round
+    publisher: TechBuzz News
+    kind: press
+    published: 2023-08-15
+    retrieved: 2026-12-02
   zaymo-com:
     url: https://www.zaymo.com/
     title: Zaymo — one-liner source
