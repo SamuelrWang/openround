@@ -20,6 +20,8 @@ logo:
   retrieved: 2026-11-18
 links:
   website: https://www.gojabu.com/
+  x: https://twitter.com/jabulogistics
+  linkedin: https://www.linkedin.com/company/jabu/
 last_verified: 2026-11-17
 source: gojabu-com
 confidence: high
@@ -33,10 +35,15 @@ review:
   - "note: No funding coverage found in Google News RSS or other pages fetched this session; only YC S21 program on record. (https://news.google.com/rss/search?q=JABU+gojabu+raises)"
   - "note: YC profile location is Cape Town, South Africa; description says HQ in Namibia and Zambia. Recorded value follows the location field. (https://www.ycombinator.com/companies/jabu)"
   - "note: Coverage labels the $15M round seed or Series A; TechCrunch says Series A. Other investors listed from a search snippet, not the article body. (https://techcrunch.com/2022/05/25/namibian-b2b-e-commerce-retail-platform-jabu-raises-15m-led-by-tiger-global)"
+  - "note: total_raised not set: staged 18 is a floor ('over US$18 million', CEO David Akinin, May 2022; includes capital and equity). (https://thebrief.com.na/2022/05/namibian-e-commerce-startup-jabu-raises-an-additional-n-236-4m-in-funding/)"
+  - "note: Seed re-sourced from YC page to TechCrunch 2022-01-06: round closed in 2021, page does not label it seed or name a lead. (https://techcrunch.com/2022/01/06/yc-backed-namibian-startup-jabu-gets-3-2m-for-its-b2b-e-commerce-and-retail-play)"
+  - "note: gojabu.com homepage links no social or careers page; headcount conflicts (TechCrunch 2022: 200+, YC: 40) and the company has since moved from e-commerce to cash/wallet products. (https://www.ycombinator.com/companies/jabu)"
 field_sources:
   founded: y-combinator
   description: y-combinator
   hq: y-combinator
+  links.x: y-combinator
+  links.linkedin: y-combinator
 people:
   - person: david-akinin
     role: Founder
@@ -57,13 +64,19 @@ rounds:
       - oldslip
       - fjlabs
     source: techcrunch-2022-05
-    confidence: medium
+    confidence: high
   - round: Seed
     date: 2022-01
     amount_usd_m: 3.2
     leads: []
-    investors: []
-    source: y-combinator
+    investors:
+      - afore-capital
+      - y-combinator
+      - fjlabs
+      - quiet-capital
+      - kli-capital
+      - pareto-capital
+    source: techcrunch-2022-01
     confidence: medium
 programs:
   - program: y-combinator
@@ -76,7 +89,31 @@ headcount:
     count: 40
     source: y-combinator
     confidence: high
+  - date: 2022-01-06
+    count: 200
+    source: techcrunch-2022-01
+    confidence: medium
+press:
+  - date: 2022-05-25
+    headline: Namibian B2B e-commerce retail platform JABU raises $15M led by Tiger Global
+    outlet: TechCrunch
+    url: https://techcrunch.com/2022/05/25/namibian-b2b-e-commerce-retail-platform-jabu-raises-15m-led-by-tiger-global
+    type: news
+    retrieved: 2026-12-02
+  - date: 2022-01-06
+    headline: YC-backed Namibian startup JABU gets $3.2M for its B2B e-commerce and retail play
+    outlet: TechCrunch
+    url: https://techcrunch.com/2022/01/06/yc-backed-namibian-startup-jabu-gets-3-2m-for-its-b2b-e-commerce-and-retail-play
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2022-01:
+    url: https://techcrunch.com/2022/01/06/yc-backed-namibian-startup-jabu-gets-3-2m-for-its-b2b-e-commerce-and-retail-play
+    title: YC-backed Namibian startup JABU gets $3.2M for its B2B e-commerce and retail play
+    publisher: TechCrunch
+    kind: press
+    published: 2022-01-06
+    retrieved: 2026-12-02
   gojabu-com:
     url: https://www.gojabu.com/
     title: JABU — one-liner source

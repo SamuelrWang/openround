@@ -2,7 +2,10 @@
 id: kalshi
 name: Kalshi
 one_liner: Regulated prediction market exchange
-description: Kalshi runs a prediction market platform with contracts on sports, economic indicators, weather, awards and political outcomes. Wikipedia reports a $1 billion round led by TCV at a $22 billion valuation in 2026.
+description: |-
+  Kalshi runs a regulated prediction market where people trade on the outcome of future events, from awards to elections. It was founded by former hedge fund traders Tarek Mansour and Luana Lopes Lara, who met at MIT, serves people in over 140 countries, and won a lawsuit against the CFTC that secured its right to serve Americans while still disputing with several state regulators.
+
+  In November 2025 TechCrunch reported, citing a source, a $1 billion raise at an $11 billion valuation led by Sequoia and CapitalG, less than two months after a $300 million raise at a $5 billion valuation. Annualized trading volume reached $50 billion in mid-October 2025, up from about $300 million a year earlier.
 category: fintech
 tags:
   - prediction markets
@@ -14,7 +17,7 @@ logo:
   file: logos/startups/kalshi.png
   source_url: https://www.google.com/s2/favicons?domain=kalshi.com&sz=128
   retrieved: 2026-11-17
-valuation_usd_m: 22000
+valuation_usd_m: 40000
 links:
   website: https://kalshi.com
 last_verified: 2026-11-17
@@ -22,7 +25,14 @@ source: wiki
 confidence: medium
 review:
   - "note: No page found stating total raised. Kalshi was reported in talks at $65B valuation on 2026-11-13 (Reuters via Investing.com, unconfirmed). (https://news.google.com/rss/search?q=Kalshi+total+raised+funding)"
-  - "alt: valuation_usd_m = 40000 (https://pulse2.com/kalshi-raises-1-billion-series-g-at-40-billion-valuation-for-prediction-market-platform/)"
+  - "alt: valuation_usd_m = 22000 (https://en.wikipedia.org/wiki/Kalshi)"
+  - "note: CONFLICT May 2026 round lead: Wikipedia lists TCV as lead; The Paypers and Built In say Coatue led (same round, one entry, Coatue recorded). Page does not name the series, round kept as Other. (https://thepaypers.com/fintech/news/kalshi-raises-usd-1-bln-at-usd-22-bln-valuation-to-target-institutions)"
+  - "note: valuations without pre/post on the page not recorded: May 2026 $22B, Series E $11B (Crunchbase News), Series D $5B (Kalshi). Series C $2B recorded as post per staged note citing TechCrunch (https://techcrunch.com/2025/06/25/kalshi-closes-185m-round-as-rival-polymarket-reportedly-seeks-200m), round source is the Kalshi post. (https://news.kalshi.com/p/kalshi-raises-185-million-2-billion-valuation)"
+  - "note: total_raised not set: no page states a current total; Crunchbase News (2025-12-02) says $1.6B known funding as of Series E (stale); Series F and G added since. (https://news.crunchbase.com/fintech/kalshi-raises-funding-predictions-market-paradigm/)"
+  - "note: Crunchbase News also reports a $300M financing at a reported $5B valuation about a month before Series E (Series D entry). kalshi.com returned HTTP 429, so x, linkedin, careers and headcount not confirmed. (https://kalshi.com/)"
+field_sources:
+  description: techcrunch-2025-11
+  valuation_usd_m: pulse-2-0-2026-10
 people:
   - person: tarek-mansour
     role: Co-founder
@@ -53,17 +63,116 @@ rounds:
       - capitalg
       - hudson-river-trading
       - balyasny-asset-management
+      - sequoia-global-equities
     source: pulse-2-0-2026-10
     confidence: medium
   - round: Other
     date: 2026-05-07
     amount_usd_m: 1000
     leads:
-      - tcv
-    investors: []
-    source: wiki
+      - coatue
+    investors:
+      - sequoia-capital
+      - andreessen-horowitz
+      - ivp
+      - paradigm
+      - morgan-stanley
+      - ark-invest
+    source: thepaypers-2026-05
     confidence: medium
+  - round: Series E
+    date: 2025-12-02
+    amount_usd_m: 1000
+    leads:
+      - paradigm
+    investors:
+      - sequoia-capital
+      - andreessen-horowitz
+      - meritech-capital
+      - ivp
+      - ark-invest
+      - anthos-capital
+      - capitalg
+      - y-combinator
+    source: crunchbase-news-2025-12
+    confidence: medium
+  - round: Series D
+    date: 2025-10-10
+    amount_usd_m: 300
+    leads:
+      - andreessen-horowitz
+      - sequoia-capital
+    investors:
+      - paradigm
+      - coinbase-ventures
+      - general-catalyst
+      - spark-capital
+      - capitalg
+    source: kalshi-news-2025-10
+    confidence: high
+  - round: Series C
+    date: 2025-06-25
+    amount_usd_m: 185
+    valuation_usd_m: 2000
+    valuation_basis: post
+    leads:
+      - paradigm
+    investors:
+      - sequoia-capital
+      - multicoin-capital
+      - neo
+      - bond
+    source: kalshi-news-2025-06
+    confidence: high
+press:
+  - date: 2026-05-07
+    headline: Prediction Market Kalshi Raises $1B at $22B Valuation
+    outlet: Built In
+    url: https://builtin.com/articles/kalshi-raises-1b-22b-valuation-20260507
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-11-20
+    headline: "Source: Kalshi's valuation jumps to $11B after raising massive $1B round"
+    outlet: TechCrunch
+    url: https://techcrunch.com/2025/11/20/source-kalshis-valuation-jumps-to-11b-after-raising-massive-1b-round
+    type: news
+    retrieved: 2026-12-02
 sources:
+  thepaypers-2026-05:
+    url: https://thepaypers.com/fintech/news/kalshi-raises-usd-1-bln-at-usd-22-bln-valuation-to-target-institutions
+    title: Kalshi raises USD 1 bln at USD 22 bln valuation to target institutions
+    publisher: The Paypers
+    kind: press
+    published: 2026-05-08
+    retrieved: 2026-12-02
+  crunchbase-news-2025-12:
+    url: https://news.crunchbase.com/fintech/kalshi-raises-funding-predictions-market-paradigm/
+    title: Kalshi raises $1B at $11B valuation
+    publisher: Crunchbase News
+    kind: press
+    published: 2025-12-02
+    retrieved: 2026-12-02
+  kalshi-news-2025-10:
+    url: https://news.kalshi.com/p/kalshi-hits-5-billion-valuation-amid-international-expansion
+    title: Kalshi hits $5 billion valuation amid international expansion
+    publisher: Kalshi
+    kind: company
+    published: 2025-10-10
+    retrieved: 2026-12-02
+  kalshi-news-2025-06:
+    url: https://news.kalshi.com/p/kalshi-raises-185-million-2-billion-valuation
+    title: Kalshi raises $185 million at $2 billion valuation
+    publisher: Kalshi
+    kind: company
+    published: 2025-06-25
+    retrieved: 2026-12-02
+  techcrunch-2025-11:
+    url: https://techcrunch.com/2025/11/20/source-kalshis-valuation-jumps-to-11b-after-raising-massive-1b-round
+    title: "Source: Kalshi's valuation jumps to $11B after raising massive $1B round"
+    publisher: TechCrunch
+    kind: press
+    published: 2025-11-20
+    retrieved: 2026-12-02
   wiki:
     url: https://en.wikipedia.org/wiki/Kalshi
     title: Kalshi - Wikipedia
