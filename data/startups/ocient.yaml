@@ -38,6 +38,8 @@ review:
   - "note: Series B reported as $42.1M (VentureBeat) and $132M (FinTech Global) Apr 2025; may be same round. Used $42.1M. (https://news.google.com/rss/search?q=Ocient+raises+funding)"
   - "note: HQ not found; web search budget exhausted. (https://ocient.com/)"
   - "note: Series C coverage says total capital raised $260M; no valuation disclosed. Trackers differ: CB Insights $227.9M, ZoomInfo $134.6M (https://www.hpcwire.com/bigdatawire/this-just-in/ocient-raises-100m-series-c-funding-to-advance-ai-solutions-for-petabyte-scale-environments/)"
+  - "note: Round 2020-06-11 labelled Other: release does not state a round label (TechTarget snippet, unopened, calls it the start of Series B). Series A 2018-03-07: Ocient did not disclose its investors. Series B 2024-03 is an extension of the Series B previously led by Greycroft and OCA Ventures; release gives $119M raised since 2016. 2025-04 release: Series B totals $132M, concluded fall 2024; total raised to date $159.4M. (https://ocient.com/newsroom/press-releases/ocient-secures-49-4-million-to-power-the-growth-of-its-energy-efficient-data-analytics-solutions/)"
+  - "note: Series C 2026-11 re-verified (Blocks and Files: $100M co-led by BOKA Capital and OCA Ventures, total $260M, valuation not disclosed). no public source found for: valuation (2026-12-02 max-enrich)"
 field_sources:
   founded: ocient-com
   description: wikipedia
@@ -96,13 +98,86 @@ rounds:
     amount_usd_m: 49.4
     leads: []
     investors:
+      - greycroft
+      - oca-ventures
       - buoyant-ventures
       - levy-family-partners
       - riverwalk-capital
       - wolf-capital-management
     source: ocient-press-2024-03
     confidence: medium
+  - round: Series B
+    date: 2021-01-27
+    amount_usd_m: 40
+    leads:
+      - oca-ventures
+      - greycroft
+    investors: []
+    source: technexus-2021-01
+    confidence: high
+  - round: Other
+    date: 2020-06-11
+    amount_usd_m: 15
+    leads:
+      - oca-ventures
+    investors:
+      - in-q-tel
+    source: ocient-press-2020-06
+    confidence: high
+  - round: Series A
+    date: 2018-03-07
+    amount_usd_m: 10
+    leads: []
+    investors: []
+    source: crunchbase-news-2018-03
+    confidence: high
+headcount:
+  - date: 2021-02-01
+    count: 75
+    source: builtin-2021-02
+    confidence: high
+press:
+  - date: 2024-03-11
+    headline: Ocient raises $49.4M to grow hyperscale database capabilities
+    outlet: VentureBeat
+    url: https://venturebeat.com/data-infrastructure/ocient-raises-49-4m-to-grow-hyperscale-database-capabilities
+    type: news
+    retrieved: 2026-12-02
+  - date: 2021-02-01
+    headline: Ocient Raises $40M in Funding, Aims to Hire 75 People by End of 2021
+    outlet: Built In
+    url: https://builtin.com/articles/ocient-raises-40m-hiring
+    type: news
+    retrieved: 2026-12-02
 sources:
+  technexus-2021-01:
+    url: https://www.technexus.com/ocient-raises-40-million-in-series-b/
+    title: Ocient raises $40 million in Series B
+    publisher: TechNexus
+    kind: press
+    published: 2021-01-27
+    retrieved: 2026-12-02
+  ocient-press-2020-06:
+    url: https://ocient.com/newsroom/press-releases/ocient-completes-additional-15-million-of-funding/
+    title: Ocient completes additional $15 million of funding
+    publisher: Ocient
+    kind: company
+    published: 2020-06-11
+    retrieved: 2026-12-02
+  crunchbase-news-2018-03:
+    url: https://news.crunchbase.com/news/chicago-tech-veterans-close-10-million-series-big-data-startup-ocient
+    title: Chicago tech veterans close $10M Series A for big data startup Ocient
+    publisher: Crunchbase News
+    kind: press
+    published: 2018-03-07
+    retrieved: 2026-12-02
+  builtin-2021-02:
+    url: https://builtin.com/articles/ocient-raises-40m-hiring
+    title: Ocient Raises $40M in Funding, Aims to Hire 75 People by End of 2021
+    publisher: Built In
+    kind: press
+    published: 2021-02-01
+    retrieved: 2026-12-02
   ocient-com:
     url: https://ocient.com/
     title: Ocient — one-liner source

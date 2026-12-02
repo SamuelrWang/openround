@@ -46,6 +46,10 @@ review:
   - "note: CB Insights says $485.7M over 6 rounds (https://www.cbinsights.com/company/mercor/financials)"
   - "note: RevenueMemo says $483.6M equity (https://www.revenuememo.com/p/mercor-funding)"
   - "note: PremierAlts says $519.3M (https://www.premieralts.com/companies/mercor/funding-rounds)"
+  - "alt: Series A 2024-09 amount_usd_m = 32 (https://techcrunch.com/2025/02/20/mercor-an-ai-recruiting-startup-founded-by-21-year-olds-raises-100m-at-2b-valuation)"
+  - "note: re-sourced: Series A now the company press release (company $30M, dated 2024-09-19, names Victor Lazarte and Bill Gurley of Benchmark as leads); TechCrunch gave only the year 2024 and $32M. Release also states a $250M valuation, basis not stated: valuation left off the round. (https://prnewswire.com/news-releases/mercor-raises-30m-series-a-at-a-250m-valuation-to-create-jobs-with-ai-302252449.html)"
+  - "note: round_date gap Seed: search snippets say announced 2024-01-10 on mercor.com/blog/1 (403, unopened) and Pulse 2.0 2024-01-17 (unopened); no opened page gives the month. Seed 2023 $3.6M led by General Catalyst per TechCrunch 2025-10-27. (https://techcrunch.com/2025/10/27/mercor-quintuples-valuation-to-10b-with-350m-series-c/)"
+  - "note: no public source found for: headcount (third-party estimates conflict widely; TechCrunch's 30,000+ experts on roster are contractors, not employees) (2026-12-02 max-enrich)"
 field_sources:
   founded: techcrunch-2025-02
   valuation_usd_m: techcrunch-2025-10
@@ -101,13 +105,19 @@ rounds:
     source: techcrunch-2025-02
     confidence: medium
   - round: Series A
-    date: "2024"
-    amount_usd_m: 32
-    leads: []
-    investors:
+    date: 2024-09-19
+    amount_usd_m: 30
+    leads:
       - benchmark
-    source: techcrunch-2025-02
-    confidence: medium
+    investors:
+      - general-catalyst
+      - peter-thiel
+      - jack-dorsey
+      - adam-d-angelo
+      - larry-summers
+      - chris-re-2
+    source: prnewswire-2024-09
+    confidence: high
   - round: Seed
     date: "2023"
     amount_usd_m: 3.6
@@ -116,7 +126,27 @@ rounds:
     investors: []
     source: techcrunch-2025-02
     confidence: medium
+press:
+  - date: 2025-10-27
+    headline: Mercor quintuples valuation to $10B with $350M Series C
+    outlet: TechCrunch
+    url: https://techcrunch.com/2025/10/27/mercor-quintuples-valuation-to-10b-with-350m-series-c/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-02-20
+    headline: Mercor, an AI recruiting startup founded by 21-year-olds, raises $100M at $2B valuation
+    outlet: TechCrunch
+    url: https://techcrunch.com/2025/02/20/mercor-an-ai-recruiting-startup-founded-by-21-year-olds-raises-100m-at-2b-valuation
+    type: news
+    retrieved: 2026-12-02
 sources:
+  prnewswire-2024-09:
+    url: https://prnewswire.com/news-releases/mercor-raises-30m-series-a-at-a-250m-valuation-to-create-jobs-with-ai-302252449.html
+    title: Mercor raises $30M Series A at a $250M valuation to create jobs with AI
+    publisher: Mercor
+    kind: company
+    published: 2024-09-19
+    retrieved: 2026-12-02
   mercor-com:
     url: https://www.mercor.com/
     title: Mercor — one-liner source
