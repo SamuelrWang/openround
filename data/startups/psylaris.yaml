@@ -37,6 +37,9 @@ review:
   - "note: No funding round pages found; only YC W18 program. (https://psylaris.com/)"
   - "note: Search summaries say founded 2017 and HQ Maastricht, Netherlands (CB Insights/Silicon Canals); recorded 2018 from YC batch. (https://www.cbinsights.com/company/psylaris)"
   - "note: Round amount not stated; CB Insights labels it Series A, total about $500K across 3 rounds. No valuation found. (https://www.cbinsights.com/company/psylaris/financials)"
+  - "alt: Series A round source = CB Insights (https://www.cbinsights.com/company/psylaris/financials), lists INZET and LIOF only; replaced by Preqin, which names four investors."
+  - "note: round_amount: Preqin states the Oct 2025 round amount as undisclosed; no page states an amount. Existing total 0.5 (CB Insights) not re-verified. Valuation not public. (https://www.preqin.com/data/profile/asset/psylaris/774320)"
+  - "note: no public source found for: x, careers (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   description: psylaris-com
@@ -59,9 +62,11 @@ rounds:
     date: 2025-10-22
     leads: []
     investors:
-      - inzet
+      - brightlands-venture-partners
       - liof
-    source: cb-insights
+      - inzet
+      - cbusinez
+    source: preqin-psylaris
     confidence: medium
 programs:
   - program: y-combinator
@@ -74,7 +79,27 @@ headcount:
     count: 23
     source: y-combinator
     confidence: high
+press:
+  - date: 2024-07-25
+    headline: Swap your daily stress for a VR mountain landscape with a single snap. 'It calms instantly'
+    outlet: ioplus
+    url: https://ioplus.nl/archive/en/swap-your-daily-stress-for-a-vr-mountain-landscape-with-a-single-snap-it-calms-instantly/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2019-03-20
+    headline: 'Meet Psylaris: The Dutch startup which uses VR to treat mental illness'
+    outlet: Silicon Canals
+    url: https://siliconcanals.com/meet-psylaris-the-dutch-startup-which-uses-vr-to-treat-mental-illness/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  preqin-psylaris:
+    url: https://www.preqin.com/data/profile/asset/psylaris/774320
+    title: Psylaris
+    publisher: Preqin
+    kind: database
+    published: 2025-10
+    retrieved: 2026-12-02
   psylaris-com:
     url: https://psylaris.com/
     title: Psylaris — one-liner source

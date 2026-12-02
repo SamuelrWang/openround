@@ -33,6 +33,10 @@ review:
   - needs description
   - "note: YC page states founded 2022; existing record uses batch year 2023. Direct year preferred. No funding on YC page; accelerator program (W23) is the funding source. (https://www.ycombinator.com/companies/proglix)"
   - "note: Seedtable lists seed as $1.4M; backers per DailySocial: 500 Global, Number Capital, Magic Fund, Arkana Ventures, MDI. (https://seedtable.com/companies/proglix/funding-rounds/seed-2023-02)"
+  - "note: Seed amount: 500 Startups post and e27 headline state US$1.35M. Existing total_raised 1.85 (CB Insights) not confirmed by an opened page. Post dated 2023-03-01; e27 URL dated 20230224 (e27 page returned 403). Valuation not public. (https://500.co/content/daily-markup-692-proglix-raises-us1-35m-to-make-raw-materials-shopping-easier-for-indonesian-smes)"
+  - "alt: seed round source = e27 (https://e27.co/proglix-secures-us1-35m-to-make-raw-material-procurement-easy-for-indonesian-smes-20230224); round date 2023-02-24 comes from the e27 URL, 500 Global post dated 2023-03-01, so date unconfirmed and confidence kept medium."
+  - "note: MDI Arise (named by 500 Global) is a new investor file, not matched to mdi-ventures; Arkana Ventures new file."
+  - "note: no public source found for: x, careers, press (e27/dailysocial blocked or empty, 500.co not opened) (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -60,8 +64,13 @@ rounds:
     date: 2023-02-24
     amount_usd_m: 1.35
     leads: []
-    investors: []
-    source: e27-2023-02
+    investors:
+      - 500-global
+      - number-capital
+      - magic-fund
+      - arkana-ventures
+      - mdi-arise
+    source: five-hundred-proglix-2023-03
     confidence: medium
 programs:
   - program: y-combinator
@@ -75,6 +84,13 @@ headcount:
     source: y-combinator
     confidence: high
 sources:
+  five-hundred-proglix-2023-03:
+    url: https://500.co/content/daily-markup-692-proglix-raises-us1-35m-to-make-raw-materials-shopping-easier-for-indonesian-smes
+    title: "Daily Markup 692: Proglix raises US1.35M to make raw materials shopping easier for Indonesian SMEs"
+    publisher: 500 Global
+    kind: company
+    published: 2023-03-01
+    retrieved: 2026-12-02
   proglix-com:
     url: https://proglix.com/en
     title: Proglix — one-liner source

@@ -35,6 +35,9 @@ review:
   - "note: Direct sourced founded 2017 (YC page) differs from batch-derived 2018 in the file; prefer 2017. (https://www.ycombinator.com/companies/quantstamp)"
   - "note: Totals conflict: CB Insights $250K over 11 rounds; a Silicon Valley Investclub tear sheet claims $137.62M Series A-1 at $1.02B (unverified); Crunchbase range ~$3.25M-$149.54M. No total or valuation recorded. (https://www.cbinsights.com/company/quantstamp/financials)"
   - "note: Seedtable lists a ~$120K pre-seed Jan 2018 and a seed ~Mar 2019. (https://seedtable.com/companies/quantstamp/funding-rounds/pre-seed-2018-01)"
+  - "note: total_raised: no opened page states a total (AlphaGrowth lists $3,245,000 across two amounts, a database). Seed amount 3.125 rests on AlphaGrowth only; the Quantstamp post dated 2019-02-27 gives no amount, AlphaGrowth lists the seed announced 2019-03-06. Same round as the one recorded 2019-03, now dated and sourced from the company post. (https://alphagrowth.io/quantstamp/company)"
+  - "note: Nomura Holdings (named by the Quantstamp post) resolved to existing investor file nomura. Round amount 3.125 is not stated on the company post; it rests on AlphaGrowth only. (https://www.quantstamp.com/blog/quantstamp-expands-to-japan-with-investment-from-nomura-holdings-and-digital-garage)"
+  - "note: no public source found for: careers (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -49,11 +52,13 @@ people:
     confidence: high
 rounds:
   - round: Seed
-    date: 2019-03
+    date: 2019-02-27
     amount_usd_m: 3.125
     leads: []
-    investors: []
-    source: alphagrowth
+    investors:
+      - nomura
+      - digital-garage
+    source: quantstamp-2019-02
     confidence: medium
 programs:
   - program: y-combinator
@@ -66,7 +71,27 @@ headcount:
     count: 80
     source: y-combinator
     confidence: high
+press:
+  - date: 2022-12-13
+    headline: Quantstamp Launches Security Platform for Select Founding Partners
+    outlet: Quantstamp
+    url: https://quantstamp.com/blog/quantstamp-security-platform-select-founding-partners
+    type: press
+    retrieved: 2026-12-02
+  - date: 2019-03-22
+    headline: Quantstamp Auditing Blockchain-based Social Crowdfunding Platform Financie
+    outlet: Quantstamp
+    url: https://quantstamp.com/blog/quantstamp-auditing-blockchain-based-social-crowdfunding-platform-financie
+    type: press
+    retrieved: 2026-12-02
 sources:
+  quantstamp-2019-02:
+    url: https://www.quantstamp.com/blog/quantstamp-expands-to-japan-with-investment-from-nomura-holdings-and-digital-garage
+    title: Quantstamp Expands to Japan with Investment from Nomura Holdings and Digital Garage
+    publisher: Quantstamp
+    kind: company
+    published: 2019-02-27
+    retrieved: 2026-12-02
   quantstamp-com:
     url: https://quantstamp.com/
     title: Quantstamp — one-liner source
