@@ -24,6 +24,7 @@ links:
   website: https://www.odysaviation.com/
   x: https://twitter.com/OdysAviation
   linkedin: https://www.linkedin.com/company/odys-aviation/
+  careers: https://www.odysaviation.com/careers
 ats:
   type: ashby
   board: odys-aviation
@@ -41,12 +42,16 @@ review:
   - "note: Round name not stated; labelled Seed. Phocuswire headline says $12.4M. Investors not found. (https://news.google.com/rss/search?q=Odys+Aviation+raises)"
   - "note: Lead (Nova Threshold) and Tuchen Ventures from search-result snippets of the Business Wire release; page not opened (403). (https://www.businesswire.com/news/home/20251009680128/en)"
   - "note: Valuation is last reported (Oct 2025), basis not stated; Dealroom range $100-250M. Totals: CB Insights $38.53M, Seedtable $41.9M, Premier Alts $40.0M. (https://dealroom.co/companies/odys-aviation)"
+  - "note: re-sourced: Series A round source changed from the eVTOL Insights article (does not name Nova Threshold as investor or lead) to the LA Business Journal article, which names Nova Threshold as lead and Tuchen Ventures. (https://labusinessjournal.com/manufacturing/aviation-firm-lands-26-million-series-a/) (2026-12-02 max-enrich)"
+  - "note: Aviation Week headline says $26M, its (paywalled) summary says $22M Series A; $26M kept (LA Business Journal also $26M). (https://aviationweek.com/aerospace/advanced-air-mobility/odys-closes-26m-series-funding-round) (2026-12-02 max-enrich)"
+  - "alt: Seed round amount_usd_m = 12 (https://www.ycombinator.com/companies/odys-aviation)"
 field_sources:
   founded: y-combinator
   description: y-combinator
   hq: y-combinator
   links.x: y-combinator
   links.linkedin: y-combinator
+  links.careers: odys-careers
   valuation_usd_m: premier-alternatives
   total_raised_usd_m: zoominfo
 people:
@@ -68,15 +73,20 @@ rounds:
       - nova-threshold
     investors:
       - tuchen-ventures
-    source: evtol-insights-2025-10
-    confidence: medium
+    source: la-business-journal-2025-10
+    confidence: high
   - round: Seed
     date: 2022-02-10
-    amount_usd_m: 12
+    amount_usd_m: 12.4
     leads: []
-    investors: []
-    source: y-combinator
-    confidence: medium
+    investors:
+      - giant-ventures
+      - soma-capital
+      - countdown-capital
+      - nikhil-goel-2
+      - kyle-vogt
+    source: techcrunch-2022-02
+    confidence: high
 programs:
   - program: y-combinator
     batch: S21
@@ -88,7 +98,40 @@ headcount:
     count: 11
     source: y-combinator
     confidence: high
+press:
+  - date: 2025-10-10
+    headline: Odys Closes $26M Series A Funding Round
+    outlet: Aviation Week
+    url: https://aviationweek.com/aerospace/advanced-air-mobility/odys-closes-26m-series-funding-round
+    type: news
+    retrieved: 2026-12-02
+  - date: 2022-02-10
+    headline: Odys Aviation, formerly Craft Aerospace, raises $12M for its unique VTOL passenger aircraft
+    outlet: TechCrunch
+    url: https://techcrunch.com/2022/02/10/odys-aviation-formerly-craft-aerospace-raises-12m-for-its-unique-vtol-passenger-aircraft
+    type: news
+    retrieved: 2026-12-02
 sources:
+  odys-careers:
+    url: https://www.odysaviation.com/careers
+    title: https://www.odysaviation.com/careers
+    publisher: Odys Aviation
+    kind: company
+    retrieved: 2026-12-02
+  la-business-journal-2025-10:
+    url: https://labusinessjournal.com/manufacturing/aviation-firm-lands-26-million-series-a/
+    title: Aviation Firm Lands $26 Million Series A
+    publisher: Los Angeles Business Journal
+    kind: press
+    published: 2025-10-13
+    retrieved: 2026-12-02
+  techcrunch-2022-02:
+    url: https://techcrunch.com/2022/02/10/odys-aviation-formerly-craft-aerospace-raises-12m-for-its-unique-vtol-passenger-aircraft
+    title: Odys Aviation, formerly Craft Aerospace, raises $12M for its unique VTOL passenger aircraft
+    publisher: TechCrunch
+    kind: press
+    published: 2022-02-10
+    retrieved: 2026-12-02
   odysaviation-com:
     url: https://www.odysaviation.com/
     title: Odys Aviation — one-liner source
