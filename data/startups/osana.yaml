@@ -34,6 +34,9 @@ review:
   - "note: Founded year sources differ (one snippet says 2019, unattributed); HQ conflicting (Argentina-based remote vs Brazil). Not recorded. (https://www.lavca.org/general-catalyst-leads-usd20m-series-a-for-argentine-healthtech-osana-salud/)"
   - "note: Total conflict: TechCrunch $26.5M; CB Insights $32.5M; Village $27M. No valuation disclosed. (https://www.osanasalud.com/en/pr-inversion-osana)"
   - "note: osanasalud.com home links no LinkedIn/X and states no HQ. (https://osanasalud.com/)"
+  - "note: valuation not disclosed in TechCrunch article; CB Insights total $32.5M conflicts with TechCrunch $26.5M (search snippet only). (https://www.cbinsights.com/investor/osana)"
+  - "note: headcount 100 is a floor (Forbes AR says more than 100); no HQ city in Forbes AR or iProUP; Forbes AR says founded 2019. (https://www.forbesargentina.com/negocios/asi-osana-healthtech-argentina-destacada-startups-mas-prometedoras-mundo-n19854)"
+  - "note: Series A investors FJ Labs, AforeVC, K50 Ventures, Addition added from TechCrunch; AforeVC mapped to afore-capital (afore.vc), K50 Ventures created as k50-ventures (not merged with k50). (https://techcrunch.com/?p=2195973)"
 field_sources:
   description: osanasalud-com
   founded: descubre
@@ -58,9 +61,38 @@ rounds:
     investors:
       - quiet-capital
       - preface-ventures
+      - fjlabs
+      - afore-capital
+      - k50-ventures
+      - addition
     source: lavca
     confidence: medium
+headcount:
+  - date: 2022-08-03
+    count: 100
+    source: forbes-argentina-2022-08
+    confidence: medium
+press:
+  - date: 2022-08-21
+    headline: Esta startup argentina recibió u$s 26 millones, y quiere revolucionar la salud en Latinoamérica
+    outlet: iProUP
+    url: https://www.iproup.com/startups/33755-startup-argentina-recibe-us26-millones-se-expande-por-la-region
+    type: news
+    retrieved: 2026-12-02
+  - date: 2022-08-03
+    headline: Así es Osana, la healthtech argentina destacada entre las startups más prometedoras del mundo
+    outlet: Forbes Argentina
+    url: https://www.forbesargentina.com/negocios/asi-osana-healthtech-argentina-destacada-startups-mas-prometedoras-mundo-n19854
+    type: feature
+    retrieved: 2026-12-02
 sources:
+  forbes-argentina-2022-08:
+    url: https://www.forbesargentina.com/negocios/asi-osana-healthtech-argentina-destacada-startups-mas-prometedoras-mundo-n19854
+    title: Así es Osana, la healthtech argentina destacada entre las startups más prometedoras del mundo
+    publisher: Forbes Argentina
+    kind: press
+    published: 2022-08-03
+    retrieved: 2026-12-02
   osanasalud-com:
     url: https://osanasalud.com/
     title: Osana — one-liner source
