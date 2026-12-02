@@ -39,6 +39,9 @@ review:
   - "note: Round name not stated in article; recorded as Other. Investors named: the venture arm of FabFitFun and Will Smith's Dreamers VC."
   - "note: Elle Decoration calls Zach Rosner a business partner who helped Shahid start the company; no page opened calls him a founder. (https://www.elledecoration.co.uk/design/a60564037/our-place-shiza-shahid/)"
   - "note: CB Insights lists Series A $7.55M on 2020-07-22 (3 rounds); Pulse 2.0 shows $2.35M earlier round only. No valuation found (Dealroom Nov 2019 estimate EV $9-14M). (https://app.dealroom.co/companies/our_place)"
+  - "alt: zach-rosner role = Business partner who helped start the company, founder false (https://www.elledecoration.co.uk/design/a60564037/our-place-shiza-shahid/); Fortune calls him Our Place cofounder, so the better-sourced Fortune role is used"
+  - "note: Fortune also names Amir Tehrani (Shahid's husband) as a third cofounder; not staged as a person. (https://www.fortune.com/2019/11/28/our-place-always-pan-cookware-design/)"
+  - "note: no public source found for: x, linkedin, careers, headcount (homepage text fetch showed no social links) (2026-12-02 max-enrich)"
 field_sources:
   description: fromourplace-com
   founded: who-what-wear
@@ -51,9 +54,9 @@ people:
     source: who-what-wear
     confidence: medium
   - person: zach-rosner
-    role: Business partner who helped start the company
-    founder: false
-    source: elle-decoration
+    role: Cofounder
+    founder: true
+    source: fortune-2019-11
     confidence: medium
 rounds:
   - round: Other
@@ -65,7 +68,21 @@ rounds:
       - dreamers-vc
     source: techcrunch-2019-11
     confidence: medium
+press:
+  - date: 2019-11-28
+    headline: These Designers Created a Pan That Is Able to Replace Most of Your Cookware by Itself
+    outlet: Fortune
+    url: https://www.fortune.com/2019/11/28/our-place-always-pan-cookware-design/
+    type: feature
+    retrieved: 2026-12-02
 sources:
+  fortune-2019-11:
+    url: https://www.fortune.com/2019/11/28/our-place-always-pan-cookware-design/
+    title: These Designers Created a Pan That Is Able to Replace Most of Your Cookware by Itself
+    publisher: Fortune
+    kind: press
+    published: 2019-11-28
+    retrieved: 2026-12-02
   fromourplace-com:
     url: https://fromourplace.com/
     title: Our Place — one-liner source

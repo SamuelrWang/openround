@@ -37,6 +37,8 @@ review:
   - "note: Dealroom snippet lists an $11.7M early-stage VC round, no date or investors, founded 2025, Berkeley CA; not recorded as a round (date required). (https://app.dealroom.co/companies/path_power)"
   - "note: Dealroom snippet lists one $11.7M early-stage VC round, no date or investors; total itself not visible without login. Pathway Power (San Diego) is a different company. (https://app.dealroom.co/companies/path_power)"
   - "note: Only LinkedIn in footer, no X. (https://pathpower.com/)"
+  - "note: Form D round added (first sale 2026-09-09, $11,681,997 sold to 23 investors, equity); the filing gives no round label or investor names, Dealroom calls it Early VC, so labelled Other. (https://www.sec.gov/Archives/edgar/data/2156622/000215662226000001/primary_doc.xml)"
+  - "note: no public source found for: valuation, investors, x, careers, headcount, press, founders beyond the about page (homepage names none; searches returned no article about Path Power opened) (2026-12-02 max-enrich)"
 field_sources:
   description: pathpower-com
   links.linkedin: pathpower-com
@@ -54,7 +56,22 @@ people:
     founder: true
     source: path-power
     confidence: high
+rounds:
+  - round: Other
+    date: 2026-09-09
+    amount_usd_m: 11.681997
+    leads: []
+    investors: []
+    source: sec-form-d-2026-09
+    confidence: high
 sources:
+  sec-form-d-2026-09:
+    url: https://www.sec.gov/Archives/edgar/data/2156622/000215662226000001/primary_doc.xml
+    title: Path Power, Inc. Form D filed 2026-09-24
+    publisher: SEC EDGAR
+    kind: registry
+    published: 2026-09-24
+    retrieved: 2026-12-02
   pathpower-com:
     url: https://pathpower.com/
     title: Path Power — one-liner source

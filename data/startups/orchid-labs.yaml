@@ -13,7 +13,7 @@ tags:
   - bandwidth
 founded: 2017
 hq: San Francisco
-total_raised_usd_m: 47.7
+total_raised_usd_m: 48
 links:
   website: https://www.orchid.com/
   x: https://x.com/orchidprivacy
@@ -34,13 +34,19 @@ review:
   - "note: removed Other 2019-05 $43M round (Samuel 2026-11-29): only source was a Google News search; the opened CoinDesk page says Orchid has raised a total of $43M in a token pre-sale (cumulative total, not a dated round). (https://www.coindesk.com/markets/2019/05/07/orchid-tops-43-million-raised-in-token-sale-for-crypto-tor-alternative/)"
   - "note: Total conflict: CoinCarp $40.8M; Cointelegraph: $36.1M SAFT closed in 2018 plus $4.7M seed. No valuation found (OXT token FDV is not a company valuation). (https://cointelegraph.com/news/orchid-labs-secures-7-mln-towards-development-of-protocol-to-end-internet-surveillance)"
   - "not promoted: no sourced round"
+  - "alt: total_raised_usd_m = 47.7 (https://wellfound.com/company/orchid-labs/funding); CoinGeek (press) says $48M, Cointelegraph and CoinCarp figures also differ; all are token sales, not equity"
+  - "note: SEC Form D (first sale 2017-07-21) states $4.5M sold to 31 investors; likely the same raise as the CoinDesk $4.7M token pre-sale but the filing does not say so. Recorded round uses CoinDesk. (https://www.sec.gov/Archives/edgar/data/1721086/000172108617000001/primary_doc.xml)"
+  - "note: The 2018 round is a token (SAFT) offering from a Form D with no investor names or round label; labelled Other. (https://www.sec.gov/Archives/edgar/data/1721086/000172108618000001/primary_doc.xml)"
+  - "note: TechCrunch names five founders including Gustav Simonsson, Jay Freeman and Brian Fox; roles and current status not confirmed, only Bell and Waterhouse staged. (https://techcrunch.com/2018/04/20/orchid-labs-is-in-the-process-of-raising-125-million-for-its-surveillance-free-layer-atop-the-internet)"
+  - "note: no public source found for: valuation (2026-12-02 max-enrich)"
+  - "note: no public source found for: linkedin, careers, headcount (homepage links none) (2026-12-02 max-enrich)"
 field_sources:
   description: orchid-com
   links.x: orchid-com
   links.github: orchid-com
   founded: crunchbase
   hq: crunchbase
-  total_raised_usd_m: wellfound
+  total_raised_usd_m: coingeek-2019-05
 people:
   - person: steven-waterhouse
     role: CEO and Co-Founder
@@ -52,7 +58,43 @@ people:
     founder: true
     source: crunchbase
     confidence: medium
-rounds: []
+  - person: stephen-bell
+    role: Co-founder
+    founder: true
+    source: techcrunch-2018-04
+    confidence: medium
+rounds:
+  - round: Other
+    date: 2018-03-28
+    amount_usd_m: 36.128073
+    leads: []
+    investors: []
+    source: sec-form-d-2018-04
+    confidence: high
+  - round: Other
+    date: 2017-10-26
+    amount_usd_m: 4.7
+    leads: []
+    investors:
+      - andreessen-horowitz
+      - blockchain-capital
+      - compound-2
+      - tuesday-capital
+      - danhua-capital
+      - draper-fisher-jurvetson
+      - metastable
+      - polychain-capital
+      - sequoia-capital
+      - struck-capital
+    source: coindesk-2017-10
+    confidence: high
+press:
+  - date: 2018-04-20
+    headline: Orchid Labs is in the process of raising $125 million for its surveillance-free layer atop the internet
+    outlet: TechCrunch
+    url: https://techcrunch.com/2018/04/20/orchid-labs-is-in-the-process-of-raising-125-million-for-its-surveillance-free-layer-atop-the-internet
+    type: news
+    retrieved: 2026-12-02
 sources:
   orchid-com:
     url: https://www.orchid.com/
@@ -78,3 +120,31 @@ sources:
     publisher: Wellfound
     kind: database
     retrieved: 2026-11-26
+  coingeek-2019-05:
+    url: https://coingeek.com/orchid-labs-raises-48m-to-end-internet-surveillance
+    title: Orchid Labs raises $48M to end internet surveillance
+    publisher: CoinGeek
+    kind: press
+    published: 2019-05-10
+    retrieved: 2026-12-02
+  coindesk-2017-10:
+    url: https://www.coindesk.com/markets/2017/10/26/tokenized-tor-a16z-dfj-and-more-back-private-internet-project-orchid
+    title: "Tokenized Tor: a16z, DFJ and more back private internet project Orchid"
+    publisher: CoinDesk
+    kind: press
+    published: 2017-10-26
+    retrieved: 2026-12-02
+  sec-form-d-2018-04:
+    url: https://www.sec.gov/Archives/edgar/data/1721086/000172108618000001/primary_doc.xml
+    title: Orchid Labs Inc. Form D filed 2018-04-20
+    publisher: SEC EDGAR
+    kind: registry
+    published: 2018-04-20
+    retrieved: 2026-12-02
+  techcrunch-2018-04:
+    url: https://techcrunch.com/2018/04/20/orchid-labs-is-in-the-process-of-raising-125-million-for-its-surveillance-free-layer-atop-the-internet
+    title: Orchid Labs is in the process of raising $125 million for its surveillance-free layer atop the internet
+    publisher: TechCrunch
+    kind: press
+    published: 2018-04-20
+    retrieved: 2026-12-02
