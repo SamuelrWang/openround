@@ -44,6 +44,10 @@ review:
   - "note: Website conflict: YC page lists https://ziphq.com/, current record has https://zip.com/. Used YC page value. (https://www.ycombinator.com/companies/zip)"
   - "alt: links.website = https://ziphq.com/ (https://www.ycombinator.com/companies/zip)"
   - "note: Valuation basis not stated in snippet; Series D $190M led by BOND, Oct 2024. (https://www.businesswire.com/news/home/20241021142811/en/Zip-Secures-190-Million-in-Landmark-Series-D-Funding)"
+  - "note: ziphq.com 301-redirects to zip.com, so the rounds match the recorded website (https://zip.com/blog/series-d)"
+  - "note: TechCrunch 2022 says total funding $81 million after the Series B; 2023 article says 'war chest stands at $181 million' (not a stated total raised) (https://techcrunch.com/2022/05/25/zip-closes-on-43m-at-1-2b-valuation)"
+  - "note: headcount from YC directory Team Size field; no company page states a count (https://www.ycombinator.com/companies/zip)"
+  - "note: Series D lead and investors also stated in the company post; valuation basis not stated (https://zip.com/blog/series-d)"
   - "note: CB Insights lists $358.13M over seven rounds. (https://www.cbinsights.com/company/evergreen-2/financials)"
   - "note: ZoomInfo lists $333M. (https://www.zoominfo.com/financial/zip/557179160)"
 field_sources:
@@ -70,30 +74,60 @@ rounds:
   - round: Series D
     date: 2024-10-21
     amount_usd_m: 190
-    leads: []
-    investors: []
+    leads:
+      - bond
+    investors:
+      - dst-global
+      - adams-street-partners
+      - alkeon-capital
+      - y-combinator
+      - crv
     source: crunchbase-news-2024-10
-    confidence: medium
+    confidence: high
   - round: Series C
     date: 2023-05-16
     amount_usd_m: 100
-    leads: []
-    investors: []
+    leads:
+      - y-combinator
+    investors:
+      - crv
+      - tiger-global
     source: techcrunch-2023-05
-    confidence: medium
+    confidence: high
   - round: Series B
     date: 2022-05-25
     amount_usd_m: 43
-    leads: []
-    investors: []
+    leads:
+      - yc-continuity
+    investors:
+      - tiger-global
+      - crv
     source: techcrunch-2022-05
-    confidence: medium
+    confidence: high
 programs:
   - program: y-combinator
     batch: S20
     year: 2020
     source: y-combinator
     confidence: high
+headcount:
+  - date: 2026-12-02
+    count: 500
+    source: y-combinator
+    confidence: medium
+press:
+  - date: 2024-10-21
+    headline: Zip secures $190 million in landmark Series D funding
+    outlet: Zip
+    url: https://zip.com/blog/series-d
+    type: press
+    retrieved: 2026-12-02
+  - date: 2023-05-16
+    headline: Procurement platform Zip raises $100M at a $1.5 billion valuation
+    outlet: TechCrunch
+    url: https://techcrunch.com/2023/05/16/procurement-platform-zip-raises-100m-at-a-1-5-billion-valuation/
+    type: news
+    retrieved: 2026-12-02
 sources:
   zip-com:
     url: https://zip.com/
@@ -108,26 +142,26 @@ sources:
     kind: database
     retrieved: 2026-11-18
   crunchbase-news-2024-10:
-    url: https://news.google.com/rss/articles/CBMijwFBVV95cUxNPEVkb2hvZlpkdmRtU2tNdGREMFVoOVhnZnN3MlNPODd4Q1Z0R3NELTd0djZITVotaFcxM0hrOFpVX3NBbkFIbmQ5V3pFS2VYU3N2UVhQTDJwbXNCTlBPTFJFU2doVHotQUllWlhrR3Y0dGkxMlJPZDhUV3FHMm1JVmFkS2drNExqWGpRWG1mQQ?oc=5
+    url: https://news.crunchbase.com/venture/ai-enhanced-procurement-startup-zip-series-d-bond
     title: AI-Enhanced Procurement Startup Zip Locks Up $190M At $2.2B Valuation
     publisher: Crunchbase News
     kind: press
     published: 2024-10-21
-    retrieved: 2026-11-18
+    retrieved: 2026-12-02
   techcrunch-2023-05:
-    url: https://news.google.com/rss/articles/CBMinwFBVV95cUxQbzNBRTJrWEtvT0l1eGE5ZG9TZ3hEVkZMUk9xOW9oMHJRS2xCQnZYMFVhOEk0a0dWMWNVLXZEd0JWR3Q0MXFYRTlCR09fbE1sSzduczVxaEl1TWNiTmpnd0cxQXRqM0g0M1ZuUWZzT2xtajVna0lrNzlPMEFhcTBYRi0taHM3VFZ6VHlxZF9DMERRMTIyWHh1ZEN3Mkc2UDA?oc=5
+    url: https://techcrunch.com/2023/05/16/procurement-platform-zip-raises-100m-at-a-1-5-billion-valuation/
     title: Procurement platform Zip raises $100M at a $1.5 billion valuation
     publisher: TechCrunch
     kind: press
     published: 2023-05-16
-    retrieved: 2026-11-18
+    retrieved: 2026-12-02
   techcrunch-2022-05:
-    url: https://news.google.com/rss/articles/CBMiekFVX3lxTFBUTy1FeWpEYUs3TTlYNUljRVZTaWJWMmp5Q2kzUW9fTXpFQ0owTUxqc1FKdzNxUENvQjloOHF5VVBoN3VJQXp3LUZiNmRRVkJYWlNDUkZKY1pWYUhaMVV0a3g2UUhJZU9zSGI2d3dXdnFYU0RURUxOT1Rn?oc=5
+    url: https://techcrunch.com/2022/05/25/zip-closes-on-43m-at-1-2b-valuation
     title: Zip lines up $43M at a $1.2B valuation for its growing 'concierge for procurement'
     publisher: TechCrunch
     kind: press
     published: 2022-05-25
-    retrieved: 2026-11-18
+    retrieved: 2026-12-02
   finextra:
     url: https://finextra.com/pressarticle/102818/procurement-platform-zip-raises-190-million-at-22-billion-valuation
     title: https://finextra.com/pressarticle/102818/procurement-platform-zip-raises-190-million-at-22-billion-valuation
