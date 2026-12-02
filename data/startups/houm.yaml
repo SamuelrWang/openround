@@ -33,6 +33,9 @@ review:
   - "alt: Series A date = 2021-11-12, leads = none, investors = none (old source: https://news.google.com/rss/search?q=Houm+Series+A+raises+real+estate+Chile)"
   - "note: YC page states founded 2018; existing record used batch year 2021. (https://www.ycombinator.com/companies/houm)"
   - "note: TechCrunch total was as of Nov 2021. Dealroom $44.5M; CB Insights $54.75M (later). No company valuation disclosed; StartupHub estimate only. (https://dealroom.co/companies/houm/)"
+  - "note: no public source found for: x, linkedin, careers (houm.com page content showed no footer social/career links) (2026-12-02 max-enrich)"
+  - "note: CB Insights snippet lists a $10M round on 2022-07-01; no page opened, not added. Valuation not disclosed. (2026-12-02 max-enrich)"
+  - "note: Seed investor 'Goodwater Ventures' and 'Myelin' created as separate investor files; may be the same firms as goodwater-capital and myelin-vc (https://techcrunch.com/?p=2152371)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -65,6 +68,19 @@ rounds:
       - rahul-mehta
     source: techcrunch-2021-11
     confidence: high
+  - round: Seed
+    date: 2021-05-17
+    amount_usd_m: 8
+    leads: []
+    investors:
+      - y-combinator
+      - goodwater-ventures
+      - onevc
+      - vast-vc
+      - liquid2
+      - myelin
+    source: techcrunch-2021-05
+    confidence: high
 programs:
   - program: y-combinator
     batch: W21
@@ -76,7 +92,35 @@ headcount:
     count: 400
     source: y-combinator
     confidence: high
+  - date: 2021-11-11
+    count: 350
+    source: techcrunch-2021-11
+    confidence: medium
+  - date: 2021-05-17
+    count: 200
+    source: techcrunch-2021-05
+    confidence: medium
+press:
+  - date: 2021-11-11
+    headline: Chilean proptech startup Houm raises $35M Series A to expand across LatAm
+    outlet: TechCrunch
+    url: https://techcrunch.com/2021/11/11/chilean-proptech-startup-houm-raises-35m-series-a-to-expand-across-latam/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2021-05-17
+    headline: Fresh out of YC, Houm raises $8M to improve the home rental and sales market in LatAm
+    outlet: TechCrunch
+    url: https://techcrunch.com/?p=2152371
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2021-05:
+    url: https://techcrunch.com/?p=2152371
+    title: Fresh out of YC, Houm raises $8M to improve the home rental and sales market in LatAm
+    publisher: TechCrunch
+    kind: press
+    published: 2021-05-17
+    retrieved: 2026-12-02
   houm-com:
     url: https://houm.com/
     title: Houm — one-liner source
