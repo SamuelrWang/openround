@@ -18,6 +18,7 @@ total_raised_usd_m: 43.6
 links:
   website: https://traba.work/
   careers: https://traba.work/company/careers
+  linkedin: https://www.linkedin.com/company/traba-work
 ats:
   type: ashby
   board: traba
@@ -36,10 +37,14 @@ review:
   - "note: HQ not stated on traba.work; 2021 Miami Herald headline says the company is being built in Miami. (https://news.google.com/rss/search?q=Traba+staffing+founded+raised)"
   - "note: CB Insights says $42M; Clay/TrueUp say $45.6M. (https://www.cbinsights.com/company/traba-1/financials)"
   - "note: Clay describes New York; FinSMEs says Miami and NYC. (https://clay.com/dossier/traba-funding)"
+  - "note: Refresh Miami (Oct 26, 2023) labels the $22M round 'Series A2', not Series B; existing 'Series B' label kept, verify. Series B round source switched from a Google News redirect (GlobeNewswire headline 'Traba Raises $22M led by Founders Fund as the first investment from Fund VIII') to Refresh Miami. Valuation $120M post-money only for the 2022 round (https://refreshmiami.com/traba-raises-22m-led-by-founders-fund-more-expansion-on-the-way/)"
+  - "note: staged headcount 22 (2022-07-07, TechCrunch) skipped: read from a fetch summary, no verbatim quote kept; re-check (2026-12-02 max-enrich)"
+  - "note: no public source found for: x (homepage lists LinkedIn only) (2026-12-02 max-enrich)"
 field_sources:
   description: traba
   founded: traba
   links.careers: traba-work
+  links.linkedin: traba-work
   total_raised_usd_m: refresh-miami
   hq: refresh-miami
 people:
@@ -59,17 +64,45 @@ rounds:
     amount_usd_m: 22
     leads:
       - founders-fund
-    investors: []
-    source: globenewswire
+    investors:
+      - khosla-ventures
+    source: refresh-miami
     confidence: medium
   - round: Series A
     date: 2022-07-07
     amount_usd_m: 20
-    leads: []
-    investors: []
-    source: techcrunch
-    confidence: medium
+    valuation_usd_m: 120
+    valuation_basis: post
+    leads:
+      - khosla-ventures
+    investors:
+      - founders-fund
+      - general-catalyst
+      - scifi-vc
+      - atomic-2
+    source: techcrunch-2022-07
+    confidence: high
+press:
+  - date: 2023-10-26
+    headline: "Traba raises $22M led by Founders Fund; more expansion on the way"
+    outlet: Refresh Miami
+    url: https://refreshmiami.com/traba-raises-22m-led-by-founders-fund-more-expansion-on-the-way/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2022-07-07
+    headline: "Traba raises $20M to match contractors with events and warehouse work"
+    outlet: TechCrunch
+    url: https://techcrunch.com/2022/07/07/traba-raises-20m-to-match-contractors-with-events-and-warehouse-work/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2022-07:
+    url: https://techcrunch.com/?p=2345584
+    title: Traba raises $20M to match contractors with events and warehouse work
+    publisher: TechCrunch
+    kind: press
+    published: 2022-07-07
+    retrieved: 2026-12-02
   traba-work:
     url: https://traba.work/
     title: Traba — one-liner source
