@@ -21,6 +21,7 @@ valuation_usd_m: 735
 links:
   website: https://upvest.co/
   linkedin: https://www.linkedin.com/company/upvest/
+  careers: https://upvest.co/careers
 last_verified: 2026-11-17
 source: upvest-co
 confidence: high
@@ -31,6 +32,10 @@ found_via:
 review:
   - one_liner_truncated
   - "note: 2026 round = $90M equity plus $35M debt facility still being finalised at publication; $125M total recorded, label Other (page gives no series). Valuation EUR 640M has no pre/post so left off the round. (https://thenextweb.com/news/upvest-125m-raise-tencent-sapphire-ventures)"
+  - "note: 2026 round = $90M equity led by Sapphire Ventures and Tencent plus $35M debt facility being finalised (company post). (https://upvest.co/blog/upvest-secures-125m)"
+  - "note: Series C amount EUR 100m on company page, no USD; TechCrunch says 'around $105 million', not exact. (https://techcrunch.com/?p=2929322)"
+  - "note: Series A total EUR12m (EUR7m + EUR5m extension); no USD figure on page. (https://upvest.co/blog/upvest-closes-eu12m-series-a-with-additional-financing-from-earlybird-to-offer-the-first-european-securities-api-for-fintechs)"
+  - "note: no public source found for: total_raised (no opened page states a total); valuation not disclosed by company (says only 'multiple-fold increase'); x. (2026-12-02 max-enrich)"
   - "alt: amount_usd_m = 105 for Series C 2024-12-11 (old source: https://news.google.com/rss/search?q=Upvest+raises)"
   - "note: Series C amount EUR 100m (page gives no USD, so amount_usd_m omitted); Series A+ total EUR 12m with EUR 5m extension led by Earlybird, no USD, label Series A, old value 14.5 USD removed (old source: https://news.google.com/rss/search?q=Upvest+raises). (https://upvest.co/blog/upvest-closes-eu12m-series-a-with-additional-financing-from-earlybird-to-offer-the-first-european-securities-api-for-fintechs)"
   - "alt: round label = Other for 2022-06-16 (old source: https://news.google.com/rss/search?q=Upvest+raises)"
@@ -41,6 +46,7 @@ field_sources:
   description: upvest
   hq: upvest
   links.linkedin: upvest
+  links.careers: upvest-co
   valuation_usd_m: pe-insights-2026-03
 people:
   - person: martin-kassing
@@ -65,7 +71,9 @@ rounds:
     leads:
       - sapphire-ventures
       - tencent
-    investors: []
+    investors:
+      - bessemer-venture-partners
+      - blackrock
     source: tnw-2026-03
     confidence: high
   - round: Series C
@@ -104,9 +112,36 @@ rounds:
       - hv-capital
       - partech
       - maximilian-tayenthal
+      - felix-haas
+      - reiner-mauch
     source: upvest-series-a-2020-12
     confidence: high
+headcount:
+  - date: 2024-12-12
+    count: 170
+    source: tech-eu-2024-12
+    confidence: medium
+press:
+  - date: 2026-03-17
+    headline: Upvest raises $125M at €640M valuation as European retail investing accelerates
+    outlet: The Next Web
+    url: https://thenextweb.com/news/upvest-125m-raise-tencent-sapphire-ventures
+    type: news
+    retrieved: 2026-12-02
+  - date: 2024-12-12
+    headline: Investment API Upvest raises €100M Series C
+    outlet: Tech.eu
+    url: https://tech.eu/2024/12/12/investment-api-upvest-raises-eur100m-series-c
+    type: news
+    retrieved: 2026-12-02
 sources:
+  tech-eu-2024-12:
+    url: https://tech.eu/2024/12/12/investment-api-upvest-raises-eur100m-series-c
+    title: Investment API Upvest raises €100M Series C
+    publisher: Tech.eu
+    kind: press
+    published: 2024-12-12
+    retrieved: 2026-12-02
   upvest-co:
     url: https://upvest.co/
     title: Upvest — one-liner source

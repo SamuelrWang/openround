@@ -22,6 +22,7 @@ total_raised_usd_m: 65.84
 links:
   website: https://www.weekend.com/
   x: https://x.com/WeekendHQ
+  careers: https://www.weekend.com/careers
 last_verified: 2026-11-17
 source: weekend-com
 confidence: high
@@ -39,12 +40,17 @@ review:
   - "note: Existing record has founded 2018 from batch year; YC page states 2016. (https://www.ycombinator.com/companies/volley)"
   - "note: Totals conflict: ZoomInfo $55M, Clay $107.3M, PitchBook $115M; chose CB Insights $65.84M. No stated valuation; PremierAlts $300.7M is a secondary-market estimate, not recorded. (https://zoominfo.com/financial/volley-inc/459678109)"
   - "note: Weekend homepage has no LinkedIn link. (https://www.weekend.com/)"
+  - "note: Series C re-sourced from the YC page to the company post (YC page not rechecked). (https://www.weekend.com/post/announcing-volleys-55m-series-c)"
+  - "note: Series A date conflict: Lightspeed says it led Volley's Series A in 2020 and co-led the Series B in 2022 (amounts not stated); other databases date a Series A 2018 (not opened). Recorded as staged. (https://lsvp.com/stories/building-with-volley-the-highest-grossing-ai-powered-games-company/)"
+  - "note: weekend.com about page lists founders Max Child and James Wilsterman, matching Volley; company appears renamed Weekend (description already says so). Verify. (https://www.weekend.com/about)"
+  - "note: no public source found for: total_raised (database totals conflict: 65.84 / 107.3 / 115 seen in search snippets only), valuation, linkedin, headcount. (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   description: y-combinator-2
   hq: y-combinator-2
   total_raised_usd_m: cb-insights
   links.x: weekend
+  links.careers: weekend
 people:
   - person: max-child
     role: Founder & CEO
@@ -60,17 +66,65 @@ rounds:
   - round: Series C
     date: 2024-07-09
     amount_usd_m: 55
-    leads: []
+    leads:
+      - m12
+      - lightspeed-venture-partners
+    investors:
+      - general-catalyst
+      - causeway-media-partners
+      - amazon-alexa-fund
+      - bitkraft-ventures
+      - y-combinator
+      - boost-vc
+      - alumni-ventures
+      - waverley
+      - gaingels
+      - advancit-capital
+      - riverside
+    source: weekend-series-c-2024-07
+    confidence: high
+  - round: Series B
+    date: "2022"
+    leads:
+      - lightspeed-venture-partners
     investors: []
-    source: y-combinator
-    confidence: medium
+    source: lightspeed-volley
+    confidence: high
+  - round: Series A
+    date: "2020"
+    leads:
+      - lightspeed-venture-partners
+    investors: []
+    source: lightspeed-volley
+    confidence: high
 programs:
   - program: y-combinator
     batch: W18
     year: 2018
     source: y-combinator
     confidence: high
+press:
+  - date: 2024-07-10
+    headline: Voice-enabled Volley secures $55 million in Series C funding round
+    outlet: PocketGamer.biz
+    url: http://www.pocketgamer.biz/voice-enabled-volley-secures-55-million-in-series-c-funding-round/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  weekend-series-c-2024-07:
+    url: https://www.weekend.com/post/announcing-volleys-55m-series-c
+    title: Announcing Volley's $55M Series C
+    publisher: Volley (Weekend)
+    kind: company
+    published: 2024-07-09
+    retrieved: 2026-12-02
+  lightspeed-volley:
+    url: https://lsvp.com/stories/building-with-volley-the-highest-grossing-ai-powered-games-company/
+    title: Building with Volley, the highest-grossing AI-powered games company
+    publisher: Lightspeed
+    kind: company
+    published: "2022"
+    retrieved: 2026-12-02
   weekend-com:
     url: https://www.weekend.com/volleygames
     title: Volley — one-liner source
