@@ -25,6 +25,7 @@ links:
   x: https://x.com/revenuecat
   github: https://github.com/RevenueCat
   linkedin: https://www.linkedin.com/company/revenuecat
+  careers: https://jobs.ashbyhq.com/revenuecat
 ats:
   type: ashby
   board: revenuecat
@@ -50,6 +51,11 @@ review:
   - "note: Second round labelled Series C after the 2024 $12M one."
   - "note: Description assembled from company site and YC page text; round figures come from headlines listed on the YC page, not opened articles."
   - "note: Recorded founded_basis was batch year 2018; YC page states Founded: 2017."
+  - "alt: Series C 2025 date = 2025-05-23, confidence medium (https://pulse2.com/revenuecat-50-million-series-c-closed-for-expanding-global-infrastructure-for-consumer-software-monetization)"
+  - "note: re-sourced: Series C 2025 now TechCrunch (2025-05-22): $50M extends the earlier $12M Series C, led by Bain Capital Ventures, $500M post-money, $100M total. (https://techcrunch.com/2025/05/22/revenuecat-raises-50m-as-it-expands-beyond-mobile-app-monetization)"
+  - "note: re-sourced: Series C 2024-04-25 now TechCrunch, which names Adjacent as lead and YC, Index, Volo, SaaStr as participants; company blog states no lead or investors; total raised stated 'more than $68 million'. (https://revenuecat.com/blog/company/series-c-announcement-jacob)"
+  - "note: Seed 2018-10-24 per TechCrunch: $1.5M on top of $120,000 from Y Combinator, led by Jason Lemkin/SaaStr (recorded as SaaStr Fund); RevenueCat Series A post says the round was raised at demo day (Aug-Sep 2018), so month is the article date. SaaStr 2025 post states a $7M valuation for 2018 (basis not stated, not recorded) and SaaStr Fund as first institutional investor. (https://www.saastr.com/how-saastr-fund-backed-revenuecat-went-from-a-1-5m-round-at-7m-valuation-in-2018-to-500m-today)"
+  - "note: no public source found for: headcount (counts seen only in search snippets, not opened) (2026-12-02 max-enrich)"
 field_sources:
   founded: techcrunch-2021-05
   valuation_usd_m: saastr-2025-05
@@ -59,6 +65,7 @@ field_sources:
   links.x: revenuecat-com
   links.github: revenuecat-com
   links.linkedin: linkedin
+  links.careers: revenuecat-com
 people:
   - person: miguel-carranza
     role: Founder
@@ -72,8 +79,10 @@ people:
     confidence: medium
 rounds:
   - round: Series C
-    date: 2025-05-23
+    date: 2025-05-22
     amount_usd_m: 50
+    valuation_usd_m: 500
+    valuation_basis: post
     leads:
       - bain-capital-ventures
     investors:
@@ -82,18 +91,25 @@ rounds:
       - adjacent
       - volo-ventures
       - saastr-fund
-    source: pulse-2-0-2025-05
-    confidence: medium
+    source: techcrunch-2025-05
+    confidence: high
   - round: Series C
     date: 2024-04-25
     amount_usd_m: 12
-    leads: []
-    investors: []
-    source: revenuecat-2024-04
+    leads:
+      - adjacent
+    investors:
+      - y-combinator
+      - index-ventures
+      - volo-ventures
+      - saastr-fund
+    source: techcrunch-2024-04
     confidence: high
   - round: Series B
     date: 2021-05-27
     amount_usd_m: 40
+    valuation_usd_m: 300
+    valuation_basis: post
     leads:
       - yc-continuity
     investors:
@@ -102,8 +118,10 @@ rounds:
       - oakhouse
       - adjacent
       - fundersclub
+      - tobias-balling
+      - nicolas-dessaigne
     source: techcrunch-2021-05
-    confidence: medium
+    confidence: high
   - round: Series A
     date: 2020-08-11
     amount_usd_m: 15
@@ -118,20 +136,59 @@ rounds:
     source: index-ventures-2020-08
     confidence: high
   - round: Seed
-    date: "2018"
+    date: 2018-10-24
     amount_usd_m: 1.5
     leads:
       - saastr-fund
-    investors: []
-    source: saastr-2025-05
-    confidence: medium
+    investors:
+      - fundersclub
+      - oakhouse-partners
+      - buckley-endeavours
+      - josh-buckley
+      - george-deglin
+    source: techcrunch-2018-10
+    confidence: high
 programs:
   - program: y-combinator
     batch: S18
     year: 2018
     source: y-combinator
     confidence: high
+press:
+  - date: 2025-05-22
+    headline: RevenueCat raises $50M as it expands beyond mobile app monetization
+    outlet: TechCrunch
+    url: https://techcrunch.com/2025/05/22/revenuecat-raises-50m-as-it-expands-beyond-mobile-app-monetization
+    type: news
+    retrieved: 2026-12-02
+  - date: 2024-04-25
+    headline: We raised money again
+    outlet: RevenueCat
+    url: https://www.revenuecat.com/blog/company/series-c-announcement-jacob
+    type: press
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2025-05:
+    url: https://techcrunch.com/2025/05/22/revenuecat-raises-50m-as-it-expands-beyond-mobile-app-monetization
+    title: RevenueCat raises $50M as it expands beyond mobile app monetization
+    publisher: TechCrunch
+    kind: press
+    published: 2025-05-22
+    retrieved: 2026-12-02
+  techcrunch-2024-04:
+    url: https://techcrunch.com/2024/04/25/revenuecat-raises-12m-series-c-as-it-expands-its-subscription-management-to-the-web/
+    title: RevenueCat raises $12M Series C as it expands its subscription management to the web
+    publisher: TechCrunch
+    kind: press
+    published: 2024-04-25
+    retrieved: 2026-12-02
+  techcrunch-2018-10:
+    url: https://techcrunch.com/?p=1736541
+    title: RevenueCat founders (TechCrunch, Oct 2018)
+    publisher: TechCrunch
+    kind: press
+    published: 2018-10-24
+    retrieved: 2026-12-02
   revenuecat-com:
     url: https://www.revenuecat.com/
     title: RevenueCat — one-liner source

@@ -40,6 +40,13 @@ review:
   - "note: $750M valuation per search summary, pre/post not stated; total funding reported over $100M. (https://prnewswire.com/news-releases/reibus-secures-75m-series-b-funding-to-further-revolutionize-the-metals-supply-chain-ecosystem-301434391.html)"
   - "note: Online metals marketplace shut down; business continues as logistics operation (Steel Market Update). (https://www.steelmarketupdate.com/tag/reibus)"
   - "note: Valuation basis not stated; announcement said total funding in excess of $100M. Totals: Caplight $104M, Multiples $132M, StartupIntros $158M. (https://multiples.vc/private-comps/reibus)"
+  - "note: Series B valuation 750 stated by Global Venturing as 'at a $750m valuation', pre/post basis not stated, so not recorded on the round; release states total raised more than $100M. (https://globalventuring.com/corporate/reibus-forges-75m-series-b/?format=md)"
+  - "note: Series B investors Canaan, Nosara, Battery, Bowery, Initialized, FJ Labs added from the 2021-11-30 release; an earlier note here read the same release as listing them as existing investors without saying they joined this round, verify. (https://prnewswire.com/news-releases/reibus-secures-75m-series-b-funding-to-further-revolutionize-the-metals-supply-chain-ecosystem-301434391.html)"
+  - "note: Other 2021-06 $20M co-led by Canaan Partners and Nosara Capital per Global Venturing (Dec 2021); page does not label it Series A; some databases call it Series A, one lists $27M (not opened). (https://globalventuring.com/corporate/reibus-forges-75m-series-b/?format=md)"
+  - "note: Other 2024-05-30 $30M 'in a combination of equity and debt from existing investors' (incl. Canaan and Nosara); equity/debt split not disclosed. (https://prnewswire.com/news-releases/reibus-welcomes-jared-rowe-as-new-ceo-and-chairman-of-the-board-302159659.html)"
+  - "note: seed financing announced 2020-01-23, amount undisclosed, investors unnamed; not recorded. (https://prnewswire.com/news-releases/reibus-international-inc-announces-closing-of-equity-financing-300992237.html)"
+  - "note: site pivot: reibus.com now describes freight/logistics (open-deck, agent of Bridgeway) after the online metals marketplace closed in June 2025; check marketplace vs logistics scope and category. (https://www.reibus.com/)"
+  - "note: no public source found for: x, linkedin, careers, headcount (reibus.com has no social links, no counts) (2026-12-02 max-enrich)"
 field_sources:
   description: reibus-com
   hq: steel-market-update-2025-06
@@ -58,15 +65,66 @@ people:
     source: steel-market-update-2
     confidence: low
 rounds:
+  - round: Other
+    date: 2024-05-30
+    amount_usd_m: 30
+    leads: []
+    investors:
+      - canaan-partners
+      - nosara-capital
+    source: pr-newswire-2024-05
+    confidence: high
   - round: Series B
     date: 2021-11-30
     amount_usd_m: 75
     leads:
       - softbank-vision-fund-2
-    investors: []
+    investors:
+      - canaan-partners
+      - nosara-capital
+      - battery-ventures
+      - bowery-capital
+      - initialized-capital
+      - fj-labs
     source: pr-newswire-2021-11
     confidence: high
+  - round: Other
+    date: 2021-06
+    amount_usd_m: 20
+    leads:
+      - canaan-partners
+      - nosara-capital
+    investors: []
+    source: global-venturing-2021-12
+    confidence: medium
+press:
+  - date: 2024-05-30
+    headline: Reibus Welcomes Jared Rowe as New CEO and Chairman of the Board
+    outlet: PR Newswire
+    url: https://prnewswire.com/news-releases/reibus-welcomes-jared-rowe-as-new-ceo-and-chairman-of-the-board-302159659.html
+    type: press
+    retrieved: 2026-12-02
+  - date: 2024-05-30
+    headline: "Exclusive: SMU talks the evolution of Reibus with new CEO Jared Rowe"
+    outlet: Steel Market Update
+    url: https://steelmarketupdate.com/2024/05/30/exclusive-smu-talks-the-evolution-of-reibus-with-new-ceo-jared-rowe
+    type: news
+    retrieved: 2026-12-02
 sources:
+  pr-newswire-2024-05:
+    url: https://prnewswire.com/news-releases/reibus-welcomes-jared-rowe-as-new-ceo-and-chairman-of-the-board-302159659.html
+    title: Reibus welcomes Jared Rowe as new CEO; raises $30 million
+    publisher: PR Newswire
+    kind: company
+    published: 2024-05-30
+    retrieved: 2026-12-02
+  global-venturing-2021-12:
+    url: https://globalventuring.com/corporate/reibus-forges-75m-series-b/?format=md
+    title: Reibus forges $75m series B
+    publisher: Global Venturing
+    kind: press
+    published: 2021-12-02
+    retrieved: 2026-12-02
   reibus-com:
     url: https://www.reibus.com/
     title: Reibus — one-liner source

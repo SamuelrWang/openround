@@ -39,6 +39,10 @@ review:
   - "note: Caplight lists a lower total of $1.68M. No valuation found. (https://www.caplight.com/company/reflexer)"
   - "note: Caplight lists San Francisco. (https://www.caplight.com/company/reflexer)"
   - "note: No LinkedIn on homepage. (https://reflexer.finance/)"
+  - "note: re-sourced: Seed 2021-02-11 old source coindesk.com/reflexer-labs-raises-4-4m-... returns 404; new CoinDesk page names no investors beyond the leads ('several backers from its prior round'), so paradigm/variant participants on that round are not named on this page. (https://www.coindesk.com/tech/2021/02/11/reflexer-labs-raises-4m-to-build-out-eth-backed-stable-asset-rai)"
+  - "note: re-sourced: Seed 2020-08 old source URL returned 404; now dated 2020-08-05 per the CoinDesk page, Robert Leshner added as participant. (https://www.coindesk.com/tech/2020/08/05/eth-lite-reflexer-labs-raises-17m-to-build-a-somewhat-stable-coin-for-defi)"
+  - "note: no public valuation found. (2026-12-02 max-enrich)"
+  - "note: no public source found for: linkedin, careers, headcount (site lists none; footer credits GEB Foundation 2024) (2026-12-02 max-enrich)"
 field_sources:
   description: reflexer-finance
   links.x: reflexer-finance
@@ -67,19 +71,41 @@ rounds:
     investors:
       - paradigm
       - variant
-    source: coindesk-2021-02
-    confidence: medium
+    source: coindesk-2021-02-live
+    confidence: high
   - round: Seed
-    date: 2020-08
+    date: 2020-08-05
     amount_usd_m: 1.68
     leads:
       - paradigm
     investors:
       - standard-crypto
       - variant
-    source: coindesk-2020-08
-    confidence: medium
+      - robert-leshner
+    source: coindesk-2020-08-live
+    confidence: high
+press:
+  - date: 2021-02-18
+    headline: Reflexer Launches Alternative to Ethereum Stablecoin DAI, Called RAI
+    outlet: Decrypt
+    url: https://decrypt.co/58101/reflexer-launches-alternative-to-ethereum-stablecoin-dai-called-rai
+    type: news
+    retrieved: 2026-12-02
 sources:
+  coindesk-2021-02-live:
+    url: https://www.coindesk.com/tech/2021/02/11/reflexer-labs-raises-4m-to-build-out-eth-backed-stable-asset-rai
+    title: Reflexer Labs Raises $4M to Build Out ETH-Backed Stable Asset, RAI
+    publisher: CoinDesk
+    kind: press
+    published: 2021-02-11
+    retrieved: 2026-12-02
+  coindesk-2020-08-live:
+    url: https://www.coindesk.com/tech/2020/08/05/eth-lite-reflexer-labs-raises-17m-to-build-a-somewhat-stable-coin-for-defi
+    title: "ETH Lite: Reflexer Labs Raises $1.7M to Build a Somewhat-Stable Coin for DeFi"
+    publisher: CoinDesk
+    kind: press
+    published: 2020-08-05
+    retrieved: 2026-12-02
   reflexer-finance:
     url: https://reflexer.finance/
     title: Reflexer Labs — one-liner source
@@ -91,13 +117,6 @@ sources:
     title: https://www.cbinsights.com/company/reflexer-labs
     publisher: CB Insights
     kind: database
-    retrieved: 2026-11-18
-  coindesk-2021-02:
-    url: https://www.coindesk.com/reflexer-labs-raises-4-4m-to-build-out-eth-backed-stable-asset-rai
-    title: Reflexer Labs raises $4.4M to build out ETH-backed stable asset RAI
-    publisher: CoinDesk
-    kind: press
-    published: 2021-02-11
     retrieved: 2026-11-18
   coindesk-2020-08:
     url: https://www.coindesk.com/eth-lite-reflexer-labs-raises-1-7m-to-build-a-somewhat-stable-coin-for-defi
