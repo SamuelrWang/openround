@@ -24,14 +24,22 @@ links:
   website: https://fal.ai
   x: https://twitter.com/fal
   linkedin: https://www.linkedin.com/company/features-and-labels/
+  careers: https://fal.ai/careers
 last_verified: 2026-11-17
 source: k1
 confidence: high
 review:
   - "note: Total funding: Sacra/ZoomInfo $587M predates Series F ($1.3B, Nov 2026); no post-round total published, so not recorded. (https://sacra.com/c/fal-ai/)"
+  - "alt: Series F date = 2026-10 (old source: https://techfundingnews.com/fal-1-3b-series-f-16b-valuation-ai-inference/); no page states it, announcement dated 2026-11-03 by SiliconANGLE (company blog fal.ai/blog/series-e-f). The description text still says closed in October 2026."
+  - "note: Series C re-sourced: old source (Series F article) did not describe it; The Star 2025-07-31 states $125M at $1.5B, investor list from company post https://fal.ai/blog/series-c ('led by Meritech'; new: Salesforce Ventures, Shopify Ventures, Google AI Futures Fund). Series D re-sourced to Yahoo Finance (date 2025-12-09, investors added). (https://www.thestar.com.my/tech/tech-news/2025/07/31/ai-infrastructure-company-fal-raises-125-million-valuing-company-at-15-billion)"
+  - "note: Valuations on Series F ($16B), D ($4.5B) and C ($1.5B) were kept with the existing basis 'post', but no opened page (SiliconANGLE, TechFundingNews, Yahoo Finance, The Star) states pre/post; basis unconfirmed. Series E valuation $8B per Bloomberg via SiliconANGLE not recorded (no basis). (https://siliconangle.com/2026/11/03/generative-media-inference-startup-fal-raises-1-3b-at-a-16b-valuation/)"
+  - "note: Series E: SiliconANGLE says 'an April round' of $350M, reported by Bloomberg, announced 2026-11-03 alongside Series F; company blog https://fal.ai/blog/series-e-f confirms a Sequoia-led Series E, no amount. Confidence medium. (https://siliconangle.com/2026/11/03/generative-media-inference-startup-fal-raises-1-3b-at-a-16b-valuation/)"
+  - "note: Total raised only stated as 'more than $1.9 billion' (SiliconANGLE 2026-11-03); not exact, not recorded. Series A (Kindred Ventures led, per Fortune) has no date or amount on opened pages. Series B: company post says total funding $72M with this round; a16z co-lead per Fortune. (https://fal.ai/blog/fal-raises-49m-series-b-to-power-the-future-of-ai-video)"
+  - "note: no public source found for: headcount (2026-12-02 max-enrich)"
 field_sources:
   links.x: fal
   links.linkedin: fal
+  links.careers: fal
 people:
   - person: burkay-gur
     role: Co-founder and CEO
@@ -45,7 +53,7 @@ people:
     confidence: high
 rounds:
   - round: Series F
-    date: 2026-10
+    date: 2026-11-03
     amount_usd_m: 1300
     valuation_usd_m: 16000
     valuation_basis: post
@@ -56,28 +64,80 @@ rounds:
       - t-rowe-price
       - sound-ventures
       - hof-capital
-    source: k1
+    source: siliconangle-2026-11
     confidence: high
+  - round: Series E
+    date: 2026-04
+    amount_usd_m: 350
+    leads:
+      - sequoia-capital
+    investors: []
+    source: siliconangle-2026-11
+    confidence: medium
   - round: Series D
-    date: 2025-12
+    date: 2025-12-09
     amount_usd_m: 140
     valuation_usd_m: 4500
     valuation_basis: post
     leads:
       - sequoia-capital
-    investors: []
-    source: k2
-    confidence: medium
+    investors:
+      - kleiner-perkins
+      - nvidia
+      - andreessen-horowitz
+    source: yahoo-finance-2025-12
+    confidence: high
   - round: Series C
-    date: 2025-07
+    date: 2025-07-31
     amount_usd_m: 125
     valuation_usd_m: 1500
     valuation_basis: post
     leads:
       - meritech-capital
-    investors: []
-    source: k1
-    confidence: medium
+    investors:
+      - salesforce-ventures
+      - shopify-ventures
+      - google-ai-futures-fund
+      - bessemer-venture-partners
+      - kindred-ventures
+      - andreessen-horowitz
+      - notable-capital
+      - first-round-capital
+      - unusual-ventures
+      - village-global
+    source: thestar-2025-07
+    confidence: high
+  - round: Series B
+    date: 2025-02-12
+    amount_usd_m: 49
+    leads:
+      - notable-capital
+      - andreessen-horowitz
+    investors:
+      - bessemer-venture-partners
+      - kindred-ventures
+      - first-round-capital
+    source: fortune-2025-02
+    confidence: high
+press:
+  - date: 2025-12-09
+    headline: "Our Series D: Scaling fal"
+    outlet: fal blog
+    url: https://blog.fal.ai/our-series-d-scaling-fal
+    type: press
+    retrieved: 2026-12-02
+  - date: 2025-12-09
+    headline: Fal raises $140M Series D to power the next era of real-time generative media
+    outlet: Tech.eu
+    url: https://tech.eu/2025/12/09/fal-raises-140m-series-d-to-power-the-next-era-of-real-time-generative-media/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-02-12
+    headline: "Exclusive: Fal, generative media platform for developers, raises $49 million Series B"
+    outlet: Fortune
+    url: https://www.fortune.com/2025/02/12/exclusive-fal-generative-media-platform-for-developers-raises-49-million-series-b
+    type: news
+    retrieved: 2026-12-02
 sources:
   k1:
     url: https://techfundingnews.com/fal-1-3b-series-f-16b-valuation-ai-inference/
@@ -99,3 +159,31 @@ sources:
     publisher: fal
     kind: company
     retrieved: 2026-11-23
+  siliconangle-2026-11:
+    url: https://siliconangle.com/2026/11/03/generative-media-inference-startup-fal-raises-1-3b-at-a-16b-valuation/
+    title: Generative media inference startup fal raises $1.3B at a $16B valuation
+    publisher: SiliconANGLE
+    kind: press
+    published: 2026-11-03
+    retrieved: 2026-12-02
+  yahoo-finance-2025-12:
+    url: https://finance.yahoo.com/news/fal-nabs-140m-fresh-funding-222133234.html
+    title: Fal nabs $140M in fresh funding led by Sequoia, tripling valuation to $4.5B
+    publisher: Yahoo Finance
+    kind: press
+    published: 2025-12-09
+    retrieved: 2026-12-02
+  thestar-2025-07:
+    url: https://www.thestar.com.my/tech/tech-news/2025/07/31/ai-infrastructure-company-fal-raises-125-million-valuing-company-at-15-billion
+    title: AI infrastructure company fal raises $125 million, valuing company at $1.5 billion
+    publisher: The Star
+    kind: press
+    published: 2025-07-31
+    retrieved: 2026-12-02
+  fortune-2025-02:
+    url: https://www.fortune.com/2025/02/12/exclusive-fal-generative-media-platform-for-developers-raises-49-million-series-b
+    title: "Exclusive: Fal, generative media platform for developers, raises $49 million Series B"
+    publisher: Fortune
+    kind: press
+    published: 2025-02-12
+    retrieved: 2026-12-02
