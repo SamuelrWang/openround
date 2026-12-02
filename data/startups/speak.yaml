@@ -23,6 +23,7 @@ valuation_usd_m: 1000
 total_raised_usd_m: 162
 links:
   website: https://www.speak.com/
+  careers: https://www.speak.com/careers
   linkedin: https://www.linkedin.com/company/usespeak
 ats:
   type: ashby
@@ -53,10 +54,13 @@ review:
   - "note: Total raised $162M per search snippet of Crunchbase News (per company); Clay lists at least $152M. (https://www.clay.com/fr/dossier/speak-funding)"
   - "note: No Speak X/Twitter account found via search; not recorded. (https://usespeak.com)"
   - "note: No X account found via web search. (https://www.speak.com/)"
+  - "note: no public source found for: x (no X link in speak.com homepage HTML) (2026-12-02 max-enrich)"
+  - "note: YC page lists team size 40 (older); TechCrunch 2024-06-20 states a 75-person workforce, recorded as headcount. (https://techcrunch.com/2024/06/20/language-learning-app-speak-nets-20m-doubles-valuation)"
 field_sources:
   founded: y-combinator
   description: y-combinator
   hq: y-combinator
+  links.careers: speak-com
   links.linkedin: y-combinator
   valuation_usd_m: techcrunch
   total_raised_usd_m: crunchbase-news
@@ -89,6 +93,30 @@ programs:
     year: 2017
     source: y-combinator
     confidence: high
+headcount:
+  - date: 2024-06-20
+    count: 75
+    source: techcrunch-2024-06
+    confidence: medium
+press:
+  - date: 2024-12-10
+    headline: OpenAI-backed Speak raises $78M at $1B valuation to help users learn languages by talking out loud
+    outlet: TechCrunch
+    url: https://techcrunch.com/2024/12/10/openai-backed-speak-raises-78m-at-1b-valuation-to-help-users-learn-languages-by-talking-out-loud
+    type: news
+    retrieved: 2026-12-02
+  - date: 2024-06-20
+    headline: Language learning app Speak nets $20M, doubles valuation
+    outlet: TechCrunch
+    url: https://techcrunch.com/2024/06/20/language-learning-app-speak-nets-20m-doubles-valuation
+    type: news
+    retrieved: 2026-12-02
+  - date: 2022-11-18
+    headline: Speak Announces $27M Series B Led by OpenAI Startup Fund
+    outlet: Speak blog
+    url: https://www.speak.com/blog/speak-announces-27m-series-b-led-by-openai-startup-fund
+    type: press
+    retrieved: 2026-12-02
 sources:
   speak-com:
     url: https://www.speak.com/
@@ -108,6 +136,13 @@ sources:
     publisher: TechCrunch
     kind: press
     retrieved: 2026-11-18
+  techcrunch-2024-06:
+    url: https://techcrunch.com/2024/06/20/language-learning-app-speak-nets-20m-doubles-valuation
+    title: Language learning app Speak nets $20M, doubles valuation
+    publisher: TechCrunch
+    kind: press
+    published: 2024-06-20
+    retrieved: 2026-12-02
   crunchbase-news:
     url: https://news.crunchbase.com/?p=90611
     title: https://news.crunchbase.com/?p=90611

@@ -39,6 +39,8 @@ review:
   - "note: No founders, year or HQ found on opened pages. (https://spellbook.com/about)"
   - "note: Equity only; ZoomInfo and Sacra count $120.9M including a $40M RBCx debt facility. (https://zoominfo.com/financial/dialog-enterprises-inc/566152860)"
   - "note: Series B $50M Oct 2025 at $350M post-money. (https://siliconangle.com/2025/10/09/legal-ai-firm-spellbook-raises-50m-expand-contract-review-platform/)"
+  - "note: Debt round re-sourced to the RBCx release (lender RBCx, no other lenders named); BetaKit coverage of the $40M debt (existing source, Google News link) still applies. (https://www.rbcx.com/news/press-releases/spellbook-secures-40m-usd-debt-financing-from-rbcx-to-support-strategic-acquisitions-in-consolidating-legal-ai-market/)"
+  - "note: Series A re-sourced to Legal IT Insider (Inovia Capital lead, 8 participants); Reuters (Google News link) also covers the $20M. No valuation stated for the debt or Series A; no total raised stated on any page opened. (https://legaltechnology.com/gen-ai-contract-drafting-and-review-assistant-spellbook-raises-20m-series-a-funding/)"
 field_sources:
   founded: betakit-2025-10
   description: spellbook
@@ -67,10 +69,11 @@ rounds:
   - round: Debt
     date: 2026-03-04
     amount_usd_m: 40
-    leads: []
+    leads:
+      - rbcx
     investors: []
-    source: betakit
-    confidence: medium
+    source: rbcx-2026-03
+    confidence: high
   - round: Series B
     date: 2025-10-09
     amount_usd_m: 50
@@ -90,10 +93,19 @@ rounds:
   - round: Series A
     date: 2024-01-24
     amount_usd_m: 20
-    leads: []
-    investors: []
-    source: reuters
-    confidence: medium
+    leads:
+      - inovia-capital
+    investors:
+      - thomson-reuters-ventures
+      - the-legaltech-fund
+      - bling-capital
+      - moxxie-ventures
+      - concrete-ventures
+      - path-ventures
+      - n49p
+      - good-news-ventures
+    source: legaltechnology-2024-01
+    confidence: high
   - round: Seed
     date: 2023-05-25
     amount_usd_m: 10.9
@@ -103,6 +115,24 @@ rounds:
       - thomson-reuters
     source: lawsites
     confidence: medium
+headcount:
+  - date: 2025-10-09
+    count: 115
+    source: betakit-2025-10
+    confidence: medium
+press:
+  - date: 2026-10-08
+    headline: "Spellbook: Interview With Co-Founder And CEO Scott Stevenson About Legal AI, M&A And $100 Million ARR Growth"
+    outlet: Pulse 2.0
+    url: https://pulse2.com/spellbook-profile-scott-stevenson-interview/
+    type: feature
+    retrieved: 2026-12-02
+  - date: 2025-10-09
+    headline: Spellbook raises $50-million USD Series B led by Khosla Ventures
+    outlet: BetaKit
+    url: https://www.betakit.com/spellbook-raises-50-million-usd-series-b-led-by-khosla-ventures/
+    type: news
+    retrieved: 2026-12-02
 sources:
   spellbook-com:
     url: https://spellbook.com/
@@ -123,6 +153,20 @@ sources:
     publisher: Spellbook
     kind: company
     retrieved: 2026-11-18
+  rbcx-2026-03:
+    url: https://www.rbcx.com/news/press-releases/spellbook-secures-40m-usd-debt-financing-from-rbcx-to-support-strategic-acquisitions-in-consolidating-legal-ai-market/
+    title: Spellbook Secures $40M USD Debt Financing from RBCx to Support Strategic Acquisitions in Consolidating Legal AI Market
+    publisher: RBCx
+    kind: company
+    published: 2026-03-04
+    retrieved: 2026-12-02
+  legaltechnology-2024-01:
+    url: https://legaltechnology.com/gen-ai-contract-drafting-and-review-assistant-spellbook-raises-20m-series-a-funding/
+    title: Gen AI contract drafting and review assistant Spellbook raises $20m Series A Funding
+    publisher: Legal IT Insider
+    kind: press
+    published: 2024-01-24
+    retrieved: 2026-12-02
   betakit:
     url: https://news.google.com/rss/articles/CBMiqAFBVV95cUxPLXIxX05nVkNKYjJQUVhTMGZJaGl3NHhQVDhjeW03b3NDYkpZNk9qMXBCZmp0Z0NDYWg0R3dZVk5ZZlZBUDhaLTZ5cW1xRVdUZmxrLXd2OEtUSmpwb05VZW03Qk9OUWt1ZmJCMDU5TkdnLUJ1UjJ0b3BhZGVnd0VVSHZwRUNORnhWZDVPTlZTTjNpZUNwVXN6QzFJSVJxWl9hU0lfbWhSU0g?oc=5
     title: Spellbook looks to scoop up legal AI competitors with $40-million USD in debt financing
