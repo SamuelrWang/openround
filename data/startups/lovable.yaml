@@ -19,7 +19,6 @@ logo:
   source_url: https://www.google.com/s2/favicons?domain=lovable.dev&sz=128
   retrieved: 2026-11-17
 valuation_usd_m: 13300
-total_raised_usd_m: 950
 links:
   website: https://lovable.dev
 ats:
@@ -29,11 +28,14 @@ last_verified: 2026-11-17
 source: rd
 confidence: medium
 review:
+  - "alt: total_raised_usd_m = 950 (https://sacra.com/c/lovable/)"
+  - "note: total_raised_usd_m 950 removed: it was a Sacra estimate and no opened page states a total. (https://sacra.com/c/lovable/)"
+  - "note: Series C and Series B pages (lovable.dev/blog) state $13.3B and $6.6B valuations but not pre/post; the existing post basis on both rounds is unconfirmed and kept pending review. TechCrunch gives $1.8B for the Series A without pre/post, not recorded. (https://lovable.dev/blog/series-b)"
+  - "note: Feb 2025 round is labelled Pre-Series A per TechCrunch (staged as Other); Oct 2024 round is pre-Seed. Eric Bernhardsson (TechCrunch spelling) mapped to erik-bernhardsson. (https://techcrunch.com/2025/02/25/swedens-lovable-an-app-building-ai-platform-rakes-in-16m-after-spectacular-growth)"
+  - "note: no public source found for: x, linkedin, careers, headcount (opened pages state only a hiring target of ~450, not a current count) (2026-12-02 max-enrich)"
   - "note: Lovable's Series C post names only 'Anton' and 'Fabian' (EQT partner quote) and says it keeps its center of gravity in Stockholm. (https://lovable.dev/blog/series-c)"
   - "note: lovable.dev/about returned 404; lovable.dev home returned 403."
   - "note: Sacra's figure is an estimate (~$950M); CB Insights shows $552.5M before the $400M Series C (https://www.cbinsights.com/company/lovable/financials)"
-field_sources:
-  total_raised_usd_m: sacra
 people:
   - person: anton-osika
     role: CEO
@@ -54,19 +56,122 @@ rounds:
     leads:
       - menlo-ventures
       - scaleup-europe-fund
-    investors: []
+    investors:
+      - balderton-capital
+      - carmignac
+      - kaszek
+      - lts-growth
+      - tencent
+      - world-innovation-lab
+      - regent-2
+      - accel
+      - antler
+      - capitalg
+      - dst-global
+      - evantic
+      - hubspot-ventures
+      - salesforce-ventures
     source: rd
-    confidence: medium
+    confidence: high
   - round: Series B
-    date: 2025-12
+    date: 2025-12-18
     amount_usd_m: 330
     valuation_usd_m: 6600
     valuation_basis: post
-    leads: []
-    investors: []
+    leads:
+      - capitalg
+      - anthology-fund
+    investors:
+      - nventures
+      - salesforce-ventures
+      - databricks
+      - t-capital
+      - atlassian-ventures
+      - hubspot-ventures
+      - khosla-ventures
+      - dst-global
+      - eqt-growth
+      - kinship-ventures
+      - accel
+      - creandum
+      - evantic
     source: b
-    confidence: medium
+    confidence: high
+  - round: Series A
+    date: 2025-07-17
+    amount_usd_m: 200
+    leads:
+      - accel
+    investors:
+      - 20vc
+      - byfounders
+      - creandum
+      - hummingbird-ventures
+      - visionaries-club
+    source: techcrunch-2025-07
+    confidence: high
+  - round: Other
+    date: 2025-02-25
+    amount_usd_m: 15
+    leads:
+      - creandum
+    investors:
+      - visionaries-club
+      - charlie-songhurst
+      - adam-d-angelo
+      - thomas-wolf
+      - erik-bernhardsson
+    source: techcrunch-2025-02
+    confidence: high
+  - round: Pre-seed
+    date: 2024-10-07
+    amount_usd_m: 7.5
+    leads:
+      - hummingbird-ventures
+      - byfounders
+    investors:
+      - mattias-miksche
+      - bjarke-klinge-staun
+      - siavash-ghorbani
+      - fredrik-hjelm
+      - stefan-lindeberg
+    source: techeu-2024-10
+    confidence: high
+press:
+  - date: 2026-08-12
+    headline: We just raised $400M in Series C funding to help people run their businesses
+    outlet: Lovable
+    url: https://lovable.dev/en/blog/series-c
+    type: press
+    retrieved: 2026-12-02
+  - date: 2026-08-12
+    headline: Vibe coding startup Lovable doubles valuation to $13.3B with $400M raise
+    outlet: SiliconANGLE
+    url: https://siliconangle.com/2026/08/12/vibe-coding-startup-lovable-doubles-valuation-13-3b-400m-raise/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2025-07:
+    url: https://techcrunch.com/2025/07/17/lovable-becomes-a-unicorn-with-200m-series-a-just-8-months-after-launch
+    title: Lovable becomes a unicorn with $200M Series A just 8 months after launch
+    publisher: TechCrunch
+    kind: press
+    published: 2025-07-17
+    retrieved: 2026-12-02
+  techcrunch-2025-02:
+    url: https://techcrunch.com/2025/02/25/swedens-lovable-an-app-building-ai-platform-rakes-in-16m-after-spectacular-growth
+    title: Sweden's Lovable raises $15M
+    publisher: TechCrunch
+    kind: press
+    published: 2025-02-25
+    retrieved: 2026-12-02
+  techeu-2024-10:
+    url: https://tech.eu/2024/10/07/lovable-raises-7-5m-for-gpt-engineer/
+    title: Lovable raises $7.5M for GPT Engineer
+    publisher: Tech.eu
+    kind: press
+    published: 2024-10-07
+    retrieved: 2026-12-02
   rd:
     url: https://lovable.dev/blog/series-c
     title: Lovable Series C

@@ -31,6 +31,9 @@ review:
   - category_unsure
   - needs description
   - "note: LatamList also reports an earlier $2M raise; no valuation or total page found. (https://latamlist.com/kredi-a-mortgage-credit-platform-raises-2m-for-mexico-expansion/)"
+  - "note: re-sourced: seed source moved from a news.google.com RSS URL to the Crunchbase News article (Amplo lead); LatamList also states Amplo lead. Round name of the 2021-03-26 $2M round not stated by page (staged Other). (https://latamlist.com/mortgage-credit-platform-kredi-raises-3-1m/)"
+  - "note: total_raised not stated by any opened page; trackers cite $4.5M seed Mar 2022 and totals $5.6M-$7.84M, not taken. No valuation found. Headcount 17 is from 2021; company one-liner says no new credits. (https://news.crunchbase.com/news/exclusive-kredi-brings-in-3-1m-seed-to-be-the-rocket-mortgage-of-latin-america)"
+  - "note: no public source found for: x, linkedin, careers (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -51,19 +54,33 @@ people:
     founder: true
     source: y-combinator
     confidence: medium
+  - person: hernan-belden
+    role: Co-founder
+    founder: true
+    source: crunchbase-news-2021-06
+    confidence: medium
 rounds:
   - round: Seed
     date: 2021-06-10
     amount_usd_m: 3.1
-    leads: []
-    investors:
+    leads:
       - amplo
+    investors:
       - liquid2
       - soma-capital
       - harvard-management-company
       - emles-venture-partners
     source: crunchbase-news-2021-06
-    confidence: medium
+    confidence: high
+  - round: Other
+    date: 2021-03-26
+    amount_usd_m: 2
+    leads:
+      - liquid2
+      - emles-venture-partners
+    investors: []
+    source: latamlist-2021-03
+    confidence: high
 programs:
   - program: y-combinator
     batch: W21
@@ -75,7 +92,31 @@ headcount:
     count: 66
     source: y-combinator
     confidence: high
+  - date: 2021-06-10
+    count: 17
+    source: crunchbase-news-2021-06
+    confidence: medium
+press:
+  - date: 2021-06-10
+    headline: "Exclusive: Kredi Brings In $3.1M Seed To Be The 'Rocket Mortgage Of Latin America'"
+    outlet: Crunchbase News
+    url: https://news.crunchbase.com/news/exclusive-kredi-brings-in-3-1m-seed-to-be-the-rocket-mortgage-of-latin-america
+    type: news
+    retrieved: 2026-12-02
+  - date: 2021-03-26
+    headline: Kredi, a mortgage credit platform, raises $2M for Mexico expansion
+    outlet: LatamList
+    url: https://latamlist.com/kredi-a-mortgage-credit-platform-raises-2m-for-mexico-expansion/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  latamlist-2021-03:
+    url: https://latamlist.com/kredi-a-mortgage-credit-platform-raises-2m-for-mexico-expansion/
+    title: Kredi raises $2M for Mexico expansion
+    publisher: LatamList
+    kind: press
+    published: 2021-03-26
+    retrieved: 2026-12-02
   kredi-mx:
     url: https://www.kredi.mx/
     title: Kredi — one-liner source
@@ -89,7 +130,7 @@ sources:
     kind: database
     retrieved: 2026-11-18
   crunchbase-news-2021-06:
-    url: https://news.google.com/rss/articles/CBMizgFBVV95cUxQQ2RwYUlHc1RTQjJIQXk4SThyVXhyaXdBcVJTQ0tKckl1YmdVZ25WdnItVV9ZaWR6djUwS2xrUm9OMDhUX01UR21CeTdwODNlVGRaZkVjYzhjV3hGTjBtcVFCZGJaX29hWi1WbFlEYl8wU2pLUXlxdnh3al9YNFNwbGROVG8yU3dLQWhKaHg4WDA3ZjM1czVGcmNhMW5tWWQyc3hvaEJYMXhoTkY5T0hDU050TG5qcG9PZ3FYZUdycUx6ZFlSZ25QQWNiME5Odw?oc=5
+    url: https://news.crunchbase.com/news/exclusive-kredi-brings-in-3-1m-seed-to-be-the-rocket-mortgage-of-latin-america
     title: "Exclusive: Kredi Brings In $3.1M Seed To Be The 'Rocket Mortgage of Latin America'"
     publisher: Crunchbase News
     kind: press

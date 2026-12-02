@@ -43,6 +43,11 @@ review:
   - "note: Valuation only estimates (Forge $272.41M, Dealroom $250-500M); not recorded. (https://forgeglobal.com/levelten-energy_ipo/)"
   - "note: No X link on site (https://www.leveltenenergy.com/)"
   - "alt: total_raised_usd_m = 146.06 (https://www.cbinsights.com/company/levelten-energy/financials)"
+  - "note: re-sourced: Series C 2021-08-25 source moved from test.mercomindia.com (test-host mirror) to the company post (NGP ETP lead; Mercom states Aug 27 2021 with the same investors). (https://www.leveltenenergy.com/post/series-c-funding)"
+  - "note: Series C extension $10M 2023-12-07 added; investors not named (LevelTen declined to name source). (https://www.geekwire.com/2023/levelten-which-helps-facilitate-clean-energy-deals-adds-10m-to-series-c-round/)"
+  - "note: Totals stated: $62.3M after Series C (2021, company post), $72.3M after the 2023 extension (GeekWire), 'more than $125M' after Series D (company). Existing total 125 kept; no valuation stated by opened pages. (https://www.leveltenenergy.com/post/levelten-series-d-funding-round)"
+  - "note: Bryce Smith set founder true per TechCrunch 'CEO and founder of LevelTen Energy'. (https://techcrunch.com/2019/06/03/levelten-energy-raises-20-5-million-for-its-renewable-energy-marketplace)"
+  - "note: no public source found for: x, headcount (2026-12-02 max-enrich)"
 field_sources:
   founded: esg-today-2024-07
   description: leveltenenergy-com
@@ -53,8 +58,8 @@ field_sources:
 people:
   - person: bryce-smith
     role: CEO
-    founder: false
-    source: levelten-energy
+    founder: true
+    source: techcrunch-2019-06
     confidence: medium
 rounds:
   - round: Series D
@@ -72,16 +77,69 @@ rounds:
       - prelude-ventures
       - zoma-capital
       - microsoft
+      - equinor-ventures
     source: esg-today-2024-07
     confidence: medium
   - round: Series C
-    date: 2021-08-25
-    amount_usd_m: 35
+    date: 2023-12-07
+    amount_usd_m: 10
     leads: []
     investors: []
-    source: mercom-india
-    confidence: medium
+    source: geekwire-2023-12
+    confidence: high
+  - round: Series C
+    date: 2021-08-25
+    amount_usd_m: 35
+    leads:
+      - ngp-etp
+    investors:
+      - mcj-collective
+      - google
+      - avista-development
+      - equinor-ventures
+      - totalenergies-ventures
+      - constellation-technology-ventures
+      - founders-co-op
+      - prelude-ventures
+      - techstars
+      - wireframe-ventures
+    source: levelten-series-c
+    confidence: high
+press:
+  - date: 2019-06-03
+    headline: LevelTen Energy raises $20.5 million for its renewable energy marketplace
+    outlet: TechCrunch
+    url: https://techcrunch.com/2019/06/03/levelten-energy-raises-20-5-million-for-its-renewable-energy-marketplace
+    type: news
+    retrieved: 2026-12-02
+  - date: 2019-06-03
+    headline: "Press Release: LevelTen Energy Raises $20.5 Million in Series B Funding to Expand Renewable Energy Procurement Platform"
+    outlet: LevelTen Energy
+    url: https://www.leveltenenergy.com/post/series-b-funding
+    type: press
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2019-06:
+    url: https://techcrunch.com/2019/06/03/levelten-energy-raises-20-5-million-for-its-renewable-energy-marketplace
+    title: LevelTen Energy raises $20.5 million for its renewable energy marketplace
+    publisher: TechCrunch
+    kind: press
+    published: 2019-06-03
+    retrieved: 2026-12-02
+  levelten-series-c:
+    url: https://www.leveltenenergy.com/post/series-c-funding
+    title: Series C funding
+    publisher: LevelTen Energy
+    kind: company
+    published: 2021-08-25
+    retrieved: 2026-12-02
+  geekwire-2023-12:
+    url: https://www.geekwire.com/2023/levelten-which-helps-facilitate-clean-energy-deals-adds-10m-to-series-c-round/
+    title: LevelTen adds $10M to Series C round
+    publisher: GeekWire
+    kind: press
+    published: 2023-12-07
+    retrieved: 2026-12-02
   leveltenenergy-com:
     url: https://www.leveltenenergy.com/
     title: LevelTen Energy — one-liner source

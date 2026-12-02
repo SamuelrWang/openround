@@ -21,6 +21,10 @@ logo:
 total_raised_usd_m: 17
 links:
   website: https://liveflow.com/
+  x: https://x.com/LiveFlow_com
+  linkedin: https://www.linkedin.com/company/liveflow
+  youtube: https://www.youtube.com/@liveflow_com
+  careers: https://liveflow.com/careers
 ats:
   type: ashby
   board: liveflow
@@ -36,11 +40,18 @@ review:
   - "note: YC page news lists a $3.5M seed (Dec 21 2021); investors not named on that page. (https://www.ycombinator.com/companies/liveflow)"
   - "note: CB Insights lists $23.23M over 4 rounds (https://www.cbinsights.com/company/liveflow/financials)"
   - "note: Premier Alternatives gives a $55.0M valuation estimate (third-party estimate, not a stated valuation) (https://www.premieralts.com/companies/liveflow/valuation)"
+  - "note: Total $17M on record equals the sum of rounds (3.5 + 13.5); Silicon Republic gives no total; other databases $20.9M-$23.23M. Valuation not stated; Series A other investors not named. (https://siliconrepublic.com/?p=1094821)"
+  - "note: Seed date kept 2021-12-21 per Irish Times (EUR 3.5m); PYMNTS (USD 3.5M) dated 2021-12-22; same lead. (https://www.irishtimes.com/business/technology/irish-co-founded-liveflow-raises-3-5m-from-prominent-backers-1.4760463)"
+  - "note: no public source found for: headcount (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   description: y-combinator
   hq: y-combinator
   total_raised_usd_m: seedtable
+  links.x: liveflow-com
+  links.linkedin: liveflow-com
+  links.youtube: liveflow-com
+  links.careers: liveflow-com
 people:
   - person: lasse-kalkar
     role: Founder
@@ -52,14 +63,33 @@ people:
     founder: true
     source: y-combinator
     confidence: medium
+  - person: evan-o-brien
+    role: Co-founder
+    founder: true
+    source: irish-times-2021-12
+    confidence: medium
 rounds:
+  - round: Series A
+    date: 2024-09-25
+    amount_usd_m: 13.5
+    leads:
+      - valar-ventures
+    investors: []
+    source: silicon-republic-2024-09
+    confidence: high
   - round: Seed
     date: 2021-12-21
     amount_usd_m: 3.5
-    leads: []
-    investors: []
-    source: y-combinator
-    confidence: medium
+    leads:
+      - moonfire-ventures
+    investors:
+      - y-combinator
+      - seedcamp
+      - wndrco
+      - victor-jacobsson
+      - bradley-horowitz
+    source: pymnts-2021-12
+    confidence: high
 programs:
   - program: y-combinator
     batch: W21
@@ -71,7 +101,41 @@ headcount:
     count: 51
     source: y-combinator
     confidence: high
+press:
+  - date: 2024-09-24
+    headline: LiveFlow Raises $13.5 Million for New Accounting Automation Products
+    outlet: PYMNTS
+    url: https://www.pymnts.com/?p=2104934
+    type: news
+    retrieved: 2026-12-02
+  - date: 2021-12-21
+    headline: Irish co-founded LiveFlow raises €3.5m from prominent backers
+    outlet: The Irish Times
+    url: https://www.irishtimes.com/business/technology/irish-co-founded-liveflow-raises-3-5m-from-prominent-backers-1.4760463
+    type: news
+    retrieved: 2026-12-02
 sources:
+  pymnts-2021-12:
+    url: https://www.pymnts.com/news/investment-tracker/2021/financial-automation-hub-liveflow-raises-3-5m/
+    title: Financial Automation Hub LiveFlow Raises $3.5M
+    publisher: PYMNTS
+    kind: press
+    published: 2021-12-22
+    retrieved: 2026-12-02
+  silicon-republic-2024-09:
+    url: https://siliconrepublic.com/?p=1094821
+    title: Accounting start-up from former Revolut workers raises $13.5m
+    publisher: Silicon Republic
+    kind: press
+    published: 2024-09-25
+    retrieved: 2026-12-02
+  irish-times-2021-12:
+    url: https://www.irishtimes.com/business/technology/irish-co-founded-liveflow-raises-3-5m-from-prominent-backers-1.4760463
+    title: Irish co-founded LiveFlow raises €3.5m from prominent backers
+    publisher: The Irish Times
+    kind: press
+    published: 2021-12-21
+    retrieved: 2026-12-02
   liveflow-com:
     url: https://liveflow.com/
     title: LiveFlow — one-liner source
