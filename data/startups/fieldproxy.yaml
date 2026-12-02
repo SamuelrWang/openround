@@ -35,6 +35,11 @@ review:
   - "note: Existing founded=2022 came from the YC batch; YC profile itself states Founded 2020 (company in Chennai). Used 2020. Founders Swaroop Vijayakumar, Balakrishna Balasubramanian. (https://www.ycombinator.com/companies/fieldproxy)"
   - "note: Seed was INR 2 crore; no USD figure on the page so amount omitted. (https://www.entrepreneur.com/article/383795)"
   - "note: Existing record has founded 2022 from batch year; YC page states Founded 2020, which is used. (https://www.ycombinator.com/companies/fieldproxy)"
+  - "note: Seed investors (LetsVenture, 2am VC, magic.fund and angels) from Entrepreneur, no lead named there; thesaasnews calls LetsVenture, 2am VC and magic.fund lead investors (https://www.thesaasnews.com/news/fieldproxy-india-based-raises-rs-2-crore-in-seed-round/)"
+  - "note: Seed is INR 2 crore on the page; existing USD amount 0.27356 is a conversion by the database source, not page-stated (https://www.entrepreneur.com/article/383795)"
+  - "note: 2022 round investors from TechGenyz, which says led by Y Combinator, existing lead yc-continuity kept; also reported as INR 6 crore on 2022-07-14 (https://techgenyz.com/fifteen-india-based-saa-s-firm-raises-a-750-k-round-of-funding/)"
+  - "note: no valuation found; total only reported as over US$1 million, not staged (2026-12-02 max-enrich)"
+  - "note: no public source found for: careers (no careers link on fieldproxy.ai homepage; /careers returned 404) (2026-12-02 max-enrich)"
   - "note: CB Insights reports $1.48M over 4 rounds. (https://www.cbinsights.com/company/fieldproxy/financials)"
   - "note: Entrepreneur reports INR 2 crore; no USD on that page. (https://www.entrepreneur.com/article/383795)"
 field_sources:
@@ -62,13 +67,37 @@ rounds:
     amount_usd_m: 0.75
     leads:
       - yc-continuity
-    investors: []
+    investors:
+      - number-capital
+      - mars-shot-ventures
+      - kevin-moore-2
+      - abheek-basu
+      - letsventure
+      - 2am-vc
+      - magic-fund
+      - krs-jamwal
+      - ajit-deshpande
+      - kushal-khandwala
+      - asad-daud
+      - nilesh-patel
+      - ketan-kothari
+      - shreya-rao
     source: tech-in-asia
     confidence: medium
   - round: Seed
     date: 2021-09-06
     leads: []
-    investors: []
+    investors:
+      - letsventure
+      - 2am-vc
+      - magic-fund
+      - krs-jamwal
+      - ajit-deshpande
+      - kushal-khandwala
+      - asad-daud
+      - nilesh-patel
+      - ketan-kothari
+      - shreya-rao
     source: inc42
     confidence: medium
     amount_usd_m: 0.27356
@@ -83,6 +112,13 @@ headcount:
     count: 15
     source: y-combinator
     confidence: high
+press:
+  - date: 2021-09-06
+    headline: SaaS Startup Fieldproxy Raises INR 2 Cr Seed Funding Round
+    outlet: Entrepreneur India
+    url: https://india.entrepreneur.com/finance/saas-startup-fieldproxy-raises-inr-2-cr-seed-funding-round/383795
+    type: news
+    retrieved: 2026-12-02
 sources:
   fieldproxy-ai:
     url: https://www.fieldproxy.ai/

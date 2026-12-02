@@ -34,8 +34,10 @@ review:
   - needs description
   - "note: YC profile says founded 2019 (existing 2021 from W21 batch); used 2019. Investors not seen in headlines. Founder Mark Milastsivy. (https://www.ycombinator.com/companies/firstbase-io)"
   - "note: YC page states Founded 2019 vs batch-derived 2021; 2019 used. (https://www.ycombinator.com/companies/firstbase-io)"
-  - "note: Existing Series B $50M (2022) and Series A $13M (2021) likely belong to a different company, Firstbase (firstbase.com, Kleiner Perkins-led). Recheck. (https://www.fenwick.com/insights/experience/fenwick-represents-firstbase-in-50-million-series-b-financing)"
-  - "note: Harbor Compliance acquired Firstbase.io, announced 2025-12-10. (https://www.harborcompliance.com/blog/harbor-compliance-acquires-firstbase-helping-entrepreneurs-launch-and-grow-with-confidence/)"
+  - "note: Namesake: Firstbase (firstbase.com, remote-work hardware, a16z and Kleiner Perkins, $13M Series A 2021, $50M Series B 2022) is a different company from firstbase.io; its rounds were removed from this file and not used (https://www.firstbase.com/learn/announcing-firstbases-2m-seed-round-and-13m-series-a-from-a16z-and-alpaca-ventures)"
+  - "note: total_raised_usd_m 5.4 (Welcome to the Jungle) has no confirming page; the seed post gives $3M and no cumulative total, no valuation stated (https://firstbase.io/blog/announcing-our-3m-seed-round)"
+  - "note: Harbor Compliance announced acquiring Firstbase.io on 2025-12-10, terms undisclosed; status not changed to exited, verify completion (https://www.harborcompliance.com/blog/harbor-compliance-acquires-firstbase-helping-entrepreneurs-launch-and-grow-with-confidence/)"
+  - "note: no public source found for: careers (homepage links /careers but it returns 404) (2026-12-02 max-enrich)"
   - "note: Convertible notes 2023 and 2024. (https://app.welcometothejungle.com/companies/Firstbase-io)"
 field_sources:
   founded: y-combinator
@@ -50,7 +52,23 @@ people:
     founder: true
     source: y-combinator
     confidence: medium
-rounds: []
+rounds:
+  - round: Seed
+    date: 2021-07-22
+    amount_usd_m: 3
+    leads: []
+    investors:
+      - y-combinator
+      - uncommon-capital
+      - carta-ventures
+      - graphene-ventures
+      - amino-capital
+      - oyster-ventures
+      - taavet-hinrikus
+      - henry-ward
+      - sten-tamkivi
+    source: firstbase-io-seed
+    confidence: high
 programs:
   - program: y-combinator
     batch: W21
@@ -62,6 +80,19 @@ headcount:
     count: 50
     source: y-combinator
     confidence: high
+press:
+  - date: 2025-12-10
+    headline: "Harbor Compliance Acquires Firstbase: Helping Entrepreneurs Launch and Grow with Confidence"
+    outlet: Harbor Compliance
+    url: https://www.harborcompliance.com/blog/harbor-compliance-acquires-firstbase-helping-entrepreneurs-launch-and-grow-with-confidence/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2021-07-22
+    headline: Announcing our $3M seed round
+    outlet: Firstbase
+    url: https://firstbase.io/blog/announcing-our-3m-seed-round
+    type: press
+    retrieved: 2026-12-02
 sources:
   firstbase-io:
     url: https://www.firstbase.io/
@@ -75,12 +106,13 @@ sources:
     publisher: Y Combinator
     kind: database
     retrieved: 2026-11-18
-  business-wire:
-    url: https://news.google.com/rss/search?q=Firstbase.io+raises+Series+A
-    title: Firstbase Raises $13 Million Series A Funding to Eliminate the Cost and Complexity of Remote Team Provisioning
-    publisher: Business Wire
-    kind: press
-    retrieved: 2026-11-18
+  firstbase-io-seed:
+    url: https://firstbase.io/blog/announcing-our-3m-seed-round
+    title: Announcing our $3M seed round
+    publisher: Firstbase.io
+    kind: company
+    published: 2021-07-22
+    retrieved: 2026-12-02
   welcome-to-the-jungle:
     url: https://app.welcometothejungle.com/companies/Firstbase-io
     title: https://app.welcometothejungle.com/companies/Firstbase-io
