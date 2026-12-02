@@ -18,6 +18,10 @@ valuation_usd_m: 4500
 total_raised_usd_m: 1144
 links:
   website: https://www.onetrust.com/
+  x: https://twitter.com/OneTrust
+  linkedin: https://www.linkedin.com/company/onetrust/
+  youtube: https://www.youtube.com/@OneTrust
+  careers: https://www.onetrust.com/careers/
 ats:
   type: greenhouse
   board: onetrust
@@ -36,7 +40,14 @@ review:
   - "note: Wikipedia article is flagged for paid contributions and dead citations; treat as medium confidence. (https://en.wikipedia.org/wiki/OneTrust)"
   - "note: Series C Dec 2020 valued at $5.1B (pre/post not stated). (https://www.insightpartners.com/ideas/onetrust-secures-300-million-series-c-funding-at-a-5-1-billion-valuation-led-by-tcv/)"
   - "note: TechCrunch says total raised is over $1B per company after the 2023 round; Clay lists $2.07B (outlier). (https://www.clay.com/dossier/onetrust-funding)"
+  - "note: unconfirmed round: Other 2023-11-29 $210M (Dark Reading, Google News link), no opened page found; the $210M figure matches the Series C extension of 2021-04-08 (VentureBeat), so it is likely a mis-dated copy. Kept for review, not deleted. (https://venturebeat.com/business/onetrust-raises-210m-to-expand-its-enterprise-compliance-solutions)"
+  - "note: Round sources re-sourced 2026-12-02: the old Google News links (Business Insider, Crunchbase News, PR Newswire x2) did not state the rounds; replaced with TechCrunch, OneTrust, Insight Partners and Help Net Security pages. Recorded totals: pages say only 'over $1 billion' (2023), no exact total. (https://www.helpnetsecurity.com/2023/07/24/onetrust-funding-150-million/)"
+  - "note: Valuations stated without pre/post basis ($1.3B 2019, $2.7B 2020, $5.1B 2020, $4.5B 2023), so none put on a round. no public source found for: headcount (aggregator estimates and ranges skipped) (2026-12-02 max-enrich)"
 field_sources:
+  links.x: onetrust-com
+  links.linkedin: onetrust-com
+  links.youtube: onetrust-com
+  links.careers: onetrust-com
   founded: wikipedia
   description: wikipedia
   hq: wikipedia
@@ -48,6 +59,11 @@ people:
     founder: true
     source: wikipedia
     confidence: medium
+  - person: john-heyman
+    role: Chief Executive Officer
+    founder: false
+    source: onetrust-heyman
+    confidence: high
 rounds:
   - round: Other
     date: 2023-11-29
@@ -61,32 +77,96 @@ rounds:
     amount_usd_m: 150
     leads:
       - generation-investment-management
-    investors: []
-    source: pr-newswire-2
-    confidence: medium
+    investors:
+      - sands-capital
+    source: helpnetsecurity-2023-07
+    confidence: high
+  - round: Series C
+    date: 2021-04-08
+    amount_usd_m: 210
+    leads:
+      - softbank-vision-fund-2
+    investors:
+      - franklin-templeton
+    source: venturebeat-2021-04
+    confidence: high
   - round: Series C
     date: 2020-12-21
     amount_usd_m: 300
     leads:
       - tcv
-    investors: []
-    source: pr-newswire
-    confidence: medium
+    investors:
+      - insight-partners
+      - coatue
+    source: insight-onetrust-series-c
+    confidence: high
   - round: Series B
     date: 2020-02-20
     amount_usd_m: 210
-    leads: []
+    leads:
+      - coatue
+      - insight-partners
     investors: []
-    source: crunchbase-news
-    confidence: medium
+    source: onetrust-series-b
+    confidence: high
   - round: Series A
     date: 2019-07-11
     amount_usd_m: 200
-    leads: []
+    leads:
+      - insight-partners
     investors: []
-    source: business-insider
-    confidence: medium
+    source: techcrunch-2019-07
+    confidence: high
+press:
+  - date: 2026-02-09
+    headline: "OneTrust Appoints John Heyman As CEO to Drive AI-Ready Governance Platform Innovation"
+    outlet: OneTrust
+    url: https://www.onetrust.com/content/onetrust/us/en/news/onetrust-appoints-john-heyman-as-chief-executive-officer-to-drive-ai-ready-governance-platform-innovation
+    type: press
+    retrieved: 2026-12-02
 sources:
+  helpnetsecurity-2023-07:
+    url: https://www.helpnetsecurity.com/2023/07/24/onetrust-funding-150-million/
+    title: OneTrust raises $150 million to accelerate platform innovation
+    publisher: Help Net Security
+    kind: press
+    published: 2023-07-24
+    retrieved: 2026-12-02
+  venturebeat-2021-04:
+    url: https://venturebeat.com/business/onetrust-raises-210m-to-expand-its-enterprise-compliance-solutions
+    title: OneTrust raises $210M to expand its enterprise compliance solutions
+    publisher: VentureBeat
+    kind: press
+    published: 2021-04-08
+    retrieved: 2026-12-02
+  insight-onetrust-series-c:
+    url: https://www.insightpartners.com/ideas/onetrust-secures-300-million-series-c-funding-at-a-5-1-billion-valuation-led-by-tcv/
+    title: OneTrust secures $300 million Series C funding led by TCV
+    publisher: Insight Partners
+    kind: company
+    published: 2020-12-21
+    retrieved: 2026-12-02
+  onetrust-series-b:
+    url: https://www.onetrust.com/company/news/press-releases/onetrust-series-b-funding/
+    title: OneTrust Series B funding
+    publisher: OneTrust
+    kind: company
+    published: 2020-02-20
+    retrieved: 2026-12-02
+  techcrunch-2019-07:
+    url: https://techcrunch.com/2019/07/11/onetrust-raises-200m-at-a-1-3b-valuation-to-help-organizations-navigate-online-privacy-rules
+    title: OneTrust raises $200M at a $1.3B valuation
+    publisher: TechCrunch
+    kind: press
+    published: 2019-07-11
+    retrieved: 2026-12-02
+  onetrust-heyman:
+    url: https://www.onetrust.com/content/onetrust/us/en/news/onetrust-appoints-john-heyman-as-chief-executive-officer-to-drive-ai-ready-governance-platform-innovation
+    title: OneTrust Appoints John Heyman As CEO to Drive AI-Ready Governance Platform Innovation
+    publisher: OneTrust
+    kind: company
+    published: 2026-02-09
+    retrieved: 2026-12-02
   onetrust-com:
     url: https://www.onetrust.com/
     title: OneTrust — one-liner source

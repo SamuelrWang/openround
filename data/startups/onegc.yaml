@@ -21,6 +21,9 @@ logo:
 total_raised_usd_m: 2.3
 links:
   website: https://onegc.com/
+  x: https://x.com/onegc_ai
+  linkedin: https://www.linkedin.com/company/onegc
+  careers: https://onegc.com/careers
 last_verified: 2026-11-17
 source: onegc-com
 confidence: high
@@ -35,16 +38,20 @@ review:
   - "note: No round amount found. onegc.com lists backers Tusk Venture Partners, a16z speedrun, Montauk Capital (logos). Founded year not stated. (https://onegc.com/)"
   - "note: Page lists Vandenberg (CEO) and Azevedo (CTO) without calling them founders; only Baritot is labelled Co-Founder. (https://speedrun.a16z.com/companies/onegc)"
   - "note: Stanford CodeX lists total $2M; PitchBook $2.29M (https://techindex.law.stanford.edu/companies/onegc)"
+  - "note: Evan Vandenberg set to founder=true (medium): Paraform page calls him Co-Founder and CEO; a16z speedrun page did not call him a founder. Paraform page is a vendor case study. x and linkedin come from schema.org sameAs on onegc.com, not footer links. (https://www.paraform.com/blog/OneGC)"
 field_sources:
   description: a16z-speedrun
   founded: a16z-speedrun
   hq: a16z-speedrun
   total_raised_usd_m: vcbacked
+  links.x: onegc-com
+  links.linkedin: onegc-com
+  links.careers: onegc-com
 people:
   - person: evan-vandenberg
-    role: CEO
-    founder: false
-    source: a16z-speedrun
+    role: Co-Founder and CEO
+    founder: true
+    source: paraform-onegc
     confidence: medium
   - person: gabe-azevedo
     role: CTO
@@ -71,7 +78,26 @@ programs:
   - program: a16z-speedrun
     source: a16z-speedrun
     confidence: high
+headcount:
+  - date: 2026-08-24
+    count: 4
+    source: paraform-onegc
+    confidence: medium
+press:
+  - date: 2026-08-24
+    headline: "How AI-native law firm OneGC hired its founding ECVC attorney with Paraform"
+    outlet: Paraform
+    url: https://www.paraform.com/blog/OneGC
+    type: feature
+    retrieved: 2026-12-02
 sources:
+  paraform-onegc:
+    url: https://www.paraform.com/blog/OneGC
+    title: How AI-native law firm OneGC hired its founding ECVC attorney with Paraform
+    publisher: Paraform
+    kind: press
+    published: 2026-08-24
+    retrieved: 2026-12-02
   onegc-com:
     url: https://onegc.com/
     title: OneGC — one-liner source
