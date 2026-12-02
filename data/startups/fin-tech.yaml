@@ -49,6 +49,13 @@ review:
   - "note: Fortune (2025-12-03) reports the $17M; Pulse 2.0 says Series A, Crypto Briefing says seed. Existing record has Seed; label conflicts. Fin formerly TipLink; founders Ian Krotinsky (CEO) and Aashiq Dheeraj per search summary. (https://fortune.com/2025/12/03/former-citadel-employees-raise-17-million-for-fin/)"
   - "note: Fin is the December 2025 rebrand of TipLink per aggregator coverage; Fortune reports Fin raised $17M led by Pantera. (https://fortune.com/2025/12/03/former-citadel-employees-raise-17-million-for-fin/)"
   - "note: Alt total ~$29.5M (Yespress/Simplify); Series A alone $17M. Valuation not disclosed by CEO. (https://fortune.com/2025/12/03/former-citadel-employees-raise-17-million-for-fin/)"
+  - "note: duplicate rounds Seed 2025-12-03 $17M and Series A 2025-12-03 $17M are the same round (Fortune gives no round name; FinTech Global and cnyes say Series A); kept Series A, Seed entry removed (https://fortune.com/2025/12/03/former-citadel-employees-raise-17-million-for-fin/)"
+  - "note: angel names (Helius CEO Mert, Bridge CEO Zach Abrams, Ellipsis Labs co-founder Jarry Xiao, Tensor co-founder Richard Wu) from cnyes article; Mert's surname not on page (https://news.cnyes.com/news/id/6289591)"
+  - "note: re-sourced 2023-02 Seed to The Block; old source https://news.cnyes.com/news/id/6289591 is a Dec 2025 article about the $17M round, not the 2023 round (https://www.theblock.co/post/213491/tiplink-crypto-solana-funding-sequoia-multicoin)"
+  - "note: no public source found for: valuation (Fortune: CEO declined); total raised not stated (2026-12-02 max-enrich)"
+  - "note: no public source found for: headcount (none stated in any page opened) (2026-12-02 max-enrich)"
+  - "note: Fin is not Fin.com, a separate seed-stage company (2026-12-02 max-enrich)"
+  - "alt: links.x = https://x.com/fin (https://www.fin.tech/)"
 field_sources:
   description: fin
   links.x: fin
@@ -69,16 +76,6 @@ people:
     source: fortune-2025-12
     confidence: medium
 rounds:
-  - round: Seed
-    date: 2025-12-03
-    amount_usd_m: 17
-    leads:
-      - pantera-capital
-    investors:
-      - sequoia-capital
-      - samsung-next
-    source: fortune-2025-12
-    confidence: medium
   - round: Series A
     date: 2025-12-03
     amount_usd_m: 17
@@ -87,10 +84,14 @@ rounds:
     investors:
       - sequoia-capital
       - samsung-next
+      - mert-2
+      - zach-abrams
+      - jarry-xiao
+      - richard-wu
     source: fintech-global-2025-12
     confidence: medium
   - round: Seed
-    date: 2023-02
+    date: 2023-02-21
     amount_usd_m: 6
     leads:
       - sequoia-capital
@@ -99,9 +100,31 @@ rounds:
       - solana-ventures
       - circle-ventures
       - paxos
-    source: cnyes-2023-02
+      - vinny-lingham
+      - sarah-guo
+    source: the-block-2023-02
     confidence: medium
+press:
+  - date: 2025-12-04
+    headline: Stablecoin payments firm Fin secures $17m funding round
+    outlet: FinTech Global
+    url: https://fintech.global/2025/12/04/stablecoin-payments-firm-fin-secures-17m-funding-round/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-12-03
+    headline: "Exclusive: Former Citadel employees raise $17 million for Fin, a global stablecoin app 'without all the complexity'"
+    outlet: Fortune
+    url: https://fortune.com/2025/12/03/former-citadel-employees-raise-17-million-for-fin/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  the-block-2023-02:
+    url: https://www.theblock.co/post/213491/tiplink-crypto-solana-funding-sequoia-multicoin
+    title: Sequoia, Multicoin co-lead $6M funding for TipLink
+    publisher: The Block
+    kind: press
+    published: 2023-02-21
+    retrieved: 2026-12-02
   fin-tech:
     url: https://www.fin.tech/
     title: Fin — one-liner source

@@ -19,11 +19,12 @@ logo:
   source_url: https://cdn.prod.website-files.com/69fb916c9ed0704888e013e7/6aeae15295e431e39cb98c21_fh-favicon.webp
   retrieved: 2026-11-18
 valuation_usd_m: 800
-total_raised_usd_m: 310
+total_raised_usd_m: 208
 links:
   website: https://flyhomes.com/
   x: https://x.com/RealFlyhomes
   linkedin: https://www.linkedin.com/company/flyhomes
+  careers: https://flyhomes.com/careers
 last_verified: 2026-11-17
 source: flyhomes-com
 confidence: high
@@ -39,6 +40,12 @@ review:
   - "note: 2021 Series C page names existing investor 'Canvas Partners'; not matched to an investor id. Al Goldstein (named on the 2025 GeekWire page) not added, no matching people file and no headline on the page."
   - "note: Founding year not stated on about page or news headlines seen; left empty (earliest GeekWire coverage Oct 2017). (https://news.google.com/rss/search?q=flyhomes+founded+seattle)"
   - "note: Total alternatives: Multiples.vc $205M (equity, 5 rounds); CB Insights $342.53M; Caplight $327M. TechCrunch figure is as of June 2021 and predates the 2025 $15M round. (https://multiples.vc/private-comps/flyhomes)"
+  - "alt: total_raised_usd_m = 310 (TechCrunch 2021, as of June 2021, includes debt) (https://techcrunch.com/?p=2164512)"
+  - "note: total_raised_usd_m 208 = GeekWire 2025 '$208 million in equity funding' (newer); record's 310 (TechCrunch 2021) includes debt (https://www.geekwire.com/2025/flyhomes-raises-15m-as-seattle-startup-pivots-real-estate-business-to-buy-before-you-sell-model/)"
+  - "note: record valuation 800 (Multiples.vc): no page opened states it; the Series C page says not disclosed (https://techcrunch.com/?p=2164512)"
+  - "note: Series B 2019 $21M round (equity) added; round also included $120M debt per page; lifetime equity $40M after this round (https://www.geekwire.com/2019/amid-field-giants-seattle-startup-flyhomes-raises-141m-debt-equity-disrupt-home-buying/)"
+  - "note: 2018-05-31 round name not stated by GeekWire, kept as Other; Fortune (search result, not opened) calls it Series A (https://www.geekwire.com/2018/flyhomes-lands-17m-purchase-homes-directly-buyers-battling-cash-offers-hot-housing-markets/)"
+  - "note: no public source found for: headcount (opened articles give no current total; flyhomes.com states none) (2026-12-02 max-enrich)"
 field_sources:
   founded: wikipedia
   description: flyhomes
@@ -46,7 +53,8 @@ field_sources:
   links.x: flyhomes
   links.linkedin: flyhomes
   valuation_usd_m: multiples-vc
-  total_raised_usd_m: techcrunch-2021-06
+  total_raised_usd_m: geekwire-2025-07
+  links.careers: flyhomes-com
 people:
   - person: tushar-garg
     role: CEO and Co-Founder
@@ -74,6 +82,7 @@ rounds:
       - canvas-ventures
       - camber-creek
       - mark-vadon
+      - al-goldstein
     source: geekwire-2025-07
     confidence: high
   - round: Series C
@@ -88,7 +97,17 @@ rounds:
       - balyasny-asset-management
       - spencer-rascoff
       - andreessen-horowitz
+      - canvas-ventures
     source: techcrunch-2021-06
+    confidence: high
+  - round: Series B
+    date: 2019-08-15
+    amount_usd_m: 21
+    leads:
+      - canvas-ventures
+    investors:
+      - andreessen-horowitz
+    source: geekwire-2019-08
     confidence: high
   - round: Other
     date: 2018-05-31
@@ -100,7 +119,27 @@ rounds:
       - mark-vadon
     source: geekwire-2018-05
     confidence: high
+press:
+  - date: 2021-06-10
+    headline: Homebuying startup Flyhomes closes $150 million Series C
+    outlet: TechCrunch
+    url: https://techcrunch.com/2021/06/10/homebuying-startup-flyhomes-closes-150-million-series-c/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2021-06-10
+    headline: Cash-offer giant Flyhomes nabs $150M in Series C round
+    outlet: HousingWire
+    url: https://www.housingwire.com/articles/cash-offer-giant-flyhomes-nabs-150m-in-series-c-round/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  geekwire-2019-08:
+    url: https://www.geekwire.com/2019/amid-field-giants-seattle-startup-flyhomes-raises-141m-debt-equity-disrupt-home-buying/
+    title: Flyhomes raises $141M in debt and equity
+    publisher: GeekWire
+    kind: press
+    published: 2019-08-15
+    retrieved: 2026-12-02
   flyhomes-com:
     url: https://flyhomes.com/
     title: FlyHomes — one-liner source

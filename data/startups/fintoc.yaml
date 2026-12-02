@@ -35,6 +35,9 @@ review:
   - needs description
   - "note: Existing record has founded 2021 from batch year; YC page states 2020, used here. (https://www.ycombinator.com/companies/fintoc)"
   - "note: Total conflict: Caplight/Contxto ~$10.6M (seed $3.6M + Series A $7M) https://www.contxto.com/en/mexico/chilean-fintoc-closes-a-7-million-series-a-funding-round-led-by-propel-vc. No valuation public (CB Insights unavailable, PitchBook gated). (https://www.cbinsights.com/company/fintoc/financials)"
+  - "note: no public source found for: valuation, total raised (TechCrunch does not state a total) (2026-12-02 max-enrich)"
+  - "note: no public source found for: careers (fintoc.com fetch returned no links) (2026-12-02 max-enrich)"
+  - "note: Fintual named as a seed investor as written in the article; founders of Fintual invested per article (https://latamlist.com/fintoc-fintech-raises-3m-seed-round/)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -65,6 +68,17 @@ rounds:
       - inigo-rumayor
     source: techcrunch-fintoc-2024
     confidence: medium
+  - round: Seed
+    date: 2021-06-03
+    amount_usd_m: 3
+    leads:
+      - monashees
+    investors:
+      - y-combinator
+      - soma-capital
+      - fintual-2
+    source: latamlist-2021-06
+    confidence: medium
 programs:
   - program: y-combinator
     batch: W21
@@ -76,7 +90,31 @@ headcount:
     count: 60
     source: y-combinator
     confidence: high
+  - date: 2024-04-25
+    count: 48
+    source: techcrunch-fintoc-2024
+    confidence: medium
+press:
+  - date: 2024-04-26
+    headline: Chilean paytech Fintoc raises $7M in Series A
+    outlet: LatamList
+    url: https://latamlist.com/chilean-paytech-fintoc-raises-7m-in-series-a/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2024-04-25
+    headline: Chilean instant payments API startup Fintoc raises $7 million to turn Mexico into its main market
+    outlet: TechCrunch
+    url: https://techcrunch.com/2024/04/25/fintoc-a2a-payments-chile-mexico
+    type: news
+    retrieved: 2026-12-02
 sources:
+  latamlist-2021-06:
+    url: https://latamlist.com/fintoc-fintech-raises-3m-seed-round/
+    title: Fintoc raises $3M seed round
+    publisher: LatamList
+    kind: press
+    published: 2021-06-03
+    retrieved: 2026-12-02
   fintoc-com:
     url: https://www.fintoc.com/cl
     title: Fintoc — one-liner source

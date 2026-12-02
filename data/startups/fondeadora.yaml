@@ -38,6 +38,10 @@ review:
   - "note: Existing founded 2020 came from YC batch (W20); YC company page states 2018. Using page value. (https://www.ycombinator.com/companies/fondeadora)"
   - "note: Existing record has founded 2020 from the W20 batch year; YC page states Founded: 2018, used here. (https://www.ycombinator.com/companies/fondeadora)"
   - "note: Total conflicts: Caplight $88.65M; Craft $32M; ZoomInfo $19.2M. CB Insights lists a Nov 2021 post-money valuation range of $220-$277M; not used (range, no single stated number). (https://www.cbinsights.com/company/fondeadora/financials)"
+  - "note: 2021-03-17 Series A is an extension (Series A total $28M); no lead named (https://latamlist.com/fondeadora-adds-14m-to-its-series-a/)"
+  - "note: CB Insights (database, not opened) lists Series B 2021-11 and Series B-II $5.18M 2025-07; Caplight (not opened) $45M Series B 2022-08; no page opened confirms, not added (https://www.cbinsights.com/company/fondeadora/financials)"
+  - "note: record total 94.33 and valuation not stated on any page opened (2026-12-02 max-enrich)"
+  - "note: no public source found for: careers (fondeadora.com header/footer has no careers link) (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -58,12 +62,37 @@ people:
     source: y-combinator
     confidence: medium
 rounds:
+  - round: Series A
+    date: 2021-03-17
+    amount_usd_m: 14
+    leads: []
+    investors:
+      - gradient-ventures
+      - portag3
+      - gokul-rajaram
+      - anatol-von-hahn
+    source: latamlist-2021-03
+    confidence: medium
+  - round: Series A
+    date: 2020-08-27
+    amount_usd_m: 14
+    leads:
+      - gradient-ventures
+    investors:
+      - y-combinator
+      - scott-belsky
+      - sound-ventures
+      - fintech-collective
+      - ignia
+    source: techcrunch-2020-08
+    confidence: high
   - round: Other
     date: 2019-03-11
     amount_usd_m: 1.5
     leads:
       - ignia
-    investors: []
+    investors:
+      - propeler
     source: latamlist-2019-03
     confidence: medium
 programs:
@@ -77,7 +106,34 @@ headcount:
     count: 160
     source: y-combinator
     confidence: high
+press:
+  - date: 2020-08-28
+    headline: Mexican neobank Fondeadora bags $14m Series A round
+    outlet: FinTech Global
+    url: https://fintech.global/2020/08/28/mexican-neobank-fondeadora-bags-14m-series-a-round/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2020-08-27
+    headline: Fondeadora is a Mexican challenger bank that just raised $14 million
+    outlet: TechCrunch
+    url: https://techcrunch.com/2020/08/27/fondeadora-is-a-mexican-challenger-bank-that-just-raised-14-million
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2020-08:
+    url: https://techcrunch.com/2020/08/27/fondeadora-is-a-mexican-challenger-bank-that-just-raised-14-million
+    title: Fondeadora raised $14M
+    publisher: TechCrunch
+    kind: press
+    published: 2020-08-27
+    retrieved: 2026-12-02
+  latamlist-2021-03:
+    url: https://latamlist.com/fondeadora-adds-14m-to-its-series-a/
+    title: Fondeadora adds $14M to its Series A
+    publisher: LatamList
+    kind: press
+    published: 2021-03-17
+    retrieved: 2026-12-02
   fondeadora-com:
     url: https://fondeadora.com/
     title: Fondeadora — one-liner source

@@ -36,7 +36,13 @@ review:
   - "note: Called Angel+ round by Pulse 2.0, SEED+ by Dealroom; RMB420M. Lead disputed: Dealroom profile says Meridian Capital, SeedTable citing Sina Finance says Huaying Capital; none recorded. (https://seedtable.com/companies/gestala-technology/funding-rounds/seed-2026-07)"
   - "note: X link in the company site footer 'Follow Us' is CEO Phoenix Peng's handle (phoenixpeng1119), not a company handle. (https://www.gestala.com)"
   - "alt: total_raised_usd_m = 84 (https://pulse2.com/gestala-raises-84-million-across-two-financing-rounds-to-develop-ultrasound-based-brain-computer-interface/)"
+  - "note: Dealroom page names Huaying Capital as lead of the 2026-07-03 round (round named SEED+ / Angel+); the same page's headline says US$57.8M while the body says about $61.9M (420 million yuan), body amount kept; other sources name a different lead (see earlier note) (https://dealroom.co/news/136870-gestala-raises-420m-yuan-angel-for-ultrasound-brain-computer-interfaces/)"
+  - "alt: 2026-07-03 round amount_usd_m = 57.8 (Dealroom headline) (https://dealroom.co/news/136870-gestala-raises-420m-yuan-angel-for-ultrasound-brain-computer-interfaces/)"
+  - "note: record total 84 not stated by any page; sum of two rounds is arithmetic only (2026-12-02 max-enrich)"
+  - "note: gestala.com footer X link points to a personal account (x.com/phoenixpeng1119); not taken as company X (https://www.gestala.com)"
 field_sources:
+  links.careers: gestala
+  links.linkedin: gestala
   links.x: gestala
   total_raised_usd_m: pulse2-cleanup
 people:
@@ -47,9 +53,10 @@ people:
     confidence: high
 rounds:
   - round: Seed
-    date: 2026-07
+    date: 2026-07-03
     amount_usd_m: 61.9
-    leads: []
+    leads:
+      - huaying-capital
     investors:
       - hsg
       - lens-technology
@@ -59,6 +66,10 @@ rounds:
       - seas-capital
       - tsing-song-capital
       - gobi-partners
+      - cec-health-fund
+      - dt-capital
+      - yunshi-capital
+      - qingsong-capital
     source: dealroom-news
     confidence: medium
   - round: Seed
@@ -72,8 +83,27 @@ rounds:
       - gobi-ventures
       - fourier-intelligence
       - seas-capital
+      - liepin
     source: k2
     confidence: high
+headcount:
+  - date: 2026-03-11
+    count: 15
+    source: k2
+    confidence: medium
+press:
+  - date: 2026-03-12
+    headline: Chinese BCI startup Gestala raises $21.6M for non-invasive ultrasound brain tech
+    outlet: The Next Web
+    url: https://thenextweb.com/news/gestala-bci-ultrasound-funding-china
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-03-11
+    headline: Chinese brain interface startup Gestala raises $21M just two months after launch
+    outlet: TechCrunch
+    url: https://techcrunch.com/2026/03/11/bci-startup-gestala-raises-21-million-for-non-invasive-ultrasound-brain-tech/
+    type: news
+    retrieved: 2026-12-02
 sources:
   k1:
     url: https://www.gestala.com/
