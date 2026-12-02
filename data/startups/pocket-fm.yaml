@@ -46,6 +46,10 @@ review:
   - "note: Unconfirmed local media reports >$1B. (https://multiples.vc/private-comps/pocket-fm)"
   - "note: Series D announcement figure $196.5M per search summary; ZoomInfo $212.4M. (https://www.zoominfo.com/financial/pocketfm/359216655)"
   - "alt: total_raised_usd_m = 212.73 (https://www.cbinsights.com/company/pocket-fm/financials)"
+  - "alt: round Debt date = 2025-02-08 (old source: BW Disrupt via news.google.com RSS; opened Entrepreneur India page dates it 2023-05-02) (https://india.entrepreneur.com/news-and-trends/pocket-fm-secures-16-million-debt-funding/450813)"
+  - "note: Series C, Series D and Debt rounds re-sourced from news.google.com RSS search URLs to opened pages (2026-12-02 max-enrich) (https://techcrunch.com/2024/03/20/pocket-fm-bags-103m-in-funding-as-it-eyes-global-expansion)"
+  - "note: TechCrunch gives Series D valuation $750M without pre/post and total raised $196M (2026-12-02 max-enrich) (https://techcrunch.com/2024/03/20/pocket-fm-bags-103m-in-funding-as-it-eyes-global-expansion)"
+  - "note: no public source found for: Series A (~$5.6M, Oct 2020, Tencent-led per search snippets only; no opened page) (2026-12-02 max-enrich)"
 field_sources:
   description: pocket-fm
   total_raised_usd_m: business-wire
@@ -71,14 +75,6 @@ people:
     source: outlook-business
     confidence: medium
 rounds:
-  - round: Debt
-    date: 2025-02-08
-    amount_usd_m: 16
-    leads: []
-    investors:
-      - silicon-valley-bank
-    source: bw-disrupt-2025-02
-    confidence: medium
   - round: Series D
     date: 2024-03-20
     amount_usd_m: 103
@@ -86,16 +82,82 @@ rounds:
       - lightspeed-venture-partners
     investors:
       - stepstone-group
-    source: the-times-of-india-2024-03
-    confidence: medium
+    source: techcrunch-2024-03
+    confidence: high
+  - round: Debt
+    date: 2023-05-02
+    amount_usd_m: 16
+    leads: []
+    investors:
+      - silicon-valley-bank
+    source: entrepreneur-india-2023-05
+    confidence: high
   - round: Series C
     date: 2022-03-03
     amount_usd_m: 65
-    leads: []
+    leads:
+      - goodwater-capital
+      - naver
+      - tanglin-venture-partners
     investors: []
-    source: exchange4media-2022-03
+    source: inc42-2022-03
+    confidence: high
+  - round: Series B
+    date: 2021-12-06
+    amount_usd_m: 22.4
+    leads:
+      - lightspeed-venture-partners
+    investors:
+      - times-group
+      - tanglin-ventures
+    source: entrackr-2021-12
+    confidence: high
+headcount:
+  - date: 2024-03-20
+    count: 800
+    source: techcrunch-2024-03
     confidence: medium
+press:
+  - date: 2024-03-21
+    headline: Pocket FM Raises USD 103 Mn in Series D Led by Lightspeed
+    outlet: Entrepreneur India
+    url: https://india.entrepreneur.com/news-and-trends/pocket-fm-raises-usd-103-mn-in-series-d-led-by-lightspeed/471477
+    type: news
+    retrieved: 2026-12-02
+  - date: 2024-03-20
+    headline: Audio platform Pocket FM bags $103M in funding as it eyes global expansion
+    outlet: TechCrunch
+    url: https://techcrunch.com/2024/03/20/pocket-fm-bags-103m-in-funding-as-it-eyes-global-expansion
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2024-03:
+    url: https://techcrunch.com/2024/03/20/pocket-fm-bags-103m-in-funding-as-it-eyes-global-expansion
+    title: Audio platform Pocket FM bags $103M in funding as it eyes global expansion
+    publisher: TechCrunch
+    kind: press
+    published: 2024-03-20
+    retrieved: 2026-12-02
+  entrepreneur-india-2023-05:
+    url: https://india.entrepreneur.com/news-and-trends/pocket-fm-secures-16-million-debt-funding/450813
+    title: Pocket FM secures $16 million debt funding
+    publisher: Entrepreneur India
+    kind: press
+    retrieved: 2026-12-02
+  inc42-2022-03:
+    url: https://inc42.com/buzz/audio-ott-startup-pocket-fm-bags-65-mn-to-introduce-new-languages
+    title: Audio OTT startup Pocket FM bags $65 Mn to introduce new languages
+    publisher: Inc42
+    kind: press
+    published: 2022-03-03
+    retrieved: 2026-12-02
+  entrackr-2021-12:
+    url: https://entrackr.com/2021/12/lightspeed-leads-22-4-mn-round-in-pocket-fm
+    title: Lightspeed leads $22.4 Mn round in Pocket FM
+    publisher: Entrackr
+    kind: press
+    published: 2021-12-06
+    retrieved: 2026-12-02
   pocketfm-com:
     url: https://pocketfm.com/
     title: Pocket FM — one-liner source

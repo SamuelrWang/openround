@@ -37,6 +37,10 @@ found_via:
   - label: a16z Bio + Health portfolio
     url: https://a16z.com/portfolio/
     retrieved: 2026-11-17
+review:
+  - "alt: round Series A 2026-01-08 investors = footwork, crv, bloomberg-beta, flex-capital, shaper-capital (old source Pulse 2.0; SiliconANGLE says the $30M extension came exclusively from a16z, those investors backed the Aug 2025 $25M round) (https://siliconangle.com/2026/01/08/protege-raises-30m-grow-governed-marketplace-ai-training-data/)"
+  - "alt: round Series A date = 2025-08 (Pulse 2.0 dates it 2025-08-17; company post dated 2025-08-13) (https://withprotege.substack.com/p/protege-announces-25-million-series)"
+  - "note: valuation not disclosed (SiliconANGLE) (2026-12-02 max-enrich) (https://siliconangle.com/2026/01/08/protege-raises-30m-grow-governed-marketplace-ai-training-data/)"
 field_sources:
   founded: pulse-2-0-2026-01
   total_raised_usd_m: pulse-2-0-2026-01
@@ -57,22 +61,71 @@ rounds:
     amount_usd_m: 30
     leads:
       - andreessen-horowitz
-    investors:
+    investors: []
+    source: siliconangle-2026-01
+    confidence: high
+  - round: Series A
+    date: 2025-08-13
+    amount_usd_m: 25
+    leads:
       - footwork
+    investors:
       - crv
       - bloomberg-beta
       - flex-capital
       - shaper-capital
-    source: pulse-2-0-2026-01
-    confidence: medium
-  - round: Series A
-    date: 2025-08
-    amount_usd_m: 25
-    leads: []
-    investors: []
-    source: pulse-2-0-2026-01
-    confidence: medium
+      - liquid-2-ventures
+    source: protege-substack-2025-08
+    confidence: high
+  - round: Seed
+    date: 2024-09-10
+    amount_usd_m: 10
+    leads:
+      - crv
+    investors:
+      - sv-angel
+      - liquid-2-ventures
+      - bloomberg-beta
+      - flex-capital
+      - adam-d-angelo
+      - travis-may
+    source: protege-substack-2024-09
+    confidence: high
+press:
+  - date: 2026-01-08
+    headline: Protege raises $30M to grow governed marketplace for AI training data
+    outlet: SiliconANGLE
+    url: https://siliconangle.com/2026/01/08/protege-raises-30m-grow-governed-marketplace-ai-training-data/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2026-01-08
+    headline: Investing in Protege AI
+    outlet: Andreessen Horowitz
+    url: https://a16z.com/announcement/investing-in-protege-ai/
+    type: feature
+    retrieved: 2026-12-02
 sources:
+  siliconangle-2026-01:
+    url: https://siliconangle.com/2026/01/08/protege-raises-30m-grow-governed-marketplace-ai-training-data/
+    title: Protege raises $30M to grow governed marketplace for AI training data
+    publisher: SiliconANGLE
+    kind: press
+    published: 2026-01-08
+    retrieved: 2026-12-02
+  protege-substack-2025-08:
+    url: https://withprotege.substack.com/p/protege-announces-25-million-series
+    title: Protege announces $25 million Series A
+    publisher: Protege
+    kind: company
+    published: 2025-08-13
+    retrieved: 2026-12-02
+  protege-substack-2024-09:
+    url: https://withprotege.substack.com/p/protege-raises-10-million-and-launches
+    title: Protege raises $10 million and launches
+    publisher: Protege
+    kind: company
+    published: 2024-09-10
+    retrieved: 2026-12-02
   withprotege-ai:
     url: https://withprotege.ai/
     title: Protege — one-liner source

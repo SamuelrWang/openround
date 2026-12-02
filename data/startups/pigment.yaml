@@ -36,6 +36,8 @@ review:
   - "note: $2.3B valuation has no pre/post in sources; basis 'post' unconfirmed. Also reported: $65M Sept 2022, ~$26M Dec 2020 (same RSS feed). Nvidia described as investor or planned stake. Founded year not found. (https://news.google.com/rss/search?q=Pigment+raises+series)"
   - "note: HQ Paris inferred from founders' listed location; page does not state HQ explicitly. (https://www.pigment.com/about-us)"
   - "note: CB Insights lists $401.15M over 7 rounds (pre-Series E). (https://www.cbinsights.com/company/pigment-1/financials)"
+  - "note: Series E $2.3B valuation: company page says 'at a $2.3B valuation' without pre/post; recorded basis 'post' has no page basis (2026-12-02 max-enrich) (https://www.pigment.com/blog/pigment-announces-250m-series-e-funding)"
+  - "note: Sept 2022 $65M is a Series B extension (company calls it Series B+), separate from the Nov 2021 $73M Series B (2026-12-02 max-enrich) (https://pigment.com/newsroom/pigment-raises-65m-to-expand-into-us-enterprise-market)"
 field_sources:
   description: pigment
   founded: pigment
@@ -97,6 +99,15 @@ rounds:
     source: pigment-2023-06
     confidence: high
   - round: Series B
+    date: 2022-09-29
+    amount_usd_m: 65
+    leads:
+      - ivp
+      - meritech-capital
+    investors: []
+    source: pigment-2022-09
+    confidence: high
+  - round: Series B
     date: 2021-11-15
     amount_usd_m: 73
     leads:
@@ -106,7 +117,46 @@ rounds:
       - blossom-capital
     source: pigment-2021-11
     confidence: high
+  - round: Series A
+    date: 2020-12-03
+    amount_usd_m: 25.9
+    leads:
+      - blossom-capital
+    investors:
+      - firstmark-capital
+      - frst
+      - paul-melchiorre
+      - david-clarke-3
+    source: techcrunch-2020-12
+    confidence: high
+press:
+  - date: 2024-04-04
+    headline: Pigment Raises $145M to Help Businesses Build Strategic Plans
+    outlet: Built In
+    url: https://builtin.com/articles/pigment-raises-145m-series-d-20240404
+    type: news
+    retrieved: 2026-12-02
+  - date: 2023-06-08
+    headline: Pigment secures $88 million for its business planning tool that will make you forget about Excel
+    outlet: TechCrunch
+    url: https://techcrunch.com/2023/06/08/pigment-secures-88-million-for-its-business-planning-tool-that-will-make-you-forget-about-excel
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2020-12:
+    url: https://techcrunch.com/2020/12/03/taking-on-the-business-scenario-planning-giants-pigment-raises-a-25-9m-series-a-led-by-blossom-capital
+    title: Taking on the business scenario planning giants, Pigment raises a $25.9M Series A led by Blossom Capital
+    publisher: TechCrunch
+    kind: press
+    published: 2020-12-03
+    retrieved: 2026-12-02
+  pigment-2022-09:
+    url: https://pigment.com/newsroom/pigment-raises-65m-to-expand-into-us-enterprise-market
+    title: Pigment raises $65M to expand into US enterprise market
+    publisher: Pigment
+    kind: company
+    published: 2022-09-29
+    retrieved: 2026-12-02
   pigment-com:
     url: https://www.pigment.com/
     title: Pigment — one-liner source
