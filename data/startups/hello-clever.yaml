@@ -35,6 +35,8 @@ review:
   - "not promoted: no inclusion signal"
   - "note: Totals disagree: Sacra ~A$9.5M incl. A$5M late-2024 round; Caplight $6.2M and estimated valuation $25.3M (estimate, not company-stated); CB Insights $3.11M. None recorded. (https://sacra.com/c/hello-clever)"
   - "note: Amounts reported in Australian dollars (A$4.5M seed, approx A$9.5M total incl. A$5M round closed late 2024, lead not named); file records 4.5 as USD. Check currency. (https://sacra.com/c/hello-clever)"
+  - "note: Seed amount currency unclear: Startup Daily, SmartCompany (2022-08-23) and FinTech Global (2022-08-24, pre-seed and seed combined) print $4.5m with no currency; none gives a USD figure. Existing 4.5 kept as USD until a source states USD. (https://fintech.global/2022/08/24/hello-clever-bags-4-5m-from-pre-seed-seed-hauls/)"
+  - "note: No page found for a later (A$5M, 2024) round; Sacra snippet not opened. total_raised: no page opened states a total. no public source found for: headcount (2026-12-02 max-enrich)."
 field_sources:
   founded: hello-clever
   description: hello-clever
@@ -56,21 +58,44 @@ people:
     confidence: high
 rounds:
   - round: Seed
-    date: "2022"
+    date: 2022-08-25
     amount_usd_m: 4.5
-    leads: []
+    leads:
+      - vectr-fintech-partners
     investors:
       - om-vc
       - boson-ventures
       - yolo-investments
       - variant
-      - vectr-fintech-partners
       - crossfund
       - magnivia-ventures
       - son-tech-ventures
-    source: hello-clever
+      - ken-cheung
+      - daniel-johnson
+      - bosco-tan
+    source: startupdaily-2022-08
     confidence: medium
+press:
+  - date: 2022-08-25
+    headline: PayTo fintech Hello Clever raises $4.5 million Seed round
+    outlet: Startup Daily
+    url: https://www.startupdaily.net/topic/funding/payto-fintech-hello-clever-raises-4-5-million-seed-round/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2022-08-24
+    headline: Hello Clever bags $4.5m from pre-seed and seed hauls
+    outlet: FinTech Global
+    url: https://fintech.global/2022/08/24/hello-clever-bags-4-5m-from-pre-seed-seed-hauls/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  startupdaily-2022-08:
+    url: https://www.startupdaily.net/topic/funding/payto-fintech-hello-clever-raises-4-5-million-seed-round/
+    title: PayTo fintech Hello Clever raises $4.5 million Seed round
+    publisher: Startup Daily
+    kind: press
+    published: 2022-08-25
+    retrieved: 2026-12-02
   helloclever-co:
     url: https://helloclever.co/us
     title: Hello Clever — one-liner source

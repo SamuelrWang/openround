@@ -39,6 +39,8 @@ review:
   - needs description
   - "note: No funding found. Feed hit 'Helix Secures $6.2M pre-seed' (voice verification) is a different company; not used. (https://news.google.com/rss/search?q=Helix+Nanotechnologies+raises)"
   - "note: Seed 2017 ~ $1M (asterisk unexplained); SeedTable shows conflicting totals. YC Winter 2017. No valuation. No LinkedIn on homepage. (https://www.ycombinator.com/companies/helix-nanotechnologies)"
+  - "note: Dealroom shows $180M valuation for the Mar 2022 Series A but states no pre/post basis, so not recorded. Dealroom also lists a second Series A Sep 2022 with no amount (not recorded). Total ($46M) not restated on any opened page. (https://dealroom.co/companies/helixnano/)"
+  - "note: no public source found for: linkedin (homepage has no LinkedIn link). Medicus MoU article page returned empty, not used. Headcount from a 2021 article, stale (2026-12-02 max-enrich)."
 field_sources:
   founded: ycombinator-com
   description: ycombinator-com
@@ -56,9 +58,11 @@ rounds:
   - round: Series A
     date: 2022-03
     amount_usd_m: 45
-    leads: []
+    leads:
+      - yesvc
+      - milano-investment-partners
     investors: []
-    source: yespress-io
+    source: dealroom-2026-12
     confidence: medium
 programs:
   - program: y-combinator
@@ -66,7 +70,32 @@ programs:
     year: 2017
     source: ycombinator-com
     confidence: high
+headcount:
+  - date: 2021-03-29
+    count: 9
+    source: nbc-philadelphia-2021-03
+    confidence: medium
+press:
+  - date: 2021-03-29
+    headline: This Biotech Start-Up Is Working Overtime to Develop a Second-Wave, Mutation-Resistant Covid-19 Vaccine
+    outlet: NBC10 Philadelphia (CNBC)
+    url: https://www.nbcphiladelphia.com/news/business/money-report/this-biotech-start-up-is-working-overtime-to-develop-a-second-wave-mutation-resistant-covid-19-vaccine/2759597/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  dealroom-2026-12:
+    url: https://dealroom.co/companies/helixnano/
+    title: HelixNano
+    publisher: Dealroom
+    kind: database
+    retrieved: 2026-12-02
+  nbc-philadelphia-2021-03:
+    url: https://www.nbcphiladelphia.com/news/business/money-report/this-biotech-start-up-is-working-overtime-to-develop-a-second-wave-mutation-resistant-covid-19-vaccine/2759597/
+    title: This Biotech Start-Up Is Working Overtime to Develop a Second-Wave, Mutation-Resistant Covid-19 Vaccine
+    publisher: NBC10 Philadelphia (CNBC)
+    kind: press
+    published: 2021-03-29
+    retrieved: 2026-12-02
   ycombinator-com:
     url: https://www.ycombinator.com/companies/helix-nanotechnologies
     title: Helix Nanotechnologies — one-liner source
