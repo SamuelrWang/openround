@@ -31,6 +31,9 @@ review:
   - needs description
   - "note: TechCrunch Nov 2022 headline cited on YC page says $32M; Ventureburn Sep 2025 calls $32m a Series A. Date uncertain; Sep 2025 used. (https://www.ycombinator.com/companies/ramani)"
   - "note: No valuation found. TechCrunch notes an undisclosed seed before the $32M Series A (equity+debt); ZoomInfo lists $32M total (counts only Series A). (https://techcrunch.com/2022/11/23/tanzanias-yc-alum-ramani-raises-32m-to-digitize-cpg-supply-chains-lend-resellers/embed/)"
+  - "alt: Series A date = 2025-09-15 (old source Ventureburn via news.google.com redirect, does not state the round); TechCrunch and AgFunder both date the $32M Series A 2022-11-23, equity and debt split not disclosed. (https://agfundernews.com/ramani-nets-32m-in-series-a-in-a-round-led-by-flexcap-ventures-and-jared-schreiber)"
+  - "note: re-sourced: Series A now cites TechCrunch 2022-11-23; seed undisclosed (2021 per 'last year'). No total or valuation public. (https://techcrunch.com/2022/11/23/tanzanias-yc-alum-ramani-raises-32m-to-digitize-cpg-supply-chains-lend-resellers/)"
+  - "note: no public source found for: x, linkedin, careers (none linked on ramani.io homepage) (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -46,13 +49,26 @@ people:
     founder: true
     source: y-combinator
     confidence: medium
+  - person: martin-kibet
+    role: COO
+    founder: true
+    source: techcrunch-2022-11
+    confidence: medium
 rounds:
   - round: Series A
-    date: 2025-09-15
+    date: 2022-11-23
     amount_usd_m: 32
+    leads:
+      - flexcap-ventures
+      - jared-schreiber
+    investors: []
+    source: techcrunch-2022-11
+    confidence: high
+  - round: Seed
+    date: "2021"
     leads: []
     investors: []
-    source: ventureburn-2025-09
+    source: techcrunch-2022-11
     confidence: medium
 programs:
   - program: y-combinator
@@ -65,6 +81,13 @@ headcount:
     count: 70
     source: y-combinator
     confidence: high
+press:
+  - date: 2022-11-23
+    headline: Tanzania's YC alum Ramani raises $32M to digitize CPG supply chains, lend resellers
+    outlet: TechCrunch
+    url: https://techcrunch.com/2022/11/23/tanzanias-yc-alum-ramani-raises-32m-to-digitize-cpg-supply-chains-lend-resellers/
+    type: news
+    retrieved: 2026-12-02
 sources:
   ramani-io:
     url: https://www.ramani.io/
@@ -85,3 +108,10 @@ sources:
     kind: press
     published: 2025-09-15
     retrieved: 2026-11-18
+  techcrunch-2022-11:
+    url: https://techcrunch.com/2022/11/23/tanzanias-yc-alum-ramani-raises-32m-to-digitize-cpg-supply-chains-lend-resellers/
+    title: "Tanzania's YC alum Ramani raises $32M to digitize CPG supply chains, lend resellers"
+    publisher: TechCrunch
+    kind: press
+    published: 2022-11-23
+    retrieved: 2026-12-02

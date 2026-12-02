@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../schemas/startup.schema.json
-tier: tracked
+tier: discovered
 id: real-sports-app
 name: Real Sports App
 one_liner: Sports app with live scores, box scores, player stats and prediction markets
@@ -34,6 +34,10 @@ review:
   - "note: Chernin Group led funding round reported 2026-04-13 (Front Office Sports); VCBacked lists $12.1M total with Pear VC and TCG. Not recorded here (funding job). (https://frontofficesports.com/chernin-group-funding-round-real-app/)"
   - "note: Search summary: founded in beta mode in 2020 and officially launched in 2021 by John and Louis Antonelli; page text not independently verified. (https://grepbeat.com/2022/08/18/duke-senior-and-his-two-brothers-getting-real-about-sports-viewing-experience)"
   - "note: Amount from aggregator only; Pulse/Front Office Sports coverage of the Chernin-led round did not disclose it. (https://www.pulse.bot/consumer-tech/deals/chernin-group-leads-funding-round-in-social-box-score-app-real-d41dd40a-4185-440f-bb0d-e08e6c5819aa/)"
+  - "note: Front Office Sports says amount and valuation were declined; the $12.1M comes from the VCBacked aggregator only and is unconfirmed, so amount_usd_m removed from the round. Investors listed are from past and present rounds. No total public. (https://frontofficesports.com/chernin-group-funding-round-real-app/)"
+  - "alt: Other round amount_usd_m = 12.1 (https://www.vcbacked.co/company/real-sports-app)"
+  - "moved to discovered: no inclusion signal after re-sourcing (no confirmed round >= $5M; Front Office Sports is not on the recognised-outlet list)"
+  - "note: no public source found for: x, linkedin, careers (realapp.com page lists no social links) (2026-12-02 max-enrich)"
 field_sources:
   founded: front-office-sports-2026-04
   description: realapp-com
@@ -58,9 +62,25 @@ rounds:
       - pear-vc
       - tamarisk-lane
       - operator-partners
-    source: vcbacked
+      - tyrese-haliburton
+      - grayson-allen
+      - tre-jones
+      - connor-schell
+      - mike-levine
+    source: front-office-sports-2026-04
+    confidence: high
+headcount:
+  - date: 2026-04-13
+    count: 5
+    source: front-office-sports-2026-04
     confidence: medium
-    amount_usd_m: 12.1
+press:
+  - date: 2026-04-13
+    headline: Chernin Group Leads Funding Round in Social Box Score App 'Real'
+    outlet: Front Office Sports
+    url: https://frontofficesports.com/article/chernin-group-funding-round-real-app/
+    type: news
+    retrieved: 2026-12-02
 sources:
   realapp-com:
     url: https://www.realapp.com/

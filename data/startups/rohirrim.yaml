@@ -43,6 +43,9 @@ review:
   - "note: HQ McLean VA per Craft; Built In lists Reston VA. (https://craft.co/rohirrim)"
   - "note: July 2024 Bessemer/IBM Ventures strategic investment: no amount disclosed (Dealroom lists $0 placeholder). (https://www.prnewswire.com/news-releases/bessemer-venture-partners-and-ibm-ventures-invest-in-rohirrim-leader-in-rfp-ai-automation-302193531.html)"
   - "note: Total funding aggregator figures: CB Insights $17.5M, Bounce Watch $17.65M; not recorded as total. (https://www.cbinsights.com/investor/rohirrim)"
+  - "note: Conflict: Pulse 2.0 says Series A $15M (Insight lead, GPVC); PR Newswire 2024-07-10 says the 2023 Series A led by Insight had amount undisclosed. Insight Partners post dated 2023-12-04 headlines $15M Series A (round recorded 2023-12-18 per Pulse). July 2024 Bessemer/IBM Ventures amount undisclosed. No total public. (https://www.prnewswire.com/news-releases/bessemer-venture-partners-and-ibm-ventures-invest-in-rohirrim-leader-in-rfp-ai-automation-302193531.html)"
+  - "note: Steven Aberle founder flag set true: About page calls him 'the founder and developer'. HQ: Insight release says Reston VA; site says McLean VA. (https://rohirrim.ai/about/)"
+  - "note: no public source found for: x, headcount (2026-12-02 max-enrich)"
 field_sources:
   description: rohirrim-ai
   hq: rohirrim-ai
@@ -53,13 +56,18 @@ field_sources:
 people:
   - person: steven-aberle
     role: CEO
-    founder: false
-    source: rohirrim-ai
+    founder: true
+    source: rohirrim-about
     confidence: high
   - person: tim-meyers
     role: COO
     founder: false
     source: rohirrim-ai
+    confidence: high
+  - person: christian-meyer
+    role: CFO
+    founder: false
+    source: rohirrim-about
     confidence: high
 rounds:
   - round: Other
@@ -79,6 +87,13 @@ rounds:
       - general-purpose-venture-capital
     source: pulse-2-0-2023-12
     confidence: medium
+press:
+  - date: 2023-12-04
+    headline: Rohirrim Raises $15 Million in Series A Round Led by Insight Partners to Provide Domain-Aware Generative AI to the Enterprise
+    outlet: Insight Partners
+    url: https://www.insightpartners.com/ideas/rohirrim-raises-15-million-in-series-a-round-led-by-insight-partners-to-provide-domain-aware-generative-ai-to-the-enterprise/
+    type: press
+    retrieved: 2026-12-02
 sources:
   rohirrim-ai:
     url: https://rohirrim.ai/
@@ -100,6 +115,12 @@ sources:
     kind: press
     published: 2024-07-10
     retrieved: 2026-11-18
+  rohirrim-about:
+    url: https://rohirrim.ai/about/
+    title: About Rohirrim
+    publisher: Rohirrim
+    kind: company
+    retrieved: 2026-12-02
   craft:
     url: https://craft.co/rohirrim
     title: https://craft.co/rohirrim
