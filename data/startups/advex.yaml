@@ -27,6 +27,8 @@ review:
   - "note: StartupIntros lists Pleasanton, California (https://startupintros.com/orgs/advex-ai)"
   - "note: Other aggregators list $3.6M or $4.0M. (https://www.preqin.com/data/profile/asset/advex-ai/710715)"
   - "note: CB Insights lists Pleasanton. (https://www.cbinsights.com/company/advex)"
+  - "note: no public source found for: x, linkedin, careers (tryadvex.com landing page shows none) (2026-12-02 max-enrich)"
+  - "note: Pedro Pachuca is named CEO on the TechCrunch page, but no opened page confirms he co-founded the company, so founder set to false (was Co-founder and CEO). Qasim Wani is CTO and co-founder per TechCrunch. (https://techcrunch.com/2024/10/28/how-advex-creates-synthetic-data-to-improve-machine-vision-for-manufacturers)"
 field_sources:
   links.website: tryadvex-com
   founded: preqin
@@ -35,15 +37,15 @@ field_sources:
   total_raised_usd_m: cb-insights
 people:
   - person: pedro-pachuca
-    role: Co-founder and CEO
-    founder: true
+    role: CEO
+    founder: false
     source: techcrunch
     confidence: medium
   - person: qasim-wani
-    role: Co-founder
+    role: CTO and co-founder
     founder: true
     source: techcrunch
-    confidence: medium
+    confidence: high
 rounds:
   - round: Seed
     date: 2024-11-01
@@ -56,6 +58,18 @@ rounds:
       - arash-ferdowsi
     source: business-wire-2024-11
     confidence: medium
+headcount:
+  - date: 2024-10-28
+    count: 6
+    source: techcrunch
+    confidence: medium
+press:
+  - date: 2024-10-28
+    headline: How Advex creates synthetic data to improve machine vision for manufacturers
+    outlet: TechCrunch
+    url: https://techcrunch.com/2024/10/28/how-advex-creates-synthetic-data-to-improve-machine-vision-for-manufacturers
+    type: news
+    retrieved: 2026-12-02
 sources:
   tryadvex-com:
     url: https://www.tryadvex.com/login

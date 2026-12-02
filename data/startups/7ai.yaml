@@ -32,6 +32,10 @@ review:
   - "note: Seed (Feb 2025, $36M): Salestools reports Greylock and Index Ventures led it; SecurityWeek seed page returned 403, lead not confirmed. (https://salestools.io/report/7ai-raises-36m-seed)"
   - "note: No 2026 round found in search."
   - "note: Salestools (database) reports a $700M valuation for the Series A; no valuation in SecurityWeek or 7AI blog. (https://salestools.io/it/report/7ai-raises-130-million-series-a)"
+  - "note: re-sourced seed: old SecurityWeek seed page does not state the round's date. Calcalist (2024-06-09) says 7AI launched with $36M seed led by Greylock Partners with CRV and Spark Capital; Greylock lead also per PYMNTS 2024-06-07. (https://www.calcalistech.com/ctechnews/article/hks166mbc)"
+  - "note: Seed date conflict: June 2024 (Calcalist, PYMNTS) vs Feb 2025 stealth exit (FinTech Global, no lead named); recorded June 2024 as first announcement. Salestools says Greylock and Index Ventures led the seed; Index not confirmed on any opened press page. (https://fintech.global/?p=190594)"
+  - "note: Series A valuation not stated by Index Ventures or SiliconANGLE pages; Salestools $700M is database only. (https://www.indexventures.com/perspectives/securitys-agentic-era-starts-here-our-investment-in-7ai/)"
+  - "note: no public source found for: x, linkedin, headcount (2026-12-02 max-enrich)"
 field_sources:
   links.careers: 7ai
   hq: securityweek
@@ -80,16 +84,30 @@ rounds:
     source: rd
     confidence: high
   - round: Seed
-    date: "2025"
+    date: "2024-06"
     amount_usd_m: 36
-    leads: []
-    investors:
+    leads:
       - greylock
+    investors:
       - spark-capital
       - crv
-    source: s
-    confidence: medium
+    source: calcalist-2024-06
+    confidence: high
+press:
+  - date: 2025-12-04
+    headline: 7AI raises $130M to automate cybersecurity investigations with AI agents
+    outlet: SiliconANGLE
+    url: https://siliconangle.com/2025/12/04/7ai-raises-130m-automate-cybersecurity-investigations/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  calcalist-2024-06:
+    url: https://www.calcalistech.com/ctechnews/article/hks166mbc
+    title: Seven AI seed round
+    publisher: Calcalist
+    kind: press
+    published: 2024-06-09
+    retrieved: 2026-12-02
   rd:
     url: https://siliconangle.com/2025/12/04/7ai-raises-130m-automate-cybersecurity-investigations/
     title: 7AI raises $130M to automate cybersecurity investigations
