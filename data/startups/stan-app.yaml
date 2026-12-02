@@ -43,6 +43,10 @@ review:
   - "note: getstan.app showed only a loading screen when fetched; founders other than Parth Chadha, Nauman Mulla and Rahul Singh (Akshat Rathee, Shubham Gupta, Gyanesh Kumar) appear only in search snippets, not opened pages. (https://getstan.app/)"
   - "note: Other outlets (YourStory, Outlook Business) call the 2025-07-31 round Series A and Outlook says led by Bandai Namco, Square Enix, Google AI Futures Fund; TechCrunch states no lead. Search snippets only. (https://yourstory.com/2025/07/gaming-startup-stan-funding-google-ai-fund-bandai-namco)"
   - "note: 2025-11-19 Series A extension: amount undisclosed on the PocketGamer.biz page; Business Standard snippet says Series A reached $10.5M (page returned 403, not opened). The $15M total raised does not include this extension. (https://www.business-standard.com/companies/news/stan-secures-investment-sony-innovation-fund-series-a-125111901138_1.html)"
+  - "note: Relabelled the 2025-07-31 Other $8.5M round as Series A: Inc42 says it is the first part of the same Series A that closed at $10.5M after the 2025-11-19 add-on of $2M from Sony Innovation Fund and Hyderabad Angels Fund ($8.5M + $2M = $10.5M, no double count). Series A has no named lead. (https://inc42.com/?p=525183)"
+  - "note: TechCrunch 2025-08-01: HQ Singapore, about 40 people, 25M+ downloads, about 5.5M MAU, about $15M total equity. (https://techcrunch.com/2025/08/01/google-bets-on-stan-an-indian-social-gaming-platform)"
+  - "note: no public source found for: valuation, company total_raised (Inc42 states Series A total only) (2026-12-02 max-enrich)"
+  - "note: no public source found for: x, linkedin, careers (getstan.app is a JS shell with no links) (2026-12-02 max-enrich)"
 field_sources:
   total_raised_usd_m: techcrunch-2025-08
   description: entrepreneur-india
@@ -68,13 +72,14 @@ people:
 rounds:
   - round: Series A
     date: 2025-11-19
+    amount_usd_m: 2
     leads: []
     investors:
       - sony-innovation-fund
       - hyderabad-angels-fund
-    source: pocketgamer-biz-2025-11
+    source: inc42-2025
     confidence: high
-  - round: Other
+  - round: Series A
     date: 2025-07-31
     amount_usd_m: 8.5
     leads: []
@@ -101,6 +106,18 @@ rounds:
       - eximius-ventures
     source: business-standard-2022-05
     confidence: medium
+headcount:
+  - date: 2025-08-01
+    count: 40
+    source: techcrunch-2025-08
+    confidence: medium
+press:
+  - date: 2025-08-01
+    headline: Google bets on STAN, an Indian social gaming platform
+    outlet: TechCrunch
+    url: https://techcrunch.com/2025/08/01/google-bets-on-stan-an-indian-social-gaming-platform
+    type: news
+    retrieved: 2026-12-02
 sources:
   getstan-app:
     url: https://getstan.app/

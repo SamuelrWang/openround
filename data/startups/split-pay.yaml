@@ -20,6 +20,8 @@ logo:
   retrieved: 2026-11-18
 links:
   website: https://splitpay.com/
+  careers: https://splitpay.com/careers
+  x: https://x.com/splitpay
   linkedin: https://www.linkedin.com/company/splitpayapp
   youtube: https://www.youtube.com/@splitpayapp
 last_verified: 2026-11-17
@@ -41,34 +43,77 @@ review:
   - "note: Press names Andrew Borovsky as CEO/leader; one listing calls him founder, not confirmed by company page. (https://www.axios.com/2026/09/08/split-pay-khosla-125-million)"
   - "note: Series A + Series B announced together as one $125M raise; Pulse 2.0 says individual amounts not disclosed, so kept as ONE Other round (replaces separate Series A $25M / Series B $100M and Other $125M rows). (https://pulse2.com/split-pay-raises-125-million-across-series-a-and-b-led-by-khosla-ventures/)"
   - "alt: date = 2026-09-08 (old source: https://news.google.com/rss/search?q=%22Split+Pay%22+splitpay+raises); Pulse 2.0 byline 2026-09-10"
+  - "note: Replaced the single Other $125M round (2026-09-10, Pulse 2.0) with the Series B, Series A and Seed rounds from Refresh Miami: the $125M is the Series A+B announcement combined; Pulse 2.0 says individual amounts are not disclosed. Series B amount (roughly $100M per Refresh Miami) left off as approximate; Series A $25M (fall 2025) and Seed $15M (2023, investors not named) as stated. (https://refreshmiami.com/news/split-pay-raises-125m-to-give-your-paycheck-better-timing/)"
+  - "note: Series B investors per Pulse 2.0 and Refresh Miami (Thrive Capital and Max Levchin participated). (https://pulse2.com/split-pay-raises-125-million-across-series-a-and-b-led-by-khosla-ventures/)"
+  - "alt: Andrew Borovsky role = CEO, founder false (https://splitpay.com/about-us); PYMNTS quotes him as Co-Founder and CEO, now recorded"
+  - "note: no public source found for: company total_raised ($125M covers A+B only; seed $15M separate), valuation (2026-12-02 max-enrich)"
+  - "note: no public source found for: headcount (PYMNTS and splitpay.com state none); Axios and FinTech Futures returned 403 (2026-12-02 max-enrich)"
 field_sources:
   description: split-pay
   links.linkedin: split-pay
   links.youtube: split-pay
+  links.x: splitpay-com
+  links.careers: splitpay-com
   founded: fintech-futures-search-snippet
   hq: pitchbook
 people:
   - person: andrew-borovsky
-    role: CEO
-    founder: false
-    source: split-pay
-    confidence: high
+    role: Co-Founder and CEO
+    founder: true
+    source: pymnts-2026-09
+    confidence: medium
 rounds:
-  - round: Other
-    date: 2026-09-10
-    amount_usd_m: 125
+  - round: Series B
+    date: 2026-09
     leads:
       - khosla-ventures
     investors:
       - thrive-capital
+      - max-levchin
       - metaprop
       - alpaca-vc
       - moderne-ventures
       - intuit-ventures
       - scifi-vc
-    source: pulse-2-0-2026-09
-    confidence: high
+    source: refresh-miami-2026-09
+    confidence: medium
+  - round: Series A
+    date: "2025"
+    amount_usd_m: 25
+    leads:
+      - khosla-ventures
+    investors: []
+    source: refresh-miami-2026-09
+    confidence: medium
+  - round: Seed
+    date: "2023"
+    amount_usd_m: 15
+    leads: []
+    investors: []
+    source: refresh-miami-2026-09
+    confidence: medium
+press:
+  - date: 2026-09-15
+    headline: Split Pay Raises $125 Million to Bring BNPL to Big Expenses
+    outlet: PYMNTS
+    url: https://www.pymnts.com/bnpl/2026/split-pay-raises-125-million-dollars-bring-bnpl-big-expenses/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  refresh-miami-2026-09:
+    url: https://refreshmiami.com/news/split-pay-raises-125m-to-give-your-paycheck-better-timing/
+    title: Split Pay raises $125M to give your paycheck better timing
+    publisher: Refresh Miami
+    kind: press
+    published: 2026-09-10
+    retrieved: 2026-12-02
+  pymnts-2026-09:
+    url: https://www.pymnts.com/bnpl/2026/split-pay-raises-125-million-dollars-bring-bnpl-big-expenses/
+    title: Split Pay Raises $125 Million to Bring BNPL to Big Expenses
+    publisher: PYMNTS
+    kind: press
+    published: 2026-09-15
+    retrieved: 2026-12-02
   splitpay-com:
     url: https://splitpay.com/
     title: Split Pay — one-liner source

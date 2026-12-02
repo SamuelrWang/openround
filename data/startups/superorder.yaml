@@ -31,6 +31,10 @@ found_via:
 review:
   - needs description
   - "note: YC page states founded 2021 although batch is Summer 2019; used 2021 as stated by the page, batch-derived 2019 on record is the alternative. (https://www.ycombinator.com/companies/superorder)"
+  - "note: Seed re-dated 2021 to 2021-08-25 and re-sourced to TechCrunch (headline names the company Forward Kitchens; $2.5M seed, investors Y Combinator, Floodgate, Slow Ventures, SV Angel, Michael Seibel, Ram Shriram, Jonathan Swanson). (https://techcrunch.com/?p=2193560)"
+  - "note: Series A investors from the company blog (Foundation Capital lead; Kyle Vogt, Jon Swanson, James Beshara, BBQ Capital, I2BF Global Ventures); the blog's Jon Swanson treated as the same person as TechCrunch's Jonathan Swanson (angel in both rounds), not confirmed. Company page itself shows date Nov 3, 2024; TechCrunch dates the round 2023-09-15 (kept). TechCrunch also names Daniel Kan, not recorded. (https://www.superorder.com/blog/series-a-announcement)"
+  - "note: no public source found for: total_raised (Benzinga 403), valuation (2026-12-02 max-enrich)"
+  - "note: no public source found for: x, linkedin, careers (superorder.com HTML lists none; /press page not opened) (2026-12-02 max-enrich)"
 field_sources:
   founded: y-combinator
   description: y-combinator
@@ -50,15 +54,27 @@ rounds:
       - foundation-capital
     investors:
       - michael-seibel
+      - kyle-vogt
+      - jonathan-swanson
+      - james-beshara
+      - bbq-capital
+      - i2bf-global-ventures
     source: techcrunch-2023-09
     confidence: high
   - round: Seed
-    date: "2021"
+    date: 2021-08-25
     amount_usd_m: 2.5
     leads: []
-    investors: []
-    source: benzinga
-    confidence: medium
+    investors:
+      - y-combinator
+      - floodgate
+      - slow-ventures
+      - sv-angel
+      - michael-seibel
+      - ram-shriram
+      - jonathan-swanson
+    source: techcrunch-2021-08
+    confidence: high
 programs:
   - program: y-combinator
     batch: S19
@@ -70,7 +86,32 @@ headcount:
     count: 30
     source: y-combinator
     confidence: high
+  - date: 2023-09-15
+    count: 70
+    source: techcrunch-2023-09
+    confidence: medium
+press:
+  - date: 2023-09-15
+    headline: Superorder raises $10M to help restaurants maintain their online presence
+    outlet: TechCrunch
+    url: https://techcrunch.com/2023/09/15/superorder-raises-10m-to-help-restaurants-maintain-their-online-presence
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2021-08:
+    url: https://techcrunch.com/?p=2193560
+    title: Forward Kitchens cooks up $2.5M to transform existing kitchens into digital storefronts
+    publisher: TechCrunch
+    kind: press
+    published: 2021-08-25
+    retrieved: 2026-12-02
+  superorder-series-a-blog:
+    url: https://www.superorder.com/blog/series-a-announcement
+    title: Superorder Series A announcement
+    publisher: Superorder
+    kind: company
+    published: 2023-09-15
+    retrieved: 2026-12-02
   superorder-com:
     url: https://www.superorder.com/
     title: Superorder — one-liner source

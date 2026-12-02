@@ -39,6 +39,12 @@ review:
   - "note: Series B valuation $4.3B reported by Wikipedia without pre/post-money basis; one source also names Fabian Estrada as third founder (unconfirmed). (https://en.wikipedia.org/wiki/Sorare)"
   - "note: Sources differ on month: September or October 2018; game launched March 2019 per search summaries. (https://research.contrary.com/company/sorare)"
   - "note: Pre/post not stated. 2026 round (Accel, Benchmark, Partech, Kibo): amount and valuation not disclosed; founders put in tens of millions of euros. (https://dealroom.co/news/148723-sorares-backers-return-for-new-round-as-it-targets-profitability/)"
+  - "alt: Series B date = 2021-09-21 (https://worldsoccertalk.com/france/french-football-stickers-startup-valued-at-4-3-bn-20210921-CMS-346288.html); TechCrunch dates it 2021-09-20 and names SoftBank Vision Fund 2 as lead"
+  - "note: TechCrunch and Partech both give the $4.3B Series B valuation with pre/post not stated, so valuation_basis not set on the round. (https://techcrunch.com/2021/09/20/sorare-raises-680-million-for-its-fantasy-sports-nft-game)"
+  - "alt: Series A amount_usd_m = EUR 40M (https://partechpartners.com/news/sorare-raises-a-40m-series-a-to-help-fans-own-their-football-passion-online); kept $50M from Front Office Sports (USD figure); Partech names Benchmark lead with Accel and angels Alexis Ohanian, Gary Vaynerchuk, Rio Ferdinand"
+  - "note: Maddyness 2025-11-21: co-founder Adrien Montfort stepping back as CTO, stays on board; layoff plan about 35%, Paris only, NY office closing. People role not changed. (https://www.maddyness.com/2025/11/21/sorare-envisage-de-se-separer-de-35-de-ses-effectifs-pour-viser-un-retour-a-la-profitabilite-en-2026/)"
+  - "note: no public source found for: total_raised (no opened page states a total), 2026 round amount (only tens of millions of euros) (2026-12-02 max-enrich)"
+  - "note: no public source found for: x, linkedin, careers (sorare.com served browser-unsupported page) (2026-12-02 max-enrich)"
 field_sources:
   founded: world-soccer-talk-afp-2021-09
   description: atomico
@@ -69,14 +75,26 @@ rounds:
     source: dealroom-2026-09
     confidence: medium
   - round: Series B
-    date: 2021-09-21
+    date: 2021-09-20
     amount_usd_m: 680
-    leads: []
+    leads:
+      - softbank-vision-fund-2
     investors:
       - atomico
       - bessemer-venture-partners
-    source: world-soccer-talk-afp-2021-09
-    confidence: medium
+      - d1-capital-partners
+      - eurazeo
+      - ivp
+      - liontree
+      - benchmark
+      - accel
+      - headline
+      - gerard-pique
+      - antoine-griezmann
+      - rio-ferdinand
+      - cesar-azpilicueta
+    source: techcrunch-sorare-2021-09
+    confidence: high
   - round: Series A
     date: 2021-02-25
     amount_usd_m: 50
@@ -84,9 +102,45 @@ rounds:
       - benchmark
     investors:
       - accel
+      - alexis-ohanian
+      - gary-vaynerchuk
+      - rio-ferdinand
     source: front-office-sports-2021-02
     confidence: medium
+headcount:
+  - date: 2025-11-21
+    count: 110
+    source: maddyness-2025-11
+    confidence: medium
+press:
+  - date: 2025-11-21
+    headline: Sorare envisage de se séparer de 35 % de ses effectifs pour viser un retour à la profitabilité en 2026
+    outlet: Maddyness
+    url: https://www.maddyness.com/2025/11/21/sorare-envisage-de-se-separer-de-35-de-ses-effectifs-pour-viser-un-retour-a-la-profitabilite-en-2026/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-sorare-2021-09:
+    url: https://techcrunch.com/2021/09/20/sorare-raises-680-million-for-its-fantasy-sports-nft-game
+    title: Sorare raises $680 million for its fantasy sports NFT game
+    publisher: TechCrunch
+    kind: press
+    published: 2021-09-20
+    retrieved: 2026-12-02
+  partech-sorare-2021-02:
+    url: https://partechpartners.com/news/sorare-raises-a-40m-series-a-to-help-fans-own-their-football-passion-online
+    title: Sorare raises a EUR 40M Series A
+    publisher: Partech
+    kind: company
+    published: 2021-02-25
+    retrieved: 2026-12-02
+  maddyness-2025-11:
+    url: https://www.maddyness.com/2025/11/21/sorare-envisage-de-se-separer-de-35-de-ses-effectifs-pour-viser-un-retour-a-la-profitabilite-en-2026/
+    title: Sorare envisage de se séparer de 35 % de ses effectifs pour viser un retour à la profitabilité en 2026
+    publisher: Maddyness
+    kind: press
+    published: 2025-11-21
+    retrieved: 2026-12-02
   sorare-com:
     url: https://sorare.com/
     title: Sorare — one-liner source

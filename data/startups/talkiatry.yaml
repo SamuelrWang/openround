@@ -2,7 +2,10 @@
 id: talkiatry
 name: Talkiatry
 one_liner: In-network psychiatric care provided online and in person
-description: Talkiatry, launched in 2020 by CEO Robert Krayn, provides in-network psychiatric care online and in person. It raised a $130 million Series C led by Andreessen Horowitz in June 2024, bringing total funding to $245 million, and STAT reported a further $210 million raise in February 2026.
+description: |-
+  Talkiatry provides in-network psychiatric care online and in person, focused on medication management for psychiatric conditions. It says it is expanding a value-based behavioral health care model aimed at lowering total cost of care.
+
+  In June 2024 it announced a $130 million Series C of equity and debt led by Andreessen Horowitz, with Perceptive Advisors in the equity portion, bringing total funding to $245 million. The release says it has more than 300 full-time licensed psychiatrists, more than one million patient visits since its 2020 launch, operations in 43 states and in-network status with more than 60 health plans.
 category: healthcare
 tags:
   - mental health
@@ -18,7 +21,10 @@ logo:
 total_raised_usd_m: 452
 links:
   website: https://www.talkiatry.com
+  careers: https://www.talkiatry.com/careers/corporate
+  x: https://twitter.com/talkiatry
   linkedin: https://www.linkedin.com/company/talkiatry/mycompany/
+  youtube: https://www.youtube.com/channel/UCLQF7IbpwWm5AfwMXkNFlDA
 ats:
   type: ashby
   board: talkiatry
@@ -27,33 +33,85 @@ source: r
 confidence: medium
 review:
   - "note: Valuation not disclosed; CEO declined to comment (STAT). CB Insights shows $645M total, treated as outlier. (https://www.statnews.com/2026/02/12/talkiatry-raises-210-million-eyes-ai-opportunity/)"
+  - "note: Relabelled the Other $210M 2026-02-12 round as Series D (Pulse 2.0: led by Perceptive Advisors; Sofina, a16z, blisce/, Left Lane Capital; debt facility from Banc of California); STAT (kept as round source) also names Perceptive as lead, Sofina and a16z but does not label the round type. (https://pulse2.com/talkiatry-210-million-series-d/)"
+  - "note: $130M Series C is combined equity and debt per PR Newswire; Left Lane Capital and blisce/ are named there as previous investors, not necessarily in this round (recorded as investors per release). (https://prnewswire.com/news-releases/talkiatry-secures-130m-series-c-funding-to-mainstream-value-based-behavioral-health-care-302175461.html)"
+  - "note: Total raised: PR Newswire says $245M as of June 2024; Pulse 2.0 says 'more than $400 million' (2026); existing 452 is a database figure (Multiples.vc), kept. (https://pulse2.com/talkiatry-210-million-series-d/)"
+  - "alt: links.linkedin = https://www.linkedin.com/company/talkiatry (https://www.talkiatry.com)"
+  - "note: Georgia Gaveras listed among founders in the Series C release; exact title not stated, recorded as Co-Founder. (https://prnewswire.com/news-releases/talkiatry-secures-130m-series-c-funding-to-mainstream-value-based-behavioral-health-care-302175461.html)"
+  - "note: no public source found for: valuation (STAT: not disclosed); headcount (releases give psychiatrist counts, not employees; STAT: 800 employed psychiatrists) (2026-12-02 max-enrich)"
 field_sources:
+  description: prnewswire-talkiatry-2024-06
   total_raised_usd_m: multiples-vc
   hq: cb-insights
   links.linkedin: talkiatry
+  links.x: talkiatry
+  links.youtube: talkiatry
+  links.careers: talkiatry
 people:
   - person: robert-krayn
     role: Co-founder, CEO
     founder: true
     source: r
     confidence: medium
+  - person: georgia-gaveras
+    role: Co-Founder
+    founder: true
+    source: prnewswire-talkiatry-2024-06
+    confidence: high
 rounds:
-  - round: Other
+  - round: Series D
     date: 2026-02-12
     amount_usd_m: 210
-    leads: []
-    investors: []
+    leads:
+      - perceptive-advisors
+    investors:
+      - sofina
+      - andreessen-horowitz
+      - blisce
+      - left-lane-capital
+      - banc-of-california
     source: st
-    confidence: medium
+    confidence: high
   - round: Series C
     date: 2024-06-18
     amount_usd_m: 130
     leads:
       - andreessen-horowitz
-    investors: []
+    investors:
+      - perceptive-advisors
+      - banc-of-california
+      - left-lane-capital
+      - blisce
     source: r
     confidence: medium
+press:
+  - date: 2026-02-12
+    headline: Talkiatry raises $210 million, eyeing opportunity to use AI for engaging with patients
+    outlet: STAT
+    url: https://www.statnews.com/2026/02/12/talkiatry-raises-210-million-eyes-ai-opportunity/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2024-06-18
+    headline: Talkiatry Secures $130M Series C Funding to Mainstream Value-Based Behavioral Health Care
+    outlet: PR Newswire
+    url: https://prnewswire.com/news-releases/talkiatry-secures-130m-series-c-funding-to-mainstream-value-based-behavioral-health-care-302175461.html
+    type: press
+    retrieved: 2026-12-02
 sources:
+  prnewswire-talkiatry-2024-06:
+    url: https://prnewswire.com/news-releases/talkiatry-secures-130m-series-c-funding-to-mainstream-value-based-behavioral-health-care-302175461.html
+    title: Talkiatry Secures $130M Series C Funding to Mainstream Value-Based Behavioral Health Care
+    publisher: PR Newswire
+    kind: press
+    published: 2024-06-18
+    retrieved: 2026-12-02
+  pulse2-talkiatry-series-d:
+    url: https://pulse2.com/talkiatry-210-million-series-d/
+    title: "Talkiatry: $210 Million Series D Raised"
+    publisher: Pulse 2.0
+    kind: press
+    published: 2026-02-12
+    retrieved: 2026-12-02
   r:
     url: https://www.axios.com/pro/health-tech-deals/2024/06/18/the-bfd-talkiatry-banks-130m-series-c
     title: Talkiatry banks $130M Series C
