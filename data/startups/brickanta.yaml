@@ -34,6 +34,8 @@ review:
   - needs description
   - "note: Headlines: ArcticStartup 2026-01-30 '$8 million seed'; Tech Funding News 2026-01-28 '€7.4M' (same round, currency difference). Date month from these. (https://news.google.com/rss/search?q=Brickanta+raises)"
   - "note: CB Insights lists $8.89M across two rounds. (https://www.cbinsights.com/company/brickanta/financials)"
+  - "note: re-sourced seed round from company homepage root (states $8M, Northzone, Mario Gotze, YC, 20VC but no date or round type) to Tech.eu (seed led by Northzone; YC and SSE Business Lab continue backing; names no angels individually). Mario Gotze and 20VC kept from the homepage banner, not tied to a dated source. (https://tech.eu/2026/01/27/brickanta-closes-8m-round-to-expand-ai-use-in-construction-planning/)"
+  - "note: linkedin and careers: homepage content showed no LinkedIn or careers link; only one press article opened. (https://www.brickanta.com/)"
 field_sources:
   founded: y-combinator
   total_raised_usd_m: brickanta-com
@@ -53,16 +55,17 @@ people:
     confidence: medium
 rounds:
   - round: Seed
-    date: 2026-01
+    date: 2026-01-27
     amount_usd_m: 8
-    leads: []
-    investors:
+    leads:
       - northzone
+    investors:
       - mario-gotze
       - y-combinator
       - 20vc
-    source: brickanta-com
-    confidence: high
+      - sse-business-lab
+    source: tech-eu-2026-01
+    confidence: medium
 programs:
   - program: y-combinator
     batch: F25
@@ -74,7 +77,25 @@ headcount:
     count: 25
     source: y-combinator
     confidence: high
+  - date: 2026-12-02
+    count: 30
+    source: brickanta-com
+    confidence: medium
+press:
+  - date: 2026-01-27
+    headline: Brickanta closes $8M round to expand AI use in construction planning
+    outlet: Tech.eu
+    url: https://tech.eu/2026/01/27/brickanta-closes-8m-round-to-expand-ai-use-in-construction-planning/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  tech-eu-2026-01:
+    url: https://tech.eu/2026/01/27/brickanta-closes-8m-round-to-expand-ai-use-in-construction-planning/
+    title: Brickanta closes $8M round to expand AI use in construction planning
+    publisher: Tech.eu
+    kind: press
+    published: 2026-01-27
+    retrieved: 2026-12-02
   brickanta-com:
     url: https://www.brickanta.com/
     title: Brickanta — one-liner source

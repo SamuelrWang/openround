@@ -45,6 +45,10 @@ review:
   - "note: Founded year not found. ZoomInfo lists Cowboy Ventures as lead of latest round, contradicting press (a16z). (https://www.zoominfo.com/financial/charthop-inc/472583214)"
   - "note: Built In and Preqin list founded 2019; CB Insights/ZoomInfo 2018 used. HQ listed as Brooklyn address by CB Insights. (https://www.builtinnyc.com/company/charthop)"
   - "note: ZoomInfo and raising.fi list about $54M across 3 rounds (excludes Jan 2023 Series C). Clay lists same $74M as CB Insights. CB Insights valuation range of $300-400M is an estimate, not used. (https://www.zoominfo.com/financial/charthop-inc/472583214)"
+  - "note: duplicate rounds collapsed: Other 2021-06-09 35 and Series B 2021-06-09 35 are one raise (kept Series B, TechCrunch); Other 2020-08-31 14 and Series A 2020-08 14 are one raise (kept Series A, re-sourced to the PR Newswire release; old People Matters page does not describe this round). Removed Google News search-link sources. (https://techcrunch.com/2021/06/09/charthop-raises-35m-for-its-internal-org-chart-and-people-analytics-platform/)"
+  - "note: unconfirmed round: Seed 2020-02-20 5 - Business Wire page returned 403 on re-check; TechCrunch 2021 confirms an a16z-led seed in Feb 2020 (no amount). Not re-sourced. (https://techcrunch.com/2021/06/09/charthop-raises-35m-for-its-internal-org-chart-and-people-analytics-platform/)"
+  - "note: valuation not recorded: TechCrunch says the Series B values ChartHop at between $300M and $400M per sources close to the company (range, basis unstated). (https://techcrunch.com/2021/06/09/charthop-raises-35m-for-its-internal-org-chart-and-people-analytics-platform/)"
+  - "note: headcount: TechCrunch same day says team of 75 (Series B); company post says over 70, company figure used. (https://www.charthop.com/resources/blog/company-announcements/announcing-series-b/)"
 field_sources:
   description: charthop
   links.careers: charthop
@@ -61,14 +65,6 @@ people:
     source: charthop
     confidence: high
 rounds:
-  - round: Other
-    date: 2021-06-09
-    amount_usd_m: 35
-    leads:
-      - andreessen-horowitz
-    investors: []
-    source: business-insider
-    confidence: medium
   - round: Series B
     date: 2021-06-09
     amount_usd_m: 35
@@ -77,23 +73,29 @@ rounds:
     investors:
       - cowboy-ventures
       - sempervirens
+      - elad-gil
     source: techcrunch-2021-06
     confidence: high
-  - round: Other
-    date: 2020-08-31
-    amount_usd_m: 14
-    leads: []
-    investors: []
-    source: pulse-2-0
-    confidence: medium
   - round: Series A
-    date: 2020-08
+    date: 2020-08-26
     amount_usd_m: 14
     leads:
       - andreessen-horowitz
-    investors: []
-    source: people-matters-2020-08
-    confidence: medium
+    investors:
+      - abstract-ventures
+      - basement-fund
+      - cofound-partners
+      - company-ventures
+      - cowboy-ventures
+      - flybridge-capital
+      - ride-ventures
+      - sempervirens
+      - shrug-capital
+      - todd-and-rahul-angel-fund
+      - tokyo-black
+      - work-life-ventures
+    source: prnewswire-2020-08
+    confidence: high
   - round: Seed
     date: 2020-02-20
     amount_usd_m: 5
@@ -108,7 +110,39 @@ rounds:
       - cofound
     source: business-wire-2020-02
     confidence: high
+headcount:
+  - date: 2021-06-09
+    count: 70
+    source: charthop-series-b-2021-06
+    confidence: high
+press:
+  - date: 2021-06-09
+    headline: Announcing ChartHop's Series B Funding
+    outlet: ChartHop
+    url: https://www.charthop.com/resources/blog/company-announcements/announcing-series-b/
+    type: press
+    retrieved: 2026-12-02
+  - date: 2021-06-09
+    headline: ChartHop raises $35M for its internal org chart and people analytics platform
+    outlet: TechCrunch
+    url: https://techcrunch.com/2021/06/09/charthop-raises-35m-for-its-internal-org-chart-and-people-analytics-platform/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  prnewswire-2020-08:
+    url: https://www.prnewswire.com/news-releases/charthop-raises-14-million-series-a-led-by-andreessen-horowitz-to-bring-organizational-management-out-of-the-dark-ages-301118634.html
+    title: ChartHop raises $14 million Series A led by Andreessen Horowitz
+    publisher: PR Newswire
+    kind: company
+    published: 2020-08-26
+    retrieved: 2026-12-02
+  charthop-series-b-2021-06:
+    url: https://www.charthop.com/resources/blog/company-announcements/announcing-series-b/
+    title: Announcing ChartHop's Series B Funding
+    publisher: ChartHop
+    kind: company
+    published: 2021-06-09
+    retrieved: 2026-12-02
   charthop-com:
     url: https://www.charthop.com/
     title: Charthop — one-liner source
@@ -120,18 +154,6 @@ sources:
     title: https://www.charthop.com/about
     publisher: ChartHop
     kind: company
-    retrieved: 2026-11-18
-  business-insider:
-    url: https://news.google.com/rss/articles/CBMioAFBVV95cUxPdUl5WTRNWVpDODI2ajBKLVFhNjAwTG4yVV8tSkNJb3FabzhNZE9WWGkxOHE4Q0hsTFFaZ1F3QXFFclpkYXVicTZrUm1Ya29NUGExX2hudXA5RV8yVWRjczRxRk5wSWxNOU8yNHdFd0dSdlh6RWxLX2RsenRBbzhfR0dLUFhUWFBMSFNvLTVuU25tYkcyMlVmdXFQbVEzQjl6?oc=5
-    title: HR-tech startup got a16z to lead all 3 rounds, including latest $35M
-    publisher: Business Insider
-    kind: press
-    retrieved: 2026-11-18
-  pulse-2-0:
-    url: https://news.google.com/rss/articles/CBMiW0FVX3lxTE0tX1lDTmJMY0hMRnhibmRneERfWnNRUkdBZGR2ZUE5MDk3aUlITEF4VklBVlRtdTJUOXFreGdTSHpQZ2QyeTdPVENKZEZYOGNTMlRlU1Z2Mjd0SnPSAWBBVV95cUxNMjNCZ3NpRUtLemxzcHJ0X0M2aGwtTDdHVEY0S3ZFU080THNtUVUtVUluY3J2TFdqd1dvY0pDNHFYN2R2Zk9yUVExekhfZkM3cm9MN2owa29kWnUtRmppTEk?oc=5
-    title: Organizational Management Platform ChartHop Secures $14 Million
-    publisher: Pulse 2.0
-    kind: press
     retrieved: 2026-11-18
   cb-insights:
     url: https://www.cbinsights.com/company/charthop
@@ -145,13 +167,6 @@ sources:
     publisher: Business Wire
     kind: press
     published: 2020-02-20
-    retrieved: 2026-11-18
-  people-matters-2020-08:
-    url: https://www.peoplemattersglobal.com/?p=29621
-    title: https://www.peoplemattersglobal.com/?p=29621
-    publisher: People Matters
-    kind: press
-    published: 2020-08
     retrieved: 2026-11-18
   techcrunch-2021-06:
     url: https://techcrunch.com/2021/06/09/charthop-raises-35m-for-its-internal-org-chart-and-people-analytics-platform/
