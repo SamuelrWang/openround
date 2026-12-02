@@ -52,6 +52,8 @@ review:
   - "note: Series D Oct 2022 at about $2B; basis not stated in snippet (https://www.citybiz.co/article/343270/solugen-raises-over-200m-in-series-d/)"
   - "note: Clay lists $855.8M (https://www.clay.com/dossier/solugen-funding)"
   - "note: Caplight lists $687.04M; StockAnalysis $608M (likely excluding the 2024 DOE loan) (https://stockanalysis.com/private/solugen/)"
+  - "note: Previous round 'Other 2022-10 $200M' (Crunchbase News) relabelled Series D 2022-11-02 (company release). Release says 'over $200 million' with no exact amount and valuation 'above $2B' with no pre/post basis, so amount removed; Crunchbase News figure was $200M. Release spells Kinnevik 'Kennivik'. (https://www.prnewswire.com/news-releases/solugen-raises-over-200-million-series-d-to-reimagine-the-chemistry-of-everyday-life-301666772.html)"
+  - "note: no public source found for: x, careers (2026-12-02 max-enrich)"
 field_sources:
   founded: solugen
   description: solugen
@@ -82,13 +84,18 @@ people:
     source: solugen
     confidence: high
 rounds:
-  - round: Other
-    date: 2022-10
-    amount_usd_m: 200
-    leads: []
-    investors: []
-    source: crunchbase-news-2022-10
-    confidence: medium
+  - round: Series D
+    date: 2022-11-02
+    leads:
+      - kinnevik
+      - lowercarbon-capital
+      - refactor-capital
+    investors:
+      - temasek
+      - baillie-gifford
+      - fifty-years
+    source: prnewswire-2022-11
+    confidence: high
   - round: Series C
     date: 2021-09-10
     amount_usd_m: 357
@@ -111,7 +118,39 @@ programs:
     year: 2017
     source: y-combinator
     confidence: high
+headcount:
+  - date: 2020-07-22
+    count: 70
+    source: innovationmap-2020-07
+    confidence: medium
+press:
+  - date: 2024-06-13
+    headline: Houston-based sustainable chemical manufacturing secures $213.6M to support new facility
+    outlet: InnovationMap
+    url: https://houston.innovationmap.com/solugen-doe-loan-bioforge-marshall-2668519439.html
+    type: news
+    retrieved: 2026-12-02
+  - date: 2020-07-22
+    headline: Houston startup raises $30M, plans to be 'next iconic chemical company' with plant-based alternatives
+    outlet: InnovationMap
+    url: https://houston.innovationmap.com/gaurab-chakrabarti-solugen-raises-30-million-2646447371.html
+    type: news
+    retrieved: 2026-12-02
 sources:
+  prnewswire-2022-11:
+    url: https://www.prnewswire.com/news-releases/solugen-raises-over-200-million-series-d-to-reimagine-the-chemistry-of-everyday-life-301666772.html
+    title: Solugen raises over $200 million Series D to reimagine the chemistry of everyday life
+    publisher: PR Newswire (Solugen)
+    kind: company
+    published: 2022-11-02
+    retrieved: 2026-12-02
+  innovationmap-2020-07:
+    url: https://houston.innovationmap.com/gaurab-chakrabarti-solugen-raises-30-million-2646447371.html
+    title: Houston startup raises $30M, plans to be 'next iconic chemical company' with plant-based alternatives
+    publisher: InnovationMap
+    kind: press
+    published: 2020-07-22
+    retrieved: 2026-12-02
   solugen-com:
     url: https://solugen.com/
     title: Solugen — one-liner source
