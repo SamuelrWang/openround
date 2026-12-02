@@ -25,6 +25,7 @@ links:
   x: https://twitter.com/HightouchData
   linkedin: https://www.linkedin.com/company/hightouchio/
   github: https://github.com/hightouchio
+  careers: https://hightouch.com/careers
 ats:
   type: ashby
   board: hightouch
@@ -46,6 +47,10 @@ review:
   - "alt: Series D valuation_usd_m = 2750, basis post (old source: pulse-2-0); page gives $2.75B with no pre/post, round valuation dropped"
   - "alt: round 2021-07-28 label = Other, amount 12 (old source: https://news.google.com/rss/search?q=Hightouch+raises+Series); Hightouch page says Series A $12.1M"
   - "note: Series C valuation $1.2B (TechCrunch headline says valuation; post-money not stated verbatim). Series D $2.75B valuation, pre/post not stated. Series B $450M valuation pre/post not stated. (https://pulse2.com/hightouch-150-million-series-d-at-2-75-billion-valuation-raised-to-power-agentic-marketing-platform/)"
+  - "note: 2023-07-19 round label not stated on page (Clay calls it Series B extension, Sacra Series C), so recorded as Other; TechCrunch states $38M at a $615M valuation but pre/post not stated, so valuation left off the round. (https://techcrunch.com/2023/07/19/hightouch-which-helps-companies-sync-customer-data-across-systems-lands-38m/)"
+  - "note: Seed 2020-12: Clay dossier names Amplify Partners as seed lead; TechCrunch names Afore Capital and Slack Fund as leads (used). Angels unnamed on page. (https://www.clay.com/dossier/hightouch-funding)"
+  - "note: re-verified 2026-12-02: Series D (Pulse 2.0), Series B and Series A (company blog) open and state recorded rounds; Series B post names only ICONIQ and no lead. (https://hightouch.com/blog/series-b)"
+  - "note: no public source found for: headcount I could open (a search snippet cited a Sept 2025 Business Wire release with 250+ employees but the page returned 403) (2026-12-02 max-enrich)"
   - "note: Series C (Feb 2025) valuation $1.2B per TechCrunch; pre/post basis not stated in snippet. (https://techcrunch.com/2025/02/18/hightouch-raises-80m-on-a-1-2b-valuation-for-marketing-tools-powered-by-ai)"
   - "note: Valuation basis (post) assumed from headline; not explicitly stated in snippet. (https://builtin.com/articles/hightouch-raises-150m-series-d-20260430)"
 field_sources:
@@ -56,6 +61,7 @@ field_sources:
   links.x: y-combinator
   links.linkedin: y-combinator
   links.github: y-combinator
+  links.careers: hightouch-com
   valuation_usd_m: pymnts
 people:
   - person: kashish-gupta
@@ -103,6 +109,17 @@ rounds:
     confidence: high
     valuation_usd_m: 1200
     valuation_basis: post
+  - round: Other
+    date: 2023-07-19
+    amount_usd_m: 38
+    leads:
+      - bain-capital-ventures
+    investors:
+      - iconiq
+      - y-combinator
+      - amplify-partners
+    source: techcrunch-2023-07
+    confidence: high
   - round: Series B
     date: 2021-11-17
     amount_usd_m: 40
@@ -122,13 +139,49 @@ rounds:
       - afore-capital
     source: hightouch-series-a
     confidence: high
+  - round: Seed
+    date: 2020-12-16
+    amount_usd_m: 2.1
+    leads:
+      - afore-capital
+      - slack-fund
+    investors: []
+    source: techcrunch-2020-12
+    confidence: high
 programs:
   - program: y-combinator
     batch: S19
     year: 2019
     source: y-combinator
     confidence: high
+press:
+  - date: 2025-02-18
+    headline: Hightouch raises $80M on a $1.2B valuation for marketing tools powered by AI
+    outlet: TechCrunch
+    url: https://techcrunch.com/2025/02/18/hightouch-raises-80m-on-a-1-2b-valuation-for-marketing-tools-powered-by-ai
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-02-18
+    headline: CDP-Turned-AI Marketing Platform Hightouch Raises $80 Million In Series C Funding
+    outlet: AdExchanger
+    url: https://www.adexchanger.com/ai/cdp-turned-ai-marketing-platform-hightouch-raises-80-million-in-series-c-funding/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  techcrunch-2020-12:
+    url: https://techcrunch.com/2020/12/16/hightouch-raises-2-1m-to-help-businesses-get-more-value-from-their-data-warehouses
+    title: Hightouch raises $2.1M to help businesses get more value from their data warehouses
+    publisher: TechCrunch
+    kind: press
+    published: 2020-12-16
+    retrieved: 2026-12-02
+  techcrunch-2023-07:
+    url: https://techcrunch.com/2023/07/19/hightouch-which-helps-companies-sync-customer-data-across-systems-lands-38m/
+    title: Hightouch lands $38M
+    publisher: TechCrunch
+    kind: press
+    published: 2023-07-19
+    retrieved: 2026-12-02
   hightouch-series-b:
     url: https://hightouch.com/blog/series-b
     title: "Hightouch Series B: What's Next"
