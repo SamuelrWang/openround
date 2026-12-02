@@ -33,6 +33,11 @@ found_via:
 review:
   - one_liner_from_directory
   - needs description
+  - "alt: rounds.Seed = 2021-06, lead ViKtoria Ventures (https://www.ycombinator.com/companies/marketforce)"
+  - "note: re-sourced: Seed dated 2020-05-26 by Disrupt Africa, which says the $350k comes from the ViKtoria Business Angels Network and names no lead; the old 2021-06 seed (YC page news item) is the same round, so the lead is not carried over. Techpoint says the $2m pre-Series A total was $2.5m including the $350,000 seed and $150,000 YC cheque. (https://old.disruptafrica.com/2020/05/kenyan-retail-tech-startup-marketforce-raises-350k-seed-funding-round/)"
+  - "note: re-sourced: $2m round (2021-07-08) called pre-Series A by Techpoint (round type Other as the schema has no Pre-Series A); names no lead. (https://techpoint.africa/news/kenyan-b2b-marketforce-2m-pre-seriesa/)"
+  - "note: Series A $40M: equal amount of debt and equity. (https://techcrunch.com/2022/02/21/marketforce-raises-40-million-series-a-introduces-bnpl-merchant-stock-financing/)"
+  - "note: no public source found for: valuation (TechCrunch states none); careers (2026-12-02 max-enrich)"
   - "note: YC page says founded 2018 but also 'Incorporated in 2019'; used 2018 (profile field). Rounds taken from YC page news items (seed $350K led by ViKtoria Ventures June 2021; $2M July 2021; $40M Series A Feb 2022); investors beyond the seed lead not read. (https://www.ycombinator.com/companies/marketforce)"
   - "note: YC sidebar says founded 2018; YC description says incorporated in 2019; existing record 2020 from batch. Used 2018. (https://www.ycombinator.com/companies/marketforce)"
   - "note: Series A $40M was half debt, half equity; total raised $42.5M as of Feb 2022. Valuation not disclosed. (https://techcrunch.com/2022/02/21/marketforce-raises-40-million-series-a-introduces-bnpl-merchant-stock-financing/)"
@@ -57,11 +62,11 @@ people:
     confidence: medium
 rounds:
   - round: Series A
-    date: 2022-02
+    date: 2022-02-21
     amount_usd_m: 40
-    leads: []
-    investors:
+    leads:
       - v8-capital-partners
+    investors:
       - ten13-vc
       - sosv-select-fund
       - vu-venture-partners
@@ -72,23 +77,31 @@ rounds:
       - century-oak-capital
       - remapped-ventures
       - ken-njoroge
-    source: ycombinator-com
-    confidence: medium
+    source: techcrunch
+    confidence: high
   - round: Other
-    date: 2021-07
+    date: 2021-07-08
     amount_usd_m: 2
     leads: []
-    investors: []
-    source: ycombinator-com
-    confidence: medium
+    investors:
+      - p1-ventures
+      - y-combinator
+      - launch-africa
+      - v8-capital-partners
+      - future-africa
+      - greenhouse-capital
+      - rebel-fund
+      - remapped-ventures
+    source: techpoint-2021-07
+    confidence: high
   - round: Seed
-    date: 2021-06
+    date: 2020-05-26
     amount_usd_m: 0.35
-    leads:
-      - viktoria-ventures
-    investors: []
-    source: ycombinator-com
-    confidence: medium
+    leads: []
+    investors:
+      - viktoria-business-angels-network
+    source: disrupt-africa-2020-05
+    confidence: high
 programs:
   - program: y-combinator
     batch: S20
@@ -100,6 +113,13 @@ headcount:
     count: 400
     source: ycombinator-com
     confidence: high
+press:
+  - date: 2022-02-21
+    headline: "MarketForce raises $40 million Series A, introduces BNPL merchant stock financing"
+    outlet: TechCrunch
+    url: https://techcrunch.com/2022/02/21/marketforce-raises-40-million-series-a-introduces-bnpl-merchant-stock-financing/
+    type: news
+    retrieved: 2026-12-02
 sources:
   ycombinator-com:
     url: https://www.ycombinator.com/companies/marketforce
@@ -113,3 +133,17 @@ sources:
     publisher: TechCrunch
     kind: press
     retrieved: 2026-11-19
+  techpoint-2021-07:
+    url: https://techpoint.africa/news/kenyan-b2b-marketforce-2m-pre-seriesa/
+    title: Kenyan B2B retail platform, MarketForce, raises $2m pre-Series A to scale its B2B e-commerce marketplace for merchants
+    publisher: Techpoint Africa
+    kind: press
+    published: 2021-07-08
+    retrieved: 2026-12-02
+  disrupt-africa-2020-05:
+    url: https://old.disruptafrica.com/2020/05/kenyan-retail-tech-startup-marketforce-raises-350k-seed-funding-round/
+    title: Kenyan retail-tech startup MarketForce raises $350k seed funding round
+    publisher: Disrupt Africa
+    kind: press
+    published: 2020-05-26
+    retrieved: 2026-12-02

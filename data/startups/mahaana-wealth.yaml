@@ -20,6 +20,7 @@ logo:
   retrieved: 2026-11-18
 links:
   website: https://www.mahaana.com/
+  careers: https://www.mahaana.com/careers
   x: https://twitter.com/MahaanaWealth
   linkedin: https://www.linkedin.com/company/mahaana/
 last_verified: 2026-11-17
@@ -32,12 +33,15 @@ found_via:
 review:
   - one_liner_truncated
   - needs description
+  - "note: re-sourced: Pre-seed leads per Profit are Vostok Emerging Finance, SparkLabs Group and IGI Holdings; Vostok Emerging Finance matched to existing id vef (listed as VEF on mahaana.com). IGI Life and IGI Investments (from earlier sources) kept as investors. (https://profit.pakistantoday.com.pk/2022/08/23/ycombinator-backed-mahaana-wealth-announces-2-1mn-pre-seed-raise-to-launch-digital-wealth-management-company-in-pakistan/)"
+  - "note: no public source found for: total_raised, valuation (2026-12-02 max-enrich)"
   - "note: Investors VEF, IGI Life, Y Combinator (and Spark Labs) listed as backers on mahaana.com; not tied to this round specifically. (https://www.mahaana.com/)"
   - "note: Dealroom says led by Vurse (outlier): https://app.dealroom.co/companies/mahaana_wealth (https://app.dealroom.co/companies/mahaana_wealth)"
 field_sources:
   founded: y-combinator
   description: y-combinator
   hq: y-combinator
+  links.careers: mahaana-com
   links.x: mahaana-com
   links.linkedin: mahaana-com
 people:
@@ -48,18 +52,19 @@ people:
     confidence: medium
 rounds:
   - round: Pre-seed
-    date: 2022-08
+    date: 2022-08-23
     amount_usd_m: 2.1
-    leads: []
+    leads:
+      - vef
+      - sparklabs-group
+      - igi-holdings
     investors:
       - y-combinator
-      - vef
       - igi-life
-      - sparklabs-group
       - igi-investments
       - mattias-martinsson
-    source: y-combinator
-    confidence: medium
+    source: profit-pakistantoday-2022-08
+    confidence: high
 programs:
   - program: y-combinator
     batch: W22
@@ -71,6 +76,13 @@ headcount:
     count: 30
     source: y-combinator
     confidence: high
+press:
+  - date: 2022-08-24
+    headline: "Mahana Wealth raises $2.1m in pre-seed round"
+    outlet: Dawn
+    url: https://dawn.com/news/1706488/mahana-wealth-raises-21m-in-pre-seed-round
+    type: news
+    retrieved: 2026-12-02
 sources:
   mahaana-com:
     url: https://www.mahaana.com/
@@ -78,6 +90,13 @@ sources:
     publisher: mahaana.com
     kind: company
     retrieved: 2026-11-18
+  profit-pakistantoday-2022-08:
+    url: https://profit.pakistantoday.com.pk/2022/08/23/ycombinator-backed-mahaana-wealth-announces-2-1mn-pre-seed-raise-to-launch-digital-wealth-management-company-in-pakistan/
+    title: YCombinator-backed Mahaana Wealth announces $2.1mn pre-seed raise to digitise wealth management in Pakistan
+    publisher: Profit by Pakistan Today
+    kind: press
+    published: 2022-08-23
+    retrieved: 2026-12-02
   y-combinator:
     url: https://www.ycombinator.com/companies/mahaana-wealth
     title: Y Combinator company directory (batch Winter 2022)
