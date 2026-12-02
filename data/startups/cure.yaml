@@ -30,6 +30,9 @@ found_via:
     url: https://www.abstract.com/companies-list/
     retrieved: 2026-11-17
 review:
+  - "note: no public source found for: round_amount in USD, valuation; total_raised conflict CB Insights $19.56M vs PitchBook $20.1M (databases) (2026-12-02 max-enrich)"
+  - "note: no public source found for: x (icon without URL), careers, headcount, press (PresseBox Series A release gated; startbase 403) (2026-12-02 max-enrich)"
+  - "alt: round = Other, date = 2022-09-16 (https://www.apotheke-adhoc.de/nachrichten/detail/markt/cure-sammelt-geld-ein-aendert-lieferzeiten/print.html); round relabelled Series A dated 2022-09-13 per Nordic9, same round, matching the PressBox release headline. Nordic9 lists USD 15M, Apotheke Adhoc says EUR 15M, PressBox '15M'; no USD stated by a primary page so no amount. Adam Jafer added as investor (Nordic9). (https://nordic9.com/news/cure-health-raised-15-million-series-a-led-by-breega/) (2026-12-02 max-enrich)"
   - wikidata_name_match
   - "note: Footer reads CURE Group GmbH (Germany). Abstract Ventures lists Cure at getcure.app as Seed. Founding year not found. (https://www.abstract.com/companies-list/)"
   - "note: Matched to getcure.app by German CURE Group GmbH footer; investors and round name not read. (https://getcure.app/home-english)"
@@ -58,17 +61,25 @@ people:
     source: cure
     confidence: high
 rounds:
-  - round: Other
-    date: 2022-09-16
+  - round: Series A
+    date: 2022-09-13
     leads:
       - breega
     investors:
       - abstract-ventures
       - j12
       - pi-labs
-    source: apotheke-adhoc-2022-09
-    confidence: high
+      - adam-jafer
+    source: nordic9-2022-09
+    confidence: medium
 sources:
+  nordic9-2022-09:
+    url: https://nordic9.com/news/cure-health-raised-15-million-series-a-led-by-breega/
+    title: Cure Health raised 15 million Series A led by Breega
+    publisher: Nordic9
+    kind: press
+    published: 2022-09-13
+    retrieved: 2026-12-02
   getcure-app:
     url: https://getcure.app/home-english
     title: Cure — one-liner source

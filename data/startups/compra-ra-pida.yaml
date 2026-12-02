@@ -29,6 +29,10 @@ found_via:
     url: https://www.ycombinator.com/companies/compra-rapida
     retrieved: 2026-11-17
 review:
+  - "note: no public source found for: total_raised (no page states a total), valuation (2026-12-02 max-enrich)"
+  - "note: no public source found for: x, careers (homepage shows only LinkedIn and Instagram), headcount (2023 article only gives a target of 30) (2026-12-02 max-enrich)"
+  - "note: Seed 2023-06-01 amount: Startupi states R$18M led by Olive Tree Capital with no USD figure; US$3.6M kept from Seedtable (database), round label Seed and leads/investors from Startupi. (https://startupi.com.br/compra-rapida-recebe-investimento-de-18-milhoes/) (2026-12-02 max-enrich)"
+  - "note: Round 2022-01-12 is R$4M per Startupi, no USD figure stated and round type not stated, so no amount; also listed on YC page via Labs News (link redirected to ebanx.com, not opened). (https://startupi.com.br/startup-que-permite-compras-com-um-clique-recebe-aporte-de-r-4-milhoes/) (2026-12-02 max-enrich)"
   - category_unsure
   - needs description
   - "note: YC page headline: BRL 4 million round (Labs News, 2022-01-12), no USD figure. (https://www.ycombinator.com/companies/compra-rapida)"
@@ -46,14 +50,31 @@ people:
     founder: true
     source: y-combinator
     confidence: medium
+  - person: rafael-gibelli
+    role: Co-founder
+    founder: true
+    source: startupi-2023-06
+    confidence: medium
 rounds:
-  - round: Other
+  - round: Seed
     date: 2023-06-01
-    leads: []
-    investors: []
+    leads:
+      - olive-tree-capital
+    investors:
+      - liquid2
+      - soma-capital
     source: seedtable
     confidence: medium
     amount_usd_m: 3.6
+  - round: Other
+    date: 2022-01-12
+    leads:
+      - iporanga-ventures
+    investors:
+      - verve-capital
+      - y-combinator
+    source: startupi-2022-01
+    confidence: high
 programs:
   - program: y-combinator
     batch: W22
@@ -65,7 +86,28 @@ headcount:
     count: 21
     source: y-combinator
     confidence: high
+press:
+  - date: 2023-06-01
+    headline: Compra Rápida recebe investimento de R$ 18 milhões para impulsionar e-commerce brasileiro
+    outlet: Startupi
+    url: https://startupi.com.br/compra-rapida-recebe-investimento-de-18-milhoes/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  startupi-2023-06:
+    url: https://startupi.com.br/compra-rapida-recebe-investimento-de-18-milhoes/
+    title: Compra Rápida recebe investimento de R$ 18 milhões
+    publisher: Startupi
+    kind: press
+    published: 2023-06-01
+    retrieved: 2026-12-02
+  startupi-2022-01:
+    url: https://startupi.com.br/startup-que-permite-compras-com-um-clique-recebe-aporte-de-r-4-milhoes/
+    title: Startup que permite compras com um clique recebe aporte de R$ 4 milhões
+    publisher: Startupi
+    kind: press
+    published: 2022-01-12
+    retrieved: 2026-12-02
   comprarapida-co:
     url: https://comprarapida.co/
     title: Compra Rápida — one-liner source
