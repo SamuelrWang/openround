@@ -17,8 +17,10 @@ logo:
   file: logos/startups/mindbloom.png
   source_url: https://cdn.prod.website-files.com/63a1c97b43b15d4c89e1c2c4/63a303cb04027a0eee5d01a6_webclip.png
   retrieved: 2026-11-18
+total_raised_usd_m: 50
 links:
   website: https://www.mindbloom.com/
+  careers: https://www.mindbloom.com/careers
   x: https://twitter.com/mindbloomhealth
   linkedin: https://www.linkedin.com/company/mindbloom
 last_verified: 2026-11-17
@@ -34,12 +36,18 @@ review:
   - "note: CB Insights snippet: latest round Series B-II 2021-09-22; Series A 2019, A-II Apr 2021. Wellfound lists Series A dated Sep 2020. PitchBook total $44.9M per snippet. Amounts not stated; a '$200M' aggregator post unverified, possibly different company. (https://wellfound.com/company/mymindbloom/funding)"
   - "note: Simplify.jobs lists Seattle HQ (outlier). (https://simplify.jobs/c/Mindbloom)"
   - "not promoted: no inclusion signal"
+  - "note: total_raised 50 (CEO podcast, medium) vs PitchBook total $44.9M per choosingtherapy.com; amounts and leads are the CEO's spoken account, Series B dated only '2021' (existing 2021-09-22 from CB Insights kept). (https://www.choosingtherapy.com/mindbloom-controversy/)"
+  - "note: Series A lead 'a couple of guys at APC' not resolved to a named entity, not staged as investor; Series A '~$13M' not recorded as an amount. (https://www.admnt.com/funded-episodes/paying-the-peter-thiel-price-dylan-beynon-mindbloom)"
+  - "note: Series B participants Founders Fund and 8VC are from CB Insights only, not confirmed by the podcast. (https://www.cbinsights.com/company/mindbloom-inc/financials)"
+  - "note: no public source found for: headcount (careers page states only 'hired over 400 Bloomineers in her first 2 years', not a company headcount) (2026-12-02 max-enrich)"
   - "note: Series B-II Sep 22 2021 amount masked on CB Insights; no page found stating amount, valuation or total. Simplify lists $3.2M total (outdated, unreliable). (https://www.cbinsights.com/company/mindbloom-inc/financials)"
 field_sources:
   founded: wikipedia
   description: wikipedia
   links.x: mindbloom-com
   links.linkedin: mindbloom-com
+  links.careers: mindbloom-careers
+  total_raised_usd_m: admnt-mindbloom
   hq: linkedin
 people:
   - person: dylan-beynon
@@ -50,14 +58,56 @@ people:
 rounds:
   - round: Series B
     date: 2021-09-22
-    leads: []
-    investors:
+    amount_usd_m: 35
+    leads:
       - kleiner-perkins
+    investors:
       - 8vc
       - founders-fund
-    source: cb-insights
+    source: admnt-mindbloom
     confidence: medium
+  - round: Series A
+    date: "2020"
+    leads:
+      - founders-fund
+    investors: []
+    source: admnt-mindbloom
+    confidence: medium
+  - round: Seed
+    date: "2019"
+    amount_usd_m: 2
+    leads:
+      - long-journey-ventures
+    investors: []
+    source: admnt-mindbloom
+    confidence: medium
+press:
+  - date: 2023-03-27
+    headline: How Mindbloom's CEO sees the future of psychedelic mental health
+    outlet: TechCrunch
+    url: https://techcrunch.com/2023/03/27/mindbloom-ketamine-therapy-treatment/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2022-03-31
+    headline: Mindbloom Makes Key Marketing and Finance Executive Hires
+    outlet: PR Newswire
+    url: https://prnewswire.com/news-releases/mindbloom-makes-key-marketing-and-finance-executive-hires-on-path-towards-breaking-down-barriers-improving-access-and-affordability-of-psychedelic-medicine-301514918.html
+    type: press
+    retrieved: 2026-12-02
 sources:
+  admnt-mindbloom:
+    url: https://www.admnt.com/funded-episodes/paying-the-peter-thiel-price-dylan-beynon-mindbloom
+    title: Paying the Peter Thiel Price (Dylan Beynon - Mindbloom)
+    publisher: Adamant Ventures Funded podcast
+    kind: press
+    published: 2024-01-30
+    retrieved: 2026-12-02
+  mindbloom-careers:
+    url: https://www.mindbloom.com/careers
+    title: https://www.mindbloom.com/careers
+    publisher: Mindbloom
+    kind: company
+    retrieved: 2026-12-02
   mindbloom-com:
     url: https://www.mindbloom.com/
     title: Mindbloom — one-liner source
