@@ -22,6 +22,7 @@ valuation_usd_m: 1000
 total_raised_usd_m: 176.24
 links:
   website: https://alloytx.com/
+  careers: https://alloytx.com/about/careers/
 last_verified: 2026-11-17
 source: alloytx-com
 confidence: high
@@ -36,7 +37,11 @@ review:
   - "note: altss.com claims founder is Tillman Gerngross; not supported by company page. (https://altss.com/profile/alloy-therapeutics)"
   - "note: Page does not say pre or post money. (https://pulse2.com/alloy-therapeutics-40-million-series-e-at-1-billion-valuation-raised-to-scale-ai-driven-biotech-infrastructure/amp/)"
   - "note: Other databases: CB Insights $117M (omits Series E), Multiples.vc $168M, Caplight $185.75M. (https://www.caplight.com/company/alloy-therapeutics-1)"
+  - "note: Series E: company page names no lead (only new vs existing investors); existing record correct with leads empty. (https://alloytx.com/alloy-therapeutics-announces-40m-series-e-to-scale-tech-enabled-biotech-infrastructure/)"
+  - "note: Series C leads per Global Venturing (medium) and company release; Series B lead per Multiples.vc (8VC, unopened) not recorded. Series C and Series D investor lists from Global Venturing and the company Series D release. (https://globalventuring.com/blog/2021/04/06/alloy-therapeutics-amalgamates-75m)"
+  - "note: no public source found for: x, linkedin (company), headcount, press (2026-12-02 max-enrich)"
 field_sources:
+  links.careers: alloytx-com
   founded: alloy-therapeutics
   description: alloytx-com
   hq: alloy-therapeutics-2
@@ -55,6 +60,11 @@ people:
     confidence: high
   - person: jeff-swenson
     role: CFO
+    founder: false
+    source: alloy-therapeutics-2
+    confidence: high
+  - person: alexander-titus
+    role: CTO
     founder: false
     source: alloy-therapeutics-2
     confidence: high
@@ -77,14 +87,17 @@ rounds:
     source: alloy-therapeutics
     confidence: high
   - round: Series D
-    date: 2022-10
+    date: 2022-10-03
     amount_usd_m: 42
     leads:
       - 8vc
       - mubadala-capital
-    investors: []
-    source: foley-hoag-2022-10
-    confidence: medium
+    investors:
+      - thiel-capital
+      - presight-capital
+      - founders-fund
+    source: alloytx-series-d-2022-10
+    confidence: high
   - round: Series C
     date: 2021-04
     amount_usd_m: 75
@@ -92,14 +105,26 @@ rounds:
       - 8vc
       - presight-capital
       - peter-thiel
-    investors: []
+    investors:
+      - alexandria-venture-investments
+      - founders-fund
+      - gaingels
+      - mubadala-capital
+      - luma-bio-it
+      - ulysses-diversified-holdings
     source: alloy-therapeutics-2021-04
     confidence: medium
   - round: Series B
     date: 2020-06
     amount_usd_m: 11
     leads: []
-    investors: []
+    investors:
+      - esplanade-healthtech-ventures
+      - founders-fund
+      - insight-partners
+      - presight-capital
+      - social-capital
+      - vensana-capital
     source: startupintros-2020-06
     confidence: medium
 sources:
@@ -155,3 +180,17 @@ sources:
     publisher: StockAnalysis
     kind: database
     retrieved: 2026-11-23
+  alloytx-series-d-2022-10:
+    url: https://alloytx.com/2022/10/03/42-million-series-d-financing
+    title: Alloy Therapeutics Raises $42 Million Series D Financing
+    publisher: Alloy Therapeutics
+    kind: company
+    published: 2022-10-03
+    retrieved: 2026-12-02
+  globalventuring-2021-04:
+    url: https://globalventuring.com/blog/2021/04/06/alloy-therapeutics-amalgamates-75m
+    title: Alloy Therapeutics amalgamates $75m
+    publisher: Global Venturing
+    kind: press
+    published: 2021-04-06
+    retrieved: 2026-12-02
