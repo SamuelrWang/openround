@@ -40,6 +40,9 @@ review:
   - "note: Total $56M vs $58M in another source (https://hyper.ai/en/stories/997220b5e818cce82905e8f677c848c4)"
   - "note: $340M valuation reported, pre/post not stated (https://pulse2.com/agentio-series-b/)"
   - "note: Founded year not found."
+  - "alt: amount_usd_m (Series A) = 18 (https://www.netinfluencer.com/creator-ad-platform-agentio-raises-40m-usd-series-b-led-by-forerunner/)"
+  - "alt: date (Series A) = 2024 (https://www.netinfluencer.com/creator-ad-platform-agentio-raises-40m-usd-series-b-led-by-forerunner/)"
+  - "note: Recorded Series A amount 18 conflicts: TechCrunch and PR Newswire (prnewswire.com/news-releases/...-302309719.html, 2024-11-19) both state $12M. Old source netinfluencer-2024 is a Series B article. (https://techcrunch.com/2024/11/19/agentio-raises-12-million-from-benchmark-for-its-youtube-ad-marketplace)"
 field_sources:
   founded: techcrunch-2025-11
   total_raised_usd_m: pulse-2-0
@@ -75,13 +78,39 @@ rounds:
     source: axios
     confidence: medium
   - round: Series A
-    date: "2024"
-    amount_usd_m: 18
+    date: 2024-11-19
+    amount_usd_m: 12
     leads:
       - benchmark
-    investors: []
-    source: netinfluencer-2024
+    investors:
+      - craft-ventures
+      - alleycorp
+    source: techcrunch
+    confidence: high
+headcount:
+  - date: 2025-11-18
+    count: 35
+    source: techcrunch-2025-11
     confidence: medium
+press:
+  - date: 2025-11-18
+    headline: "Agentio secures $40M from Forerunner as it scales its creator marketplace beyond YouTube"
+    outlet: TechCrunch
+    url: https://techcrunch.com/2025/11/18/agentio-secures-40-million-from-forerunner-as-it-scales-its-creator-marketplace-beyond-youtube/
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-11-18
+    headline: "Agentio Raises $40M Series B to Scale AI-Native Platform for Creator-Led Advertising"
+    outlet: Antler
+    url: https://www.antler.co/press-releases/agentio-raises-40m-series-b-to-scale-ai-native-platform-for-creator-led-advertising
+    type: press
+    retrieved: 2026-12-02
+  - date: 2024-11-19
+    headline: "Agentio raises $12M from Benchmark for its YouTube ad marketplace"
+    outlet: TechCrunch
+    url: https://techcrunch.com/2024/11/19/agentio-raises-12-million-from-benchmark-for-its-youtube-ad-marketplace
+    type: news
+    retrieved: 2026-12-02
 sources:
   agentio-com:
     url: https://www.agentio.com/
@@ -123,7 +152,8 @@ sources:
     retrieved: 2026-11-18
   techcrunch:
     url: https://techcrunch.com/2024/11/19/agentio-raises-12-million-from-benchmark-for-its-youtube-ad-marketplace
-    title: https://techcrunch.com/2024/11/19/agentio-raises-12-million-from-benchmark-for-its-youtube-ad-marketplace
+    title: Agentio raises $12M from Benchmark for its YouTube ad marketplace
     publisher: TechCrunch
     kind: press
-    retrieved: 2026-11-18
+    published: 2024-11-19
+    retrieved: 2026-12-02
