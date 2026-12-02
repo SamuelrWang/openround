@@ -47,6 +47,9 @@ review:
   - "note: Form D does not name investors or round label; signed 2024-02-20, filed 2024-05-02. (https://www.sec.gov/Archives/edgar/data/2021861/000202186124000001/primary_doc.xml)"
   - "note: Google deal amount not stated in any source (terms undisclosed). No valuation found. Totals conflict: CB Insights $5M over 2 rounds vs Caplight $76M; neither recorded. (https://www.cbinsights.com/company/elementl-power/financials)"
   - "note: Himalayas names 'Ryan Mills' as founder; unconfirmed, not recorded. CEO Chris Colbert only. (https://himalayas.app/companies/elementl-power)"
+  - "note: no public source found for: round_amount (Google 2025-05 early-stage funding terms undisclosed), round_investors (Form D names no investors), total_raised, valuation, headcount (2026-12-02 max-enrich)"
+  - "note: CB Insights search snippet lists Energy Impact Partners for the $5M round; page not opened (2026-12-02 max-enrich)"
+  - "note: Team page elementlpower.io/team lists three co-founders (Ryan Mills, David Faherty, Dan Faherty); POWER Magazine says founded 2022, based Greer SC (https://elementlpower.io/team) (2026-12-02 max-enrich)"
 field_sources:
   founded: power-engineering-2025-05
   description: elementlpower-io
@@ -56,9 +59,24 @@ field_sources:
   hq: cb-insights
 people:
   - person: chris-colbert
-    role: CEO
+    role: Chief Executive Officer and Chairman
     founder: false
-    source: elementlpower-io
+    source: elementlpower-team
+    confidence: high
+  - person: ryan-mills
+    role: Chief Strategy Officer and Co-founder
+    founder: true
+    source: elementlpower-team
+    confidence: high
+  - person: david-faherty
+    role: Chief Commercial Officer and Co-founder
+    founder: true
+    source: elementlpower-team
+    confidence: high
+  - person: dan-faherty
+    role: Chief Financial Officer and Co-founder
+    founder: true
+    source: elementlpower-team
     confidence: high
 rounds:
   - round: Other
@@ -75,7 +93,26 @@ rounds:
     investors: []
     source: sec-edgar-2024-05
     confidence: high
+press:
+  - date: 2025-05-09
+    headline: Elementl and Google agree on site-first approach to three nuclear projects
+    outlet: American Nuclear Society
+    url: https://www.ans.org/news/article-7012/elementl-and-google-agree-on-sitefirst-approach-to-three-nuclear-projects
+    type: news
+    retrieved: 2026-12-02
+  - date: 2025-05-07
+    headline: Google Will Fund Three Nuclear Projects with Elementl Power
+    outlet: POWER Magazine
+    url: https://www.powermag.com/google-will-fund-three-nuclear-projects-with-elementl-power
+    type: news
+    retrieved: 2026-12-02
 sources:
+  elementlpower-team:
+    url: https://elementlpower.io/team
+    title: Elementl Power team
+    publisher: Elementl Power
+    kind: company
+    retrieved: 2026-12-02
   elementlpower-io:
     url: https://elementlpower.io/
     title: Elementl Power — one-liner source

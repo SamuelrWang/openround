@@ -30,6 +30,9 @@ source: b
 confidence: medium
 review:
   - "note: Post-money basis per Cryptobriefing report ($7B post-money); SiliconANGLE gives no basis. (https://cryptobriefing.com/fractile-valued-7-billion-uk-ai-chip/)"
+  - "alt: seed lead = Kindred Capital, NATO Innovation Fund and Oxford Sciences Enterprises co-led (Goodwin Law release dated 2024-07-29) (https://www.goodwinlaw.com/en/news-and-events/news/2024/07/announcements-technology-fractile-raises-15-million-in-seed-funding)"
+  - "note: Fortune says Oxford Science Enterprises led the $15M seed; Goodwin Law release says co-led by Kindred Capital, NATO Innovation Fund and Oxford Sciences Enterprises. Fortune kept (2026-12-02 max-enrich)"
+  - "note: no public source found for: total_raised (no opened page states a company total; SiliconANGLE 2026-11-11 gives only the $720M Series C and a $7B worth without basis), company x, careers, headcount; fractile.com footer X link x.com/goodwin_ml is the founder's personal handle (2026-12-02 max-enrich)"
 field_sources:
   valuation_usd_m: siliconangle
   links.linkedin: fractile
@@ -69,13 +72,32 @@ rounds:
     source: b
     confidence: medium
   - round: Seed
-    date: "2024"
+    date: 2024-07-26
     amount_usd_m: 15
-    leads: []
-    investors: []
-    source: s
-    confidence: medium
+    leads:
+      - oxford-science-enterprises
+    investors:
+      - kindred-capital
+      - nato-innovation-fund
+      - cocoa
+      - inovia-capital
+    source: fortune-2024-07
+    confidence: high
+press:
+  - date: 2026-05-13
+    headline: UK AI chip startup Fractile raises $220M to tackle the growing inference bottleneck
+    outlet: Tech.eu
+    url: https://tech.eu/2026/05/13/uk-ai-chip-startup-fractile-raises-220m-to-tackle-the-growing-inference-bottleneck/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  fortune-2024-07:
+    url: https://fortune.com/2024/07/26/fractile-ai-chip-startup-nvidia-15-million-funding-seed-round/
+    title: Startup with 'radical' concept for AI chips emerges from stealth with $15 million
+    publisher: Fortune
+    kind: press
+    published: 2024-07-26
+    retrieved: 2026-12-02
   b:
     url: https://tech.eu/2026/05/13/uk-ai-chip-startup-fractile-raises-220m-to-tackle-the-growing-inference-bottleneck/
     title: UK AI chip startup Fractile raises $220M to tackle the growing inference bottleneck

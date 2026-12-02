@@ -38,6 +38,14 @@ found_via:
     url: https://a16zfrontier.com/portfolio/
     retrieved: 2026-11-17
 review:
+  - "note: Fortune says the CEO declined to give an implied valuation for the Series A; The Block says valuation not disclosed (https://www.theblock.co/post/222901/eigenlayer-series-a) (2026-12-02 max-enrich)"
+  - "note: Latham & Watkins also states the $100M Series B was led by Andreessen Horowitz, Feb 22 2024; no other investors named (https://lw.com/en/news/2024/02/latham-watkins-advises-eigenlabs-in-us100-million-series-b) (2026-12-02 max-enrich)"
+  - "note: Series B and Series A re-dated to full dates from GeekWire and Fortune; earlier sources The Defiant and The Block kept in sources (2026-12-02 max-enrich)"
+  - "note: The 2025-06-17 $70M is a token purchase, not an equity round per The Block; no valuation stated (https://www.theblock.co/post/358511) (2026-12-02 max-enrich)"
+  - "note: SiliconANGLE (2024-02-22) states $150M total at that time (Series A + B), excluding the 2025-06 token deal (https://siliconangle.com/?p=646808) (2026-12-02 max-enrich)"
+  - "note: The Block (Series A article) mentions a prior $14.5M seed led by Polychain Capital and Ethereal Ventures; date not stated, not added as a round (https://www.theblock.co/post/222901/eigenlayer-series-a) (2026-12-02 max-enrich)"
+  - "note: Built In headcount 119 is undated on the page; The Block says 29 laid off, about a quarter, July 2025 (https://www.eigencloud.xyz/) (2026-12-02 max-enrich)"
+  - "note: no public source found for: linkedin (2026-12-02 max-enrich)"
   - "note: Total funding reported inconsistently (USD 150M, 171M, 220M). (https://multiples.vc/private-comps/eigenlabs)"
   - "note: No newer 2025-2026 round found in search; existing rounds retained. (https://multiples.vc/private-comps/eigenlabs)"
 field_sources:
@@ -50,9 +58,9 @@ field_sources:
   hq: built-in
 people:
   - person: sreeram-kannan
-    role: CEO
-    founder: false
-    source: eigen-labs
+    role: Founder and CEO
+    founder: true
+    source: fortune-2023-03
     confidence: high
 rounds:
   - round: Other
@@ -64,21 +72,58 @@ rounds:
     source: the-block
     confidence: medium
   - round: Series B
-    date: 2024-02
+    date: 2024-02-22
     amount_usd_m: 100
     leads:
       - a16z-crypto
     investors: []
-    source: the-defiant
-    confidence: medium
+    source: geekwire
+    confidence: high
   - round: Series A
-    date: 2023-03
+    date: 2023-03-28
     amount_usd_m: 50
-    leads: []
-    investors: []
-    source: the-block
+    leads:
+      - blockchain-capital
+    investors:
+      - coinbase-ventures
+      - polychain-capital
+      - electric-capital
+      - hack-vc
+      - finality-capital
+    source: fortune-2023-03
+    confidence: high
+headcount:
+  - date: 2026-12-02
+    count: 119
+    source: built-in-nyc
     confidence: medium
+press:
+  - date: 2025-07-09
+    headline: "Eigen Labs lays off 25% of workforce to focus on EigenCloud: report"
+    outlet: The Block
+    url: https://www.theblock.co/post/361731/eigen-layoffs
+    type: news
+    retrieved: 2026-12-02
+  - date: 2023-03-28
+    headline: Professor behind EigenLabs gets $50 million funding, promises to upgrade Ethereum network
+    outlet: Fortune
+    url: https://fortune.com/crypto/2023/03/28/eigenlabs-eigenlayer-50m-funding-round-blockchain-capital-infrastructure/
+    type: news
+    retrieved: 2026-12-02
 sources:
+  fortune-2023-03:
+    url: https://fortune.com/crypto/2023/03/28/eigenlabs-eigenlayer-50m-funding-round-blockchain-capital-infrastructure/
+    title: EigenLabs raises $50M Series A led by Blockchain Capital
+    publisher: Fortune
+    kind: press
+    published: 2023-03-28
+    retrieved: 2026-12-02
+  built-in-nyc:
+    url: https://www.builtinnyc.com/company/eigen-labs
+    title: https://www.builtinnyc.com/company/eigen-labs
+    publisher: Built In
+    kind: database
+    retrieved: 2026-12-02
   eigencloud-xyz:
     url: https://www.eigencloud.xyz/
     title: EigenLayer — one-liner source
