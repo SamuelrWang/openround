@@ -36,6 +36,9 @@ review:
   - "note: Page says company was founded by the team that built NYSE Pillar; leaders not explicitly labelled founders, so founder=false. (https://www.algox2.com/company)"
   - "note: Aggregators report an extra ~$4-4.5M August round and ~$14-15M total; unconfirmed. (https://techora.ru/news/algox2-privlek-14-mln-ot-bessemer-2026-11-05)"
   - "note: Total funding and valuation not disclosed in the Business Wire release; Valueaddvc estimates about $15M tracked, PitchBook shows $3.5M, Dealroom shows a $6.47M extension; none stated by the company. (https://www.financialcontent.com/article/bizwire-2026-9-30-algox2-raises-10m-and-enters-production)"
+  - "note: Founder status (Lebedev, Parizhsky, Levin) from the BVP page read for founder names; the fetch summary labelled them founders, the word 'co-founder' was not seen verbatim, so confidence medium; previous founder=false came from algox2.com/company which did not label them founders. (https://www.bvp.com/news/revolutionizing-data-streaming-at-microsecond-scale-with-algox2)"
+  - "note: No total raised stated on either round page. (https://siliconangle.com/2025/10/08/algox2-raises-3-5m-modernize-data-streaming-infrastructure/)"
+  - "note: no public source found for: x, headcount (2026-12-02 max-enrich)"
 field_sources:
   description: algox2
   founded: algox2-2
@@ -45,20 +48,20 @@ field_sources:
   links.youtube: algox2-com
 people:
   - person: alexei-lebedev
-    role: CEO
-    founder: false
-    source: algox2
-    confidence: high
+    role: Co-founder and CEO
+    founder: true
+    source: bvp-algox2
+    confidence: medium
   - person: vladimir-parizhsky
-    role: CTO
-    founder: false
-    source: algox2
-    confidence: high
+    role: Co-founder and CTO
+    founder: true
+    source: bvp-algox2
+    confidence: medium
   - person: george-levin
-    role: CBO
-    founder: false
-    source: algox2
-    confidence: high
+    role: Co-founder and CBO
+    founder: true
+    source: bvp-algox2
+    confidence: medium
 rounds:
   - round: Seed
     date: 2026-09-30
@@ -82,7 +85,20 @@ rounds:
     investors: []
     source: siliconangle-2025-10
     confidence: medium
+press:
+  - date: 2025-10-08
+    headline: Revolutionizing data streaming at microsecond scale with AlgoX2
+    outlet: Bessemer Venture Partners
+    url: https://www.bvp.com/news/revolutionizing-data-streaming-at-microsecond-scale-with-algox2
+    type: feature
+    retrieved: 2026-12-02
 sources:
+  bvp-algox2:
+    url: https://www.bvp.com/news/revolutionizing-data-streaming-at-microsecond-scale-with-algox2
+    title: Revolutionizing data streaming at microsecond scale with AlgoX2
+    publisher: Bessemer Venture Partners
+    kind: press
+    retrieved: 2026-12-02
   algox2-com:
     url: https://www.algox2.com/
     title: AlgoX2 — one-liner source

@@ -22,6 +22,7 @@ links:
   website: https://alice-bob.com
   x: https://twitter.com/Alice__Bob
   linkedin: https://www.linkedin.com/company/alice-bob
+  careers: https://alice-bob.com/join-us/
 ats:
   type: lever
   board: alice-bob
@@ -33,7 +34,11 @@ review:
   - "note: TechCrunch reports valuation undisclosed; sources told it likely $300-400M. Not recorded as fact. (https://techcrunch.com/2025/01/28/alicebob-raises-104m-says-quantum-computers-based-on-cat-qubits-will-be-ready-by-2030)"
   - "note: alice-bob.com/about-us returned empty content to fetch; socials and team page not confirmed from company site. (https://alice-bob.com/about-us/)"
   - "note: Series B extension 2026-05-22 (NVentures): financial details not disclosed; Series B stays EUR100M. No valuation disclosed (TechCrunch sources: likely $300-400M). Total funding sources conflict (EUR130M vs CB Insights ~$158-162M); none recorded. (https://tech.eu/2026/05/22/alice-bob-expands-series-b-with-investment-from-nvidias-venture-arm/)"
+  - "alt: Series B 2026-05-22 investors = nvidia (old source: https://thequantuminsider.com/2026/05/22/alice-bob-announces-investment-from-nvidias-vc-arm-in-series-b-extension/); page names NVentures (NVIDIA's VC arm), nventures used"
+  - "note: Series B extension (NVentures, 2026-05-22) amount not disclosed; TechCrunch: $30M Series A in 2022 co-led by Bpifrance (date/other investors not on page, not recorded); no total raised stated. (https://thequantuminsider.com/2026/05/22/alice-bob-announces-investment-from-nvidias-vc-arm-in-series-b-extension/)"
+  - "note: no public source found for: headcount (no opened page states a count) (2026-12-02 max-enrich)"
 field_sources:
+  links.careers: alice-bob
   links.x: alice-bob
   links.linkedin: alice-bob
 people:
@@ -52,23 +57,30 @@ rounds:
     date: 2026-05-22
     leads: []
     investors:
-      - nvidia
+      - nventures
     source: n
     confidence: medium
   - round: Series B
     date: 2025-01-28
     amount_usd_m: 104
-    leads: []
-    investors:
+    leads:
       - future-french-champions
       - avp
       - bpifrance
+    investors:
       - elaia
       - breega
       - supernova-invest
       - european-innovation-council
     source: t
     confidence: medium
+press:
+  - date: 2025-01-28
+    headline: Alice & Bob raises $104M, says quantum computers based on cat qubits will be ready by 2030
+    outlet: TechCrunch
+    url: https://techcrunch.com/2025/01/28/alicebob-raises-104m-says-quantum-computers-based-on-cat-qubits-will-be-ready-by-2030
+    type: news
+    retrieved: 2026-12-02
 sources:
   t:
     url: https://techcrunch.com/2025/01/28/alicebob-raises-104m-says-quantum-computers-based-on-cat-qubits-will-be-ready-by-2030
