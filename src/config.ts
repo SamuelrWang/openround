@@ -44,6 +44,6 @@ export const SAMPLE_PROFILES = process.env.NODE_ENV !== "production";
  * Contributor preview (Samuel 2026-11-28, to see the flow on the live site before anyone has contributed): while
  * true and the real board is empty, production shows the fictional sample contributors (src/data/contributors-demo.ts)
  * on /contribute, their /u/<login> pages, and one credited History row on the Replit page, all labelled as
- * samples. Set to false before launch; real contributors replace the samples automatically either way.
+ * samples. Dev only now (pre-launch review, 2026-12-03): production never shows fictional contributors.
  */
-export const CONTRIB_PREVIEW = true;
+export const CONTRIB_PREVIEW = process.env.NODE_ENV !== "production";

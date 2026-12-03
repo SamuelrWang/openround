@@ -2,9 +2,10 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getCategories, latestRounds } from "@/data";
 import { firmRows } from "@/data/directory";
+import { FIRST_ROWS, sectorCounts } from "@/data/rows";
 import { InvestorExplorer } from "@/design/directory";
 import { money, month, RoundTile } from "@/design/ui-blocks";
-import { Card, PageLoading, SectionHead } from "@/design/ui-page";
+import { Card, PageHead, PageLoading, SectionHead } from "@/design/ui-page";
 import { Grid, Page, Stack } from "@/design/ui";
 
 export const metadata: Metadata = { title: "Investors" };
@@ -14,6 +15,7 @@ export default async function InvestorsIndex() {
   const [rows, categories, rounds] = await Promise.all([firmRows(), getCategories(), latestRounds(10)]);
   return (
     <Page>
+      <PageHead title="Investors" sub="Who backs the startups here, and what they just led" />
       <Stack gap={4}>
         <SectionHead title="Latest rounds" />
         <Grid min="sm">
@@ -40,7 +42,7 @@ export default async function InvestorsIndex() {
       </Stack>
       <Card flush>
         <Suspense fallback={<PageLoading />}>
-          <InvestorExplorer label="Investors" rows={rows} categories={categories.map((c) => ({ slug: c.slug, name: c.name }))} />
+          <InvestorExplorer label="Investors" first={rows.slice(0, FIRST_ROWS)} total={rows.length} src="/rows/investors.json" sectors={sectorCounts(rows)} categories={categories.map((c) => ({ slug: c.slug, name: c.name }))} />
         </Suspense>
       </Card>
     </Page>

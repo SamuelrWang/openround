@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import b from "./base.module.css";
 import s from "./surfaces.module.css";
+import { day } from "./dates";
 import { PagedList, StarToggle } from "./interactive";
 import { Barcode, Figure, LineChart, Meter, Sparkline } from "./ui-data";
 import { Card, CardHead, List, ListRow, ValueCol } from "./ui-page";
@@ -183,11 +184,7 @@ export function Compare({ companies, metrics }: { companies: Pick<Company, "name
   );
 }
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-/** "2026-10" or "2026-10-14" → "Oct 2026"; "2022" stays "2022". */
-export const month = (iso: string) => (iso.length >= 7 ? `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}` : iso);
-/** "2026-10-14" → "Oct 14, 2026"; coarser dates fall back to month(). */
-export const day = (iso: string) => (iso.length === 10 ? `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${Number(iso.slice(8, 10))}, ${iso.slice(0, 4)}` : month(iso));
+export { day, month } from "./dates";
 
 /** A category at a glance: what it is, capital, stage mix, who leads it. Opens the category. */
 export function CategoryCard({ name, label, href, count, tracked, raised, mix, top }: { name: string; label: string; href: string; count: number; tracked?: number; raised: number; mix: { early: number; growth: number; late: number }; top: { name: string; hue: Hue; logo?: string | null }[] }) {
@@ -432,17 +429,31 @@ export function HeadcountView({ points }: { points: { label: string; count: numb
   return <Figure value={p.count.toLocaleString("en-US")} label={`${p.label} · ${p.source}`} size="lead" />;
 }
 
-/** People or organisations as rows: mark, name, a short line, a value on the right. No `href`: links nowhere. `control`: e.g. an unsave toggle. */
-export function EntityList({ items, empty }: { items: { name: string; href?: string; hue: Hue; sub?: string; end?: ReactNode; face?: boolean; logo?: string | null; control?: ReactNode; key?: string }[]; empty?: string }) {
+/**
+ * People or organisations as rows: mark, name, a short line, a value on the right. No `href`: links nowhere. `control`: e.g. an unsave toggle.
+ * `limit` + `more`: only the first `limit` rows are rendered (and sent), then "Show all N" links to `more`, a URL
+ * where the page renders this list without a limit.
+ */
+export function EntityList({ items, empty, limit, more }: { items: { name: string; href?: string; hue: Hue; sub?: string; end?: ReactNode; face?: boolean; logo?: string | null; control?: ReactNode; key?: string }[]; empty?: string; limit?: number; more?: string }) {
   if (!items.length) return empty ? <Text size="small" tone="muted">{empty}</Text> : null;
-  return (
+  const cut = limit !== undefined && more !== undefined && items.length > limit;
+  const list = (
     <List>
-      {items.map((i) => (
+      {(cut ? items.slice(0, limit) : items).map((i) => (
         <ListRow key={i.key ?? (i.href ?? i.name) + (i.sub ?? "")} tight href={i.href} end={i.end} control={i.control}>
           <Identity name={i.name} hue={i.hue} sub={i.sub} face={i.face} logo={i.logo} size="sm" />
         </ListRow>
       ))}
     </List>
+  );
+  if (!cut) return list;
+  return (
+    <div className={cx(b.stack, b.g3)}>
+      {list}
+      <div className={b.row}>
+        <Button href={more} size="sm" variant="ghost" stay>{`Show all ${items.length.toLocaleString("en-US")}`}</Button>
+      </div>
+    </div>
   );
 }
 

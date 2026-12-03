@@ -1,16 +1,17 @@
 "use client";
 
 /**
- * Directory tables for the investors and people indexes. Same mechanics as CategoryExplorer (filter in the
- * browser over a compact row list, every choice in the URL), different shape: a ranked leaderboard of firms
+ * Directory tables for the investors and people indexes. Same mechanics as CategoryExplorer (the page embeds the
+ * first rows; a search, filter, sort or later page loads every row once and filters in the browser; every choice
+ * in the URL), different shape: a ranked leaderboard of firms
  * filtered by type and by the categories they actually back (computed from rounds), and a people list filtered
  * by role.
  */
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import { SearchX } from "lucide-react";
 import { DataTable, FilterField, Segmented, sortRows, ToggleChips, type Column } from "./interactive";
-import { Pager, useListState } from "./list-state";
+import { Pager, RowsState, useFullRows, useListState } from "./list-state";
 import s from "./surfaces.module.css";
 import { Button, cx, EmptyState, Identity, Text, type Hue } from "./ui";
 
@@ -49,17 +50,18 @@ export interface PersonRow {
   deals: number;
 }
 
-function Paged<R extends { id: string }>({ label, columns, rows, state, rowHref, noun, onClear }: { label: string; columns: Column<R>[]; rows: R[]; state: ReturnType<typeof useListState>; rowHref: (r: R) => string; noun: string; onClear: () => void }) {
+function Paged<R extends { id: string }>({ label, columns, rows, total, state, rowHref, noun, onClear, pending }: { label: string; columns: Column<R>[]; rows: R[]; /** Rows in all, when `rows` is only the first page of the default view. */ total?: number; state: ReturnType<typeof useListState>; rowHref: (r: R) => string; noun: string; onClear: () => void; /** Shown instead of rows while every row loads. */ pending?: ReactNode }) {
   const { sort, setSort, size, setSize, page, setPage } = state;
   const sorted = useMemo(() => sortRows(rows, columns, sort), [rows, columns, sort]);
+  const all = total ?? sorted.length;
   const per = Number(size);
-  const pages = Math.max(1, Math.ceil(sorted.length / per));
+  const pages = Math.max(1, Math.ceil(all / per));
   const current = Math.min(page, pages);
   return (
     <DataTable
       label={label}
       columns={columns}
-      rows={sorted.slice((current - 1) * per, current * per)}
+      rows={pending ? [] : sorted.slice((current - 1) * per, current * per)}
       free
       manual
       sort={sort}
@@ -68,11 +70,14 @@ function Paged<R extends { id: string }>({ label, columns, rows, state, rowHref,
         setPage(1);
       }}
       rowHref={rowHref}
-      empty={<EmptyState icon={SearchX} title={`No ${noun} match`} action={<Button size="sm" onClick={onClear}>Clear filters</Button>} />}
-      footer={<Pager total={sorted.length} per={per} page={current} pages={pages} size={size} onSize={(v) => { setSize(v); setPage(1); }} onPage={setPage} />}
+      empty={pending ?? <EmptyState icon={SearchX} title={`No ${noun} match`} action={<Button size="sm" onClick={onClear}>Clear filters</Button>} />}
+      footer={<Pager total={all} per={per} page={current} pages={pages} size={size} onSize={(v) => { setSize(v); setPage(1); }} onPage={setPage} />}
     />
   );
 }
+
+/** The default view (no search, filter or sort, within the embedded rows) needs no fetch. */
+const inFirst = (state: ReturnType<typeof useListState>, first: number) => !state.q.trim() && !state.sort && state.page * Number(state.size) <= first;
 
 const words = (q: string) => q.trim().toLowerCase().split(/\s+/).filter(Boolean);
 const count = (n: number) => (n ? n.toLocaleString("en-US") : <Text tone="faint">—</Text>);
@@ -82,13 +87,16 @@ const count = (n: number) => (n ? n.toLocaleString("en-US") : <Text tone="faint"
  * what each firm actually backed. Picking sectors re-ranks by startups backed in them, and the Backs column puts
  * those sectors first.
  */
-export function InvestorExplorer({ rows, categories, label }: { rows: FirmRow[]; categories: { slug: string; name: string }[]; label: string }) {
+export function InvestorExplorer({ first, total, src, sectors, categories, label }: { first: FirmRow[]; total: number; src: string; /** Firms per sector over every row (the unfiltered chip counts). */ sectors: [string, number][]; categories: { slug: string; name: string }[]; label: string }) {
   const name = useMemo(() => new Map(categories.map((c) => [c.slug, c.name])), [categories]);
   const sp = useSearchParams();
   const [kind, setKind] = useState<(typeof FIRM_KINDS)[number]>(() => ((FIRM_KINDS as readonly string[]).includes(sp.get("type") ?? "") ? (sp.get("type") as (typeof FIRM_KINDS)[number]) : "All"));
   const [sector, setSector] = useState<string[]>(() => (sp.get("sector") ?? "").split(",").filter((x) => name.has(x)));
   const state = useListState({ type: kind === "All" ? "" : kind, sector: sector.join(",") });
   const { q, setQ, setPage } = state;
+  const plain = inFirst(state, first.length) && kind === "All" && !sector.length;
+  const full = useFullRows<FirmRow>(src, !plain);
+  const rows = full.rows ?? first;
 
   const inSector = useCallback((r: FirmRow) => sector.reduce((n, c) => n + (r.mix.find(([x]) => x === c)?.[1] ?? 0), 0), [sector]);
   const columns = useMemo<Column<FirmRow>[]>(
@@ -115,10 +123,11 @@ export function InvestorExplorer({ rows, categories, label }: { rows: FirmRow[];
   const ofKind = (r: FirmRow) => kind === "All" || r.kind === kind;
   // Sector chips count firms that backed at least one startup there, with the other filters applied.
   const sectorCounts = useMemo(() => {
+    if (!full.rows) return new Map(sectors);
     const m = new Map<string, number>();
     for (const r of rows) if (matches(r) && ofKind(r)) for (const [c] of r.mix) m.set(c, (m.get(c) ?? 0) + 1);
     return m;
-  }, [rows, q, kind]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [full.rows, sectors, rows, q, kind]); // eslint-disable-line react-hooks/exhaustive-deps
   const filtered = useMemo(() => {
     const out = rows.filter((r) => matches(r) && ofKind(r) && (!sector.length || inSector(r) > 0));
     return sector.length ? out.sort((a, c) => inSector(c) - inSector(a) || c.rounds - a.rounds) : out;
@@ -132,9 +141,9 @@ export function InvestorExplorer({ rows, categories, label }: { rows: FirmRow[];
   };
   return (
     <>
-      <div className={cx(s.cardBar)}>
+      <div className={cx(s.cardBar)} onPointerEnter={full.prefetch} onFocus={full.prefetch}>
         <Segmented label="Investor type" options={FIRM_KINDS} value={kind} onChange={(v) => { setKind(v); setPage(1); }} />
-        <FilterField value={q} onChange={(v) => { setQ(v); setPage(1); }} placeholder={`Search ${rows.length.toLocaleString("en-US")} investors`} />
+        <FilterField value={q} onChange={(v) => { setQ(v); setPage(1); }} placeholder={`Search ${total.toLocaleString("en-US")} investors`} />
       </div>
       <div className={cx(s.cardBar)}>
         <ToggleChips
@@ -145,7 +154,7 @@ export function InvestorExplorer({ rows, categories, label }: { rows: FirmRow[];
           options={categories.filter((c) => sectorCounts.get(c.slug) || sector.includes(c.slug)).sort((a, c) => (sectorCounts.get(c.slug) ?? 0) - (sectorCounts.get(a.slug) ?? 0)).map((c) => ({ value: c.slug, label: c.name, count: sectorCounts.get(c.slug) ?? 0 }))}
         />
       </div>
-      <Paged label={label} columns={columns} rows={filtered} state={state} rowHref={(r) => r.href} noun="investors" onClear={clear} />
+      <Paged label={label} columns={columns} rows={filtered} total={full.rows ? undefined : total} pending={!plain && !full.rows ? <RowsState failed={full.failed} retry={full.retry} noun="investors" /> : undefined} state={state} rowHref={(r) => r.href} noun="investors" onClear={clear} />
     </>
   );
 }
@@ -158,11 +167,14 @@ const PERSON_COLUMNS: Column<PersonRow>[] = [
 ];
 
 /** People: founders, angels and fund partners, operators. One entity per human; a person can hold several roles. */
-export function PeopleExplorer({ rows, label }: { rows: PersonRow[]; label: string }) {
+export function PeopleExplorer({ first, total, src, label }: { first: PersonRow[]; total: number; src: string; label: string }) {
   const sp = useSearchParams();
   const [role, setRole] = useState<(typeof PERSON_ROLES)[number]>(() => ((PERSON_ROLES as readonly string[]).includes(sp.get("role") ?? "") ? (sp.get("role") as (typeof PERSON_ROLES)[number]) : "All"));
   const state = useListState({ role: role === "All" ? "" : role });
   const { q, setQ, setPage } = state;
+  const plain = inFirst(state, first.length) && role === "All";
+  const full = useFullRows<PersonRow>(src, !plain);
+  const rows = full.rows ?? first;
   const filtered = useMemo(() => {
     const w = words(q);
     const has = (r: PersonRow) => role === "All" || (role === "Founders" ? r.founder : role === "Investors" ? r.investor : r.operator);
@@ -177,11 +189,11 @@ export function PeopleExplorer({ rows, label }: { rows: PersonRow[]; label: stri
   };
   return (
     <>
-      <div className={cx(s.cardBar)}>
+      <div className={cx(s.cardBar)} onPointerEnter={full.prefetch} onFocus={full.prefetch}>
         <Segmented label="Role" options={PERSON_ROLES} value={role} onChange={(v) => { setRole(v); setPage(1); }} />
-        <FilterField value={q} onChange={(v) => { setQ(v); setPage(1); }} placeholder={`Search ${rows.length.toLocaleString("en-US")} people`} />
+        <FilterField value={q} onChange={(v) => { setQ(v); setPage(1); }} placeholder={`Search ${total.toLocaleString("en-US")} people`} />
       </div>
-      <Paged label={label} columns={PERSON_COLUMNS} rows={filtered} state={state} rowHref={(r) => r.href} noun="people" onClear={clear} />
+      <Paged label={label} columns={PERSON_COLUMNS} rows={filtered} total={full.rows ? undefined : total} pending={!plain && !full.rows ? <RowsState failed={full.failed} retry={full.retry} noun="people" /> : undefined} state={state} rowHref={(r) => r.href} noun="people" onClear={clear} />
     </>
   );
 }

@@ -22,7 +22,7 @@ export function proxy(request: NextRequest) {
   const idx = slugIndex();
   if (!idx) return NextResponse.next();
   const to = kind === "s" ? idx.redirects[slug] : undefined;
-  if (to) return NextResponse.redirect(new URL(`/s/${to}`, request.url), 308);
+  if (to) return NextResponse.redirect(new URL(`/s/${to}${request.nextUrl.search}`, request.url), 308);
   return idx.sets[kind as "c" | "s" | "investors" | "people"]?.has(slug) ? NextResponse.next() : notFound(request);
 }
 

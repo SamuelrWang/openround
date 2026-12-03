@@ -3,8 +3,9 @@ import { ArrowUpRight, Link2 } from "lucide-react";
 import Link from "next/link";
 import type { ComponentType, ReactNode } from "react";
 import b from "./base.module.css";
+import d from "./data.module.css";
 import s from "./surfaces.module.css";
-import { cx, Skeleton, Text } from "./ui";
+import { Button, cx, Skeleton, Text } from "./ui";
 
 export function TopNav({ brand, links, search, end }: { brand: string; links: { label: string; href: string; on?: boolean }[]; search?: ReactNode; end?: ReactNode }) {
   return (
@@ -208,7 +209,7 @@ export function ChipLinks({ items, label, onInk }: { items: { label: string; hre
       {items.map((it) => (
         <Link key={it.href} href={it.href} aria-current={it.on ? "page" : undefined} className={cx(b.chip, onInk && b.chipOnInk, it.on && b.chipOn)}>
           {it.label}
-          {it.count !== undefined && <span className={b.chipCount}>{it.count}</span>}
+          {it.count !== undefined && <span className={b.chipCount}>{it.count.toLocaleString("en-US")}</span>}
         </Link>
       ))}
     </nav>
@@ -322,5 +323,36 @@ export function Steps({ items }: { items: { title: string; sub?: ReactNode }[] }
         </li>
       ))}
     </ol>
+  );
+}
+
+/**
+ * Tabs whose choice lives in the URL (`?tab=`): a Segmented bar of links, so only the open tab is rendered and
+ * sent, and a tab can be linked to. Links keep the scroll position. Renders nothing for a single tab.
+ */
+export function TabLinks({ label, tabs }: { label: string; tabs: { label: string; href: string; on: boolean }[] }) {
+  if (tabs.length < 2) return null;
+  return (
+    <nav aria-label={label} className={cx(b.seg, b.segMd)}>
+      {tabs.map((t) => (
+        <Link key={t.href} href={t.href} scroll={false} aria-current={t.on ? "page" : undefined} className={cx(b.segBtn, b.segLink, t.on && b.segOn)}>
+          {t.label}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+/**
+ * "25 of 1,051" and a Load more link that shows the next rows in place (`href` carries the larger count).
+ * `table`: the footer of a flush table. Renders nothing once everything is shown.
+ */
+export function LoadMore({ shown, total, href, table }: { shown: number; total: number; href: string; table?: boolean }) {
+  if (shown >= total) return null;
+  return (
+    <div className={table ? d.tablePager : b.between}>
+      <Text size="small" tone="muted">{`${shown.toLocaleString("en-US")} of ${total.toLocaleString("en-US")}`}</Text>
+      <Button href={href} size="sm" stay>Load more</Button>
+    </div>
   );
 }

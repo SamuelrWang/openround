@@ -378,16 +378,21 @@ export async function related(s: Startup, n: number) {
   return (await db()).startups.filter((x) => x.slug !== s.slug && (x.category.slug === s.category.slug || x.tags.some((t) => s.tags.includes(t)))).sort(byRank).slice(0, n);
 }
 
-/** Everything the search box can find. Served at /search-index.json (src/app/search-index.json/route.ts). */
-export async function searchIndex(): Promise<SearchItem[]> {
+/**
+ * Everything the search box can find, in two halves: `core` (startups, categories, investors) at
+ * /search-index.json and `people` (over half the bytes, loaded only when a query needs them) at
+ * /search-people.json. `all` is both.
+ */
+export async function searchIndex(part: "core" | "people" | "all" = "all"): Promise<SearchItem[]> {
   const d = await db();
   const items: SearchItem[] = [];
+  if (part !== "core") for (const p of d.people) items.push({ type: "person", title: p.name, sub: p.headline, href: `/people/${p.slug}`, terms: [p.name, p.headline, ...p.companies.map((c) => c.startup.name)].join(" ").toLowerCase(), hue: p.hue });
+  if (part === "people") return items;
   for (const s of d.startups) {
     // Discovered entries stay light (name, one-liner, link): the browser builds their search terms.
     if (s.tier === "discovered") items.push({ type: "startup", title: s.name, sub: s.oneLiner, href: `/s/${s.slug}`, logo: s.logo ?? undefined });
     else items.push({ type: "startup", title: s.name, sub: s.oneLiner, href: `/s/${s.slug}`, terms: [s.name, s.oneLiner, s.category.name, ...s.tags].join(" ").toLowerCase(), hue: s.hue, logo: s.logo ?? undefined });
   }
-  for (const p of d.people) items.push({ type: "person", title: p.name, sub: p.headline, href: `/people/${p.slug}`, terms: [p.name, p.headline, ...p.companies.map((c) => c.startup.name)].join(" ").toLowerCase(), hue: p.hue });
   const listed = (s: Startup) => s.tier === "tracked" && s.status === "active";
   const counts = new Map(d.categories.map((c) => [c.slug, d.startups.filter((s) => s.category.slug === c.slug && listed(s)).length]));
   for (const c of d.categories) items.push({ type: "category", title: c.name, sub: `${counts.get(c.slug)} tracked · ${c.label}`, href: `/c/${c.slug}`, terms: [c.name, c.label].join(" ").toLowerCase() });

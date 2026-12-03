@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
 import { ExternalLink, Inbox, Pencil } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -6,16 +6,16 @@ import { HistoryCard } from "../../_edit/history";
 import { investorEditUrl } from "../../_edit/forms";
 import { coinvestorItems, SourcesCard } from "../../_edit/cards";
 import { checkRange, dealRows } from "../../_edit/format";
-import { getInvestor, getInvestors, INVESTOR_LABEL } from "@/data";
+import { getInvestor, getInvestors, INVESTOR_LABEL, type InvestorProfile } from "@/data";
 import { exitLabel } from "@/data/status";
 import { hostOf } from "@/data/url";
 import { SaveButton } from "@/design/saved";
 import { PortfolioTable } from "@/design/tracker-table";
 import { ArticleList, day, EntityList, money, month } from "@/design/ui-blocks";
 import { Barcode, ShareBars } from "@/design/ui-data";
-import { Tabs } from "@/design/interactive";
-import { Card, CardHead, Crumbs, ExternalLinks, Facts, List, ListRow, PageHead, PageLoading } from "@/design/ui-page";
-import { Button, EmptyState, Logo, Page, Pill, Prose, Row, Split, Stack, StageBadge, Text } from "@/design/ui";
+import { DEAL_SORT, orderRows, parseSort } from "@/design/order";
+import { Card, CardHead, Crumbs, ExternalLinks, Facts, List, ListRow, LoadMore, PageHead, PageLoading, TabLinks } from "@/design/ui-page";
+import { Button, EmptyState, Logo, Page, Pill, Prose, Row, Skeleton, Split, Stack, StageBadge, Text } from "@/design/ui";
 
 /** The 1,500 most active firms are built ahead; the rest render on first visit and are then cached. */
 export async function generateStaticParams() {
@@ -41,22 +41,38 @@ const PROGRAM_TYPES = new Set(["accelerator", "incubator", "studio"]);
 const PROGRAM_LABEL: Record<string, string> = { accelerator: "Accelerator", fellowship: "Fellowship", scout: "Scout program", course: "Course", residency: "Residency", grant: "Grant", studio: "Studio", other: "Program" };
 
 /** The URL is read inside Suspense, so the shared App Shell stays URL-independent (Partial Prefetching). */
-export default function InvestorPage({ params }: PageProps<"/investors/[investor]">) {
+export default function InvestorPage({ params, searchParams }: PageProps<"/investors/[investor]">) {
   return (
     <Suspense fallback={<PageLoading />}>
-      <InvestorPageContent params={params} />
+      <InvestorPageContent params={params} searchParams={searchParams} />
     </Suspense>
   );
 }
 
+type Query = PageProps<"/investors/[investor]">["searchParams"];
+type Tab = { key: "overview" | "portfolio" | "alumni"; label: string };
+
+/** Portfolio rows and alumni per Load more. */
+const STEP = 25;
+/** Exits shown before "Show all". */
+const EXITS_SHOWN = 8;
+const one = (v: string | string[] | undefined) => (typeof v === "string" ? v : undefined);
+/** `?show=` as a whole number of steps, at least one. */
+const shownOf = (v: string | string[] | undefined) => Math.max(STEP, Math.ceil((Number(one(v)) || 0) / STEP) * STEP);
+const query = (o: Record<string, string | number | undefined>) => {
+  const p = new URLSearchParams();
+  for (const [k, v] of Object.entries(o)) if (v !== undefined && v !== "") p.set(k, String(v));
+  const s = p.toString();
+  return s ? `?${s}` : "";
+};
+
 const LEAD_LABEL: Record<string, string> = { leads: "Usually leads", "co-leads": "Co-leads", follows: "Follows on", "leads-or-follows": "Leads or follows" };
 
-async function InvestorPageContent({ params }: { params: PageProps<"/investors/[investor]">["params"] }) {
+async function InvestorPageContent({ params, searchParams }: { params: PageProps<"/investors/[investor]">["params"]; searchParams: Query }) {
   const found = await getInvestor((await params).investor);
   if (!found) notFound();
   const p = found;
   const { investor: i } = p;
-  const companies = new Set(p.deals.map((d) => d.startup.slug)).size;
   const leads = p.deals.filter((d) => d.lead).length;
   const first = p.deals.length ? p.deals[p.deals.length - 1].round.date : "";
   const isProgram = PROGRAM_TYPES.has(p.type);
@@ -128,31 +144,12 @@ async function InvestorPageContent({ params }: { params: PageProps<"/investors/[
     </Stack>
   );
 
-  const portfolio = (p.deals.length > 0 || !isProgram) && (
-    <Card flush>
-      <CardHead pad title="Portfolio" sub={p.deals.length ? `${companies} ${companies === 1 ? "company" : "companies"} · ${p.deals.length} ${p.deals.length === 1 ? "round" : "rounds"}${leads ? ` · led ${leads}` : ""}` : undefined} />
-      {p.deals.length ? (
-        <PortfolioTable
-          label={`${i.name} portfolio`}
-          rows={dealRows(p.deals)}
-        />
-      ) : (
-        <EmptyState icon={Inbox} title="No tracked rounds yet" />
-      )}
-    </Card>
-  );
-
-  const alumni = isProgram && (
-    <Card>
-      <CardHead title="Alumni in the tracker" sub={p.alumni.length ? `${p.alumni.length}` : undefined} />
-      <EntityList
-        empty="No tracked alumni yet"
-        items={p.alumni.map((a) => ({ name: a.startup.name, href: `/s/${a.startup.slug}`, hue: a.startup.hue, logo: a.startup.logo, sub: a.startup.oneLiner, end: <Row gap={1}><Pill tone="info">{a.batch || a.year}</Pill><StageBadge stage={a.startup.stage} /></Row> }))}
-      />
-    </Card>
-  );
-
   const hasOverview = p.description.length > 0 || p.programs.length > 0 || p.deals.length >= 6 || p.coinvestors.length > 0 || p.media.length > 0;
+  const tabs: Tab[] = [
+    ...(hasOverview ? [{ key: "overview" as const, label: "Overview" }] : []),
+    ...(p.deals.length > 0 || !isProgram ? [{ key: "portfolio" as const, label: "Portfolio" }] : []),
+    ...(isProgram ? [{ key: "alumni" as const, label: "Alumni" }] : []),
+  ];
 
   return (
     <Page>
@@ -166,7 +163,11 @@ async function InvestorPageContent({ params }: { params: PageProps<"/investors/[
       <ExternalLinks label="Links" links={[{ label: "X", href: p.links.x }, { label: "LinkedIn", href: p.links.linkedin }, { label: "YouTube", href: p.links.youtube }]} />
 
       <Split asideFirst>
-        <Tabs label={`${i.name} view`} tabs={[{ label: "Overview", content: hasOverview && overview }, { label: "Portfolio", content: portfolio }, { label: "Alumni", content: alumni }]} />
+        {tabs.length > 0 && (
+          <Suspense fallback={<Skeleton width="lg" />}>
+            <TabBody p={p} tabs={tabs} overview={overview} searchParams={searchParams} />
+          </Suspense>
+        )}
 
         <Stack gap={4}>
           {investFacts.length > 0 && (
@@ -213,8 +214,14 @@ async function InvestorPageContent({ params }: { params: PageProps<"/investors/[
 
           {p.exits.length > 0 && (
             <Card size="sm">
-              <CardHead title="Exits" />
-              <EntityList items={p.exits.map((s) => ({ name: s.name, href: `/s/${s.slug}`, hue: s.hue, logo: s.logo, end: <Pill tone="outline">{exitLabel(s)}</Pill> }))} />
+              <CardHead title="Exits" sub={p.exits.length > EXITS_SHOWN ? `${p.exits.length}` : undefined} />
+              {p.exits.length > EXITS_SHOWN ? (
+                <Suspense fallback={<Exits p={p} limit={EXITS_SHOWN} />}>
+                  <ExitsFromUrl p={p} searchParams={searchParams} />
+                </Suspense>
+              ) : (
+                <Exits p={p} />
+              )}
             </Card>
           )}
 
@@ -236,5 +243,71 @@ async function InvestorPageContent({ params }: { params: PageProps<"/investors/[
         </Stack>
       </Split>
     </Page>
+  );
+}
+
+/** `?exits=all` lists every exit; otherwise the first few and "Show all" (which keeps the open tab). */
+async function ExitsFromUrl({ p, searchParams }: { p: InvestorProfile; searchParams: Query }) {
+  const q = await searchParams;
+  return q.exits === "all" ? <Exits p={p} /> : <Exits p={p} limit={EXITS_SHOWN} more={`/investors/${p.investor.slug}${query({ tab: one(q.tab), sort: one(q.sort), show: one(q.show), exits: "all" })}`} />;
+}
+
+function Exits({ p, limit, more }: { p: InvestorProfile; limit?: number; more?: string }) {
+  return <EntityList limit={limit} more={more ?? `/investors/${p.investor.slug}?exits=all`} items={p.exits.map((s) => ({ name: s.name, href: `/s/${s.slug}`, hue: s.hue, logo: s.logo, end: <Pill tone="outline">{exitLabel(s)}</Pill> }))} />;
+}
+
+/**
+ * The open tab (`?tab=`, the first tab by default) and only that tab: the bar is links, so switching renders the
+ * next tab on the server. Portfolio is sorted on the server (`?sort=`) and both long lists grow by Load more
+ * (`?show=`).
+ */
+async function TabBody({ p, tabs, overview, searchParams }: { p: InvestorProfile; tabs: Tab[]; overview: ReactNode; searchParams: Query }) {
+  const q = await searchParams;
+  const tab = tabs.find((t) => t.key === one(q.tab)) ?? tabs[0];
+  const base = `/investors/${p.investor.slug}`;
+  const exits = one(q.exits);
+  const bar = <TabLinks label={`${p.investor.name} view`} tabs={tabs.map((t) => ({ label: t.label, href: `${base}${query({ tab: t === tabs[0] ? undefined : t.key, exits })}`, on: t === tab }))} />;
+  const show = shownOf(q.show);
+  let body: ReactNode = overview;
+
+  if (tab.key === "portfolio") {
+    const companies = new Set(p.deals.map((d) => d.startup.slug)).size;
+    const leads = p.deals.filter((d) => d.lead).length;
+    const sort = parseSort(q.sort, Object.keys(DEAL_SORT), { key: "date", dir: "desc" }) ?? { key: "date", dir: "desc" as const };
+    // Newest first stays the deals' own order; any other column re-sorts every deal before the cut.
+    const rows = sort.key === "date" && sort.dir === "desc" ? dealRows(p.deals.slice(0, show)) : orderRows(dealRows(p.deals), DEAL_SORT[sort.key], sort.dir).slice(0, show);
+    const keep = { tab: tab === tabs[0] ? undefined : tab.key, exits };
+    body = (
+      <Card flush>
+        <CardHead pad title="Portfolio" sub={p.deals.length ? `${companies} ${companies === 1 ? "company" : "companies"} · ${p.deals.length} ${p.deals.length === 1 ? "round" : "rounds"}${leads ? ` · led ${leads}` : ""}` : undefined} />
+        {p.deals.length ? (
+          <PortfolioTable
+            label={`${p.investor.name} portfolio`}
+            rows={rows}
+            paged={{ sort, query: query({ ...keep, show: show > STEP ? show : undefined }).slice(1), more: <LoadMore table shown={rows.length} total={p.deals.length} href={`${base}${query({ ...keep, sort: `${sort.key}.${sort.dir}`, show: show + STEP })}`} /> }}
+          />
+        ) : (
+          <EmptyState icon={Inbox} title="No tracked rounds yet" />
+        )}
+      </Card>
+    );
+  } else if (tab.key === "alumni") {
+    const shown = p.alumni.slice(0, show);
+    body = (
+      <Card>
+        <CardHead title="Alumni in the tracker" sub={p.alumni.length ? `${p.alumni.length.toLocaleString("en-US")}` : undefined} />
+        <EntityList
+          empty="No tracked alumni yet"
+          items={shown.map((a) => ({ name: a.startup.name, href: `/s/${a.startup.slug}`, hue: a.startup.hue, logo: a.startup.logo, sub: a.startup.oneLiner, end: <Row gap={1}><Pill tone="info">{a.batch || a.year}</Pill><StageBadge stage={a.startup.stage} /></Row> }))}
+        />
+        <LoadMore shown={shown.length} total={p.alumni.length} href={`${base}${query({ tab: tab === tabs[0] ? undefined : tab.key, exits, show: show + STEP })}`} />
+      </Card>
+    );
+  }
+  return (
+    <Stack gap={4}>
+      {bar}
+      {body}
+    </Stack>
   );
 }

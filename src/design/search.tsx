@@ -32,16 +32,20 @@ const GROUPS: { type: SearchEntry["type"]; label: string }[] = [
 const PER_GROUP = 5;
 const MAX = 16;
 
-let indexPromise: Promise<SearchEntry[]> | null = null;
+const indexes = new Map<string, Promise<SearchEntry[]>>();
 function loadIndex(url: string) {
-  indexPromise ??= fetch(url)
-    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-    .then(decodeIndex)
-    .catch((e: unknown) => {
-      indexPromise = null;
-      throw e;
-    });
-  return indexPromise;
+  let p = indexes.get(url);
+  if (!p) {
+    p = fetch(url)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then(decodeIndex)
+      .catch((e: unknown) => {
+        indexes.delete(url);
+        throw e;
+      });
+    indexes.set(url, p);
+  }
+  return p;
 }
 
 export function rank(entries: SearchEntry[], query: string): { type: SearchEntry["type"]; label: string; hits: SearchEntry[] }[] {
@@ -78,11 +82,16 @@ function highlight(text: string, query: string): ReactNode {
   );
 }
 
-export function SearchBox({ size = "md", placeholder = "Search", primary, indexUrl = "/search-index.json", entries: given }: { size?: "md" | "lg"; placeholder?: string; primary?: boolean; indexUrl?: string; entries?: SearchEntry[] }) {
+/**
+ * `indexUrl`: startups, investors and categories, loaded on first focus. `peopleUrl`: people (the larger half),
+ * loaded only once a query leaves room in the results, i.e. few startups and investors match it.
+ */
+export function SearchBox({ size = "md", placeholder = "Search", primary, indexUrl = "/search-index.json", peopleUrl = "/search-people.json", entries: given }: { size?: "md" | "lg"; placeholder?: string; primary?: boolean; indexUrl?: string; peopleUrl?: string; entries?: SearchEntry[] }) {
   const router = useRouter();
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
-  const [entries, setEntries] = useState<SearchEntry[] | null>(given ?? null);
+  const [core, setCore] = useState<SearchEntry[] | null>(given ?? null);
+  const [people, setPeople] = useState<SearchEntry[] | null>(given ? [] : null);
   const [q, setQ] = useState("");
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
@@ -90,10 +99,11 @@ export function SearchBox({ size = "md", placeholder = "Search", primary, indexU
   const [failed, setFailed] = useState(false);
 
   const ensure = useCallback(() => {
-    if (entries) return;
+    if (core) return;
     setFailed(false);
-    loadIndex(indexUrl).then(setEntries, () => setFailed(true));
-  }, [entries, indexUrl]);
+    loadIndex(indexUrl).then(setCore, () => setFailed(true));
+  }, [core, indexUrl]);
+  const entries = useMemo(() => (core && people?.length ? [...core, ...people] : core), [core, people]);
 
   useEffect(() => {
     const t = setTimeout(() => setQuery(q), 80);
@@ -116,6 +126,11 @@ export function SearchBox({ size = "md", placeholder = "Search", primary, indexU
   }, []);
 
   const groups = useMemo(() => (entries ? rank(entries, query) : []), [entries, query]);
+  // Few startup and investor hits leave room for people: load their index (once; a failure just leaves them out).
+  const room = !people && !!core && query.trim().length >= 2 && groups.filter((g) => g.type === "startup" || g.type === "investor").reduce((n, g) => n + g.hits.length, 0) < 2 * PER_GROUP;
+  useEffect(() => {
+    if (room) loadIndex(peopleUrl).then(setPeople, () => setPeople([]));
+  }, [room, peopleUrl]);
   const flat = groups.flatMap((g) => g.hits);
   const go = (e: SearchEntry) => {
     setOpen(false);

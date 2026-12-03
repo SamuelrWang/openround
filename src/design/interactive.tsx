@@ -6,10 +6,12 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import b from "./base.module.css";
 import d from "./data.module.css";
+import { orderRows, type Sort } from "./order";
 import { cx } from "./ui";
 
 /** Switches one view at a time under a Segmented bar (e.g. Overview · Portfolio). Every panel is rendered by the
- *  server; only the chosen one is shown, so a long table never stretches the page next to a short one. */
+ *  server and sent; only the chosen one is shown. For short panels: long ones use TabLinks (ui-page), which sends
+ *  only the open tab. */
 export function Tabs({ tabs, label }: { tabs: { label: string; content: ReactNode }[]; label: string }) {
   const shown = tabs.filter((t) => t.content);
   const [on, setOn] = useState(shown[0]?.label ?? "");
@@ -148,19 +150,13 @@ export interface Column<R> {
   render: (row: R) => ReactNode;
 }
 
-export type Sort = { key: string; dir: "asc" | "desc" } | null;
+export type { Sort };
 
 /** Rows ordered by the sort column's key: numbers subtract, anything else compares as text. */
 export function sortRows<R>(rows: R[], columns: Column<R>[], sort: Sort | undefined) {
   const col = columns.find((c) => c.key === sort?.key);
   if (!sort || !col?.sort) return rows;
-  const by = col.sort;
-  return [...rows].sort((a, c) => {
-    const x = by(a);
-    const y = by(c);
-    const n = typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y));
-    return sort.dir === "asc" ? n : -n;
-  });
+  return orderRows(rows, col.sort, sort.dir);
 }
 
 /**
@@ -287,9 +283,14 @@ export function FilterField({ value, onChange, placeholder }: { value: string; o
  * A fixed-height list paged in place: the same number of row slots on every page (short pages are padded),
  * so nothing below moves. The ‹ › pager sits bottom-right and hides when everything fits on one page.
  */
-export function PagedList({ rows, pageSize, label }: { rows: ReactNode[]; pageSize: number; label: string }) {
-  const [page, setPage] = useState(1);
-  const pages = Math.max(1, Math.ceil(rows.length / pageSize));
+export function PagedList({ rows, pageSize, label, total = rows.length, onPage }: { rows: ReactNode[]; pageSize: number; label: string; /** Rows in all when `rows` holds only the first pages; later pages stay blank until the caller supplies them. */ total?: number; /** Called with each page turned to (e.g. to load the rest). */ onPage?: (page: number) => void }) {
+  const [own, setOwn] = useState(1);
+  const pages = Math.max(1, Math.ceil(total / pageSize));
+  const page = Math.min(own, pages);
+  const setPage = (p: number) => {
+    setOwn(p);
+    onPage?.(p);
+  };
   const shown = rows.slice((page - 1) * pageSize, page * pageSize);
   const pad = pages > 1 ? pageSize - shown.length : 0;
   return (

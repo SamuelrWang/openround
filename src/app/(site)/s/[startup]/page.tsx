@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { exitLabel } from "@/data/status";
 import { Briefcase, ExternalLink, Flag, Globe, Pencil } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -7,7 +8,8 @@ import { HistoryCard } from "../../_edit/history";
 import { startupEditUrl } from "../../_edit/forms";
 import { RelatedCard, SourcesCard } from "../../_edit/cards";
 import { roleWithFounder, valuationLabel } from "../../_edit/format";
-import { getStartup, getStartups, INVESTOR_LABEL, needsInfo, related } from "@/data";
+import { getStartup, getStartups, INVESTOR_LABEL, needsInfo, related, type Startup } from "@/data";
+import { roleFacets, roleRows } from "@/data/rows";
 import { shotOf } from "@/data/shots";
 import { hostOf } from "@/data/url";
 import { ArticleList, day, FundingTimeline, HeadcountView, InvestorLegend, MissingInfo, money, month, SourceList } from "@/design/ui-blocks";
@@ -32,6 +34,13 @@ function Shot({ slug, website }: { slug: string; website: string }) {
   const shot = shotOf(slug);
   return shot ? <SiteShot src={shot.src} href={website} host={hostOf(website)} captured={month(shot.retrieved)} /> : null;
 }
+
+/** Roles the dossier embeds: two pages; a search, filter or later page loads the rest from /rows/roles/<slug>. */
+function rolesFirst(s: Startup) {
+  const rows = roleRows(s);
+  return rows.length > ROLES_FIRST ? { roles: rows.slice(0, ROLES_FIRST), total: rows.length, facets: roleFacets(rows), src: `/rows/roles/${s.slug}` } : { roles: rows };
+}
+const ROLES_FIRST = 12;
 
 /** The URL is read inside Suspense, so the shared App Shell stays URL-independent (Partial Prefetching). */
 export default function Dossier({ params }: PageProps<"/s/[startup]">) {
@@ -60,7 +69,7 @@ async function DossierContent({ params }: { params: PageProps<"/s/[startup]">["p
       <Crumbs items={[{ label: "Categories", href: "/#categories" }, { label: s.category.name, href: `/c/${s.category.slug}` }, { label: s.name }]} />
       <PageHead lead={<Logo name={s.name} hue={s.hue} size="lg" src={s.logo} />} title={s.name} sub={s.oneLiner} end={<Row gap={2} wrap><SaveButton kind="startup" id={s.slug} snap={{ name: s.name }} /><Button href={startupEditUrl(s)} icon={Pencil}>Suggest an edit</Button></Row>} />
       <Row gap={2} wrap>
-        <StageBadge stage={s.stage} />
+        {s.status === "active" ? <StageBadge stage={s.stage} /> : <ExitPill s={s} />}
         <NeedsInfo show={needsInfo(s)} />
         <PillLink href={`/c/${s.category.slug}`} tone="ink">{s.category.name}</PillLink>
         {s.programs.map((p) => (
@@ -115,7 +124,7 @@ async function DossierContent({ params }: { params: PageProps<"/s/[startup]">["p
           <Card>
             <CardHead title="Open roles" sub={s.roles.length ? `${s.roles.length} open${s.closedRoles ? ` · ${s.closedRoles} closed since tracking began` : ""}` : undefined} end={s.links.careers ? <Button href={s.links.careers} size="sm" iconEnd={ExternalLink}>Careers</Button> : undefined} />
             {s.roles.length ? (
-              <RoleTracker roles={s.roles.map((r) => ({ title: r.title, team: r.team, location: r.location, remote: r.remote, url: r.url, seen: month(r.firstSeen), category: r.category, locations: r.locations }))} teams={teams} company={s.name} />
+              <RoleTracker {...rolesFirst(s)} teams={teams} company={s.name} />
             ) : (
               <EmptyState icon={Briefcase} title="No open roles tracked" />
             )}
@@ -205,6 +214,7 @@ async function Discovered({ s }: { s: NonNullable<Awaited<ReturnType<typeof getS
       <Crumbs items={[{ label: "Categories", href: "/#categories" }, { label: s.category.name, href: `/c/${s.category.slug}` }, { label: s.name }]} />
       <PageHead lead={<Logo name={s.name} hue={s.hue} size="lg" src={s.logo} />} title={s.name} sub={s.oneLiner} end={<Row gap={2} wrap><SaveButton kind="startup" id={s.slug} snap={{ name: s.name }} /><Button href={s.links.website} icon={ExternalLink}>{hostOf(s.links.website) || "Website"}</Button><Button href={startupEditUrl(s)} icon={Pencil}>Suggest an edit</Button></Row>} />
       <Row gap={2} wrap>
+        {s.status !== "active" && <ExitPill s={s} />}
         <NeedsInfo show={needsInfo(s)} />
         <PillLink href={`/c/${s.category.slug}`} tone="ink">{s.category.name}</PillLink>
         {s.founded && <Pill tone="outline">{`Founded ${s.founded}`}</Pill>}
@@ -230,3 +240,11 @@ async function Discovered({ s }: { s: NonNullable<Awaited<ReturnType<typeof getS
     </Page>
   );
 }
+
+/** Acquired / public / shut down, with the month when sourced (e.g. "Acquired · Oct 2024"). */
+function ExitPill({ s }: { s: NonNullable<Awaited<ReturnType<typeof getStartup>>> }) {
+  const label = exitLabel(s);
+  if (!label) return null;
+  return <Pill tone="black">{s.exit?.date ? `${label} · ${exitMonth(s.exit.date)}` : label}</Pill>;
+}
+const exitMonth = (d: string) => (/^\d{4}-\d{2}/.test(d) ? new Date(`${d.slice(0, 7)}-01T00:00:00Z`).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" }) : d.slice(0, 4));

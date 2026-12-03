@@ -133,6 +133,10 @@
   font-weight: var(--w-medium);
   white-space: nowrap;
   flex-shrink: 0;
+  /* Hugs its content, but a very long label (program terms, a long firm name) never pushes past a phone screen. */
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
   background: var(--well-strong);
   color: var(--text);
 }
@@ -197,6 +201,8 @@
   cursor: pointer;
   white-space: nowrap;
 }
+/* A segment that is a link (TabLinks: the choice lives in the URL) */
+.segLink { display: inline-flex; align-items: center; text-decoration: none; }
 .segBtn:hover { color: var(--text); }
 .segBtn:focus-visible { outline: none; box-shadow: var(--focus); }
 .segOn,

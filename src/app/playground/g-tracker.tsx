@@ -9,13 +9,15 @@ import { Suspense } from "react";
 import { CategoryExplorer, PortfolioTable, StartupTable } from "@/design/tracker-table";
 import { InvestorExplorer, PeopleExplorer } from "@/design/directory";
 import { firmRows, personRows } from "@/data/directory";
-import { REGIONS, regionOf } from "@/data/regions";
+import { REGIONS } from "@/data/regions";
+import { categoryCounts, categoryRows, FIRST_ROWS, roleFacets, roleRows, sectorCounts } from "@/data/rows";
 import { ArticleList, CategoryCard, ChangeLog, day, EntityList, ExperienceList, FundingTimeline, HeadcountView, InvestorLegend, MissingInfo, money, month, RoundTile, SourceList } from "@/design/ui-blocks";
 import { RoleItem, RoleTracker } from "@/design/role-tracker";
 import { SaveToggle } from "@/design/interactive";
 import { SavedLists } from "@/design/saved-lists";
 import { DotBurst } from "@/design/ui-data";
-import { Card, CardHead, Crumbs, ExternalLinks, Facts, Hero, List, PageHead, SiteShot } from "@/design/ui-page";
+import { Card, CardHead, Crumbs, ExternalLinks, Facts, Hero, List, LoadMore, PageHead, SiteShot, TabLinks } from "@/design/ui-page";
+import { dealRows } from "../(site)/_edit/format";
 import { shotOf } from "@/data/shots";
 import { historyOf } from "@/data/history";
 import { Button, EmptyState, GitHubMark, Grid, InstagramMark, LinkedInMark, Logo, Pill, Prose, Row, NeedsInfo, Stack, StageBadge, Text, XMark, YouTubeMark } from "@/design/ui";
@@ -47,7 +49,8 @@ export async function Tracker() {
   const shot = shotOf(s.slug);
   const host = hostOfSite(s.links.website);
   const rows = (await startupsIn(s.category.slug)).active;
-  const neuro = (await startupsIn("neurotech")).active;
+  const [firms, persons] = await Promise.all([firmRows(), personRows()]);
+  const neuro = await categoryRows("neurotech");
   return (
     <Group id="tracker" index="09" title="Tracker pages">
       <Specimen name="Hero · SearchBox lg · DotBurst · ConnectCard black in the hero">
@@ -160,10 +163,10 @@ export async function Tracker() {
           ))}
         </Grid>
       </Specimen>
-      <Specimen name="CategoryExplorer · ToggleChips · FilterField · rows per page (state in the URL)">
+      <Specimen name="CategoryExplorer · ToggleChips · FilterField · rows per page (state in the URL) · first 50 rows embedded, the rest load on search, filter, sort or a later page">
         <Card flush>
           <Suspense fallback={null}>
-            <CategoryExplorer label="Neurotech startups" stages={["Pre-seed", "Seed", "Series A", "Series B", "Series C", "Series D+", "Undisclosed"]} regions={REGIONS} rows={neuro.map((x) => ({ id: x.slug, name: x.name, hue: x.hue, logo: x.logo, hq: x.hq, region: regionOf(x.hq), tags: x.tags.join(" "), oneLiner: x.oneLiner, tier: x.tier, stage: x.stage, valuation: x.valuation, raised: x.raised, href: `/s/${x.slug}` }))} />
+            <CategoryExplorer label="Neurotech startups" stages={["Pre-seed", "Seed", "Series A", "Series B", "Series C", "Series D+", "Undisclosed"]} regions={REGIONS} first={neuro.slice(0, FIRST_ROWS)} total={neuro.length} src="/rows/c/neurotech" counts={categoryCounts(neuro)} />
           </Suspense>
         </Card>
       </Specimen>
@@ -196,14 +199,14 @@ export async function Tracker() {
       <Specimen name="InvestorExplorer · type Segmented · sector ToggleChips (counted from rounds)">
         <Card flush>
           <Suspense fallback={null}>
-            <InvestorExplorer label="Investors" rows={(await firmRows()).slice(0, 200)} categories={(await getCategories()).map((c) => ({ slug: c.slug, name: c.name }))} />
+            <InvestorExplorer label="Investors" first={firms.slice(0, FIRST_ROWS)} total={firms.length} src="/rows/investors.json" sectors={sectorCounts(firms)} categories={(await getCategories()).map((c) => ({ slug: c.slug, name: c.name }))} />
           </Suspense>
         </Card>
       </Specimen>
       <Specimen name="PeopleExplorer · role Segmented">
         <Card flush>
           <Suspense fallback={null}>
-            <PeopleExplorer label="People" rows={(await personRows()).slice(0, 200)} />
+            <PeopleExplorer label="People" first={persons.slice(0, FIRST_ROWS)} total={persons.length} src="/rows/people.json" />
           </Suspense>
         </Card>
       </Specimen>
@@ -234,6 +237,18 @@ export async function Tracker() {
         </Card>
       </Specimen>
       {accel && (
+        <Specimen name="PortfolioTable · paged: sorted on the server (?sort=), first rows sent, LoadMore table footer">
+          <Card flush>
+            <PortfolioTable label={`${accel.investor.name} deals`} rows={dealRows(accel.deals.slice(0, 5))} paged={{ sort: { key: "date", dir: "desc" }, query: "", more: <LoadMore table shown={Math.min(5, accel.deals.length)} total={accel.deals.length} href={`/investors/${accel.investor.slug}?tab=portfolio&show=50`} /> }} />
+          </Card>
+        </Specimen>
+      )}
+      {accel && (
+        <Specimen name="TabLinks · tabs in the URL (?tab=): only the open tab renders">
+          <TabLinks label="Firm view" tabs={[{ label: "Overview", href: `/investors/${accel.investor.slug}`, on: true }, { label: "Portfolio", href: `/investors/${accel.investor.slug}?tab=portfolio`, on: false }]} />
+        </Specimen>
+      )}
+      {accel && (
         <Specimen name="PortfolioTable · investor and angel deals">
           <Card flush>
             <PortfolioTable label={`${accel.investor.name} deals`} rows={accel.deals.map((d) => ({ id: d.round.id, name: d.startup.name, hue: d.startup.hue, logo: d.startup.logo, href: `/s/${d.startup.slug}`, category: d.startup.category.name, round: d.round.round, date: month(d.round.date), dateKey: d.round.date, amount: d.round.amount, lead: d.lead }))} />
@@ -257,6 +272,19 @@ export async function Tracker() {
             </Card>
           </Specimen>
         )}
+        <Specimen name="EntityList · limit: first rows, then Show all N (links to the full list) · LoadMore">
+          <Stack gap={4}>
+            <Card>
+              <CardHead title="Startups" />
+              <EntityList limit={3} more={`/c/${s.category.slug}`} items={rows.slice(0, 12).map((r) => ({ name: r.name, href: `/s/${r.slug}`, hue: r.hue, logo: r.logo, sub: r.oneLiner }))} />
+            </Card>
+            <Card>
+              <CardHead title="Alumni in the tracker" />
+              <EntityList items={rows.slice(0, 3).map((r) => ({ name: r.name, href: `/s/${r.slug}`, hue: r.hue, logo: r.logo, sub: r.oneLiner }))} />
+              <LoadMore shown={3} total={rows.length} href={`/c/${s.category.slug}`} />
+            </Card>
+          </Stack>
+        </Specimen>
         {accel && (
           <Specimen name="EntityList · flush card: rows inset to the head">
             <Card flush>
@@ -274,10 +302,10 @@ export async function Tracker() {
           </Card>
         </Specimen>
         {wide && (
-          <Specimen name="RoleTracker · many locations: ToggleChips max, +N reveals the rest">
+          <Specimen name="RoleTracker · src: first 8 roles embedded, the rest load on search, filter or a later page">
             <Card>
               <CardHead title="Open roles" sub={`${wide.roles.length} open`} />
-              <RoleTracker pageSize={4} roles={wide.roles.map((r) => ({ title: r.title, team: r.team, location: r.location, remote: r.remote, url: r.url, seen: month(r.firstSeen), category: r.category, locations: r.locations }))} teams={[]} />
+              <RoleTracker pageSize={4} roles={roleRows(wide).slice(0, 8)} total={wide.roles.length} facets={roleFacets(roleRows(wide))} src={`/rows/roles/${wide.slug}`} teams={[]} />
             </Card>
           </Specimen>
         )}
