@@ -40,7 +40,7 @@ export const accountsReady = () => {
 };
 /** Tool calls need a key and are metered. */
 export const paywallOn = () => process.env.MCP_PAYWALL === "on" && accountsReady();
-export const billingReady = () => !!(process.env.STRIPE_SECRET_KEY && process.env.STRIPE_PRICE_ID);
+export const billingReady = () => !!(process.env.STRIPE_SECRET_KEY && process.env.STRIPE_PRICE_ID && publishableKey());
 
 // ---------- keys ----------
 
@@ -113,7 +113,6 @@ export type AccountStatus = {
 };
 export const accountStatus = (id: string) => rpc<AccountStatus | null>("mcp_account_status", { p_account: id, p_first: FREE_FIRST_DAY, p_daily: FREE_DAILY });
 export const accountCustomer = (id: string) => rpc<string | null>("mcp_account_customer", { p_account: id });
-export const linkCustomer = (account: string, customer: string, subscription: string) => rpc<null>("mcp_link_customer", { p_account: account, p_customer: customer, p_subscription: subscription });
 /** Mirror a Stripe subscription onto the account: Pro while active or trialing. */
 export const syncSubscription = (customer: string, subscription: string, status: string, periodEnd: string | null, cancel: boolean) =>
   rpc<null>("mcp_sync_subscription", { p_customer: customer, p_subscription: subscription, p_status: status, p_period_end: periodEnd, p_cancel: cancel });
@@ -124,7 +123,12 @@ export const SESSION_COOKIE = "or_session";
 export const PKCE_COOKIE = "or_pkce";
 /** Where to land after sign-in (e.g. back to an OAuth consent). Same-site paths only. */
 export const NEXT_COOKIE = "or_next";
-export const safeNext = (p: string | null | undefined) => (p && p.startsWith("/") && !p.startsWith("//") && !p.includes("\\") && p.length < 4000 ? p : null);
+export function safeNext(p: string | null | undefined) {
+  // URL parsing drops tabs and newlines ("/\t/evil.com" → //evil.com), so refuse control characters, then make sure it resolves on this site.
+  if (!p || p.length > 4000 || !p.startsWith("/") || p.startsWith("//") || p.includes("\\") || /[\u0000-\u001f\u007f]/.test(p)) return null;
+  const u = new URL(p, "https://same.invalid");
+  return u.origin === "https://same.invalid" ? `${u.pathname}${u.search}` : null;
+}
 const SESSION_DAYS = 30;
 
 const sessionSecret = () => process.env.PAYWALL_SESSION_SECRET || createHash("sha256").update(`openround-session:${env().service}`).digest("hex");
@@ -193,39 +197,140 @@ export async function exchangeCode(code: string, verifier: string): Promise<{ id
   return { id: j.user.id, email: j.user.email ?? "" };
 }
 
-// ---------- Stripe (REST, form-encoded) ----------
+// ---------- Stripe (REST, form-encoded; our own billing page, no hosted Checkout or portal) ----------
 
-async function stripe<T>(path: string, params: Record<string, string>): Promise<T> {
-  const res = await fetch(`https://api.stripe.com/v1/${path}`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}`, "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams(params),
-    cache: "no-store",
-  });
-  if (!res.ok) throw new Error(`stripe ${path}: ${res.status} ${await res.text()}`);
+async function stripe<T>(path: string, params: Record<string, string> | null = {}, method: "GET" | "POST" | "DELETE" = "POST", idempotency?: string): Promise<T> {
+  const qs = method === "GET" && params ? `?${new URLSearchParams(params)}` : "";
+  const headers: Record<string, string> = { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}`, "Content-Type": "application/x-www-form-urlencoded" };
+  if (idempotency) headers["Idempotency-Key"] = idempotency;
+  const res = await fetch(`https://api.stripe.com/v1/${path}${qs}`, { method, headers, body: method === "GET" || !params ? undefined : new URLSearchParams(params), cache: "no-store" });
+  if (!res.ok) throw new Error(`stripe ${method} ${path}: ${res.status} ${await res.text()}`);
   return (await res.json()) as T;
 }
 
-export async function checkoutUrl(user: { id: string; email: string }) {
-  const customer = await accountCustomer(user.id);
-  const s = await stripe<{ url: string }>("checkout/sessions", {
-    mode: "subscription",
-    "line_items[0][price]": process.env.STRIPE_PRICE_ID!,
-    "line_items[0][quantity]": "1",
-    client_reference_id: user.id,
-    "metadata[account]": user.id,
-    "subscription_data[metadata][account]": user.id,
-    success_url: `${CONNECT_URL}?subscribed=1`,
-    cancel_url: CONNECT_URL,
-    ...(customer ? { customer } : user.email ? { customer_email: user.email } : {}),
-  });
-  return s.url;
+export const publishableKey = () => process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY ?? process.env.STRIPE_PUBLISHABLE_KEY ?? "";
+
+type StripeSub = { id: string; customer: string; status: string; cancel_at_period_end: boolean; current_period_end?: number; items?: { data?: { current_period_end?: number }[] }; latest_invoice?: { id: string; status: string; confirmation_secret?: { client_secret: string } | null } | string | null; default_payment_method?: StripeCard | string | null };
+type StripeCard = { id: string; card?: { brand: string; last4: string; exp_month: number; exp_year: number } };
+
+const periodEnd = (sub: StripeSub) => {
+  const end = sub.current_period_end ?? sub.items?.data?.[0]?.current_period_end;
+  return end ? new Date(end * 1000).toISOString() : null;
+};
+/** Mirror a Stripe subscription onto the account now (the webhook does the same; this keeps the page current without waiting). */
+export const mirror = (sub: StripeSub) => syncSubscription(String(sub.customer), sub.id, sub.status, periodEnd(sub), !!sub.cancel_at_period_end);
+
+/** Fetch one subscription and mirror its current state (webhook: never trust the event body's snapshot). */
+export async function mirrorById(id: string) {
+  await mirror(await stripe<StripeSub>(`subscriptions/${encodeURIComponent(id)}`, {}, "GET"));
 }
 
-export async function portalUrl(account: string) {
-  const customer = await accountCustomer(account);
-  if (!customer) return null;
-  return (await stripe<{ url: string }>("billing_portal/sessions", { customer, return_url: CONNECT_URL })).url;
+const accountBilling = (id: string) => rpc<{ customer: string | null; subscription: string | null } | null>("mcp_account_billing", { p_account: id });
+
+/** The account's Stripe customer, created on first use. */
+async function ensureCustomer(user: { id: string; email: string }) {
+  const have = await accountCustomer(user.id);
+  if (have) return have;
+  const c = await stripe<{ id: string }>("customers", { ...(user.email ? { email: user.email } : {}), "metadata[account]": user.id }, "POST", `customer-${user.id}`);
+  await rpc<null>("mcp_set_customer", { p_account: user.id, p_customer: c.id });
+  return (await accountCustomer(user.id)) ?? c.id;
+}
+
+/**
+ * Start (or resume paying for) the subscription. Reuses an incomplete one, cancels stale extras, refuses a
+ * second active one. Returns the client secret for the Payment Element.
+ */
+export async function startSubscription(user: { id: string; email: string }): Promise<{ clientSecret: string } | { already: true }> {
+  const customer = await ensureCustomer(user);
+  const subs = await stripe<{ data: StripeSub[] }>("subscriptions", { customer, status: "all", limit: "20", "expand[]": "data.latest_invoice.confirmation_secret" }, "GET");
+  if (subs.data.some((s) => ["active", "trialing", "past_due"].includes(s.status))) return { already: true };
+  const open = subs.data.filter((s) => s.status === "incomplete");
+  const reuse = open.find((s) => typeof s.latest_invoice === "object" && s.latest_invoice?.confirmation_secret?.client_secret);
+  for (const s of open) if (s !== reuse) await stripe(`subscriptions/${s.id}`, null, "DELETE").catch(() => null);
+  const sub =
+    reuse ??
+    (await stripe<StripeSub>("subscriptions", {
+      customer,
+      "items[0][price]": process.env.STRIPE_PRICE_ID!,
+      payment_behavior: "default_incomplete",
+      "payment_settings[save_default_payment_method]": "on_subscription",
+      "metadata[account]": user.id,
+      "expand[]": "latest_invoice.confirmation_secret",
+    }));
+  await mirror(sub);
+  const secret = typeof sub.latest_invoice === "object" ? sub.latest_invoice?.confirmation_secret?.client_secret : null;
+  if (!secret) throw new Error(`subscription ${sub.id}: no confirmation secret`);
+  return { clientSecret: secret };
+}
+
+/** The account's current subscription straight from Stripe (null if none). */
+async function currentSub(account: string) {
+  const b = await accountBilling(account);
+  if (!b?.customer) return null;
+  const subs = await stripe<{ data: StripeSub[] }>("subscriptions", { customer: b.customer, status: "all", limit: "10", "expand[]": "data.default_payment_method" }, "GET");
+  const rank = (s: StripeSub) => ["active", "trialing", "past_due", "unpaid", "incomplete", "canceled", "incomplete_expired"].indexOf(s.status);
+  return subs.data.sort((a, b) => rank(a) - rank(b))[0] ?? null;
+}
+
+/** Pull the subscription from Stripe and mirror it (after paying, or when the page loads with ?paid=1). */
+export async function refreshSubscription(account: string) {
+  const sub = await currentSub(account);
+  if (sub) await mirror(sub);
+  return sub;
+}
+
+/** Cancel at the end of the paid period, or undo that. */
+export async function setCancelAtPeriodEnd(account: string, cancel: boolean) {
+  const sub = await currentSub(account);
+  if (!sub || !["active", "trialing", "past_due"].includes(sub.status)) throw new Error("no active subscription");
+  await mirror(await stripe<StripeSub>(`subscriptions/${sub.id}`, { cancel_at_period_end: String(cancel) }));
+}
+
+/** A SetupIntent to add or replace the card (Payment Element in setup mode). */
+export async function cardSetup(user: { id: string; email: string }) {
+  const customer = await ensureCustomer(user);
+  const si = await stripe<{ client_secret: string }>("setup_intents", { customer, usage: "off_session", "automatic_payment_methods[enabled]": "true", "metadata[account]": user.id });
+  return si.client_secret;
+}
+
+/** After a SetupIntent succeeds: make that card the default and retry an unpaid invoice. */
+export async function applyCard(account: string, setupIntent: string) {
+  const b = await accountBilling(account);
+  if (!b?.customer) throw new Error("no customer");
+  const si = await stripe<{ customer: string; status: string; payment_method: string }>(`setup_intents/${encodeURIComponent(setupIntent)}`, {}, "GET");
+  if (si.customer !== b.customer || si.status !== "succeeded") throw new Error("setup intent does not belong to this account");
+  await stripe(`customers/${b.customer}`, { "invoice_settings[default_payment_method]": si.payment_method });
+  const sub = await currentSub(account);
+  if (sub && ["active", "trialing", "past_due", "unpaid"].includes(sub.status)) {
+    await stripe(`subscriptions/${sub.id}`, { default_payment_method: si.payment_method });
+    const open = await stripe<{ data: { id: string }[] }>("invoices", { customer: b.customer, subscription: sub.id, status: "open", limit: "3" }, "GET");
+    for (const inv of open.data) await stripe(`invoices/${inv.id}/pay`, { payment_method: si.payment_method }).catch(() => null);
+    await refreshSubscription(account);
+  }
+}
+
+export type BillingOverview = {
+  card: { brand: string; last4: string; exp: string } | null;
+  invoices: { id: string; date: string; amount: string; status: string; url: string | null; pdf: string | null }[];
+};
+
+/** Card on file and recent invoices for the billing page. */
+export async function billingOverview(account: string): Promise<BillingOverview> {
+  const b = await accountBilling(account);
+  if (!b?.customer) return { card: null, invoices: [] };
+  const [cust, inv, sub] = await Promise.all([
+    stripe<{ invoice_settings?: { default_payment_method?: StripeCard | null } }>(`customers/${b.customer}`, { "expand[]": "invoice_settings.default_payment_method" }, "GET"),
+    stripe<{ data: { id: string; created: number; amount_paid: number; amount_due: number; currency: string; status: string; hosted_invoice_url: string | null; invoice_pdf: string | null }[] }>("invoices", { customer: b.customer, limit: "12" }, "GET"),
+    currentSub(account),
+  ]);
+  const pm = (typeof sub?.default_payment_method === "object" ? sub.default_payment_method : null) ?? cust.invoice_settings?.default_payment_method ?? null;
+  const money = (cents: number, cur: string) => new Intl.NumberFormat("en-US", { style: "currency", currency: cur.toUpperCase() }).format(cents / 100);
+  return {
+    card: pm?.card ? { brand: pm.card.brand, last4: pm.card.last4, exp: `${String(pm.card.exp_month).padStart(2, "0")}/${String(pm.card.exp_year).slice(-2)}` } : null,
+    invoices: inv.data
+      .filter((i) => i.status !== "draft")
+      .map((i) => ({ id: i.id, date: new Date(i.created * 1000).toISOString(), amount: money(i.status === "paid" ? i.amount_paid : i.amount_due, i.currency), status: i.status, url: i.hosted_invoice_url, pdf: i.invoice_pdf })),
+  };
 }
 
 /** Verify a Stripe webhook (Stripe-Signature: t=…,v1=…) against the raw body; 5-minute tolerance. */

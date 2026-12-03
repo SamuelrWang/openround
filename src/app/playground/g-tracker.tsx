@@ -1,4 +1,5 @@
 import { Briefcase, ExternalLink, Globe, Inbox } from "lucide-react";
+import { CancelControl, PaymentForm } from "@/design/billing";
 import { byRank, getCategories, getInvestor, getInvestorProfiles, getPeople, latestRounds, getPerson, getStartup, getStartups, startupsIn, summarize } from "@/data";
 import { SearchBox } from "@/design/search";
 import { ConnectCard, CopyCode } from "@/design/connect";
@@ -87,6 +88,18 @@ export async function Tracker() {
         <form action="#" method="post">
           <Button submit variant="primary">Allow</Button>
         </form>
+      </Specimen>
+      <Specimen name="Billing · upgrade and card buttons (open the Stripe Payment Element on click; need sign-in)">
+        <Row gap={2} wrap>
+          <PaymentForm mode="subscribe" publishableKey={process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY ?? ""} priceLabel="$3.99/month" />
+          <PaymentForm mode="card" publishableKey={process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY ?? ""} priceLabel="$3.99/month" />
+        </Row>
+      </Specimen>
+      <Specimen name="Billing · cancel with confirm, and resume">
+        <Row gap={4} wrap>
+          <CancelControl cancelAtEnd={false} endLabel="Jan 3, 2027" />
+          <CancelControl cancelAtEnd endLabel="Jan 3, 2027" />
+        </Row>
       </Specimen>
       <Specimen name="NeedsInfo · core facts missing (complete pages render nothing)">
         <Row gap={2}>

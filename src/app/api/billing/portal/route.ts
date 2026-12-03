@@ -1,15 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { billingReady, openSession, portalUrl, SESSION_COOKIE } from "@/paywall/server";
 
-/** GET: Stripe's billing portal (cancel, card, invoices) for the signed-in subscriber. */
-export async function GET(req: NextRequest) {
-  const user = openSession(req.cookies.get(SESSION_COOKIE)?.value);
-  if (!user || !billingReady()) return NextResponse.redirect(new URL("/profile", req.url));
-  try {
-    const url = await portalUrl(user.id);
-    return NextResponse.redirect(url ?? new URL("/profile", req.url), 303);
-  } catch (e) {
-    console.error(e);
-    return NextResponse.redirect(new URL("/profile?error=billing", req.url));
-  }
+/** Old link: billing lives on our own page now. */
+export function GET(req: NextRequest) {
+  return NextResponse.redirect(new URL("/billing", req.url));
 }

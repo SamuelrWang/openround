@@ -1,12 +1,11 @@
 import { KeyRound, ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
 import { cookies, headers } from "next/headers";
-import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { Card, CardHead } from "@/design/ui-page";
 import { Button, EmptyState, Page, Row, Skeleton } from "@/design/ui";
-import { checkAuthorize, withParams } from "@/paywall/oauth";
-import { accountsReady, FREE_LABEL, openSession, PRICE_LABEL, SESSION_COOKIE } from "@/paywall/server";
+import { checkAuthorize, requestOrigin, withParams } from "@/paywall/oauth";
+import { accountsReady, FREE_LABEL, openSession, SESSION_COOKIE } from "@/paywall/server";
 
 export const metadata: Metadata = { title: "Connect an app", robots: { index: false } };
 
@@ -30,12 +29,10 @@ export default function AuthorizePage({ searchParams }: { searchParams: Q }) {
 async function Consent({ searchParams }: { searchParams: Q }) {
   const raw = await searchParams;
   const q = Object.fromEntries(Object.entries(raw).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v])) as Record<string, string | undefined>;
-  const h = await headers();
-  const origin = `${h.get("x-forwarded-proto") ?? "http"}://${h.get("x-forwarded-host") ?? h.get("host")}`;
+  const origin = requestOrigin(await headers());
   if (!accountsReady()) return <EmptyState icon={KeyRound} title="Accounts are not open yet" sub="Try again later." />;
 
   const r = checkAuthorize(q, origin);
-  if (!r.ok && r.redirect) redirect(r.to);
   if (!r.ok) return <EmptyState icon={KeyRound} title="Can't connect this app" sub={r.message} />;
 
   const { client, redirect_uri, state } = r.req;
@@ -49,7 +46,7 @@ async function Consent({ searchParams }: { searchParams: Q }) {
   if (!user)
     return (
       <Card>
-        <CardHead title={`Sign in to connect ${client.n}`} sub={`${FREE_LABEL}, or unlimited for ${PRICE_LABEL}`} />
+        <CardHead title={`Sign in to connect ${client.n}`} sub={`Sends access to ${host} · ${FREE_LABEL}`} />
         <Row gap={2} wrap>
           <Button plain variant="primary" href={`/api/auth/login?provider=github&next=${encodeURIComponent(here)}`}>Continue with GitHub</Button>
           <Button plain href={`/api/auth/login?provider=google&next=${encodeURIComponent(here)}`}>Continue with Google</Button>
@@ -59,7 +56,7 @@ async function Consent({ searchParams }: { searchParams: Q }) {
 
   return (
     <Card>
-      <CardHead title={`Connect ${client.n} to Openround`} sub={`${user.email || "Your account"} · MCP access, returns to ${host}`} />
+      <CardHead title={`Give ${host} access to Openround`} sub={`Calls itself “${client.n}” · ${user.email || "your account"} · uses your MCP calls`} />
       <form action="/oauth/approve" method="post">
         {Object.entries(q).map(([k, v]) => (v == null ? null : <input key={k} type="hidden" name={k} value={v} />))}
         <Row gap={2} wrap>

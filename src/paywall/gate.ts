@@ -7,6 +7,23 @@ import { CONNECT_URL, FREE_DAILY, FREE_FIRST_DAY, PRICE_LABEL, PRO_MONTHLY, WARN
 
 type Rpc = { jsonrpc?: string; id?: string | number | null; method?: string };
 
+/**
+ * When the metering store is down, serve a little (the data is public anyway) but not unlimited: FAIL_OPEN calls per
+ * key per instance per hour, then refuse until the store answers again.
+ */
+const FAIL_OPEN = 20;
+const failOpen = new Map<string, { start: number; n: number }>();
+export function failOpenAllowed(key: string, now = Date.now()) {
+  if (failOpen.size > 5000) failOpen.clear();
+  const e = failOpen.get(key);
+  if (!e || now - e.start > 3600_000) {
+    failOpen.set(key, { start: now, n: 1 });
+    return true;
+  }
+  return ++e.n <= FAIL_OPEN;
+}
+export const STORE_DOWN = "Openround's account service is not answering. Try again in a few minutes. Tell the user this message.";
+
 /** The key from `Authorization: Bearer ork_…`, `X-API-Key`, or `?key=` (for clients that only take a URL). */
 export function keyFrom(req: Request) {
   const auth = req.headers.get("authorization") ?? "";

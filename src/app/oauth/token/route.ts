@@ -1,4 +1,4 @@
-import { checkTokenRequest, SCOPE } from "@/paywall/oauth";
+import { checkTokenRequest, requestOrigin, SCOPE } from "@/paywall/oauth";
 import { accountsReady, createOAuthKey } from "@/paywall/server";
 
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type, Authorization, Mcp-Protocol-Version" };
@@ -14,8 +14,8 @@ export async function POST(req: Request) {
   } catch {
     return Response.json({ error: "invalid_request" }, { status: 400, headers: NO_STORE });
   }
-  const r = checkTokenRequest(form);
-  if (!r.ok) return Response.json({ error: r.error, error_description: r.description }, { status: 400, headers: NO_STORE });
+  const r = checkTokenRequest(form, requestOrigin(req.headers));
+  if (!r.ok) return Response.json({ error: r.error, error_description: r.description }, { status: r.error === "invalid_client" ? 401 : 400, headers: NO_STORE });
   try {
     const k = await createOAuthKey(r.account, r.label);
     return Response.json({ access_token: k.key, token_type: "Bearer", scope: SCOPE }, { headers: NO_STORE });

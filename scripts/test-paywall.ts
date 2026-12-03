@@ -69,6 +69,19 @@ test("reset times read as hours and minutes", () => {
   assert.equal(gate.untilText("2026-12-01T19:00:00Z", now), "in 1m", "past resets never read as negative");
 });
 
+test("sign-in return path stays on this site", () => {
+  assert.equal(server.safeNext("/oauth/authorize?a=1"), "/oauth/authorize?a=1");
+  for (const bad of ["//evil.com", "/\t/evil.com", "/\n/evil.com", "/\\evil.com", "https://evil.com", "", null]) assert.equal(server.safeNext(bad), null, String(bad));
+});
+
+test("metering store down: a small budget per key, then refuse", () => {
+  const now = Date.now();
+  let ok = 0;
+  for (let i = 0; i < 30; i++) if (gate.failOpenAllowed("ork_budget", now)) ok++;
+  assert.equal(ok, 20);
+  assert.ok(gate.failOpenAllowed("ork_budget", now + 3600_001), "resets after an hour");
+});
+
 test("Stripe webhook signatures: valid, tampered, stale", () => {
   const secret = "whsec_test";
   const raw = JSON.stringify({ type: "x" });
@@ -146,7 +159,7 @@ test("OAuth: authorize → code → token with PKCE; tampering fails", () => {
   const bad1 = oauth.checkAuthorize({ ...q, redirect_uri: "https://evil.test/cb" }, origin);
   assert.ok(!bad1.ok && !bad1.redirect, "unregistered redirect: shown on the page, never redirected to");
   const bad2 = oauth.checkAuthorize({ ...q, code_challenge_method: "plain" }, origin);
-  assert.ok(!bad2.ok && bad2.redirect && bad2.to.includes("error=invalid_request") && bad2.to.includes("state=s1"));
+  assert.ok(!bad2.ok && !bad2.redirect && /PKCE/.test(bad2.message), "bad request: shown on the page, never redirected (no open redirect)");
   assert.ok(!oauth.checkAuthorize({ ...q, client_id: client_id + "x" }, origin).ok, "forged client id");
   assert.ok(!oauth.checkAuthorize({ ...q, resource: "https://other.test/api/mcp" }, origin).ok);
   // Token exchange.

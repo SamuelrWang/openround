@@ -18,6 +18,13 @@ const CODE_TTL = 300;
 
 export const mcpResource = (origin: string) => `${origin}/api/mcp`;
 
+/** This site's origin as the browser sees it (consent page and approve must agree). */
+export function requestOrigin(h: Headers) {
+  const host = h.get("x-forwarded-host") ?? h.get("host") ?? "localhost";
+  const proto = h.get("x-forwarded-proto") ?? (/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host) ? "http" : "https");
+  return `${proto.split(",")[0]}://${host.split(",")[0]}`;
+}
+
 export function resourceMetadata(origin: string) {
   return { resource: mcpResource(origin), authorization_servers: [origin], bearer_methods_supported: ["header"], scopes_supported: [SCOPE], resource_name: "Openround", resource_documentation: `${origin}/profile` };
 }
@@ -34,6 +41,7 @@ export function serverMetadata(origin: string) {
     token_endpoint_auth_methods_supported: ["none"],
     scopes_supported: [SCOPE],
     service_documentation: `${origin}/profile`,
+    authorization_response_iss_parameter_supported: true,
   };
 }
 
@@ -96,15 +104,15 @@ export const clientLabel = (clientId: string, c: Client) => `${c.n} · ${createH
 export type AuthorizeRequest = { client_id: string; client: Client; redirect_uri: string; state: string | null; code_challenge: string; resource: string | null };
 
 /**
- * Checks an authorization request. `redirect: false` errors must be shown on the page (the redirect URI is not
- * trusted yet); `redirect: true` errors go back to the client.
+ * Checks an authorization request. Errors are shown on the page, never redirected: registration is open, so a
+ * redirect before the user's consent would make this site an open redirector (RFC 9700 §4.11.2).
  */
-export function checkAuthorize(q: Record<string, string | undefined>, origin: string): { ok: true; req: AuthorizeRequest } | { ok: false; redirect: false; message: string } | { ok: false; redirect: true; to: string } {
+export function checkAuthorize(q: Record<string, string | undefined>, origin: string): { ok: true; req: AuthorizeRequest } | { ok: false; redirect: false; message: string } {
   const client = readClient(q.client_id);
   if (!client || !q.client_id) return { ok: false, redirect: false, message: "This app is not registered with Openround. Reconnect it from the app." };
   const redirect_uri = q.redirect_uri ?? (client.r.length === 1 ? client.r[0] : "");
   if (!redirect_uri || !client.r.some((r) => redirectMatches(r, redirect_uri))) return { ok: false, redirect: false, message: "The app sent a return address it did not register." };
-  const back = (error: string, description: string) => ({ ok: false as const, redirect: true as const, to: withParams(redirect_uri, { error, error_description: description, state: q.state ?? null, iss: origin }) });
+  const back = (_error: string, description: string) => ({ ok: false as const, redirect: false as const, message: `The app sent a bad sign-in request: ${description}` });
   if (q.response_type !== "code") return back("unsupported_response_type", "Only response_type=code.");
   if (!q.code_challenge || q.code_challenge_method !== "S256") return back("invalid_request", "PKCE with code_challenge_method=S256 is required.");
   if (q.resource && q.resource.replace(/\/$/, "") !== mcpResource(origin)) return back("invalid_target", `Unknown resource; use ${mcpResource(origin)}.`);
@@ -117,13 +125,13 @@ export function withParams(uri: string, params: Record<string, string | null>) {
   return u.toString();
 }
 
-type Code = { a: string; c: string; r: string; ch: string };
-export const issueCode = (account: string, r: AuthorizeRequest) => seal("code", { a: account, c: r.client_id, r: r.redirect_uri, ch: r.code_challenge } satisfies Code, CODE_TTL);
+type Code = { a: string; c: string; r: string; ch: string; res: string | null };
+export const issueCode = (account: string, r: AuthorizeRequest) => seal("code", { a: account, c: r.client_id, r: r.redirect_uri, ch: r.code_challenge, res: r.resource } satisfies Code, CODE_TTL);
 
 const s256 = (verifier: string) => createHash("sha256").update(verifier).digest("base64url");
 
 /** Checks a token request (authorization_code grant). On success, the account to issue a key for and the client label. */
-export function checkTokenRequest(form: URLSearchParams): { ok: true; account: string; label: string } | { ok: false; error: string; description: string } {
+export function checkTokenRequest(form: URLSearchParams, origin?: string): { ok: true; account: string; label: string } | { ok: false; error: string; description: string } {
   const fail = (error: string, description: string) => ({ ok: false as const, error, description });
   if (form.get("grant_type") !== "authorization_code") return fail("unsupported_grant_type", "Only authorization_code.");
   const code = unseal<Code>("code", form.get("code"));
@@ -134,6 +142,8 @@ export function checkTokenRequest(form: URLSearchParams): { ok: true; account: s
   if (!client) return fail("invalid_client", "Unknown client.");
   const redirect = form.get("redirect_uri");
   if (redirect && redirect !== code.r) return fail("invalid_grant", "redirect_uri does not match the authorization request.");
+  const resource = form.get("resource")?.replace(/\/$/, "");
+  if (resource && (resource !== (code.res ?? resource) || (origin && resource !== mcpResource(origin)))) return fail("invalid_target", "Unknown resource.");
   const verifier = form.get("code_verifier") ?? "";
   if (!/^[A-Za-z0-9._~-]{43,128}$/.test(verifier) || s256(verifier) !== code.ch) return fail("invalid_grant", "PKCE verification failed.");
   return { ok: true, account: code.a, label: clientLabel(clientId, client) };

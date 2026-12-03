@@ -1,6 +1,6 @@
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { createServer } from "@/mcp/tools";
-import { blockedResult, blockMessage, keyFrom, lowNote, toolCalls, withNote } from "@/paywall/gate";
+import { blockedResult, blockMessage, failOpenAllowed, keyFrom, lowNote, STORE_DOWN, toolCalls, withNote } from "@/paywall/gate";
 import { challenge } from "@/paywall/oauth";
 import { meter, paywallOn, type Meter } from "@/paywall/server";
 
@@ -70,8 +70,9 @@ export async function POST(req: Request) {
       try {
         m = await meter(key);
       } catch (e) {
-        // Billing store unreachable: serve the call (the data is public anyway) rather than fail the user.
+        // Metering store unreachable: serve a small budget per key (the data is public anyway), then refuse.
         console.error(e);
+        if (!failOpenAllowed(key)) return Response.json(blockedResult(calls[0].id, STORE_DOWN), { headers: CORS });
       }
       if (m?.status === "invalid") return unauthorized(req, blockMessage(key, m)!, true);
       const blocked = blockMessage(key, m);
