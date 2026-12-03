@@ -31,8 +31,8 @@ export function untilText(iso: string, now = Date.now()) {
 }
 
 export const MESSAGES = {
-  missing: `Openround needs a key. Sign in at ${CONNECT_URL} (free: ${FREE_FIRST_DAY} calls on day one, then ${FREE_DAILY} a day; ${PRICE_LABEL} for unlimited) and add the key to this MCP server's config as the header "Authorization: Bearer <key>". ${tell}`,
-  invalid: `This Openround key is not valid: it was replaced or mistyped. Get the current key at ${CONNECT_URL}. ${tell}`,
+  missing: `Openround needs sign-in. Your MCP client should open a browser to sign in with GitHub or Google (free: ${FREE_FIRST_DAY} calls on day one, then ${FREE_DAILY} a day; ${PRICE_LABEL} for unlimited). If it does not, get a key at ${CONNECT_URL} and send it as the header "Authorization: Bearer <key>". ${tell}`,
+  invalid: `This Openround key is not valid: it was replaced, disconnected or mistyped. Reconnect the app (it signs in again) or get the current key at ${CONNECT_URL}. ${tell}`,
   free_used: (limit: number, resets: string) =>
     `Today's ${limit} free Openround calls on this account are used; ${FREE_DAILY} more ${untilText(resets)}. For unlimited calls now, subscribe for ${PRICE_LABEL} at ${CONNECT_URL}. ${tell}`,
   // Only reachable if PRO_MONTHLY is set above 0 (today Pro is unlimited).

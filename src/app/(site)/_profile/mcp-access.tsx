@@ -1,8 +1,8 @@
-import { CreditCard, KeyRound, LogOut, Sparkles } from "lucide-react";
+import { CreditCard, KeyRound, LogOut, Plug, Sparkles } from "lucide-react";
 import { cookies } from "next/headers";
 import { AccountKey } from "@/design/account-key";
 import { untilText } from "@/paywall/gate";
-import { Card, CardHead } from "@/design/ui-page";
+import { Card, CardHead, List, ListRow } from "@/design/ui-page";
 import { Button, EmptyState, Pill, Row, Stack, Text } from "@/design/ui";
 import { accountsReady, accountStatus, billingReady, FREE_LABEL, openSession, PRICE_LABEL, SESSION_COOKIE, type AccountStatus } from "@/paywall/server";
 
@@ -39,6 +39,7 @@ export async function McpAccess({ searchParams }: { searchParams: Promise<Record
         {error && <Text size="small" tone="negative">{error}</Text>}
       </Card>
       <PlanCard st={st} subscribed={!!q.subscribed} />
+      {!!st?.apps?.length && <ConnectedApps apps={st.apps} />}
       <AccountKey prefix={st?.key_prefix ?? null} lastUsed={st?.key_last_used ?? null} />
     </Stack>
   );
@@ -82,6 +83,32 @@ function PlanCard({ st, subscribed }: { st: AccountStatus | null; subscribed: bo
       />
       {subscribed && <Text size="small" tone="muted">Payment received. Pro turns on within a minute; reload to see it.</Text>}
       <Text size="small" tone="muted">{FREE_LABEL}{billing ? ". Pro: unlimited." : ""}</Text>
+    </Card>
+  );
+}
+
+/** Apps that signed in through MCP OAuth (one key each). Disconnect revokes them all; the manual key keeps working. */
+function ConnectedApps({ apps }: { apps: NonNullable<AccountStatus["apps"]> }) {
+  return (
+    <Card flush>
+      <CardHead
+        pad
+        title="Connected apps"
+        sub={`${apps.length} signed in with MCP OAuth`}
+        end={
+          <form action="/api/account/apps" method="post">
+            <Button submit size="sm" icon={Plug}>Disconnect all</Button>
+          </form>
+        }
+      />
+      <List>
+        {apps.map((a) => (
+          <ListRow key={a.client} tight end={<Text size="small" tone="muted">{a.last_used ? `Used ${date(a.last_used)}` : "Not used yet"}</Text>}>
+            <Text>{a.client.split(" · ")[0]}</Text>
+            <Text size="small" tone="muted">Connected {date(a.connected)}</Text>
+          </ListRow>
+        ))}
+      </List>
     </Card>
   );
 }

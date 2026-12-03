@@ -83,6 +83,11 @@ export async function Tracker() {
           <Button plain href="#">Continue with Google</Button>
         </Row>
       </Specimen>
+      <Specimen name="Button submit · posts its form (OAuth consent: Allow)">
+        <form action="#" method="post">
+          <Button submit variant="primary">Allow</Button>
+        </form>
+      </Specimen>
       <Specimen name="NeedsInfo · core facts missing (complete pages render nothing)">
         <Row gap={2}>
           <NeedsInfo show />

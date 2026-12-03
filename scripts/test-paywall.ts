@@ -4,7 +4,7 @@
  * route with MCP_PAYWALL=on (blocked calls never reach the database: no key, or a malformed key).
  */
 import assert from "node:assert/strict";
-import { createHmac } from "node:crypto";
+import { createHash, createHmac } from "node:crypto";
 import { test } from "node:test";
 
 process.env.MCP_PAYWALL = "on";
@@ -15,6 +15,7 @@ process.env.PAYWALL_SESSION_SECRET = "test-secret";
 
 const gate = await import("../src/paywall/gate");
 const server = await import("../src/paywall/server");
+const oauth = await import("../src/paywall/oauth");
 const { mcpSnippets } = await import("../src/mcp/snippets");
 const { POST } = await import("../src/app/api/mcp/route");
 
@@ -38,7 +39,7 @@ test("only tools/call is metered", () => {
 });
 
 test("block messages: missing, invalid, used up, monthly limit; ok passes", () => {
-  assert.match(gate.blockMessage("", null)!, /needs a key/);
+  assert.match(gate.blockMessage("", null)!, /needs sign-in/);
   assert.match(gate.blockMessage("invalid", null)!, /not valid/);
   assert.match(gate.blockMessage("ork_x", { status: "invalid" })!, /not valid/);
   const soon = new Date(Date.now() + 3 * 3600e3 + 20 * 60e3 - 1000).toISOString();
@@ -101,18 +102,64 @@ test("setup snippets carry the key: header where supported, else ?key=", () => {
 const post = (body: unknown, headers: Record<string, string> = {}) =>
   POST(new Request("https://x.test/api/mcp", { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", ...headers }, body: JSON.stringify(body) }));
 
-test("route with the paywall on: handshake and tools/list open, tool calls need a key", async () => {
-  const init = await post({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "t", version: "0" } } });
-  assert.equal(init.status, 200);
-  const list = await post({ jsonrpc: "2.0", id: 2, method: "tools/list" });
-  const tools = (await list.json()) as { result: { tools: unknown[] } };
-  assert.ok(tools.result.tools.length > 5, "tools/list needs no key");
+test("route with the paywall on: no key or a foreign key = 401 that starts MCP OAuth", async () => {
+  const init = { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "t", version: "0" } } };
+  const none = await post(init);
+  assert.equal(none.status, 401, "even the handshake needs sign-in, so clients start OAuth");
+  assert.match(none.headers.get("www-authenticate") ?? "", /^Bearer resource_metadata="https:\/\/x\.test\/\.well-known\/oauth-protected-resource\/api\/mcp"/);
+  assert.match(((await none.json()) as { error: { message: string } }).error.message, /needs sign-in/);
+  const bad = await post(init, { authorization: "Bearer not-ours" });
+  assert.equal(bad.status, 401);
+  assert.match(bad.headers.get("www-authenticate") ?? "", /error="invalid_token"/);
   const call = { jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "list_categories", arguments: {} } };
-  const none = (await (await post(call)).json()) as { id: number; result: { isError: boolean; content: { text: string }[] } };
-  assert.equal(none.id, 3);
-  assert.ok(none.result.isError && /needs a key/.test(none.result.content[0].text), "no key: a readable tool error with the sign-up link");
-  const bad = (await (await post(call, { authorization: "Bearer not-ours" })).json()) as { result: { content: { text: string }[] } };
-  assert.match(bad.result.content[0].text, /not valid/);
-  const batch = await post([call, call]);
+  const batch = await post([call, call], { authorization: "Bearer ork_x" });
   assert.equal(batch.status, 400, "batched tool calls refused");
+});
+
+test("OAuth: metadata, registration, redirect rules", () => {
+  const as = oauth.serverMetadata("https://o.test");
+  assert.equal(as.token_endpoint, "https://o.test/oauth/token");
+  assert.deepEqual(as.code_challenge_methods_supported, ["S256"]);
+  assert.equal(oauth.resourceMetadata("https://o.test").resource, "https://o.test/api/mcp");
+  for (const ok of ["https://claude.ai/api/mcp/auth_callback", "http://localhost:33418/callback", "http://127.0.0.1/cb", "cursor://anysphere.cursor-mcp/oauth/callback"]) assert.ok(oauth.redirectAllowed(ok), ok);
+  for (const no of ["http://evil.test/cb", "javascript:alert(1)", "data:text/html,x", "https://a.test/cb#frag", "not a url"]) assert.ok(!oauth.redirectAllowed(no), no);
+  assert.ok(oauth.redirectMatches("http://localhost:1000/cb", "http://localhost:5555/cb"), "loopback port may change");
+  assert.ok(!oauth.redirectMatches("http://localhost/cb", "http://localhost/other"));
+  assert.ok(!oauth.redirectMatches("https://a.test/cb", "https://a.test/cb2"));
+  assert.ok(!oauth.register({ redirect_uris: ["http://evil.test/cb"] }).ok);
+  assert.ok(!oauth.register({}).ok);
+});
+
+test("OAuth: authorize → code → token with PKCE; tampering fails", () => {
+  const origin = "https://o.test";
+  const reg = oauth.register({ client_name: "Claude", redirect_uris: ["http://localhost:4000/callback"] });
+  assert.ok(reg.ok);
+  const client_id = String((reg as { body: Record<string, unknown> }).body.client_id);
+  const verifier = "v".repeat(50);
+  const code_challenge = createHash("sha256").update(verifier).digest("base64url");
+  const q = { client_id, redirect_uri: "http://localhost:4111/callback", response_type: "code", code_challenge, code_challenge_method: "S256", state: "s1", resource: "https://o.test/api/mcp" };
+  const a = oauth.checkAuthorize(q, origin);
+  assert.ok(a.ok);
+  const okReq = (a as { req: Parameters<typeof oauth.issueCode>[1] }).req;
+  assert.equal(okReq.client.n, "Claude");
+  // Bad cases.
+  const bad1 = oauth.checkAuthorize({ ...q, redirect_uri: "https://evil.test/cb" }, origin);
+  assert.ok(!bad1.ok && !bad1.redirect, "unregistered redirect: shown on the page, never redirected to");
+  const bad2 = oauth.checkAuthorize({ ...q, code_challenge_method: "plain" }, origin);
+  assert.ok(!bad2.ok && bad2.redirect && bad2.to.includes("error=invalid_request") && bad2.to.includes("state=s1"));
+  assert.ok(!oauth.checkAuthorize({ ...q, client_id: client_id + "x" }, origin).ok, "forged client id");
+  assert.ok(!oauth.checkAuthorize({ ...q, resource: "https://other.test/api/mcp" }, origin).ok);
+  // Token exchange.
+  const code = oauth.issueCode("acct-1", okReq);
+  const form = (o: Record<string, string>) => new URLSearchParams({ grant_type: "authorization_code", code, client_id, redirect_uri: okReq.redirect_uri, code_verifier: verifier, ...o });
+  const t = oauth.checkTokenRequest(form({}));
+  assert.ok(t.ok && t.account === "acct-1" && t.label.startsWith("Claude · "));
+  assert.ok(!oauth.checkTokenRequest(form({ code_verifier: "w".repeat(50) })).ok, "wrong PKCE verifier");
+  assert.ok(!oauth.checkTokenRequest(form({ redirect_uri: "http://localhost:9/other" })).ok, "redirect mismatch");
+  assert.ok(!oauth.checkTokenRequest(form({ code: code.slice(0, -2) + "xx" })).ok, "tampered code");
+  assert.ok(!oauth.checkTokenRequest(form({ grant_type: "client_credentials" })).ok);
+  const other = String((oauth.register({ client_name: "Other", redirect_uris: ["http://localhost/cb"] }) as unknown as { body: Record<string, unknown> }).body.client_id);
+  assert.ok(!oauth.checkTokenRequest(form({ client_id: other })).ok, "code issued to another client");
+  assert.equal(server.openSession(code), null, "a code is never a session");
+  assert.equal(server.openSession(client_id), null, "a client id is never a session");
 });

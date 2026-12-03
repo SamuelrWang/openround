@@ -74,6 +74,14 @@ export const meter = (key: string) => rpc<Meter>("mcp_meter", { p_hash: hashKey(
 
 export const upsertAccount = (id: string, email: string) => rpc<null>("mcp_account_upsert", { p_id: id, p_email: email });
 
+/** A key for one OAuth client (replaces that client's old key only; the manual key and other apps keep working). */
+export async function createOAuthKey(account: string, client: string) {
+  const k = newKey();
+  await rpc<null>("mcp_oauth_key_create", { p_account: account, p_hash: k.hash, p_prefix: k.prefix, p_client: client });
+  return k;
+}
+export const revokeOAuthKeys = (account: string) => rpc<number>("mcp_oauth_revoke_all", { p_account: account });
+
 /** A new key for the account (the old one stops working). The plain key is returned once and never stored. */
 export async function createKey(account: string) {
   const k = newKey();
@@ -100,6 +108,8 @@ export type AccountStatus = {
   cancel_at_period_end: boolean;
   key_prefix: string | null;
   key_last_used: string | null;
+  /** Apps connected through MCP OAuth (one key each). */
+  apps: { client: string; connected: string; last_used: string | null }[];
 };
 export const accountStatus = (id: string) => rpc<AccountStatus | null>("mcp_account_status", { p_account: id, p_first: FREE_FIRST_DAY, p_daily: FREE_DAILY });
 export const accountCustomer = (id: string) => rpc<string | null>("mcp_account_customer", { p_account: id });
@@ -112,10 +122,32 @@ export const syncSubscription = (customer: string, subscription: string, status:
 
 export const SESSION_COOKIE = "or_session";
 export const PKCE_COOKIE = "or_pkce";
+/** Where to land after sign-in (e.g. back to an OAuth consent). Same-site paths only. */
+export const NEXT_COOKIE = "or_next";
+export const safeNext = (p: string | null | undefined) => (p && p.startsWith("/") && !p.startsWith("//") && !p.includes("\\") && p.length < 4000 ? p : null);
 const SESSION_DAYS = 30;
 
 const sessionSecret = () => process.env.PAYWALL_SESSION_SECRET || createHash("sha256").update(`openround-session:${env().service}`).digest("hex");
 const sign = (body: string) => createHmac("sha256", sessionSecret()).update(body).digest("base64url");
+
+/** A signed, expiring token of kind `kind` (OAuth client ids and codes use it too; no table needed). */
+export function seal(kind: string, data: Record<string, unknown>, ttlSeconds: number) {
+  const body = Buffer.from(JSON.stringify({ ...data, k: kind, exp: Date.now() + ttlSeconds * 1000 })).toString("base64url");
+  return `${body}.${sign(body)}`;
+}
+export function unseal<T>(kind: string, token: string | null | undefined): T | null {
+  const [body, mac] = (token ?? "").split(".");
+  if (!body || !mac) return null;
+  const want = Buffer.from(sign(body));
+  const got = Buffer.from(mac);
+  if (want.length !== got.length || !timingSafeEqual(want, got)) return null;
+  try {
+    const d = JSON.parse(Buffer.from(body, "base64url").toString("utf8")) as T & { k: string; exp: number };
+    return d.k === kind && d.exp > Date.now() ? d : null;
+  } catch {
+    return null;
+  }
+}
 
 export function sealSession(user: { id: string; email: string }) {
   const body = Buffer.from(JSON.stringify({ id: user.id, email: user.email, exp: Date.now() + SESSION_DAYS * 864e5 })).toString("base64url");
@@ -129,8 +161,9 @@ export function openSession(value: string | undefined): { id: string; email: str
   const got = Buffer.from(mac);
   if (want.length !== got.length || !timingSafeEqual(want, got)) return null;
   try {
-    const s = JSON.parse(Buffer.from(body, "base64url").toString("utf8")) as { id: string; email: string; exp: number };
-    return s.exp > Date.now() ? { id: s.id, email: s.email } : null;
+    const s = JSON.parse(Buffer.from(body, "base64url").toString("utf8")) as { id: string; email: string; exp: number; k?: string };
+    // Tokens made by seal() carry a kind and are never sessions.
+    return s.exp > Date.now() && s.k === undefined && typeof s.id === "string" ? { id: s.id, email: s.email } : null;
   } catch {
     return null;
   }

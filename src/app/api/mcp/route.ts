@@ -1,13 +1,15 @@
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { createServer } from "@/mcp/tools";
 import { blockedResult, blockMessage, keyFrom, lowNote, toolCalls, withNote } from "@/paywall/gate";
+import { challenge } from "@/paywall/oauth";
 import { meter, paywallOn, type Meter } from "@/paywall/server";
 
 /**
  * The read-only MCP server: streamable HTTP, stateless (no sessions), JSON responses. A per-IP rate limit keeps
  * one client from hogging it. Tools live in src/mcp/tools.ts. With MCP_PAYWALL=on every tool call needs an
- * account key and is metered (src/paywall: 75 free calls on day one, then 25 a day, or unlimited with a subscription); handshakes and
- * tools/list stay open so clients can connect first.
+ * account key and is metered (src/paywall: 75 free calls on day one, then 25 a day, or unlimited with a subscription).
+ * Without a key every request answers 401 with WWW-Authenticate, so MCP clients start OAuth (src/paywall/oauth.ts:
+ * browser sign-in, the token is a key); a key that is revoked or unknown also answers 401 so the client signs in again.
  */
 
 /** Requests per IP per window. In memory, so per server instance: a soft guard, not a quota. */
@@ -34,11 +36,15 @@ const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type, Accept, Authorization, X-API-Key, Mcp-Session-Id, Mcp-Protocol-Version, Last-Event-ID",
-  "Access-Control-Expose-Headers": "Mcp-Session-Id, Mcp-Protocol-Version",
+  "Access-Control-Expose-Headers": "Mcp-Session-Id, Mcp-Protocol-Version, WWW-Authenticate",
 };
 
 const rpcError = (status: number, code: number, message: string, headers: Record<string, string> = {}) =>
   Response.json({ jsonrpc: "2.0", error: { code, message }, id: null }, { status, headers: { ...CORS, ...headers } });
+
+/** 401 that starts (or restarts) MCP OAuth in the client. */
+const unauthorized = (req: Request, message: string, invalid = false) =>
+  rpcError(401, -32001, message, { "WWW-Authenticate": challenge(new URL(req.url).origin, invalid ? "invalid_token" : undefined) });
 
 export async function POST(req: Request) {
   const wait = rateLimited(ipOf(req));
@@ -54,19 +60,20 @@ export async function POST(req: Request) {
     } catch {
       return rpcError(400, -32700, "Parse error");
     }
+    const key = keyFrom(req);
+    if (!key) return unauthorized(req, blockMessage("", null)!);
+    if (key === "invalid") return unauthorized(req, blockMessage("invalid", null)!, true);
     const calls = toolCalls(body);
     if (calls.length) {
       if (Array.isArray(body)) return rpcError(400, -32600, "Batched tool calls are not supported. Send one tools/call per request.");
-      const key = keyFrom(req);
       let m: Meter | null = null;
-      if (key && key !== "invalid") {
-        try {
-          m = await meter(key);
-        } catch (e) {
-          // Billing store unreachable: serve the call (the data is public anyway) rather than fail the user.
-          console.error(e);
-        }
+      try {
+        m = await meter(key);
+      } catch (e) {
+        // Billing store unreachable: serve the call (the data is public anyway) rather than fail the user.
+        console.error(e);
       }
+      if (m?.status === "invalid") return unauthorized(req, blockMessage(key, m)!, true);
       const blocked = blockMessage(key, m);
       if (blocked) return Response.json(blockedResult(calls[0].id, blocked), { headers: CORS });
       note = lowNote(m);
