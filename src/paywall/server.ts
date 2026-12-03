@@ -1,6 +1,6 @@
 /**
  * MCP paywall, server side: accounts, API keys and call metering in the `openround` Supabase project, sign-in
- * through Supabase Auth (GitHub / Google, PKCE), and the $7/month subscription through Stripe. Plain fetch, no
+ * through Supabase Auth (GitHub / Google, PKCE), and the $3.99/month subscription through Stripe. Plain fetch, no
  * SDKs. Tables sit in the unexposed `paywall` schema; only the service role may call the functions that touch
  * them (migration `mcp_paywall`).
  *
@@ -23,7 +23,7 @@ export const FREE_LABEL = `${FREE_FIRST_DAY} free MCP calls on day one, then ${F
 export const PRO_MONTHLY = 0;
 /** Answers start saying how many of today's free calls are left from here down. */
 export const WARN_AT = 5;
-export const PRICE_LABEL = "$7/month";
+export const PRICE_LABEL = "$3.99/month";
 /** Where accounts, keys and billing live: the profile page. */
 export const CONNECT_URL = `${SITE_URL}/profile`;
 
