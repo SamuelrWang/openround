@@ -10,7 +10,7 @@ import { getMockProfile, ME } from "../_profile/mock-profile";
 import { McpAccess } from "../_profile/mcp-access";
 import { ProfileBody, ProfileHead } from "../_profile/public-profile";
 
-export const metadata: Metadata = { title: "Profile" };
+export const metadata: Metadata = { title: "Profile", description: "Your saved startups, investors and roles, and access to the Openround MCP server for your agent." };
 
 /**
  * Your profile: the public half exactly as visitors see it (MOCK person, dev only: SAMPLE_PROFILES), then your saved

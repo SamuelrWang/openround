@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import b from "./base.module.css";
 import s from "./surfaces.module.css";
 import { day } from "./dates";
+import { money } from "./money";
 import { PagedList, StarToggle } from "./interactive";
 import { Barcode, Figure, LineChart, Meter, Sparkline } from "./ui-data";
 import { Card, CardHead, List, ListRow, ValueCol } from "./ui-page";
@@ -27,13 +28,7 @@ export interface Company {
   watched?: boolean;
 }
 
-const fmt1 = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 1 });
-/** $M in, "$20K" / "$4.5M" / "$1.2B" out; the unit is picked on the rounded value. */
-export function money(m: number) {
-  if (Number(m.toFixed(1)) >= 1000) return `$${fmt1(m / 1000)}B`;
-  const k = Math.round(m * 1000);
-  return m > 0 && k < 1000 ? `$${k}K` : `$${fmt1(m)}M`;
-}
+export { money } from "./money";
 
 /** Identity, stage, the number that matters (total raised), trend, who backs it. Whole card opens the profile. */
 export function CompanyCard({ c }: { c: Company }) {
@@ -187,7 +182,7 @@ export function Compare({ companies, metrics }: { companies: Pick<Company, "name
 export { day, month } from "./dates";
 
 /** A category at a glance: what it is, capital, stage mix, who leads it. Opens the category. */
-export function CategoryCard({ name, label, href, count, tracked, raised, mix, top }: { name: string; label: string; href: string; count: number; tracked?: number; raised: number; mix: { early: number; growth: number; late: number }; top: { name: string; hue: Hue; logo?: string | null }[] }) {
+export function CategoryCard({ name, label, href, count, raised, mix, top }: { name: string; label: string; href: string; count: number; raised: number; mix: { early: number; growth: number; late: number }; top: { name: string; hue: Hue; logo?: string | null }[] }) {
   return (
     <Card size="sm" href={href}>
       <div className={b.between}>
@@ -197,7 +192,7 @@ export function CategoryCard({ name, label, href, count, tracked, raised, mix, t
         </div>
         <AvatarStack people={top} max={3} square />
       </div>
-      <Figure value={money(raised)} label={tracked !== undefined ? `Raised · ${tracked} tracked of ${count.toLocaleString("en-US")}` : `Raised across ${count} ${count === 1 ? "startup" : "startups"}`} size="lead" />
+      <Figure value={money(raised)} label={`Raised across ${count.toLocaleString("en-US")} ${count === 1 ? "startup" : "startups"}`} size="lead" />
       <div className={cx(b.stack, b.g2)}>
         <Meter parts={[{ label: "Early", value: mix.early, tone: "well" }, { label: "Growth", value: mix.growth, tone: "ink" }, { label: "Late", value: mix.late, tone: "accent" }]} />
         <Text size="micro" tone="muted">{`${mix.early} early · ${mix.growth} growth · ${mix.late} late`}</Text>
@@ -327,6 +322,8 @@ export function FundingTimeline({ rounds }: { rounds: TimelineRound[] }) {
 }
 
 
+const ARTICLE_TYPE: Record<string, string> = { news: "News", press: "Press", podcast: "Podcast", feature: "Feature", video: "Video" };
+
 /** Articles, newest first, in a fixed-height list paged in place. Media rows carry their type. */
 export function ArticleList({ items, showType, pageSize = 6 }: { items: { headline: string; url: string; outlet: string; date: string; type?: string }[]; showType?: boolean; pageSize?: number }) {
   return (
@@ -342,7 +339,7 @@ export function ArticleList({ items, showType, pageSize = 6 }: { items: { headli
             </div>
           </div>
           <div className={s.end}>
-            {showType && a.type && <Pill tone={a.type === "press" ? "well" : "outline"}>{a.type}</Pill>}
+            {showType && a.type && <Pill tone={a.type === "press" ? "well" : "outline"}>{ARTICLE_TYPE[a.type] ?? a.type[0].toUpperCase() + a.type.slice(1)}</Pill>}
             <ArrowUpRight className={cx(b.iconSm, b.toneText2)} />
           </div>
         </a>
@@ -352,23 +349,22 @@ export function ArticleList({ items, showType, pageSize = 6 }: { items: { headli
 }
 
 /**
- * A page's edit history from git: the latest changes (what, when, by whom), each opening its commit on GitHub,
- * and a link to the full history. Renders nothing without changes.
+ * A page's History card: when it last changed and the full history on GitHub, in one line. Community
+ * contributions (`by`) are listed under it with the contributor's face, "@login" and a Contributor pill, each
+ * opening their profile; maintainers' commits are not listed.
  */
-/**
- * A page's History card. A change with `by` is a community contribution: it shows the contributor's face (their
- * GitHub avatar, or a monogram), "@login" and a Contributor pill, and opens their profile instead of the commit.
- */
-export function ChangeLog({ changes, total, fullUrl }: { changes: { sha: string; date: string; author: string; subject: string; url: string; by?: string; avatar?: string }[]; total: number; fullUrl: string }) {
+export function ChangeLog({ changes, fullUrl }: { changes: { sha: string; date: string; author: string; subject: string; url: string; by?: string; avatar?: string }[]; fullUrl: string }) {
   if (!changes.length) return null;
+  const latest = changes.reduce((a, c) => (c.date > a ? c.date : a), "");
+  const credited = changes.filter((c) => c.by).slice(0, 5);
   return (
     <Card size="sm">
-      <CardHead title="History" sub={`${total} ${total === 1 ? "change" : "changes"}`} />
-      <List>
-        {changes.slice(0, 5).map((c) =>
-          c.by ? (
+      <CardHead title="History" sub={`Updated ${day(latest)}`} end={<Button href={fullUrl} size="sm" variant="ghost" iconEnd={ArrowUpRight}>GitHub</Button>} />
+      {credited.length > 0 && (
+        <List>
+          {credited.map((c) => (
             <Link key={c.sha + c.url} href={c.url} className={cx(s.listRow, s.listRowTight)}>
-              <Logo name={c.by} hue="well" size="sm" face src={c.avatar} />
+              <Logo name={c.by!} hue="well" size="sm" face src={c.avatar} />
               <div className={b.grow}>
                 <div className={b.stack}>
                   <Text size="small" weight="medium" truncate>{c.subject}</Text>
@@ -377,20 +373,9 @@ export function ChangeLog({ changes, total, fullUrl }: { changes: { sha: string;
               </div>
               <Pill tone="tint">Contributor</Pill>
             </Link>
-          ) : (
-            <a key={c.sha + c.url} href={c.url} target="_blank" rel="noreferrer" className={cx(s.listRow, s.listRowTight)}>
-              <div className={b.grow}>
-                <div className={b.stack}>
-                  <Text size="small" weight="medium" truncate>{c.subject}</Text>
-                  <Text size="micro" tone="muted" truncate>{`${day(c.date)} · ${c.author}`}</Text>
-                </div>
-              </div>
-              <ArrowUpRight className={cx(b.iconSm, b.toneText2)} />
-            </a>
-          ),
-        )}
-      </List>
-      <Button href={fullUrl} size="sm" variant="ghost" iconEnd={ArrowUpRight}>Full history on GitHub</Button>
+          ))}
+        </List>
+      )}
     </Card>
   );
 }

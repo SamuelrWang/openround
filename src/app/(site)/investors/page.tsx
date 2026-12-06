@@ -8,7 +8,7 @@ import { money, month, RoundTile } from "@/design/ui-blocks";
 import { Card, PageHead, PageLoading, SectionHead } from "@/design/ui-page";
 import { Grid, Page, Stack } from "@/design/ui";
 
-export const metadata: Metadata = { title: "Investors" };
+export const metadata: Metadata = { title: "Investors", description: "Venture funds, corporate investors, accelerators and angels behind venture-backed startups: what each one backs, leads and exits, from sourced funding rounds." };
 
 /** Latest rounds up top (who just raised, and who led), then every firm. Explorer filters live in the URL, so it reads it inside Suspense and the page shell stays static. */
 export default async function InvestorsIndex() {

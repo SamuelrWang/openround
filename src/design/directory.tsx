@@ -10,7 +10,7 @@
 import { useCallback, useMemo, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import { SearchX } from "lucide-react";
-import { DataTable, FilterField, Segmented, sortRows, ToggleChips, type Column } from "./interactive";
+import { DataTable, FilterField, Segmented, sortRows, ToggleChips, type Column, type Sort } from "./interactive";
 import { Pager, RowsState, useFullRows, useListState } from "./list-state";
 import s from "./surfaces.module.css";
 import { Button, cx, EmptyState, Identity, Text, type Hue } from "./ui";
@@ -50,7 +50,7 @@ export interface PersonRow {
   deals: number;
 }
 
-function Paged<R extends { id: string }>({ label, columns, rows, total, state, rowHref, noun, onClear, pending }: { label: string; columns: Column<R>[]; rows: R[]; /** Rows in all, when `rows` is only the first page of the default view. */ total?: number; state: ReturnType<typeof useListState>; rowHref: (r: R) => string; noun: string; onClear: () => void; /** Shown instead of rows while every row loads. */ pending?: ReactNode }) {
+function Paged<R extends { id: string }>({ label, columns, rows, rank, total, state, rowHref, noun, onClear, pending }: { label: string; columns: Column<R>[]; rows: R[]; /** The order `rows` arrive in, marked on its column until the reader picks a sort. */ rank: NonNullable<Sort>; /** Rows in all, when `rows` is only the first page of the default view. */ total?: number; state: ReturnType<typeof useListState>; rowHref: (r: R) => string; noun: string; onClear: () => void; /** Shown instead of rows while every row loads. */ pending?: ReactNode }) {
   const { sort, setSort, size, setSize, page, setPage } = state;
   const sorted = useMemo(() => sortRows(rows, columns, sort), [rows, columns, sort]);
   const all = total ?? sorted.length;
@@ -64,7 +64,7 @@ function Paged<R extends { id: string }>({ label, columns, rows, total, state, r
       rows={pending ? [] : sorted.slice((current - 1) * per, current * per)}
       free
       manual
-      sort={sort}
+      sort={sort ?? rank}
       onSort={(v) => {
         setSort(v);
         setPage(1);
@@ -154,12 +154,13 @@ export function InvestorExplorer({ first, total, src, sectors, categories, label
           options={categories.filter((c) => sectorCounts.get(c.slug) || sector.includes(c.slug)).sort((a, c) => (sectorCounts.get(c.slug) ?? 0) - (sectorCounts.get(a.slug) ?? 0)).map((c) => ({ value: c.slug, label: c.name, count: sectorCounts.get(c.slug) ?? 0 }))}
         />
       </div>
-      <Paged label={label} columns={columns} rows={filtered} total={full.rows ? undefined : total} pending={!plain && !full.rows ? <RowsState failed={full.failed} retry={full.retry} noun="investors" /> : undefined} state={state} rowHref={(r) => r.href} noun="investors" onClear={clear} />
+      <Paged label={label} columns={columns} rows={filtered} rank={sector.length ? { key: "backs", dir: "desc" } : { key: "rounds", dir: "desc" }} total={full.rows ? undefined : total} pending={!plain && !full.rows ? <RowsState failed={full.failed} retry={full.retry} noun="investors" /> : undefined} state={state} rowHref={(r) => r.href} noun="investors" onClear={clear} />
     </>
   );
 }
 
 export const PERSON_ROLES = ["All", "Founders", "Investors", "Operators"] as const;
+const byStartups = (role: (typeof PERSON_ROLES)[number]) => role === "Founders" || role === "Operators";
 const PERSON_COLUMNS: Column<PersonRow>[] = [
   { key: "name", label: "Person", sort: (r) => r.name, render: (r) => <Identity name={r.name} hue={r.hue} sub={r.headline || undefined} size="sm" href={r.href} face /> },
   { key: "companies", label: "Startups", numeric: true, strong: true, sort: (r) => r.companies, render: (r) => count(r.companies) },
@@ -179,8 +180,8 @@ export function PeopleExplorer({ first, total, src, label }: { first: PersonRow[
     const w = words(q);
     const has = (r: PersonRow) => role === "All" || (role === "Founders" ? r.founder : role === "Investors" ? r.investor : r.operator);
     const out = rows.filter((r) => has(r) && w.every((x) => `${r.name} ${r.headline}`.toLowerCase().includes(x)));
-    // Rows arrive ranked by startups + investments; a role re-ranks by its own number.
-    return role === "Investors" ? out.sort((a, c) => c.deals - a.deals) : role === "Founders" || role === "Operators" ? out.sort((a, c) => c.companies - a.companies) : out;
+    // Rows arrive ranked by investments; founders and operators re-rank by startups.
+    return byStartups(role) ? out.sort((a, c) => c.companies - a.companies || c.deals - a.deals) : out;
   }, [rows, q, role]);
   const clear = () => {
     setQ("");
@@ -193,7 +194,7 @@ export function PeopleExplorer({ first, total, src, label }: { first: PersonRow[
         <Segmented label="Role" options={PERSON_ROLES} value={role} onChange={(v) => { setRole(v); setPage(1); }} />
         <FilterField value={q} onChange={(v) => { setQ(v); setPage(1); }} placeholder={`Search ${total.toLocaleString("en-US")} people`} />
       </div>
-      <Paged label={label} columns={PERSON_COLUMNS} rows={filtered} total={full.rows ? undefined : total} pending={!plain && !full.rows ? <RowsState failed={full.failed} retry={full.retry} noun="people" /> : undefined} state={state} rowHref={(r) => r.href} noun="people" onClear={clear} />
+      <Paged label={label} columns={PERSON_COLUMNS} rows={filtered} rank={byStartups(role) ? { key: "companies", dir: "desc" } : { key: "deals", dir: "desc" }} total={full.rows ? undefined : total} pending={!plain && !full.rows ? <RowsState failed={full.failed} retry={full.retry} noun="people" /> : undefined} state={state} rowHref={(r) => r.href} noun="people" onClear={clear} />
     </>
   );
 }

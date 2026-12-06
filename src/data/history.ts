@@ -30,6 +30,16 @@ function load(): Raw | null {
   return cache.raw;
 }
 
+let newest: { raw: Raw; date: string } | null = null;
+
+/** The newest change to any data file (YYYY-MM-DD; changes are stored newest first), or "" without history. */
+export function lastDataChange(): string {
+  const raw = load();
+  if (!raw) return "";
+  if (newest?.raw !== raw) newest = { raw, date: Object.values(raw.files).reduce((a, f) => ((f.changes[0]?.date ?? "") > a ? f.changes[0].date : a), "") };
+  return newest.date;
+}
+
 /** `path` is repo-relative, e.g. data/startups/modal.yaml. */
 export function historyOf(path: string): { changes: Change[]; total: number; fullUrl: string } | null {
   const f = load()?.files[path];

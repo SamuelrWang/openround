@@ -394,11 +394,11 @@ export async function searchIndex(part: "core" | "people" | "all" = "all"): Prom
     else items.push({ type: "startup", title: s.name, sub: s.oneLiner, href: `/s/${s.slug}`, terms: [s.name, s.oneLiner, s.category.name, ...s.tags].join(" ").toLowerCase(), hue: s.hue, logo: s.logo ?? undefined });
   }
   const listed = (s: Startup) => s.tier === "tracked" && s.status === "active";
-  const counts = new Map(d.categories.map((c) => [c.slug, d.startups.filter((s) => s.category.slug === c.slug && listed(s)).length]));
-  for (const c of d.categories) items.push({ type: "category", title: c.name, sub: `${counts.get(c.slug)} tracked · ${c.label}`, href: `/c/${c.slug}`, terms: [c.name, c.label].join(" ").toLowerCase() });
+  const counts = new Map(d.categories.map((c) => [c.slug, d.startups.filter((s) => s.category.slug === c.slug && s.status === "active").length]));
+  for (const c of d.categories) items.push({ type: "category", title: c.name, sub: `${(counts.get(c.slug) ?? 0).toLocaleString("en-US")} startups · ${c.label}`, href: `/c/${c.slug}`, terms: [c.name, c.label].join(" ").toLowerCase() });
   for (const i of d.investorProfiles) {
     const backed = new Set(i.deals.filter((x) => listed(x.startup)).map((x) => x.startup.slug)).size;
-    items.push({ type: "investor", title: i.investor.name, sub: `${INVESTOR_LABEL[i.type]}${backed ? ` · ${backed} tracked` : ""}`, href: i.investor.href, terms: i.investor.name.toLowerCase(), hue: i.investor.hue, logo: i.investor.logo ?? undefined });
+    items.push({ type: "investor", title: i.investor.name, sub: [kindLabel(i.type), backed && `${backed} ${backed === 1 ? "startup" : "startups"}`].filter(Boolean).join(" · "), href: i.investor.href, terms: i.investor.name.toLowerCase(), hue: i.investor.hue, logo: i.investor.logo ?? undefined });
   }
   return items;
 }
@@ -422,3 +422,5 @@ function missingOf(d: Store["startups"][number], fundingFacts: number): string[]
 export const needsInfo = (s: Pick<Startup, "missing">) => s.missing.some((m) => (CORE_FIELDS as readonly string[]).includes(m));
 
 export const INVESTOR_LABEL: Record<InvestorType | "person", string> = { vc: "Venture fund", cvc: "Corporate", accelerator: "Accelerator", incubator: "Incubator", studio: "Studio", "family-office": "Family office", "angel-syndicate": "Angel syndicate", other: "Other", person: "Angel" };
+/** An investor's kind for display; "other" says nothing, so it is left out (""). */
+export const kindLabel = (type: InvestorType | "person") => (type === "other" ? "" : INVESTOR_LABEL[type]);

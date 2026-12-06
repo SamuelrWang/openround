@@ -1,7 +1,7 @@
 import { FileCode, Flag } from "lucide-react";
 import type { ReactNode } from "react";
 import { editUrl, issueUrl } from "@/config";
-import { INVESTOR_LABEL, needsInfo, type Investor, type Source, type Startup } from "@/data";
+import { kindLabel, needsInfo, type Investor, type Source, type Startup } from "@/data";
 import { day, SourceList } from "@/design/ui-blocks";
 import { Card, CardHead, List, ListRow } from "@/design/ui-page";
 import { Button, Identity, NeedsInfo, Row, StageBadge } from "@/design/ui";
@@ -40,4 +40,4 @@ export function RelatedCard({ items }: { items: Startup[] }) {
 
 /** EntityList items for co-investors; `end` renders the shared-round count. */
 export const coinvestorItems = (list: { investor: Investor; count: number }[], end: (count: number) => ReactNode) =>
-  list.map((c) => ({ name: c.investor.name, href: c.investor.href, hue: c.investor.hue, logo: c.investor.logo, face: c.investor.type === "person", sub: INVESTOR_LABEL[c.investor.type], end: end(c.count) }));
+  list.map((c) => ({ name: c.investor.name, href: c.investor.href, hue: c.investor.hue, logo: c.investor.logo, face: c.investor.type === "person", sub: kindLabel(c.investor.type) || undefined, end: end(c.count) }));

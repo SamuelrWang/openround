@@ -23,6 +23,17 @@ export const fileUrl = (path: string) => `${REPO_URL}/blob/${REPO_BRANCH}/${path
  * on the deployment; until then links and the MCP endpoint show this placeholder.
  */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://openround.example").replace(/\/$/, "");
+/**
+ * Who runs the site, for /privacy and /terms. Not decided yet (open in docs/LAUNCH-PLAN.md): each line that needs
+ * one of these is left off the pages while it is empty. LEGAL_UPDATED is the date both pages show.
+ */
+export const OPERATOR = "";
+export const CONTACT_EMAIL = "";
+export const GOVERNING_LAW = "";
+export const LEGAL_UPDATED = "2026-12-05";
+/** Data and code licences, as in data/LICENSE and LICENSE. */
+export const DATA_LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/";
+
 /** The read-only MCP server (src/app/api/mcp/route.ts). */
 export const MCP_PATH = "/api/mcp";
 export const MCP_URL = `${SITE_URL}${MCP_PATH}`;

@@ -14,6 +14,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     u("/investors", 0.8),
     u("/people", 0.6),
     u("/contribute", 0.4),
+    u("/privacy", 0.1),
+    u("/terms", 0.1),
     ...categories.map((c) => u(`/c/${c.slug}`, 0.8)),
     ...startups.map((s) => u(`/s/${s.slug}`, s.tier === "tracked" ? 0.7 : 0.5)),
     ...investors.map((i) => u(`/investors/${i.investor.slug}`, 0.5)),

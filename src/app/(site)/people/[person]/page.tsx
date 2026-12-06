@@ -6,8 +6,9 @@ import { issueUrl } from "@/config";
 import { HistoryCard } from "../../_edit/history";
 import { personEditUrl } from "../../_edit/forms";
 import { coinvestorItems, SourcesCard } from "../../_edit/cards";
-import { dealRows, roleWithFounder } from "../../_edit/format";
+import { dealRows, plural, roleWithFounder, sentence } from "../../_edit/format";
 import { getPeople, getPerson } from "@/data";
+import { displayHq } from "@/data/places";
 import { exitLabel } from "@/data/status";
 import { hostOf } from "@/data/url";
 import { PortfolioTable } from "@/design/tracker-table";
@@ -23,7 +24,11 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/people/[person]">): Promise<Metadata> {
   const p = await getPerson((await params).person);
-  return p ? { title: p.name, description: p.headline } : { title: "Not found" };
+  if (!p) return { title: "Not found" };
+  const founded = [...new Set(p.companies.filter((c) => c.founder).map((c) => c.startup.name))].slice(0, 2);
+  const backed = new Set(p.deals.map((d) => d.startup.slug)).size;
+  const record = [founded.length > 0 && `Founder of ${founded.join(" and ")}`, backed > 0 && `${backed} angel ${plural(backed, "investment")}`].filter(Boolean).join("; ");
+  return { title: p.name, description: `${sentence(p.headline) || `${p.name}.`}${record ? ` ${record}.` : ""} Companies, roles and angel investments, every fact sourced.` };
 }
 
 /** "Feb 2015 – Jan 2021"; an open end shows only the start, since "now" is not known. */
@@ -50,7 +55,7 @@ async function PersonPageContent({ params }: { params: PageProps<"/people/[perso
       <PageHead
         lead={<Logo name={p.name} hue={p.hue} size="lg" face />}
         title={p.name}
-        sub={[p.headline, p.location].filter(Boolean).join(" · ")}
+        sub={[p.headline, p.location && displayHq(p.location)].filter(Boolean).join(" · ")}
         end={<><ProfileLinks name={p.name} x={p.links.x} linkedin={p.links.linkedin} size="md" />{site && <Button href={p.links.website} icon={ExternalLink}>{site}</Button>}<Button href={personEditUrl(p)} icon={Pencil}>Suggest an edit</Button></>}
       />
       <ExternalLinks label="Links" links={[{ label: "GitHub", href: p.links.github }, { label: "YouTube", href: p.links.youtube }]} />
@@ -81,7 +86,7 @@ async function PersonPageContent({ params }: { params: PageProps<"/people/[perso
 
           {p.deals.length > 0 && (
             <Card flush>
-              <CardHead pad title="Angel investments" sub={`${new Set(p.deals.map((d) => d.startup.slug)).size} tracked · ${p.deals.length} ${p.deals.length === 1 ? "round" : "rounds"}`} />
+              <CardHead pad title="Angel investments" sub={(() => { const n = new Set(p.deals.map((d) => d.startup.slug)).size; return `${n} ${plural(n, "startup")} · ${p.deals.length} ${plural(p.deals.length, "round")}`; })()} />
               <PortfolioTable
                 label={`${p.name} investments`}
                 rows={dealRows(p.deals)}
@@ -102,7 +107,7 @@ async function PersonPageContent({ params }: { params: PageProps<"/people/[perso
             <Card size="sm">
               <Facts
                 items={[
-                  ...(p.location ? [{ label: "Based in", value: p.location }] : []),
+                  ...(p.location ? [{ label: "Based in", value: displayHq(p.location) }] : []),
                   ...p.education.map((e) => ({ label: e.school, value: [e.degree, e.year].filter(Boolean).join(" · ") || "—", long: true })),
                 ]}
               />

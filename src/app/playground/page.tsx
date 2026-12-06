@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Bell } from "lucide-react";
 import { TopNav } from "@/design/ui-page";
 import { IconButton, Logo, Page, SearchField, Stack, Text } from "@/design/ui";
@@ -8,6 +9,7 @@ import { Controls } from "./g-controls";
 import { Foundations } from "./g-foundations";
 import { Lists } from "./g-lists";
 import { Signatures } from "./g-signatures";
+import { Site } from "./g-site";
 import { States } from "./g-states";
 import { TableGroup } from "./g-table";
 import { Tracker } from "./g-tracker";
@@ -25,9 +27,12 @@ const TOC = [
   ["lists", "Lists"],
   ["states", "States"],
   ["tracker", "Tracker"],
+  ["site", "Footer and share"],
 ] as const;
 
+/** Dev only: the sample people and invented numbers here are not for the public site. */
 export default function Playground() {
+  if (process.env.NODE_ENV === "production") notFound();
   return (
     <>
       <TopNav
@@ -67,6 +72,7 @@ export default function Playground() {
         <Lists />
         <States />
         <Tracker />
+        <Site />
       </Page>
     </>
   );

@@ -30,10 +30,10 @@ async function Consent({ searchParams }: { searchParams: Q }) {
   const raw = await searchParams;
   const q = Object.fromEntries(Object.entries(raw).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v])) as Record<string, string | undefined>;
   const origin = requestOrigin(await headers());
-  if (!accountsReady()) return <EmptyState icon={KeyRound} title="Accounts are not open yet" sub="Try again later." />;
+  if (!accountsReady()) return <EmptyState as="h1" icon={KeyRound} title="Accounts are not open yet" sub="Try again later." />;
 
   const r = checkAuthorize(q, origin);
-  if (!r.ok) return <EmptyState icon={KeyRound} title="Can't connect this app" sub={r.message} />;
+  if (!r.ok) return <EmptyState as="h1" icon={KeyRound} title="Can't connect this app" sub={r.message} />;
 
   const { client, redirect_uri, state } = r.req;
   const host = (() => {
@@ -46,7 +46,7 @@ async function Consent({ searchParams }: { searchParams: Q }) {
   if (!user)
     return (
       <Card>
-        <CardHead title={`Sign in to connect ${client.n}`} sub={`Sends access to ${host} · ${FREE_LABEL}`} />
+        <CardHead as="h1" title={`Sign in to connect ${client.n}`} sub={`Sends access to ${host} · ${FREE_LABEL}`} />
         <Row gap={2} wrap>
           <Button plain variant="primary" href={`/api/auth/login?provider=github&next=${encodeURIComponent(here)}`}>Continue with GitHub</Button>
           <Button plain href={`/api/auth/login?provider=google&next=${encodeURIComponent(here)}`}>Continue with Google</Button>
@@ -56,7 +56,7 @@ async function Consent({ searchParams }: { searchParams: Q }) {
 
   return (
     <Card>
-      <CardHead title={`Give ${host} access to Openround`} sub={`Calls itself “${client.n}” · ${user.email || "your account"} · uses your MCP calls`} />
+      <CardHead as="h1" title={`Give ${host} access to Openround`} sub={`Calls itself “${client.n}” · ${user.email || "your account"} · uses your MCP calls`} />
       <form action="/oauth/approve" method="post">
         {Object.entries(q).map(([k, v]) => (v == null ? null : <input key={k} type="hidden" name={k} value={v} />))}
         <Row gap={2} wrap>

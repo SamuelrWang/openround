@@ -7,17 +7,21 @@ import { editUrl } from "@/config";
 import { HistoryCard } from "../../_edit/history";
 import { startupEditUrl } from "../../_edit/forms";
 import { RelatedCard, SourcesCard } from "../../_edit/cards";
-import { roleWithFounder, valuationLabel } from "../../_edit/format";
-import { getStartup, getStartups, INVESTOR_LABEL, needsInfo, related, type Startup } from "@/data";
+import { dossierNumbers, kindLabel, plural, roleWithFounder, roundName, sentence, valuationLabel } from "../../_edit/format";
+import { getStartup, getStartups, needsInfo, related, type Startup } from "@/data";
+import { displayHq } from "@/data/places";
+import { tagLabel } from "@/data/tags";
 import { roleFacets, roleRows } from "@/data/rows";
 import { shotOf } from "@/data/shots";
 import { hostOf } from "@/data/url";
-import { ArticleList, day, FundingTimeline, HeadcountView, InvestorLegend, MissingInfo, money, month, SourceList } from "@/design/ui-blocks";
+import { ArticleList, day, EntityList, FundingTimeline, HeadcountView, InvestorLegend, MissingInfo, money, month, SourceList } from "@/design/ui-blocks";
 import { RoleTracker } from "@/design/role-tracker";
 import { SaveButton } from "@/design/saved";
 import { Figure } from "@/design/ui-data";
-import { Card, CardHead, Crumbs, ExternalLinks, Facts, InkPanel, List, ListRow, PageHead, PageLoading, SiteShot } from "@/design/ui-page";
+import { Card, CardHead, Crumbs, ExternalLinks, Facts, InkPanel, List, ListRow, PageHead, PageLoading, SiteShot, type FootStat } from "@/design/ui-page";
 import { Button, EmptyState, GitHubMark, Identity, InstagramMark, LinkedInMark, Logo, Page, Pill, PillLink, ProfileLinks, Prose, Row, Split, NeedsInfo, Stack, StageBadge, Text, XMark, YouTubeMark } from "@/design/ui";
+
+type Query = PageProps<"/s/[startup]">["searchParams"];
 
 /** Tracked dossiers are prerendered; discovered ones (thousands, light) render on demand from the same data. */
 export async function generateStaticParams() {
@@ -26,7 +30,11 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/s/[startup]">): Promise<Metadata> {
   const s = await getStartup((await params).startup);
-  return s ? { title: s.name, description: s.oneLiner } : { title: "Not found" };
+  if (!s) return { title: "Not found" };
+  const f = dossierNumbers(s)?.figure;
+  const lead = !f || f.label.startsWith("Last round") ? null : f.label === "Raised" ? `${f.value} raised` : `Valued at ${f.value}${f.label.startsWith("Pre-money") ? " pre-money" : ""}`;
+  const facts = [lead, s.rounds.length > 0 && `${s.rounds.length} funding ${plural(s.rounds.length, "round")}`, s.roles.length > 0 && `${s.roles.length.toLocaleString("en-US")} open ${plural(s.roles.length, "role")}`].filter(Boolean).join(", ");
+  return { title: s.name, description: `${sentence(s.oneLiner) || `${s.name}, a ${s.category.name} startup.`}${facts ? ` ${facts}.` : ""} Funding, investors and people, every fact sourced.` };
 }
 
 /** The homepage capture, if collect:shots stored one. */
@@ -41,22 +49,32 @@ function rolesFirst(s: Startup) {
   return rows.length > ROLES_FIRST ? { roles: rows.slice(0, ROLES_FIRST), total: rows.length, facets: roleFacets(rows), src: `/rows/roles/${s.slug}` } : { roles: rows };
 }
 const ROLES_FIRST = 12;
+/** Investors listed before "Show all". */
+const INVESTORS_SHOWN = 8;
+/** Priced equity rounds: the stage pill names the latest one ("Series H"); debt, grants and the like don't move it. */
+const EQUITY = /^(Pre-seed|Seed|Series [A-Z]|Growth)$/;
+
+/** News and press in one list, newest first. */
+const articles = (s: Startup) =>
+  [...new Map([...s.news, ...s.media].map((a) => [a.url, a])).values()].sort((a, b) => b.date.localeCompare(a.date)).map((a) => ({ ...a, date: day(a.date) }));
 
 /** The URL is read inside Suspense, so the shared App Shell stays URL-independent (Partial Prefetching). */
-export default function Dossier({ params }: PageProps<"/s/[startup]">) {
+export default function Dossier({ params, searchParams }: PageProps<"/s/[startup]">) {
   return (
     <Suspense fallback={<PageLoading />}>
-      <DossierContent params={params} />
+      <DossierContent params={params} searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function DossierContent({ params }: { params: PageProps<"/s/[startup]">["params"] }) {
+async function DossierContent({ params, searchParams }: { params: PageProps<"/s/[startup]">["params"]; searchParams: Query }) {
   const s = await getStartup((await params).startup);
   if (!s) notFound();
   if (s.tier === "discovered") return <Discovered s={s} />;
   const latest = s.rounds[0];
-  const priced = s.rounds.find((r) => r.valuation !== null);
+  const equity = s.rounds.find((r) => EQUITY.test(r.round));
+  const numbers = dossierNumbers(s);
+  const news = articles(s);
   const teams = Object.entries(s.roles.reduce<Record<string, number>>((a, r) => ((a[r.team || "Other"] = (a[r.team || "Other"] ?? 0) + 1), a), {}))
     .sort((a, b) => b[1] - a[1])
     .slice(0, 6)
@@ -69,14 +87,14 @@ async function DossierContent({ params }: { params: PageProps<"/s/[startup]">["p
       <Crumbs items={[{ label: "Categories", href: "/#categories" }, { label: s.category.name, href: `/c/${s.category.slug}` }, { label: s.name }]} />
       <PageHead lead={<Logo name={s.name} hue={s.hue} size="lg" src={s.logo} />} title={s.name} sub={s.oneLiner} end={<Row gap={2} wrap><SaveButton kind="startup" id={s.slug} snap={{ name: s.name }} /><Button href={startupEditUrl(s)} icon={Pencil}>Suggest an edit</Button></Row>} />
       <Row gap={2} wrap>
-        {s.status === "active" ? <StageBadge stage={s.stage} /> : <ExitPill s={s} />}
+        {s.status !== "active" ? <ExitPill s={s} /> : equity ? <StageBadge stage={equity.round} /> : s.stage !== "Undisclosed" && <StageBadge stage={s.stage} />}
         <NeedsInfo show={needsInfo(s)} />
         <PillLink href={`/c/${s.category.slug}`} tone="ink">{s.category.name}</PillLink>
         {s.programs.map((p) => (
           <PillLink key={p.investor.slug} href={p.investor.href} tone="info">{`${p.investor.name}${p.batch ? ` ${p.batch}` : ""}`}</PillLink>
         ))}
         {s.tags.map((t) => (
-          <Pill key={t} tone="outline">{t}</Pill>
+          <Pill key={t} tone="outline">{tagLabel(t)}</Pill>
         ))}
       </Row>
       <ExternalLinks
@@ -122,34 +140,28 @@ async function DossierContent({ params }: { params: PageProps<"/s/[startup]">["p
           </Card>
 
           <Card>
-            <CardHead title="Open roles" sub={s.roles.length ? `${s.roles.length} open${s.closedRoles ? ` · ${s.closedRoles} closed since tracking began` : ""}` : undefined} end={s.links.careers ? <Button href={s.links.careers} size="sm" iconEnd={ExternalLink}>Careers</Button> : undefined} />
+            <CardHead title="Open roles" sub={s.roles.length ? `${s.roles.length.toLocaleString("en-US")} open${s.closedRoles ? ` · ${s.closedRoles.toLocaleString("en-US")} since filled or closed` : ""}` : undefined} end={s.links.careers ? <Button href={s.links.careers} size="sm" iconEnd={ExternalLink}>Careers</Button> : undefined} />
             {s.roles.length ? (
               <RoleTracker {...rolesFirst(s)} teams={teams} company={s.name} />
             ) : (
-              <EmptyState icon={Briefcase} title="No open roles tracked" />
+              <EmptyState icon={Briefcase} title="No open roles found" />
             )}
           </Card>
 
-          {s.news.length > 0 && (
+          {news.length > 0 && (
             <Card>
-              <CardHead title="News" sub={`${s.news.length} articles`} />
-              <ArticleList items={s.news.map((a) => ({ ...a, date: day(a.date) }))} />
-            </Card>
-          )}
-
-          {s.media.length > 0 && (
-            <Card>
-              <CardHead title="Press and media" />
-              <ArticleList showType items={s.media.map((a) => ({ ...a, date: day(a.date) }))} />
+              <CardHead title="In the news" sub={`${news.length} ${plural(news.length, "article")}`} />
+              <ArticleList showType items={news} />
             </Card>
           )}
         </Stack>
 
         <Stack gap={4}>
-          <MissingInfo missing={s.missing} href={startupEditUrl(s)} />
-          <InkPanel foot={[{ value: s.raised !== null ? money(s.raised) : "—", label: "Raised" }, { value: String(s.rounds.length), label: "Rounds" }, { value: String(s.roles.length), label: "Open roles" }]}>
-            <Figure value={s.valuation !== null ? money(s.valuation) : "Undisclosed"} size={s.valuation !== null ? "display" : "num"} label={priced ? `Valuation · ${priced.round}, ${month(priced.date)}` : "Valuation"} onInk />
-          </InkPanel>
+          {numbers && (
+            <InkPanel foot={numbers.foot.length === 3 ? (numbers.foot as [FootStat, FootStat, FootStat]) : undefined}>
+              <Figure value={numbers.figure.value} size={numbers.figure.value.startsWith("$") ? "display" : "num"} label={numbers.figure.label} onInk />
+            </InkPanel>
+          )}
 
           {s.people.length > 0 && (
             <Card size="sm">
@@ -175,8 +187,8 @@ async function DossierContent({ params }: { params: PageProps<"/s/[startup]">["p
             <Facts
               items={[
                 ...(s.founded ? [{ label: "Founded", value: s.founded }] : []),
-                ...(s.hq ? [{ label: "HQ", value: s.hq }] : []),
-                ...(latest ? [{ label: "Last round", value: `${latest.amount !== null ? `${money(latest.amount)} · ` : ""}${month(latest.date)}` }] : []),
+                ...(s.hq ? [{ label: "HQ", value: displayHq(s.hq) }] : []),
+                ...(latest ? [{ label: "Last round", value: [roundName(latest.round), latest.amount !== null && money(latest.amount), month(latest.date)].filter(Boolean).join(" · ") }] : []),
                 { label: "Last verified", value: day(s.lastVerified) },
               ]}
             />
@@ -185,13 +197,13 @@ async function DossierContent({ params }: { params: PageProps<"/s/[startup]">["p
           {s.investors.length > 0 && (
             <Card size="sm">
               <CardHead title="Investors" sub={`${s.investors.length}`} />
-              <List>
-                {s.investors.map(({ investor: i, rounds, led }) => (
-                  <ListRow key={i.slug} tight href={i.href} end={<Text size="micro" tone="muted">{rounds ? `${rounds} ${rounds === 1 ? "round" : "rounds"}` : "Program"}</Text>}>
-                    <Identity name={i.name} hue={i.hue} logo={i.logo} face={i.type === "person"} size="sm" sub={led.length ? `Led ${led.join(", ")}` : INVESTOR_LABEL[i.type]} />
-                  </ListRow>
-                ))}
-              </List>
+              {s.investors.length > INVESTORS_SHOWN ? (
+                <Suspense fallback={<Investors s={s} all={false} />}>
+                  <InvestorsFromUrl s={s} searchParams={searchParams} />
+                </Suspense>
+              ) : (
+                <Investors s={s} all />
+              )}
             </Card>
           )}
 
@@ -199,6 +211,7 @@ async function DossierContent({ params }: { params: PageProps<"/s/[startup]">["p
 
           <HistoryCard file={file} />
           <SourcesCard file={file} sources={s.sources} title={s.name} page={`/s/${s.slug}`} />
+          <MissingInfo missing={s.missing} href={startupEditUrl(s)} />
         </Stack>
       </Split>
     </Page>
@@ -219,7 +232,7 @@ async function Discovered({ s }: { s: NonNullable<Awaited<ReturnType<typeof getS
         <PillLink href={`/c/${s.category.slug}`} tone="ink">{s.category.name}</PillLink>
         {s.founded && <Pill tone="outline">{`Founded ${s.founded}`}</Pill>}
         {s.tags.map((t) => (
-          <Pill key={t} tone="outline">{t}</Pill>
+          <Pill key={t} tone="outline">{tagLabel(t)}</Pill>
         ))}
       </Row>
       <Split asideFirst>
@@ -231,14 +244,37 @@ async function Discovered({ s }: { s: NonNullable<Awaited<ReturnType<typeof getS
           </Card>
         </Stack>
         <Stack gap={4}>
-          <MissingInfo missing={s.missing} href={startupEditUrl(s)} />
+          <RelatedCard items={nearby} />
           <HistoryCard file={file} />
           <SourcesCard file={file} sources={s.sources} title={s.name} page={`/s/${s.slug}`} />
-          <RelatedCard items={nearby} />
+          <MissingInfo missing={s.missing} href={startupEditUrl(s)} />
         </Stack>
       </Split>
     </Page>
   );
+}
+
+/** The investor list: leads first, the first few unless `all` (`?investors=all`, read by InvestorsFromUrl). Unknown kinds say nothing rather than "Other". */
+function Investors({ s, all }: { s: Startup; all: boolean }) {
+  return (
+    <EntityList
+      limit={all ? undefined : INVESTORS_SHOWN}
+      more={all ? undefined : `/s/${s.slug}?investors=all`}
+      items={s.investors.map(({ investor: i, rounds, led }) => ({
+        key: i.slug,
+        name: i.name,
+        href: i.href,
+        hue: i.hue,
+        logo: i.logo,
+        face: i.type === "person",
+        sub: led.length ? `Led ${led.join(", ")}` : kindLabel(i.type) || undefined,
+        end: <Text size="micro" tone="muted">{rounds ? `${rounds} ${plural(rounds, "round")}` : "Program"}</Text>,
+      }))}
+    />
+  );
+}
+async function InvestorsFromUrl({ s, searchParams }: { s: Startup; searchParams: Query }) {
+  return <Investors s={s} all={(await searchParams).investors === "all"} />;
 }
 
 /** Acquired / public / shut down, with the month when sourced (e.g. "Acquired · Oct 2024"). */

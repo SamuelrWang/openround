@@ -314,14 +314,15 @@ export function Skeleton({ width = "md", shape = "line" }: { width?: keyof typeo
   return <span className={cx(b.skel, shape === "box" && b.skelBox, shape === "circle" && b.skelRound)} style={dim} />;
 }
 
-export function EmptyState({ icon: Icon, title, sub, action }: { icon: LucideIcon; title: string; sub?: string; action?: ReactNode }) {
+/** `as="h1"` when the empty state is the whole page (the 404), so the page still has its heading. */
+export function EmptyState({ icon: Icon, title, sub, action, as = "span" }: { icon: LucideIcon; title: string; sub?: string; action?: ReactNode; as?: "span" | "h1" | "h2" }) {
   return (
     <div className={b.empty}>
       <span className={b.emptyIcon}>
         <Icon className={b.icon} />
       </span>
       <Stack gap={1}>
-        <Text size="lead" weight="medium">{title}</Text>
+        <Text as={as} size="lead" weight="medium">{title}</Text>
         {sub && <Text size="small" tone="muted">{sub}</Text>}
       </Stack>
       {action}

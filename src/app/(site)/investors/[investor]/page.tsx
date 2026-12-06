@@ -5,8 +5,9 @@ import { notFound } from "next/navigation";
 import { HistoryCard } from "../../_edit/history";
 import { investorEditUrl } from "../../_edit/forms";
 import { coinvestorItems, SourcesCard } from "../../_edit/cards";
-import { checkRange, dealRows } from "../../_edit/format";
-import { getInvestor, getInvestors, INVESTOR_LABEL, type InvestorProfile } from "@/data";
+import { checkRange, dealRows, kindLabel, plural, sentence } from "../../_edit/format";
+import { displayHq } from "@/data/places";
+import { getInvestor, getInvestors, type InvestorProfile } from "@/data";
 import { exitLabel } from "@/data/status";
 import { hostOf } from "@/data/url";
 import { SaveButton } from "@/design/saved";
@@ -24,11 +25,18 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps<"/investors/[investor]">): Promise<Metadata> {
-  const r = await getInvestor((await params).investor);
-  return { title: r ? r.investor.name : "Not found" };
+  const p = await getInvestor((await params).investor);
+  if (!p) return { title: "Not found" };
+  const backed = new Set(p.deals.map((d) => d.startup.slug)).size;
+  const leads = p.deals.filter((d) => d.lead).length;
+  const top = [...p.categoryMix].sort((a, b) => b.count - a.count).slice(0, 3).map((c) => c.category.name);
+  const kind = kindLabel(p.type);
+  const who = sentence(p.oneLiner) || `${p.investor.name}${kind ? `, ${kind.toLowerCase()}` : ""}${p.hq ? ` in ${displayHq(p.hq)}` : ""}.`;
+  const record = backed ? ` ${backed.toLocaleString("en-US")} ${plural(backed, "startup")} backed${leads ? `, ${leads.toLocaleString("en-US")} ${plural(leads, "round")} led` : ""}${top.length ? `; most in ${top.join(", ")}` : ""}.` : "";
+  return { title: p.investor.name, description: `${who}${record} Portfolio, co-investors and exits, every deal sourced.` };
 }
 
-/** Deals per quarter from the first tracked deal to the last: the barcode motif. */
+/** Deals per quarter from the first deal on record to the last: the barcode motif. */
 function quarters(dates: string[]) {
   const q = (d: string) => Number(d.slice(0, 4)) * 4 + Math.floor((Number(d.slice(5, 7) || 1) - 1) / 3);
   const keys = dates.map(q);
@@ -83,7 +91,7 @@ async function InvestorPageContent({ params, searchParams }: { params: PageProps
   const investFacts = [
     ...(check ? [{ label: "Check size", value: check }] : []),
     ...(t?.sweetSpot ? [{ label: "Sweet spot", value: t.sweetSpot }] : []),
-    ...(t?.leadStyle || p.deals.length ? [{ label: "Lead or follow", value: [t?.leadStyle && LEAD_LABEL[t.leadStyle], p.deals.length && `led ${leads} of ${p.deals.length} tracked`].filter(Boolean).join(" · ") }] : []),
+    ...(t?.leadStyle || p.deals.length ? [{ label: "Lead or follow", value: [t?.leadStyle && LEAD_LABEL[t.leadStyle], p.deals.length && `led ${leads} of ${p.deals.length} ${plural(p.deals.length, "round")}`].filter(Boolean).join(" · ") }] : []),
     ...(t?.stages.length ? [{ label: "Stages", value: <Row gap={1} wrap>{t.stages.map((x) => <StageBadge key={x} stage={x} />)}</Row>, long: true }] : []),
     ...(t?.sectors.length ? [{ label: "Sectors", value: <Row gap={1} wrap>{t.sectors.map((x) => <Pill key={x}>{x}</Pill>)}</Row>, long: true }] : []),
     ...(t?.geography ? [{ label: "Geography", value: t.geography }] : []),
@@ -94,7 +102,7 @@ async function InvestorPageContent({ params, searchParams }: { params: PageProps
     <Stack gap={4}>
       {p.description.length > 0 && (
         <Card>
-          <CardHead title="About" sub={[INVESTOR_LABEL[p.type], [p.hq, ...p.offices].filter(Boolean).join(", "), p.founded && `Founded ${p.founded}`].filter(Boolean).join(" · ")} />
+          <CardHead title="About" sub={[kindLabel(p.type), p.hq && displayHq(p.hq), p.offices.length > 0 && `${p.offices.length + 1} offices`, p.founded && `Founded ${p.founded}`].filter(Boolean).join(" · ")} />
           <Prose paragraphs={p.description} />
         </Card>
       )}
@@ -157,7 +165,7 @@ async function InvestorPageContent({ params, searchParams }: { params: PageProps
       <PageHead
         lead={<Logo name={i.name} hue={i.hue} size="lg" src={i.logo} />}
         title={i.name}
-        sub={p.oneLiner || [INVESTOR_LABEL[p.type], p.hq, p.founded && `Founded ${p.founded}`].filter(Boolean).join(" · ")}
+        sub={p.oneLiner || [kindLabel(p.type), p.hq && displayHq(p.hq), p.founded && `Founded ${p.founded}`].filter(Boolean).join(" · ")}
         end={<Row gap={2} wrap><SaveButton kind="investor" id={i.slug} snap={{ name: i.name }} />{host && <Button href={p.links.website} icon={ExternalLink}>{host}</Button>}<Button href={investorEditUrl(p)} icon={Pencil}>Suggest an edit</Button></Row>}
       />
       <ExternalLinks label="Links" links={[{ label: "X", href: p.links.x }, { label: "LinkedIn", href: p.links.linkedin }, { label: "YouTube", href: p.links.youtube }]} />
@@ -207,7 +215,7 @@ async function InvestorPageContent({ params, searchParams }: { params: PageProps
 
           {p.categoryMix.length > 0 && (
             <Card size="sm">
-              <CardHead title="Deal mix" sub="From tracked deals" />
+              <CardHead title="Deal mix" sub="By category, from recorded rounds" />
               <ShareBars data={p.categoryMix.map((c, n) => ({ label: c.category.name, value: c.count, accent: n === 0 }))} />
             </Card>
           )}
@@ -228,12 +236,12 @@ async function InvestorPageContent({ params, searchParams }: { params: PageProps
           <Card size="sm">
             <Facts
               items={[
-                { label: "Type", value: INVESTOR_LABEL[p.type] },
-                ...(p.hq ? [{ label: "HQ", value: p.hq }] : []),
-                ...(p.offices.length ? [{ label: "Offices", value: p.offices.join(", ") }] : []),
+                ...(kindLabel(p.type) ? [{ label: "Type", value: kindLabel(p.type) }] : []),
+                ...(p.hq ? [{ label: "HQ", value: displayHq(p.hq) }] : []),
+                ...(p.offices.length ? [{ label: "Offices", value: p.offices.map(displayHq).join(" · "), long: true }] : []),
                 ...(p.founded ? [{ label: "Founded", value: p.founded }] : []),
                 ...(p.aum !== null ? [{ label: "AUM", value: money(p.aum) }] : []),
-                ...(first ? [{ label: "First tracked round", value: month(first) }] : []),
+                ...(first ? [{ label: "First round on record", value: month(first) }] : []),
               ]}
             />
           </Card>
@@ -287,7 +295,7 @@ async function TabBody({ p, tabs, overview, searchParams }: { p: InvestorProfile
             paged={{ sort, query: query({ ...keep, show: show > STEP ? show : undefined }).slice(1), more: <LoadMore table shown={rows.length} total={p.deals.length} href={`${base}${query({ ...keep, sort: `${sort.key}.${sort.dir}`, show: show + STEP })}`} /> }}
           />
         ) : (
-          <EmptyState icon={Inbox} title="No tracked rounds yet" />
+          <EmptyState icon={Inbox} title="No rounds on record yet" />
         )}
       </Card>
     );
@@ -297,7 +305,7 @@ async function TabBody({ p, tabs, overview, searchParams }: { p: InvestorProfile
       <Card>
         <CardHead title="Alumni in the tracker" sub={p.alumni.length ? `${p.alumni.length.toLocaleString("en-US")}` : undefined} />
         <EntityList
-          empty="No tracked alumni yet"
+          empty="No alumni on record yet"
           items={shown.map((a) => ({ name: a.startup.name, href: `/s/${a.startup.slug}`, hue: a.startup.hue, logo: a.startup.logo, sub: a.startup.oneLiner, end: <Row gap={1}><Pill tone="info">{a.batch || a.year}</Pill><StageBadge stage={a.startup.stage} /></Row> }))}
         />
         <LoadMore shown={shown.length} total={p.alumni.length} href={`${base}${query({ tab: tab === tabs[0] ? undefined : tab.key, exits, show: show + STEP })}`} />

@@ -10,7 +10,7 @@ import { ContributorBoard } from "@/design/contributors";
 import { Card, CardHead, ExternalLinks, Facts, PageHead, SectionHead, Steps } from "@/design/ui-page";
 import { Button, Grid, Page, Pill, Row, Split, Stack } from "@/design/ui";
 
-export const metadata: Metadata = { title: "Contribute" };
+export const metadata: Metadata = { title: "Contribute", description: "Fix a fact or add a startup to Openround\u2019s open data on GitHub. Every confirmed fix counts toward the contributor board." };
 
 const WAYS = [
   { title: "Fix a fact", sub: "Edit button on every startup", icon: Pencil, href: "/#categories", cta: "Find a startup" },

@@ -196,7 +196,7 @@ export function SearchBox({ size = "md", placeholder = "Search", primary, indexU
       {showPanel && (
         <div className={s.panel} id={`${id}-list`} role="listbox">
           {!entries ? (
-            <div className={s.state}>{failed ? "Search unavailable" : "Loading index…"}</div>
+            <div className={s.state}>{failed ? "Search unavailable" : "Searching…"}</div>
           ) : groups.length === 0 ? (
             <div className={s.state}>No matches for “{q.trim()}”</div>
           ) : (

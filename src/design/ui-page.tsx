@@ -29,6 +29,52 @@ export function TopNav({ brand, links, search, end }: { brand: string; links: { 
   );
 }
 
+export interface FooterLink {
+  label: string;
+  href: string;
+  /** Leaves the site (GitHub, a licence): opens in a new tab with an arrow. */
+  external?: boolean;
+}
+
+/** The site footer: brand and the main links, then one quiet line (licence, data date) with the legal links. */
+export function Footer({ brand, links, legal, note }: { brand: string; links: FooterLink[]; legal: FooterLink[]; note?: ReactNode }) {
+  return (
+    <footer className={b.footer}>
+      <div className={b.footerInner}>
+        <div className={b.footerRow}>
+          <Link href="/" className={b.footerBrand}>
+            <span className={b.footerMark} aria-hidden />
+            {brand}
+          </Link>
+          <FooterLinks label="Footer" links={links} />
+        </div>
+        <div className={cx(b.footerRow, b.footerFine)}>
+          {note && <span>{note}</span>}
+          <FooterLinks label="Legal" links={legal} />
+        </div>
+      </div>
+    </footer>
+  );
+}
+function FooterLinks({ label, links }: { label: string; links: FooterLink[] }) {
+  return (
+    <nav aria-label={label} className={b.footerLinks}>
+      {links.map((l) =>
+        l.external ? (
+          <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className={b.footerLink}>
+            {l.label}
+            <ArrowUpRight className={b.iconSm} />
+          </a>
+        ) : (
+          <Link key={l.label} href={l.href} className={b.footerLink}>
+            {l.label}
+          </Link>
+        ),
+      )}
+    </nav>
+  );
+}
+
 /** A labelled band of a page: title, optional count, controls on the right. */
 export function SectionHead({ title, count, end }: { title: string; count?: ReactNode; end?: ReactNode }) {
   return (
@@ -53,12 +99,12 @@ export function Card({ size = "md", flush, href, children }: { size?: "sm" | "md
   );
 }
 
-/** Title, short subline, controls. `pad` when the card is flush (tables, lists). */
-export function CardHead({ title, sub, end, pad }: { title: ReactNode; sub?: ReactNode; end?: ReactNode; pad?: boolean }) {
+/** Title, short subline, controls. `pad` when the card is flush (tables, lists). `as="h1"` when the card is the page (a consent screen). */
+export function CardHead({ title, sub, end, pad, as = "span" }: { title: ReactNode; sub?: ReactNode; end?: ReactNode; pad?: boolean; as?: "span" | "h1" | "h2" }) {
   return (
     <div className={cx(s.head, pad && s.headPad)}>
       <div className={s.headText}>
-        <Text size="lead" weight="medium">{title}</Text>
+        <Text as={as} size="lead" weight="medium">{title}</Text>
         {sub && <Text size="small" tone="muted">{sub}</Text>}
       </div>
       {end && <div className={cx(b.row, b.g2)}>{end}</div>}

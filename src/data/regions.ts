@@ -5,6 +5,10 @@
 export const REGIONS = ["North America", "Europe", "Israel", "Asia", "Other", "Unknown"] as const;
 export type Region = (typeof REGIONS)[number];
 
+/** The region filter's chips. The value is the bucket name (it is what the URL holds); the label is what readers see. */
+const REGION_LABEL: Partial<Record<Region, string>> = { Other: "Rest of world", Unknown: "HQ unknown" };
+export const REGION_OPTIONS = REGIONS.map((value) => ({ value, label: REGION_LABEL[value] ?? value }));
+
 const RULES: [Region, RegExp][] = [
   ["Israel", /\b(israel|tel aviv|jerusalem|haifa|herzliya|petah tikva|ramat gan|ra'anana|raanana)\b/i],
   [

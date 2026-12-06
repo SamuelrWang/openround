@@ -53,7 +53,7 @@ export function StartupTable({ rows, label }: { rows: StartupRow[]; label: strin
  * thousand rows filter in well under a frame and the page stays static. Every choice lives in the URL (?q, stage, region,
  * sort, size, page) so a view can be shared and survives Back.
  */
-export function CategoryExplorer({ first, total, src, counts, label, stages, regions }: { first: StartupRow[]; total: number; src: string; /** Unfiltered chip counts over every row. */ counts: { stage: [string, number][]; region: [string, number][] }; label: string; stages: readonly string[]; regions: readonly string[] }) {
+export function CategoryExplorer({ first, total, src, counts, label, stages, regions }: { first: StartupRow[]; total: number; src: string; /** Unfiltered chip counts over every row. */ counts: { stage: [string, number][]; region: [string, number][] }; label: string; stages: readonly string[]; /** Region chips: value in the URL, label on the chip. */ regions: readonly { value: string; label: string }[] }) {
   const sp = useSearchParams();
   const list = (k: string) => (sp.get(k) ?? "").split(",").filter(Boolean);
   const [stage, setStage] = useState<string[]>(list("stage"));
@@ -101,7 +101,7 @@ export function CategoryExplorer({ first, total, src, counts, label, stages, reg
         <ToggleChips label="Round" selected={stage} onChange={reset(setStage)} options={stages.filter((x) => stageCounts.get(x) || stage.includes(x)).map((x) => ({ value: x, label: x, count: stageCounts.get(x) ?? 0 }))} />
       </div>
       <div className={cx(s.cardBar)}>
-        <ToggleChips label="Region" selected={region} onChange={reset(setRegion)} options={regions.filter((x) => regionCounts.get(x) || region.includes(x)).map((x) => ({ value: x, label: x, count: regionCounts.get(x) ?? 0 }))} />
+        <ToggleChips label="Region" selected={region} onChange={reset(setRegion)} options={regions.filter((x) => regionCounts.get(x.value) || region.includes(x.value)).map((x) => ({ value: x.value, label: x.label, count: regionCounts.get(x.value) ?? 0 }))} />
       </div>
       <DataTable
         label={label}

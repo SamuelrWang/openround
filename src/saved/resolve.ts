@@ -3,7 +3,7 @@
  * read. A renamed startup resolves through data/redirects.yaml (the answer carries the new slug, and the
  * browser moves the entry); a role no longer open reads "closed"; anything not found reads "gone".
  */
-import { getInvestor, getStartup, getStore, INVESTOR_LABEL, redirectFor } from "@/data";
+import { getInvestor, getStartup, getStore, kindLabel, redirectFor } from "@/data";
 import type { ResolvedSaved, SavedKind } from "./types";
 
 type Store = Awaited<ReturnType<typeof getStore>>;
@@ -46,7 +46,7 @@ export async function resolveSaved(kind: SavedKind, id: string, startup?: string
     const p = await getInvestor(id);
     if (!p) return { kind, id, state: "gone" };
     const i = p.investor;
-    return { kind, id, state: "live", slug: i.slug, name: i.name, hue: i.hue, logo: i.logo, sub: p.oneLiner || INVESTOR_LABEL[p.type], face: i.type === "person" };
+    return { kind, id, state: "live", slug: i.slug, name: i.name, hue: i.hue, logo: i.logo, sub: p.oneLiner || kindLabel(p.type), face: i.type === "person" };
   }
   const hits = (await roles()).get(id) ?? [];
   const hit = hits.find((h) => startup && (h.startup === startup || h.name === startup)) ?? hits[0];

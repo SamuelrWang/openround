@@ -6,7 +6,7 @@ import { issueUrl } from "@/config";
 import { getCategories, getCategory, getStartups, startupsIn, summarize, type Startup } from "@/data";
 import { categoryCounts, categoryRows, FIRST_ROWS } from "@/data/rows";
 import { CategoryExplorer } from "@/design/tracker-table";
-import { REGIONS } from "@/data/regions";
+import { REGION_OPTIONS } from "@/data/regions";
 import { ACTIVE_STAGES, exitLabel } from "@/data/status";
 import { EntityList, money, month } from "@/design/ui-blocks";
 import { Card, CardHead, ChipLinks, Crumbs, PageHead, PageLoading } from "@/design/ui-page";
@@ -17,8 +17,16 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps<"/c/[category]">): Promise<Metadata> {
-  const c = await getCategory((await params).category);
-  return { title: c ? `${c.name} startups` : "Not found" };
+  const slug = (await params).category;
+  const c = await getCategory(slug);
+  if (!c) return { title: "Not found" };
+  const { active } = await startupsIn(slug);
+  const raised = active.reduce((a, s) => a + (s.raised ?? 0), 0);
+  const lead = active.slice(0, 3).map((s) => s.name);
+  return {
+    title: `${c.name} startups`,
+    description: `${c.label}: ${active.length.toLocaleString("en-US")} ${c.name} startups${raised > 0 ? ` that have raised ${money(raised)}` : ""}${lead.length ? `, including ${lead.join(", ")}` : ""}. Funding rounds, investors and open roles, every fact sourced.`,
+  };
 }
 
 /** The URL is read inside Suspense, so the shared App Shell stays URL-independent (Partial Prefetching). */
@@ -44,11 +52,11 @@ async function CategoryPageContent({ params, searchParams }: { params: PageProps
   return (
     <Page>
       <Crumbs items={[{ label: "Categories", href: "/#categories" }, { label: category.name }]} />
-      <PageHead title={category.name} sub={list.length ? `${category.label} · ${list.length.toLocaleString("en-US")} startups · ${list.filter((s) => s.tier === "tracked").length} tracked · ${money(raised)} raised` : category.label} end={<Button href={issueUrl("new-startup.yml", { category: category.name })} icon={Plus} size="sm">Suggest a startup</Button>} />
+      <PageHead title={category.name} sub={list.length ? `${category.label} · ${list.length.toLocaleString("en-US")} startups${raised > 0 ? ` · ${money(raised)} raised` : ""}` : category.label} end={<Button href={issueUrl("new-startup.yml", { category: category.name })} icon={Plus} size="sm">Suggest a startup</Button>} />
       <ChipLinks label="Categories" items={tracked.map((c) => ({ label: c.category.name, href: `/c/${c.category.slug}`, on: c.category.slug === slug, count: c.count }))} />
       <Card flush>
         {list.length ? (
-          <CategoryExplorer label={`${category.name} startups`} stages={ACTIVE_STAGES} regions={REGIONS} first={rows.slice(0, FIRST_ROWS)} total={rows.length} src={`/rows/c/${slug}`} counts={categoryCounts(rows)} />
+          <CategoryExplorer label={`${category.name} startups`} stages={ACTIVE_STAGES} regions={REGION_OPTIONS} first={rows.slice(0, FIRST_ROWS)} total={rows.length} src={`/rows/c/${slug}`} counts={categoryCounts(rows)} />
         ) : (
           <EmptyState icon={Inbox} title={`No ${category.name.toLowerCase()} startups yet`} action={<Button href={issueUrl("new-startup.yml", { category: category.name })} variant="primary" size="sm" icon={Plus}>Suggest one</Button>} />
         )}

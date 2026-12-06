@@ -9,7 +9,7 @@ import { Suspense } from "react";
 import { CategoryExplorer, PortfolioTable, StartupTable } from "@/design/tracker-table";
 import { InvestorExplorer, PeopleExplorer } from "@/design/directory";
 import { firmRows, personRows } from "@/data/directory";
-import { REGIONS } from "@/data/regions";
+import { REGION_OPTIONS } from "@/data/regions";
 import { categoryCounts, categoryRows, FIRST_ROWS, roleFacets, roleRows, sectorCounts } from "@/data/rows";
 import { ArticleList, CategoryCard, ChangeLog, day, EntityList, ExperienceList, FundingTimeline, HeadcountView, InvestorLegend, MissingInfo, money, month, RoundTile, SourceList } from "@/design/ui-blocks";
 import { RoleItem, RoleTracker } from "@/design/role-tracker";
@@ -166,19 +166,18 @@ export async function Tracker() {
       <Specimen name="CategoryExplorer · ToggleChips · FilterField · rows per page (state in the URL) · first 50 rows embedded, the rest load on search, filter, sort or a later page">
         <Card flush>
           <Suspense fallback={null}>
-            <CategoryExplorer label="Neurotech startups" stages={["Pre-seed", "Seed", "Series A", "Series B", "Series C", "Series D+", "Undisclosed"]} regions={REGIONS} first={neuro.slice(0, FIRST_ROWS)} total={neuro.length} src="/rows/c/neurotech" counts={categoryCounts(neuro)} />
+            <CategoryExplorer label="Neurotech startups" stages={["Pre-seed", "Seed", "Series A", "Series B", "Series C", "Series D+", "Undisclosed"]} regions={REGION_OPTIONS} first={neuro.slice(0, FIRST_ROWS)} total={neuro.length} src="/rows/c/neurotech" counts={categoryCounts(neuro)} />
           </Suspense>
         </Card>
       </Specimen>
-      <Specimen name="ChangeLog · a page's history from git (History card on startup, investor and person pages)">
+      <Specimen name="ChangeLog · one line: when the page last changed, its full history on GitHub (startup, investor and person pages)">
         {(() => {
           const h = historyOf(`data/startups/${s.slug}.yaml`);
-          return h ? <ChangeLog changes={h.changes} total={h.total} fullUrl={h.fullUrl} /> : <Text size="small" tone="muted">Run npm run data:history to fill this</Text>;
+          return h ? <ChangeLog changes={h.changes} fullUrl={h.fullUrl} /> : <Text size="small" tone="muted">Run npm run data:history to fill this</Text>;
         })()}
       </Specimen>
-      <Specimen name="ChangeLog · a community contribution (avatar from GitHub, @login, Contributor pill, opens their profile)">
+      <Specimen name="ChangeLog · community contributions listed under it (avatar from GitHub, @login, Contributor pill, opens their profile); maintainer commits are not">
         <ChangeLog
-          total={3}
           fullUrl="#"
           changes={[
             { sha: "a1", date: "2026-11-27", author: "@octocat", subject: "Series D round sourced", url: "/u/octocat", by: "octocat", avatar: "https://github.com/octocat.png?size=64" },

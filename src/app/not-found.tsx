@@ -1,7 +1,7 @@
 import { SearchX } from "lucide-react";
 import type { Metadata } from "next";
 import { Button, EmptyState, Page } from "@/design/ui";
-import { SiteNav } from "./(site)/_nav";
+import { SiteFooter, SiteNav } from "./(site)/_nav";
 
 export const metadata: Metadata = { title: "Not found", robots: { index: false } };
 
@@ -11,8 +11,9 @@ export default function NotFound() {
     <>
       <SiteNav />
       <Page>
-        <EmptyState icon={SearchX} title="Page not found" sub="It may have moved or been renamed." action={<Button variant="primary" href="/">Search Openround</Button>} />
+        <EmptyState as="h1" icon={SearchX} title="Page not found" sub="It may have moved or been renamed." action={<Button variant="primary" href="/">Search Openround</Button>} />
       </Page>
+      <SiteFooter />
     </>
   );
 }

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { SITE_NAME, SITE_URL } from "@/config";
 import { designFont } from "@/design/font";
 import tokens from "@/design/tokens.module.css";
@@ -10,10 +10,15 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: `${SITE_NAME} · Startup tracker`, template: `%s · ${SITE_NAME}` },
   description: DESCRIPTION,
-  openGraph: { type: "website", siteName: SITE_NAME, title: `${SITE_NAME} · Startup tracker`, description: DESCRIPTION, url: "/" },
-  twitter: { card: "summary", title: `${SITE_NAME} · Startup tracker`, description: DESCRIPTION },
+  // Title, description and image come from each page (Next fills og: and twitter: from the page's own metadata
+  // and its opengraph-image); "./" resolves to the page's own URL.
+  openGraph: { type: "website", siteName: SITE_NAME, url: "./" },
+  twitter: { card: "summary_large_image" },
   alternates: { canonical: "./" },
 };
+
+/** The page colour, so mobile browser chrome and the sticky nav read as one surface. */
+export const viewport: Viewport = { themeColor: "#eaeae4" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

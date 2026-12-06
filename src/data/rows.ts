@@ -4,6 +4,7 @@
  * /rows/ that builds the same rows here, so both halves always agree.
  */
 import { needsInfo, startupsIn } from "./index";
+import { displayHq } from "./places";
 import { regionOf } from "./regions";
 import type { Startup } from "./types";
 import { month } from "@/design/dates";
@@ -21,7 +22,7 @@ const tally = (keys: string[]) => {
 
 /** A category's active startups as CategoryExplorer rows, ranked. */
 export async function categoryRows(slug: string): Promise<StartupRow[]> {
-  return (await startupsIn(slug)).active.map((s) => ({ id: s.slug, name: s.name, hue: s.hue, logo: s.logo, hq: s.hq, region: regionOf(s.hq), tags: s.tags.join(" "), oneLiner: s.oneLiner, tier: s.tier, needsInfo: needsInfo(s), stage: s.stage, valuation: s.valuation, raised: s.raised, href: `/s/${s.slug}` }));
+  return (await startupsIn(slug)).active.map((s) => ({ id: s.slug, name: s.name, hue: s.hue, logo: s.logo, hq: displayHq(s.hq), region: regionOf(s.hq), tags: s.tags.join(" "), oneLiner: s.oneLiner, tier: s.tier, needsInfo: needsInfo(s), stage: s.stage, valuation: s.valuation, raised: s.raised, href: `/s/${s.slug}` }));
 }
 
 /** CategoryExplorer's unfiltered chip counts. */

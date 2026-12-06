@@ -2,7 +2,8 @@
  * Compact rows for the investors and people directories (src/design/directory.tsx). Everything is computed from
  * rounds and accelerator alumni, never typed: rounds, leads, the categories a firm backs and its stage band.
  */
-import { getInvestorProfiles, getPeople, INVESTOR_LABEL } from "./index";
+import { getInvestorProfiles, getPeople, kindLabel } from "./index";
+import { displayHq } from "./places";
 import type { InvestorProfile, InvestorType, PersonProfile } from "./types";
 
 const KIND: Record<InvestorType, "VC" | "Corporate" | "Accelerators" | "Angels" | "Family offices" | "Other"> = {
@@ -58,7 +59,7 @@ export async function firmRows() {
       logo: p.investor.logo,
       href: p.investor.href,
       kind: KIND[p.type],
-      sub: [INVESTOR_LABEL[p.type], p.hq].filter(Boolean).join(" · "),
+      sub: [kindLabel(p.type), p.hq && displayHq(p.hq)].filter(Boolean).join(" · "),
       rounds: p.deals.length,
       leads: p.deals.filter((d) => d.lead).length,
       mix: lean(p.categoryMix),
@@ -82,5 +83,6 @@ export async function personRows() {
       companies: new Set(p.companies.map((c) => c.startup.slug)).size,
       deals: p.deals.length,
     }))
-    .sort((a, b) => b.companies + b.deals - (a.companies + a.deals) || a.name.localeCompare(b.name));
+    // Ranked by the Investments column, then Startups, so the default view reads as sorted by what it shows.
+    .sort((a, b) => b.deals - a.deals || b.companies - a.companies || a.name.localeCompare(b.name));
 }

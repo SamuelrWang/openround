@@ -6,7 +6,7 @@ import { PeopleExplorer } from "@/design/directory";
 import { Card, PageHead, PageLoading } from "@/design/ui-page";
 import { Page } from "@/design/ui";
 
-export const metadata: Metadata = { title: "People" };
+export const metadata: Metadata = { title: "People", description: "Founders, investors and operators behind venture-backed startups: their companies, roles and angel investments, every fact sourced." };
 
 export default async function PeopleIndex() {
   const rows = await personRows();
