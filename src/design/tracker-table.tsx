@@ -4,7 +4,8 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { SearchX } from "lucide-react";
-import { DataTable, FilterField, sortRows, ToggleChips, type Column, type Sort } from "./interactive";
+import b from "./base.module.css";
+import { CellBlank, DataTable, FilterField, sortRows, ToggleChips, type Column, type Sort } from "./interactive";
 import { DEAL_SORT, type DealRow } from "./order";
 import { Pager, RowsState, useFullRows, useListState } from "./list-state";
 import s from "./surfaces.module.css";
@@ -34,10 +35,11 @@ export interface StartupRow {
 
 const tracked = (r: StartupRow) => r.tier === "tracked";
 const COLUMNS: Column<StartupRow>[] = [
-  { key: "name", label: "Startup", sort: (r) => r.name, render: (r) => <Identity name={r.name} hue={r.hue} logo={r.logo} sub={r.hq || undefined} size="sm" href={r.href} end={<NeedsInfo show={!!r.needsInfo} />} /> },
-  { key: "oneLiner", label: "What they build", clip: true, render: (r) => <Text tone="text2">{r.oneLiner}</Text> },
+  { key: "name", label: "Startup", sort: (r) => r.name, render: (r) => <Identity name={r.name} hue={r.hue} logo={r.logo} sub={r.hq ? <span className={b.hidePhone}>{r.hq}</span> : undefined} size="sm" href={r.href} end={<NeedsInfo show={!!r.needsInfo} />} /> },
+  // Phones swap the HQ under the name for the one-liner on a line of its own.
+  { key: "oneLiner", label: "What they build", clip: true, phone: "line", render: (r) => (r.oneLiner ? <Text tone="text2">{r.oneLiner}</Text> : null) },
   { key: "stage", label: "Round", sort: (r) => (tracked(r) ? STAGES.indexOf(r.stage) : 99), render: (r) => (tracked(r) ? <StageBadge stage={r.stage} /> : null) },
-  { key: "valuation", label: "Valuation", numeric: true, strong: true, sort: (r) => r.valuation ?? -1, render: (r) => (!tracked(r) ? null : r.valuation ? money(r.valuation) : <Text tone="faint">Undisclosed</Text>) },
+  { key: "valuation", label: "Valuation", numeric: true, strong: true, sort: (r) => r.valuation ?? -1, render: (r) => (!tracked(r) ? null : r.valuation ? money(r.valuation) : <CellBlank>Undisclosed</CellBlank>) },
   { key: "raised", label: "Raised", numeric: true, muted: true, sort: (r) => r.raised ?? -1, render: (r) => (r.raised !== null && tracked(r) ? money(r.raised) : null) },
 ];
 
@@ -135,7 +137,7 @@ const DEAL_COLUMNS: Column<DealRow>[] = [
   { key: "round", label: "Round", sort: DEAL_SORT.round, render: (r) => <StageBadge stage={r.round} /> },
   { key: "lead", label: "Role", sort: DEAL_SORT.lead, render: (r) => (r.lead ? <Pill tone="black">Lead</Pill> : <Text size="small" tone="muted">Participant</Text>) },
   { key: "date", label: "Date", sort: DEAL_SORT.date, render: (r) => r.date },
-  { key: "amount", label: "Round size", numeric: true, sort: DEAL_SORT.amount, render: (r) => (r.amount !== null ? money(r.amount) : <Text tone="faint">Undisclosed</Text>) },
+  { key: "amount", label: "Round size", numeric: true, sort: DEAL_SORT.amount, render: (r) => (r.amount !== null ? money(r.amount) : <CellBlank>Undisclosed</CellBlank>) },
 ];
 
 /**

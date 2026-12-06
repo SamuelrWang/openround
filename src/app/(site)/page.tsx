@@ -38,7 +38,7 @@ export default async function Home() {
 
       <Stack gap={4}>
         <SectionHead title="Categories" count={`${active.length.toLocaleString("en-US")} startups`} />
-        <Grid min="sm">
+        <Grid min="sm" phone={2}>
           {tracked.map((c) => (
             <CategoryCard key={c.category.slug} name={c.category.name} label={c.category.label} href={`/c/${c.category.slug}`} count={c.count} raised={c.raised} mix={c.mix} top={c.top.map((s) => ({ name: s.name, hue: s.hue, logo: s.logo }))} />
           ))}

@@ -3,22 +3,34 @@ import { dataDate } from "@/data";
 import { lastDataChange } from "@/data/history";
 import { day } from "@/design/dates";
 import { SearchBox } from "@/design/search";
+import { TabBar } from "@/design/tab-bar";
 import { Footer, TopNav } from "@/design/ui-page";
 
-/** The site's top navigation (site layout and the 404 page). */
+/** The site's navigation (site layout and the 404 page): the top bar, and on phones the tab bar at the bottom. */
 export function SiteNav() {
   return (
-    <TopNav
-      brand={SITE_NAME}
-      links={[
-        { label: "Categories", href: "/#categories" },
-        { label: "Investors", href: "/investors" },
-        { label: "People", href: "/people" },
-        { label: "Contribute", href: "/contribute" },
-        ...(PROFILE_LIVE ? [{ label: "Profile", href: "/profile" }] : []),
-      ]}
-      search={<SearchBox placeholder="Search startups, investors, people" />}
-    />
+    <>
+      <TopNav
+        brand={SITE_NAME}
+        links={[
+          { label: "Categories", href: "/#categories" },
+          { label: "Investors", href: "/investors" },
+          { label: "People", href: "/people" },
+          { label: "Contribute", href: "/contribute" },
+          ...(PROFILE_LIVE ? [{ label: "Profile", href: "/profile" }] : []),
+        ]}
+        search={<SearchBox placeholder="Search startups, investors, people" />}
+      />
+      <TabBar
+        tabs={[
+          // The categories are the home page's list, so their pages sit under Home.
+          { label: "Home", href: "/", icon: "home", match: ["/c"] },
+          { label: "Investors", href: "/investors", icon: "investors" },
+          { label: "People", href: "/people", icon: "people" },
+          ...(PROFILE_LIVE ? [{ label: "Profile", href: "/profile", icon: "profile" as const }] : []),
+        ]}
+      />
+    </>
   );
 }
 

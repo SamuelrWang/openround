@@ -444,15 +444,80 @@
 .footerFine .footerLink { color: var(--muted); }
 .footerFine .footerLink:hover { color: var(--text); }
 @media (max-width: 720px) {
-  .footer { padding: 0 var(--s4) var(--s7); }
+  /* The bottom padding clears the tab bar (its height plus its gap above the screen edge). */
+  .footer { padding: 0 var(--s4) calc(var(--s7) + var(--tab-bar)); }
   .footerRow { flex-direction: column; align-items: flex-start; }
   .footerLink { min-height: calc(32 * var(--u)); }
 }
 
+/*
+ * Tab bar: phones only, the reference kit's floating bar. Sections on either side of a black search pill.
+ * --tab-bar is the room it takes at the bottom of the screen, for whatever must stay clear of it.
+ */
+.tabBar { display: none; }
+@media (max-width: 720px) {
+  .tabBar {
+    position: fixed;
+    left: var(--s3);
+    right: var(--s3);
+    bottom: max(var(--s3), env(safe-area-inset-bottom));
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    height: calc(64 * var(--u));
+    padding: 0 var(--s1);
+    border-radius: var(--r-card);
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    backdrop-filter: blur(calc(24 * var(--u)));
+    -webkit-backdrop-filter: blur(calc(24 * var(--u)));
+    box-shadow: inset 0 0 0 var(--hair) var(--line-soft), var(--shadow-float);
+  }
+}
+.tab {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(3 * var(--u));
+  border-radius: var(--r-tile);
+  color: var(--text-2);
+  font-size: var(--t-micro);
+  font-weight: var(--w-medium);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.tabIcon { display: inline-flex; align-items: center; justify-content: center; width: calc(44 * var(--u)); height: calc(28 * var(--u)); border-radius: var(--r-pill); transition: background 120ms ease; }
+.tabIcon svg { width: calc(21 * var(--u)); height: calc(21 * var(--u)); stroke-width: 1.7; }
+.tabOn { color: var(--text); font-weight: var(--w-semibold); }
+.tabOn .tabIcon { background: var(--well-strong); }
+.tabSearch {
+  flex: 0 0 auto;
+  margin: 0 var(--s1);
+  width: calc(64 * var(--u));
+  height: calc(46 * var(--u));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--primary);
+  color: var(--on-ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 120ms ease;
+}
+.tabSearch svg { width: calc(22 * var(--u)); height: calc(22 * var(--u)); stroke-width: 1.9; }
+.tabSearch:active { transform: scale(0.96); }
+.tab:focus-visible,
+.tabSearch:focus-visible { outline: none; box-shadow: var(--focus); }
+
 .link { color: inherit; text-decoration: none; min-width: 0; }
 .link:hover { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: var(--hair); }
 
-/* Narrow screens: after the nav rules so it wins */
+/* Narrow screens: after the nav rules so it wins. The tab bar takes over the section links. */
 @media (max-width: 720px) {
   .nav { padding: var(--s2) var(--s4); gap: var(--s3); }
   .navLinks { display: none; }
@@ -477,9 +542,11 @@ a.chip { text-decoration: none; }
 .chipOnInk .chipCount { color: var(--on-ink-muted); }
 a.chipOnInk.chipOn, a.chipOnInk.chipOn:hover { background: var(--accent); color: var(--text); }
 
-/* Pill links */
-a.pill { text-decoration: none; }
-a.pill:hover { filter: brightness(0.96); }
+/* Pill links: the link wraps the pill, so on touch screens its tap area can grow past the pill's clipped box */
+.pillHit { position: relative; display: inline-flex; max-width: 100%; min-width: 0; flex-shrink: 0; border-radius: var(--r-pill); text-decoration: none; color: inherit; }
+.pillHit:hover .pill { filter: brightness(0.96); }
+.pillHit:focus-visible { outline: none; }
+.pillHit:focus-visible .pill { box-shadow: var(--focus); }
 
 /* Logo images: the owner's mark on a light tile, contained, never cropped */
 .logoImg { background: #fff; box-shadow: inset 0 0 0 var(--hair) var(--line-soft); padding: calc(3 * var(--u)); overflow: hidden; }
@@ -495,6 +562,12 @@ a.pill:hover { filter: brightness(0.96); }
 .searchCompact { height: var(--h-sm); flex: 0 1 calc(260 * var(--u)); min-height: var(--h-sm); max-height: var(--h-sm); padding: 0 var(--s1) 0 var(--s3); gap: var(--s1); }
 .searchCompact .searchInput { font-size: var(--t-small); }
 .searchCompact .searchInput::-webkit-search-cancel-button { display: none; }
+/* Phones: iOS Safari zooms the page into any field under 16px when it gets focus. After the compact size so it wins. */
+@media (max-width: 720px) {
+  .searchInput,
+  .searchCompact .searchInput { font-size: 16px; }
+  .searchCompact { height: var(--h-md); min-height: var(--h-md); max-height: var(--h-md); }
+}
 .clearBtn { display: inline-flex; align-items: center; justify-content: center; width: calc(22 * var(--u)); height: calc(22 * var(--u)); border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; flex-shrink: 0; }
 .clearBtn:hover { background: var(--surface); color: var(--text); }
 
@@ -581,3 +654,55 @@ a.pill:hover { filter: brightness(0.96); }
 .linkTile:hover { background: var(--line); color: var(--text); }
 .linkTile:focus-visible { outline: none; box-shadow: var(--focus); }
 .linkTileMark { width: calc(20 * var(--u)); height: calc(20 * var(--u)); flex-shrink: 0; stroke-width: 1.6; color: var(--text); }
+
+/* Phones and the rest: what shows where. A design component wraps the part that differs. */
+@media (max-width: 720px) {
+  .hidePhone { display: none; }
+}
+@media not all and (max-width: 720px) {
+  .phoneOnly { display: none; }
+}
+
+/* A grid of compact tiles, two up on phones whatever its width elsewhere */
+@media (max-width: 720px) {
+  .gridPhone2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
+}
+
+/* Touch screens: no keyboard to hint at, and each small control answers a 44px tap while keeping its drawn size */
+@media (hover: none) {
+  .kbd { display: none; }
+}
+@media (pointer: coarse) {
+  .btn,
+  .chip,
+  .segBtn,
+  .pageBtn,
+  .star,
+  .clearBtn,
+  .crumbs a,
+  .pillHit,
+  .footerLink,
+  .brand,
+  .footerBrand,
+  .tabSearch { position: relative; }
+  .btn::after,
+  .chip::after,
+  .segBtn::after,
+  .pageBtn::after,
+  .star::after,
+  .clearBtn::after,
+  .crumbs a::after,
+  .pillHit::after,
+  .footerLink::after,
+  .brand::after,
+  .footerBrand::after,
+  .tabSearch::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+}

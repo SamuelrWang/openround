@@ -10,7 +10,7 @@
 import { useCallback, useMemo, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import { SearchX } from "lucide-react";
-import { DataTable, FilterField, Segmented, sortRows, ToggleChips, type Column, type Sort } from "./interactive";
+import { CellBlank, DataTable, FilterField, Segmented, sortRows, ToggleChips, type Column, type Sort } from "./interactive";
 import { Pager, RowsState, useFullRows, useListState } from "./list-state";
 import s from "./surfaces.module.css";
 import { Button, cx, EmptyState, Identity, Text, type Hue } from "./ui";
@@ -80,7 +80,7 @@ function Paged<R extends { id: string }>({ label, columns, rows, rank, total, st
 const inFirst = (state: ReturnType<typeof useListState>, first: number) => !state.q.trim() && !state.sort && state.page * Number(state.size) <= first;
 
 const words = (q: string) => q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-const count = (n: number) => (n ? n.toLocaleString("en-US") : <Text tone="faint">—</Text>);
+const count = (n: number) => (n ? n.toLocaleString("en-US") : <CellBlank />);
 
 /**
  * Investors ranked by tracked rounds. Type is a segmented bar; sectors are the startup categories, counted from
@@ -107,6 +107,8 @@ export function InvestorExplorer({ first, total, src, sectors, categories, label
         label: sector.length ? "In these sectors" : "Leans toward",
         sort: sector.length ? inSector : undefined,
         clip: true,
+        // On phones only the chosen sectors earn a line; the unlabelled lean would read as noise.
+        phone: sector.length ? "line" : "hide",
         render: (r) => {
           const top = [...r.mix.filter(([c]) => sector.includes(c)), ...r.mix.filter(([c]) => !sector.includes(c))].slice(0, 2);
           return top.length ? <Text tone="text2">{top.map(([c, n]) => `${name.get(c)} ${n}`).join(" · ")}</Text> : null;

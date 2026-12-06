@@ -130,5 +130,10 @@
 @media (max-width: 720px) {
   .scope {
     --u: 0.92px;
+    /* Spacing shrinks with --u on phones; the two smallest sizes keep a floor so labels stay readable. */
+    --t-micro: 11px;
+    --t-small: 12.5px;
+    /* Room the tab bar takes at the bottom of the screen: its height, its gap to the edge, and air above it. */
+    --tab-bar: calc(64 * var(--u) + max(var(--s3), env(safe-area-inset-bottom)) + var(--s3));
   }
 }

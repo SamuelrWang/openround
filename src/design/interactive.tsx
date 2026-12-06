@@ -146,8 +146,18 @@ export interface Column<R> {
   strong?: boolean;
   /** Long text: one line, cut with an ellipsis. */
   clip?: boolean;
+  /**
+   * Phones (under 720px) stack each row: the first cell, then any "line" cells on lines of their own, then the other
+   * cells together on one line, numbers after their label. "hide" leaves the column out on phones.
+   */
+  phone?: "line" | "hide";
   sort?: (row: R) => number | string;
   render: (row: R) => ReactNode;
+}
+
+/** A cell with no fact to show ("—", "Undisclosed"): faint in the table; on phones the cell is left out of its row. */
+export function CellBlank({ children = "—" }: { children?: ReactNode }) {
+  return <span className={d.cellBlank}>{children}</span>;
 }
 
 export type { Sort };
@@ -176,17 +186,19 @@ export function DataTable<R extends { id: string }>({ columns, rows, initialSort
     else router.push(href);
   };
 
+  // The roles are explicit because phones restyle the table as blocks, and WebKit drops a table's semantics once its
+  // parts lose their table display.
   return (
     <div className={cx(d.tableWrap, !free && d.tableWrapCapped)}>
-      <table className={d.table} aria-label={label}>
-        <thead>
-          <tr>
+      <table className={d.table} aria-label={label} role="table">
+        <thead role="rowgroup" className={cx(!columns.some((c) => c.sort) && d.theadPlain)}>
+          <tr role="row" className={d.headRow}>
             {columns.map((c) => {
               const on = sort?.key === c.key;
               const Icon = on ? (sort?.dir === "asc" ? ArrowUp : ArrowDown) : ChevronsUpDown;
               const next = { key: c.key, dir: on && sort?.dir === "desc" ? ("asc" as const) : ("desc" as const) };
               return (
-                <th key={c.key} scope="col" className={cx(d.th, c.numeric && d.thNum)} aria-sort={on ? (sort?.dir === "asc" ? "ascending" : "descending") : undefined}>
+                <th key={c.key} scope="col" role="columnheader" className={cx(d.th, c.numeric && d.thNum, !c.sort && d.thPlain, c.phone === "hide" && d.phoneHide)} aria-sort={on ? (sort?.dir === "asc" ? "ascending" : "descending") : undefined}>
                   {c.sort ? (
                     <button
                       type="button"
@@ -208,11 +220,11 @@ export function DataTable<R extends { id: string }>({ columns, rows, initialSort
             })}
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           {visible.map((r) => (
-            <tr key={r.id} className={cx(d.tr, rowHref && d.trLink)} onClick={rowHref ? (e) => openRow(e, rowHref(r)) : undefined} onAuxClick={rowHref ? (e) => e.button === 1 && openRow(e, rowHref(r)) : undefined}>
+            <tr key={r.id} role="row" className={cx(d.tr, rowHref && d.trLink)} onClick={rowHref ? (e) => openRow(e, rowHref(r)) : undefined} onAuxClick={rowHref ? (e) => e.button === 1 && openRow(e, rowHref(r)) : undefined}>
               {columns.map((c) => (
-                <td key={c.key} className={cx(d.td, c.numeric && d.tdNum, c.muted && d.tdMuted, c.strong && d.tdStrong, c.clip && d.tdClip)}>
+                <td key={c.key} role="cell" data-label={c.numeric ? c.label : undefined} className={cx(d.td, c.numeric && d.tdNum, c.muted && d.tdMuted, c.strong && d.tdStrong, c.clip && d.tdClip, c.phone === "line" && d.tdPhoneLine, c.phone === "hide" && d.phoneHide)}>
                   {c.render(r)}
                 </td>
               ))}

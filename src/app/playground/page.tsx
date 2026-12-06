@@ -9,6 +9,7 @@ import { Controls } from "./g-controls";
 import { Foundations } from "./g-foundations";
 import { Lists } from "./g-lists";
 import { Signatures } from "./g-signatures";
+import { Phones } from "./g-phones";
 import { Site } from "./g-site";
 import { States } from "./g-states";
 import { TableGroup } from "./g-table";
@@ -28,6 +29,7 @@ const TOC = [
   ["states", "States"],
   ["tracker", "Tracker"],
   ["site", "Footer and share"],
+  ["phones", "Phones"],
 ] as const;
 
 /** Dev only: the sample people and invented numbers here are not for the public site. */
@@ -73,6 +75,7 @@ export default function Playground() {
         <States />
         <Tracker />
         <Site />
+        <Phones />
       </Page>
     </>
   );

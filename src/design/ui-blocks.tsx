@@ -9,7 +9,7 @@ import { money } from "./money";
 import { PagedList, StarToggle } from "./interactive";
 import { Barcode, Figure, LineChart, Meter, Sparkline } from "./ui-data";
 import { Card, CardHead, List, ListRow, ValueCol } from "./ui-page";
-import { AvatarStack, Button, cx, Delta, Identity, Logo, Pill, PillLink, StageBadge, Text, type Hue, type PillTone, type Stage } from "./ui";
+import { AvatarStack, Button, cx, Delta, Grow, Identity, Logo, Pill, PillLink, StageBadge, Text, type Hue, type PillTone, type Stage } from "./ui";
 
 export interface Company {
   id: string;
@@ -182,18 +182,36 @@ export function Compare({ companies, metrics }: { companies: Pick<Company, "name
 export { day, month } from "./dates";
 
 /** A category at a glance: what it is, capital, stage mix, who leads it. Opens the category. */
+/** On phones it shrinks to a two-up tile: name, money raised and the startup count; the rest waits on the category page. */
 export function CategoryCard({ name, label, href, count, raised, mix, top }: { name: string; label: string; href: string; count: number; raised: number; mix: { early: number; growth: number; late: number }; top: { name: string; hue: Hue; logo?: string | null }[] }) {
+  const startups = `${count.toLocaleString("en-US")} ${count === 1 ? "startup" : "startups"}`;
   return (
     <Card size="sm" href={href}>
-      <div className={b.between}>
-        <div className={b.stack}>
-          <Text size="lead" weight="medium">{name}</Text>
-          <Text size="small" tone="muted">{label}</Text>
+      {/* The head takes the spare height, so a name that wraps doesn't push its figure out of line with the row's */}
+      <Grow>
+        <div className={b.between}>
+          <div className={b.stack}>
+            <Text size="lead" weight="medium">{name}</Text>
+            <span className={b.hidePhone}>
+              <Text size="small" tone="muted">{label}</Text>
+            </span>
+          </div>
+          <span className={b.hidePhone}>
+            <AvatarStack people={top} max={3} square />
+          </span>
         </div>
-        <AvatarStack people={top} max={3} square />
-      </div>
-      <Figure value={money(raised)} label={`Raised across ${count.toLocaleString("en-US")} ${count === 1 ? "startup" : "startups"}`} size="lead" />
-      <div className={cx(b.stack, b.g2)}>
+      </Grow>
+      <Figure
+        value={money(raised)}
+        label={
+          <>
+            <span className={b.hidePhone}>{`Raised across ${startups}`}</span>
+            <span className={b.phoneOnly}>{startups}</span>
+          </>
+        }
+        size="lead"
+      />
+      <div className={cx(b.stack, b.g2, b.hidePhone)}>
         <Meter parts={[{ label: "Early", value: mix.early, tone: "well" }, { label: "Growth", value: mix.growth, tone: "ink" }, { label: "Late", value: mix.late, tone: "accent" }]} />
         <Text size="micro" tone="muted">{`${mix.early} early · ${mix.growth} growth · ${mix.late} late`}</Text>
       </div>

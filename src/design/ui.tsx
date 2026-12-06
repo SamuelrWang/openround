@@ -40,9 +40,9 @@ export function Between({ children }: { children: ReactNode }) {
 export function Grow({ children }: { children: ReactNode }) {
   return <div className={b.grow}>{children}</div>;
 }
-/** Auto-filling grid; `min` is the smallest column width. */
-export function Grid({ min = "md", children }: { min?: "xs" | "sm" | "md" | "lg"; children: ReactNode }) {
-  return <div className={cx(b.grid, min === "xs" ? b.gridXs : min === "sm" ? b.gridSm : min === "lg" ? b.gridLg : b.gridMd)}>{children}</div>;
+/** Auto-filling grid; `min` is the smallest column width. `phone={2}` keeps two compact columns on phones instead of one. */
+export function Grid({ min = "md", phone, children }: { min?: "xs" | "sm" | "md" | "lg"; phone?: 2; children: ReactNode }) {
+  return <div className={cx(b.grid, min === "xs" ? b.gridXs : min === "sm" ? b.gridSm : min === "lg" ? b.gridLg : b.gridMd, phone === 2 && b.gridPhone2)}>{children}</div>;
 }
 /** Main column plus a fixed side rail; stacks under 960u. `asideFirst` puts the rail on top when stacked. */
 export function Split({ asideFirst, children }: { asideFirst?: boolean; children: ReactNode }) {
@@ -221,11 +221,11 @@ export function NeedsInfo({ show }: { show: boolean }) {
   return show ? <Pill tone="tint" dot>Needs info</Pill> : null;
 }
 
-/** A pill that navigates. */
+/** A pill that navigates. The link wraps the pill so a touch screen can give it a 44px target the pill's clipping would cut off. */
 export function PillLink({ href, tone = "well", strong, children }: { href: string; tone?: PillTone; strong?: boolean; children: ReactNode }) {
   return (
-    <Link href={href} className={cx(b.pill, PILL[tone], strong && b.wSemibold)}>
-      {children}
+    <Link href={href} className={b.pillHit}>
+      <span className={cx(b.pill, PILL[tone], strong && b.wSemibold)}>{children}</span>
     </Link>
   );
 }

@@ -172,3 +172,76 @@
 .trLink { cursor: pointer; }
 .tdClip { max-width: calc(380 * var(--u)); overflow: hidden; text-overflow: ellipsis; }
 .tablePager { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); flex-wrap: wrap; padding: var(--s3) var(--s6); box-shadow: inset 0 var(--hair) 0 var(--line); position: sticky; left: 0; }
+/* A cell with no fact ("—", "Undisclosed") */
+.cellBlank { color: var(--faint); }
+
+/*
+ * Phones: the table becomes a list. The header turns into a row of sort chips (headers that cannot sort stay, for
+ * screen readers only). Each row stacks its first cell, any `phone: "line"` cells, then the other cells on one line,
+ * numbers after their label; lines under the first are indented to the name, past the 24u mark and its 8u gap.
+ * Blank cells are left out. The name steps up to lead size, the row's one strong line.
+ */
+@media (max-width: 720px) {
+  .tableWrap,
+  .tableWrapCapped { overflow: visible; max-height: none; }
+  .table,
+  .table > thead,
+  .table > tbody { display: block; }
+  .theadPlain { display: none; }
+  .headRow {
+    display: flex;
+    align-items: center;
+    gap: var(--s1);
+    padding: var(--s3) var(--s4);
+    overflow-x: auto;
+    scrollbar-width: none;
+    box-shadow: inset 0 calc(-1 * var(--hair)) 0 var(--line);
+  }
+  .headRow::-webkit-scrollbar { display: none; }
+  .headRow::before { content: "Sort"; flex-shrink: 0; margin-right: var(--s0); color: var(--muted); font-size: var(--t-small); font-weight: var(--w-medium); }
+  .th,
+  .th:first-child,
+  .th:last-child { position: static; display: block; flex-shrink: 0; height: auto; padding: 0; background: none; box-shadow: none; }
+  .th.thPlain { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .sortBtn {
+    height: var(--h-sm);
+    padding: 0 var(--s3);
+    box-shadow: inset 0 0 0 var(--hair) var(--line);
+    color: var(--text-2);
+    white-space: nowrap;
+  }
+  .sortOn { background: var(--ink); color: var(--on-ink); box-shadow: none; }
+  .sortOn:hover { color: var(--on-ink); }
+
+  .tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--s3);
+    row-gap: var(--s1);
+    padding: var(--s3) var(--s4) var(--s3) calc(var(--s4) + 32 * var(--u));
+    box-shadow: inset 0 calc(-1 * var(--hair)) 0 var(--line-soft);
+  }
+  .tr:last-child { box-shadow: none; }
+  .tr:hover .td { background: none; }
+  .trLink:active { background: var(--well); }
+  .td,
+  .td:first-child,
+  .td:last-child { display: flex; align-items: center; gap: var(--s0); min-width: 0; height: auto; padding: 0; box-shadow: none; font-size: var(--t-small); color: var(--text-2); }
+  .td:first-child { display: block; flex: 0 0 calc(100% + 32 * var(--u)); margin-left: calc(-32 * var(--u)); font-size: var(--t-body); --t-small: var(--t-lead); }
+  .tdPhoneLine { display: block; flex: 0 0 100%; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .tdNum { text-align: left; }
+  .tdNum[data-label]::before { content: attr(data-label); color: var(--muted); font-weight: var(--w-regular); }
+  .tdStrong { color: var(--text); }
+  .tdMuted { color: var(--text-2); }
+  .td:empty,
+  .td:has(> .cellBlank),
+  .table .phoneHide { display: none; }
+  .tablePager { padding: var(--s3) var(--s4); }
+}
+
+/* A sort chip takes a finger-sized tap without growing */
+@media (pointer: coarse) {
+  .sortBtn { position: relative; }
+  .sortBtn::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
+}

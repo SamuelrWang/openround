@@ -372,3 +372,8 @@ a.podiumFirst:hover { background: var(--ink); filter: brightness(1.08); }
   white-space: nowrap;
 }
 .shotDate { color: var(--on-ink-muted); font-weight: var(--w-regular); }
+
+/* The copy button takes a finger-sized tap without growing */
+@media (pointer: coarse) {
+  .codeCopy::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
+}
