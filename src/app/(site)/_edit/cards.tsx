@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { editUrl, issueUrl } from "@/config";
 import { kindLabel, needsInfo, type Investor, type Source, type Startup } from "@/data";
 import { day, SourceList } from "@/design/ui-blocks";
+import { plural } from "./format";
 import { Card, CardHead, List, ListRow } from "@/design/ui-page";
 import { Button, Identity, NeedsInfo, Row, StageBadge } from "@/design/ui";
 
@@ -10,7 +11,7 @@ import { Button, Identity, NeedsInfo, Row, StageBadge } from "@/design/ui";
 export function SourcesCard({ file, sources, title, page, extra }: { file: string; sources: Source[]; title: string; page: string; extra?: ReactNode }) {
   return (
     <Card size="sm">
-      <CardHead title="Sources" sub={`${sources.length}`} />
+      <CardHead title="Sources" sub={`${sources.length} ${plural(sources.length, "source")}`} />
       <SourceList items={sources.map((x) => ({ title: x.title, url: x.url, meta: [x.publisher, x.published ? day(x.published) : null, `retrieved ${day(x.retrieved)}`].filter(Boolean).join(" · ") }))} />
       <Row gap={2} wrap>
         <Button href={editUrl(file)} size="sm" icon={FileCode}>Edit the file</Button>

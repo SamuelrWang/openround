@@ -4,7 +4,7 @@
  */
 import { ArrowDownRight, ArrowUpRight, Search, type LucideIcon } from "lucide-react";
 import Link from "next/link";
-import type { ComponentType, ReactNode } from "react";
+import { Children, type ComponentType, type ReactNode } from "react";
 import b from "./base.module.css";
 import { LogoImage } from "./logo-image";
 
@@ -40,13 +40,29 @@ export function Between({ children }: { children: ReactNode }) {
 export function Grow({ children }: { children: ReactNode }) {
   return <div className={b.grow}>{children}</div>;
 }
-/** Auto-filling grid; `min` is the smallest column width. `phone={2}` keeps two compact columns on phones instead of one. */
-export function Grid({ min = "md", phone, children }: { min?: "xs" | "sm" | "md" | "lg"; phone?: 2; children: ReactNode }) {
-  return <div className={cx(b.grid, min === "xs" ? b.gridXs : min === "sm" ? b.gridSm : min === "lg" ? b.gridLg : b.gridMd, phone === 2 && b.gridPhone2)}>{children}</div>;
+/**
+ * Auto-filling grid; `min` is the smallest column width. On phones, `phone={2}` keeps two compact columns instead
+ * of one, and `phone="strip"` lays the items in one row that scrolls sideways (a run of cards that would
+ * otherwise stack into a long column ahead of the page's main content).
+ */
+export function Grid({ min = "md", phone, children }: { min?: "xs" | "sm" | "md" | "lg"; phone?: 2 | "strip"; children: ReactNode }) {
+  return <div className={cx(b.grid, min === "xs" ? b.gridXs : min === "sm" ? b.gridSm : min === "lg" ? b.gridLg : b.gridMd, phone === 2 && b.gridPhone2, phone === "strip" && b.gridStrip)}>{children}</div>;
 }
-/** Main column plus a fixed side rail; stacks under 960u. `asideFirst` puts the rail on top when stacked. */
-export function Split({ asideFirst, children }: { asideFirst?: boolean; children: ReactNode }) {
-  return <div className={cx(b.split, asideFirst && b.splitAsideFirst)}>{children}</div>;
+/**
+ * Main column plus a fixed side rail (children: main, then rail); stacks under 960u, main first. `lead` tops the
+ * rail on wide screens and goes above the main column when stacked (the headline number). `asideFirst` puts the
+ * whole rail on top when stacked (short rails only, such as a page's contents).
+ */
+export function Split({ asideFirst, lead, children }: { asideFirst?: boolean; lead?: ReactNode; children: ReactNode }) {
+  if (!lead) return <div className={cx(b.split, asideFirst && b.splitAsideFirst)}>{children}</div>;
+  const [main, ...rail] = Children.toArray(children);
+  return (
+    <div className={cx(b.split, b.splitLead)}>
+      <div className={b.splitMain}>{main}</div>
+      <div className={b.splitTop}>{lead}</div>
+      <div className={b.splitRail}>{rail}</div>
+    </div>
+  );
 }
 export function Page({ children }: { children: ReactNode }) {
   return <main className={b.page}>{children}</main>;
@@ -211,8 +227,9 @@ export const STAGES = ["Pre-seed", "Seed", "Series A", "Series B", "Series C", "
 export type Stage = (typeof STAGES)[number];
 const STAGE_TONE: Record<string, PillTone> = { "Pre-seed": "outline", Seed: "well", "Series A": "info", "Series B": "positive", "Series C": "tint", "Series D+": "accent", Public: "ink", Acquired: "black", Undisclosed: "outline", Debt: "outline", Grant: "outline", Other: "well" };
 
-/** A company stage or a round name. Series D and later, and growth rounds, share the D+ tone. */
+/** A company stage or a round name. Series D and later, and growth rounds, share the D+ tone. "Other" says nothing, so it renders nothing. */
 export function StageBadge({ stage }: { stage: Stage | string }) {
+  if (stage === "Other") return null;
   return <Pill tone={STAGE_TONE[stage] ?? (/^Series [D-Z]$|^Growth$/.test(stage) ? "accent" : "well")}>{stage}</Pill>;
 }
 

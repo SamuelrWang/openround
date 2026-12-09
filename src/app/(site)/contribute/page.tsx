@@ -47,7 +47,7 @@ export default async function ContributePage() {
   return (
     <Page>
       <PageHead title="Contribute" sub="Fix a fact, add a startup, get on the board" end={<Button href={REPO_URL} variant="primary" icon={GitPullRequest}>GitHub</Button>} />
-      <Grid min="md">
+      <Grid min="md" phone={2}>
         {WAYS.map((w) => (
           <Card key={w.title} size="sm">
             <CardHead title={w.title} sub={w.sub} />

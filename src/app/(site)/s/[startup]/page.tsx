@@ -112,7 +112,15 @@ async function DossierContent({ params, searchParams }: { params: PageProps<"/s/
         ]}
       />
 
-      <Split asideFirst>
+      <Split
+        lead={
+          numbers && (
+            <InkPanel foot={numbers.foot.length === 3 ? (numbers.foot as [FootStat, FootStat, FootStat]) : undefined}>
+              <Figure value={numbers.figure.value} size={numbers.figure.value.startsWith("$") ? "display" : "num"} label={numbers.figure.label} onInk />
+            </InkPanel>
+          )
+        }
+      >
         <Stack gap={4}>
           <Shot slug={s.slug} website={s.links.website} />
           <Card>
@@ -157,12 +165,6 @@ async function DossierContent({ params, searchParams }: { params: PageProps<"/s/
         </Stack>
 
         <Stack gap={4}>
-          {numbers && (
-            <InkPanel foot={numbers.foot.length === 3 ? (numbers.foot as [FootStat, FootStat, FootStat]) : undefined}>
-              <Figure value={numbers.figure.value} size={numbers.figure.value.startsWith("$") ? "display" : "num"} label={numbers.figure.label} onInk />
-            </InkPanel>
-          )}
-
           {s.people.length > 0 && (
             <Card size="sm">
               <CardHead title="People" />
@@ -196,7 +198,7 @@ async function DossierContent({ params, searchParams }: { params: PageProps<"/s/
 
           {s.investors.length > 0 && (
             <Card size="sm">
-              <CardHead title="Investors" sub={`${s.investors.length}`} />
+              <CardHead title="Investors" sub={`${s.investors.length} ${plural(s.investors.length, "investor")}`} />
               {s.investors.length > INVESTORS_SHOWN ? (
                 <Suspense fallback={<Investors s={s} all={false} />}>
                   <InvestorsFromUrl s={s} searchParams={searchParams} />
@@ -235,19 +237,19 @@ async function Discovered({ s }: { s: NonNullable<Awaited<ReturnType<typeof getS
           <Pill key={t} tone="outline">{tagLabel(t)}</Pill>
         ))}
       </Row>
-      <Split asideFirst>
+      <Split>
         <Stack gap={4}>
           <Shot slug={s.slug} website={s.links.website} />
-          <Card>
-            <CardHead title="Found via" sub={`${s.foundVia.length}`} />
+          <Card size="sm">
+            <CardHead title="Found via" sub={`${s.foundVia.length} ${plural(s.foundVia.length, "source")}`} />
             <SourceList items={s.foundVia.map((v) => ({ title: v.label, url: v.url, meta: `retrieved ${day(v.retrieved)}` }))} />
           </Card>
+          <SourcesCard file={file} sources={s.sources} title={s.name} page={`/s/${s.slug}`} />
         </Stack>
         <Stack gap={4}>
+          <MissingInfo missing={s.missing} href={startupEditUrl(s)} />
           <RelatedCard items={nearby} />
           <HistoryCard file={file} />
-          <SourcesCard file={file} sources={s.sources} title={s.name} page={`/s/${s.slug}`} />
-          <MissingInfo missing={s.missing} href={startupEditUrl(s)} />
         </Stack>
       </Split>
     </Page>

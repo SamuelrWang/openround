@@ -19,7 +19,7 @@ export function SiteNav() {
           { label: "Contribute", href: "/contribute" },
           ...(PROFILE_LIVE ? [{ label: "Profile", href: "/profile" }] : []),
         ]}
-        search={<SearchBox placeholder="Search startups, investors, people" />}
+        search={<SearchBox />}
       />
       <TabBar
         tabs={[

@@ -55,9 +55,15 @@
 .gridMd { grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(300 * var(--u))), 1fr)); }
 .gridLg { grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(420 * var(--u))), 1fr)); }
 .split { display: grid; gap: var(--s4); grid-template-columns: minmax(0, 1fr) minmax(min(100%, calc(300 * var(--u))), calc(380 * var(--u))); align-items: start; }
+/* With a lead: the lead tops the rail, the rest of the rail runs on under it; the main column spans both rows */
+.splitLead { grid-template-rows: auto 1fr; grid-template-areas: "main top" "main rail"; }
+.splitMain { grid-area: main; min-width: 0; }
+.splitTop { grid-area: top; min-width: 0; }
+.splitRail { grid-area: rail; min-width: 0; }
 @media (max-width: 960px) {
   .split { grid-template-columns: minmax(0, 1fr); }
   .splitAsideFirst > :last-child { order: -1; }
+  .splitLead { grid-template-rows: none; grid-template-areas: "top" "main" "rail"; }
 }
 .page {
   max-width: calc(1360 * var(--u));
@@ -663,9 +669,50 @@ a.chipOnInk.chipOn, a.chipOnInk.chipOn:hover { background: var(--accent); color:
   .phoneOnly { display: none; }
 }
 
+/* Phones: a row of chips (`.strip`) or a segmented control runs on one line and scrolls sideways instead of
+   wrapping into a wall or running off the card. While more lies to the right, the right edge fades (where the
+   browser drives an animation from scrolling; elsewhere it just scrolls). Block padding keeps the 44px tap areas
+   and focus rings inside the scroll box; the end padding lets the last chip clear the fade. */
+@property --strip-fade { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes stripFade { from { --strip-fade: calc(32 * var(--u)); } to { --strip-fade: 0px; } }
+@media (max-width: 720px) {
+  .strip,
+  .seg { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; mask-image: linear-gradient(to left, transparent, black var(--strip-fade)); }
+  .strip::-webkit-scrollbar,
+  .seg::-webkit-scrollbar { display: none; }
+  .strip { padding: var(--s2) var(--s6) var(--s2) calc(3 * var(--u)); margin: calc(-1 * var(--s2)) 0 calc(-1 * var(--s2)) calc(-3 * var(--u)); }
+  .seg { padding-right: calc(3 * var(--u) + var(--s4)); }
+  /* The current link leads the line, so it is in view without scrolling */
+  .strip > a.chipOn { order: -1; }
+  /* A filter row's label stays put while its chips scroll under it */
+  .strip > .chipLabel { position: sticky; left: calc(-3 * var(--u)); z-index: 1; align-self: stretch; display: inline-flex; align-items: center; flex-shrink: 0; margin-left: calc(-3 * var(--u)); padding-left: calc(3 * var(--u)); background: var(--surface); }
+}
+@supports (animation-timeline: scroll()) {
+  @media (max-width: 720px) {
+    .strip,
+    .seg { animation: stripFade linear both; animation-timeline: scroll(self inline); }
+  }
+}
+
 /* A grid of compact tiles, two up on phones whatever its width elsewhere */
 @media (max-width: 720px) {
   .gridPhone2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
+  /* A sideways strip of cards running to the screen edges, each snapping to the page margin; the next card peeks in */
+  .gridStrip {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(82%, calc(320 * var(--u)));
+    gap: var(--s3);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--s4);
+    scrollbar-width: none;
+    margin: calc(-1 * var(--s3)) calc(-1 * var(--s4));
+    padding: var(--s3) var(--s4);
+  }
+  .gridStrip::-webkit-scrollbar { display: none; }
+  .gridStrip > * { scroll-snap-align: start; }
 }
 
 /* Touch screens: no keyboard to hint at, and each small control answers a 44px tap while keeping its drawn size */

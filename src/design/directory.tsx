@@ -163,11 +163,13 @@ export function InvestorExplorer({ first, total, src, sectors, categories, label
 
 export const PERSON_ROLES = ["All", "Founders", "Investors", "Operators"] as const;
 const byStartups = (role: (typeof PERSON_ROLES)[number]) => role === "Founders" || role === "Operators";
-const PERSON_COLUMNS: Column<PersonRow>[] = [
-  { key: "name", label: "Person", sort: (r) => r.name, render: (r) => <Identity name={r.name} hue={r.hue} sub={r.headline || undefined} size="sm" href={r.href} face /> },
-  { key: "companies", label: "Startups", numeric: true, strong: true, sort: (r) => r.companies, render: (r) => count(r.companies) },
-  { key: "deals", label: "Investments", numeric: true, muted: true, sort: (r) => r.deals, render: (r) => count(r.deals) },
-];
+const PERSON_NAME: Column<PersonRow> = { key: "name", label: "Person", sort: (r) => r.name, render: (r) => <Identity name={r.name} hue={r.hue} sub={r.headline || undefined} size="sm" href={r.href} face /> };
+const personCount = (key: "companies" | "deals", label: string, lead: boolean): Column<PersonRow> => ({ key, label, numeric: true, strong: lead, muted: !lead, sort: (r) => r[key], render: (r) => count(r[key]) });
+/** The number the list ranks by sits next to the name; the other (often blank: most angels founded nothing tracked) goes last. */
+const PERSON_COLUMNS = {
+  startups: [PERSON_NAME, personCount("companies", "Startups", true), personCount("deals", "Investments", false)],
+  deals: [PERSON_NAME, personCount("deals", "Investments", true), personCount("companies", "Startups", false)],
+};
 
 /** People: founders, angels and fund partners, operators. One entity per human; a person can hold several roles. */
 export function PeopleExplorer({ first, total, src, label }: { first: PersonRow[]; total: number; src: string; label: string }) {
@@ -196,7 +198,7 @@ export function PeopleExplorer({ first, total, src, label }: { first: PersonRow[
         <Segmented label="Role" options={PERSON_ROLES} value={role} onChange={(v) => { setRole(v); setPage(1); }} />
         <FilterField value={q} onChange={(v) => { setQ(v); setPage(1); }} placeholder={`Search ${total.toLocaleString("en-US")} people`} />
       </div>
-      <Paged label={label} columns={PERSON_COLUMNS} rows={filtered} rank={byStartups(role) ? { key: "companies", dir: "desc" } : { key: "deals", dir: "desc" }} total={full.rows ? undefined : total} pending={!plain && !full.rows ? <RowsState failed={full.failed} retry={full.retry} noun="people" /> : undefined} state={state} rowHref={(r) => r.href} noun="people" onClear={clear} />
+      <Paged label={label} columns={PERSON_COLUMNS[byStartups(role) ? "startups" : "deals"]} rows={filtered} rank={byStartups(role) ? { key: "companies", dir: "desc" } : { key: "deals", dir: "desc" }} total={full.rows ? undefined : total} pending={!plain && !full.rows ? <RowsState failed={full.failed} retry={full.retry} noun="people" /> : undefined} state={state} rowHref={(r) => r.href} noun="people" onClear={clear} />
     </>
   );
 }

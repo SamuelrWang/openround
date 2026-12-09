@@ -107,7 +107,7 @@ export function CardHead({ title, sub, end, pad, as = "span" }: { title: ReactNo
         <Text as={as} size="lead" weight="medium">{title}</Text>
         {sub && <Text size="small" tone="muted">{sub}</Text>}
       </div>
-      {end && <div className={cx(b.row, b.g2)}>{end}</div>}
+      {end && <div className={cx(b.row, b.g2, s.headEnd)}>{end}</div>}
     </div>
   );
 }
@@ -249,9 +249,9 @@ export function Crumbs({ items }: { items: { label: string; href?: string }[] })
 }
 
 /** Chips that navigate (categories). `on` marks the current one. */
-export function ChipLinks({ items, label, onInk }: { items: { label: string; href: string; on?: boolean; count?: number }[]; label: string; onInk?: boolean }) {
+export function ChipLinks({ items, label, onInk, strip }: { items: { label: string; href: string; on?: boolean; count?: number }[]; label: string; onInk?: boolean; /** One sideways-scrolling line on phones (navigation above a page's content). */ strip?: boolean }) {
   return (
-    <nav aria-label={label} className={cx(b.row, b.g1, b.wrap)}>
+    <nav aria-label={label} className={cx(b.row, b.g1, b.wrap, strip && b.strip)}>
       {items.map((it) => (
         <Link key={it.href} href={it.href} aria-current={it.on ? "page" : undefined} className={cx(b.chip, onInk && b.chipOnInk, it.on && b.chipOn)}>
           {it.label}

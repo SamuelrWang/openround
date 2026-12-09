@@ -3,10 +3,10 @@ import { SITE_NAME } from "@/config";
 import { SearchBox } from "@/design/search";
 import { ConnectCard } from "@/design/connect";
 import { mcpSnippets } from "@/mcp/snippets";
-import { CategoryCard, money, month } from "@/design/ui-blocks";
+import { CategoryCard, money, month, RoundRow } from "@/design/ui-blocks";
 import { DotBurst } from "@/design/ui-data";
-import { Card, CardHead, ChipLinks, Hero, List, ListRow, SectionHead, ValueCol } from "@/design/ui-page";
-import { Grid, Identity, Page, Pill, Stack, StageBadge, Text } from "@/design/ui";
+import { Card, CardHead, ChipLinks, Hero, List, SectionHead } from "@/design/ui-page";
+import { Grid, Page, Pill, Stack } from "@/design/ui";
 
 /** Rounds per month over the 24 months up to the newest round in the data, oldest first: the hero's dot burst. */
 function rhythm(dates: string[]) {
@@ -49,9 +49,7 @@ export default async function Home() {
         <CardHead pad title="Latest rounds" />
         <List>
           {rounds.map(({ startup: s, round: r }) => (
-            <ListRow key={r.id} href={`/s/${s.slug}`} end={<><StageBadge stage={r.round} /><ValueCol value={r.amount !== null ? money(r.amount) : "—"} sub={<Text size="micro" tone="muted">{month(r.date)}</Text>} /></>}>
-              <Identity name={s.name} hue={s.hue} logo={s.logo} sub={s.oneLiner} size="sm" />
-            </ListRow>
+            <RoundRow key={r.id} name={s.name} hue={s.hue} logo={s.logo} href={`/s/${s.slug}`} sub={s.oneLiner} round={r.round} amount={r.amount !== null ? money(r.amount) : null} date={month(r.date)} />
           ))}
         </List>
       </Card>

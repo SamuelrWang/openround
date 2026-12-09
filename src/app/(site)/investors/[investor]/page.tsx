@@ -109,7 +109,7 @@ async function InvestorPageContent({ params, searchParams }: { params: PageProps
 
       {p.programs.length > 0 && (
         <Card>
-          <CardHead title="Programs" sub={`${p.programs.length}`} />
+          <CardHead title="Programs" sub={`${p.programs.length} ${plural(p.programs.length, "program")}`} />
           <List>
             {p.programs.map((pr) => (
               <ListRow key={pr.name} end={pr.url ? <Button href={pr.url} size="sm" iconEnd={ExternalLink}>Apply</Button> : undefined}>
@@ -170,7 +170,7 @@ async function InvestorPageContent({ params, searchParams }: { params: PageProps
       />
       <ExternalLinks label="Links" links={[{ label: "X", href: p.links.x }, { label: "LinkedIn", href: p.links.linkedin }, { label: "YouTube", href: p.links.youtube }]} />
 
-      <Split asideFirst>
+      <Split>
         {tabs.length > 0 && (
           <Suspense fallback={<Skeleton width="lg" />}>
             <TabBody p={p} tabs={tabs} overview={overview} searchParams={searchParams} />
@@ -222,7 +222,7 @@ async function InvestorPageContent({ params, searchParams }: { params: PageProps
 
           {p.exits.length > 0 && (
             <Card size="sm">
-              <CardHead title="Exits" sub={p.exits.length > EXITS_SHOWN ? `${p.exits.length}` : undefined} />
+              <CardHead title="Exits" sub={p.exits.length > EXITS_SHOWN ? `${p.exits.length} ${plural(p.exits.length, "exit")}` : undefined} />
               {p.exits.length > EXITS_SHOWN ? (
                 <Suspense fallback={<Exits p={p} limit={EXITS_SHOWN} />}>
                   <ExitsFromUrl p={p} searchParams={searchParams} />

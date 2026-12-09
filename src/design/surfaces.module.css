@@ -27,7 +27,9 @@
   min-width: 0;
 }
 .wellFlush { padding: 0; gap: 0; overflow: hidden; }
-.head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s3); min-width: 0; }
+/* The end (actions, a segmented switch) drops under the title when the two don't fit on one line */
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--s3); min-width: 0; }
+.headEnd { max-width: 100%; }
 .headText { display: flex; flex-direction: column; gap: var(--s-1); min-width: 0; }
 .headPad { padding: var(--s5) var(--s6) var(--s4); }
 
@@ -136,6 +138,17 @@ a.listRow:hover { background: var(--well); }
 .tlDotEmpty { background: var(--surface); box-shadow: inset 0 0 0 calc(1.5 * var(--u)) var(--faint), 0 0 0 calc(3 * var(--u)) var(--surface); }
 .tlLine { width: var(--hair); flex: 1; background: var(--line); margin: var(--s0) 0; }
 .tlBody { display: flex; flex-direction: column; gap: var(--s1); padding-bottom: var(--s5); min-width: 0; }
+/* Folded pills: "+N more" opens the rest on their own line below */
+.fold { display: inline-flex; min-width: 0; }
+.fold[open] { flex-basis: 100%; }
+.fold[open] > summary { display: none; }
+.foldMore { cursor: pointer; list-style: none; position: relative; overflow: visible; }
+.foldMore::-webkit-details-marker { display: none; }
+.foldMore:hover { color: var(--text); box-shadow: inset 0 0 0 var(--hair) var(--text-2); }
+.foldMore:focus-visible { outline: none; box-shadow: var(--focus); }
+@media (pointer: coarse) {
+  .foldMore::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
+}
 .tlAmount { font-size: var(--t-lead); font-weight: var(--w-medium); white-space: nowrap; text-align: right; }
 
 /* Feed */
@@ -164,6 +177,11 @@ a.listRow:hover { background: var(--well); }
 .pageHead { display: flex; align-items: flex-start; gap: var(--s5); flex-wrap: wrap; min-width: 0; }
 .pageHeadText { display: flex; flex-direction: column; gap: var(--s1); min-width: 0; flex: 1 1 calc(320 * var(--u)); }
 .pageHeadEnd { flex-shrink: 0; flex-wrap: wrap; max-width: 100%; }
+/* Phones: the logo keeps its place beside the title on the narrowest screens; the actions drop below */
+@media (max-width: 720px) {
+  .pageHead { gap: var(--s4); }
+  .pageHeadText { flex-basis: calc(200 * var(--u)); }
+}
 
 /* Facts */
 .facts { margin: 0; display: flex; flex-direction: column; min-width: 0; }
@@ -198,7 +216,7 @@ a.listRow:hover { background: var(--well); }
   max-width: 14ch;
 }
 .heroSearch { width: 100%; max-width: calc(640 * var(--u)); display: flex; margin-top: var(--s2); }
-.heroChips { margin-top: var(--s1); }
+.heroChips { margin-top: var(--s1); align-self: stretch; max-width: calc(640 * var(--u)); min-width: 0; }
 .heroArt { display: flex; align-items: center; justify-content: center; min-width: 0; }
 @media (max-width: 960px) {
   .hero { grid-template-columns: minmax(0, 1fr); padding: var(--s8) var(--s6); }
@@ -208,6 +226,8 @@ a.listRow:hover { background: var(--well); }
 }
 @media (max-width: 720px) {
   .hero { padding: var(--s7) var(--s5) var(--s6); border-radius: var(--r-panel); }
+  /* Too little room beside the headline: the motif would sit behind its words */
+  .heroArt { display: none; }
   .heroTitle { font-size: calc(38 * var(--u)); }
 }
 /* Hero foot: a coral card below the hero, overlapping its bottom edge by --hero-overlap */
@@ -261,6 +281,10 @@ a.listRow:hover { background: var(--well); }
   scrollbar-width: thin;
 }
 .codeLine { min-height: var(--h-lg); display: flex; align-items: center; }
+/* Phones: a one-line snippet (the MCP URL) wraps rather than scroll under the copy button */
+@media (max-width: 720px) {
+  .codeLine { white-space: pre-wrap; overflow-wrap: anywhere; }
+}
 .codeLine:focus-visible,
 .codeBlock:focus-visible { outline: none; box-shadow: var(--focus); border-radius: inherit; }
 .codeCopy {

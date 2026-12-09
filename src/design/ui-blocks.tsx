@@ -234,6 +234,26 @@ export function InvestorPill({ name, href, kind }: { name: string; href: string;
   );
 }
 
+/** One round in a list (the home page's latest rounds): who raised, the stage, how much and when. On phones the stage moves into the line under the amount, so the one-liner keeps its room. */
+export function RoundRow({ name, hue, logo, href, sub, round, amount, date }: { name: string; hue: Hue; logo?: string | null; href: string; sub: string; round: string; amount: string | null; date: string }) {
+  const stage = round !== "Other" ? round : null;
+  return (
+    <ListRow
+      href={href}
+      end={
+        <>
+          <span className={b.hidePhone}>
+            <StageBadge stage={round} />
+          </span>
+          <ValueCol value={amount ?? "—"} sub={<Text size="micro" tone="muted">{stage && <span className={b.phoneOnly}>{`${stage} · `}</span>}{date}</Text>} />
+        </>
+      }
+    >
+      <Identity name={name} hue={hue} logo={logo} sub={sub} size="sm" />
+    </ListRow>
+  );
+}
+
 /**
  * One recent round: who raised, how much, at what stage, who led it. The startup's name opens its dossier and
  * each investor pill opens the investor, so the card itself is not a link. With no named lead, the first
@@ -267,7 +287,9 @@ export function MissingInfo({ missing, href }: { missing: string[]; href: string
           <Pill key={m} tone="outline">{m}</Pill>
         ))}
       </div>
-      <Button href={href} variant="primary" size="sm" icon={Pencil}>Add info</Button>
+      <div className={b.row}>
+        <Button href={href} variant="primary" size="sm" icon={Pencil}>Add info</Button>
+      </div>
     </Card>
   );
 }
@@ -295,7 +317,24 @@ export interface TimelineRound {
   source: { label: string; href: string };
 }
 
-/** Rounds in time order, earliest first (pass them that way): amount, valuation, who led, who joined, and the source. The latest round gets the coral dot. */
+/** Investor pills on one round line before the rest fold behind "+N more". */
+const PILLS_SHOWN = 6;
+
+/** Pills past the first `max` fold behind a "+N more" pill that opens them in place (a details element: no script). */
+function Folded({ max, children }: { max: number; children: ReactNode[] }) {
+  if (children.length <= max + 1) return <>{children}</>;
+  return (
+    <>
+      {children.slice(0, max)}
+      <details className={s.fold}>
+        <summary className={cx(b.pill, b.pillOutline, s.foldMore)}>{`+${children.length - max} more`}</summary>
+        <div className={cx(b.row, b.g1, b.wrap)}>{children.slice(max)}</div>
+      </details>
+    </>
+  );
+}
+
+/** Rounds in time order, earliest first (pass them that way): amount, valuation, who led, who joined, and the source. The latest round gets the coral dot. A long investor list shows its first few, then "+N more". */
 export function FundingTimeline({ rounds }: { rounds: TimelineRound[] }) {
   return (
     <div className={s.timeline}>
@@ -309,7 +348,7 @@ export function FundingTimeline({ rounds }: { rounds: TimelineRound[] }) {
               {i < rounds.length - 1 && <span className={s.tlLine} />}
             </div>
             <div className={s.tlBody}>
-              <div className={cx(b.row, b.g2)}>
+              <div className={cx(b.row, b.g2, b.wrap)}>
                 <StageBadge stage={r.round} />
                 <Text size="small" tone="muted">{r.date}</Text>
                 {r.valuation && <Text size="small" tone="muted">{`· ${r.valuation}`}</Text>}
@@ -317,13 +356,13 @@ export function FundingTimeline({ rounds }: { rounds: TimelineRound[] }) {
               {leads.length > 0 && (
                 <div className={cx(b.row, b.g1, b.wrap)}>
                   <Text size="small" tone="text2">Led by</Text>
-                  {leads.map((p) => <InvestorPill key={p.href} {...p} />)}
+                  <Folded max={PILLS_SHOWN}>{leads.map((p) => <InvestorPill key={p.href} {...p} />)}</Folded>
                 </div>
               )}
               {rest.length > 0 && (
                 <div className={cx(b.row, b.g1, b.wrap)}>
                   <Text size="small" tone="text2">{leads.length ? "With" : "Investors"}</Text>
-                  {rest.map((p) => <InvestorPill key={p.href} {...p} />)}
+                  <Folded max={PILLS_SHOWN}>{rest.map((p) => <InvestorPill key={p.href} {...p} />)}</Folded>
                 </div>
               )}
               <a href={r.source.href} target="_blank" rel="noreferrer" className={cx(b.row, b.g0, b.micro, b.toneMuted, b.link)}>
@@ -398,7 +437,18 @@ export function ChangeLog({ changes, fullUrl }: { changes: { sha: string; date: 
   );
 }
 
-/** Where the facts on a page came from. */
+/** A source's title; one left blank or set to its own URL reads as the address without the scheme ("cbinsights.com/company/1balance"). */
+function sourceTitle(title: string, url: string) {
+  if (title.trim() && !/^https?:\/\//i.test(title.trim())) return title;
+  try {
+    const u = new URL(url);
+    return `${u.host.replace(/^www\./i, "")}${u.pathname.replace(/\/+$/, "")}`;
+  } catch {
+    return title || url;
+  }
+}
+
+/** Where the facts on a page came from. Titles that are bare URLs read as host and path. */
 export function SourceList({ items }: { items: { title: string; url: string; meta: string }[] }) {
   return (
     <List>
@@ -406,7 +456,7 @@ export function SourceList({ items }: { items: { title: string; url: string; met
         <a key={x.url} href={x.url} target="_blank" rel="noreferrer" className={cx(s.listRow, s.listRowTight)}>
           <div className={b.grow}>
             <div className={b.stack}>
-              <Text size="small" weight="medium" truncate>{x.title}</Text>
+              <Text size="small" weight="medium" truncate>{sourceTitle(x.title, x.url)}</Text>
               <Text size="micro" tone="muted" truncate>{x.meta}</Text>
             </div>
           </div>

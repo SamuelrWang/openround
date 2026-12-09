@@ -253,7 +253,7 @@ export function ToggleChips({ options, selected, onChange, label, max }: { optio
   const capped = !open && max !== undefined && options.length > max + 1;
   const shown = capped ? options.filter((o, i) => i < max || selected.includes(o.value)) : options;
   return (
-    <div role="group" aria-label={label} className={cx(b.row, b.g1, b.wrap)}>
+    <div role="group" aria-label={label} className={cx(b.row, b.g1, b.wrap, b.strip)}>
       <span className={cx(b.small, b.toneMuted, b.chipLabel)}>{label}</span>
       <button type="button" aria-pressed={selected.length === 0} className={cx(b.chip, selected.length === 0 && b.chipOn)} onClick={() => onChange([])}>
         All

@@ -18,7 +18,7 @@ export default async function InvestorsIndex() {
       <PageHead title="Investors" sub="Who backs the startups here, and what they just led" />
       <Stack gap={4}>
         <SectionHead title="Latest rounds" />
-        <Grid min="sm">
+        <Grid min="sm" phone="strip">
           {rounds.map(({ startup: s, round: r }) => {
             const leads = r.participants.filter((p) => p.lead);
             const shown = (leads.length ? leads : r.participants).slice(0, 2);

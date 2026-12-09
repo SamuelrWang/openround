@@ -53,7 +53,7 @@ async function CategoryPageContent({ params, searchParams }: { params: PageProps
     <Page>
       <Crumbs items={[{ label: "Categories", href: "/#categories" }, { label: category.name }]} />
       <PageHead title={category.name} sub={list.length ? `${category.label} · ${list.length.toLocaleString("en-US")} startups${raised > 0 ? ` · ${money(raised)} raised` : ""}` : category.label} end={<Button href={issueUrl("new-startup.yml", { category: category.name })} icon={Plus} size="sm">Suggest a startup</Button>} />
-      <ChipLinks label="Categories" items={tracked.map((c) => ({ label: c.category.name, href: `/c/${c.category.slug}`, on: c.category.slug === slug, count: c.count }))} />
+      <ChipLinks label="Categories" strip items={tracked.map((c) => ({ label: c.category.name, href: `/c/${c.category.slug}`, on: c.category.slug === slug, count: c.count }))} />
       <Card flush>
         {list.length ? (
           <CategoryExplorer label={`${category.name} startups`} stages={ACTIVE_STAGES} regions={REGION_OPTIONS} first={rows.slice(0, FIRST_ROWS)} total={rows.length} src={`/rows/c/${slug}`} counts={categoryCounts(rows)} />

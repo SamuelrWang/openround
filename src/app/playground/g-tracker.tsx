@@ -11,12 +11,12 @@ import { InvestorExplorer, PeopleExplorer } from "@/design/directory";
 import { firmRows, personRows } from "@/data/directory";
 import { REGION_OPTIONS } from "@/data/regions";
 import { categoryCounts, categoryRows, FIRST_ROWS, roleFacets, roleRows, sectorCounts } from "@/data/rows";
-import { ArticleList, CategoryCard, ChangeLog, day, EntityList, ExperienceList, FundingTimeline, HeadcountView, InvestorLegend, MissingInfo, money, month, RoundTile, SourceList } from "@/design/ui-blocks";
+import { ArticleList, CategoryCard, ChangeLog, day, EntityList, ExperienceList, FundingTimeline, HeadcountView, InvestorLegend, MissingInfo, money, month, RoundRow, RoundTile, SourceList } from "@/design/ui-blocks";
 import { RoleItem, RoleTracker } from "@/design/role-tracker";
 import { SaveToggle } from "@/design/interactive";
 import { SavedLists } from "@/design/saved-lists";
 import { DotBurst } from "@/design/ui-data";
-import { Card, CardHead, Crumbs, ExternalLinks, Facts, Hero, List, LoadMore, PageHead, SiteShot, TabLinks } from "@/design/ui-page";
+import { Card, CardHead, ChipLinks, Crumbs, ExternalLinks, Facts, Hero, List, LoadMore, PageHead, SiteShot, TabLinks } from "@/design/ui-page";
 import { dealRows } from "../(site)/_edit/format";
 import { shotOf } from "@/data/shots";
 import { historyOf } from "@/data/history";
@@ -186,14 +186,26 @@ export async function Tracker() {
           ]}
         />
       </Specimen>
-      <Specimen name="RoundTile · latest rounds on /investors (lead pills link to investors)">
-        <Grid min="sm">
+      <Specimen name="RoundTile in Grid (phone: strip) · latest rounds on /investors (lead pills link to investors; on phones one sideways row)">
+        <Grid min="sm" phone="strip">
           {(await latestRounds(4)).map(({ startup: x, round: r }) => {
             const leads = r.participants.filter((p) => p.lead);
             const shown = (leads.length ? leads : r.participants).slice(0, 2);
             return <RoundTile key={r.id} name={x.name} hue={x.hue} logo={x.logo} href={`/s/${x.slug}`} sub={x.category.name} round={r.round} amount={r.amount !== null ? money(r.amount) : "Undisclosed"} date={month(r.date)} investors={shown.map((p) => ({ name: p.investor.name, href: p.investor.href, kind: p.investor.type }))} more={r.participants.length - shown.length} />;
           })}
         </Grid>
+      </Specimen>
+      <Specimen name="RoundRow · latest rounds on the home page (on phones the stage joins the date line)">
+        <Card flush>
+          <List>
+            {(await latestRounds(4)).map(({ startup: x, round: r }) => (
+              <RoundRow key={r.id} name={x.name} hue={x.hue} logo={x.logo} href={`/s/${x.slug}`} sub={x.oneLiner} round={r.round} amount={r.amount !== null ? money(r.amount) : null} date={month(r.date)} />
+            ))}
+          </List>
+        </Card>
+      </Specimen>
+      <Specimen name="ChipLinks strip · category navigation: one sideways line on phones, the current one first">
+        <ChipLinks label="Categories" strip items={(await getCategories()).slice(0, 12).map((c, i) => ({ label: c.name, href: `/c/${c.slug}`, on: i === 4 }))} />
       </Specimen>
       <Specimen name="InvestorExplorer · type Segmented · sector ToggleChips (counted from rounds)">
         <Card flush>
@@ -219,7 +231,7 @@ export async function Tracker() {
           </Card>
         </Grid>
       </Specimen>
-      <Specimen name="FundingTimeline · InvestorLegend">
+      <Specimen name="FundingTimeline · InvestorLegend (past six investors a line folds behind +N more)">
         <Card>
           <CardHead title="Funding" sub={`${money(s.raised ?? 0)} raised`} end={<InvestorLegend />} />
           <FundingTimeline

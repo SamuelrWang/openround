@@ -60,7 +60,7 @@ async function PersonPageContent({ params }: { params: PageProps<"/people/[perso
       />
       <ExternalLinks label="Links" links={[{ label: "GitHub", href: p.links.github }, { label: "YouTube", href: p.links.youtube }]} />
 
-      <Split asideFirst>
+      <Split>
         <Stack gap={4}>
           {p.companies.length > 0 && (
             <Card>
