@@ -669,19 +669,26 @@ a.chipOnInk.chipOn, a.chipOnInk.chipOn:hover { background: var(--accent); color:
   .phoneOnly { display: none; }
 }
 
-/* Phones: a row of chips (`.strip`) or a segmented control runs on one line and scrolls sideways instead of
-   wrapping into a wall or running off the card. While more lies to the right, the right edge fades (where the
-   browser drives an animation from scrolling; elsewhere it just scrolls). Block padding keeps the 44px tap areas
-   and focus rings inside the scroll box; the end padding lets the last chip clear the fade. */
+/* Phones: a row of chips (`.strip`), link tiles (`.tileStrip`) or a segmented control (its `.segWrap`) runs on one line and scrolls sideways
+   instead of wrapping into a wall or running off the card. While more lies to the right, the right edge fades
+   (where the browser drives an animation from scrolling; elsewhere it just scrolls). Block padding keeps the 44px
+   tap areas and focus rings inside the scroll box; the end padding lets the last item clear the fade.
+   Elsewhere the wrapper is not a box at all. */
+.segWrap { display: contents; }
 @property --strip-fade { syntax: "<length>"; inherits: false; initial-value: 0px; }
-@keyframes stripFade { from { --strip-fade: calc(32 * var(--u)); } to { --strip-fade: 0px; } }
+@keyframes stripFade { from { --strip-fade: calc(56 * var(--u)); } to { --strip-fade: 0px; } }
 @media (max-width: 720px) {
   .strip,
-  .seg { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; mask-image: linear-gradient(to left, transparent, black var(--strip-fade)); }
+  .segWrap,
+  .tileStrip { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; mask-image: linear-gradient(to left, transparent, black var(--strip-fade)); }
   .strip::-webkit-scrollbar,
-  .seg::-webkit-scrollbar { display: none; }
+  .segWrap::-webkit-scrollbar,
+  .tileStrip::-webkit-scrollbar { display: none; }
+  /* Link tiles share one row: they grow to fill it when they fit and scroll when they don't */
+  .tileStrip { gap: var(--s1); }
+  .tileStrip > .linkTile { flex: 1 0 auto; min-width: calc(56 * var(--u)); padding-inline: var(--s2); }
   .strip { padding: var(--s2) var(--s6) var(--s2) calc(3 * var(--u)); margin: calc(-1 * var(--s2)) 0 calc(-1 * var(--s2)) calc(-3 * var(--u)); }
-  .seg { padding-right: calc(3 * var(--u) + var(--s4)); }
+  .segWrap { display: flex; align-self: flex-start; min-width: 0; padding: calc(11 * var(--u)) var(--s6) calc(11 * var(--u)) calc(3 * var(--u)); margin: calc(-11 * var(--u)) 0 calc(-11 * var(--u)) calc(-3 * var(--u)); }
   /* The current link leads the line, so it is in view without scrolling */
   .strip > a.chipOn { order: -1; }
   /* A filter row's label stays put while its chips scroll under it */
@@ -690,7 +697,8 @@ a.chipOnInk.chipOn, a.chipOnInk.chipOn:hover { background: var(--accent); color:
 @supports (animation-timeline: scroll()) {
   @media (max-width: 720px) {
     .strip,
-    .seg { animation: stripFade linear both; animation-timeline: scroll(self inline); }
+    .segWrap,
+    .tileStrip { animation: stripFade linear both; animation-timeline: scroll(self inline); }
   }
 }
 
@@ -752,4 +760,19 @@ a.chipOnInk.chipOn, a.chipOnInk.chipOn:hover { background: var(--accent); color:
     height: max(100%, 44px);
     transform: translate(-50%, -50%);
   }
+}
+/* Touch screens: rows of small targets get room for a 40px tap each without the targets growing. A link pill
+   pads its own link box (instead of the tap layer above); wrapped rows of chips, buttons or switches and footer
+   rows open their line gaps; a named card or row (Identity
+   with a link) takes taps across its whole block. */
+@media (pointer: coarse) {
+  .pillHit { padding-block: calc((44px - var(--h-xs)) / 2); }
+  .pillHit::after { content: none; }
+  .wrap:has(> .chip),
+  .wrap:has(> .btn),
+  .wrap:has(> .segWrap) { row-gap: calc(42px - var(--h-sm)); }
+  .footerLinks { row-gap: var(--s3); }
+  .footerRow { row-gap: calc(18 * var(--u)); }
+  .identityLinked { position: relative; }
+  .identityLinked .identityLink::after { content: ""; position: absolute; inset: calc(-1 * var(--s1)) 0; }
 }

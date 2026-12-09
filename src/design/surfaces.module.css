@@ -138,16 +138,25 @@ a.listRow:hover { background: var(--well); }
 .tlDotEmpty { background: var(--surface); box-shadow: inset 0 0 0 calc(1.5 * var(--u)) var(--faint), 0 0 0 calc(3 * var(--u)) var(--surface); }
 .tlLine { width: var(--hair); flex: 1; background: var(--line); margin: var(--s0) 0; }
 .tlBody { display: flex; flex-direction: column; gap: var(--s1); padding-bottom: var(--s5); min-width: 0; }
-/* Folded pills: "+N more" opens the rest on their own line below */
+/* Folded pills: "+N more" opens the rest on their own line below. On phones the fold starts earlier: the pills
+   between the phone and wide caps (`.foldPhone`) hide until it opens, and a fold that only phones need
+   (`.foldPhoneOnly`) is not drawn elsewhere. */
 .fold { display: inline-flex; min-width: 0; }
 .fold[open] { flex-basis: 100%; }
 .fold[open] > summary { display: none; }
-.foldMore { cursor: pointer; list-style: none; position: relative; overflow: visible; }
+.foldMore { cursor: pointer; list-style: none; }
 .foldMore::-webkit-details-marker { display: none; }
-.foldMore:hover { color: var(--text); box-shadow: inset 0 0 0 var(--hair) var(--text-2); }
-.foldMore:focus-visible { outline: none; box-shadow: var(--focus); }
+.foldPhone { display: contents; }
+@media (max-width: 720px) {
+  .foldPhone { display: none; }
+  :has(> .fold[open]) > .foldPhone { display: contents; }
+}
+@media not all and (max-width: 720px) {
+  .foldPhoneOnly { display: none; }
+}
+/* The round's source link: a finger-sized tap on touch screens */
 @media (pointer: coarse) {
-  .foldMore::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
+  .tlSource { min-height: 40px; margin-block: calc(-1 * var(--s1)); }
 }
 .tlAmount { font-size: var(--t-lead); font-weight: var(--w-medium); white-space: nowrap; text-align: right; }
 
@@ -262,8 +271,7 @@ a.listRow:hover { background: var(--well); }
 .connectBlack .code { background: var(--on-ink-line); }
 .connectHead { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--s3); min-width: 0; }
 .connectTitle { display: flex; align-items: center; gap: var(--s2); min-width: 0; }
-.connectTabs { max-width: 100%; overflow-x: auto; scrollbar-width: none; border-radius: var(--r-pill); }
-.connectTabs::-webkit-scrollbar { display: none; }
+.connectTabs { max-width: 100%; min-width: 0; display: flex; }
 @media (max-width: 720px) {
   .connect { padding: var(--s4) var(--s4) var(--s4); border-radius: var(--r-card); }
 }
@@ -282,9 +290,9 @@ a.listRow:hover { background: var(--well); }
   scrollbar-width: thin;
 }
 .codeLine { min-height: var(--h-lg); display: flex; align-items: center; }
-/* Phones: a one-line snippet (the MCP URL) wraps rather than scroll under the copy button */
+/* Phones: a one-line snippet (the MCP URL) wraps at its slashes rather than scroll under the copy button */
 @media (max-width: 720px) {
-  .codeLine { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .codeLine { white-space: pre-wrap; overflow-wrap: break-word; }
 }
 .codeLine:focus-visible,
 .codeBlock:focus-visible { outline: none; box-shadow: var(--focus); border-radius: inherit; }

@@ -1,7 +1,7 @@
 /** Tracker blocks: the composed pieces a startup-tracker page is made of. Built only from the parts above. */
 import { ArrowUpRight, Pencil, type LucideIcon } from "lucide-react";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { isValidElement, type ReactNode } from "react";
 import b from "./base.module.css";
 import s from "./surfaces.module.css";
 import { day } from "./dates";
@@ -317,18 +317,33 @@ export interface TimelineRound {
   source: { label: string; href: string };
 }
 
-/** Investor pills on one round line before the rest fold behind "+N more". */
+/** Investor pills on one round line before the rest fold behind "+N more": six on wide screens, three on phones. */
 const PILLS_SHOWN = 6;
+const PILLS_SHOWN_PHONE = 3;
 
-/** Pills past the first `max` fold behind a "+N more" pill that opens them in place (a details element: no script). */
-function Folded({ max, children }: { max: number; children: ReactNode[] }) {
-  if (children.length <= max + 1) return <>{children}</>;
+/**
+ * Pills past the first few fold behind a "+N more" pill that opens them in place (a details element: no script).
+ * Phones fold after PILLS_SHOWN_PHONE: the pills between the two caps hide there until the fold opens. A fold of
+ * one is not worth it, so a line just over a cap shows whole.
+ */
+function Folded({ children }: { children: ReactNode[] }) {
+  const n = children.length;
+  if (n <= PILLS_SHOWN_PHONE + 1) return <>{children}</>;
+  const wide = n <= PILLS_SHOWN + 1 ? n : PILLS_SHOWN;
   return (
     <>
-      {children.slice(0, max)}
-      <details className={s.fold}>
-        <summary className={cx(b.pill, b.pillOutline, s.foldMore)}>{`+${children.length - max} more`}</summary>
-        <div className={cx(b.row, b.g1, b.wrap)}>{children.slice(max)}</div>
+      {children.slice(0, PILLS_SHOWN_PHONE)}
+      {children.slice(PILLS_SHOWN_PHONE, wide).map((c, i) => (
+        <span key={isValidElement(c) && c.key != null ? c.key : i} className={s.foldPhone}>{c}</span>
+      ))}
+      <details className={cx(s.fold, wide === n && s.foldPhoneOnly)}>
+        <summary className={cx(b.pillHit, s.foldMore)}>
+          <span className={cx(b.pill, b.pillOutline)}>
+            {wide < n && <span className={b.hidePhone}>{`+${n - wide} more`}</span>}
+            <span className={b.phoneOnly}>{`+${n - PILLS_SHOWN_PHONE} more`}</span>
+          </span>
+        </summary>
+        {wide < n && <div className={cx(b.row, b.g1, b.wrap)}>{children.slice(wide)}</div>}
       </details>
     </>
   );
@@ -356,16 +371,16 @@ export function FundingTimeline({ rounds }: { rounds: TimelineRound[] }) {
               {leads.length > 0 && (
                 <div className={cx(b.row, b.g1, b.wrap)}>
                   <Text size="small" tone="text2">Led by</Text>
-                  <Folded max={PILLS_SHOWN}>{leads.map((p) => <InvestorPill key={p.href} {...p} />)}</Folded>
+                  <Folded>{leads.map((p) => <InvestorPill key={p.href} {...p} />)}</Folded>
                 </div>
               )}
               {rest.length > 0 && (
                 <div className={cx(b.row, b.g1, b.wrap)}>
                   <Text size="small" tone="text2">{leads.length ? "With" : "Investors"}</Text>
-                  <Folded max={PILLS_SHOWN}>{rest.map((p) => <InvestorPill key={p.href} {...p} />)}</Folded>
+                  <Folded>{rest.map((p) => <InvestorPill key={p.href} {...p} />)}</Folded>
                 </div>
               )}
-              <a href={r.source.href} target="_blank" rel="noreferrer" className={cx(b.row, b.g0, b.micro, b.toneMuted, b.link)}>
+              <a href={r.source.href} target="_blank" rel="noreferrer" className={cx(b.row, b.g0, b.micro, b.toneMuted, b.link, s.tlSource)}>
                 {r.source.label}
                 <ArrowUpRight className={b.iconSm} />
               </a>
@@ -437,12 +452,18 @@ export function ChangeLog({ changes, fullUrl }: { changes: { sha: string; date: 
   );
 }
 
-/** A source's title; one left blank or set to its own URL reads as the address without the scheme ("cbinsights.com/company/1balance"). */
+/**
+ * A source's title. One left blank or set to its own URL reads as the address without the scheme, keeping a short
+ * path ("cbinsights.com/company/1balance") and dropping a long one (an article slug) for the host alone.
+ */
+const SOURCE_PATH_MAX = 24;
 function sourceTitle(title: string, url: string) {
   if (title.trim() && !/^https?:\/\//i.test(title.trim())) return title;
   try {
     const u = new URL(url);
-    return `${u.host.replace(/^www\./i, "")}${u.pathname.replace(/\/+$/, "")}`;
+    const host = u.host.replace(/^www\./i, "");
+    const path = u.pathname.replace(/\/+$/, "");
+    return path.length <= SOURCE_PATH_MAX ? `${host}${path}` : host;
   } catch {
     return title || url;
   }

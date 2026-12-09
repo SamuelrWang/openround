@@ -281,7 +281,7 @@ export function ExternalLinks({ links, label, tiles }: { links: { label: string;
   const shown = links.filter((l): l is typeof l & { href: string } => !!l.href);
   if (!shown.length) return null;
   return (
-    <nav aria-label={label} className={cx(b.row, tiles ? b.g2 : b.g1, b.wrap)}>
+    <nav aria-label={label} className={cx(b.row, tiles ? b.g2 : b.g1, b.wrap, tiles && b.tileStrip)}>
       {shown.map((l) => {
         const Mark = l.icon ?? Link2;
         return tiles ? (
@@ -379,13 +379,15 @@ export function Steps({ items }: { items: { title: string; sub?: ReactNode }[] }
 export function TabLinks({ label, tabs }: { label: string; tabs: { label: string; href: string; on: boolean }[] }) {
   if (tabs.length < 2) return null;
   return (
-    <nav aria-label={label} className={cx(b.seg, b.segMd)}>
-      {tabs.map((t) => (
-        <Link key={t.href} href={t.href} scroll={false} aria-current={t.on ? "page" : undefined} className={cx(b.segBtn, b.segLink, t.on && b.segOn)}>
-          {t.label}
-        </Link>
-      ))}
-    </nav>
+    <div className={b.segWrap}>
+      <nav aria-label={label} className={cx(b.seg, b.segMd)}>
+        {tabs.map((t) => (
+          <Link key={t.href} href={t.href} scroll={false} aria-current={t.on ? "page" : undefined} className={cx(b.segBtn, b.segLink, t.on && b.segOn)}>
+            {t.label}
+          </Link>
+        ))}
+      </nav>
+    </div>
   );
 }
 

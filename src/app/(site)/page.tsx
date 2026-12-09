@@ -31,7 +31,7 @@ export default async function Home() {
       <Hero
         eyebrow={<Pill tone="accent" size="md">{SITE_NAME}</Pill>}
         title="Every startup, round and open role, sourced."
-        search={<SearchBox size="lg" primary placeholder="Search startups, investors, founders" />}
+        search={<SearchBox size="lg" primary placeholder="Search startups, investors, founders" phonePlaceholder="Startups, investors, founders" />}
         chips={<ConnectCard tone="black" title="Search from your agent" badge={<Pill tone="accent">MCP</Pill>} snippets={mcpSnippets()} />}
         art={<DotBurst values={rhythm(roundDates)} />}
       />

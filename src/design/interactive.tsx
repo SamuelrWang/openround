@@ -29,22 +29,24 @@ export function Segmented<T extends string>({ options, value, onChange, size = "
   const [own, setOwn] = useState<T>(value ?? options[0]);
   const current = value ?? own;
   return (
-    <div role="radiogroup" aria-label={label} className={cx(b.seg, size === "md" && b.segMd, tone === "ink" && b.segInk, tone === "accent" && b.segAccent, tone === "black" && b.segBlack)}>
-      {options.map((o) => (
-        <button
-          key={o}
-          type="button"
-          role="radio"
-          aria-checked={o === current}
-          className={cx(b.segBtn, o === current && b.segOn)}
-          onClick={() => {
-            setOwn(o);
-            onChange?.(o);
-          }}
-        >
-          {o}
-        </button>
-      ))}
+    <div className={b.segWrap}>
+      <div role="radiogroup" aria-label={label} className={cx(b.seg, size === "md" && b.segMd, tone === "ink" && b.segInk, tone === "accent" && b.segAccent, tone === "black" && b.segBlack)}>
+        {options.map((o) => (
+          <button
+            key={o}
+            type="button"
+            role="radio"
+            aria-checked={o === current}
+            className={cx(b.segBtn, o === current && b.segOn)}
+            onClick={() => {
+              setOwn(o);
+              onChange?.(o);
+            }}
+          >
+            {o}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

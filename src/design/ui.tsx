@@ -273,11 +273,11 @@ export function Logo({ name, hue = "ink", size = "md", face, src }: { name: stri
 export function Identity({ name, sub, hue, size = "md", href, end, face, logo }: { name: string; sub?: ReactNode; hue?: Hue; size?: "sm" | "md" | "lg"; href?: string; end?: ReactNode; face?: boolean; logo?: string | null }) {
   const nameEl = <Text size={size === "lg" ? "h3" : size === "sm" ? "small" : "body"} weight="medium" truncate>{name}</Text>;
   return (
-    <div className={cx(b.row, size === "sm" ? b.g2 : b.g3)}>
+    <div className={cx(b.row, size === "sm" ? b.g2 : b.g3, href && b.identityLinked)}>
       <Logo name={name} hue={hue} size={size} face={face} src={logo} />
       <div className={b.stack}>
         <div className={cx(b.row, b.g2)}>
-          {href ? <Link href={href} className={b.link}>{nameEl}</Link> : nameEl}
+          {href ? <Link href={href} className={cx(b.link, b.identityLink)}>{nameEl}</Link> : nameEl}
           {end}
         </div>
         {sub && <Text size={size === "sm" ? "micro" : "small"} tone="muted" truncate>{sub}</Text>}

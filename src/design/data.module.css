@@ -239,6 +239,9 @@
 }
 
 /* A sort chip takes a finger-sized tap without growing */
+@media (pointer: coarse) and (max-width: 720px) {
+  .headRow { row-gap: calc(42px - var(--h-sm)); }
+}
 @media (pointer: coarse) {
   .sortBtn { position: relative; }
   .sortBtn::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }

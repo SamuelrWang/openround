@@ -14,7 +14,7 @@ import { tagLabel } from "@/data/tags";
 import { roleFacets, roleRows } from "@/data/rows";
 import { shotOf } from "@/data/shots";
 import { hostOf } from "@/data/url";
-import { ArticleList, day, EntityList, FundingTimeline, HeadcountView, InvestorLegend, MissingInfo, money, month, SourceList } from "@/design/ui-blocks";
+import { ArticleList, day, EntityList, FundingTimeline, HeadcountView, InvestorLegend, MissingInfo, money, month } from "@/design/ui-blocks";
 import { RoleTracker } from "@/design/role-tracker";
 import { SaveButton } from "@/design/saved";
 import { Figure } from "@/design/ui-data";
@@ -240,15 +240,11 @@ async function Discovered({ s }: { s: NonNullable<Awaited<ReturnType<typeof getS
       <Split>
         <Stack gap={4}>
           <Shot slug={s.slug} website={s.links.website} />
-          <Card size="sm">
-            <CardHead title="Found via" sub={`${s.foundVia.length} ${plural(s.foundVia.length, "source")}`} />
-            <SourceList items={s.foundVia.map((v) => ({ title: v.label, url: v.url, meta: `retrieved ${day(v.retrieved)}` }))} />
-          </Card>
-          <SourcesCard file={file} sources={s.sources} title={s.name} page={`/s/${s.slug}`} />
+          <SourcesCard file={file} sources={s.sources} foundVia={s.foundVia} title={s.name} page={`/s/${s.slug}`} />
+          <RelatedCard items={nearby} />
         </Stack>
         <Stack gap={4}>
           <MissingInfo missing={s.missing} href={startupEditUrl(s)} />
-          <RelatedCard items={nearby} />
           <HistoryCard file={file} />
         </Stack>
       </Split>

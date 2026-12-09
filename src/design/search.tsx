@@ -8,7 +8,7 @@
 import { CornerDownLeft, Folder, Search } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { cx, Logo, type Hue } from "./ui";
 import { decodeIndex } from "./search-index";
 import s from "./search.module.css";
@@ -82,12 +82,28 @@ function highlight(text: string, query: string): ReactNode {
   );
 }
 
+/** Whether the page is at phone width (the design system's 720px line). False on the server and in the first render. */
+const PHONE = "(max-width: 720px)";
+function usePhone() {
+  return useSyncExternalStore(
+    (notify) => {
+      const mq = window.matchMedia(PHONE);
+      mq.addEventListener("change", notify);
+      return () => mq.removeEventListener("change", notify);
+    },
+    () => window.matchMedia(PHONE).matches,
+    () => false,
+  );
+}
+
 /**
- * `indexUrl`: startups, investors and categories, loaded on first focus. `peopleUrl`: people (the larger half),
+ * `indexUrl`: startups, investors and categories, loaded on first focus. `phonePlaceholder`: a shorter hint where
+ * the long one would be cut off (the accessible label keeps the long one). `peopleUrl`: people (the larger half),
  * loaded only once a query leaves room in the results, i.e. few startups and investors match it.
  */
-export function SearchBox({ size = "md", placeholder = "Search", primary, indexUrl = "/search-index.json", peopleUrl = "/search-people.json", entries: given }: { size?: "md" | "lg"; placeholder?: string; primary?: boolean; indexUrl?: string; peopleUrl?: string; entries?: SearchEntry[] }) {
+export function SearchBox({ size = "md", placeholder = "Search", phonePlaceholder, primary, indexUrl = "/search-index.json", peopleUrl = "/search-people.json", entries: given }: { size?: "md" | "lg"; placeholder?: string; phonePlaceholder?: string; primary?: boolean; indexUrl?: string; peopleUrl?: string; entries?: SearchEntry[] }) {
   const router = useRouter();
+  const phone = usePhone();
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
   const [core, setCore] = useState<SearchEntry[] | null>(given ?? null);
@@ -168,7 +184,7 @@ export function SearchBox({ size = "md", placeholder = "Search", primary, indexU
           ref={input}
           type="search"
           className={s.input}
-          placeholder={placeholder}
+          placeholder={phone && phonePlaceholder ? phonePlaceholder : placeholder}
           aria-label={placeholder}
           role="combobox"
           aria-expanded={showPanel}

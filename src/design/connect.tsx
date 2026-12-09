@@ -8,6 +8,11 @@ import s from "./surfaces.module.css";
 import { Segmented } from "./interactive";
 import { cx, Text } from "./ui";
 
+/** A one-line snippet that wraps on a narrow screen breaks only after a slash ("https:// openround.example/ api/ mcp"), never inside a word or between "//". */
+function breakAtSlashes(code: string) {
+  return code.split(/(?<=\/)(?!\/)/).flatMap((part, i) => (i ? [<wbr key={i} />, part] : [part]));
+}
+
 export function CopyCode({ code, label }: { code: string; label: string }) {
   const [copied, setCopied] = useState(false);
   useEffect(() => {
@@ -19,7 +24,7 @@ export function CopyCode({ code, label }: { code: string; label: string }) {
   return (
     <div className={s.code}>
       <pre className={multiline ? s.codeBlock : s.codeLine} tabIndex={0} aria-label={label}>
-        <code>{code}</code>
+        <code>{multiline ? code : breakAtSlashes(code)}</code>
       </pre>
       <button
         type="button"
