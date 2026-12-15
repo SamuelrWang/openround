@@ -1,0 +1,34 @@
+name: Code check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# No secrets: every step runs against data/ in the checkout. The paywall test sets its own fake keys.
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # PageProps / LayoutProps and next-env.d.ts come from Next's route types, which a fresh checkout lacks.
+      - name: Route types
+        run: npx next typegen
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Lint
+        run: npx eslint .
+      - name: Unit tests
+        run: npm test
+      - name: MCP tools
+        run: npm run test:mcp
+      - name: MCP paywall
+        run: npm run test:paywall

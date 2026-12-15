@@ -11,7 +11,7 @@ if (process.argv.includes("--all")) {
   for (const s of store.startups) if ((s.status ?? "active") === "active") (core[s.category] ??= []).push(s.id);
 }
 const by = new Map(store.startups.map((s) => [s.id, s]));
-const accel = new Set<string>((TOP_ACCELERATORS as any as string[]).map(String));
+const accel = new Set<string>(TOP_ACCELERATORS);
 const gapCount: Record<string, number> = {};
 const tiers: Record<string, number> = {};
 const lines: string[] = [];
@@ -19,14 +19,14 @@ let need = 0;
 for (const [cat, ids] of Object.entries(core)) {
   const work: string[] = [];
   for (const id of ids) {
-    const s: any = by.get(id);
+    const s = by.get(id)!;
     tiers[s.tier ?? "tracked"] = (tiers[s.tier ?? "tracked"] ?? 0) + 1;
     const g: string[] = [];
     if (!s.description) g.push("description");
-    if (!(s.people ?? []).some((p: any) => p.founder)) g.push("founders");
+    if (!(s.people ?? []).some((p) => p.founder)) g.push("founders");
     if (!s.founded) g.push("founded");
     if (!s.links?.website) g.push("website");
-    const viaAccel = (s.programs ?? []).some((p: any) => accel.has(p.program));
+    const viaAccel = (s.programs ?? []).some((p) => accel.has(p.program));
     if (!(s.rounds ?? []).length && !viaAccel) g.push("round");
     if (!s.logo) g.push("logo");
     for (const x of g) gapCount[x] = (gapCount[x] ?? 0) + 1;

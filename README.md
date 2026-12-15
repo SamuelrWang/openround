@@ -4,7 +4,7 @@ An open dataset of startups (profiles, founders, funding rounds and participants
 
 - **Data:** plain YAML in `data/`, validated by `npm run data:check`. CC BY 4.0.
 - **Contribute:** see [CONTRIBUTING.md](CONTRIBUTING.md). Research method: [docs/RESEARCH.md](docs/RESEARCH.md).
-- **Downloads (on the live site):** [`/data/startups.xlsx`](https://openround-alpha.vercel.app/data/startups.xlsx) (one sheet per table), [`/data/startups.json`](https://openround-alpha.vercel.app/data/startups.json) (everything, nested as in the YAML) and `/data/csv/<table>.csv` (categories, startups, people, team, investors, funds, affiliations, rounds, roundparticipants, programs, roles, news, headcount, sources, leads). Static files written by `npm run data:exports` before every build and `next dev`; there is no downloads page.
+- **Downloads (on the live site):** `/data/startups.xlsx` (one sheet per table), `/data/startups.json` (everything, nested as in the YAML) and `/data/csv/<table>.csv` (categories, startups, people, team, investors, funds, affiliations, rounds, roundparticipants, programs, roles, news, headcount, sources, leads). Static files written by `npm run data:exports` before every build and `next dev`; there is no downloads page.
 
 ## MCP
 
@@ -71,7 +71,8 @@ schemas/              JSON Schema generated from src/data/files.ts
 scripts/              check, export, collectors
 src/data/             schemas (zod), loader, view models, export tables
 src/design/           design system; src/app/playground shows every component
-src/app/(site)/       /, /c/[category], /s/[startup], /investors, /investors/[investor], /people, /people/[person]
+src/app/(site)/       /, /c/[category], /s/[startup], /investors, /investors/[investor], /people, /people/[person],
+                      /contribute, /profile, /privacy, /terms
 src/app/api/mcp/      MCP endpoint; tools in src/mcp/
 ```
 
@@ -79,13 +80,17 @@ src/app/api/mcp/      MCP endpoint; tools in src/mcp/
 
 ```bash
 npm run data:check     # gate: schema, cross-references, sources
-npm run dev            # next dev; pages, search and downloads re-read data/ when it changes
-npm run build          # data:check, then next build (bad data fails the build)
+npm run dev            # next dev; pages and search re-read data/; re-run data:exports for downloads
+npm run build          # data:check, snapshot and exports, then next build (bad data fails the build)
+npm run data:exports   # rewrite the static downloads in public/data/
 npm run data:schemas   # rewrite schemas/ after changing src/data/files.ts
+npm test               # unit tests
 npm run test:mcp       # call every MCP tool against data/
 npm run test:paywall   # MCP paywall gate, sessions, Stripe signatures (no network)
-npm run collect:roles | collect:news | collect:formd | collect:yc | collect:logos
+npm run collect:roles | collect:news | collect:formd | collect:yc | collect:logos | collect:shots
 ```
+
+CI (`.github/workflows/`) runs the data check, schema check and build on every pull request, plus typecheck (`npx next typegen && npx tsc --noEmit`), `npx eslint .` and the three test commands. None of it needs secrets.
 
 The GitHub repository URL used by "Suggest an edit" and "Report an issue" is set in `src/config.ts`.
 
