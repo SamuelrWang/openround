@@ -1,28 +1,36 @@
 import type { Metadata } from "next";
-import { CONTACT_EMAIL, LEGAL_UPDATED, OPERATOR, SITE_NAME } from "@/config";
+import { CONTACT_EMAIL, LEGAL_UPDATED, LITE, OPERATOR, SITE_NAME } from "@/config";
 import { day } from "@/design/dates";
 import { Card, CardHead, Facts, PageHead } from "@/design/ui-page";
 import { Page, Prose, Split, Stack } from "@/design/ui";
 
 export const metadata: Metadata = {
   title: "Privacy",
-  description: "What Openround keeps when you browse, sign in or subscribe, who processes it, and how people in the data can have their page corrected or removed.",
+  description: LITE
+    ? "What Openround keeps when you browse, who processes it, and how people in the data can have their page corrected or removed."
+    : "What Openround keeps when you browse, sign in or subscribe, who processes it, and how people in the data can have their page corrected or removed.",
 };
 
-/** Written from what the code does (src/paywall, src/saved, src/proxy.ts); change it when they change. */
-const SECTIONS: { title: string; paragraphs: string[] }[] = [
+/**
+ * Written from what the code does (src/analytics, src/paywall, src/saved, src/proxy.ts); change it when they change.
+ * `full`: only on the full site (SITE_MODE in src/config.ts), which has accounts, saved lists, MCP and billing.
+ */
+const SECTIONS: { title: string; paragraphs: string[]; full?: true }[] = [
   {
     title: "Browsing",
     paragraphs: [
-      "Every page can be read without an account. The site sets no analytics, advertising or tracking cookies.",
-      "Like any website, our host receives your IP address, your browser's name and the pages you request, and keeps them in server logs for security and operations. The MCP server counts requests per IP address in memory to slow down abuse; those counts are not stored.",
+      "Every page can be read without an account. The site sets no cookies, for analytics, advertising or anything else.",
+      "To learn how many people visit, how long they stay and which pages they move between, we count visits ourselves: the page, the site that linked you, a rough screen size (phone, tablet or desktop), your country, and a random id for this visit that stays in your browser tab until you close it. We never store your IP address or browser details, only a one-way code made from them that changes every day, so a visitor can't be followed from one day to the next. No third party gets any of it. Browsers that send Do Not Track or Global Privacy Control are not counted.",
+      `Like any website, our host receives your IP address, your browser's name and the pages you request, and keeps them in server logs for security and operations.${LITE ? "" : " The MCP server counts requests per IP address in memory to slow down abuse; those counts are not stored."}`,
     ],
   },
   {
+    full: true,
     title: "Saved lists",
     paragraphs: ["Startups, investors and roles you save are kept in your browser's local storage on this device. They are never sent to us, and clearing your browser data deletes them."],
   },
   {
+    full: true,
     title: "Accounts",
     paragraphs: [
       "You need an account only to use the MCP server. You sign in with GitHub or Google, and we keep your account id and email address.",
@@ -31,12 +39,17 @@ const SECTIONS: { title: string; paragraphs: string[] }[] = [
     ],
   },
   {
+    full: true,
     title: "Payments",
     paragraphs: ["Pro is billed through Stripe, which collects and keeps your payment details. We keep only your Stripe customer id, your subscription's status and the end of the current billing period."],
   },
   {
     title: "Who processes data",
-    paragraphs: ["Vercel hosts the site. Supabase holds accounts, keys and usage counts. Stripe handles payments. GitHub or Google signs you in, whichever you choose. We don't sell personal data or use it for advertising."],
+    paragraphs: [
+      LITE
+        ? "Vercel hosts the site. Supabase holds the visit counts. We don't sell personal data or use it for advertising."
+        : "Vercel hosts the site. Supabase holds accounts, keys, usage counts and visit counts. Stripe handles payments. GitHub or Google signs you in, whichever you choose. We don't sell personal data or use it for advertising.",
+    ],
   },
   {
     title: "People in the data",
@@ -46,6 +59,7 @@ const SECTIONS: { title: string; paragraphs: string[] }[] = [
     ],
   },
   {
+    full: true,
     title: "Your choices",
     paragraphs: [`Sign out and disconnect apps from your profile at any time.${CONTACT_EMAIL ? ` To delete your account and everything kept with it, email ${CONTACT_EMAIL}.` : ""}`],
   },
@@ -61,7 +75,7 @@ export default function PrivacyPage() {
       <PageHead title="Privacy" sub={`Updated ${day(LEGAL_UPDATED)}`} />
       <Split asideFirst>
         <Stack gap={4}>
-          {SECTIONS.map((s) => (
+          {SECTIONS.filter((s) => !LITE || !s.full).map((s) => (
             <Card key={s.title}>
               <CardHead title={s.title} />
               <Prose paragraphs={s.paragraphs} />
@@ -72,10 +86,14 @@ export default function PrivacyPage() {
           <CardHead title="In short" />
           <Facts
             items={[
-              { label: "Browsing", value: "No account, no tracking cookies", long: true },
-              { label: "Saved lists", value: "Stay in your browser", long: true },
-              { label: "Accounts", value: "Your email, for MCP access", long: true },
-              { label: "Payments", value: "Through Stripe; we never see your card", long: true },
+              { label: "Browsing", value: "No account, no cookies; we count visits ourselves, never your IP", long: true },
+              ...(LITE
+                ? []
+                : [
+                    { label: "Saved lists", value: "Stay in your browser", long: true },
+                    { label: "Accounts", value: "Your email, for MCP access", long: true },
+                    { label: "Payments", value: "Through Stripe; we never see your card", long: true },
+                  ]),
               { label: "People", value: "Public professional facts, each sourced; removal on request", long: true },
             ]}
           />

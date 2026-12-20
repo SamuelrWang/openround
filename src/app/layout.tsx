@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
+import { Beacon } from "@/analytics/beacon";
 import { SITE_NAME, SITE_URL } from "@/config";
 import { designFont } from "@/design/font";
 import tokens from "@/design/tokens.module.css";
@@ -23,7 +25,13 @@ export const viewport: Viewport = { themeColor: "#eaeae4" };
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
-      <body className={`${designFont.className} ${tokens.scope}`}>{children}</body>
+      <body className={`${designFont.className} ${tokens.scope}`}>
+        {children}
+        {/* Reads the pathname, which suspends while prerendering pages with unknown params. */}
+        <Suspense fallback={null}>
+          <Beacon />
+        </Suspense>
+      </body>
     </html>
   );
 }

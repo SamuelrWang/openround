@@ -1,0 +1,101 @@
+/**
+ * First-party analytics, server side: store one event, read the summary. Supabase Postgres through PostgREST with
+ * plain fetch (as src/paywall/server.ts), the service key from env; the table and functions are in
+ * supabase/migrations/*_analytics.sql. Never imported by client code.
+ */
+import { createHash } from "node:crypto";
+
+const env = () => ({
+  url: (process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(/\/$/, ""),
+  service: process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY ?? "",
+  salt: process.env.ANALYTICS_SALT ?? "",
+});
+
+/** Events are stored only when the database and the salt are set; otherwise the site counts nothing. */
+export const analyticsReady = () => {
+  const e = env();
+  return !!(e.url && e.service && e.salt);
+};
+
+async function rpc<T>(fn: string, args: Record<string, unknown>): Promise<T> {
+  const { url, service } = env();
+  const headers: Record<string, string> = { apikey: service, "Content-Type": "application/json" };
+  // Legacy service_role keys are JWTs and also go in Authorization; new sb_secret_ keys go in apikey only.
+  if (service.startsWith("eyJ")) headers.Authorization = `Bearer ${service}`;
+  const res = await fetch(`${url}/rest/v1/rpc/${fn}`, { method: "POST", headers, body: JSON.stringify(args), cache: "no-store", signal: AbortSignal.timeout(5000) });
+  if (!res.ok) throw new Error(`analytics ${fn}: ${res.status} ${await res.text()}`);
+  const text = await res.text();
+  return (text ? JSON.parse(text) : null) as T;
+}
+
+/**
+ * The visitor's code for today: never the IP or user agent themselves, and a new code every UTC day (the date is
+ * in the hash), so visits can be counted per day but a visitor can't be followed across days.
+ */
+export function visitorHash(ip: string, ua: string, now = new Date()) {
+  return createHash("sha256").update(`${env().salt}|${now.toISOString().slice(0, 10)}|${ip}|${ua}`).digest("hex").slice(0, 32);
+}
+
+export type TrackedEvent = {
+  type: "pageview" | "leave";
+  session: string;
+  visitor: string;
+  path: string;
+  referrer: string | null;
+  utmSource: string | null;
+  utmMedium: string | null;
+  utmCampaign: string | null;
+  country: string | null;
+  device: "phone" | "tablet" | "desktop" | null;
+  duration: number | null;
+};
+
+export const track = (e: TrackedEvent) =>
+  rpc<null>("analytics_track", {
+    p_type: e.type,
+    p_session: e.session,
+    p_visitor: e.visitor,
+    p_path: e.path,
+    p_referrer: e.referrer,
+    p_utm_source: e.utmSource,
+    p_utm_medium: e.utmMedium,
+    p_utm_campaign: e.utmCampaign,
+    p_country: e.country,
+    p_device: e.device,
+    p_duration: e.duration,
+  });
+
+export type Summary = {
+  hours: number;
+  visitors: number;
+  visits: number;
+  pageviews: number;
+  avg_time_ms: number;
+  median_time_ms: number;
+  pages_per_visit: number;
+  share_moving_on: number;
+  top_paths: { path: string; pageviews: number; time_ms: number }[];
+  top_referrers: { referrer_host: string; visits: number }[];
+  top_moves: { from_path: string; to_path: string; moves: number }[];
+};
+
+/** The windows /stats and `npm run stats` show. */
+export const WINDOWS = [
+  { id: "24h", label: "24 hours", hours: 24 },
+  { id: "7d", label: "7 days", hours: 24 * 7 },
+  { id: "30d", label: "30 days", hours: 24 * 30 },
+] as const;
+
+/** Reading needs the database only (no salt). */
+export const summaryReady = () => {
+  const e = env();
+  return !!(e.url && e.service);
+};
+
+export const summary = (hours: number) => rpc<Summary>("analytics_summary", { p_hours: hours });
+
+/** "2m 05s", "48s": time on site. */
+export function duration(ms: number) {
+  const s = Math.round(ms / 1000);
+  return s < 60 ? `${s}s` : `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, "0")}s`;
+}
