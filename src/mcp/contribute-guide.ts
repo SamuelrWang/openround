@@ -3,7 +3,7 @@
  * and by the MCP server (how_to_contribute tool, contribute resource). Derived from AGENTS.md, CONTRIBUTING.md and
  * docs/RESEARCH.md; it adds no rules of its own. Change those first, then this.
  */
-import { MCP_URL, REPO_URL, SITE_NAME } from "@/config";
+import { LITE, MCP_URL, REPO_URL, SITE_NAME } from "@/config";
 
 const tick = "`";
 const fence = tick.repeat(3);
@@ -63,7 +63,7 @@ Tiers: ´tracked´ = full entry, rules enforced. ´discovered´ = light entry (n
 
 ## 5. Before you add anything
 
-- Search the site or the MCP server (´search´ tool, ${MCP_URL}) and ´data/startups/´, ´data/investors/´, ´data/people/´ for the company, its investors and founders. Match by website domain, then name.
+- Search the site${LITE ? "" : ` or the MCP server (´search´ tool, ${MCP_URL})`} and ´data/startups/´, ´data/investors/´, ´data/people/´ for the company, its investors and founders. Match by website domain, then name.
 - Check ´data/candidates/<category>.yaml´: if the company was already considered and rejected, do not redo it unless you have a new source that changes the reason.
 - Old slugs redirect (´data/redirects.yaml´); never reuse one.
 

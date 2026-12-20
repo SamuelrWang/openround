@@ -4,6 +4,13 @@
  */
 export const SITE_NAME = "Openround";
 /**
+ * Which version of the site ships (Samuel 2026-12-20). "lite": the free launch version, with no accounts, no Save
+ * or saved lists, no MCP server, sign-in, OAuth or billing; their pages and API routes answer 404 (src/proxy.ts).
+ * "full": everything, as before. One codebase: the full version's code stays and comes back by switching this.
+ */
+export const SITE_MODE: "lite" | "full" = "lite";
+export const LITE = SITE_MODE === "lite";
+/**
  * News on pages. Every item in data/news/ passed the Haiku relevance check on 2026-11-20 (scripts/news-check/);
  * the collector alone keeps every Google News hit for a name ("Proximal Ventures" on Proximal), so set this to
  * false again if unchecked items are ever merged.
@@ -41,10 +48,10 @@ export const MCP_URL = `${SITE_URL}${MCP_PATH}`;
 export const MCP_NAME = SITE_NAME.toLowerCase();
 
 /**
- * /profile, Save buttons and the Profile nav link: live everywhere (Samuel 2026-12-01, shipped with accounts and
- * MCP access). Saved items live in the browser (src/saved/).
+ * /profile, Save buttons and the Profile nav link: live in the full site (Samuel 2026-12-01, shipped with accounts
+ * and MCP access), off in lite. Saved items live in the browser (src/saved/).
  */
-export const PROFILE_LIVE = true;
+export const PROFILE_LIVE = !LITE;
 /**
  * The made-up sample people (the mock head on /profile, demo /u/* pages): dev only, never in production, until
  * real public profiles exist.

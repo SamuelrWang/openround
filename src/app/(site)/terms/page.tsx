@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CONTACT_EMAIL, GOVERNING_LAW, LEGAL_UPDATED, OPERATOR, SITE_NAME } from "@/config";
+import { CONTACT_EMAIL, GOVERNING_LAW, LEGAL_UPDATED, LITE, OPERATOR, SITE_NAME } from "@/config";
 import { FREE_LABEL, PRICE_LABEL } from "@/paywall/server";
 import { day } from "@/design/dates";
 import { Card, CardHead, Facts, PageHead } from "@/design/ui-page";
@@ -7,10 +7,14 @@ import { Page, Prose, Split, Stack } from "@/design/ui";
 
 export const metadata: Metadata = {
   title: "Terms",
-  description: "Openround's data is open under CC BY 4.0. The terms for using it, the MCP server and a Pro subscription.",
+  description: LITE ? "Openround's data is open under CC BY 4.0. The terms for using it and the site." : "Openround's data is open under CC BY 4.0. The terms for using it, the MCP server and a Pro subscription.",
 };
 
-const SECTIONS: { title: string; paragraphs: string[] }[] = [
+/** The site and, on the full site (SITE_MODE in src/config.ts), the MCP server. */
+const SERVICE = LITE ? "the site and the data" : "the site, the data and the MCP server";
+
+/** `full`: only on the full site, which has accounts, the MCP server and Pro. */
+const SECTIONS: { title: string; paragraphs: string[]; full?: true }[] = [
   {
     title: "Using the data",
     paragraphs: [
@@ -20,13 +24,15 @@ const SECTIONS: { title: string; paragraphs: string[] }[] = [
   },
   {
     title: "Accuracy",
-    paragraphs: ["Every fact links to its source, but sources can be wrong or out of date, and so can we. The site, the data and the MCP server are provided as is, without warranties of any kind. Nothing here is investment, legal or tax advice."],
+    paragraphs: [`Every fact links to its source, but sources can be wrong or out of date, and so can we. ${SERVICE[0].toUpperCase()}${SERVICE.slice(1)} are provided as is, without warranties of any kind. Nothing here is investment, legal or tax advice.`],
   },
   {
+    full: true,
     title: "Accounts and the MCP server",
     paragraphs: [`Pages and downloads need no account. The MCP server does: free accounts get ${FREE_LABEL}, and Pro is unlimited for ${PRICE_LABEL}. Keep your keys private. We may limit or suspend keys and accounts that abuse the service or try to get around its limits.`],
   },
   {
+    full: true,
     title: "Subscriptions",
     paragraphs: ["Pro renews every month through Stripe until you cancel. Cancel any time from your profile; Pro stays on until the end of the period you paid for."],
   },
@@ -36,7 +42,7 @@ const SECTIONS: { title: string; paragraphs: string[] }[] = [
   },
   {
     title: "Liability",
-    paragraphs: [`To the extent the law allows, ${SITE_NAME} is not liable for any loss that comes from using the site, the data or the MCP server.${GOVERNING_LAW ? ` These terms are governed by the laws of ${GOVERNING_LAW}.` : ""}`],
+    paragraphs: [`To the extent the law allows, ${SITE_NAME} is not liable for any loss that comes from using ${SERVICE}.${GOVERNING_LAW ? ` These terms are governed by the laws of ${GOVERNING_LAW}.` : ""}`],
   },
   {
     title: "Changes",
@@ -50,7 +56,7 @@ export default function TermsPage() {
       <PageHead title="Terms" sub={`Updated ${day(LEGAL_UPDATED)}`} />
       <Split asideFirst>
         <Stack gap={4}>
-          {SECTIONS.map((s) => (
+          {SECTIONS.filter((s) => !LITE || !s.full).map((s) => (
             <Card key={s.title}>
               <CardHead title={s.title} />
               <Prose paragraphs={s.paragraphs} />
@@ -64,7 +70,7 @@ export default function TermsPage() {
               { label: "Data", value: "CC BY 4.0: use it, credit Openround", long: true },
               { label: "Code", value: "MIT", long: true },
               { label: "Logos", value: "Their owners', not licensed", long: true },
-              { label: "MCP server", value: `Free daily allowance, or ${PRICE_LABEL} for unlimited`, long: true },
+              ...(LITE ? [] : [{ label: "MCP server", value: `Free daily allowance, or ${PRICE_LABEL} for unlimited`, long: true }]),
               { label: "Accuracy", value: "Sourced, but no warranty", long: true },
             ]}
           />
