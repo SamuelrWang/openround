@@ -67,7 +67,11 @@ export const track = (e: TrackedEvent) =>
 
 export type Summary = {
   hours: number;
+  /** Distinct daily visitor hashes in the window: people only for a window of one day or less. */
   visitors: number;
+  /** Average of `daily` visitors: the number that means people for longer windows (the hash changes each UTC day). */
+  avg_daily_visitors: number;
+  daily: { day: string; visitors: number; visits: number }[];
   visits: number;
   pageviews: number;
   avg_time_ms: number;
@@ -85,6 +89,11 @@ export const WINDOWS = [
   { id: "7d", label: "7 days", hours: 24 * 7 },
   { id: "30d", label: "30 days", hours: 24 * 30 },
 ] as const;
+
+/** The visitor hash changes every UTC day, so only a window of one day can count distinct visitors. */
+export const multiDay = (hours: number) => hours > 24;
+export const visitorsLabel = (hours: number) => (multiDay(hours) ? "Visitors a day, average" : "Visitors");
+export const visitorsValue = (s: Summary) => (multiDay(s.hours) ? s.avg_daily_visitors : s.visitors);
 
 /** Reading needs the database only (no salt). */
 export const summaryReady = () => {

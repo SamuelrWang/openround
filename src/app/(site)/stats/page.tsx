@@ -4,13 +4,14 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { statsKeyOk } from "@/analytics/key";
-import { duration, summary, summaryReady, WINDOWS, type Summary } from "@/analytics/server";
+import { duration, multiDay, summary, summaryReady, visitorsLabel, visitorsValue, WINDOWS, type Summary } from "@/analytics/server";
+import { day } from "@/design/dates";
 import { Card, CardHead, Facts, List, ListRow, PageHead, PageLoading, TabLinks, ValueCol } from "@/design/ui-page";
 import { EmptyState, Grid, Page, Stack, Text } from "@/design/ui";
 
 export const metadata: Metadata = { title: "Stats", robots: { index: false, follow: false } };
 
-const num = (n: number) => n.toLocaleString("en-US");
+const num = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 1 });
 
 /**
  * Private site stats from the first-party analytics (src/analytics). 404 unless ?key= matches STATS_KEY: the proxy
@@ -55,7 +56,7 @@ async function Stats({ searchParams }: { searchParams: PageProps<"/stats">["sear
             <CardHead title="Visits" />
             <Facts
               items={[
-                { label: "Visitors", value: num(s.visitors) },
+                { label: visitorsLabel(s.hours), value: num(visitorsValue(s)) },
                 { label: "Visits", value: num(s.visits) },
                 { label: "Page views", value: num(s.pageviews) },
                 { label: "Time on site, average", value: duration(s.avg_time_ms) },
@@ -74,6 +75,12 @@ async function Stats({ searchParams }: { searchParams: PageProps<"/stats">["sear
               <CardHead pad title="Referrers" />
               <Rows empty="No referrers" rows={s.top_referrers.map((r) => ({ label: r.referrer_host, value: num(r.visits) }))} />
             </Card>
+            {multiDay(s.hours) && (
+              <Card flush>
+                <CardHead pad title="By day" />
+                <Rows empty="No days" rows={[...s.daily].reverse().map((d) => ({ label: day(d.day), value: num(d.visitors), sub: `${num(d.visits)} visits` }))} />
+              </Card>
+            )}
             <Card flush>
               <CardHead pad title="Moves" />
               <Rows empty="No moves" rows={s.top_moves.map((m) => ({ label: `${m.from_path} → ${m.to_path}`, value: num(m.moves) }))} />
