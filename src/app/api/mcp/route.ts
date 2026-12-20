@@ -1,6 +1,7 @@
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { createServer } from "@/mcp/tools";
 import { blockedResult, blockMessage, failOpenAllowed, keyFrom, lowNote, STORE_DOWN, toolCalls, withNote } from "@/paywall/gate";
+import { ipLimiter, ipOf } from "@/lib/ip-limit";
 import { challenge } from "@/paywall/oauth";
 import { meter, paywallOn, type Meter } from "@/paywall/server";
 
@@ -12,24 +13,9 @@ import { meter, paywallOn, type Meter } from "@/paywall/server";
  * browser sign-in, the token is a key); a key that is revoked or unknown also answers 401 so the client signs in again.
  */
 
-/** Requests per IP per window. In memory, so per server instance: a soft guard, not a quota. */
+/** Requests per IP per minute (src/lib/ip-limit.ts: in memory, per server instance). */
 const LIMIT = 120;
-const WINDOW_MS = 60_000;
-const hits = new Map<string, { start: number; count: number }>();
-
-function rateLimited(ip: string) {
-  const now = Date.now();
-  if (hits.size > 10_000) for (const [k, v] of hits) if (now - v.start > WINDOW_MS) hits.delete(k);
-  const e = hits.get(ip);
-  if (!e || now - e.start > WINDOW_MS) {
-    hits.set(ip, { start: now, count: 1 });
-    return 0;
-  }
-  e.count++;
-  return e.count > LIMIT ? Math.ceil((e.start + WINDOW_MS - now) / 1000) : 0;
-}
-
-const ipOf = (req: Request) => req.headers.get("x-forwarded-for")?.split(",")[0].trim() || req.headers.get("x-real-ip") || "local";
+const rateLimited = ipLimiter(LIMIT, 60_000);
 
 /** Public, read-only: any origin may call it (browser-based MCP clients need CORS). */
 const CORS = {

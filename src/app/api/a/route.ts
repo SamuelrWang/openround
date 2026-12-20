@@ -1,28 +1,35 @@
 import { after, type NextRequest } from "next/server";
 import { analyticsReady, track, visitorHash, type TrackedEvent } from "@/analytics/server";
+import { SITE_URL } from "@/config";
+import { ipLimiter, ipOf } from "@/lib/ip-limit";
 
 /**
  * First-party analytics beacon (src/analytics/beacon.tsx posts here): one page view, or the visible time spent on
  * one. Always answers 204, stored or not, so counting can never break a page. Nothing is stored while the
- * database or ANALYTICS_SALT is unset, for bots, or past the per-IP limit. Never stores the IP or user agent:
+ * database or ANALYTICS_SALT is unset, for bots, for posts from other sites, or past the per-IP limit. Never stores the IP or user agent:
  * only the day's visitor hash (src/analytics/server.ts).
  */
 
 const MAX_BYTES = 2048;
-/** Events per IP per minute. In memory, so per server instance: a soft guard against floods, not a quota. */
-const LIMIT = 60;
-const WINDOW_MS = 60_000;
-const hits = new Map<string, { start: number; count: number }>();
+/** Events per IP per minute (src/lib/ip-limit.ts: in memory, per server instance). */
+const rateLimited = ipLimiter(60, 60_000);
 
-function rateLimited(ip: string) {
-  const now = Date.now();
-  if (hits.size > 10_000) for (const [k, v] of hits) if (now - v.start > WINDOW_MS) hits.delete(k);
-  const e = hits.get(ip);
-  if (!e || now - e.start > WINDOW_MS) {
-    hits.set(ip, { start: now, count: 1 });
-    return false;
+/**
+ * Only this site's pages may post: another site could otherwise make its visitors' browsers send beacons here
+ * (text/plain needs no CORS preflight) and fill the stats with made-up paths. Browsers send Sec-Fetch-Site and
+ * Origin with a beacon; a client that sends neither (old browser, script) is let through, rate-limited.
+ */
+function sameSite(req: NextRequest) {
+  const site = req.headers.get("sec-fetch-site");
+  if (site && site !== "same-origin") return false;
+  const origin = req.headers.get("origin");
+  if (!origin) return true;
+  try {
+    const host = new URL(origin).host;
+    return host === (req.headers.get("x-forwarded-host") ?? req.headers.get("host")) || host === new URL(SITE_URL).host;
+  } catch {
+    return false; // unparseable Origin ("null"): not one of our pages
   }
-  return ++e.count > LIMIT;
 }
 
 /** Crawlers, previews, headless browsers and HTTP libraries; most never run the beacon, this drops the rest. */
@@ -63,7 +70,8 @@ export async function POST(req: NextRequest) {
   if (!analyticsReady()) return done();
   const ua = req.headers.get("user-agent") ?? "";
   if (!ua || BOT.test(ua)) return done();
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || req.headers.get("x-real-ip") || "local";
+  if (!sameSite(req)) return done();
+  const ip = ipOf(req);
   if (rateLimited(ip)) return done();
   if (Number(req.headers.get("content-length") ?? 0) > MAX_BYTES) return done();
   const raw = await req.text();
