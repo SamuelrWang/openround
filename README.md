@@ -6,6 +6,25 @@ An open dataset of startups (profiles, founders, funding rounds and participants
 - **Contribute:** see [CONTRIBUTING.md](CONTRIBUTING.md). Research method: [docs/RESEARCH.md](docs/RESEARCH.md).
 - **Downloads (on the live site):** `/data/startups.xlsx` (one sheet per table), `/data/startups.json` (everything, nested as in the YAML) and `/data/csv/<table>.csv` (categories, startups, people, team, investors, funds, affiliations, rounds, roundparticipants, programs, roles, news, headcount, sources, leads). Static files written by `npm run data:exports` before every build and `next dev`; there is no downloads page.
 
+## Site mode
+
+`SITE_MODE` in `src/config.ts` picks the version that ships. `"lite"` (the free launch site): no accounts, Save buttons, saved lists, MCP server, sign-in, OAuth or billing; their pages and endpoints (`/profile`, `/connect`, `/billing`, `/oauth/*`, `/.well-known/oauth-*`, `/api/mcp`, `/api/auth/*`, `/api/billing/*`, `/api/account/*`, `/api/saved`) answer 404 from `src/proxy.ts`, and privacy and terms leave out their sections. `"full"`: everything below. The full site's code stays in the repo either way.
+
+## Analytics
+
+First-party, no cookies, no third parties. `src/analytics/beacon.tsx` (root layout) posts each page view (path, external referrer host, `utm_source` / `utm_medium` / `utm_campaign`, a random visit id kept in `sessionStorage`, phone / tablet / desktop) and the visible time on each page to `/api/a` (`src/app/api/a/route.ts`). It skips browsers with Do Not Track or Global Privacy Control, and dev unless `NEXT_PUBLIC_ANALYTICS_DEV=1`. The route drops bots and floods (60 events a minute per IP), stores a daily visitor hash (sha256 of salt, UTC date, IP and user agent, never the IP or user agent themselves) and the country from `x-vercel-ip-country`, and always answers 204. Table, views and functions: `supabase/migrations/20261220130000_analytics.sql` (apply it to the Supabase project first).
+
+Read it at `/stats?key=<STATS_KEY>` (404 without the key; windows 24 hours, 7 days, 30 days) or with `npm run stats`.
+
+| Env var | Use |
+| --- | --- |
+| `SUPABASE_URL` (or `NEXT_PUBLIC_SUPABASE_URL`) | The Supabase project; same as the paywall |
+| `SUPABASE_SECRET_KEY` (or `SUPABASE_SERVICE_ROLE_KEY`) | Server-only key that calls `analytics_track` / `analytics_summary` |
+| `ANALYTICS_SALT` | Long random string mixed into the visitor hash; unset = nothing is stored |
+| `STATS_KEY` | Long random string that opens `/stats`; unset = `/stats` is always 404 |
+
+Unset database or salt: the beacon still posts, the route answers 204 and stores nothing.
+
 ## MCP
 
 Agents can query the data through a read-only [MCP](https://modelcontextprotocol.io) server at `/api/mcp` (streamable HTTP, stateless, no auth, 120 requests per minute per IP). It reads the same build-time snapshot as the pages; `data/archive/` is never served. Code: `src/app/api/mcp/route.ts` (transport, rate limit) and `src/mcp/tools.ts` (tools).
