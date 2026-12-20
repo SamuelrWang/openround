@@ -69,7 +69,7 @@ export type Summary = {
   hours: number;
   /** Distinct daily visitor hashes in the window: people only for a window of one day or less. */
   visitors: number;
-  /** Average of `daily` visitors: the number that means people for longer windows (the hash changes each UTC day). */
+  /** Average of `daily` visitors over full days from the first day with visits (today left out): people a day, for longer windows. */
   avg_daily_visitors: number;
   daily: { day: string; visitors: number; visits: number }[];
   visits: number;

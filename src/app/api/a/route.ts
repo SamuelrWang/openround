@@ -21,7 +21,8 @@ const rateLimited = ipLimiter(60, 60_000);
  */
 function sameSite(req: NextRequest) {
   const site = req.headers.get("sec-fetch-site");
-  if (site && site !== "same-origin") return false;
+  if (site === "same-origin") return true; // the browser vouches for it, even with Origin: null (privacy settings)
+  if (site) return false;
   const origin = req.headers.get("origin");
   if (!origin) return true;
   try {

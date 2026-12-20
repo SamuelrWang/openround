@@ -123,8 +123,9 @@ $$;
 -- Everything /stats shows for the last p_hours: totals, time on site, pages per visit, top paths, referrers, moves.
 -- A visit counts only if it has a page view in the window (a late leave event alone is not a visit). visitor_hash
 -- changes every UTC day, so `visitors` is distinct people only within one day (the 24-hour window); longer windows
--- read `avg_daily_visitors` and `daily`: one row per UTC day of the window (ceil(p_hours / 24) days ending today,
--- today so far included, days without visits as 0).
+-- read `avg_daily_visitors` (over the window's full days from the first day with visits; 0 until one full day)
+-- and `daily`: one row per UTC day of the window (ceil(p_hours / 24) days ending today, today so far included,
+-- days without visits as 0).
 create or replace function public.analytics_summary(p_hours integer) returns jsonb
 language sql
 stable
@@ -165,7 +166,11 @@ as $$
   select jsonb_build_object(
     'hours', p_hours,
     'visitors', (select count(distinct visitor_hash) from e where type = 'pageview'),
-    'avg_daily_visitors', (select coalesce(round(avg(visitors), 1), 0) from d),
+    -- Full days only: from the first day with visits, today (partial) left out; `daily` still lists today.
+    'avg_daily_visitors', (
+      select coalesce(round(avg(visitors), 1), 0) from d
+      where day < (now() at time zone 'utc')::date and day >= (select min(day) from d where visitors > 0)
+    ),
     'daily', (select jsonb_agg(jsonb_build_object('day', day, 'visitors', visitors, 'visits', visits) order by day) from d),
     'visits', (select count(*) from s),
     'pageviews', (select count(*) from e where type = 'pageview'),
