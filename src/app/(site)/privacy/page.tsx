@@ -20,7 +20,7 @@ const SECTIONS: { title: string; paragraphs: string[]; full?: true }[] = [
     title: "Browsing",
     paragraphs: [
       LITE
-        ? "Every page can be read without an account. The site sets no cookies, for analytics, advertising or anything else."
+        ? "Every page can be read without an account."
         : "Every page can be read without an account. The site sets no analytics, advertising or tracking cookies.",
       "To learn how many people visit, how long they stay and which pages they move between, we count visits ourselves: the page, the site that linked you, any campaign tags in that link, a rough screen size (phone, tablet or desktop), your country, and a random id for this visit that stays in your browser tab until you close it. We never store your IP address or browser details, only a one-way code made from them that changes every day, so a visitor can't be followed from one day to the next. No third party gets any of it. Browsers that send Do Not Track or Global Privacy Control are not counted.",
       `Like any website, our host receives your IP address, your browser's name and the pages you request, and keeps them in server logs for security and operations.${LITE ? "" : " The MCP server counts requests per IP address in memory to slow down abuse; those counts are not stored."}`,
@@ -88,7 +88,7 @@ export default function PrivacyPage() {
           <CardHead title="In short" />
           <Facts
             items={[
-              { label: "Browsing", value: LITE ? "No account, no cookies; we count visits ourselves, never your IP" : "No account, no tracking cookies; we count visits ourselves, never your IP", long: true },
+              { label: "Browsing", value: LITE ? "No account; we count visits ourselves, never your IP" : "No account, no tracking cookies; we count visits ourselves, never your IP", long: true },
               ...(LITE
                 ? []
                 : [
