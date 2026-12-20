@@ -4,7 +4,7 @@ The data lives as plain YAML in `data/`. Anyone can correct a fact or add a star
 
 ## Get the data
 
-Everything in `data/` is CC BY 4.0. Ready-made exports on the live site: [`startups.xlsx`](/data/startups.xlsx), [`startups.json`](/data/startups.json), and one CSV per table at `/data/csv/<table>.csv` (e.g. [`rounds.csv`](/data/csv/rounds.csv)). Agents can also query it through the MCP server at `/api/mcp`.
+Everything in `data/` is CC BY 4.0. Ready-made exports on the live site: [`startups.xlsx`](/data/startups.xlsx), [`startups.json`](/data/startups.json), and one CSV per table at `/data/csv/<table>.csv` (e.g. [`rounds.csv`](/data/csv/rounds.csv)). An MCP server for agents is built but not live yet.
 
 ## Quick paths
 

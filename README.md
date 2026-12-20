@@ -14,7 +14,7 @@ An open dataset of startups (profiles, founders, funding rounds and participants
 
 First-party, no cookies, no third parties. `src/analytics/beacon.tsx` (root layout) posts each page view (path, external referrer host, `utm_source` / `utm_medium` / `utm_campaign`, a random visit id kept in `sessionStorage`, phone / tablet / desktop) and the visible time on each page to `/api/a` (`src/app/api/a/route.ts`). It skips browsers with Do Not Track or Global Privacy Control, and dev unless `NEXT_PUBLIC_ANALYTICS_DEV=1`. The route drops bots and floods (60 events a minute per IP), stores a daily visitor hash (sha256 of salt, UTC date, IP and user agent, never the IP or user agent themselves) and the country from `x-vercel-ip-country`, and always answers 204. Table, views and functions: `supabase/migrations/20261220130000_analytics.sql` (apply it to the Supabase project first).
 
-Read it at `/stats?key=<STATS_KEY>` (404 without the key; windows 24 hours, 7 days, 30 days) or with `npm run stats`.
+Read it at `/stats?key=<STATS_KEY>` (404 without the key; windows 24 hours, 7 days, 30 days) or with `npm run stats`. The key travels in the URL, so it ends up in browser history and request logs: share the link carefully, and change `STATS_KEY` if it leaks. The visitor hash changes every UTC day, so "Visitors" is distinct people only for 24 hours; 7 and 30 days show visitors a day, averaged, and per day.
 
 | Env var | Use |
 | --- | --- |
@@ -26,6 +26,8 @@ Read it at `/stats?key=<STATS_KEY>` (404 without the key; windows 24 hours, 7 da
 Unset database or salt: the beacon still posts, the route answers 204 and stores nothing.
 
 ## MCP
+
+Not live yet: full site only (`SITE_MODE = "full"`); the lite site answers 404 at `/api/mcp`.
 
 Agents can query the data through a read-only [MCP](https://modelcontextprotocol.io) server at `/api/mcp` (streamable HTTP, stateless, no auth, 120 requests per minute per IP). It reads the same build-time snapshot as the pages; `data/archive/` is never served. Code: `src/app/api/mcp/route.ts` (transport, rate limit) and `src/mcp/tools.ts` (tools).
 
