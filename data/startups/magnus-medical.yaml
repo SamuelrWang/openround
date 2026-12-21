@@ -30,12 +30,13 @@ links:
 ats:
   type: bamboohr
   board: magnusmedical
-last_verified: 2026-11-17
+last_verified: 2026-12-21
 source: k1
 confidence: medium
 review:
   - "note: no public source found for: headcount (only third-party estimates on Built In/Dealroom, not counts stated by company or press); businesswire releases returned 403 (2026-12-02 max-enrich)"
   - "note: PremierAlts says $89M across 2 rounds; Dealroom shows $10-50M disclosed equity. (https://www.premieralts.com/companies/magnus-medical)"
+  - "note: Two SEC Form D reports via aggregators; no press release states a round, label, lead or investors. Amended Form D filed 2026-05-26 shows $49,030,035 sold of $77,000,000 offering, first sale 2025-05-01 (may be cumulative). A second initial Form D shows $19M sold of $35M, first sale 2026-11-24. Amounts may overlap or be tranches of one financing; do not sum. (https://innolope.com/pulse/funding/6a21e658ad395cc135adc398)"
 field_sources:
   total_raised_usd_m: caplight
 people:
@@ -50,6 +51,20 @@ people:
     source: pf
     confidence: medium
 rounds:
+  - round: Other
+    date: 2025-05-01
+    amount_usd_m: 49.03
+    leads: []
+    investors: []
+    source: innolope-sec-form-d-2026-05
+    confidence: medium
+  - round: Other
+    date: 2026-11-24
+    amount_usd_m: 19
+    leads: []
+    investors: []
+    source: fundz-sec-form-d-2026-12
+    confidence: medium
   - round: Series A
     date: 2021-10-29
     amount_usd_m: 25
@@ -92,3 +107,17 @@ sources:
     publisher: Caplight
     kind: database
     retrieved: 2026-11-23
+  innolope-sec-form-d-2026-05:
+    url: https://innolope.com/pulse/funding/6a21e658ad395cc135adc398
+    title: "Magnus Medical, Inc. Form D (Amended)"
+    publisher: "Innolope (SEC Form D)"
+    kind: database
+    published: 2026-05-26
+    retrieved: 2026-12-21
+  fundz-sec-form-d-2026-12:
+    url: https://app.fundz.net/fundings/magnus-medical-funding-round-adea4c
+    title: "Magnus Medical funding round (Form D)"
+    publisher: "Fundz (SEC Form D)"
+    kind: database
+    published: 2026-12-08
+    retrieved: 2026-12-21
