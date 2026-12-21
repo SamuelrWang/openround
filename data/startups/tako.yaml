@@ -26,7 +26,7 @@ links:
 ats:
   type: ashby
   board: tako
-last_verified: 2026-11-17
+last_verified: 2026-12-21
 source: tako-ai
 confidence: high
 found_via:
@@ -49,6 +49,8 @@ review:
   - "alt: Seed date = 2024-11-11 (TechCrunch, $13.2M co-led by Ribbit Capital and Andreessen Horowitz; existing 2024-11-14 per LatamList kept) (https://techcrunch.com/?p=2912260)"
   - "note: no public source found for: total_raised (no opened page states a cumulative total), valuation. Jul 2025 $18M: LatamList names only Ribbit Capital and Andreessen Horowitz, no round label. (2026-12-02 max-enrich) (https://latamlist.com/tako-raises-18m-to-launch-ai-agents/)"
   - "note: no public source found for: headcount (no page opened states an employee count) (2026-12-02 max-enrich)"
+  - "alt: Jul 2025 round label = Other (old source: https://latamlist.com/tako-raises-18m-to-launch-ai-agents/)"
+  - "note: Bloomberg Linea (2026-06-22) fills the Series A label, Ribbit Capital lead and ONEVC for the Jul 2025 round. Page gives BRL only (R$100M), so the USD amount is unchanged and not re-derived. Same page: total raised R$175M since launch. (https://www.bloomberglinea.com.br/startups/startup-de-rh-tako-inicia-expansao-global-com-ia-para-recrutamento-e-mira-os-eua/)"
 field_sources:
   links.careers: tako-ai-home
   description: latamlist
@@ -68,14 +70,15 @@ people:
     source: tako
     confidence: high
 rounds:
-  - round: Other
+  - round: Series A
     date: 2025-07-31
     amount_usd_m: 18
     leads:
       - ribbit-capital
       - andreessen-horowitz
-    investors: []
-    source: latamlist
+    investors:
+      - onevc
+    source: bloomberg-linea-2026-06
     confidence: high
   - round: Seed
     date: 2024-11-14
@@ -139,3 +142,10 @@ sources:
     publisher: InfoMoney
     kind: press
     retrieved: 2026-11-18
+  bloomberg-linea-2026-06:
+    url: https://www.bloomberglinea.com.br/startups/startup-de-rh-tako-inicia-expansao-global-com-ia-para-recrutamento-e-mira-os-eua/
+    title: Startup de RH Tako inicia expansão global com IA para recrutamento e mira os EUA
+    publisher: Bloomberg Línea
+    kind: press
+    published: 2026-06-22
+    retrieved: 2026-12-21
