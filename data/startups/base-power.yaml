@@ -27,7 +27,7 @@ links:
 ats:
   type: ashby
   board: base-power
-last_verified: 2026-11-17
+last_verified: 2026-12-21
 source: bw
 confidence: medium
 review:
@@ -36,6 +36,8 @@ review:
   - "note: Homepage fetch showed no LinkedIn or X links. (https://www.basepowercompany.com)"
   - "note: 2026-12-02 max-enrich found X and LinkedIn links on the company site, which conflicts with the earlier note that the homepage showed none (https://www.basepowercompany.com)"
   - "note: no public source found for: careers, headcount (2026-12-02 max-enrich)"
+  - "alt: total_raised_usd_m = 2500 (https://dealroom.co/news/142739-base-power-raises-1b-series-d-at-13b-valuation-launches-us-built-home-ba/)"
+  - "note: Dealroom summary only, dated 2026-08-03 (page date, may be later than the announcement); no company release opened. DefiLlama snippet gives 2026-06-23 and $1.07B. Dealroom's total is 'over $2.5B'; existing 2270 kept. (https://defillama.com/pre-ipo/base-power)"
 field_sources:
   description: techcrunch-2025-10
   links.x: base-power-home
@@ -54,6 +56,29 @@ people:
     source: bw
     confidence: medium
 rounds:
+  - round: Series D
+    date: 2026-08-03
+    amount_usd_m: 1000
+    valuation_usd_m: 13000
+    valuation_basis: post
+    leads:
+      - ribbit-capital
+      - addition
+      - valor-equity-partners
+      - jpmorgan-chase
+    investors:
+      - altimeter-capital
+      - d1-capital-partners
+      - sands-capital
+      - coatue
+      - layer-global
+      - energy-impact-partners
+      - thrive-capital
+      - andreessen-horowitz
+      - lightspeed-venture-partners
+      - capitalg
+    source: dealroom-2026-08
+    confidence: medium
   - round: Series C
     date: 2025-10-08
     amount_usd_m: 1000
@@ -113,3 +138,10 @@ sources:
     publisher: Forge
     kind: database
     retrieved: 2026-11-23
+  dealroom-2026-08:
+    url: https://dealroom.co/news/142739-base-power-raises-1b-series-d-at-13b-valuation-launches-us-built-home-ba/
+    title: Base Power raises $1B Series D at $13B valuation, launches US-built home battery
+    publisher: Dealroom
+    kind: database
+    published: 2026-08-03
+    retrieved: 2026-12-21
