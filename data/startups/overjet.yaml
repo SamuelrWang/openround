@@ -27,7 +27,7 @@ links:
 ats:
   type: ashby
   board: overjet
-last_verified: 2026-11-17
+last_verified: 2026-12-21
 source: overjet-com
 confidence: high
 found_via:
@@ -44,6 +44,7 @@ review:
   - "alt: amount_usd_m = 53 and investors [march-capital] (as investor, not lead) on Series C 2024-03-05 (old source: https://news.google.com/rss/search?q=Overjet+raises+Series); Built In states $53.2M, led by March Capital, no other investors. Pulse 2.0 (https://pulse2.com/overjet-dental-ai-company-raises-53-million-at-550-million-valuation/amp/) also names General Catalyst, Insight, E14, Crosslink, Spring Rock, Liquid 2, Harmonic Growth Partners and the ADA but has no original date."
   - "alt: label = Other, date = 2021-12-21 and leads = [] on the $42.5M round (old source: https://news.google.com/rss/search?q=Overjet+raises+Series); TechCrunch 2021-12-20 states Series B led by General Catalyst and Insight Partners."
   - "note: no public source found for: x (homepage links only LinkedIn and YouTube), headcount (TechCrunch 2020 says 'around 20', approximate and stale, skipped) (2026-12-02 max-enrich)"
+  - "note: Fundz links an SEC filing but names no round label or investors for the $24.6M raise dated 2025-12-12. CB Insights calls it Series C-II $24.56M dated 2025-12-24; date conflict, label unconfirmed. (https://www.cbinsights.com/company/overjet/financials)"
 field_sources:
   founded: overjet
   total_raised_usd_m: overjet-2
@@ -59,6 +60,13 @@ people:
     source: mit-news
     confidence: medium
 rounds:
+  - round: Other
+    date: 2025-12-12
+    amount_usd_m: 24.6
+    leads: []
+    investors: []
+    source: fundz-overjet
+    confidence: medium
   - round: Series C
     date: 2024-03-05
     amount_usd_m: 53.2
@@ -142,3 +150,10 @@ sources:
     publisher: Pulse 2.0
     kind: press
     retrieved: 2026-11-26
+  fundz-overjet:
+    url: https://app.fundz.net/signals/overjet.ai
+    title: "Signals - overjet.ai"
+    publisher: Fundz
+    kind: database
+    published: 2025-12-12
+    retrieved: 2026-12-21
