@@ -7,7 +7,7 @@ export const contentType = OG_TYPE;
 
 const n = (x: number) => x.toLocaleString("en-US");
 
-/** The site's share image; every page without its own shows this one. */
+/** The site's share image; every page without its own shows this one. Roles count tracked startups only: light entries show none on their page. */
 export default async function Image() {
   const [startups, investors] = await Promise.all([getStartups(), getInvestorProfiles()]);
   return ogImage(
@@ -18,7 +18,7 @@ export default async function Image() {
       foot={[
         { value: n(investors.length), label: "Investors" },
         { value: n(startups.reduce((a, s) => a + s.rounds.length, 0)), label: "Rounds" },
-        { value: n(startups.reduce((a, s) => a + s.roles.length, 0)), label: "Open roles" },
+        { value: n(startups.filter((s) => s.tier === "tracked").reduce((a, s) => a + s.roles.length, 0)), label: "Open roles" },
       ]}
     />,
     { cache: false },

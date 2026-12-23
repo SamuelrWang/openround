@@ -17,7 +17,7 @@ export default async function Image({ params }: { params: Promise<{ category: st
   const { active, exited } = await startupsIn(slug);
   const raised = active.reduce((a, s) => a + (s.raised ?? 0), 0);
   const rounds = active.reduce((a, s) => a + s.rounds.length, 0);
-  const roles = active.reduce((a, s) => a + s.roles.length, 0);
+  const roles = active.filter((s) => s.tier === "tracked").reduce((a, s) => a + s.roles.length, 0);
   const foot = [
     rounds > 0 && { value: n(rounds), label: "Rounds" },
     roles > 0 && { value: n(roles), label: "Open roles" },
