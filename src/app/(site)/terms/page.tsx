@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CONTACT_EMAIL, GOVERNING_LAW, LEGAL_UPDATED, LITE, OPERATOR, SITE_NAME } from "@/config";
+import { CONTACT_EMAIL, GOVERNING_LAW, LEGAL_UPDATED, LITE, OPERATOR, REPO_PUBLIC, SITE_NAME } from "@/config";
 import { FREE_LABEL, PRICE_LABEL } from "@/paywall/server";
 import { day } from "@/design/dates";
 import { Card, CardHead, Facts, PageHead } from "@/design/ui-page";
@@ -18,8 +18,8 @@ const SECTIONS: { title: string; paragraphs: string[]; full?: true }[] = [
   {
     title: "Using the data",
     paragraphs: [
-      "The data is open under Creative Commons Attribution 4.0 (CC BY 4.0): copy, adapt and use it for any purpose, including commercially, as long as you credit Openround. The code is MIT licensed.",
-      "Company and investor names and logos belong to their owners and are not covered by either licence.",
+      `The data is open under Creative Commons Attribution 4.0 (CC BY 4.0): copy, adapt and use it for any purpose, including commercially, as long as you credit Openround.${REPO_PUBLIC ? " The code is MIT licensed." : ""}`,
+      `Company and investor names and logos belong to their owners and are not covered by ${REPO_PUBLIC ? "either" : "that"} licence.`,
     ],
   },
   {
@@ -38,7 +38,11 @@ const SECTIONS: { title: string; paragraphs: string[]; full?: true }[] = [
   },
   {
     title: "Contributing",
-    paragraphs: ["Edits you suggest through GitHub are published under the same licences (data CC BY 4.0, code MIT) and credited to your GitHub account. Contributions must be accurate and sourced."],
+    paragraphs: [
+      REPO_PUBLIC
+        ? "Edits you suggest through GitHub are published under the same licences (data CC BY 4.0, code MIT) and credited to your GitHub account. Contributions must be accurate and sourced."
+        : "Corrections and additions you send by email are published under the data's licence (CC BY 4.0), without your name or address. Contributions must be accurate and sourced.",
+    ],
   },
   {
     title: "Liability",
@@ -68,7 +72,7 @@ export default function TermsPage() {
           <Facts
             items={[
               { label: "Data", value: "CC BY 4.0: use it, credit Openround", long: true },
-              { label: "Code", value: "MIT", long: true },
+              ...(REPO_PUBLIC ? [{ label: "Code", value: "MIT", long: true }] : []),
               { label: "Logos", value: "Their owners', not licensed", long: true },
               ...(LITE ? [] : [{ label: "MCP server", value: `Free daily allowance, or ${PRICE_LABEL} for unlimited`, long: true }]),
               { label: "Accuracy", value: "Sourced, but no warranty", long: true },

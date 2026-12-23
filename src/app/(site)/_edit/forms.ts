@@ -1,5 +1,5 @@
 /**
- * "Suggest an edit" links: the GitHub issue forms in .github/ISSUE_TEMPLATE/edit-*.yml with every field filled
+ * "Suggest an edit" links: an email while the repo is private (REPO_PUBLIC in src/config.ts), else the GitHub issue forms in .github/ISSUE_TEMPLATE/edit-*.yml with every field filled
  * in from the page, so a contributor changes values in place instead of editing YAML. Long fields are capped
  * to keep the URL well under GitHub's limit (~8 KB).
  */

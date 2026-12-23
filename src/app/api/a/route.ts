@@ -10,6 +10,9 @@ import { ipLimiter, ipOf } from "@/lib/ip-limit";
  * only the day's visitor hash (src/analytics/server.ts).
  */
 
+/** Seconds. The event is stored after the response, waiting up to 20 s for a sleeping database (src/analytics/server.ts). */
+export const maxDuration = 30;
+
 const MAX_BYTES = 2048;
 /** Events per IP per minute (src/lib/ip-limit.ts: in memory, per server instance). */
 const rateLimited = ipLimiter(60, 60_000);

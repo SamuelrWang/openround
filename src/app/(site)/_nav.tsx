@@ -1,4 +1,4 @@
-import { DATA_LICENSE_URL, LITE, PROFILE_LIVE, REPO_URL, SITE_NAME } from "@/config";
+import { DATA_LICENSE_URL, LITE, PROFILE_LIVE, REPO_PUBLIC, REPO_URL, SITE_NAME } from "@/config";
 import { dataDate } from "@/data";
 import { lastDataChange } from "@/data/history";
 import { day } from "@/design/dates";
@@ -47,7 +47,7 @@ export async function SiteFooter() {
         { label: "People", href: "/people" },
         { label: "Contribute", href: "/contribute" },
         ...(LITE ? [] : [{ label: "MCP server", href: "/profile" }]),
-        { label: "GitHub", href: REPO_URL, external: true },
+        ...(REPO_PUBLIC ? [{ label: "GitHub", href: REPO_URL, external: true }] : []),
       ]}
       legal={[
         { label: "Data CC BY 4.0", href: DATA_LICENSE_URL, external: true },

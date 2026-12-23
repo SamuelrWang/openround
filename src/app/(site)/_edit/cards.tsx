@@ -1,6 +1,6 @@
 import { FileCode, Flag } from "lucide-react";
 import type { ReactNode } from "react";
-import { editUrl, issueUrl } from "@/config";
+import { editUrl, issueUrl, REPO_PUBLIC } from "@/config";
 import { kindLabel, needsInfo, type Investor, type Source, type Startup } from "@/data";
 import { day, SourceList } from "@/design/ui-blocks";
 import { plural } from "./format";
@@ -8,7 +8,7 @@ import { Card, CardHead, List, ListRow } from "@/design/ui-page";
 import { Button, Identity, NeedsInfo, Row, StageBadge } from "@/design/ui";
 
 /**
- * Sources of a data file, with links to edit it or report an issue on its page. `extra` adds buttons. `foundVia`
+ * Sources of a data file, with links to edit it (once the repo is public) or report an issue on its page. `extra` adds buttons. `foundVia`
  * (a discovered startup's portfolio or list pages) leads the list, marked "Found via", unless the same page is a source.
  */
 export function SourcesCard({ file, sources, title, page, extra, foundVia = [] }: { file: string; sources: Source[]; title: string; page: string; extra?: ReactNode; foundVia?: { label: string; url: string; retrieved: string }[] }) {
@@ -22,7 +22,7 @@ export function SourcesCard({ file, sources, title, page, extra, foundVia = [] }
       <CardHead title="Sources" sub={`${items.length} ${plural(items.length, "source")}`} />
       <SourceList items={items} />
       <Row gap={2} wrap>
-        <Button href={editUrl(file)} size="sm" icon={FileCode}>Edit the file</Button>
+        {REPO_PUBLIC && <Button href={editUrl(file)} size="sm" icon={FileCode}>Edit the file</Button>}
         <Button href={issueUrl("correction.yml", { title: `Correction: ${title}`, page })} size="sm" variant="ghost" icon={Flag}>Report an issue</Button>
         {extra}
       </Row>

@@ -11,6 +11,9 @@ import { EmptyState, Grid, Page, Stack, Text } from "@/design/ui";
 
 export const metadata: Metadata = { title: "Stats", robots: { index: false, follow: false } };
 
+/** Seconds: a sleeping database can take a while to answer (src/analytics/server.ts). */
+export const maxDuration = 30;
+
 const num = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 1 });
 
 /**

@@ -17,12 +17,15 @@ export const analyticsReady = () => {
   return !!(e.url && e.service && e.salt);
 };
 
+/** The free Supabase project sleeps when idle and its first answer took 5.3 s. Under the /api/a route's maxDuration. */
+const RPC_TIMEOUT_MS = 20_000;
+
 async function rpc<T>(fn: string, args: Record<string, unknown>): Promise<T> {
   const { url, service } = env();
   const headers: Record<string, string> = { apikey: service, "Content-Type": "application/json" };
   // Legacy service_role keys are JWTs and also go in Authorization; new sb_secret_ keys go in apikey only.
   if (service.startsWith("eyJ")) headers.Authorization = `Bearer ${service}`;
-  const res = await fetch(`${url}/rest/v1/rpc/${fn}`, { method: "POST", headers, body: JSON.stringify(args), cache: "no-store", signal: AbortSignal.timeout(5000) });
+  const res = await fetch(`${url}/rest/v1/rpc/${fn}`, { method: "POST", headers, body: JSON.stringify(args), cache: "no-store", signal: AbortSignal.timeout(RPC_TIMEOUT_MS) });
   if (!res.ok) throw new Error(`analytics ${fn}: ${res.status} ${await res.text()}`);
   const text = await res.text();
   return (text ? JSON.parse(text) : null) as T;
@@ -50,6 +53,10 @@ export type TrackedEvent = {
   duration: number | null;
 };
 
+/**
+ * One attempt only: the insert has no key to recognise a repeat, and after a timeout or 5xx it may already have
+ * been stored, so a retry could count the same view twice.
+ */
 export const track = (e: TrackedEvent) =>
   rpc<null>("analytics_track", {
     p_type: e.type,

@@ -1,7 +1,6 @@
-/**
- * Site settings. REPO_URL is the one place the GitHub repository is named; the repo is private until launch,
- * so "Suggest an edit" and "Report an issue" links work for collaborators only until it is public.
- */
+/** Site settings. REPO_URL is the one place the GitHub repository is named. */
+import { issueMail, type IssueTemplate } from "./lib/mailto";
+
 export const SITE_NAME = "Openround";
 /**
  * Which version of the site ships (Samuel 2026-12-20). "lite": the free launch version, with no accounts, no Save
@@ -16,28 +15,36 @@ export const LITE = SITE_MODE === "lite";
  * false again if unchecked items are ever merged.
  */
 export const SHOW_NEWS = true;
+/**
+ * Whether visitors can open REPO_URL (Samuel 2026-12-23: the lite launch keeps the repo private). While false,
+ * nothing on the site links to the repo or calls its API: suggestions, corrections and removal requests are emails
+ * to CONTACT_EMAIL (issueUrl below), and the file, history and contributor-board links are hidden. Separate from
+ * LITE: either can change without the other.
+ */
+export const REPO_PUBLIC: boolean = false;
 export const REPO_URL = "https://github.com/SamuelrWang/openround";
 export const REPO_BRANCH = "main";
 
 /** GitHub's web editor for a file in the repo, which forks and opens a pull request for outside contributors. */
 export const editUrl = (path: string) => `${REPO_URL}/edit/${REPO_BRANCH}/${path}`;
-/** A new issue from one of the forms in .github/ISSUE_TEMPLATE, with fields prefilled. */
-export const issueUrl = (template: "correction.yml" | "new-startup.yml" | "removal.yml" | "edit-startup.yml" | "edit-investor.yml" | "edit-person.yml", fields: Record<string, string> = {}) => `${REPO_URL}/issues/new?${new URLSearchParams({ template, ...fields })}`;
+/** A new issue from one of the forms in .github/ISSUE_TEMPLATE, with fields prefilled; an email while the repo is private. */
+export const issueUrl = (template: IssueTemplate, fields: Record<string, string> = {}) =>
+  REPO_PUBLIC ? `${REPO_URL}/issues/new?${new URLSearchParams({ template, ...fields })}` : issueMail(CONTACT_EMAIL, SITE_URL, template, fields);
 export const fileUrl = (path: string) => `${REPO_URL}/blob/${REPO_BRANCH}/${path}`;
 
 /**
- * The site's public origin, the one place it is named. The domain is not chosen yet: set NEXT_PUBLIC_SITE_URL
- * on the deployment; until then links and the MCP endpoint show this placeholder.
+ * The site's public origin, the one place it is named. NEXT_PUBLIC_SITE_URL on the deployment overrides
+ * the launch address (a custom domain later).
  */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://openround.example").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://openround-alpha.vercel.app").replace(/\/$/, "");
 /**
- * Who runs the site, for /privacy and /terms. Not decided yet (open in docs/LAUNCH-PLAN.md): each line that needs
- * one of these is left off the pages while it is empty. LEGAL_UPDATED is the date both pages show.
+ * Who runs the site, for /privacy and /terms. A line that needs one of these is left off the pages while it is
+ * empty; CONTACT_EMAIL must be set while REPO_PUBLIC is false. LEGAL_UPDATED is the date both pages show.
  */
-export const OPERATOR = "";
-export const CONTACT_EMAIL = "";
-export const GOVERNING_LAW = "";
-export const LEGAL_UPDATED = "2026-12-05";
+export const OPERATOR = "Samuel Wang";
+export const CONTACT_EMAIL = "srwang@usc.edu";
+export const GOVERNING_LAW = "California";
+export const LEGAL_UPDATED = "2026-12-23";
 /** Data and code licences, as in data/LICENSE and LICENSE. */
 export const DATA_LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/";
 

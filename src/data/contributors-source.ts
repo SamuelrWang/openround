@@ -11,7 +11,7 @@
  */
 import { execFileSync } from "node:child_process";
 import { cacheLife } from "next/cache";
-import { CONTRIB_PREVIEW, REPO_BRANCH, REPO_URL } from "../config";
+import { CONTRIB_PREVIEW, REPO_BRANCH, REPO_PUBLIC, REPO_URL } from "../config";
 import { demoContributions } from "./contributors-demo";
 import { boards, EXCLUDE, markerAuthor, recentByAuthor, type Author, type Boards, type Contribution, type FileChange, type RecentItem } from "./contributors";
 
@@ -163,11 +163,12 @@ export function fromGit(): Contribution[] {
 /** The last board read from GitHub in this process, served if a later read fails. */
 let lastGitHub: Leaderboard | null = null;
 
-/** The board for the /contribute page: GitHub when the repo is set (else its last good read), else git log, else empty. */
+/** The board for the /contribute page: GitHub when the repo is set (else its last good read), else git log, else empty. Always empty, with no API call, while the repo is private. */
 export async function getLeaderboard(): Promise<Leaderboard> {
   "use cache";
   cacheLife("hours");
   const now = new Date();
+  if (!REPO_PUBLIC) return build("none", [], now);
   const repo = repoSlug();
   let board: Leaderboard | null = null;
   if (repo) {

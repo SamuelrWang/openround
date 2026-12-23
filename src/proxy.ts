@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { CONTRIB_PREVIEW, LITE, SAMPLE_PROFILES } from "@/config";
+import { CONTRIB_PREVIEW, LITE, REPO_PUBLIC, SAMPLE_PROFILES } from "@/config";
 import { DEMO_LOGINS } from "@/data/contributors-demo";
 import { slugIndex } from "@/data/slugs";
 import { statsKeyOk } from "@/analytics/key";
@@ -17,7 +17,8 @@ const SLUG_KINDS = new Set(["c", "s", "investors", "people", "u"]);
 /**
  * Everywhere (dev and production): /stats answers 404 unless ?key= matches STATS_KEY (a page's own notFound()
  * streams with status 200 under Cache Components), and the lite site (SITE_MODE in src/config.ts) answers 404 for
- * the full site's account, MCP, OAuth and billing pages and endpoints.
+ * the full site's account, MCP, OAuth and billing pages and endpoints. Contributor pages (/u) are GitHub profiles
+ * and board standings, so they answer 404 while the repo is private.
  *
  * Production: unknown category, startup, investor and person slugs get a real 404 status (pages also call
  * notFound(), but with Cache Components their shell has already streamed with status 200), old startup slugs
@@ -31,6 +32,7 @@ export function proxy(request: NextRequest) {
   if (LITE && LITE_PAGES.test(path)) return notFound(request);
   if (LITE && LITE_ENDPOINTS.test(path)) return gone();
   const [, kind, slug] = path.split("/");
+  if (!REPO_PUBLIC && kind === "u") return notFound(request);
   // /profile and the lite-only paths of the matcher end here in the full site.
   if (!SLUG_KINDS.has(kind) || process.env.NODE_ENV !== "production") return NextResponse.next();
   // The sample people are dev-only; a real contributor's /u/<login> is public (it 404s itself if unknown).

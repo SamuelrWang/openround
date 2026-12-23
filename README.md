@@ -53,7 +53,7 @@ With `MCP_PAYWALL=on`, every tool call needs an account key: 75 free calls in th
 
 Setup: Supabase dashboard → Authentication → Providers: enable GitHub and Google, and add `<site>/api/auth/callback` to the redirect URLs. Stripe: a $3.99/month recurring price and a webhook to `<site>/api/billing/webhook` for `customer.subscription.created/updated/deleted`. Billing is our own page, `/billing` (Payment Element for the card; upgrade, cancel at period end, resume, replace card, invoices; no hosted Checkout or portal). Env: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID`, `STRIPE_WEBHOOK_SECRET`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, optional `PAYWALL_SESSION_SECRET`, then `MCP_PAYWALL=on`. Tests: `npm run test:paywall`.
 
-Money is US$ millions, missing fields are unknown, and every fact carries its source URL. The public endpoint comes from `NEXT_PUBLIC_SITE_URL` (`src/config.ts`); replace `https://openround.example` below with it, or `http://localhost:3000` in dev.
+Money is US$ millions, missing fields are unknown, and every fact carries its source URL. The public endpoint comes from `SITE_URL` in `src/config.ts` (override with `NEXT_PUBLIC_SITE_URL`); replace `https://openround.example` below with it, or `http://localhost:3000` in dev.
 
 ```bash
 claude mcp add --transport http openround https://openround.example/api/mcp

@@ -81,7 +81,7 @@ const BTN: Record<ButtonVariant, string | undefined> = { primary: b.btnPrimary, 
  */
 /**
  * `plain` with `href`: an ordinary same-tab link, never prefetched. For hrefs that act when visited (sign in,
- * sign out, checkout): next/link would prefetch them.
+ * sign out, checkout): next/link would prefetch them. mailto: links are always plain.
  */
 export function Button({ variant = "secondary", size = "md", icon: Icon, iconEnd: IconEnd, href, download, plain, stay, submit, onClick, disabled, children }: { variant?: ButtonVariant; size?: "sm" | "md" | "lg"; icon?: LucideIcon; iconEnd?: LucideIcon; href?: string; download?: boolean; plain?: boolean; /** With an in-site `href`: keep the scroll position (Load more, Show all: the page grows in place). */ stay?: boolean; /** Submits the surrounding <form> (server-side POST, e.g. an OAuth consent). */ submit?: boolean; onClick?: () => void; disabled?: string; children: ReactNode }) {
   const className = cx(b.btn, BTN[variant], size === "sm" && b.btnSm, size === "lg" && b.btnLg);
@@ -106,7 +106,7 @@ export function Button({ variant = "secondary", size = "md", icon: Icon, iconEnd
         {body}
       </a>
     );
-  if (href && plain)
+  if (href && (plain || href.startsWith("mailto:")))
     return (
       <a href={href} className={className}>
         {body}

@@ -3,7 +3,7 @@ import { exitLabel } from "@/data/status";
 import { Briefcase, ExternalLink, Flag, Globe, Pencil } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { editUrl } from "@/config";
+import { editUrl, issueUrl, REPO_PUBLIC } from "@/config";
 import { HistoryCard } from "../../_edit/history";
 import { startupEditUrl } from "../../_edit/forms";
 import { RelatedCard, SourcesCard } from "../../_edit/cards";
@@ -143,7 +143,7 @@ async function DossierContent({ params, searchParams }: { params: PageProps<"/s/
                 }))}
               />
             ) : (
-              <EmptyState icon={Flag} title="No rounds recorded" action={<Button href={editUrl(file)} size="sm" icon={Pencil}>Add a round</Button>} />
+              <EmptyState icon={Flag} title="No rounds recorded" action={<Button href={REPO_PUBLIC ? editUrl(file) : issueUrl("edit-startup.yml", { title: `Add a round: ${s.name}`, page: `/s/${s.slug}` })} size="sm" icon={Pencil}>Add a round</Button>} />
             )}
           </Card>
 
