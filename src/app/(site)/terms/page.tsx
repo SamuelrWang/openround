@@ -24,7 +24,7 @@ const SECTIONS: { title: string; paragraphs: string[]; full?: true }[] = [
   },
   {
     title: "Accuracy",
-    paragraphs: [`Every fact links to its source, but sources can be wrong or out of date, and so can we. ${SERVICE[0].toUpperCase()}${SERVICE.slice(1)} are provided as is, without warranties of any kind. Nothing here is investment, legal or tax advice.`],
+    paragraphs: [`Every fact comes from a public source, but sources can be wrong or out of date, and so can we. ${SERVICE[0].toUpperCase()}${SERVICE.slice(1)} are provided as is, without warranties of any kind. Nothing here is investment, legal or tax advice.`],
   },
   {
     full: true,

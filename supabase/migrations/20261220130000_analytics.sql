@@ -4,7 +4,7 @@
 -- /stats and `npm run stats` through public.analytics_summary(). Both functions are for the service role only;
 -- the schema is not exposed and the table has RLS on with no policies.
 --
--- NOT APPLIED anywhere yet. Apply to the Supabase project the site uses (the paywall's `openround` project), then
+-- Applied 2026-12-23 to the Supabase project the site uses (the paywall's `openround` project). For another project, apply it there and
 -- set ANALYTICS_SALT and STATS_KEY on the deployment (README, Analytics).
 
 create schema if not exists analytics;

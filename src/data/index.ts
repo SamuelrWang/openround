@@ -8,11 +8,12 @@ import { join } from "node:path";
 import { STARTUP_STAGES } from "./schema";
 import { totalRaisedUsdM } from "./inclusion";
 import { roleCategory, roleLocations } from "./role-category";
-import { exitLabel } from "./status";
+import { logoPath } from "./blank-logos";
+import { exitLabel, stageOf } from "./status";
 import { formatIssue, loadStore, SNAPSHOT, type Store } from "./store";
 import { SHOW_NEWS } from "../config";
 import type { SourceDoc } from "./files";
-import type { Article, Category, Confidence, Deal, FundingRound, Hue, Investor, InvestorProfile, InvestorType, MediaItem, PersonProfile, SearchItem, Source, Stage, Startup } from "./types";
+import type { Article, Category, Confidence, Deal, FundingRound, Hue, Investor, InvestorProfile, InvestorType, MediaItem, PersonProfile, SearchItem, Source, Startup } from "./types";
 
 export * from "./types";
 
@@ -61,7 +62,7 @@ let cache: Promise<Db> | null = null;
 
 function build(store: Store): Db {
   const categories: Category[] = store.categories.map((c) => ({ slug: c.id, name: c.name, label: c.label }));
-  const investors = new Map<string, Investor>(store.investors.map((r) => [r.id, { slug: r.id, name: r.name, type: r.type as InvestorType, hue: hueOf(r.id), href: `/investors/${r.id}`, logo: r.logo ? `/${r.logo.file}` : null }]));
+  const investors = new Map<string, Investor>(store.investors.map((r) => [r.id, { slug: r.id, name: r.name, type: r.type as InvestorType, hue: hueOf(r.id), href: `/investors/${r.id}`, logo: logoPath(r.logo) }]));
   const personRefs = new Map<string, Investor>(store.people.map((r) => [r.id, { slug: r.id, name: r.name, type: "person" as const, hue: hueOf(r.id), href: `/people/${r.id}`, logo: null }]));
   const participant = (id: string) => investors.get(id) ?? personRefs.get(id)!;
   // Lookups by id, built once: the data has thousands of startups, so nothing below may scan it per item.
@@ -113,12 +114,12 @@ function build(store: Store): Db {
       tags: d.tags,
       founded: d.founded ? String(d.founded) : "",
       hq: d.hq ?? "",
-      stage: (d.stage ?? "Undisclosed") as Stage,
+      stage: d.tier === "tracked" ? stageOf(d.stage, rounds) : (d.stage ?? "Undisclosed"),
       tier: d.tier,
       foundVia: (d.found_via ?? []).map((v) => ({ label: v.label, url: v.url, retrieved: v.retrieved })),
       review: d.review ?? [],
       status: d.status,
-      logo: d.logo ? `/${d.logo.file}` : null,
+      logo: logoPath(d.logo),
       exit: d.exit ? { date: d.exit.date, note: d.exit.note, source: source(d.exit.source) } : null,
       valuation: d.valuation_usd_m ?? null,
       raised: d.total_raised_usd_m ?? (rounds.some((r) => r.amount !== null) ? totalRaisedUsdM(null, rounds.map((r) => r.amount)) : null),

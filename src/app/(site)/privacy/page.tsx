@@ -23,8 +23,8 @@ const SECTIONS: { title: string; paragraphs: string[]; full?: true; email?: true
       LITE
         ? "Every page can be read without an account."
         : "Every page can be read without an account. The site sets no analytics, advertising or tracking cookies.",
-      "To learn how many people visit, how long they stay and which pages they move between, we count visits ourselves: the page, the site that linked you, any campaign tags in that link, a rough screen size (phone, tablet or desktop), your country, and a random id for this visit that stays in your browser tab until you close it. We never store your IP address or browser details, only a one-way code made from them that changes every day, so we can't use it to recognise you on another day. We don't share any of it; Vercel and Supabase only host it for us. The counts have no set deletion date. Browsers that send Do Not Track or Global Privacy Control are not counted.",
-      `Like any website, our host receives your IP address, your browser's name and the pages you request, and keeps them in server logs for security and operations.${LITE ? "" : " The MCP server counts requests per IP address in memory to slow down abuse; those counts are not stored."}`,
+      "To learn how many people visit, how long they stay and which pages they move between, we record visits ourselves: the page and time, the site that linked you, any campaign tags in that link, a rough screen size (phone, tablet or desktop), your country, and a random id for this visit that stays in your browser tab until you close it. We never store your IP address or browser details, only a one-way code made from them that changes every day, and we don't use it to follow you between days. A tab left open overnight stays one visit. We don't share any of it; Vercel and Supabase only host it for us. These records have no set deletion date. Browsers that send Do Not Track or Global Privacy Control are not counted.",
+      `Like any website, our host receives your IP address, your browser's name and the pages you request, and keeps them in server logs for security and operations. ${LITE ? "The visit counter" : "The visit counter and the MCP server"} also ${LITE ? "keeps" : "keep"} IP addresses in memory to slow down abuse; those are never stored.`,
     ],
   },
   {
@@ -55,14 +55,14 @@ const SECTIONS: { title: string; paragraphs: string[]; full?: true; email?: true
     title: "Who processes data",
     paragraphs: [
       LITE
-        ? "Vercel hosts the site. Supabase holds the visit counts. We don't sell personal data or use it for advertising."
-        : "Vercel hosts the site. Supabase holds accounts, keys, usage counts and visit counts. Stripe handles payments. GitHub or Google signs you in, whichever you choose. We don't sell personal data or use it for advertising.",
+        ? "Vercel hosts the site. Supabase holds the visit records. We don't sell personal data or use it for advertising."
+        : "Vercel hosts the site. Supabase holds accounts, keys, usage counts and visit records. Stripe handles payments. GitHub or Google signs you in, whichever you choose. We don't sell personal data or use it for advertising.",
     ],
   },
   {
     title: "People in the data",
     paragraphs: [
-      "Openround lists founders, investors and operators. For people it records public professional facts only, such as roles, companies and funding rounds, each linked to its source. It never records personal contact details, home addresses, family or photos.",
+      "Openround lists founders, investors and operators. For people it records public professional facts only, such as roles, companies and funding rounds, each taken from a public source. It never records personal contact details, home addresses, family or photos.",
       "Anyone can ask for their page to be corrected or removed with Request removal on that page. We act on verified requests: the person's file is deleted and their links are dropped from other pages, and funding rounds keep only the investing organisation. Copies that others made under the open licence are outside our control.",
     ],
   },
