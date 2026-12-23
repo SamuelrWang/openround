@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { exitLabel } from "@/data/status";
+import { exitLabel, latestRound } from "@/data/status";
 import { Briefcase, ExternalLink, Flag, Globe, Pencil } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -51,8 +51,6 @@ function rolesFirst(s: Startup) {
 const ROLES_FIRST = 12;
 /** Investors listed before "Show all". */
 const INVESTORS_SHOWN = 8;
-/** Priced equity rounds: the stage pill names the latest one ("Series H"); debt, grants and the like don't move it. */
-const EQUITY = /^(Pre-seed|Seed|Series [A-Z]|Growth)$/;
 
 /** News and press in one list, newest first. */
 const articles = (s: Startup) =>
@@ -72,7 +70,7 @@ async function DossierContent({ params, searchParams }: { params: PageProps<"/s/
   if (!s) notFound();
   if (s.tier === "discovered") return <Discovered s={s} />;
   const latest = s.rounds[0];
-  const equity = s.rounds.find((r) => EQUITY.test(r.round));
+  const round = latestRound(s.rounds);
   const numbers = dossierNumbers(s);
   const news = articles(s);
   const teams = Object.entries(s.roles.reduce<Record<string, number>>((a, r) => ((a[r.team || "Other"] = (a[r.team || "Other"] ?? 0) + 1), a), {}))
@@ -87,7 +85,7 @@ async function DossierContent({ params, searchParams }: { params: PageProps<"/s/
       <Crumbs items={[{ label: "Categories", href: "/#categories" }, { label: s.category.name, href: `/c/${s.category.slug}` }, { label: s.name }]} />
       <PageHead lead={<Logo name={s.name} hue={s.hue} size="lg" src={s.logo} />} title={s.name} sub={s.oneLiner} end={<Row gap={2} wrap><SaveButton kind="startup" id={s.slug} snap={{ name: s.name }} /><Button href={startupEditUrl(s)} icon={Pencil}>Suggest an edit</Button></Row>} />
       <Row gap={2} wrap>
-        {s.status !== "active" ? <ExitPill s={s} /> : equity ? <StageBadge stage={equity.round} /> : s.stage !== "Undisclosed" && <StageBadge stage={s.stage} />}
+        {s.status !== "active" ? <ExitPill s={s} /> : round ? <StageBadge stage={round} /> : s.stage !== "Undisclosed" && <StageBadge stage={s.stage} />}
         <NeedsInfo show={needsInfo(s)} />
         <PillLink href={`/c/${s.category.slug}`} tone="ink">{s.category.name}</PillLink>
         {s.programs.map((p) => (

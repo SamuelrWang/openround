@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { stageOf } from "./status";
+import { latestRound, stageOf } from "./status";
 
 const rounds = (...names: string[]) => names.map((round, i) => ({ round, date: `2026-0${9 - i}-01` }));
 
@@ -23,4 +23,10 @@ test("no rounds, or a newest round without a series, stays undisclosed", () => {
 test("two rounds on the same date: the later series counts", () => {
   const same = ["Seed", "Series A"].map((round) => ({ round, date: "2026-05-01" }));
   assert.equal(stageOf("Undisclosed", same), "Series A");
+});
+
+test("the page header names the round itself", () => {
+  assert.equal(latestRound(rounds("Debt", "Series F", "Series E")), "Series F");
+  assert.equal(latestRound(rounds("Other", "Series F")), null);
+  assert.equal(latestRound([]), null);
 });

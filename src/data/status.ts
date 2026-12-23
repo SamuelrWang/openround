@@ -11,16 +11,20 @@ const NOT_EQUITY = new Set(["Debt", "Grant"]);
 const rank = (round: string) => (ROUND_TYPES as readonly string[]).indexOf(round);
 
 /**
- * The stage a startup shows: the recorded one, or, when that is missing or "Undisclosed", the stage of its newest
- * equity round (`rounds` newest first; the later series when two share a date; Series D and later are
- * "Series D+"). A newest round without a series (Other, Growth, IPO) stays "Undisclosed": an older series would be
- * out of date.
+ * The newest equity round's name, read off `rounds` (newest first): "Series F", "Growth", or null when it has no
+ * label (Other, IPO) or there is none, because an older series would be out of date. Two rounds on the same date:
+ * the later series.
  */
+export function latestRound(rounds: { round: string; date: string }[]): string | null {
+  const equity = rounds.filter((r) => !NOT_EQUITY.has(r.round));
+  const newest = equity.filter((r) => r.date === equity[0].date && rank(r.round) <= rank("Growth"));
+  return newest.sort((a, b) => rank(b.round) - rank(a.round))[0]?.round ?? null;
+}
+
+/** The stage a startup shows in lists: the recorded one, else its latest round's (Series D and later: "Series D+"). */
 export function stageOf(stage: Stage | undefined, rounds: { round: string; date: string }[]): Stage {
   if (stage && stage !== "Undisclosed") return stage;
-  const equity = rounds.filter((r) => !NOT_EQUITY.has(r.round));
-  const newest = equity.filter((r) => r.date === equity[0].date && rank(r.round) < rank("Growth"));
-  const last = newest.sort((a, b) => rank(b.round) - rank(a.round))[0]?.round;
+  const last = latestRound(rounds);
   if (last && /^Series [D-K]$/.test(last)) return "Series D+";
   return ACTIVE_STAGES.find((s) => s === last) ?? "Undisclosed";
 }
