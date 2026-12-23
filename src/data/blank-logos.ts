@@ -1,7 +1,7 @@
 /**
  * Logo files that draw white on a transparent or white background, so they are invisible on the site's white cards:
  * the monogram shows instead. Found 2026-12-23 by rendering every file in public/logos on white (no pixel darker
- * than 243). Drop a line when its file is replaced.
+ * than 243), then checking them in Chromium. Drop a line when its file is replaced.
  */
 const BLANK_LOGOS = new Set([
   "logos/investors/01-advisors.png",
@@ -19,7 +19,6 @@ const BLANK_LOGOS = new Set([
   "logos/investors/future-positive.svg",
   "logos/investors/hallwood-media.png",
   "logos/investors/karman-ventures.svg",
-  "logos/investors/laude-ventures.svg",
   "logos/investors/launch.png",
   "logos/investors/lifex-ventures.png",
   "logos/investors/ovo-fund.png",
@@ -28,7 +27,6 @@ const BLANK_LOGOS = new Set([
   "logos/investors/we-venture-capital.png",
   "logos/investors/willowtree-ventures.png",
   "logos/startups/a-team.png",
-  "logos/startups/acquire-com-fka-microacquire.svg",
   "logos/startups/afterquery.svg",
   "logos/startups/aktoria-robotics.svg",
   "logos/startups/beyond-reach-labs.svg",
@@ -40,13 +38,9 @@ const BLANK_LOGOS = new Set([
   "logos/startups/fluidity.svg",
   "logos/startups/glydways.png",
   "logos/startups/hercle.svg",
-  "logos/startups/hyperheat.svg",
   "logos/startups/inbuild.png",
   "logos/startups/inrange.png",
-  "logos/startups/jinba.svg",
-  "logos/startups/manas-ai.svg",
   "logos/startups/meritfirst.png",
-  "logos/startups/mesh.svg",
   "logos/startups/metris-energy.png",
   "logos/startups/motion.svg",
   "logos/startups/names-faces.png",
@@ -56,17 +50,14 @@ const BLANK_LOGOS = new Set([
   "logos/startups/nx.png",
   "logos/startups/odin.png",
   "logos/startups/omnea.png",
-  "logos/startups/orca-security.svg",
   "logos/startups/othello.png",
   "logos/startups/overland-ai.png",
   "logos/startups/parca.svg",
   "logos/startups/photonspear.png",
   "logos/startups/prava-h.svg",
   "logos/startups/runloop.png",
-  "logos/startups/safetykit.svg",
   "logos/startups/sesh.svg",
   "logos/startups/spun-labs.png",
-  "logos/startups/terray.svg",
   "logos/startups/twenty.svg",
   "logos/startups/uxd-protocol.png",
   "logos/startups/valora.png",
