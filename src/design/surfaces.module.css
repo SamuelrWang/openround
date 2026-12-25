@@ -410,3 +410,28 @@ a.podiumFirst:hover { background: var(--ink); filter: brightness(1.08); }
 @media (pointer: coarse) {
   .codeCopy::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
 }
+
+/* People list variants (design review 2026-12-25): marks + names cell, person tiles, most-active strip */
+.marksCell { display: flex; align-items: center; gap: var(--s3); min-width: 0; }
+.marksCell > :last-child { min-width: 0; }
+.personGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(300 * var(--u)), 1fr)); gap: var(--s3); padding: var(--s2) var(--s6) var(--s4); }
+.personTile { display: flex; flex-direction: column; gap: var(--s4); min-width: 0; padding: var(--s5); border-radius: var(--r-well); background: var(--well); color: inherit; text-decoration: none; transition: background 120ms; }
+.personTile:hover { background: var(--well-strong); }
+.personTileMarks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s2); }
+.personTileMark { display: flex; flex-direction: column; gap: var(--s1); min-width: 0; }
+.personTileMark > :first-child { align-self: flex-start; }
+.personTileMark > :last-child { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.personTileFoot { display: flex; flex-direction: column; gap: var(--s0); margin-top: auto; padding-top: var(--s3); box-shadow: inset 0 var(--hair) 0 var(--line); min-width: 0; }
+.activeStrip { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s5) var(--s6) var(--s2); }
+.activeStripRow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s3); }
+.activeCard { display: flex; flex-direction: column; gap: var(--s4); min-width: 0; padding: var(--s4); border-radius: var(--r-well); background: var(--well); color: inherit; text-decoration: none; transition: background 120ms; }
+.activeCard:hover { background: var(--well-strong); }
+.activeCardFoot { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); }
+@media (max-width: 1100px) { .activeStripRow { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 720px) {
+  .personGrid { grid-template-columns: 1fr; padding: var(--s2) var(--s4) var(--s4); }
+  .personTile { padding: var(--s4); gap: var(--s3); }
+  .activeStrip { padding: var(--s4) var(--s4) var(--s1); }
+  .activeStripRow { display: flex; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--s4)); padding: 0 var(--s4); }
+  .activeCard { flex: 0 0 calc(240 * var(--u)); }
+}

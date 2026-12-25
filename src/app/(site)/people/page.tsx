@@ -10,12 +10,14 @@ export const metadata: Metadata = { title: "People", description: "Founders, inv
 
 export default async function PeopleIndex() {
   const rows = await personRows();
+  // Most rounds joined over the last 12 months of tracked rounds (the ?view=active strip).
+  const active = rows.filter((r) => r.recent > 0).sort((a, b) => b.recent - a.recent || b.deals - a.deals).slice(0, 6);
   return (
     <Page>
       <PageHead title="People" sub={`${rows.length.toLocaleString("en-US")} founders, investors and operators`} />
       <Card flush>
         <Suspense fallback={<PageLoading />}>
-          <PeopleExplorer label="People" first={rows.slice(0, FIRST_ROWS)} total={rows.length} src="/rows/people.json" />
+          <PeopleExplorer label="People" first={rows.slice(0, FIRST_ROWS)} total={rows.length} src="/rows/people.json" active={active} />
         </Suspense>
       </Card>
     </Page>
