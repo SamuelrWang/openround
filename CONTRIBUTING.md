@@ -64,7 +64,7 @@ Every company considered for a category, included or not, is logged in `data/can
 
 People pages hold **public professional information only**: name, current role, city or region, professional profiles (LinkedIn, X, GitHub, personal site), companies, roles, education, investments, talks and press. Never add a personal email, phone number, home address, family details, photos, or anything from a private or leaked source. Pages show a monogram, never a photo.
 
-Anyone can ask for their page to be corrected or removed with **Request removal** on the page (or the Request removal issue form). Maintainers act on verified requests within 30 days and remove the person's file and their links from other files; rounds keep only the investing organisation.
+Anyone can ask for their page to be corrected or removed with **Request removal** on the page. It opens an email to the maintainers, so the request stays private; please don't open a public issue for it. Requests are handled by email, with no fixed number of days: maintainers check that the request comes from the person and remove the person's file and their links from other files; rounds keep only the investing organisation. Removed data can remain in the repository's git history and in forks.
 
 Founders link to startups from the startup file (`people:` with `person: <id>`); angels appear in rounds by their person id; fund roles go in the person's `affiliations:`. Portfolios, co-investors, co-founders and category mix are computed by the site, so never enter them twice.
 
@@ -96,4 +96,4 @@ npm run collect:yc      # YC directory → programs and team size; --import <yc-
 
 ## Licenses
 
-Data in `data/` is CC BY 4.0 (`data/LICENSE`). Code is MIT (`LICENSE`). By contributing you agree your contribution is released under those licenses.
+Data in `data/` is CC BY 4.0 (`data/LICENSE`). Code is MIT (`LICENSE`). Logos in `public/logos/` and homepage screenshots in `public/shots/` belong to their owners and are covered by neither. By contributing you agree your contribution is released under those licenses.
