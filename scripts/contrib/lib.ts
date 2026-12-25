@@ -11,7 +11,7 @@ export type IssueKind = "edit-startup" | "edit-investor" | "edit-person" | "corr
 /** Which form an issue came from, by its labels (set by .github/ISSUE_TEMPLATE/*.yml). */
 export function issueKind(labels: string[]): IssueKind {
   const l = new Set(labels.map((x) => x.toLowerCase()));
-  if (l.has("removal")) return "removal";
+  if (l.has("removal") || l.has("privacy")) return "removal";
   if (l.has("new startup")) return "new-startup";
   if (l.has("correction")) return "correction";
   if (l.has("edit") && l.has("investor")) return "edit-investor";
