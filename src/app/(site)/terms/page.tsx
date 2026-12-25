@@ -19,7 +19,7 @@ const SECTIONS: { title: string; paragraphs: string[]; full?: true }[] = [
     title: "Using the data",
     paragraphs: [
       `The data is open under Creative Commons Attribution 4.0 (CC BY 4.0): copy, adapt and use it for any purpose, including commercially, as long as you credit Openround.${REPO_PUBLIC ? " The code is MIT licensed." : ""}`,
-      `Company and investor names and logos belong to their owners and are not covered by ${REPO_PUBLIC ? "either" : "that"} licence.`,
+      `Company and investor names, logos and homepage screenshots belong to their owners and are not covered by ${REPO_PUBLIC ? "either" : "that"} licence.`,
     ],
   },
   {
