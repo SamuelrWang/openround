@@ -110,6 +110,8 @@ No repo access: use the prefilled issue forms and include a source URL for every
 - Suggest a startup: ${REPO_URL}/issues/new?template=new-startup.yml
 - Report a wrong fact: ${REPO_URL}/issues/new?template=correction.yml
 
+Removal of your own page: email ${CONTACT_EMAIL} with the page's URL and how we can confirm it's you. Never open a public issue for it.
+
 Data is CC BY 4.0; by contributing you release your contribution under it.
 `;
 

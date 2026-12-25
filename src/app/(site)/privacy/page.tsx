@@ -13,10 +13,9 @@ export const metadata: Metadata = {
 
 /**
  * Written from what the code does (src/analytics, src/paywall, src/saved, src/proxy.ts); change it when they change.
- * `email`: only while contributions come by email (REPO_PUBLIC).
  * `full`: only on the full site (SITE_MODE in src/config.ts), which has accounts, saved lists, MCP and billing.
  */
-const SECTIONS: { title: string; paragraphs: string[]; full?: true; email?: true }[] = [
+const SECTIONS: { title: string; paragraphs: string[]; full?: true }[] = [
   {
     title: "Browsing",
     paragraphs: [
@@ -47,9 +46,12 @@ const SECTIONS: { title: string; paragraphs: string[]; full?: true; email?: true
     paragraphs: ["Pro is billed through Stripe, which collects and keeps your payment details. We keep only your Stripe customer id, your subscription's status and the end of the current billing period."],
   },
   {
-    email: true,
     title: "Emails you send",
-    paragraphs: ["Suggestions, corrections and removal requests open in your own mail app. When you send one, we get your address and what you wrote, and use them to check the request and reply. We may publish the facts and source links you send, never your name or address as the sender."],
+    paragraphs: [
+      REPO_PUBLIC
+        ? "Removal requests open in your own mail app, so they stay private. When you send one, we get your address and what you wrote, and use them to check the request and reply."
+        : "Suggestions, corrections and removal requests open in your own mail app. When you send one, we get your address and what you wrote, and use them to check the request and reply. We may publish the facts and source links you send, never your name or address as the sender.",
+    ],
   },
   {
     title: "Who processes data",
@@ -63,7 +65,7 @@ const SECTIONS: { title: string; paragraphs: string[]; full?: true; email?: true
     title: "People in the data",
     paragraphs: [
       "Openround lists founders, investors and operators. For people it records public professional facts only, such as roles, companies and funding rounds, each taken from a public source. It never records personal contact details, home addresses, family or photos.",
-      "Anyone can ask for their page to be corrected or removed with Request removal on that page. We act on verified requests: the person's file is deleted and their links are dropped from other pages, and funding rounds keep only the investing organisation. Copies that others made under the open licence are outside our control.",
+      `Anyone can ask for their page to be corrected or removed with Request removal on that page. We act on verified requests: the person's file is deleted and their links are dropped from other pages, and funding rounds keep only the investing organisation. Copies that others made under the open licence are outside our control${REPO_PUBLIC ? ", and removed data can remain in the public repository's git history" : ""}.`,
     ],
   },
   {
@@ -83,7 +85,7 @@ export default function PrivacyPage() {
       <PageHead title="Privacy" sub={`Updated ${day(LEGAL_UPDATED)}`} />
       <Split asideFirst>
         <Stack gap={4}>
-          {SECTIONS.filter((s) => (!LITE || !s.full) && (!REPO_PUBLIC || !s.email)).map((s) => (
+          {SECTIONS.filter((s) => !LITE || !s.full).map((s) => (
             <Card key={s.title}>
               <CardHead title={s.title} />
               <Prose paragraphs={s.paragraphs} />
@@ -102,7 +104,7 @@ export default function PrivacyPage() {
                     { label: "Accounts", value: "Your email, for MCP access", long: true },
                     { label: "Payments", value: "Through Stripe; we never see your card", long: true },
                   ]),
-              ...(REPO_PUBLIC ? [] : [{ label: "Emails", value: "Used to check your request and reply", long: true }]),
+              { label: "Emails", value: REPO_PUBLIC ? "Removal requests only; used to check and reply" : "Used to check your request and reply", long: true },
               { label: "People", value: "Public professional facts, each sourced; removal on request", long: true },
             ]}
           />

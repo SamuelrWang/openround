@@ -16,20 +16,24 @@ export const LITE = SITE_MODE === "lite";
  */
 export const SHOW_NEWS = true;
 /**
- * Whether visitors can open REPO_URL (Samuel 2026-12-23: the lite launch keeps the repo private). While false,
- * nothing on the site links to the repo or calls its API: suggestions, corrections and removal requests are emails
- * to CONTACT_EMAIL (issueUrl below), and the file, history and contributor-board links are hidden. Separate from
- * LITE: either can change without the other.
+ * Whether visitors can open REPO_URL (Samuel 2026-12-25: the repo is public and open to contributions before
+ * sign-in ships). While true, suggestions and corrections open GitHub issue forms and the file, history and
+ * contributor-board links show. While false, nothing on the site links to the repo or calls its API: suggestions
+ * and corrections are emails to CONTACT_EMAIL (issueUrl below). Removal requests are always emails, so nobody's
+ * request becomes a public issue. Separate from LITE: either can change without the other.
  */
-export const REPO_PUBLIC: boolean = false;
+export const REPO_PUBLIC: boolean = true;
 export const REPO_URL = "https://github.com/SamuelrWang/openround";
 export const REPO_BRANCH = "main";
 
 /** GitHub's web editor for a file in the repo, which forks and opens a pull request for outside contributors. */
 export const editUrl = (path: string) => `${REPO_URL}/edit/${REPO_BRANCH}/${path}`;
-/** A new issue from one of the forms in .github/ISSUE_TEMPLATE, with fields prefilled; an email while the repo is private. */
+/**
+ * A new issue from one of the forms in .github/ISSUE_TEMPLATE, with fields prefilled; an email while the repo is
+ * private, and always an email for removal requests (they name a person and must stay private).
+ */
 export const issueUrl = (template: IssueTemplate, fields: Record<string, string> = {}) =>
-  REPO_PUBLIC ? `${REPO_URL}/issues/new?${new URLSearchParams({ template, ...fields })}` : issueMail(CONTACT_EMAIL, SITE_URL, template, fields);
+  REPO_PUBLIC && template !== "removal.yml" ? `${REPO_URL}/issues/new?${new URLSearchParams({ template, ...fields })}` : issueMail(CONTACT_EMAIL, SITE_URL, template, fields);
 export const fileUrl = (path: string) => `${REPO_URL}/blob/${REPO_BRANCH}/${path}`;
 
 /**
@@ -39,12 +43,12 @@ export const fileUrl = (path: string) => `${REPO_URL}/blob/${REPO_BRANCH}/${path
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://openround-alpha.vercel.app").replace(/\/$/, "");
 /**
  * Who runs the site, for /privacy and /terms. A line that needs one of these is left off the pages while it is
- * empty; CONTACT_EMAIL must be set while REPO_PUBLIC is false. LEGAL_UPDATED is the date both pages show.
+ * empty; CONTACT_EMAIL must be set (removal requests go there). LEGAL_UPDATED is the date both pages show.
  */
 export const OPERATOR = "Samuel Wang";
 export const CONTACT_EMAIL = "srwang@usc.edu";
 export const GOVERNING_LAW = "California";
-export const LEGAL_UPDATED = "2026-12-23";
+export const LEGAL_UPDATED = "2026-12-25";
 /** Data and code licences, as in data/LICENSE and LICENSE. */
 export const DATA_LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/";
 
