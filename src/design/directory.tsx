@@ -16,7 +16,7 @@ import s from "./surfaces.module.css";
 import Link from "next/link";
 import { month } from "./dates";
 import { money } from "./money";
-import { AvatarStack, Button, cx, EmptyState, Identity, Logo, Stack, Text, type Hue } from "./ui";
+import { AvatarStack, Button, cx, EmptyState, Identity, Stack, Text, type Hue } from "./ui";
 
 export const FIRM_KINDS = ["All", "VC", "Corporate", "Accelerators", "Angels", "Family offices", "Other"] as const;
 export type FirmKind = Exclude<(typeof FIRM_KINDS)[number], "All">;
@@ -40,44 +40,50 @@ export interface FirmRow {
   stageKey: number;
 }
 
-/** A company or firm mark: name, colour slot, stored logo and where it links. */
-export interface Mark {
+/** A startup mark: name, colour slot, stored logo (left out when none) and slug (links to /s/<slug>). */
+export interface PersonMark {
   name: string;
-  hue: Hue;
-  logo: string | null;
-  href: string;
+  /** Monogram colour slot, sent only when there is no logo (a logo that fails to load falls back to "well"). */
+  hue?: Hue;
+  /** Shortened to save bytes over ~19k rows: ".svg" = /logos/startups/<slug>.svg, "x.png" = /logos/startups/x.png; else the full path. Read it with markLogo(). */
+  logo?: string;
+  slug: string;
 }
+const markLogo = (m: PersonMark) => (!m.logo ? null : m.logo.startsWith("/") ? m.logo : `/logos/startups/${m.logo.startsWith(".") ? m.slug : ""}${m.logo}`);
+const withLogo = (marks: PersonMark[]) => marks.map((m) => ({ name: m.name, hue: m.hue, logo: markLogo(m) }));
 
+/** One /people row. Keys with nothing to show are left out: the full list ships for every person. */
 export interface PersonRow {
   id: string;
   name: string;
   hue: Hue;
-  href: string;
-  headline: string;
-  founder: boolean;
-  investor: boolean;
-  operator: boolean;
-  companies: number;
-  deals: number;
-  leads: number;
-  /** Distinct startups backed. */
-  backed: number;
-  /** Up to five startups backed, best-funded first. */
-  portfolio: Mark[];
-  /** Rounds joined in the 12 months before the newest tracked round, and the startups behind them. */
-  recent: number;
-  recentMarks: Mark[];
-  latest: (Mark & { round: string; date: string }) | null;
-  /** Top two categories by startups backed. */
-  focus: string[];
-  firm: Mark | null;
-  /** Startups founded or worked at, founded first. */
-  built: (Mark & { role: string; founder: boolean; category: string; stage: string; raised: number | null })[];
+  headline?: string;
+  founder?: true;
+  investor?: true;
+  operator?: true;
+  companies?: number;
+  deals?: number;
+  leads?: number;
+  /** Distinct startups backed; with it, up to four of them (best-funded first) and the top two categories. */
+  backed?: number;
+  marks?: PersonMark[];
+  focus?: string[];
+  latest?: PersonMark & { round: string; date: string };
+  /** The startup they founded (else work at): its category, stage and money raised. */
+  built?: PersonMark & { category: string; stage?: string; raised?: number };
+  /** Their firm, only when they back and built nothing tracked. */
+  firm?: { name: string; hue: Hue; logo?: string; href: string };
 }
 
-/** Layouts of the people list, picked by `?view=` while Samuel chooses one (design review, 2026-12-25). */
-export const PEOPLE_VIEWS = ["plain", "rich", "cards", "active"] as const;
-export type PeopleView = (typeof PEOPLE_VIEWS)[number];
+/** Someone in the most-active strip: rounds joined in the last 12 months of tracked rounds, and those startups. */
+export interface ActivePerson {
+  id: string;
+  name: string;
+  hue: Hue;
+  headline: string;
+  rounds: number;
+  marks: PersonMark[];
+}
 
 function Paged<R extends { id: string }>({ label, columns, rows, rank, total, state, rowHref, noun, onClear, pending }: { label: string; columns: Column<R>[]; rows: R[]; /** The order `rows` arrive in, marked on its column until the reader picks a sort. */ rank: NonNullable<Sort>; /** Rows in all, when `rows` is only the first page of the default view. */ total?: number; state: ReturnType<typeof useListState>; rowHref: (r: R) => string; noun: string; onClear: () => void; /** Shown instead of rows while every row loads. */ pending?: ReactNode }) {
   const { sort, setSort, size, setSize, page, setPage } = state;
@@ -192,37 +198,32 @@ export function InvestorExplorer({ first, total, src, sectors, categories, label
 
 export const PERSON_ROLES = ["All", "Founders", "Investors", "Operators"] as const;
 const byStartups = (role: (typeof PERSON_ROLES)[number]) => role === "Founders" || role === "Operators";
-const PERSON_NAME: Column<PersonRow> = { key: "name", label: "Person", sort: (r) => r.name, render: (r) => <Identity name={r.name} hue={r.hue} sub={r.headline || undefined} size="sm" href={r.href} face /> };
-const personCount = (key: "companies" | "deals" | "leads", label: string, lead: boolean): Column<PersonRow> => ({ key, label, numeric: true, strong: lead, muted: !lead, sort: (r) => r[key], render: (r) => count(r[key]) });
-/** The number the list ranks by sits next to the name; the other (often blank: most angels founded nothing tracked) goes last. */
-const PERSON_COLUMNS = {
-  startups: [PERSON_NAME, personCount("companies", "Startups", true), personCount("deals", "Investments", false)],
-  deals: [PERSON_NAME, personCount("deals", "Investments", true), personCount("companies", "Startups", false)],
-};
+const personHref = (r: { id: string }) => `/people/${r.id}`;
+const personCount = (key: "companies" | "deals" | "leads", label: string, lead: boolean): Column<PersonRow> => ({ key, label, numeric: true, strong: lead, muted: !lead, sort: (r) => r[key] ?? 0, render: (r) => count(r[key] ?? 0) });
 
-/** "Scale AI, Rippling +56": the first names of a run of startups, then how many more. */
-const names = (marks: Mark[], total: number, show = 2) => `${marks.slice(0, show).map((m) => m.name).join(", ")}${total > show ? ` +${total - show}` : ""}`;
+/** "Scale AI, Rippling +56": the first two names of a run of startups, then how many more. */
+const names = (marks: PersonMark[], total: number) => `${marks.slice(0, 2).map((m) => m.name).join(", ")}${total > 2 ? ` +${total - 2}` : ""}`;
 /** "Robotics · Series B · $1.1B raised" from a company's own facts; blanks are left out. */
-const companyFacts = (c: PersonRow["built"][number]) => [c.category, c.stage !== "Undisclosed" ? c.stage : "", c.raised ? `${money(c.raised)} raised` : ""].filter(Boolean).join(" · ");
+const companyFacts = (c: NonNullable<PersonRow["built"]>) => [c.category, c.stage ?? "", c.raised ? `${money(c.raised)} raised` : ""].filter(Boolean).join(" · ");
+const builtCell = (c: NonNullable<PersonRow["built"]>) => <Identity name={c.name} sub={companyFacts(c) || undefined} hue={c.hue} logo={markLogo(c)} size="sm" href={`/s/${c.slug}`} />;
 
 /**
- * What a person is known for, from rounds and roles: the startups they backed (marks, best-funded first), else the
- * startup they built with its category, stage and money raised, else their firm. Null when none is tracked.
+ * What a person is known for: the startups they backed (marks, best-funded first, and their top sectors), else the
+ * startup they built, else their firm. `built` (founders, operators) puts the startup they built first.
  */
-export function PersonCompanies({ r, built }: { r: PersonRow; /** Founders and operators lead with the startup they built. */ built?: boolean }) {
-  const c = r.built[0];
-  if (built && c) return <Identity name={c.name} sub={companyFacts(c) || undefined} hue={c.hue} logo={c.logo} size="sm" href={c.href} />;
-  if (r.portfolio.length)
+export function PersonCompanies({ r, built }: { r: PersonRow; built?: boolean }) {
+  if (built && r.built) return builtCell(r.built);
+  if (r.marks?.length)
     return (
       <div className={s.marksCell}>
-        <AvatarStack people={r.portfolio.slice(0, 4)} square max={4} />
+        <AvatarStack people={withLogo(r.marks)} square max={4} />
         <Stack gap={0}>
-          <Text size="small" truncate>{names(r.portfolio, r.backed)}</Text>
-          {r.focus.length > 0 && <Text size="micro" tone="muted" truncate>{r.focus.join(" · ")}</Text>}
+          <Text size="small" truncate>{names(r.marks, r.backed ?? r.marks.length)}</Text>
+          {r.focus?.length ? <Text size="micro" tone="muted" truncate>{r.focus.join(" · ")}</Text> : null}
         </Stack>
       </div>
     );
-  if (c) return <Identity name={c.name} sub={companyFacts(c) || undefined} hue={c.hue} logo={c.logo} size="sm" href={c.href} />;
+  if (r.built) return builtCell(r.built);
   if (r.firm) return <Identity name={r.firm.name} sub="Firm" hue={r.firm.hue} logo={r.firm.logo} size="sm" href={r.firm.href} />;
   return null;
 }
@@ -230,63 +231,34 @@ export function PersonCompanies({ r, built }: { r: PersonRow; /** Founders and o
 /** The newest round a person joined: the startup, the round and the month. */
 export function PersonLatest({ r }: { r: PersonRow }) {
   if (!r.latest) return null;
-  return <Identity name={r.latest.name} sub={`${r.latest.round !== "Other" ? `${r.latest.round} · ` : ""}${month(r.latest.date)}`} hue={r.latest.hue} logo={r.latest.logo} size="sm" href={r.latest.href} />;
+  return <Identity name={r.latest.name} sub={`${r.latest.round !== "Other" ? `${r.latest.round} · ` : ""}${month(r.latest.date)}`} hue={r.latest.hue} logo={markLogo(r.latest)} size="sm" href={`/s/${r.latest.slug}`} />;
 }
 
-const richColumns = (built: boolean): Column<PersonRow>[] => [
+const PERSON_NAME: Column<PersonRow> = { key: "name", label: "Person", sort: (r) => r.name, render: (r) => <Identity name={r.name} hue={r.hue} sub={r.headline || undefined} size="sm" href={personHref(r)} face /> };
+const personColumns = (built: boolean): Column<PersonRow>[] => [
   PERSON_NAME,
   { key: "known", label: built ? "Built" : "Backs or built", clip: true, phone: "line", render: (r) => <PersonCompanies r={r} built={built} /> },
   { key: "latest", label: "Latest round", phone: "hide", sort: (r) => r.latest?.date ?? "", render: (r) => <PersonLatest r={r} /> },
 ];
-const RICH = {
-  startups: [...richColumns(true), personCount("companies", "Startups", true), personCount("deals", "Investments", false)],
-  deals: [...richColumns(false), personCount("deals", "Investments", true), personCount("leads", "Led", false)],
+/** The number the list ranks by comes first; founders and operators rank by startups, everyone else by investments. */
+const PERSON_COLUMNS = {
+  startups: [...personColumns(true), personCount("companies", "Startups", true), personCount("deals", "Investments", false)],
+  deals: [...personColumns(false), personCount("deals", "Investments", true), personCount("leads", "Led", false)],
 };
 
-/** One person as a tile in a grid: who they are, what they back or built, their newest round and their counts. */
-export function PersonTile({ r, built }: { r: PersonRow; /** Founders and operators lead with the startup they built. */ built?: boolean }) {
-  const c = r.built[0];
-  const counts = [r.deals && `${r.deals} ${r.deals === 1 ? "investment" : "investments"}`, r.leads && `${r.leads} led`, r.companies && `${r.companies} ${r.companies === 1 ? "startup" : "startups"}`].filter(Boolean).join(" · ");
-  return (
-    <Link href={r.href} className={s.personTile}>
-      <Identity name={r.name} hue={r.hue} sub={r.headline || undefined} face />
-      {r.portfolio.length && !(built && c) ? (
-        <div className={s.personTileMarks}>
-          {r.portfolio.slice(0, 4).map((m) => (
-            <span key={m.name} className={s.personTileMark}>
-              <Logo name={m.name} hue={m.hue} src={m.logo} size="sm" />
-              <Text size="micro" tone="text2" truncate>{m.name}</Text>
-            </span>
-          ))}
-        </div>
-      ) : c ? (
-        <Identity name={c.name} sub={companyFacts(c) || undefined} hue={c.hue} logo={c.logo} size="sm" />
-      ) : r.firm ? (
-        <Identity name={r.firm.name} sub="Firm" hue={r.firm.hue} logo={r.firm.logo} size="sm" />
-      ) : null}
-      {(r.latest || counts) && (
-        <div className={s.personTileFoot}>
-          {r.latest && <Text size="micro" tone="muted" truncate>Latest: {r.latest.name}, {month(r.latest.date)}</Text>}
-          {counts && <Text size="micro" tone="text2">{counts}</Text>}
-        </div>
-      )}
-    </Link>
-  );
-}
-
 /** The most active people over the last 12 months of tracked rounds: rounds joined and the startups behind them. */
-export function ActiveStrip({ people }: { people: PersonRow[] }) {
+export function ActiveStrip({ people }: { people: ActivePerson[] }) {
   if (!people.length) return null;
   return (
     <div className={s.activeStrip}>
       <Text size="small" weight="medium">Most active, last 12 months</Text>
       <div className={s.activeStripRow}>
         {people.map((r) => (
-          <Link key={r.id} href={r.href} className={s.activeCard}>
+          <Link key={r.id} href={personHref(r)} className={s.activeCard}>
             <Identity name={r.name} hue={r.hue} sub={r.headline || undefined} size="sm" face />
             <div className={s.activeCardFoot}>
-              <AvatarStack people={r.recentMarks} square max={4} />
-              <Text size="small" weight="medium">{r.recent} <Text size="micro" tone="muted">rounds</Text></Text>
+              <AvatarStack people={withLogo(r.marks)} square max={4} />
+              <Text size="small" weight="medium">{r.rounds} <Text size="micro" tone="muted">{r.rounds === 1 ? "round" : "rounds"}</Text></Text>
             </div>
           </Link>
         ))}
@@ -295,12 +267,14 @@ export function ActiveStrip({ people }: { people: PersonRow[] }) {
   );
 }
 
-/** People: founders, angels and fund partners, operators. One entity per human; a person can hold several roles. */
-export function PeopleExplorer({ first, total, src, label, active = [] }: { first: PersonRow[]; total: number; src: string; label: string; /** Most active over the last 12 months (the "active" view's strip). */ active?: PersonRow[] }) {
+/**
+ * People: founders, angels and fund partners, operators. One entity per human; a person can hold several roles.
+ * The most-active strip tops the default view and steps aside while searching or filtering.
+ */
+export function PeopleExplorer({ first, total, src, label, active = [] }: { first: PersonRow[]; total: number; src: string; label: string; active?: ActivePerson[] }) {
   const sp = useSearchParams();
-  const view: PeopleView = (PEOPLE_VIEWS as readonly string[]).includes(sp.get("view") ?? "") ? (sp.get("view") as PeopleView) : "plain";
   const [role, setRole] = useState<(typeof PERSON_ROLES)[number]>(() => ((PERSON_ROLES as readonly string[]).includes(sp.get("role") ?? "") ? (sp.get("role") as (typeof PERSON_ROLES)[number]) : "All"));
-  const state = useListState({ role: role === "All" ? "" : role, view: view === "plain" ? "" : view });
+  const state = useListState({ role: role === "All" ? "" : role });
   const { q, setQ, setPage } = state;
   const plain = inFirst(state, first.length) && role === "All";
   const full = useFullRows<PersonRow>(src, !plain);
@@ -308,52 +282,23 @@ export function PeopleExplorer({ first, total, src, label, active = [] }: { firs
   const filtered = useMemo(() => {
     const w = words(q);
     const has = (r: PersonRow) => role === "All" || (role === "Founders" ? r.founder : role === "Investors" ? r.investor : r.operator);
-    const out = rows.filter((r) => has(r) && w.every((x) => `${r.name} ${r.headline}`.toLowerCase().includes(x)));
+    const out = rows.filter((r) => has(r) && w.every((x) => `${r.name} ${r.headline ?? ""}`.toLowerCase().includes(x)));
     // Rows arrive ranked by investments; founders and operators re-rank by startups.
-    return byStartups(role) ? out.sort((a, c) => c.companies - a.companies || c.deals - a.deals) : out;
+    return byStartups(role) ? out.sort((a, c) => (c.companies ?? 0) - (a.companies ?? 0) || (c.deals ?? 0) - (a.deals ?? 0)) : out;
   }, [rows, q, role]);
   const clear = () => {
     setQ("");
     setRole("All");
     setPage(1);
   };
-  const pending = !plain && !full.rows ? <RowsState failed={full.failed} retry={full.retry} noun="people" /> : undefined;
-  const key = byStartups(role) ? "startups" : "deals";
-  const rank = byStartups(role) ? { key: "companies", dir: "desc" as const } : { key: "deals", dir: "desc" as const };
   return (
     <>
-      {view === "active" && !q && role === "All" && <ActiveStrip people={active} />}
+      {!q && role === "All" && <ActiveStrip people={active} />}
       <div className={cx(s.cardBar)} onPointerEnter={full.prefetch} onFocus={full.prefetch}>
         <Segmented label="Role" options={PERSON_ROLES} value={role} onChange={(v) => { setRole(v); setPage(1); }} />
         <FilterField value={q} onChange={(v) => { setQ(v); setPage(1); }} placeholder={`Search ${total.toLocaleString("en-US")} people`} />
       </div>
-      {view === "cards" ? (
-        <PersonGrid built={byStartups(role)} rows={filtered} total={full.rows ? undefined : total} pending={pending} state={state} onClear={clear} />
-      ) : (
-        <Paged label={label} columns={view === "plain" ? PERSON_COLUMNS[key] : RICH[key]} rows={filtered} rank={rank} total={full.rows ? undefined : total} pending={pending} state={state} rowHref={(r) => r.href} noun="people" onClear={clear} />
-      )}
-    </>
-  );
-}
-
-/** People as a paged grid of tiles, in the list's rank order. */
-function PersonGrid({ built, rows, total, pending, state, onClear }: { built: boolean; rows: PersonRow[]; total?: number; pending?: ReactNode; state: ReturnType<typeof useListState>; onClear: () => void }) {
-  const { size, setSize, page, setPage } = state;
-  const all = total ?? rows.length;
-  const per = Number(size);
-  const pages = Math.max(1, Math.ceil(all / per));
-  const current = Math.min(page, pages);
-  const shown = rows.slice((current - 1) * per, current * per);
-  return (
-    <>
-      {pending ?? (shown.length ? (
-        <div className={s.personGrid}>
-          {shown.map((r) => <PersonTile key={r.id} r={r} built={built} />)}
-        </div>
-      ) : (
-        <EmptyState icon={SearchX} title="No people match" action={<Button size="sm" onClick={onClear}>Clear filters</Button>} />
-      ))}
-      <Pager total={all} per={per} page={current} pages={pages} size={size} onSize={(v) => { setSize(v); setPage(1); }} onPage={setPage} />
+      <Paged label={label} columns={PERSON_COLUMNS[byStartups(role) ? "startups" : "deals"]} rows={filtered} rank={byStartups(role) ? { key: "companies", dir: "desc" } : { key: "deals", dir: "desc" }} total={full.rows ? undefined : total} pending={!plain && !full.rows ? <RowsState failed={full.failed} retry={full.retry} noun="people" /> : undefined} state={state} rowHref={personHref} noun="people" onClear={clear} />
     </>
   );
 }

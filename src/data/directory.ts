@@ -4,6 +4,7 @@
  */
 import { getInvestorProfiles, getPeople, kindLabel } from "./index";
 import { displayHq } from "./places";
+import type { ActivePerson, PersonMark, PersonRow } from "@/design/directory";
 import type { InvestorProfile, InvestorType, PersonProfile } from "./types";
 
 const KIND: Record<InvestorType, "VC" | "Corporate" | "Accelerators" | "Angels" | "Family offices" | "Other"> = {
@@ -68,52 +69,79 @@ export async function firmRows() {
     .sort((a, b) => b.rounds - a.rounds || b.mix.reduce((n, [, v]) => n + v, 0) - a.mix.reduce((n, [, v]) => n + v, 0) || a.name.localeCompare(b.name));
 }
 
-const mark = (x: { name: string; hue: PersonProfile["hue"]; logo: string | null; slug: string }, href: string) => ({ name: x.name, hue: x.hue, logo: x.logo, href });
+type Deal = PersonProfile["deals"][number];
+type Co = Deal["startup"];
+/** A startup's logo path, shortened (see PersonMark.logo): ".svg" when the file is /logos/startups/<slug>.svg. */
+function shortLogo(path: string, slug: string) {
+  const dir = "/logos/startups/";
+  if (!path.startsWith(dir)) return path;
+  const file = path.slice(dir.length);
+  return file.startsWith(`${slug}.`) && !file.slice(slug.length + 1).includes("/") ? file.slice(slug.length) : file;
+}
+/** A startup mark, with only the keys it needs: name, slug, and the stored logo, else the monogram's colour slot. */
+const mark = (x: { name: string; hue: PersonProfile["hue"]; logo: string | null; slug: string }): PersonMark => ({ name: x.name, ...(x.logo ? { logo: shortLogo(x.logo, x.slug) } : { hue: x.hue }), slug: x.slug });
+
+/** Distinct startups backed, the best-funded first (so the marks shown are the ones a reader knows), one per name. */
+function portfolioOf(p: PersonProfile) {
+  const backed = new Map<string, Co>();
+  for (const d of p.deals) if (!backed.has(d.startup.name)) backed.set(d.startup.name, d.startup);
+  return [...backed.values()].sort((a, b) => (b.raised ?? 0) - (a.raised ?? 0) || a.name.localeCompare(b.name));
+}
+
+/**
+ * One /people row, carrying only what the table shows, keys left out when empty: the row ships for all ~19k people
+ * through /rows/people.json, so every key costs megabytes.
+ */
+function personRow(p: PersonProfile): PersonRow {
+  const portfolio = portfolioOf(p);
+  const latest = p.deals.reduce<Deal | null>((m, d) => (!m || d.round.date > m.round.date ? d : m), null);
+  const cats = new Map<string, number>();
+  for (const x of portfolio) cats.set(x.category.name, (cats.get(x.category.name) ?? 0) + 1);
+  const focus = [...cats].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 2).map(([c]) => c);
+  const firm = p.affiliations.find((a) => !a.to) ?? p.affiliations[0];
+  const companies = new Map(p.companies.map((c) => [c.startup.slug, c]));
+  // The startup shown for founders and operators: one they founded first, then the best-funded.
+  const built = [...companies.values()].sort((a, b) => Number(b.founder) - Number(a.founder) || (b.startup.raised ?? 0) - (a.startup.raised ?? 0))[0]?.startup;
+  const leads = p.deals.filter((d) => d.lead).length;
+  return {
+    id: p.slug,
+    name: p.name,
+    hue: p.hue,
+    ...(p.headline ? { headline: p.headline } : {}),
+    ...(p.companies.some((c) => c.founder) ? { founder: true } : {}),
+    ...(p.deals.length > 0 || p.affiliations.length > 0 ? { investor: true } : {}),
+    ...(p.companies.some((c) => !c.founder) ? { operator: true } : {}),
+    ...(companies.size ? { companies: companies.size } : {}),
+    ...(p.deals.length ? { deals: p.deals.length } : {}),
+    ...(leads ? { leads } : {}),
+    ...(portfolio.length ? { backed: portfolio.length, marks: portfolio.slice(0, 4).map(mark), focus } : {}),
+    ...(latest ? { latest: { ...mark(latest.startup), round: latest.round.round, date: latest.round.date } } : {}),
+    ...(built ? { built: { ...mark(built), category: built.category.name, ...(built.stage !== "Undisclosed" ? { stage: built.stage } : {}), ...(built.raised ? { raised: built.raised } : {}) } } : {}),
+    ...(firm && !portfolio.length && !built ? { firm: { name: firm.investor.name, hue: firm.investor.hue, ...(firm.investor.logo ? { logo: firm.investor.logo } : {}), href: firm.investor.href } } : {}),
+  };
+}
 
 export async function personRows() {
   const people: PersonProfile[] = await getPeople();
-  // "Last 12 months" is anchored on the newest tracked round, not the clock, so the list is the same at every render.
-  const newest = people.reduce((m, p) => p.deals.reduce((n, d) => (d.round.date > n ? d.round.date : n), m), "");
-  const since = newest ? `${Number(newest.slice(0, 4)) - 1}${newest.slice(4, 7)}` : "";
   return people
-    .map((p) => {
-      // Distinct startups backed, the best-funded first, so the marks shown are the ones a reader knows.
-      const backed = new Map<string, PersonProfile["deals"][number]["startup"]>();
-      for (const d of p.deals) backed.set(d.startup.slug, d.startup);
-      const portfolio = [...backed.values()].sort((a, b) => (b.raised ?? 0) - (a.raised ?? 0) || a.name.localeCompare(b.name));
-      const latest = p.deals.reduce<PersonProfile["deals"][number] | null>((m, d) => (!m || d.round.date > m.round.date ? d : m), null);
-      const cats = new Map<string, number>();
-      for (const s of portfolio) cats.set(s.category.name, (cats.get(s.category.name) ?? 0) + 1);
-      const recentDeals = since ? p.deals.filter((d) => d.round.date.length >= 7 && d.round.date.slice(0, 7) > since).sort((a, b) => b.round.date.localeCompare(a.round.date)) : [];
-      const recentMarks = [...new Map(recentDeals.map((d) => [d.startup.name, d.startup])).values()].slice(0, 4);
-      const firm = p.affiliations.find((a) => !a.to) ?? p.affiliations[0];
-      const built = [...new Map(p.companies.map((c) => [c.startup.slug, c])).values()].sort((a, b) => Number(b.founder) - Number(a.founder) || (b.startup.raised ?? 0) - (a.startup.raised ?? 0));
-      return {
-        id: p.slug,
-        name: p.name,
-        hue: p.hue,
-        href: `/people/${p.slug}`,
-        headline: p.headline,
-        founder: p.companies.some((c) => c.founder),
-        investor: p.deals.length > 0 || p.affiliations.length > 0,
-        operator: p.companies.some((c) => !c.founder),
-        companies: built.length,
-        deals: p.deals.length,
-        leads: p.deals.filter((d) => d.lead).length,
-        backed: portfolio.length,
-        /** Up to five best-funded startups backed. */
-        portfolio: [...new Map(portfolio.map((s) => [s.name, s])).values()].slice(0, 5).map((s) => mark(s, `/s/${s.slug}`)),
-        /** Rounds joined in the 12 months before the newest tracked round, and the startups behind them, newest first. */
-        recent: recentDeals.length,
-        recentMarks: recentMarks.map((s) => mark(s, `/s/${s.slug}`)),
-        latest: latest ? { name: latest.startup.name, logo: latest.startup.logo, hue: latest.startup.hue, href: `/s/${latest.startup.slug}`, round: latest.round.round, date: latest.round.date } : null,
-        /** Top two categories by startups backed. */
-        focus: [...cats].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 2).map(([c]) => c),
-        firm: firm ? { name: firm.investor.name, logo: firm.investor.logo, hue: firm.investor.hue, href: firm.investor.href } : null,
-        /** Startups founded or worked at, founded first. */
-        built: built.slice(0, 2).map((c) => ({ ...mark(c.startup, `/s/${c.startup.slug}`), role: c.role, founder: c.founder, category: c.startup.category.name, stage: c.startup.stage, raised: c.startup.raised })),
-      };
-    })
+    .map(personRow)
     // Ranked by the Investments column, then Startups, so the default view reads as sorted by what it shows.
-    .sort((a, b) => b.deals - a.deals || b.companies - a.companies || a.name.localeCompare(b.name));
+    .sort((a, b) => (b.deals ?? 0) - (a.deals ?? 0) || (b.companies ?? 0) - (a.companies ?? 0) || a.name.localeCompare(b.name));
+}
+
+/**
+ * The people who joined the most rounds in the 12 months before the newest tracked round (anchored on the data, not
+ * the clock, so every render agrees), with the startups behind those rounds, newest first.
+ */
+export async function activePeople(n = 6): Promise<ActivePerson[]> {
+  const people: PersonProfile[] = await getPeople();
+  const newest = people.reduce((m, p) => p.deals.reduce((x, d) => (d.round.date > x ? d.round.date : x), m), "");
+  if (!newest) return [];
+  const since = `${Number(newest.slice(0, 4)) - 1}${newest.slice(4, 7)}`;
+  return people
+    .map((p) => ({ p, recent: p.deals.filter((d) => d.round.date.length >= 7 && d.round.date.slice(0, 7) > since).sort((a, b) => b.round.date.localeCompare(a.round.date)) }))
+    .filter((x) => x.recent.length > 0)
+    .sort((a, b) => b.recent.length - a.recent.length || b.p.deals.length - a.p.deals.length || a.p.name.localeCompare(b.p.name))
+    .slice(0, n)
+    .map(({ p, recent }) => ({ id: p.slug, name: p.name, hue: p.hue, headline: p.headline, rounds: recent.length, marks: [...new Map(recent.map((d) => [d.startup.name, d.startup])).values()].slice(0, 4).map(mark) }));
 }

@@ -7,8 +7,8 @@ import { AccountKey } from "@/design/account-key";
 import { mcpSnippets } from "@/mcp/snippets";
 import { Suspense } from "react";
 import { CategoryExplorer, PortfolioTable, StartupTable } from "@/design/tracker-table";
-import { ActiveStrip, InvestorExplorer, PeopleExplorer, PersonTile } from "@/design/directory";
-import { firmRows, personRows } from "@/data/directory";
+import { InvestorExplorer, PeopleExplorer } from "@/design/directory";
+import { activePeople, firmRows, personRows } from "@/data/directory";
 import { REGION_OPTIONS } from "@/data/regions";
 import { categoryCounts, categoryRows, FIRST_ROWS, roleFacets, roleRows, sectorCounts } from "@/data/rows";
 import { ArticleList, CategoryCard, ChangeLog, day, EntityList, ExperienceList, FundingTimeline, HeadcountView, InvestorLegend, MissingInfo, money, month, RoundRow, RoundTile, SourceList } from "@/design/ui-blocks";
@@ -49,7 +49,7 @@ export async function Tracker() {
   const shot = shotOf(s.slug);
   const host = hostOfSite(s.links.website);
   const rows = (await startupsIn(s.category.slug)).active;
-  const [firms, persons] = await Promise.all([firmRows(), personRows()]);
+  const [firms, persons, active] = await Promise.all([firmRows(), personRows(), activePeople()]);
   const neuro = await categoryRows("neurotech");
   return (
     <Group id="tracker" index="09" title="Tracker pages">
@@ -214,20 +214,12 @@ export async function Tracker() {
           </Suspense>
         </Card>
       </Specimen>
-      <Specimen name="PeopleExplorer · role Segmented">
+      <Specimen name="PeopleExplorer · most-active strip (last 12 months of rounds) · role Segmented · backs-or-built and latest-round cells">
         <Card flush>
           <Suspense fallback={null}>
-            <PeopleExplorer label="People" first={persons.slice(0, FIRST_ROWS)} total={persons.length} src="/rows/people.json" />
+            <PeopleExplorer label="People" first={persons.slice(0, FIRST_ROWS)} total={persons.length} src="/rows/people.json" active={active} />
           </Suspense>
         </Card>
-      </Specimen>
-      <Specimen name="People variants (design review) · ActiveStrip · PersonTile · PersonCompanies / PersonLatest cells (/people?view=rich|cards|active)">
-        <Card flush>
-          <ActiveStrip people={persons.filter((r) => r.recent > 0).sort((a, b) => b.recent - a.recent).slice(0, 6)} />
-        </Card>
-        <Grid min="md">
-          {[persons[0], persons.find((r) => !r.deals && r.built.length), persons.find((r) => !r.deals && !r.built.length && r.firm)].filter((r) => r !== undefined).map((r) => <PersonTile key={r.id} r={r} />)}
-        </Grid>
       </Specimen>
       <Specimen name="StartupTable · EmptyState">
         <Grid min="lg">
