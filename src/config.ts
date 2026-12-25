@@ -40,7 +40,7 @@ export const fileUrl = (path: string) => `${REPO_URL}/blob/${REPO_BRANCH}/${path
  * The site's public origin, the one place it is named. NEXT_PUBLIC_SITE_URL on the deployment overrides
  * the launch address (a custom domain later).
  */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://openround-alpha.vercel.app").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://openround.samuelrwang.com").replace(/\/$/, "");
 /**
  * Who runs the site, for /privacy and /terms. A line that needs one of these is left off the pages while it is
  * empty; CONTACT_EMAIL must be set (removal requests go there). LEGAL_UPDATED is the date both pages show.
