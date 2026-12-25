@@ -10,14 +10,14 @@ const gone = () => new NextResponse(null, { status: 404 });
 
 /** Pages of the full site that the lite site does not serve (accounts, MCP access, billing, OAuth consent). */
 const LITE_PAGES = /^\/(profile|connect|billing|oauth\/authorize)(\/|$)/;
-/** Endpoints of the full site that the lite site does not serve. */
-const LITE_ENDPOINTS = /^\/(api\/(mcp|auth|billing|account|saved)|oauth\/|\.well-known\/oauth-)/;
+/** Endpoints of the full site that the lite site does not serve. /api/mcp stays: lite serves it free, without keys. */
+const LITE_ENDPOINTS = /^\/(api\/(auth|billing|account|saved)|oauth\/|\.well-known\/oauth-)/;
 const SLUG_KINDS = new Set(["c", "s", "investors", "people", "u"]);
 
 /**
  * Everywhere (dev and production): /stats answers 404 unless ?key= matches STATS_KEY (a page's own notFound()
  * streams with status 200 under Cache Components), and the lite site (SITE_MODE in src/config.ts) answers 404 for
- * the full site's account, MCP, OAuth and billing pages and endpoints. Contributor pages (/u) are GitHub profiles
+ * the full site's account, OAuth and billing pages and endpoints (the MCP server stays, free). Contributor pages (/u) are GitHub profiles
  * and board standings, so they answer 404 while the repo is private.
  *
  * Production: unknown category, startup, investor and person slugs get a real 404 status (pages also call
@@ -59,7 +59,6 @@ export const config = {
     "/billing/:path*",
     "/oauth/:path*",
     "/.well-known/:path*",
-    "/api/mcp/:path*",
     "/api/auth/:path*",
     "/api/billing/:path*",
     "/api/account/:path*",

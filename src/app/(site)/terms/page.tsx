@@ -7,11 +7,10 @@ import { Page, Prose, Split, Stack } from "@/design/ui";
 
 export const metadata: Metadata = {
   title: "Terms",
-  description: LITE ? "Openround's data is open under CC BY 4.0. The terms for using it and the site." : "Openround's data is open under CC BY 4.0. The terms for using it, the MCP server and a Pro subscription.",
+  description: LITE ? "Openround's data is open under CC BY 4.0. The terms for using it, the site and the MCP server." : "Openround's data is open under CC BY 4.0. The terms for using it, the MCP server and a Pro subscription.",
 };
 
-/** The site and, on the full site (SITE_MODE in src/config.ts), the MCP server. */
-const SERVICE = LITE ? "the site and the data" : "the site, the data and the MCP server";
+const SERVICE = "the site, the data and the MCP server";
 
 /** `full`: only on the full site, which has accounts, the MCP server and Pro. */
 const SECTIONS: { title: string; paragraphs: string[]; full?: true }[] = [
@@ -74,7 +73,7 @@ export default function TermsPage() {
               { label: "Data", value: "CC BY 4.0: use it, credit Openround", long: true },
               ...(REPO_PUBLIC ? [{ label: "Code", value: "MIT", long: true }] : []),
               { label: "Logos", value: "Their owners', not licensed", long: true },
-              ...(LITE ? [] : [{ label: "MCP server", value: `Free daily allowance, or ${PRICE_LABEL} for unlimited`, long: true }]),
+              { label: "MCP server", value: LITE ? "Free, no account" : `Free daily allowance, or ${PRICE_LABEL} for unlimited`, long: true },
               { label: "Accuracy", value: "Sourced, but no warranty", long: true },
             ]}
           />

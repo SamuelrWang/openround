@@ -9,10 +9,10 @@
  * is open on GitHub anyway, so the free tier is a daily taste, the subscription is for real use. Pages and downloads
  * stay free; only the MCP server is metered (migration `mcp_paywall_daily_free_allowance`).
  *
- * Off unless MCP_PAYWALL=on and the Supabase keys are set, so dev and tests run the open server.
+ * Off unless MCP_PAYWALL=on and the Supabase keys are set, so dev and tests run the open server; always off in lite.
  */
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
-import { SITE_URL } from "@/config";
+import { LITE, SITE_URL } from "@/config";
 
 /** Free calls in the first 24 hours after an account's first call. */
 export const FREE_FIRST_DAY = 75;
@@ -39,7 +39,8 @@ export const accountsReady = () => {
   return !!(e.url && e.publishable && e.service);
 };
 /** Tool calls need a key and are metered. */
-export const paywallOn = () => process.env.MCP_PAYWALL === "on" && accountsReady();
+/** Never in lite (src/config.ts): the lite site has no accounts or OAuth, so the MCP server is free there. */
+export const paywallOn = () => !LITE && process.env.MCP_PAYWALL === "on" && accountsReady();
 export const billingReady = () => !!(process.env.STRIPE_SECRET_KEY && process.env.STRIPE_PRICE_ID && publishableKey());
 
 // ---------- keys ----------

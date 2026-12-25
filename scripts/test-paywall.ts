@@ -18,6 +18,7 @@ const server = await import("../src/paywall/server");
 const oauth = await import("../src/paywall/oauth");
 const { mcpSnippets } = await import("../src/mcp/snippets");
 const { POST } = await import("../src/app/api/mcp/route");
+const { LITE } = await import("../src/config");
 
 const req = (headers: Record<string, string> = {}, url = "https://x.test/api/mcp") => new Request(url, { headers });
 
@@ -115,7 +116,15 @@ test("setup snippets carry the key: header where supported, else ?key=", () => {
 const post = (body: unknown, headers: Record<string, string> = {}) =>
   POST(new Request("https://x.test/api/mcp", { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", ...headers }, body: JSON.stringify(body) }));
 
-test("route with the paywall on: no key or a foreign key = 401 that starts MCP OAuth", async () => {
+test("lite site: MCP_PAYWALL=on is ignored, no key = 200, never a 401 or OAuth challenge", { skip: !LITE && "full site" }, async () => {
+  assert.equal(server.paywallOn(), false);
+  const init = { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "t", version: "0" } } };
+  const none = await post(init);
+  assert.equal(none.status, 200);
+  assert.equal(none.headers.get("www-authenticate"), null);
+});
+
+test("route with the paywall on: no key or a foreign key = 401 that starts MCP OAuth", { skip: LITE && "lite site has no paywall" }, async () => {
   const init = { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "t", version: "0" } } };
   const none = await post(init);
   assert.equal(none.status, 401, "even the handshake needs sign-in, so clients start OAuth");

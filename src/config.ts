@@ -4,7 +4,8 @@ import { issueMail, type IssueTemplate } from "./lib/mailto";
 export const SITE_NAME = "Openround";
 /**
  * Which version of the site ships (Samuel 2026-12-20). "lite": the free launch version, with no accounts, no Save
- * or saved lists, no MCP server, sign-in, OAuth or billing; their pages and API routes answer 404 (src/proxy.ts).
+ * or saved lists, no sign-in, OAuth or billing; their pages and API routes answer 404 (src/proxy.ts). The MCP server
+ * is on and free in lite (Samuel 2026-12-25): no key, no paywall whatever MCP_PAYWALL says, only the per-IP limit.
  * "full": everything, as before. One codebase: the full version's code stays and comes back by switching this.
  */
 export const SITE_MODE: "lite" | "full" = "lite";

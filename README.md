@@ -8,7 +8,7 @@ An open dataset of startups (profiles, founders, funding rounds and participants
 
 ## Site mode
 
-`SITE_MODE` in `src/config.ts` picks the version that ships. `"lite"` (the free launch site): no accounts, Save buttons, saved lists, MCP server, sign-in, OAuth or billing; their pages and endpoints (`/profile`, `/connect`, `/billing`, `/oauth/*`, `/.well-known/oauth-*`, `/api/mcp`, `/api/auth/*`, `/api/billing/*`, `/api/account/*`, `/api/saved`) answer 404 from `src/proxy.ts`, and privacy and terms leave out their sections. `"full"`: everything below. The full site's code stays in the repo either way.
+`SITE_MODE` in `src/config.ts` picks the version that ships. `"lite"` (the free launch site): no accounts, Save buttons, saved lists, sign-in, OAuth or billing; their pages and endpoints (`/profile`, `/connect`, `/billing`, `/oauth/*`, `/.well-known/oauth-*`, `/api/auth/*`, `/api/billing/*`, `/api/account/*`, `/api/saved`) answer 404 from `src/proxy.ts`, and privacy and terms leave out their sections. `"full"`: everything below. The full site's code stays in the repo either way.
 
 ## Analytics
 
@@ -27,7 +27,7 @@ Unset database or salt: the beacon still posts, the route answers 204 and stores
 
 ## MCP
 
-Not live yet: full site only (`SITE_MODE = "full"`); the lite site answers 404 at `/api/mcp`.
+Live and free on the lite site: `https://openround.samuelrwang.com/api/mcp`, no key or sign-in; the paywall below never runs in lite. The home page's connect card shows the setup lines.
 
 Agents can query the data through a read-only [MCP](https://modelcontextprotocol.io) server at `/api/mcp` (streamable HTTP, stateless, no auth, 120 requests per minute per IP). It reads the same build-time snapshot as the pages; `data/archive/` is never served. Code: `src/app/api/mcp/route.ts` (transport, rate limit) and `src/mcp/tools.ts` (tools).
 

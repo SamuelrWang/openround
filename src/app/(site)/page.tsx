@@ -1,5 +1,5 @@
 import { getCategories, getStartups, latestRounds, summarize } from "@/data";
-import { LITE, SITE_NAME } from "@/config";
+import { SITE_NAME } from "@/config";
 import { SearchBox } from "@/design/search";
 import { ConnectCard } from "@/design/connect";
 import { mcpSnippets } from "@/mcp/snippets";
@@ -32,7 +32,7 @@ export default async function Home() {
         eyebrow={<Pill tone="accent" size="md">{SITE_NAME}</Pill>}
         title="Every startup, round and open role, sourced."
         search={<SearchBox size="lg" primary placeholder="Search startups, investors, founders" phonePlaceholder="Startups, investors, founders" />}
-        chips={LITE ? undefined : <ConnectCard tone="black" title="Search from your agent" badge={<Pill tone="accent">MCP</Pill>} snippets={mcpSnippets()} />}
+        chips={<ConnectCard tone="black" title="Search from your agent" badge={<Pill tone="accent">MCP</Pill>} snippets={mcpSnippets()} />}
         art={<DotBurst values={rhythm(roundDates)} />}
       />
 

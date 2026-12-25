@@ -23,7 +23,7 @@ const SECTIONS: { title: string; paragraphs: string[]; full?: true }[] = [
         ? "Every page can be read without an account."
         : "Every page can be read without an account. The site sets no analytics, advertising or tracking cookies.",
       "To learn how many people visit, how long they stay and which pages they move between, we record visits ourselves: the page and time, the site that linked you, any campaign tags in that link, a rough screen size (phone, tablet or desktop), your country, and a random id for this visit that stays in your browser tab until you close it. We never store your IP address or browser details, only a one-way code made from them that changes every day, and we don't use it to follow you between days. A tab left open overnight stays one visit. We don't share any of it; Vercel and Supabase only host it for us. These records have no set deletion date. Browsers that send Do Not Track or Global Privacy Control are not counted.",
-      `Like any website, our host receives your IP address, your browser's name and the pages you request, and keeps them in server logs for security and operations. ${LITE ? "The visit counter" : "The visit counter and the MCP server"} also ${LITE ? "keeps" : "keep"} IP addresses in memory to slow down abuse; those are never stored.`,
+      `Like any website, our host receives your IP address, your browser's name and the pages you request, and keeps them in server logs for security and operations. The visit counter and the MCP server also keep IP addresses in memory to slow down abuse; those are never stored.`,
     ],
   },
   {
